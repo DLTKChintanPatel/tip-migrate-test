@@ -28,7 +28,7 @@
                         <label style="float: right;">{{vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEW_APPROVAL_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 has-feedback">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.approvalGroup"
+                        <input type="text" maxlength="8" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.approvalGroup"
                         ng-disabled="vm.domain.selectedListRow.reqCritApproval =='F' || !vm.domain.setScreenAccess()" capitalize="true" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEW_APPROVAL_CRITERIA, 'Criteria_Review_Approval_GB', '6add3f3568fadaa0c98415735f42d4b8c514cd60e5ddcc075c29be9b2ca782f6:2')" >
                         <span ng-hide ="vm.domain.selectedListRow.reqCritApproval =='F' || !vm.domain.setScreenAccess()" ng-click="vm.domain.setScreenAccess() && vm.openApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"

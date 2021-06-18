@@ -253,6 +253,12 @@ class TransferController extends ComponentController {
                     }
                 }
             }
+
+            if (this.userData.menuAccessMap.IPfrmIpInspect4 && !this.objectIsEmpty(this.userData.userParameters)) {
+                this.$state.go("app.ipinspect.ipinspectlist", {}, { "inherit": false });
+                return;
+            }
+
             //This is for redirecting to CA identification from other app
             if (this.userData.menuAccessMap.CAfrmCaProcess1 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
@@ -393,6 +399,10 @@ class TransferController extends ComponentController {
         }
         if ( this.userData.licenseInfo.tcm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
             this.$state.go('app.inventorymaster.inventorymasterlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.rsk && this.userData.moduleId != this.enums.MODULE_NAME.RSK && (this.userData.menuAccessMap.RSKfrmRskProcess2500) ) {
+            this.$state.go('app.riskmanagement.rsklist');
             return;
         }
         if (workFlowTab == this.enums.MODULE_NAME.SFE) {
@@ -606,7 +616,7 @@ class TransferController extends ComponentController {
                     }
                 }
             } );
-    }
+        }
 
     dmUpdateAppr() {
         let params = {
@@ -642,7 +652,7 @@ class TransferController extends ComponentController {
                     angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                 }
                 this.$timeout(() => {
-                    this.clearDmLocalStorage;
+                    this.clearDmLocalStorage();
                 }, 300);
             }
         });

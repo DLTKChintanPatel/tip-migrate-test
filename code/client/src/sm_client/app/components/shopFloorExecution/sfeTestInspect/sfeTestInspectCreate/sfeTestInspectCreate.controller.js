@@ -1,4 +1,4 @@
-// LINT_TAG FC6D64631780BCF53238BC7F459A53CFE558F4123CF3351FB9F82D08DA8821BF
+// LINT_TAG 201D6C2EDD885DD5B3BDA24511DE972C305C7669893B4F6D9E307D9989C02236
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -228,7 +228,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "subStepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             "businessUnit":       super.getUser().getUserData().businessUnit,
             "masterBusinessUnit": super.getUser().getUserData().masterBusinessUnit,
-            "loginId":            super.getUser().getUserData().loginId
+            "loginId":            super.getUser().getUserData().loginId,
+            "goperationHistPk":   this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
         };
         this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams, parms).then(data => {
             this.thenSetupData(data);
@@ -887,6 +888,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "skipSupplierValidation":  this.skipSupplierValidation ? this.skipSupplierValidation : false,
             "planNumber":              lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":            lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
+            "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
         };
     }
     isNeedsFailChain() {
@@ -982,7 +984,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 angular.element('#warningMessYesNo').modal('show');
             } else if (validRtn.data.failedField) {
                 this.handleComponentDetailsValidation(validRtn);
-            } else if (!validRtn.data.validated) {
+            } else if (!validRtn.data.validated && validRtn.data.message) {
                 this.warningMessage = validRtn.data.message.includes("YES_NO") ? this.vari[0][validRtn.data.message] : validRtn.data.message;
                 if (this.warningMessage.includes("?")) {
                     this.modalYesEvent = this.pre2DoTestInspectComplete;
@@ -2393,6 +2395,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             openNcWorkflowHoldStatusPrompt(this, params, deferred);
         }, 0);
         return deferred.promise;
+    }
+
+    ncWorkFlowHoldStatusPromptOkClicked() {
+        this.timeout(() => {
+            this.findFormLoaded.ncWorkflowHoldStatusPrompt = false;
+        }, 0);
     }
 }
 

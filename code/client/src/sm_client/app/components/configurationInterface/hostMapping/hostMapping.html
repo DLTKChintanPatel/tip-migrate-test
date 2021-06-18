@@ -62,13 +62,5 @@
             </fieldset>
         </div>
     </div>
-    <div class="row" ng-if="vm.mrpType == 'SAP'">
-        <div class="col-xs-8 col-md-8">
-            <label>{{vm.vari[0].PLANT_CODE}}</label>
-            <input type="text" ng-model="vm.plantCodes" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                   ng-change="vm.valueChanged()"  name="none" autocomplete="off"/>
-            <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
-        </div>
-    </div>
 </div>
 

@@ -1,4 +1,4 @@
-// LINT_TAG FED3B4239ECC848453D0681CD1532A13CBC4567BEF04DC6248F13267B10F16AB
+// LINT_TAG 22449E17DA6377B3BE71CEA083970A4CC255F86086448270B051B22CF8B472C5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -269,7 +269,9 @@ class LoginIdController extends ComponentController {
             "mdAccessValue":         false,
             "tcmAccessValue":        false,
             "apqAccessValue":        false,
+            "fmeAccessValue":        false,
             "dmViewerOnlyValue":     false,
+            "rskAccessValue":        false
         };
     }
 
@@ -369,6 +371,8 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.mdAccess = this.domain.currentBusinessUnitDetail.mdAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.tcmAccess = this.domain.currentBusinessUnitDetail.tcmAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.apqAccess = this.domain.currentBusinessUnitDetail.apqAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.rskAccess = this.domain.currentBusinessUnitDetail.rskAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.fmeAccess = this.domain.currentBusinessUnitDetail.fmeAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
         }
@@ -465,7 +469,7 @@ class LoginIdController extends ComponentController {
                         self.insertNewLoginIdIntoList(self);
                     }
                     if (self.domain.isCreatingNew) {
-                        if(!self.userData.samlUser || self.userData.samlUser != true) {
+                        if (!self.userData.samlUser || self.userData.samlUser != true) {
                             self.modifyPasswordOpen();
                         }
                         self.domain.isCreatingNew = false;
@@ -768,6 +772,8 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.tcmAccessValue = self.domain.currentBusinessUnitDetail.tcmAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.apqAccessValue = self.domain.currentBusinessUnitDetail.apqAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.rskAccessValue = self.domain.currentBusinessUnitDetail.rskAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.fmeAccessValue = self.domain.currentBusinessUnitDetail.fmeAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.dmViewerOnlyValue = self.domain.currentBusinessUnitDetail.dmViewerOnly == 'T' ? true : false;
         }
     }
@@ -984,6 +990,33 @@ class LoginIdController extends ComponentController {
                 }
             });
         }
+    }
+
+    performQuery(params) {
+        let self = this;
+        this.loginIdService.getLoginIdQueryResult(params).then(data => {
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.loginIdList) {
+                    self.domain.loginIdGridData = data.loginIdList;
+                } else {
+                    self.domain.loginIdGridData = [];
+                }
+
+                self.domain.showingInactiveRecords = !self.domain.loginIdQuery.activeRecords;
+                self.domain.currentSelectedLoginIdRecord = {};
+                self.domain.currentSelectedLoginIdDetail = {};
+                self.clearPreserveRecords.call(self);
+                self.domain.currentRecordIndex = 0;
+                if (self.domain.gridRefreshClicked) {
+                    self.$state.go('app.accesscontrol.loginid.loginidlist', {}, { "reload": 'app.accesscontrol.loginid.loginidlist' });
+                } else {
+                    self.$state.go("app.accesscontrol.loginid.loginidlist");
+                }
+            }
+        });
     }
 }
 

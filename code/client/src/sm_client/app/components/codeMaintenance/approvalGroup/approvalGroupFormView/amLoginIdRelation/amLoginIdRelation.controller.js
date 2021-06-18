@@ -1,4 +1,4 @@
-// LINT_TAG B19A52EE790FDFD1076DC6541CB7CBC1EBB117A48B8A6B3B7DCB8A5ED495CEFA
+// LINT_TAG 198B845553113AA2BCF50C6BB03B61156890BECA6E56342B4682A4AFC96C4DEF
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -345,7 +345,7 @@ class AmLoginIdRelationController extends ApprovalGroupController {
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
+                        $('<div class="col-sm-8">')
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.loginid,
@@ -370,11 +370,12 @@ class AmLoginIdRelationController extends ApprovalGroupController {
                                     self.dataModified(true, true);
                                 }
                             });
+                        // cellElement.append(self.$compile(`</div>`)(self.scope));
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
-                            template += `</i>`;
+                            template += `</i></div>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };

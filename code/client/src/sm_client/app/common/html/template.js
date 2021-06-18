@@ -1,4 +1,4 @@
-// LINT_TAG 5117EC92A14457F4DEAE40B12EAB1E5870B0ACD26CE7176CF28BD265A0D6E205
+// LINT_TAG 1717C853585BB8BF0CB9E268836769493E39084893B563478ECF94D1AF3976B6
 // As we include all the HTML as part of the bundle ng-include will not be able to find the html files and will get 404 error
 // So we have put the template html's as part of bundle. Then we need to put them  in templateCache to use by ng-include directive
 // Please see the ng-include documentation from here: https://docs.angularjs.org/api/ng/directive/ngInclude
@@ -17,6 +17,7 @@ import userPreference from './admin/userpref/userPreference.html!text';
 import warningMessage from './global/warningMessage.html!text';
 import licenseVerification from './global/licenseVerification.html!text';
 import clockONOFFhandler from './sfe/clockONOFFhandler.html!text';
+import ncCostPopup from './nc/ncCostPopup.html!text';
 import auditTrail from './global/auditTrail.html!text';
 import validationSetup from './global/validationSetup.html!text';
 import validationTypeInfo from './global/validationTypeInfo.html!text';
@@ -35,6 +36,7 @@ appModule
         $templateCache.put('./app/common/html/global/warningMessage.html', warningMessage);
         $templateCache.put('./app/common/html/global/licenseVerification.html', licenseVerification);
         $templateCache.put('./app/common/html/sfe/clockONOFFhandler.html', clockONOFFhandler);
+        $templateCache.put('./app/common/html/nc/ncCostPopup.html', ncCostPopup);
         $templateCache.put('./app/common/html/global/auditTrail.html', auditTrail);
         $templateCache.put('./app/common/html/global/validationSetup.html', validationSetup);
         $templateCache.put('./app/common/html/global/validationTypeInfo.html', validationTypeInfo);

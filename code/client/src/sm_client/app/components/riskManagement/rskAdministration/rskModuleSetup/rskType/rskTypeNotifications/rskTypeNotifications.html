@@ -1,0 +1,17 @@
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">
+        <li id="notification" role="presentation" ui-sref-active="active">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].NOTIFICATION}}" class="inner_tab wrap-lablel"
+                ui-sref="app.rsktype.rsktypenotifications.rsknotification" aria-controls="" role="tab">
+                {{vm.vari[0].NOTIFICATION}}
+            </a>
+        </li>
+        <li id="escalation" role="presentation" ui-sref-active="active">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].ESCALATION}}" class="inner_tab wrap-lablel"
+                ui-sref="app.rsktype.rsktypenotifications.rsktypeescalation" aria-controls="" role="tab">
+                {{vm.vari[0].ESCALATION}}
+            </a>
+        </li>
+    </ul>
+</div>
+<ui-view></ui-view>

@@ -1,4 +1,4 @@
-// LINT_TAG 2B1215EADDA3BC6F0678D767B48F5E0073DEBD451F48EC645B6C7A1393FEBD3A
+// LINT_TAG 2B3A5510FA94A3B3A8AD8B4F402D8C6A93492C5098EBC1D6FEDB6E040ECE7A1B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class CaFollowUpController extends CorrectiveActionController {
     constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -246,6 +247,16 @@ class CaFollowUpController extends CorrectiveActionController {
         this.assignUILayoutDataSources( d6PermanentCorrectiveView );
         this.assignUILayoutDataSources( adminDrawerView );
         this.assignUILayoutDataSources( popupView );
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.followUpView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.reinspectionResultView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.effectivityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.d6PermanentCorrectiveView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     defaultUiFields () {
@@ -743,6 +754,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.loadMemoText();
         this.resetMemoTextFlags();
         this.assingViewDataSources( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView );
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     validateRequiredFields () {
@@ -930,12 +942,13 @@ class CaFollowUpController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caType ? this.caType.type : null;
             let caTypeRev = this.caType ? this.caType.typeRev : null;
+            let caTypeBusinessUnit = this.caType ? this.caType.businessUnit : null;
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     caType,
                 "typeRev":      caTypeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": caTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -1090,7 +1103,7 @@ class CaFollowUpController extends CorrectiveActionController {
             "screenName":   this.name,
             "typeCode":     caType,
             "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.caType.businessUnit,
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
@@ -1351,57 +1364,41 @@ class CaFollowUpController extends CorrectiveActionController {
 
     showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
-        let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "caType":         this.caType.type,
-            "useCaToStdText": this.caType.useCaToStdText
+
+        this.standardTextGridData = [];
+        let params1 = {
+            "standardText": {
+                "appliesToCaFollowup": 'T',
+                "businessUnit":        this.userData.businessUnit,
+                "RStatus":             'A'
+            },
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
         };
-        this.caFollowUpService.getStandardText( params )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.standardTextGridData = data.standardTexts;
-                    let params1 = {
-                        "standardText": {
-                            "appliesToCaFollowup": 'T',
-                            "businessUnit":        this.userData.businessUnit,
-                            "RStatus":             'A'
-                        },
-                        "businessUnit": this.userData.businessUnit,
-                        "rStatus":      'A'
-                    };
-                    this.caFollowUpService.getStandardTextList(params1).then(data1 => {
-                        if ( data1.message ) {
-                            this.$state.go( 'error', { "data": data1.message } );
-                        } else {
-                            for (let standardText of data1.standardTextList) {
-                                if (standardText.appliesToCaFollowup == 'T') {
-                                    //Avoid duplicate insertions into the array
-                                    if (!this.standardTextGridData.some(e => (
-                                        e.messagenum === standardText.shortDesc &&
+        this.caFollowUpService.getStandardTextList(params1).then(data1 => {
+            if ( data1.message ) {
+                this.$state.go( 'error', { "data": data1.message } );
+            } else {
+                for (let standardText of data1.standardTextList) {
+                    if (standardText.appliesToCaFollowup == 'T') {
+                        //Avoid duplicate insertions into the array
+                        if (!this.standardTextGridData.some(e => (
+                            e.messagenum === standardText.shortDesc &&
                                             e.businessUnit === standardText.businessUnit))) {
-                                        this.standardTextGridData.push({
-                                            "moduleType":             "G",
-                                            "messagenum":             standardText.shortDesc,
-                                            "standMessMtsn":          standardText.standardTextMtsn,
-                                            "attachmentGrp":          standardText.attachmentGrp,
-                                            "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-                                            "businessUnit":           standardText.businessUnit
-                                        });
-                                    }
-                                }
-                            }
+                            this.standardTextGridData.push({
+                                "moduleType":             "G",
+                                "messagenum":             standardText.shortDesc,
+                                "standMessMtsn":          standardText.standardTextMtsn,
+                                "attachmentGrp":          standardText.attachmentGrp,
+                                "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                "businessUnit":           standardText.businessUnit
+                            });
                         }
-                    });
-                    // if ( data.standardTexts ) {
-                    //     this.standardTextGridData = data.standardTexts;
-                    // } else {
-                    //     this.standardTextGridData = [];
-                    // }
+                    }
                 }
-            } );
+            }
+        });
+
         angular.element( '#standardTextSelect' ).modal( 'show' );
     }
 
@@ -1512,12 +1509,14 @@ class CaFollowUpController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+                }
+            });
         }
     }
 

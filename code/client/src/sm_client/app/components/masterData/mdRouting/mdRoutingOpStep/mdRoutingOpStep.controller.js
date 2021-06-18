@@ -1,4 +1,4 @@
-// LINT_TAG 6E53BF9F829E6FC92021C26C8BB3892002C52D5567915DE26B4A4AAB16F86D5F
+// LINT_TAG 19E937248B579466B692BF8CE0FACC1A5FABCB3FBBD7FE954C4AEB8AEC9B727B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1014,6 +1014,13 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "allowEditing": !this.domain.isRouteReadOnly,
                 "dataType":     'number'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'goperationHistPk',
+                "caption":      lang.PRIMARY_KEY_PK,
+                "allowEditing": false,
+                "dataType":     'number'
+            },
         ];
         return columns;
     }
@@ -1061,6 +1068,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.businessUnit = rows[0].businessUnit;
             this.gridKey.opcodeRevision = rows[0].revision;
+            this.gridKey.goperationHistPk = rows[0].goperationHistPk;
             this.opRecordedEdited = true;
         }
     }
@@ -1076,6 +1084,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                     row.opControlManufacturing = this.operationCodes[j].opControlManufacturing;
                     row.opControlOsp = this.operationCodes[j].opControlOsp;
                     row.businessUnit = this.operationCodes[j].businessUnit;
+                    row.goperationHistPk = this.operationCodes[j].goperationHistPk;
                 }
                 break;
             }

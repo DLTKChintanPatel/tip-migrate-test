@@ -1,4 +1,4 @@
-// LINT_TAG AE18EFBE7BF6B81156F079D5852C50698DBE3AC97DD9DDE1FE701690865409F0
+// LINT_TAG E844553A8B942DA43D06E60CF839B59F92FB2C4F13874E5EE99E3F693CAF93C8
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -70,7 +70,7 @@ class WOOpStepRelController extends MasterDataController {
         // }
 
         this.stepOrderAttachSettings = {
-            "isViewOnly":          this.isScreenReadOnly,
+            "isViewOnly":          this.domain.screenIsViewOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -409,8 +409,9 @@ class WOOpStepRelController extends MasterDataController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": self.domain.active && !this.isScreenReadOnly,
+            "allowUpdating": self.domain.active && !this.domain.screenIsViewOnly && this.canEditSteps(),
         };
+        //"allowUpdating": self.domain.active && !this.isScreenReadOnly,
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e, true);
@@ -535,7 +536,7 @@ class WOOpStepRelController extends MasterDataController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -1029,6 +1030,7 @@ class WOOpStepRelController extends MasterDataController {
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
+            this.gridKey.goperationHistPk = rows[0].goperationHistPk;
             this.opRecordedEdited = true;
             this.domain.recordEdited = true;
         }
@@ -1050,6 +1052,7 @@ class WOOpStepRelController extends MasterDataController {
                 row.launchExternalType = this.operationCodes[j].launchExternalType;
                 row.planNumber = this.operationCodes[j].planNumber;
                 row.planRevision = this.operationCodes[j].planRevision;
+                row.goperationHistPk = this.operationCodes[j].goperationHistPk;
             }
         }
     }
@@ -1121,6 +1124,7 @@ class WOOpStepRelController extends MasterDataController {
         $log.info("getOperationNotesData: ", data);
 
         if (data) {
+            this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || (data.fromHost == 'T' && !this.allowEditRouteFromHost) || !this.canEditSteps();
             this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
             this.operationNotes = data.text;
         }
@@ -1214,6 +1218,10 @@ class WOOpStepRelController extends MasterDataController {
         this.selectedStep.stepOrderAttachmentGrp = grp;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
+    }
+
+    canEditSteps() {
+        return this.domain.sfeSetup.alwEditWorkOrder == 'T' && this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS';
     }
 }
 

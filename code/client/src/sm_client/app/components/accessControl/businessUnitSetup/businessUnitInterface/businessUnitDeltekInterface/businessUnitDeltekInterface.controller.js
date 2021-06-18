@@ -1,4 +1,4 @@
-// LINT_TAG 6EB997D4D3FCC6151E233C0126329FCA2B59E6C9C7AFDF4DD81D279978BC8FAB
+// LINT_TAG 8638AA17FBB5992EADCC11747CF2A799C5F33DE9ECEA63F3AB5DDA34E6DE11A7
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -20,6 +20,11 @@ class businessUnitDeltekInterfaceController extends BusinessUnitSetupController 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.loadData();
         } );
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            self.changeState(event);
+        });
+
         this.dispOptions = [
             {
                 "value": 'C',

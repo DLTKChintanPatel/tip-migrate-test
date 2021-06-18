@@ -1,15 +1,16 @@
-// LINT_TAG EFD54D058757402645EB60295352F7BC78D0B0062F7280F5AC3C18A8F0ACB14B
+// LINT_TAG 9914D1F6A6A7C054EC16BB9B6C1079FC8DFC3061532008C47DF2052CF0C43B82
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class WorkCenterController extends CodeMaintenanceController {
-    constructor(workcenterservice, dataService, $state, workcenterdomain, $stateParams, $q, $scope) {
+    constructor(workcenterservice, dataService, $state, workcenterdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('workCenter', dataService, workcenterdomain, $state, $stateParams, $q, $scope);
         this.domain = workcenterdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.workCenterService = workcenterservice;
         this.vari = this.dataService.returnLanguage();
@@ -102,8 +103,13 @@ class WorkCenterController extends CodeMaintenanceController {
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSegment();
+                }
+            });
     }
 
     deleteSegment() {
@@ -138,6 +144,17 @@ class WorkCenterController extends CodeMaintenanceController {
                     }
                 }
             } );
+    }
+
+    triggerReactivate() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 
     reactivateSegment() {

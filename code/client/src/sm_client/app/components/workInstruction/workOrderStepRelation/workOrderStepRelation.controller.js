@@ -1,4 +1,4 @@
-// LINT_TAG 42C07D1DCCE91913BD183734EB985826FB57C347F58AE99C2667FD812AA98C01
+// LINT_TAG 80B19BCBC99EF2DE03B9FF4A6395691C982B0CF34F1389FCB8E038F0AF464F9F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -71,7 +71,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.selectCopyStepsGridContainer = this.enums.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER;
     }
 
-    getListGridColumns(lang, planNumber) {
+    getListGridColumns(lang) {
         let columns = [
             {
                 "alignment": 'center', //can edit
@@ -308,6 +308,13 @@ class WOOpStepRelController extends WorkInstructionController {
                 "dataField": 'alternateGrp',
                 "caption":   lang.ALTERNATE_GROUP,
                 "dataType":  'number'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'goperationHistPk',
+                "caption":      lang.PRIMARY_KEY_PK,
+                "allowEditing": false,
+                "dataType":     'number'
             },
         ];
         return columns;
@@ -693,7 +700,7 @@ class WOOpStepRelController extends WorkInstructionController {
     woGetListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0], this.domain.workInstructions.selectedWo.planNumber);
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -716,8 +723,9 @@ class WOOpStepRelController extends WorkInstructionController {
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
-            e.component.columnOption("alternateGrp", "visible", self.domain.workInstructions.selectedWo.planNumber !== 0);
-            e.component.columnOption("alternateGrp", "showInColumnChooser", self.domain.workInstructions.selectedWo.planNumber !== 0);
+            let flag = !self.domain.workInstructions.selectedWo ? true : self.domain.workInstructions.selectedWo.planNumber !== 0;
+            e.component.columnOption("alternateGrp", "visible", flag);
+            e.component.columnOption("alternateGrp", "showInColumnChooser", flag);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -1051,6 +1059,7 @@ class WOOpStepRelController extends WorkInstructionController {
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
+            this.gridKey.goperationHistPk = rows[0].goperationHistPk;
             this.opRecordedEdited = true;
             this.domain.recordEdited = true;
         }
@@ -1688,7 +1697,14 @@ class WOOpStepRelController extends WorkInstructionController {
             "caption":      lang.ALTERNATE_GROUP,
             "dataType":     'number',
             "allowEditing": false
-        }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'goperationHistPk',
+            "caption":      lang.PRIMARY_KEY_PK,
+            "allowEditing": false,
+            "dataType":     'number'
+        },
         ];
         return columns;
     }

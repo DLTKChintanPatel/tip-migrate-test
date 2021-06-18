@@ -1,4 +1,4 @@
-// LINT_TAG EA2B9530E677E56A535C01022984F02779B7E5DBB1A65DE974640BA6A3091E05
+// LINT_TAG 91CB0141FB7BD58205579877C0E11F34866E3712CFAB81B0E570401CA5DF847
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -39,9 +39,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
         this.domain.customElementsUpdated = false;
-
+        this.dataSegmentSupOverrideViewOverrideGridContainer = this.enums.DATA_SEGMENT_SUP_OVERRIDE_GRID_CONTAINER;
+        this.dataSegmentSupOverrideGridGenericName = this.enums.DATA_SEGMENT_SUP_OVERRIDE_GENERIC_NAME;
         this.sfeTimeLapseInfoGridContainer = this.enums.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
         this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
+        this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
 
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function ( event, arg ) {
@@ -266,6 +268,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
+                element.drawRedBackGround = false;
                 element.embeddedHtml = true;
                 element.id = element.elementId;
                 element.isRequired = (element.isRequired === "T" || element.isRequired == true) ? true : false;
@@ -288,6 +291,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.stopStampClickEventName = 'stopStampEvent';
                 element.ngChangeEventName = 'customeElementDataInstUpdated';
                 element.dataSourceName = 'customElementInstData';
+                if (element.elementType == 'timeControlled') {
+                    element.startDateFieldChangeEventName = 'stampClickEvent';
+                    element.stopDateFieldChangeEventName = 'stopStampEvent';
+                }
                 if (element.elementType === 'datetime') {
                     element.showStampUnStampButton = true;
                 }
@@ -347,6 +354,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.spcDataEntryList = element.spcDataEntryList || [];
                     element.spcDataEntryListConfig = this.getSpcDataEntryGridConfig(element);
                     element.spcDataEntryCanEdit = this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
+                }
+                if (element.elementType === 'number') {
+                    element.ngBlurEvent = this.numberToleranceValidation;
                 }
                 if (element.elementType === 'timeLapseEvent') {
                     this.getMinStepSn().then(minStepSn => {
@@ -517,9 +527,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             for (var n = 0; n < fillElements.length; n++) {
                 if (fillElements[n].id != 0) {
                     let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}">
+                    <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element, true)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
                     if (isNaN(fillElements[n].id)) {
                         html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true">
+                        <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element, true)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
                     }
                     let element = document.getElementById(fillElements[n].id);
@@ -866,7 +878,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     customeElementDataInstUpdated() {
-        if (this.domain.lockedBatchPk != this.domain.currentSelectedBatch.sfeBatchRecordsPk || this.domain.batchLockedByOther) {
+        const isNewBatchRecord = this.isNullOrEmpty(lodash.get(this, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
+        if (!isNewBatchRecord && (this.domain.lockedBatchPk != this.domain.currentSelectedBatch.sfeBatchRecordsPk || this.domain.batchLockedByOther)) {
             this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
                 if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
                     this.domain.customElementsUpdated = true;
@@ -1040,6 +1053,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 return;
             }
         }
+
+        if (this.editedCustomDataCalcId != null && this.editCustomDataRow[this.editedCustomDataCalcId]) {
+            let customCalcElement = this.customDataCaptureInstView.find(x => x.id == this.editedCustomDataCalcId);
+            this.saveCustomDataChanges(customCalcElement);
+            return;
+        }
+
+        failed = failed || !this.doBatchValidation();
         if (!failed) {
             this.validateAllRecordAssetNumberElementData(this.customDataCaptureInstView).done(() => {
                 this.saveCustomInstElementsData(dataToSave);
@@ -1356,6 +1377,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             }
                             case 'number': {
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                this.customDataCaptureInstView[j].drawRedBackGround = !this.numberFieldToleranceValidate(this.customDataCaptureInstView[j], this.customElementInstData);
                                 break;
                             }
                             case 'date':
@@ -1372,6 +1394,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                 if (dataFromDb[i].startTime) {
                                     this.loadAssociatedMaterialAllocationRecords(dataFromDb[i].elementId);
                                 }
+                                this.customDataCaptureInstView[j].drawRedBackGround = !this.timeControlledToleranceValidate(this.customDataCaptureInstView[j], this.customElementInstData);
                                 break;
                             }
                             case 'timeLapseEvent': {
@@ -1578,11 +1601,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.dataSource[element.bindValue] = "";
             }
         }
-        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
-                this.domain.customElementsUpdated = true;
-            }
-        });
+        this.customeElementDataInstUpdated();
     }
 
     stopStampEvent(element) {
@@ -1709,14 +1728,22 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         };
 
         gridConfig['onRowUpdated'] = (e) => {
-            self.lockBatchRecord(self.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-                if (self.domain.lockedBatchPk == self.domain.currentSelectedBatch.sfeBatchRecordsPk && !self.domain.batchLockedByOther) {
-                    let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
-                    self.editCustomDataRow[id] = true;
-                    self.editedCustomDataCalcId = id;
-                    self.evaluateFormula(id);
-                }
-            });
+            const isNewBatchRecord = self.isNullOrEmpty(lodash.get(self, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
+            if (!isNewBatchRecord && (self.domain.lockedBatchPk != self.domain.currentSelectedBatch.sfeBatchRecordsPk || self.domain.batchLockedByOther)) {
+                self.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                    if (self.domain.lockedBatchPk == self.domain.currentSelectedBatch.sfeBatchRecordsPk && !self.domain.batchLockedByOther) {
+                        let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+                        self.editCustomDataRow[id] = true;
+                        self.editedCustomDataCalcId = id;
+                        self.evaluateFormula(id);
+                    }
+                });
+            } else {
+                let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+                self.editCustomDataRow[id] = true;
+                self.editedCustomDataCalcId = id;
+                self.evaluateFormula(id);
+            }
         };
 
         // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -2049,23 +2076,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     saveCustomDataChanges(customCalcElement) {
-        let index = 0;
-        for (; index < this.customDataCalcGridData[customCalcElement.id].length ; index++) {
-            let row = this.customDataCalcGridData[customCalcElement.id][index];
-            if (row.measure && row.toleranceMin && row.toleranceMax) {
-                if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
-                    let message = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
-                    this.warningMessage = message.replace("%1%", customCalcElement.label);
-                    angular.element('#sfeInstWarningMess').modal('show');
-                    return;
-                }
-            }
-        }
-
         if (!this.doBatchValidation()) {
             return;
         }
-
         this.saveCustomDataToDb(customCalcElement);
     }
 
@@ -2372,7 +2385,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     getSpcDataEntryGridConfig(element) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.instructionService.getSpcDataEntryGridColumns(this.vari[0]);
+        gridConfig.columns = this.instructionService.getSpcDataEntryGridColumns(this.vari[0], element);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell'

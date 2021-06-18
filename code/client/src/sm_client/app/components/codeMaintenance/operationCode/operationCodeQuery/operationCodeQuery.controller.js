@@ -1,4 +1,4 @@
-// LINT_TAG 19ABB6A28DC471F0710DED7DAF5DB5D2F5D1C539807F2121437600B3348852D9
+// LINT_TAG 32521B9D0DFA053D13053F4FE361102B880173F0E29E451F8AF3B8D9E1ABC842
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -79,6 +79,7 @@ class OperationCodeQueryController extends OperationCodeController {
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
         this.allowProcessPreReleaseTcm = undefined;
+        this.allowGroupOpCompletion = undefined;
         this.reqSfeWitness = "";
         this.planNumber = undefined;
         this.commonOperation = undefined;
@@ -115,6 +116,7 @@ class OperationCodeQueryController extends OperationCodeController {
             "commonOperation":           this.commonOperation === true ? 'T' : (this.commonOperation === false ? 'F' : this.commonOperation),
             "cloneAssociatedSpecInst":   this.cloneAssociatedSpecInst === true ? 'T' : (this.cloneAssociatedSpecInst === false ? 'F' : this.cloneAssociatedSpecInst),
             "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm),
+            "allowGrpOpCompletion":      this.allowGroupOpCompletion === true ? 'T' : (this.allowGroupOpCompletion === false ? 'F' : this.allowGroupOpCompletion),
             "approvalGroup":             this.approvalGroup
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
@@ -128,6 +130,7 @@ class OperationCodeQueryController extends OperationCodeController {
                     this.domain.operationCodeGridData = [];
                 }
                 this.domain.firstLoad = true;
+                this.domain.gridSettings = null;
                 this.domain.currentSelectedOperationRecord = {};
                 this.domain.showCurrentOperationSelected = false;
                 if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
@@ -141,7 +144,9 @@ class OperationCodeQueryController extends OperationCodeController {
                 } else if (this.$stateParams.operationCode && this.domain.operationCodeGridData.length > 0) {
                     this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                     this.domain.currentRecordIndex = 0;
-                    this.$state.go("app.operationcode.operationcodedetails");
+                    setTimeout(() => {
+                        this.$state.go("app.operationcode.operationcodedetails");
+                    }, 0);
                 } else {
                     this.$state.go("app.operationcode.operationcodelist");
                 }

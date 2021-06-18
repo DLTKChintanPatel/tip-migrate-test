@@ -1,4 +1,4 @@
-// LINT_TAG 25E13901484120CFEC86EA394FA653CE2DB236A1CD915F44EDBAE780DE761058
+// LINT_TAG EDB1D20C7B6F69D19DBF415F70B9C01A9A704152F6CD2283792466A2B354423F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -22,6 +22,7 @@ import { getGridInstance } from '../grid/grid.controller';
 
 import { openRIInventoryMasterModal } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.controller';
 import { openRiSelectSIModal } from './receivingInspectionModals/riSelectSI/riSelectSI.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 import moment from 'moment';
 import _ from 'lodash';
 
@@ -134,52 +135,61 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     cancelChanges() {
-        this.domain.cancelChanges();
-        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-            this.unlockRecord(this.domain.currentSelectedRI.risn);
-        }
-        this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.cancelChanges();
+            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                this.unlockRecord(this.domain.currentSelectedRI.risn);
+            }
+            this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
+        });
     }
 
     saveChanges() {
-        let Promises = [];
-        let preventCancelChanges = false;
-        if (this.domain.isIdentificationTabEdited) {
-            let params = angular.copy(this.domain.modifiedRiIdentRec);
-            this.domain.suffixFocusId = '';
-            this.saveFunction = this.saveChanges;
-            params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-            params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-            params.calculatedShelfLifeExpirationDate = this.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
-            let promise = this.$q((resolve, reject) => {
-                this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
-                    if (data.message) {
-                        this.performNextStep = this.saveChanges;
-                        this.handleValidationErrors(data.message, true);
-                        preventCancelChanges = true;
-                        resolve([]);
-                    } else {
-                        this.saveCustomElementsData().then(() => {
-                            this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
-                            this.domain.recordIsEdited = false;
-                            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                                this.unlockRecord(this.domain.currentSelectedRI.risn);
-                            }
-                            this.domain.clearIdentificationTab();
-                            resolve([]);
-                        });
-                    }
-                });
-            });
-            Promises.push(promise);
+        let promise = this.$q.resolve([]);
+        if (!this.$state.current.name.includes('receivinginspectioncriteria')) {
+            promise = saveAttachmentBars(this.domain.allAttachmentBarSettings);
         }
-        Promise.all(Promises).then(results => {
-            if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
-                this.timeout(()=>{
-                    this.domain.cancelChanges();
-                }, 0);
+        promise.then(() => {
+            let Promises = [];
+            let preventCancelChanges = false;
+            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
+                let params = angular.copy(this.domain.modifiedRiIdentRec);
+                this.domain.suffixFocusId = '';
+                this.saveFunction = this.saveChanges;
+                params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+                params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+                params.calculatedShelfLifeExpirationDate = this.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+                let promise = this.$q((resolve, reject) => {
+                    this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+                        if (data.message) {
+                            this.performNextStep = this.saveChanges;
+                            this.handleValidationErrors(data.message, true);
+                            preventCancelChanges = true;
+                            resolve([]);
+                        } else {
+                            this.saveCustomElementsData().then(() => {
+                                this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                                this.domain.recordIsEdited = false;
+                                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                                }
+                                this.domain.clearIdentificationTab();
+                                this.domain.clearResultsTab();
+                                resolve([]);
+                            });
+                        }
+                    });
+                });
+                Promises.push(promise);
             }
-            this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+            Promise.all(Promises).then(results => {
+                if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
+                    this.timeout(()=>{
+                        this.domain.cancelChanges();
+                    }, 0);
+                }
+                this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+            });
         });
     }
 
@@ -430,7 +440,13 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                             let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
                             let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
                             let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
-                            if (qlotComplete >= qlotReq && lotsSkipped < skipLots) {
+                            let dateInspected = this.domain.skipMaster.lastInspection ? this.domain.skipMaster.lastInspection : null;
+                            let currentDate = new Date();
+                            let differenceInTime = dateInspected ? (currentDate.getTime() - new Date(dateInspected).getTime()) : 0;
+                            let differenceInDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
+                            let overrideDays = this.domain.skipMaster.overrideDays ? this.domain.skipMaster.overrideDays : 0;
+
+                            if (qlotComplete >= qlotReq && lotsSkipped < skipLots && (dateInspected == null || overrideDays == null || overrideDays == 0 || differenceInDays <= overrideDays)) {
                                 // show skip lot screen
                                 this.openSkipLotModal();
                             // } else if (qlotComplete < qlotReq) {
@@ -1558,6 +1574,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDateDetailed(currentDate);
+        return currentDate;
     }
 }
 

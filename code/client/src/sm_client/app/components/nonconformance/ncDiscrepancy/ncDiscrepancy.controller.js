@@ -1,4 +1,4 @@
-// LINT_TAG A64003C4782BFF18FEA2EBCFBFF8611C3C01F5307A608A17D77E2ABFDA82AABC
+// LINT_TAG 2D08678A715FBBA4A9743D71FBDE4B1C42D8CD87F050796EC138BF0A08F7D9E9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,6 +8,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ncDiscrepancyController extends NonconformanceController {
     constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
@@ -767,8 +768,19 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
-                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
+                "helpdoc_key":    "SPLIT_TO_NCNUMBER"
             },
+            {
+                "id":             "splitFromNcnumber",
+                "elementType":    "input",
+                "displayLabelID": "SPLIT_FROM_NC_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "dataSourceName": "ncLineItem",
+                "bindValue":      "splitFromNcnumber",
+                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
+            }
         ];
     }
 
@@ -980,6 +992,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     currentNumber = this.getNumberFromLetter(this.domain.currentSelectedLetter);
                 }
                 this.ncLineItem = this.getNCLine( currentNumber );
+                if (this.objectIsEmpty(this.ncLineItem)) {
+                    currentNumber = 0;
+                    this.ncLineItem = this.getNCLine(currentNumber);
+                }
             }
             this.checkModifyNcline();
             // this.formatDate();
@@ -2010,9 +2026,10 @@ class ncDiscrepancyController extends NonconformanceController {
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
         }
+        // else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
+        // }
         // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
         //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         // }
@@ -2170,7 +2187,7 @@ class ncDiscrepancyController extends NonconformanceController {
             super.navigateToPage( 'ncdisposition' );
         } else if ( this.ncRecord.ncStatus == 'WA' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy', {}, {reload: true});
-            super.navigateToPage( 'ncdiscrepancy', {}, true );
+            super.navigateToPage( 'ncapprovals', {}, true );
         } else if ( this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' ) {
             // this.$state.go('app.nonconformance.ncclosure');
             super.navigateToPage( 'ncclosure' );
@@ -2866,11 +2883,21 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
                 if ( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
-                } else {
+                } else if (this.ncLineItem) {
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.subAssyView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     validatePartNum () {
@@ -3439,19 +3466,21 @@ class ncDiscrepancyController extends NonconformanceController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.domain.isNcUpdating = false;
-            this.domain.isNcCreating = false;
-            this.domain.isNcCreateInit = false;
-            this.ncLineItem = this.ncData.nclines[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
-            if (this.ncRecord.ncsn) {
-                super.unlockNc(this.ncRecord.ncsn, true);
-                if (this.ncRecord) {
-                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.domain.isNcUpdating = false;
+                this.domain.isNcCreating = false;
+                this.domain.isNcCreateInit = false;
+                this.ncLineItem = this.ncData.nclines[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+                if (this.ncRecord.ncsn) {
+                    super.unlockNc(this.ncRecord.ncsn, true);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                 }
-            }
-            this.timeout(() => {
-                this.$state.go(this.goingToStateWithoutSaving, {});
-            }, 100);
+                this.timeout(() => {
+                    this.$state.go(this.goingToStateWithoutSaving, {});
+                }, 100);
+            });
         }
     }
 
@@ -3460,7 +3489,7 @@ class ncDiscrepancyController extends NonconformanceController {
         var doLogout = true;
         if ( this.ncRecord ) {
             switch ( eventType ) {
-                case "stateChange":
+                case "stateChange": {
                     if (event) {
                         //warn user if data is not saved
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
@@ -3475,7 +3504,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();
-                    if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
+                    let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
+                    if ((!super.getGoingToState().includes("app.nonconformance")
+                            || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
@@ -3488,6 +3520,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
+                }
                 case "tip:download":
                     if ( this.discrepancyAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc || this.investigationAttachSettings.viewingDoc ) {
                         this.discrepancyAttachSettings.viewingDoc = false;

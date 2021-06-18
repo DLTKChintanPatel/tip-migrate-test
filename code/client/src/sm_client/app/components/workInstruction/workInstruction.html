@@ -54,7 +54,7 @@
                     <div ng-if="vm.displayDetail" class="col-sm-12  has-feedback">
                         <label >{{vm.vari[0].PART_NUMBER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" ng-model="vm.domain.workInstructions.header.partNumber" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:2')"/>
+                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" ng-model="vm.domain.workInstructions.header.partNumber" ng-blur="vm.headerPartNumberChanged()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:2')"/>
                             <datalist id="partNumberMRUList">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>

@@ -1,4 +1,4 @@
-// LINT_TAG BFB7BAF95E8AF98DF72F4E6264B62F6AE4EC8E95F9EA9B3E24F7F294061A798D
+// LINT_TAG 7232236F76F99D16717D46E8DF7DFD46113B9589430A382F775D1CBF9CA0F033
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -119,8 +119,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         // } );
 
         $( '#minimumDecimalPrecision' ).on( 'input', function () {
-            var value = $( this ).val();
-            if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
+            let value = $( this ).val();
+            if (!isNaN(value) && ( value !== '' ) && ( value.indexOf( '.' ) === -1 )) {
                 $( this ).val( Math.max( Math.min( value, 6 ), 1 ) );
                 self.dataChanged();
             }
@@ -193,6 +193,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen () {

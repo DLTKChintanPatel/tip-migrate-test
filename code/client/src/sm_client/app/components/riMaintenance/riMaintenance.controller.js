@@ -1,4 +1,4 @@
-// LINT_TAG 43D79DC8A8C8776F12423EC9FF120B528C22489197408F20992217BB7E0437D2
+// LINT_TAG 27C6396D70586A8F35CBAB34F2AE47BCAC365E28BFA57A8AB1C39037E9986235
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -56,6 +56,8 @@ class RiMaintenanceController extends ComponentController {
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
+
+        this.domain.allAttachmentBarSettings = [];
 
         super.activate();
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 9593401FAA3AC95FC3F875E40C8988EB6238848095AD4B4280259DC7C1718D2B
+// LINT_TAG F05EDD8AEEDAAACA9ACE5CB61878FABAA827EDDA925026E2BA7E8EC295E4CBA
 'use strict';
 
 import $log from 'hlog';
@@ -63,6 +63,7 @@ class MDCategoryCodeController extends ComponentController {
     updateRecord(record, newStatus, deleteOrReactivate) {
         record.appliesToCa = record.appliesToCa != null ? (record.appliesToCa ? "T" : "F") : "F";
         record.appliesToApq = record.appliesToApq != null ? (record.appliesToApq ? "T" : "F") : "F";
+        record.appliesToFme = record.appliesToFme != null ? (record.appliesToFme ? "T" : "F") : "F";
         record.RStatus = newStatus;
         let params = {
             "gCategory":    angular.copy(record),
@@ -95,6 +96,7 @@ class MDCategoryCodeController extends ComponentController {
         } else {
             this.domain.mdCategoryCodeGridData.push(record);
             this.domain.createMapSource();
+            this.domain.isNew = false;
         }
         this.setRecord(record);
     }

@@ -1,10 +1,11 @@
-// LINT_TAG F505416CF2CC1D8A247384FA8B84AFFC511699078B92C9000058FAA9BF6A952E
+// LINT_TAG 5058AD8E55AE3C02DD120584578BD5100FCC5214AF4ABFBEA823738BA4A56A6B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ncClosureController extends NonconformanceController {
     constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
@@ -378,6 +379,7 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "ngBlurEventName":   "isPhysicalQtyPositive",
                 "helpdoc_key":       "PHYSICAL_QUANTITY"
             }
         ];
@@ -509,6 +511,14 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             this.scope.currentNumber = i;
             this.ncLineItem = this.getNCLine(i);
+            if ( this.ncType.frcCmpltClsPop == 'T' && this.ncLineItem.popupComplete == 'F') {
+                this.warningMessage = this.getVariMessage("POPUP_IS_INCOMPLETE");
+                angular.element( '#warningMessNcClose' ).modal( 'show' );
+                setTimeout(function() {
+                    self.ncscope.$apply();
+                });
+                return false;
+            }
             if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.ncData.nclinesCls[i].closeMtsn ) ) {
                 if ( this.ncType.mustEnterClosureComment == "P" ) {
                     this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
@@ -592,6 +602,12 @@ class ncClosureController extends NonconformanceController {
         } else {
             let self = this;
             this.updateMemosTextForLetter();
+            if (this.isPhysicalQtyGreaterThanNcQty()) {
+                let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.doFocus("physicalQty");
+                return;
+            }
             this.ncClosureService.saveNcClosure( params ).then( data => {
                 let dataaaaa = angular.copy(data);
                 $log.info( 'Received: ', dataaaaa );
@@ -614,6 +630,10 @@ class ncClosureController extends NonconformanceController {
                         self.updateWithNcRecord(self.ncData.ncRecord);
                         if (!self.processClick) {
                             self.checkFromState();
+                            let isAutoDisplayPopup67 = self.ncType ? (self.ncType.frcDsplyClsPop == 'T' && self.ncRecord.ncStatus == 'WCL' && self.ncType.typeClsPopup == 67) : false;
+                            if (isAutoDisplayPopup67 && self.ncLineItem.popupComplete == 'F') {
+                                self.openPopup67();
+                            }
                         }
                         self.updateViews(self).then(() => {
                             deferred.resolve([]);
@@ -628,12 +648,24 @@ class ncClosureController extends NonconformanceController {
         return deferred.promise;
     }
 
+    isPhysicalQtyGreaterThanNcQty() {
+        let physicalQty = 0;
+        for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
+        }
+        if (physicalQty > this.ncRecord.ncQtyNc) {
+            return true;
+        }
+        return false;
+    }
+
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
+        // else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
+        //     this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+        // }
         // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
         //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         // }
@@ -824,7 +856,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     clickLast () {
-        if(this.ncData && this.ncData.nclinesCls) {
+        if (this.ncData && this.ncData.nclinesCls) {
             this.setActiveRecord( this.ncData.nclinesCls.length - 1 );
         }
     }
@@ -1059,8 +1091,17 @@ class ncClosureController extends NonconformanceController {
                 }
                 // this.updateViews();
                 this.drawAsterisks();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     openTaskPlanning () {
@@ -1599,19 +1640,21 @@ class ncClosureController extends NonconformanceController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.domain.isNcUpdating = false;
-            this.domain.isNcCreating = false;
-            this.domain.isNcCreateInit = false;
-            this.ncLineItem = this.ncData.nclinesCls[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
-            if (this.ncRecord.ncsn) {
-                super.unlockNc(this.ncRecord.ncsn, true);
-                if (this.ncRecord) {
-                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.domain.isNcUpdating = false;
+                this.domain.isNcCreating = false;
+                this.domain.isNcCreateInit = false;
+                this.ncLineItem = this.ncData.nclinesCls[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+                if (this.ncRecord.ncsn) {
+                    super.unlockNc(this.ncRecord.ncsn, true);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                 }
-            }
-            this.timeout(() => {
-                this.$state.go(this.goingToStateWithoutSaving, {});
-            }, 100);
+                this.timeout(() => {
+                    this.$state.go(this.goingToStateWithoutSaving, {});
+                }, 100);
+            });
         }
     }
 
@@ -1620,7 +1663,7 @@ class ncClosureController extends NonconformanceController {
         var doLogout = true;
         if ( this.ncRecord ) {
             switch ( eventType ) {
-                case "stateChange":
+                case "stateChange": {
                     if (event) {
                         //warn user if data is not saved
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
@@ -1635,7 +1678,10 @@ class ncClosureController extends NonconformanceController {
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();
-                    if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
+                    let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
+                    if ((!super.getGoingToState().includes("app.nonconformance")
+                            || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
@@ -1648,6 +1694,7 @@ class ncClosureController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
+                }
                 case "tip:download":
                     if ( this.clsAttachSettings.viewingDoc || this.standardClosureAttachSettings.viewingDoc ) {
                         this.clsAttachSettings.viewingDoc = false;
@@ -1802,6 +1849,14 @@ class ncClosureController extends NonconformanceController {
                     this.showNextWarningMessage();
                 }
             }
+        }
+    }
+
+    isPhysicalQtyPositive() {
+        if (this.ncData.nclinesCls[this.scope.currentNumber].physicalQty < 0) {
+            let warningMessage = this.getVariMessage("ONLY_POSITIVE_VALUES_ARE_ALLOWED");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.doFocus("physicalQty");
         }
     }
 }

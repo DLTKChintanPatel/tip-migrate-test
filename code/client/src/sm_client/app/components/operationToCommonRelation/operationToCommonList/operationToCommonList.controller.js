@@ -1,4 +1,4 @@
-// LINT_TAG 666A8090A943F1BEA7903EB043BDFFAD2B977278576170B6BF274E7A61EC9B0A
+// LINT_TAG 4A44AD43EE1C04864543BF96961F2A4C9FBCAB2D70F4E1D921B95CAC56343538
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -137,17 +137,6 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.operationToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedOperationRecord, false );
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
-            }
-        }
     }
 }
 

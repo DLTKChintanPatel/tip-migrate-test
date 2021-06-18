@@ -1,5 +1,4 @@
-
-// LINT_TAG F54CFA77B692823174CB3D09A806865D67CCFB2D8A45DABCD027F083ADFE6947
+// LINT_TAG 1C6D644B99DB2E91C8F74405B25998D2C3DB2FE8F4DAF3422938D3B2B1E71FE8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -42,6 +41,32 @@ class DataService {
         this.activityCheckInterval = 20; //In minutes
         this.sessionTimeout = {};
         this.pollForLoggedInUsersTimeout = null;
+
+        this.directoryHandle = null;
+        this.savedFiles = [];
+        this.editedFiles = [];
+    }
+
+    deleteFilesFromDirectory () {
+        let savedFiles = this.savedFiles;
+        this.savedFiles = [];
+        this.editedFiles = [];
+        return Promise.all(savedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
+    }
+
+    deleteEditedFilesFromDirectory () {
+        let editedFiles = this.editedFiles;
+        this.savedFiles = this.savedFiles.filter(aFile => editedFiles.findIndex(otherFile => otherFile.filename == aFile.filename) == -1);
+        this.editedFiles = [];
+        return Promise.all(editedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
     }
 
     getUserActivityCheckInterval() {
@@ -1167,6 +1192,14 @@ class DataService {
             return this.doPut('deleteLoggedInUsers', params);
         }
     }
+
+    loginSuccess(loginId, businessUnit) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut('loginSuccess', params);
+    }
     // Start NonconformanceClosureController
 
     //Start NcDispositionManagerController
@@ -1607,14 +1640,18 @@ class DataService {
             "businessUnit": user.getUserData().businessUnit,
             "whereFrom":    whereFrom
         };
-        let key = JSON.stringify(params);
-        if (this.gridLayoutConfigCache[key]) {
-            d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
+        if (gridName) {
+            let key = JSON.stringify(params);
+            if (this.gridLayoutConfigCache[key]) {
+                d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
+            } else {
+                this.doPut('getGridConfigList', params, true).then(result => {
+                    this.gridLayoutConfigCache[key] = result.data.gridConfigs;
+                    d.resolve(angular.copy(result.data.gridConfigs));
+                });
+            }
         } else {
-            this.doPut('getGridConfigList', params, true).then(result => {
-                this.gridLayoutConfigCache[key] = result.data.gridConfigs;
-                d.resolve(angular.copy(result.data.gridConfigs));
-            });
+            d.resolve();
         }
         return d.promise();
     }
@@ -2477,8 +2514,16 @@ class DataService {
         return this.doPut('ca/getCaTypeApprGroupRelList', params);
     }
 
+    getRskTypeApprGroupRelList(params) {
+        return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
     updateSaveCaApprGroupRelRecord(params) {
         return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
+    }
+
+    updateSaveRskApprGroupRelRecord(params) {
+        return this.doPut('rsk/updateSaveRskApprGroupRelRecord', params);
     }
 
     deleteCaTypeApprGroupRelRecord(params) {
@@ -2531,6 +2576,10 @@ class DataService {
 
     deleteCaTypeFactoryCdRelRecord(params) {
         return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getRskTypeProcessCdRelList(params) {
+        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
     }
 
     getCaTypeProcessCdRelList(params) {
@@ -3373,6 +3422,14 @@ class DataService {
         }
     }
 
+    validateLoginId(params, hideLoadPanel) {
+        if (hideLoadPanel) {
+            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+        } else {
+            return this.doPut('nc/validateLoginId', params);
+        }
+    }
+
     getApprGroupsIds(params) {
         return this.doPut('ac/getApprGroupsIds', params);
     }
@@ -3504,6 +3561,15 @@ class DataService {
 
     saveUpdateNcPopup75DetailData(params) {
         return this.doPut('nc/saveUpdateNcPopup75DetailData', params);
+    }
+
+    // NC Popup 37
+    getNcPopup67Data(params) {
+        return this.doPut('nc/getNcPopup67Data', params);
+    }
+
+    updateNcCostPopupData(params) {
+        return this.doPut('nc/updateNcCostPopupData', params);
     }
 
     getPopupListData(params) {
@@ -4292,12 +4358,20 @@ class DataService {
         return this.doPut('apq/pwAdmin', params);
     }
 
+    getFmePwAdmin(params) {
+        return this.doPut('fme/pwAdmin', params);
+    }
+
     getSpcPwAdmin(params) {
         return this.doPut('spc/pwAdmin', params);
     }
 
     getSrPwAdmin(params) {
         return this.doPut('sm/pwAdmin', params);
+    }
+
+    getRskPwAdmin(params) {
+        return this.doPut('rsk/pwAdmin', params);
     }
 
     //////////// End of PwAdmins
@@ -4600,6 +4674,10 @@ class DataService {
 
     findSkillLevelList(params) {
         return this.doPut('find/getSkillLevel', params);
+    }
+
+    findSkillPersonnelList(params) {
+        return this.doPut('find/getSkillPersonnel', params);
     }
 
     findWarehouseList(params) {
@@ -5327,16 +5405,36 @@ class DataService {
         return this.doPut('cm/getOperationStatusList', params);
     }
 
-    validateIpTypeExist(params) {
-        return this.doPut('cm/validateIpTypeExist', params);
-    }
-
     getBinLocationList(params) {
         return this.doPut('cm/getBinLocationList', params);
     }
 
     saveUpdateBinLocation(params) {
         return this.doPut('cm/updateSaveBinLocation', params);
+    }
+
+    getDetectionControlList(params) {
+        return this.doPut('cm/getDetectionControlList', params);
+    }
+
+    saveUpdateDetectionControl(params) {
+        return this.doPut('cm/updateSaveDetectionControl', params);
+    }
+
+    getPreventionControlList(params) {
+        return this.doPut('cm/getPreventionControlList', params);
+    }
+
+    saveUpdatePreventionControl(params) {
+        return this.doPut('cm/updateSavePreventionControl', params);
+    }
+
+    getFailureModeList(params) {
+        return this.doPut('cm/getFailureModeList', params);
+    }
+
+    saveUpdateFailureMode(params) {
+        return this.doPut('cm/updateSaveFailureMode', params);
     }
 
     getCauseCodeList(params) {
@@ -9464,6 +9562,14 @@ class DataService {
         return this.doPut('saveOrUpdateAdvProductQualityModule', params);
     }
 
+    saveOrUpdateFailureModeEffectsModule(params) {
+        return this.doPut('saveOrUpdateFailureModeEffectsModule', params);
+    }
+
+    saveOrUpdateRiskManagementModule(params) {
+        return this.doPut('saveOrUpdateRiskManagementModule', params);
+    }
+
     getSecGrpToApqTypeRelList(params) {
         return this.doPut("securityGroup/apqTypeRel/list", params);
     }
@@ -9544,6 +9650,142 @@ class DataService {
         return this.doPut('apq/saveApqEscalationData', params);
     }
 
+    saveOrUpdateFmeType(params) {
+        return this.doPut('fme/saveOrUpdateFmeType', params);
+    }
+
+    getFmeTypeList(params) {
+        return this.doPut('fme/getFmeTypeList', params);
+    }
+
+    deleteFmeType(params) {
+        return this.doPut('fme/deleteFmeType', params);
+    }
+
+    getFmeTypeHistList(params) {
+        return this.doPut('fme/getFmeTypeHistList', params);
+    }
+
+    getFmeTypeApprGroupRelList(params) {
+        return this.doPut('fme/getFmeTypeApprGroupRelList', params);
+    }
+
+    getFmeTypesForReport(params) {
+        return this.doPut('fme/getFmeTypesForReport', params);
+    }
+
+    printFmeTrackingReport(params) {
+        return this.doPut("fme/getFmeTrackingReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    updateSaveFmeApprGroupRelRecord(params) {
+        return this.doPut('fme/updateSaveFmeApprGroupRelRecord', params);
+    }
+
+    deleteFmeTypeApprGroupRelRecord(params) {
+        return this.doPut('fme/deleteFmeTypeApprGroupRelRecord', params);
+    }
+
+    queryFmeList(params) {
+        return this.doPut('fme/queryFmeList', params);
+    }
+
+    getSavedCustomElementDataForFme(params) {
+        return this.doPut('fme/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForFme(params) {
+        return this.doPut('fme/dataCapture/saveData', params);
+    }
+
+    getSecGrpToFmeTypeRelList(params) {
+        return this.doPut("securityGroup/fmeTypeRel/list", params);
+    }
+
+    updateSecGrpToFmeTypeRel(params) {
+        return this.doPut("securityGroup/fmeTypeRel/update", params);
+    }
+
+    getFmeTypeReportTypeRelList(params) {
+        return this.doPut('fme/getFmeTypeReportTypeRelList', params);
+    }
+
+    updateSaveFmeReportTypeRelRecord(params) {
+        return this.doPut('fme/updateSaveFmeReportTypeRelRecord', params);
+    }
+
+    deleteFmeTypeReportTypeRelRecord(params) {
+        return this.doPut('fme/deleteFmeTypeReportTypeRelRecord', params);
+    }
+
+    getFmeTypeCaTypeRelList(params) {
+        return this.doPut('fme/getFmeTypeCaTypeRelList', params);
+    }
+
+    updateSaveFmeCaTypeRelRecord(params) {
+        return this.doPut('fme/updateSaveFmeCaTypeRelRecord', params);
+    }
+
+    deleteFmeTypeCaTypeRelRecord(params) {
+        return this.doPut('fme/deleteFmeTypeCaTypeRelRecord', params);
+    }
+
+    getFmeTypeTaskPlanTempRelList(params) {
+        return this.doPut('fme/getFmeTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveFmeTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('fme/updateSaveFmeTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteFmeTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('fme/deleteFmeTypeTaskPlanTempRelRecord', params);
+    }
+
+    getFmeData(params) {
+        return this.doPut('fme/getFmeData', params);
+    }
+
+    getFmeAuxiliaryData(params) {
+        return this.doPut('fme/getFmeAuxiliaryData', params);
+    }
+
+    getFmeVoidList(params) {
+        return this.doPut('fme/getFmeVoidData', params);
+    }
+
+    voidFme(params) {
+        return this.doPut('fme/voidFmeDocument', params);
+    }
+
+    deleteFme(params) {
+        return this.doPut('fme/delete', params);
+    }
+
+    getFmeProcessReportList(params) {
+        return this.doPut('fme/getFmeProcessReportList', params);
+    }
+
+    updateSaveFmeProcessReportRecord(params) {
+        return this.doPut('fme/updateSaveFmeProcessReportRecord', params);
+    }
+
+    deleteFmeProcessReportRecord(params) {
+        return this.doPut('fme/deleteFmeProcessReportRecord', params);
+    }
+
+    getFmeListForEscFme(params) {
+        return this.doPut('fme/getFmeListForEscFme', params);
+    }
+
+    getFmeTypeListforCurrentBu(params) {
+        return this.doPut('fme/getFmeTypeListForEscFme', params);
+    }
+
+    saveFmeEscalationData(params) {
+        return this.doPut('fme/saveFmeEscalationData', params);
+    }
+
     getGCategoryList(params) {
         return this.doPut("cm/getGCategoryList", params);
     }
@@ -9586,6 +9828,38 @@ class DataService {
 
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
+    }
+
+    saveOrUpdateFmeRecord(params) {
+        return this.doPut('fme/createOrUpdate', params);
+    }
+
+    getFmeTypesToCreate(params) {
+        return this.doPut('fme/getFmeTypesToCreate', params);
+    }
+
+    getFmeTypeHist(params) {
+        return this.doPut('fme/getFmeTypeHist', params);
+    }
+
+    getFmeSubscriptionList(params) {
+        return this.doPut('subscription/getFmeSubscriptionList', params);
+    }
+
+    updateSaveFmeSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveFmeSubscriptionRelation', params);
+    }
+
+    deleteFmeSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteFmeSubscriptionRelation', params);
+    }
+
+    getFmeTaskPlanList(params) {
+        return this.doPut('fme/getFmeTaskPlanList', params);
+    }
+
+    saveFmeTaskPlans(params) {
+        return this.doPut('fme/saveFmeTaskPlans', params);
     }
 
     saveOrUpdateSrLetterDistribution(params) {
@@ -9638,6 +9912,50 @@ class DataService {
 
     reassignApqRecord(params) {
         return this.doPut('apq/reassignApqRecord', params);
+    }
+
+    getFmeApprovalsList(params) {
+        return this.doPut('fme/getFmeApprovalsList', params);
+    }
+
+    createOrUpdateFmeApproval(params) {
+        return this.doPut('fme/createOrUpdateFmeApproval', params);
+    }
+
+    updateFmeApprovalCommentsAndAttach(params) {
+        return this.doPut('fme/updateFmeApprovalCommentsAndAttach', params);
+    }
+
+    saveFmeApprovalList(params) {
+        return this.doPut('fme/saveApprovalList', params);
+    }
+
+    processToNextFMEStatus(params) {
+        return this.doPut('fme/processToNextStatus', params);
+    }
+
+    reverseFmeRecord(params) {
+        return this.doPut('fme/reverseFmeRecord', params);
+    }
+
+    getFmeActionHistoryList(params) {
+        return this.doPut('fme/getFmeActionHistoryList', params);
+    }
+
+    getFmeProcessReportTypeList(params) {
+        return this.doPut('fme/getFmeProcessReportTypeList', params);
+    }
+
+    getFmeTypeToRptTypeRelList(params) {
+        return this.doPut('fme/getFmeTypeToRptTypeRelList', params);
+    }
+
+    downloadFmeProcessReport(params) {
+        return this.doPut("fme/fmeProcessReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    reassignFmeRecord(params) {
+        return this.doPut('fme/reassignFmeRecord', params);
     }
 
     saveLabelData(params) {
@@ -9736,6 +10054,55 @@ class DataService {
         return this.doPut('nc/checkSerialsForNcHoldStatus', params);
     }
 
+    getOperatorStatus(params) {
+        return this.doPut('SFEDashboard/getOperatorStatus', params);
+    }
+
+    getOperatorRecentActivity(params) {
+        return this.doPut('SFEDashboard/getOperatorRecentActivity', params);
+    }
+
+    getOperatorNcActivity(params) {
+        return this.doPut('SFEDashboard/getOperatorNcActivity', params);
+    }
+    getOperatorSkills(params) {
+        return this.doPut('SFEDashboard/getOperatorSkills', params);
+    }
+    getWorkAssignments(params) {
+        return this.doPut('SFEDashboard/getWorkAssignments', params);
+    }
+
+    saveSfeOperator(params) {
+        return this.doPut('SFEDashboard/saveSfeOperator', params);
+    }
+
+    // saveOrUpdateRiskManagementModule(params) {
+    //     return this.doPut('saveriskmanagementmoduledata', params);
+    // }
+
+    getSecGrpToRskTypeRelList(params) {
+        return this.doPut("securityGroup/rskTypeRel/list", params);
+    }
+    //Risk Management -> Rsk Type
+    getRskTypeCurrentList(params) {
+        return this.doPut('rsk/getRskTypeList', params);
+    }
+
+    saveOrUpdateRskType(params) {
+        return this.doPut('rsk/saveOrUpdateRskType', params);
+    }
+
+    getRskAuxiliaryData(params) {
+        return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+    getRskTypesForReport(params) {
+        return this.doPut('rsk/getRskTypesForReport', params);
+    }
+    getRskTypeListforCurrentBu(params) {
+        return this.doPut('rsk/getRskTypeListForEscRsk', params);
+    }
+
     lookupLotCode (params, hideLoadPanel = false) {
         return this.doPut('traceableConfiguration/lookupLotCode', params, hideLoadPanel);
     }
@@ -9822,6 +10189,58 @@ class DataService {
 
     updateWorkOrderHoldStep(params) {
         return this.doPut('wo/updateWorkOrderHoldStep', params);
+    }
+
+    downloadMenuItemAccessReport(params) {
+        return this.doPut('ac/getMenuItemAccessReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getSupplierProcessCapabilitiesForHist(params) {
+        return this.doPut('sm/supplierProcessCapability/history', params);
+    }
+
+    getSupplierAuditList(params) {
+        return this.doPut('sm/supplierHistory', params);
+    }
+
+    getPartStatusBySupplierRevision(params) {
+        return this.doPut('sm/getPartStatusBySupplierRevision', params);
+    }
+
+    getSupplierAddressBySupplierRevision(params) {
+        return this.doPut('sm/supplierAddress/history', params);
+    }
+
+    getSupplierReportSetupBySupplierRevision(params) {
+        return this.doPut('sm/supplierReportSetup/history', params);
+    }
+
+    getSupplierStatusHistBySupplierRevision(params) {
+        return this.doPut('sm/supplierStatus/history', params);
+    }
+
+    getCommodityStatusBySupplierRevision(params) {
+        return this.doPut('sm/getCommodityStatusBySupplierRevision', params);
+    }
+
+    getSupplierCurrentRatingBySupplierRevision(params) {
+        return this.doPut('sm/currentRating/history', params);
+    }
+
+    getDocumentsForSupplierRevision(params) {
+        return this.doPut('sm/getDocumentsForSupplierRevision', params);
+    }
+
+    getSupplierSurveyResultsBySupplierRevision(params) {
+        return this.doPut('sm/surveyResults/history', params);
+    }
+
+    getSubtiersForSupplierRevision(params) {
+        return this.doPut('sm/getSubtiersForSupplierRevision', params);
+    }
+
+    getPartCertificationBySupplierRevision(params) {
+        return this.doPut('sm/getPartCertificationBySupplierRevision', params);
     }
 
     static factory($q, $http, restService) {

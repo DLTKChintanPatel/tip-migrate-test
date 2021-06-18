@@ -1,4 +1,4 @@
-// LINT_TAG 8CE574485A016CD789527340867B384233C2610F57B5DAC35F3003C1AECE92CC
+// LINT_TAG C5C6E34FCB0FE8C6A367F1A8BF60D4BCF58BD3A34E9C3B8A9B8BE594CCD94A11
 
 'use strict';
 import $log from 'hlog';
@@ -9,6 +9,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class caDiscrepancyController extends CorrectiveActionController {
     constructor ( caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -297,6 +298,16 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.assignUILayoutDataSources( riskAssessmentView );
         this.assignUILayoutDataSources( adminDrawerView );
         this.assignUILayoutDataSources( popupView );
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.responseActionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.containmentActionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.riskAssessmentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     dataModified () {
@@ -1340,6 +1351,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
         this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         this.timeout(() => {
             this.loadMemoTextForLetter( this.caLineItem );
         }, 100);
@@ -1911,12 +1923,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
+            let caTypeBusinessUnit = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     caType,
                 "typeRev":      caTypeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": caTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -2071,7 +2084,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             "screenName":   this.name,
             "typeCode":     caType,
             "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.caType.businessUnit,
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
@@ -2087,53 +2100,40 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
-        let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "caType":         this.caData.caTypes.type,
-            "useCaToStdText": this.caData.caTypes.useCaToStdText
+
+        this.standardTextGridData = [];
+        let params1 = {
+            "standardText": {
+                "appliesToCaDiscrepancy": 'T',
+                "businessUnit":           this.userData.businessUnit,
+                "RStatus":                'A'
+            },
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
         };
-        this.caDiscrepancyService.getStandardText( params )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.standardTextGridData = data.standardTexts;
-                    let params1 = {
-                        "standardText": {
-                            "appliesToCaDiscrepancy": 'T',
-                            "businessUnit":           this.userData.businessUnit,
-                            "RStatus":                'A'
-                        },
-                        "businessUnit": this.userData.businessUnit,
-                        "rStatus":      'A'
-                    };
-                    this.caDiscrepancyService.getStandardTextList(params1).then(data1 => {
-                        if ( data1.message ) {
-                            this.$state.go( 'error', { "data": data1.message } );
-                        } else {
-                            for (let standardText of data1.standardTextList) {
-                                if (standardText.appliesToCaDiscrepancy == 'T') {
-                                    //Avoid duplicate insertions into the array
-                                    if (!this.standardTextGridData.some(e => (
-                                        e.messagenum === standardText.shortDesc &&
-                                            e.businessUnit === standardText.businessUnit))) {
-                                        this.standardTextGridData.push({
-                                            "moduleType":             "G",
-                                            "messagenum":             standardText.shortDesc,
-                                            "standMessMtsn":          standardText.standardTextMtsn,
-                                            "attachmentGrp":          standardText.attachmentGrp,
-                                            "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-                                            "businessUnit":           standardText.businessUnit
-                                        });
-                                    }
-                                }
-                            }
+        this.caDiscrepancyService.getStandardTextList(params1).then(data1 => {
+            if ( data1.message ) {
+                this.$state.go( 'error', { "data": data1.message } );
+            } else {
+                for (let standardText of data1.standardTextList) {
+                    if (standardText.appliesToCaDiscrepancy == 'T') {
+                        //Avoid duplicate insertions into the array
+                        if (!this.standardTextGridData.some(e => (
+                            e.messagenum === standardText.shortDesc &&
+                                    e.businessUnit === standardText.businessUnit))) {
+                            this.standardTextGridData.push({
+                                "moduleType":             "G",
+                                "messagenum":             standardText.shortDesc,
+                                "standMessMtsn":          standardText.standardTextMtsn,
+                                "attachmentGrp":          standardText.attachmentGrp,
+                                "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                "businessUnit":           standardText.businessUnit
+                            });
                         }
-                    });
-                    // this.domain.setCAList(this.caListGridData);
+                    }
                 }
-            } );
+            }
+        });
         angular.element( '#standardTextSelect' ).modal( 'show' );
     }
 
@@ -2284,12 +2284,14 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+                }
+            });
         }
     }
 

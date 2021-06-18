@@ -1,4 +1,4 @@
-// LINT_TAG 5DEC570BCB8F78ABF23936973D3D2E611D2AC120BFF0DF00E6C0867E32DA6AEE
+// LINT_TAG 59DDA7182127D21DCFB67186CFBC747CCE63B252B56EF53F86DA97B0CADD3DB
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -7,8 +7,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
-    constructor ( amSpecificCriteriaDetailService, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'amSpecificCriteriaDetail', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( amSpecificCriteriaDetailService, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'amSpecificCriteriaDetail', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -113,6 +113,11 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.instructionAttachSettings,
+            this.auditTextAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
@@ -258,6 +263,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
 
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {

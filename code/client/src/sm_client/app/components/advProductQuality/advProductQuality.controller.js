@@ -1,4 +1,4 @@
-// LINT_TAG 3EAEFDFF91AF38BB8C391896B922BC147D81CFC59A70666B2DB319B1046CACCF
+// LINT_TAG 4D25EF4CA440A585980A33BA86175424F05A846F99E32D1C03F5A31767475C8F
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -34,7 +34,8 @@ class AdvProductQualityController extends ComponentController {
         this.getApqAuxiliaryData();
         this.subscribeForRecordLockNotification();
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
-
+        this.apqTypeToApqProcessReportList = null;
+        this.apqProcessReportTypeList = null;
         let self = this;
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
@@ -349,55 +350,42 @@ class AdvProductQualityController extends ComponentController {
     }
 
     setApqTypeToApqProcessReportType() {
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        if (this.domain.apqProcessReportTypeList == null || this.domain.apqProcessReportTypeList.length < 1) {
-            this.advProductQualityService.getApqProcessReportTypeList(params).then(data => {
-                console.log(data);
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let tempApqProcessTypeList = [];
-                    if (data.apqProcessReportList) {
-                        tempApqProcessTypeList = data.apqProcessReportList.sort((a, b) => a.apqRptTypeOrder - b.apqRptTypeOrder);
+        this.getApqReportTypeByBU().then(()=> {
+            if (this.apqTypeToApqProcessReportList == null || this.apqTypeToApqProcessReportList.length < 1) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.advProductQualityService.getApqTypeToRptTypeRelList(params).then(data => {
+                    console.log(data);
+                    if (data.message) {
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.apqTypeToApqProcessReportList = data.apqTypeToApqProcessReportList;
+                        this.filterReportSetup();
                     }
-                    this.domain.apqProcessReportTypeList = tempApqProcessTypeList;
-                    if (this.domain.apqTypeToApqProcessReportList == null || this.domain.apqTypeToApqProcessReportList.length < 1) {
-                        this.advProductQualityService.getApqTypeToRptTypeRelList(params).then(data => {
-                            console.log(data);
-                            if (data.message) {
-                                let warningMessage = data.message;
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                this.domain.apqTypeToApqProcessReportList = data.apqTypeToApqProcessReportList;
-                                this.filterReportSetup();
-                            }
-                        });
-                    }
-                }
-            });
-        } else {
-            this.filterReportSetup();
-        }
+                });
+            } else {
+                this.filterReportSetup();
+            }
+        });
     }
 
     filterReportSetup() {
         let selectedApqType = [];
         if (this.processReport.reportOption == "selectedCurApq") {
-            selectedApqType.push(this.domain.apqData.apqType);
+            selectedApqType.push(this.domain.apqData.apqType.type);
         } else if (this.processReport.reportOption == "selectedApq") {
             selectedApqType = this.domain.allSelectedApqListRows.map(item => item.apqType);
         } else {
             selectedApqType = this.domain.originalApqGridData.map(item => item.apqType);
         }
 
-        let reportTypeRelList = this.domain.apqTypeToApqProcessReportList
+        let reportTypeRelList = this.apqTypeToApqProcessReportList
             .filter(item => selectedApqType.includes(item.apqType))
             .map(item => item.apqRptType);
 
-        this.reportTypeList = this.domain.apqProcessReportTypeList.map(item => item.apqRptType);
+        this.reportTypeList = this.apqProcessReportTypeList.map(item => item.apqRptType);
         if (reportTypeRelList != null && reportTypeRelList.length > 0) {
             this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
         }
@@ -413,7 +401,7 @@ class AdvProductQualityController extends ComponentController {
     }
 
     apqProcessReportTypeChanged() {
-        let processReportSetup = this.domain.apqProcessReportTypeList.find(item => item.apqRptType == this.processReport.reportType);
+        let processReportSetup = this.apqProcessReportTypeList.find(item => item.apqRptType == this.processReport.reportType);
         this.apqProcessReport = processReportSetup ? processReportSetup : {};
     }
 
@@ -551,7 +539,8 @@ class AdvProductQualityController extends ComponentController {
         let params = {
             "apqsn":                  this.domain.getApqRecord().apqsn,
             "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin
+            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin,
+            "userHasEditAccess":      this.domain.userHasEditAccess
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openApqSubscriptionPrompt(params);
@@ -1704,7 +1693,7 @@ class AdvProductQualityController extends ComponentController {
                 if (data.message) {
                     self.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    self.domain.headerInfo.taskPlanData = data.apqTaskPlanList ? data.apqTaskPlanList.sort((a,b) => (a.taskSequence > b.taskSequence) ? 1 : -1 ) : [];
+                    self.domain.headerInfo.taskPlanData = data.apqTaskPlanList ? data.apqTaskPlanList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1 ) : [];
                     self.domain.headerInfo.hasTaskPlan = self.domain.headerInfo.taskPlanData.length > 0;
                 }
             } );
@@ -1712,6 +1701,34 @@ class AdvProductQualityController extends ComponentController {
 
     openPresentationModal() {
         openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
+    }
+
+    getApqReportTypeByBU() {
+        var deferred = this.$q.defer();
+        if (this.apqProcessReportTypeList == null || this.apqProcessReportTypeList.length < 1) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.advProductQualityService.getApqProcessReportTypeList(params).then(data => {
+                console.log(data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    deferred.reject();
+                } else {
+                    let tempApqProcessTypeList = [];
+                    if (data.apqProcessReportList) {
+                        tempApqProcessTypeList = data.apqProcessReportList.sort((a, b) => a.apqRptTypeOrder - b.apqRptTypeOrder);
+                    }
+                    this.apqProcessReportTypeList = tempApqProcessTypeList;
+                    deferred.resolve();
+                }
+            });
+        } else {
+            deferred.resolve();
+        }
+
+        return deferred.promise;
     }
 }
 

@@ -1,0 +1,242 @@
+// LINT_TAG F1A90A13468B40F8B3BE376D8B434AFCF95833FF9223C31EB61A0B912880AF18
+'use strict';
+
+const AP = new WeakMap();
+
+class RskTypeDomain {
+    constructor () {
+        this.clear();
+        this.dataToConvert = [
+            "alwVdFromNew",
+            "alwVdFromWca",
+            "alwVdFromWa",
+            "alwVdFromWcl",
+            "alwVdFromCls",
+            "alwVdFromWfl",
+            "autoAssignAuthorWa",
+            "autoAssignAuthorWcl",
+            "restrictTaskCompletion",
+            "editTaskPlanDateComplete",
+            "activateParallelEmails",
+            "restrictCls",
+            "alwRvrsFromCls",
+            "rvrsCmntPrmpt",
+            "forceReverseComment",
+            "reasCmntPrmpt",
+            "forceReassignComment",
+            "resetEscIfReassign",
+            "limitReassignToAuthor",
+            "sendTaskEmailApproved",
+            "forceRskSummary",
+            "lockSupplierFld",
+            "lockPnFld",
+            "lockContractFld",
+            "lockProjectFld",
+            "lockPoFld",
+            "lockPlannerFld",
+            "lockProgramFld",
+            "lockCustomerNumber",
+            "lockPoLineFld",
+            "lockSiteCode",
+            "lockBuyerFld",
+            "useRskToStdText",
+            "allowRskInSrRpt",
+            "calcRespWWrkday",
+            "appliesToSr",
+            "lockPriorityFld",
+            "useRskToCc",
+            "useRskToCa",
+            "editOwnerWoReverse",
+            "frcDsplyRskPop",
+            "frcCmpltRskPop",
+            "rskShowRskDesc",
+            "rskShowCcDesc",
+            "frcDsplyDisPop",
+            "frcCmpltDisPop",
+            "frcDsplyFlwPop",
+            "frcDsplyIdnPop",
+            "frcCmpltIdnPop",
+            "printRskPopup",
+            "printDisPopup",
+            "printFlwPopup",
+            "printIdnPopup",
+            "alwIdentEdit",
+            "lockRskLotQty",
+            "lockRskQtyInsp",
+            "lockRskQtyNc",
+            "useRskToCategory",
+            "autoAssignAuthorWfl",
+            "factryCdValidate",
+            "locationValidate",
+            "fillCcWca",
+            "fillRskWca",
+            "activateTaskPlanningDis",
+            "mustCompleteAssignTo",
+            "fillCatNew",
+            "mustEnterRskDesc",
+            "wcaAssignmntCc",
+            "rskTypeClass",
+            "appliesToPs",
+            "fillPcNew",
+            "forceProcessDis",
+            "mustEnterPaDesc",
+            "wcValidate",
+            "lockWorkCntrFld",
+            "lockCategoryFld",
+            "lockProcessFld",
+            "validateFracasIdentifier",
+            "useDateResponseReceived",
+            "mustEnterDiscrepancyDesc",
+            "typeStyle",
+            "emergencyResponse",
+            "containment",
+            "effectiveness",
+            "allowPopupPrinting",
+            "mustEnterCauseDesc",
+            "mustEnterContainmentText",
+            "allowPortalViewWoCause",
+            "frcCmpltFlwPop",
+            "calcRespWWrkday",
+            "priorityRatingValidate",
+            "forceRskDateIdentified",
+            "requireRsknumber",
+            "useRskToProcess",
+            "useRskTypeToFactory",
+            "activateFirstPass",
+            "lockWorkSupervisorFld",
+            "workSupervisorValidate",
+            "ignorePredecessor",
+            "lockDateCreated",
+            "reqFollowupComment",
+            "reqFollowupCommentTask",
+            "promptDateExtendedComment",
+            "requireDateExtendedComment",
+            "useRskToDefectLocation",
+            "forceLotQty",
+            "forceInspectQty",
+            "forceNcQty",
+            "categoryValidate",
+            "processValidate",
+            "forceCostOfQuality",
+            "mslLevelValidate",
+            "plannerValidate",
+            "productGroupValidate",
+            "productSubGroupValidate",
+            "manPartNumValidate",
+            "siteCodeValidate",
+            "buyerValidate",
+            "supplierPartValidate",
+            "woValidate",
+            "drawingNumValidate",
+            "drawingRevValidate",
+            "enditemSnValidate",
+            "custRskNumberValidate",
+            "lotNumValidate",
+            "partCriticalityValidate",
+            "costValidate",
+            "quantityValidate",
+            "salesOrdNumValidate",
+            "salesOrdLineNumValidate",
+            "forceDateActionDue",
+            "defLocValidate",
+            "lockDefLocFld",
+            "activateHumanFactor",
+            "validateHumanFactorCategory",
+            "lockHumanFactorCategory",
+            "editSupplierWoReverse",
+            "lockLocationFld",
+            "editSummaryWoReverse",
+            "editPartWoReverse",
+            "editAssocDocsWoReverse",
+            "editWorkOrderWoReverse",
+            "editFactoryWoReverse",
+            "editWorkCenterWoReverse",
+            "editFracasWoReverse",
+            "editDateRespRecWoReverse",
+            "editDateRespDueWoReverse",
+            "editDateExtendedWoReverse",
+            "editRskPriorityWoReverse",
+            "editAssocPartsWoReverse",
+            "editCustDueDateWoReverse",
+            "editDateSubCustWoReverse",
+            "editProjContWoReverse",
+            "editPopupWoReverseId",
+            "editCatOnDiscrepTab",
+            "editProcessOnDiscrepTab",
+            "editDefLocOnDiscrepTab",
+            "editDiscDescOnDiscrepTab",
+            "editPopupWoReverseDisc",
+            "editCauseOnCauseTab",
+            "editCauseDescOnCauseTab",
+            "editRskOnCauseTab",
+            "editRskDescOnCauseTab",
+            "editPopupWoReverseWca",
+            "editFlwCommOnFlwTab",
+            "editDateActDueOnFlwTab",
+            "editDateEffOnFlwTab",
+            "editQtyEffOnFlwTab",
+            "editUnitEffOnFlwTab",
+            "editPopupWoReverseFlw",
+            "custDueDateValidate",
+            "dateSubmitToCustValidate",
+            "consolidateTaskPlan",
+            "disableTaskPlan",
+            "allowTypeEditTaskPlanReq",
+            "useProjectToProgram",
+            "useRiskAssessment",
+            "editLocationCodeWoReverse",
+            "enableApprovalRelation",
+            "mustEnterEffectivenessText",
+            "calcWflDueWithDefFlwDays",
+            "subtierSupplierValidate",
+            "statusForTaskEmail",
+            "editPrevDescOnCauseTab"
+        ];
+    }
+
+    clear() {
+        AP.set(this, {});
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.relationDataEdited = false;
+        this.saveDataDisable = true;
+        this.isScreenReadOnly = false;
+        this.savedIsScreenReadOnly = false;
+        this.isCommentsUpdated = false;
+        this.comments = "";
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = {};
+        this.rskTypeGridOriginalData = [];
+        this.rskTypeGridData = [];
+        this.rskTypeGridResults = [];
+        this.savedCurrentRecordIndex = 0;
+        this.savedCurrentSelectedRecord = {};
+        this.savedRskTypeGridOriginalData = [];
+        this.savedRskTypeGridData = [];
+        this.savedRskTypeGridResults = [];
+        this.showHistory = false;
+        this.mapSource = {};
+        this.timeOfDayWarn = false;
+    }
+
+    clearFlags() {
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.isCommentsUpdated = false;
+        this.comments = "";
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.rskTypeGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    static factory() {
+        return new RskTypeDomain();
+    }
+}
+
+export default RskTypeDomain;

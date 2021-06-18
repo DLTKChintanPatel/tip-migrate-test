@@ -3,6 +3,8 @@
     <script src="createjs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.min.js"></script>
     <script src="tesseract.min.js"></script>
+    <script src="https://www.marvinj.org/releases/marvinj-1.0.js"></script>
+    <script src='https://unpkg.com/panzoom@9.4.0/dist/panzoom.min.js'></script>
   </head>
   <link rel="stylesheet" href="style.css">
   <body>
@@ -12,9 +14,18 @@
         <button id="resetButton" onclick="reset()">Reset</button>
         <button id="saveButton" onclick="save()" style="visibility: hidden;">Save</button>
         <button id="restoreButton" onclick="restore()" style="visibility: hidden;">Restore</button>
+        <button id="autoScan" onclick="autoscan()">Auto Scan</button>
+        <button id="manualScan" onclick="manualScanToggle()">Manual Scan: Start</button>
     </div>
-    <div>
-        <canvas id="demoCanvas"></canvas>
+    <div class="fixed-footer-button">
+        <canvas id="cornerPan"></canvas>
+    </div>
+    <div style="overflow: hidden;">
+        <canvas class="pan" id="demoCanvas"  style="overflow: hidden;"></canvas>
+        <ul class="list" id="list">
+            <li id="mergeLabel" onclick="changeCombineMode()">Merge</li>
+            <li onclick="removeBaloon()">Delete</li>
+        </ul>
     </div>
     <br>
     <div>
@@ -24,7 +35,7 @@
     <div id="myModal" class="modal">
         <div class="modal-content">
           <span class="close">&times;</span>
-          <p><textarea id="modalText" style="font-family: verisurfgdt;" rows="3" columns="50"></textarea></p>
+          <p><textarea id="modalText" style="font-family: verisurfgdt; font-size: 20" rows="3" columns="100" style="width: 100%;"></textarea></p>
         </div>
     </div>
 
@@ -56,11 +67,38 @@
     
     
     <script>   
+        const zoomElement = document.querySelector(".pan");
+        var instance = panzoom(zoomElement, {
+            bounds: true,
+            boundsPadding: 0.1,
+            maxZoom: 1,
+            minZoom: 0.25,
+            initialX: 0,
+            initialY: 0,
+            initialZoom: 0.5,
+            zoomDoubleClickSpeed: 1,
+            zoomSpeed: 0.050,
+            beforeMouseDown: function(e) {
+                if (bubbleRightClicked) {
+                    bubbleRightClicked = false;
+                    listElement.style.display = "block";
+                    listElement.style.top = (e.layerY + 50) + "px";
+                    listElement.style.left = (e.layerX + 10) + "px";
+                }
+                let ignore = manualMode || combineMode || bubbleClicked;
+                bubbleClicked = false;
+                return ignore;
+                // return true;
+            }
+        });
 
         var update = true;
         var stage;
+        var panStage;
         var canvas = document.getElementById("demoCanvas");
-        var scale = 1;
+        // canvas.height = 800;
+        // canvas.width = 1300;
+        var scale = 2.5;
         var font = '17px "verisurfgdt"';
         var imgHeight;
         var imgWidth;
@@ -73,7 +111,34 @@
         var fileName = "";
         var currentBalloon = -1;
         var detectionParams = {};
+        var originalParams = {};
         var recDiv = document.getElementById("recDiv");
+        var autoScans = [];
+        var combineMode = false;
+        var bubblesToCombine = [];
+        var greyScaleParam = 100;
+        var whiteSpaceParam = 20;
+        var manualMode = false;  
+        var autoScanOngoing = false;    
+        var startX = 0;
+        var startY = 0;
+        var zoomScale = 1;    
+        var bubbleRightClicked = false;
+        var bubbleClicked = false;
+        var transform = {};
+        var cornerScale = .1;
+        var panRectangleCommand;
+
+        const listElement = document.getElementById("list");
+
+        listElement.addEventListener("contextmenu", (event) => {
+            event.stopPropagation();
+            event.preventDefault()
+        });
+
+        listElement.addEventListener("mousedown", (event) => {
+            bubbleClicked = true;
+        });
 
         const worker = Tesseract.createWorker({
             langPath: './langs',
@@ -82,27 +147,21 @@
         });
         (async () => {
             await worker.load();
-            await worker.loadLanguage('gdt_model_11');
-            await worker.initialize('gdt_model_11');
+            await worker.loadLanguage('gdt_model_12');
+            await worker.initialize('gdt_model_12');
         })();
 
         closeButtons.forEach(button => {
             button.onclick = function() {
-                if (Object.keys(detectionParams).length > 0) {
-                    detectModal.style.display = "none";
-                    removeRectangle(detectionParams.rectangle);
-                    detectionParams = {};
-                } else {
-                    modal.style.display = "none";
-                    var modalText = document.getElementById("modalText");
-                    if(modalText) {
-                        if (modalText.value != balloons[currentBalloon].value) {
-                            balloons[currentBalloon].rectText.text = modalText.value;
-                            balloons[currentBalloon].value = modalText.value;
-                        }
+                modal.style.display = "none";
+                var modalText = document.getElementById("modalText");
+                if(modalText) {
+                    if (modalText.value != balloons[currentBalloon].value) {
+                        balloons[currentBalloon].rectText.text = modalText.value;
+                        balloons[currentBalloon].value = modalText.value;
                     }
-                    stage.update();
-                } 
+                }
+                stage.update();
             }
         });
 
@@ -115,7 +174,7 @@
             diagram.src = originalCanvas.toDataURL('image/png');
             stageCanvas.height = originalCanvas.height;
             stageCanvas.width = originalCanvas.width;
-                // diagram.src = fileName;
+            
             diagram.onload = function(){
                 stage = new createjs.Stage("demoCanvas");
                 var bitmap = new createjs.Bitmap(originalCanvas);
@@ -123,52 +182,77 @@
                 var selectBox, x, y, width, height, selectCommand;
                 var rectangle;
 
-                bitmap.on('mousedown',function(event){
-                    x = event.stageX;
-                    y = event.stageY;
-                    rectangle = new createjs.Shape();
-                    stage.addChild(rectangle);
-                    rectangle.graphics.beginStroke("black").setStrokeStyle(2);
-                    rectangle.alpha = .05;
-                    rectangle.graphics.beginFill('#EBBB39');
-                    selectCommand = rectangle.graphics.
-                        drawRect(x-1, y-1, 0+1, 0+1).command;
-                    stage.addChild(rectangle);
-                    stage.update();
-                });
+                const mousedownFunc = function(event){
+                    if(event.nativeEvent.button == 0) {
+                        if (listElement.style.display != "none") {
+                            listElement.style.display = "none";
+                        }
+                        x = event.stageX;
+                        y = event.stageY;
+                        if (manualMode) {
+                            rectangle = new createjs.Shape();
+                            stage.addChild(rectangle);
+                            rectangle.graphics.beginStroke("black").setStrokeStyle(2);
+                            rectangle.alpha = .05;
+                            rectangle.graphics.beginFill('#EBBB39');
+                            selectCommand = rectangle.graphics.
+                                drawRect(x-1, y-1, 0+1, 0+1).command;
+                            stage.addChild(rectangle);
+                            stage.update();
+                        } 
+                    }
+                }
 
-                bitmap.addEventListener('pressmove',function (event){
-                    //console.log(event);
+                bitmap.addEventListener('mousedown', mousedownFunc);
+
+                const pressMoveFunc = function (event){
                     width = event.stageX - x;
                     height = event.stageY - y;
-                    selectCommand.h = height;
-                    selectCommand.w  = width;
-                    stage.update();
-                });
-
-                bitmap.on('pressup',function(event){
-                    if (Math.abs(width) > 5 || Math.abs(height) > 5) {
-                        cropAndDetect(x, y, height, width, rectangle, selectCommand);
-                        width = 0;
-                        height = 0;
-                    } else {
-                        removeRectangle(rectangle);
+                    if (manualMode) {
+                        selectCommand.h = height;
+                        selectCommand.w  = width;
+                        stage.update();
                     }
+                }
+
+                bitmap.addEventListener('pressmove',pressMoveFunc);
+
+                stage.on('pressup',function(event){
+                    if (manualMode) {
+                        if (Math.abs(width) > 5 || Math.abs(height) > 5) {
+                            cropAndDetect(x, y, height, width, rectangle, selectCommand);
+                        } else {
+                            removeRectangle(rectangle);
+                        }
+                    } 
+                    width = 0;
+                    height = 0;
                 });
                 stage.update();
 
                 var instruction = document.getElementById("instruction");
-                instruction.innerHTML = "Select area by dragging the mouse." 
-                                         + " If the area contains any text it will be recognized and a balloon will be created." 
-                                         + " Press left click on the balloon to show info, right click to remove."; 
+                instruction.innerHTML = ""; 
 
-                if (balloons.length > 0) {
-                    putSavedBalloons();
-                }
+                // if (balloons.length > 0) {
+                //     putSavedBalloons(0, 0, 1);
+                // }
+
+                // autoscan();
             }
         }
 
         function cropAndDetect(x, y, height, width, rectangle, selectCommand) {
+            if (!x && autoScans.length > 0) {
+                let scan = autoScans.shift();
+                x = scan.x;
+                y = scan.y;
+                height = scan.height;
+                width = scan.width;
+            } else {
+                autoScanOngoing = false;
+                document.getElementById("autoScan").innerText = "Auto Scan";
+                return;
+            }
             let bufferCanvas = document.getElementById('cropped');
             let originalCanvas = document.getElementById('original');
             let bufferContext = bufferCanvas.getContext('2d');
@@ -177,8 +261,10 @@
             bufferContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
             x = width >= 0 ? x : x + width;
             y = height >= 0 ? y : y + height;
+            width = Math.abs(width);
+            height = Math.abs(height)
             bufferContext.drawImage(originalCanvas, x - 1 , y - 1, 
-                Math.abs(width) + 1, Math.abs(height) + 1, 0, 0, (Math.abs(width) + 1), (Math.abs(height) + 1));
+                width + 1, height + 1, 0, 0, (width+ 1), (height + 1));
             
             detectionParams = {
                 "x": x,
@@ -188,8 +274,10 @@
                 "rectangle": rectangle,
                 "selectCommand": selectCommand
             }   
+            
             recDiv.style.display = "none";
-            detectModal.style.display = "block";
+            // detectModal.style.display = "block";
+            detect();
         }
 
         function detect() {
@@ -202,41 +290,53 @@
             let bufferCanvas = document.getElementById('cropped');
             worker.recognize(bufferCanvas.toDataURL())
                     .then(({ data: { text } }) => {
-                        if (text) {
+                        if (text && text.length > 2) {
                             let recText = document.getElementById("recognizedText")
                             text = text.replaceAll("À", ":");
+                            text = replaceSymbolChar(text);
                             recText.value = text; 
                             setTimeout('', 5000);
                             recDiv.style.display = "block";
+                            postDetection(text);
                         } else {
-                            removeRectangle(detectionParams.rectangle);
+                            if (detectionParams.rectangle) {
+                                removeRectangle(detectionParams.rectangle);
+                            }
                             detectionParams = {};
+                            if (autoScans.length > 0) {
+                                cropAndDetect();
+                            }
                         }
                 })
                 .catch((error) => {
-                    alert("Not recognized: " + error );
-                    removeRectangle(detectionParams.rectangle);
+                    // alert("Not recognized: " + error );
+                    if (detectionParams.rectangle) {
+                        removeRectangle(detectionParams.rectangle);
+                    }
                     detectionParams = {};
+                    if (autoScans.length > 0) {
+                        cropAndDetect();
+                    }
                 })
         }
 
-        function postDetection() {
+        function postDetection(text) {
             detectModal.style.display = "none";
-            let text = document.getElementById("recognizedText").value;
+            // let text = document.getElementById("recognizedText").value;
             let rectText = prepareText(text, detectionParams.x + detectionParams.width/2, 
                                 detectionParams.y + detectionParams.height/2, '#000000', 'bottom');
             let newRectangle = new createjs.Shape();
+            removeRectangle(detectionParams.rectangle);
             newRectangle.graphics.beginStroke("black").setStrokeStyle(2);
-            newRectangle.alpha = .9;
+            newRectangle.alpha = .1;
             newRectangle.graphics.beginFill('#EBBB39');
             newRectangle.text = text;
-            detectionParams.selectCommand = newRectangle.graphics.
-            drawRect(detectionParams.x, detectionParams.y, detectionParams.width, detectionParams.height).command;
-            detectionParams.selectCommand.alpha = 1;
+            detectionParams.selectCommand = newRectangle.graphics.drawRect(detectionParams.x, detectionParams.y, detectionParams.width, detectionParams.height).command;
+            detectionParams.selectCommand.alpha = .1;
             let container = new createjs.Container();
             container.addChild(newRectangle, rectText);
-            // stage.addChild(container);
-            createBalloon(text, detectionParams.x - 15, detectionParams.y - 15, detectionParams.width, container, rectText);
+            stage.addChild(newRectangle);
+            createBalloon(text, detectionParams.x - 15, detectionParams.y - 15, newRectangle, rectText);
         }
 
         function removeRectangle(rectangle) {
@@ -244,7 +344,7 @@
             stage.update();
         }
 
-        function createBalloon(textVal, bx, by, w, rectangle, rectText) {
+        function createBalloon(textVal, bx, by, rectangle, rectText) {
             var circle = new createjs.Shape();
             circle.graphics.beginStroke("black").beginFill("#E50000").drawCircle(0, 0, 15);
             circle.aplha = .2;
@@ -266,22 +366,48 @@
                 'circle':   circle,
                 'text':     text,
                 'rectangle': rectangle,
-                'rectText': rectText
+                'rectText': rectText,
+                'detectionParams': detectionParams
                 });
             stage.addChild(container);
             stage.update();
+            detectionParams = {};
             let id = balloons.length - 1;
-            circle.on("mousedown", function (evt) {
+            container.on("mousedown", function (evt) {
+                bubbleClicked = true;
                 if(evt.nativeEvent.button == 0) {
-                    // alert("Balloon No: " + balloons[id].id + "\nValue: " + balloons[id].value);
-                    modal.style.display = "block";
-                    var modalText = document.getElementById("modalText");
-                    modalText.value = balloons[id].value; 
-                    currentBalloon = id;
-                } else {
-                    if (balloons.length > 0) {
-                        removeBaloon(id);
+                    if (combineMode) {
+                        let index = bubblesToCombine.findIndex(rec => rec == id);
+                        if (index == -1) {
+                            bubblesToCombine.push(id);
+                            circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
+                        } else {
+                            bubblesToCombine.splice(index, 1);
+                            circle.graphics.clear().beginStroke("black").beginFill("#E50000").drawCircle(0, 0, 15);
+                        }
+                        stage.update();
+                    } else {
+                        modal.style.display = "block";
+                        var modalText = document.getElementById("modalText");
+                        modalText.value = balloons[id].value; 
+                        currentBalloon = id;
                     }
+                } else {
+                    currentBalloon = id;
+                    bubbleRightClicked = true;
+                    // event.stopPropagation();
+                    // document.addEventListener("click", onClickOutside);
+                    // if (!instance.isPaused()) {
+                    //     transform = instance.getTransform();
+                    // }
+                    // const x = (evt.rawX + 20 - transform.x)*transform.scale;
+                    // const y = (evt.rawY + 80 - transform.y)*transform.scale;
+                    // listElement.style.top = y + "px";
+                    // listElement.style.left = x + "px";
+                    // listElement.style.display = "block";
+                    // if (balloons.length > 0) {
+                    //     removeBaloon(id);
+                    // }
                 }
             });
             rectangle.on("mousedown", function (evt) {
@@ -291,9 +417,23 @@
                 modalText.value = balloons[id].value; 
                 currentBalloon = id;
             });
+            if (autoScans.length > 0)  {
+                if (!autoScanOngoing) {
+                    autoScans = [];
+                } else {
+                    cropAndDetect(); 
+                }
+            } else if (autoScanOngoing) {
+                autoScanOngoing = false;
+                document.getElementById("autoScan").innerText = "Auto Scan";
+            }
         }
 
         function removeBaloon(id) {
+            listElement.style.display = "none";
+            if (!id) {
+                id = currentBalloon;
+            }
             let balloon = balloons[id];
             stage.removeChild(balloon.rectangle);
             stage.removeChild(balloon.container);
@@ -353,14 +493,22 @@
                 var pageNumber = 1;
                 pdf.getPage(pageNumber).then(function(page) {
                     console.log('Page loaded');
+                    scale = 3000/page.getViewport().viewBox[3];
+
+                    if (scale < 2) {
+                        greyScaleParam = 200;
+                        whiteSpaceParam = 35;
+                    } else {
+                        scale = 2.5;
+                    }
                     
                     var viewport = page.getViewport({scale: scale});
 
                     // Prepare canvas using PDF page dimensions
-                    var canvas = document.getElementById('original');
-                    var context = canvas.getContext('2d');
-                    canvas.height = viewport.height;
-                    canvas.width = viewport.width;
+                    var original = document.getElementById('original');
+                    var context = original.getContext('2d');
+                    original.height = viewport.height;
+                    original.width = viewport.width;
 
                     // Render PDF page into canvas context
                     var renderContext = {
@@ -368,12 +516,13 @@
                     viewport: viewport
                     };
                     var renderTask = page.render(renderContext);
-                    
-                
 
                     renderTask.promise.then(function () {
                         console.log('Page rendered');
                         //preparing easel canvus when pdf render complete
+                        
+                        initPanCanvas();
+
                         prepareEaselCanvas();
                     });
                 });
@@ -415,13 +564,22 @@
             }
         }
 
-        function putSavedBalloons() {
-            balloons.forEach(balloon => {
-                stage.addChild(balloon.rectangle);
-                stage.addChild(balloon.container);
-            });
-            stage.update();
-        }
+        // function putSavedBalloons(balloons, transX, transY, scaleFactor) {
+        //     for (let i = 0; i < balloons.length; i++) {
+        //         let balloon = balloons[i];
+        //         originalParams = balloon.originalParams;
+        //         detectionParams = {
+        //             "x": (balloon.originalParams.x - transX)*scaleFactor,
+        //             "y": (balloon.originalParams.y - transY)*scaleFactor,
+        //             "height": balloon.originalParams.height*scaleFactor,
+        //             "width": balloon.originalParams.width*scaleFactor,
+        //             "rectangle": null,
+        //             "selectCommand": null
+        //         } 
+        //         // removeBaloon(i);
+        //         postDetection(balloon.value);
+        //     }
+        // }
 
         function prepareText(textData, bx, by, color, baseline) {
             textHandler = function (text) {
@@ -437,26 +595,29 @@
             return text;
         }
     
-        function reset() {
+        function reset(onlyStage) {
             update = true;
             stage.clear();
+            panStage.clear();
             savedBlob = {};
             balloons = [];
             balloonCnt = 0;
             fileName = "";
             currentBalloon = -1;
-            let canvas = document.getElementById("demoCanvas");
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            canvas = document.getElementById("cropped");
-            const ctx2 = canvas.getContext('2d');
-            ctx2.clearRect(0, 0, canvas.width, canvas.height);
-            canvas = document.getElementById("original");
-            const ctx3 = canvas.getContext('2d');
-            ctx3.clearRect(0, 0, canvas.width, canvas.height);
-            document.getElementById("fileInput").value = "";
-            var instruction = document.getElementById("instruction");
-            instruction.innerHTML = "Choose a pdf file."; 
+            if (!onlyStage) {
+                let canvas = document.getElementById("demoCanvas");
+                const ctx1 = canvas.getContext('2d');
+                ctx1.clearRect(0, 0, canvas.width, canvas.height);
+                canvas = document.getElementById("cropped");
+                const ctx2 = canvas.getContext('2d');
+                ctx2.clearRect(0, 0, canvas.width, canvas.height);
+                canvas = document.getElementById("original");
+                const ctx3 = canvas.getContext('2d');
+                ctx3.clearRect(0, 0, canvas.width, canvas.height);
+                document.getElementById("fileInput").value = "";
+                var instruction = document.getElementById("instruction");
+                instruction.innerHTML = "Choose a pdf file."; 
+            }
         }
 
         function rotate(degrees) {
@@ -472,6 +633,257 @@
                 bufferContext.drawImage(image, -image.width / 2, -image.height / 2);
                 bufferContext.restore();
             }
+        }
+
+        var canvas1 = document.getElementById("demoCanvas"); 
+        var canvas2 = document.getElementById("canvas_2");
+        var imageRoad = new MarvinImage(); 
+
+        // Load Road image 
+        function autoscan() {
+            if (autoScanOngoing) {
+                autoScanOngoing = false;
+                document.getElementById("autoScan").innerText = "Auto Scan";
+            } else {
+                autoScanOngoing = true;
+                document.getElementById("autoScan").innerText = "Stop Scan";
+                let originalCanvas = document.getElementById('original');
+                // imageRoad.load("test_images/1676806_REV_C.jpg", imageRoadLoaded); 
+                imageRoad.load(originalCanvas.toDataURL('image/png'), imageRoadLoaded); 
+            }
+        }
+
+        // Find Text regions in the road image 
+        function imageRoadLoaded(){ 
+            var segments = Marvin.findTextRegions(imageRoad, whiteSpaceParam, 10, 40, greyScaleParam); 
+            // var segments = Marvin.findTextRegions(imageRoad, 35, 10, 40, 200); 
+            drawSegments(segments, imageRoad); 
+            imageRoad.draw(canvas1); 
+        } 
+
+        function drawSegments(segments, image){ 
+            let cnt = 0;
+            if(autoScans.length >0) {
+                return;
+            }
+            for(var i in segments){ 
+                var seg = segments[i];
+            // Skip segments that are too small
+                if(seg.height >= 12){ 
+                    let newSeg = {
+                        "x": seg.x1 - 3,
+                        "y": seg.y1 - 2,
+                        "height": seg.height + 5,
+                        "width": seg.width - 12,
+                        "rectangle": null,
+                        "selectCommand": null
+                    };
+                    let merged = false;
+                    for (let j in autoScans) {
+                        let existingSeg = autoScans[j];
+                        if (checkIfOverlap(existingSeg, newSeg) || checkIfOverlap(newSeg, existingSeg)) {
+                            let newx = Math.min(existingSeg.x, newSeg.x);
+                            let newy = Math.min(existingSeg.y, newSeg.y)
+                            existingSeg.width =  Math.max(existingSeg.x + existingSeg.width, newSeg.x + newSeg.width) - newx;
+                            existingSeg.height = Math.max(existingSeg.y + existingSeg.height, newSeg.y + newSeg.height) - newy;
+                            existingSeg.x = newx;
+                            existingSeg.y = newy;
+                            merged = true;
+                            break;
+                        }
+                    }
+                    if (!merged) {
+                        autoScans.push(newSeg);
+                    }
+                } 
+            }
+            cropAndDetect(); 
+        } 
+
+        function checkIfOverlap(seg1, seg2) {
+            return checkPointInside(seg1, seg2.x, seg2.y) || 
+                checkPointInside(seg1, seg2.x + seg2.width, seg2.y) ||
+                checkPointInside(seg1, seg2.x, seg2.y + seg2.height) || 
+                checkPointInside(seg1, seg2.x + seg2.width, seg2.y + seg2.height);
+        }
+
+        function checkPointInside(seg1, px, py) {
+            if (seg1.x <= px && seg1.x + seg1.width >= px && 
+                seg1.y <= py && seg1.y + seg1.height >= py) {
+                    return true;
+                }
+            return false;
+        }
+
+        function combineBubbles() {
+            bubblesToCombine.sort(function(a, b){return b-a}); 
+            let combinedText = "";
+            let combinedX = balloons[bubblesToCombine[0]].detectionParams.x;
+            let combinedY = balloons[bubblesToCombine[0]].detectionParams.y;
+            let combinedHeight = balloons[bubblesToCombine[0]].detectionParams.height;
+            let combinedWidth = balloons[bubblesToCombine[0]].detectionParams.width;
+            for (let i = 0; i < bubblesToCombine.length; i++) {
+                let balloon = balloons[bubblesToCombine[i]];
+                combinedText = balloon.value + combinedText;
+                if (balloon.detectionParams.x < combinedX) {
+                    if (balloon.detectionParams.x + balloon.detectionParams.width > combinedX + combinedWidth) {
+                        combinedX = balloon.detectionParams.x;
+                        combinedWidth = balloon.detectionParams.width;
+                    } else {
+                        combinedWidth = (combinedX - balloon.detectionParams.x) + combinedWidth;
+                        combinedX = balloon.detectionParams.x;
+                    }
+                } else {
+                    if (balloon.detectionParams.x + balloon.detectionParams.width > combinedX + combinedWidth) {
+                        combinedWidth = (balloon.detectionParams.x - combinedX) + balloon.detectionParams.width;
+                    }
+                }
+                if (balloon.detectionParams.y < combinedY) {
+                    if (balloon.detectionParams.y + balloon.detectionParams.height > combinedY + combinedHeight) {
+                        combinedY = balloon.detectionParams.y;
+                        combinedHeight = balloon.detectionParams.height;
+                    } else {
+                        combinedHeight = (combinedY - balloon.detectionParams.y) + combinedHeight;
+                        combinedY = balloon.detectionParams.y;
+                    }
+                } else {
+                    if (balloon.detectionParams.y + balloon.detectionParams.height > combinedY + combinedHeight) {
+                        combinedHeight = (balloon.detectionParams.y - combinedY) + balloon.detectionParams.height;
+                    }
+                }
+                removeBaloon(bubblesToCombine[i]);
+            }
+            detectionParams = {
+                "x": combinedX,
+                "y": combinedY,
+                "height": combinedHeight,
+                "width": combinedWidth,
+                "rectangle": null,
+                "selectCommand": null
+            }  
+            bubblesToCombine = [];
+            postDetection(combinedText)
+        }
+
+        function changeCombineMode() {
+            if (combineMode) {
+                combineMode = false;
+                let mergeLabel = document.getElementById("mergeLabel");
+                mergeLabel.innerText = "Merge" 
+                combineBubbles();
+            } else {
+                bubblesToCombine.push(currentBalloon);
+                balloons[currentBalloon].circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
+                stage.update();
+                combineMode = true;
+                let mergeLabel = document.getElementById("mergeLabel");
+                mergeLabel.innerText = "Merge all selected" 
+            }
+            listElement.style.display = "none";
+        }
+
+        function replaceSymbolChar(text) {
+            let gdt = ["~", "!", "#", "$", "%", ">", "<", "?", "]", ";", "\\", "^", "&", "*", "[", "_", "{", "}" ];
+            let subst = ["Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
+
+            for (let i = 0; i < gdt.length; i++) {
+                if (text.includes(subst[i])) {
+                    text = text.replaceAll(subst[i], gdt[i]);
+                }
+            }
+            return text;
+        }
+
+        function manualScanToggle() {
+            if (manualMode) {
+                manualMode = false;
+                document.getElementById("manualScan").innerText = "Manual Scan: Start";
+                // instance.resume(); 
+            } else {
+                manualMode = true;
+                document.getElementById("manualScan").innerText = "Manual Scan: End";
+                // instance.pause(); 
+            }
+        }
+
+        instance.on('transform', function(e) {
+            if (panRectangleCommand) {
+                let transform = e.getTransform();
+                panRectangleCommand.h = (screen.availHeight - 60) * cornerScale / transform.scale;
+                panRectangleCommand.w = screen.availWidth * cornerScale / transform.scale;
+                panRectangleCommand.x = (-transform.x) * cornerScale;
+                panRectangleCommand.y = (-transform.y) * cornerScale;
+                panStage.update();
+            }
+        });
+
+        // function drawRectOnPanCanvas() {
+        //     let transform = instance.getTransform();
+        //     panRectangleCommand = new createjs.Shape();
+        //     rectangle.graphics.beginStroke("black").setStrokeStyle(2);
+        //     rectangle.graphics.drawRect(0, 0, panCanvas.width, panCanvas.height);
+        //     panStage.addChild(rectangle);
+        //     panStage.update();
+        // }
+
+        function initPanCanvas() {
+            let panCanvas = document.getElementById('cornerPan');
+            let panContext = panCanvas.getContext('2d');
+            panCanvas.width = original.width*cornerScale;
+            panCanvas.height = original.height*cornerScale;
+
+            panStage = new createjs.Stage("cornerPan");
+            let image = new createjs.Bitmap(original);
+            image.scaleX = cornerScale;
+            image.scaleY = cornerScale;
+            panStage.addChild(image);
+            let rectangle = new createjs.Shape();
+            rectangle.graphics.beginStroke("black").setStrokeStyle(2);
+            rectangle.graphics.drawRect(0, 0, panCanvas.width, panCanvas.height);
+            panStage.addChild(rectangle);
+
+            let transform = instance.getTransform();
+            let panRectangle = new createjs.Shape();
+            panRectangle.graphics.beginStroke("#FF7E82").setStrokeStyle(2);
+            let rectHeight = (screen.availHeight - 60) * cornerScale / transform.scale;
+            let rectWidth = screen.availWidth * cornerScale / transform.scale;
+            panRectangle.alpha = .3;
+            panRectangle.graphics.beginFill('#FF7E82');
+            panRectangleCommand = panRectangle.graphics.drawRect(0, 0, rectWidth, rectHeight).command;
+            let x, y, startX, startY;
+
+            const mousedownFunc = function(event){
+                if(event.nativeEvent.button == 0) {
+                    if (listElement.style.display != "none") {
+                        listElement.style.display = "none";
+                    }
+                    x = event.stageX;
+                    y = event.stageY;
+                    startX = x;
+                    startY = y;  
+                }
+            }
+
+            panRectangle.addEventListener('mousedown', mousedownFunc);
+
+            const pressMoveFunc = function (event){
+                let width = (event.stageX - x) / cornerScale;
+                let height = (event.stageY - y) / cornerScale;
+                transform = instance.getTransform();
+                instance.smoothMoveTo(transform.x - width, transform.y - height);
+            }
+
+            // panRectangle.on('pressup',function(event){
+            //     let width = (event.stageX - startX) / cornerScale;
+            //     let height = (event.stageY - startY) / cornerScale;
+            //     transform = instance.getTransform();
+            //     instance.smoothMoveTo(transform.x - width, transform.y - height);
+            // });
+
+            panRectangle.addEventListener('pressmove',pressMoveFunc);
+            
+            panStage.addChild(panRectangle);
+            panStage.update();
         }
 
       </script>

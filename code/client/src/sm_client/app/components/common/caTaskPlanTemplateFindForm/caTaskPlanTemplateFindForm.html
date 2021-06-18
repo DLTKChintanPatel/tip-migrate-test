@@ -31,8 +31,8 @@
                         <div class="col-sm-4">
                             <label for="CaTaskPlanTemplate">{{vm.vari[0].TASK_PLAN_TEMPLATE}}</label>
                         </div>
-                        <div class="col-sm-2 input-group add-on">
-                            <input type="text" maxlength="3" class="form-control input-sm " list="caTaskPlanTemplateMRUList" ng-model="vm.findForm.templateName" capitalize="true" name="none" autocomplete="off"/>
+                        <div class="col-sm-5 input-group add-on">
+                            <input type="text" maxlength="30" class="form-control input-sm " list="caTaskPlanTemplateMRUList" ng-model="vm.findForm.templateName" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="caTaskPlanTemplateMRUList">
                                 <option ng-repeat="mruData in vm.caTaskPlanTemplateMRUValues" value="{{mruData}}"></option>
                             </datalist>

@@ -33,6 +33,10 @@
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openPopup67()"
+                            ng-class="{'required-button': vm.ncType.frcCmpltDisPop == 'T'}"
+                            ng-hide="vm.ncType.typeDisPopup != 67"
+                            ng-disabled="vm.isFromNcUIConfig || vm.ncRecord.ncStatus == 'VD'">{{vm.vari[0].POP_UP_DETAILS}}</button>
                         <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-disabled="!vm.isPrefillComment" ng-if="((!vm.isStatusViewOnly && vm.ncRecord.ncStatus =='WD') || (vm.domain.userHasEditAccess && vm.ncRecord.ncStatus =='WA') || (vm.domain.userHasEditAccess && vm.isMoveWcaToCls() && vm.ncRecord.ncStatus =='WCA')) && vm.ncPwAdmin.allowEarlyEditWclComments == 'T'">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                     </div>
                 </div>
@@ -750,6 +754,8 @@
         </div>
     </div>
 </div>
+
+<div ng-include="'./app/common/html/nc/ncCostPopup.html'"></div>
 
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.partNumber"></tippartnumberfindform>
 

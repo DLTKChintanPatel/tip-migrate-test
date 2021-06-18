@@ -1,4 +1,4 @@
-// LINT_TAG 20B8D2DF6BC0EB80DA21D8C5190D676D87C0B71B401E8B4ADCF2B6F97DFD9520
+// LINT_TAG C62E544CFEC20A7C77AEDADFB71134D883E8D99B3C763F404EAF2706553F8846
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -162,7 +162,11 @@ class WorkInstructionController extends ComponentController {
         } else if (this.$state.current.name.includes("app.workinstruction.workordersteprelation")) {
             this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
         } else if (this.$state.current.name.includes("app.workinstruction.workinstructionlist")) {
-            this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+            if (this.domain.workInstructions.queryType == "routing") {
+                this.$state.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
+            } else {
+                this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+            }
         }
     }
 
@@ -245,19 +249,20 @@ class WorkInstructionController extends ComponentController {
         this.clearSpecificInstructionDomain();
         let selectedRecord = this.domain.workInstructions.header;
         let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "operationCode":  selectedOpStep.operationCode,
-            "partNumber":     selectedRecord ? selectedRecord.partNumber : null,
-            "partRevision":   selectedRecord ? selectedRecord.partRevision : null,
-            "workOrder":      selectedRecord ? selectedRecord.workOrder : null,
-            "stepOrder":      selectedOpStep.stepOrder,
-            "stepOrderSub":   selectedOpStep.stepOrderSub,
-            "routeCode":      selectedRecord.routeCode,
-            "routeNumber":    selectedRecord.routingNumber,
-            'planNumber':     selectedOpStep ? selectedOpStep.planNumber : null,
-            'planRevision':   selectedOpStep ? selectedOpStep.planRevision : null,
-            'manageByRoute':  this.domain.workInstructions.queryType == 'routing' ? true : false,
-            'opcodeRevision': selectedOpStep.opcodeRevision
+            "businessUnit":     this.userData.businessUnit,
+            "operationCode":    selectedOpStep.operationCode,
+            "partNumber":       selectedRecord ? selectedRecord.partNumber : null,
+            "partRevision":     selectedRecord ? selectedRecord.partRevision : null,
+            "workOrder":        selectedRecord ? selectedRecord.workOrder : null,
+            "stepOrder":        selectedOpStep.stepOrder,
+            "stepOrderSub":     selectedOpStep.stepOrderSub,
+            "routeCode":        selectedRecord.routeCode,
+            "routeNumber":      selectedRecord.routingNumber,
+            'planNumber':       selectedOpStep ? selectedOpStep.planNumber : null,
+            'planRevision':     selectedOpStep ? selectedOpStep.planRevision : null,
+            'manageByRoute':    this.domain.workInstructions.queryType == 'routing' ? true : false,
+            'opcodeRevision':   selectedOpStep.opcodeRevision,
+            'goperationHistPk': selectedOpStep.goperationHistPk
 
         };
         this.dataService.getWorkInstructionList( params )
@@ -1057,6 +1062,20 @@ class WorkInstructionController extends ComponentController {
             (operationStep.stepOrder < holdStepOrder ||
                 (operationStep.stepOrder == holdStepOrder && operationStep.stepOrderSub < holdStepOrderSub)
             );
+    }
+
+    headerPartNumberChanged() {
+        let params = {
+            "partNumber":   this.domain.workInstructions.header.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.workInstructionService.getPartNumberList(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.gItemMasterList && data.gItemMasterList.length > 0) {
+                this.domain.workInstructions.header.partRevision = data.gItemMasterList[0].partRevision;
+            }
+        });
     }
 }
 

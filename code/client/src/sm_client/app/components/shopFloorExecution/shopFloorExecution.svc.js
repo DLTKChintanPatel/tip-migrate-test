@@ -1,4 +1,4 @@
-// LINT_TAG 37C891BF55C277A9CE68D6C9E093F65A44F762C6A420B4A9ABECE28B8B7AEAE0
+// LINT_TAG 8FC6F11E9BD4261E066AA4A9DA8D7FBC86D6E8180CF0D4015250CC2C486433D8
 'use strict';
 import $log from 'hlog';
 
@@ -446,10 +446,10 @@ class ShopFloorExecutionService {
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.llSerialNumber;
-                    if (self.isLlSerialNumberReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceBySerialNumber === 'T') {
+                    if (options.data.traceBySerialNumber === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
+                    } else if (self.isTraceabilityReadOnly(options.data)) {
+                        container.addClass('readonly');
                     }
                 },
             },
@@ -461,10 +461,10 @@ class ShopFloorExecutionService {
                 "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.lotCode;
-                    if (self.isLotCodeReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceByLotCode === 'T') {
+                    if (options.data.traceByLotCode === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
+                    } else if (self.isTraceabilityReadOnly(options.data)) {
+                        container.addClass('readonly');
                     }
                 },
             },
@@ -496,10 +496,10 @@ class ShopFloorExecutionService {
                 "caption":      lang.DATE_CODE,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.dateCode;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceByDateCode === 'T') {
+                    if (options.data.traceByDateCode === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
+                    } else if (self.isTraceabilityReadOnly(options.data)) {
+                        container.addClass('readonly');
                     }
                 }
             },
@@ -510,10 +510,10 @@ class ShopFloorExecutionService {
                 "caption":      lang.HEAT_CODE,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.heatCode;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceByHeatCode === 'T') {
+                    if (options.data.traceByHeatCode === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
+                    } else if (self.isTraceabilityReadOnly(options.data)) {
+                        container.addClass('readonly');
                     }
                 }
             },
@@ -524,10 +524,10 @@ class ShopFloorExecutionService {
                 "caption":      lang.TRACE_CODE,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.traceCode;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceByTraceCode === 'T') {
+                    if (options.data.traceByTraceCode === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
+                    } else if (self.isTraceabilityReadOnly(options.data)) {
+                        container.addClass('readonly');
                     }
                 }
             },
@@ -538,9 +538,7 @@ class ShopFloorExecutionService {
                 "caption":      lang.RECEIVER_NUMBER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.receiverNumber;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceByReceiverNumber === 'T') {
+                    if (options.data.traceByReceiverNumber === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
                     }
                 }
@@ -630,10 +628,10 @@ class ShopFloorExecutionService {
                 "caption":      lang.SHELF_LIFE_EXPIRATION,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.shelfLifeExpiration;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceByShelfLife === 'T') {
+                    if (options.data.traceByShelfLife === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
+                    } else if (self.isTraceabilityReadOnly(options.data)) {
+                        container.addClass('readonly');
                     }
                 }
             },
@@ -657,10 +655,10 @@ class ShopFloorExecutionService {
                 "caption":      lang.INVENTORY_ITEM_NUMBER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.inventoryItemNumber;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceByInventoryItemNumber === 'T') {
+                    if (options.data.traceByInventoryItemNumber === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
+                    } else if (self.isTraceabilityReadOnly(options.data)) {
+                        container.addClass('readonly');
                     }
                 }
             },
@@ -671,10 +669,10 @@ class ShopFloorExecutionService {
                 "caption":      lang.CONTAINER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.container;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    } else if (options.data.traceByInventoryItemNumber === 'T') {
+                    if (options.data.traceByInventoryItemNumber === 'T') {
                         container.addClass('tip-required-traceability-blue-background');
+                    } else if (self.isTraceabilityReadOnly(options.data)) {
+                        container.addClass('readonly');
                     }
                 }
             },

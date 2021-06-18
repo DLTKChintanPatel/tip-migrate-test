@@ -1,4 +1,4 @@
-// LINT_TAG 1C08215439D3754349DF45CAFF8CEF89381B6BC0119C0028B880EFC11C3F03DD
+// LINT_TAG B64FF7B94EFA77AC704A10E09EA8C947B788A549D2AE38182D998756BBAC1C10
 'use strict';
 
 class woOpStepRelService {
@@ -278,7 +278,14 @@ class woOpStepRelService {
                 "caption":      lang.ALTERNATE_GROUP,
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'goperationHistPk',
+                "caption":      lang.PRIMARY_KEY_PK,
+                "allowEditing": false,
+                "dataType":     'number'
+            },
         ];
         return columns;
     }

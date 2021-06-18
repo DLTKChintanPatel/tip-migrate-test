@@ -1,4 +1,4 @@
-// LINT_TAG D2CAE83B6B54253BC7DA3A4EA25C61B739E0D32279AE2457FB347F729DF3662E
+// LINT_TAG F632E6CBBA21AB0876D56417FA29C6B989CB6B74835A56469F39C057380DAA14
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -30,6 +30,11 @@ class TcManageIndentureController extends TraceableConfigurationController {
         // this.tcIndenturedGridContainer = "tcIndenturedGridContainer";
         this.tcIndenturedGridList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
         this.tcIndenturedNodeList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
+
+        this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
+        this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
+        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
+
         this.generateMap(this.tcIndenturedNodeList);
         this.treeListOptions = this.getTreeListGridConfig();
         this.nodeView = new NodeViewController();
@@ -58,6 +63,12 @@ class TcManageIndentureController extends TraceableConfigurationController {
             'nc': true,
             'ri': true,
         };
+
+        $scope.$on('OPERATION_CHANGED', function(event, arg) {
+            if (self.domain.isShopFloorTc) {
+                self.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
+            }
+        });
     }
 
     generateMap(nodeData) {
@@ -258,7 +269,11 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.chartWidth = "col-md-4";
     }
 
-    printTraceableConfigReport() {
+    printTraceableConfigReport(optionSelected) {
+        if(!optionSelected) {
+            angular.element('#travelerReportOptionModal').modal('show');
+            return;
+        }
         if (this.disablePrintButton()) {
             return;
         }
@@ -272,7 +287,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
             "generateIP":                  this.printEvaluateFields.ip,
             "generateNC":                  this.printEvaluateFields.nc,
             "generateRI":                  this.printEvaluateFields.ri,
-            "businessUnit":                this.userData.businessUnit
+            "businessUnit":                this.userData.businessUnit,
+            "includeBatchData":            this.includeBatchData,
+            "includeInstructions":         this.includeInstructions,
+            "includeTimeCharges":          this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false
         };
         this.dataService.traceableConfigurationPrintFunction(params)
             .then(result => {
@@ -299,6 +317,12 @@ class TcManageIndentureController extends TraceableConfigurationController {
         //     dllink.click();
         //     document.body.removeChild(dllink);
         // });
+    }
+
+    updateLocalStorage() {
+        window.localStorage.setItem('includeBatchData', this.includeBatchData);
+        window.localStorage.setItem('includeInstructions', this.includeInstructions);
+        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges);
     }
 
     disablePrintButton() {

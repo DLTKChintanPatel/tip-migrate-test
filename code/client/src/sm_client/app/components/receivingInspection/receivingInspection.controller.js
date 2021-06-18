@@ -1,4 +1,4 @@
-// LINT_TAG 27EFE72114EF25D5B0AEFA183385E90638C588DBE66DA83903B5605E62247A31
+// LINT_TAG 255F13A9E8AB621CCC7D70F778F75B28FD1F4F09FC883CCE5334F6DD587C1E79
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -22,6 +22,8 @@ class ReceivingInspectionController extends ComponentController {
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.timeout = $timeout;
         this.notificationService = notificationService;
+        this.domain.allAttachmentBarSettings = [];
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -181,6 +183,13 @@ class ReceivingInspectionController extends ComponentController {
                     this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    if (this.name == "receivingInspectionIdentification") {
+                        this.updateRIIdentification(this);
+                    } else if (this.name == "nonTraceableResultRI") {
+                        this.updateRINonTraceResult(this);
+                    } else if (this.name == "traceableResultRI") {
+                        this.updateRITraceResult(this);
+                    }
                 }
             }
         }
@@ -206,11 +215,11 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -257,6 +266,8 @@ class ReceivingInspectionController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.domain.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.domain.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -287,7 +298,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements ( ) {
+    loadCustomElements ( isFieldReadOnly = false ) {
         let params = {
             "moduleFk":     1,
             "moduleRev":    this.domain.riSetup.risetupSn,
@@ -310,7 +321,7 @@ class ReceivingInspectionController extends ComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i]);
+                            this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
                             this.RIDrawerView.push(data.elements[i]);
                         }
                     }
@@ -469,7 +480,7 @@ class ReceivingInspectionController extends ComponentController {
                 }
             }
             for ( let key in this.domain.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3')) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById[key]) {
                     let data = {};
                     data.elementId = key;
                     data.guiElementsFk = this.domain.lookUpUIElementById[key].guiElementsPk;
@@ -627,6 +638,26 @@ class ReceivingInspectionController extends ComponentController {
         } else {
             return null;
         }
+    }
+
+    notAllowedInitForSrcInspRec() {
+        if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
+            if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus == "W"
+                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    isReadOnlyInspectionRecord() {
+        if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
+            if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus != "W"
+                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
+                return true;
+            }
+        }
+        return false;
     }
 
     checkNavigationValidity() {

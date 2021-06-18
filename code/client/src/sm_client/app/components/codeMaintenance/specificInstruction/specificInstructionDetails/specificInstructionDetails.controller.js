@@ -1,4 +1,4 @@
-// LINT_TAG 560189C762637D5F850C51B32002D30759EE8DFF02976B7168F0770FE34259DC
+// LINT_TAG DEEBEEC80053091A5DA7FA4025742D1ACAC5BB3AECAA97A22D6A760275643683
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -295,6 +295,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.isCreatingNewSpecificInstruction = true;
         this.screenIsViewOnly = false;
         this.domain.isCopyHeaderDisable = true;
+        this.originalRStatus = 'A';
 
         if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
@@ -822,11 +823,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             this.specificInstructionRecord.goperationPk = this.currentInstOpPk;
                         }
                         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
+                        this.saveUpdateElementsRelation(elementSpecs);
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
                         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
                         //this.loadSpecificInstrucion();
-                        this.saveUpdateElementsRelation(elementSpecs);
                         this.checkForEditable();
                         this.domain.isSpecficInstructionAddToPlan = false;
                         this.domain.cancelDataModified();
@@ -1031,6 +1032,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     loadElements () {
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
+        this.customDataCaptureView = [];
         let params = {
             "moduleFk":   this.specificInstructionRecord.snSpecInstructionsPk,
             "moduleRev":  this.specificInstructionRecord.specInstRev,
@@ -1125,9 +1127,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
             fillElements = document.getElementsByClassName("customElement");
         } else {
-            let aduitTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
-            if (aduitTrialModalInstructionDiv) {
-                fillElements = aduitTrialModalInstructionDiv.getElementsByClassName("customElement");
+            let auditTrialModalInstructionDiv = document.getElementById("auditTrialDataSegment");
+            if (auditTrialModalInstructionDiv) {
+                fillElements = auditTrialModalInstructionDiv.getElementsByClassName("customElement");
             }
         }
         return fillElements;
@@ -1405,7 +1407,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
             if (this.getElementIdFromID(fillElements[n].id) != 0 && fillElements[n].id == elementToView.id) {
-                allowAdd = false;
+                let correspondingElemInCustomArray = this.customDataCaptureView.find(elem => elem.elementId == elementToView.id);
+                if (correspondingElemInCustomArray) {
+                    allowAdd = false;
+                } else {
+                    let htmlElem = document.getElementById(elementToView.id);
+                    htmlElem = angular.element(htmlElem);
+                    htmlElem.remove();
+                }
             }
         }
         if (allowAdd) {
@@ -1678,21 +1687,27 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         ];
         return columns;
     }
-    getDataSegments() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-        };
 
-        return this.dataService.findCustomElement(params).then(data =>{
-            let dataSegmentListGridData = [];
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#specificInstructionDetailsWarningModal').modal('show');
-            } else {
-                dataSegmentListGridData = data.data.customElements;
-            }
-            return dataSegmentListGridData;
-        });
+    getDataSegments(gUiElementsPkList) {
+        if (gUiElementsPkList && gUiElementsPkList.length > 0) {
+            let params = {
+                "businessUnit":        this.userData.businessUnit,
+                "customElementPkList": gUiElementsPkList
+            };
+
+            return this.dataService.getCustomElementsByPkList(params).then(data =>{
+                let dataSegmentListGridData = [];
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#specificInstructionDetailsWarningModal').modal('show');
+                } else {
+                    dataSegmentListGridData = data.data.elements;
+                }
+                return dataSegmentListGridData;
+            });
+        } else {
+            return Promise.resolve([]);
+        }
     }
 
     getOperationCodes() {
@@ -1736,7 +1751,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.timeLapseEventListData = [];
         this.operationCodes = [];
 
-        this.getDataSegments().then( data => {
+        let gUiElementsPkList = [];
+        if (timeLapseEvent.attributes && timeLapseEvent.attributes.length > 0) {
+            gUiElementsPkList = timeLapseEvent.attributes.map(element => element.elementsPk);
+        }
+
+        this.getDataSegments(gUiElementsPkList).then( data => {
             //find segments by matching element Id
             for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
                 let element = timeLapseEvent.attributes[i];
@@ -2205,17 +2225,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let toBeDeletedElem = this.customDataCaptureView.find(elem => elem.elementId === element.elementId);
-                    if (toBeDeletedElem) {
-                        this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(toBeDeletedElem), 1);
-                        let htmlElem = document.getElementById(toBeDeletedElem.id);
+                    let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
+                    toBeDeletedElems.forEach(elem => {
+                        this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
+                        let htmlElem = document.getElementById(elem.id);
                         htmlElem = angular.element(htmlElem);
                         htmlElem.remove();
-                    }
-                    let tempTimeLapseEvent = this.originalTimeLapseEvents.find(x => x.elementId === element.elementId);
-                    if ( tempTimeLapseEvent ) {
+                    });
+                    let tempTimeLapseEvents = this.originalTimeLapseEvents.filter(x => x.elementId === element.elementId);
+                    tempTimeLapseEvents.forEach(tempTimeLapseEvent => {
                         this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(tempTimeLapseEvent), 1 );
-                    }
+                    });
                     this.domain.dataModified();
                 }
             });

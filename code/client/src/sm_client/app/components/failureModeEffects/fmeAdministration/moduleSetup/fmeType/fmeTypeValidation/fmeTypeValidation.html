@@ -1,0 +1,60 @@
+<div class="container-fluid white-bk">
+    <div class="col-sm-12 col-md-12 col-lg-12">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-sm-6 col-md-6 col-lg-6">
+                    <div class="row form-group form-group-sm">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].VALIDATION}}">{{vm.vari[0].VALIDATION}}</legend>
+                            <div class="row equal-margin">
+                                <div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+                                    <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
+                                    <br>
+                                    <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                                    <br>
+                                    <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                                    <br>
+                                    <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                        <div class="row equal-margin  ">
+                            <div class="col-xs-4 col-md-4">
+                                <label>{{vm.vari[0].DETECTION_CONTROL}}</label>
+                            </div>
+                            <div class="col-xs-8 col-md-8">
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.detectionControlVal" ng-change="vm.domain.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                    ng-options="item.id as item.name for item in vm.validationTypes">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row equal-margin  ">
+                            <div class="col-xs-4 col-md-4">
+                                <label>{{vm.vari[0].FAILURE_MODE}}</label>
+                            </div>
+                            <div class="col-xs-8 col-md-8">
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.failureModeVal" ng-change="vm.domain.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                    ng-options="item.id as item.name for item in vm.validationTypes">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row equal-margin  ">
+                            <div class="col-xs-4 col-md-4">
+                                <label>{{vm.vari[0].PREVENTION_CONTROL}}</label>
+                            </div>
+                            <div class="col-xs-8 col-md-8">
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.preventionControlVal" ng-change="vm.domain.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                    ng-options="item.id as item.name for item in vm.validationTypes">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

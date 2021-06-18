@@ -1,4 +1,4 @@
-// LINT_TAG 7C22BE449B487374899288DB3E111E4CC939AAD77D41193577E446196DA509B4
+// LINT_TAG D89EB34FCFC782C07916529755CAA976C293C76B288913361461F3174525960C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -32,7 +32,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificInstructionList tip:logout" );
             self1.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
+            var doLogout = self1.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
@@ -347,7 +347,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         if (this.domain.showCurrentOperationSelected && !this.objectIsEmpty(this.domain.selectedStep)) {
             this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record =>
                 (record.operationCode == this.domain.selectedStep.operationCode || record.operationCode == null) &&
-                (record.stepOrder == this.domain.selectedStep.stepOrder && record.stepOrderSub == this.domain.selectedStep.stepOrderSub));
+                (record.stepOrder == this.domain.selectedStep.stepOrder && record.stepOrderSub == this.domain.selectedStep.stepOrderSub) && record.planNumber == this.domain.selectedStep.planNumber && record.planRevision == this.domain.selectedStep.planRevision);
 
             if (this.specificInstructionGridData.length == 0 && this.domain.selectedStep.commonOperation == 'T' && this.domain.selectedStep.cloneAssociatedSpecInst == 'F') {
                 this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record => (
@@ -383,35 +383,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
         });
     }
 
-    getSpectInstForPlanZero() {
-        if (this.isNullOrUndefined(this.specificInstructionGridData)) {
-            this.specificInstructionGridData = [];
-        }
-
-        let params = {
-            "operationCode": this.domain.selectedStep.operationCode,
-            "businessUnit":  this.userData.businessUnit,
-            "rStatus":       "A"
-        };
-
-        this.specificInstructionListService.getSpecificInstructionQueryResult(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.specificInstructionList && data.specificInstructionList.length > 0) {
-                    data.specificInstructionList.forEach(specInst => {
-                        if (specInst.planNumber == 0 && this.domain.snSetupObj && specInst.workOrder == this.domain.snSetupObj.substWorkOrder) {
-                            this.specificInstructionGridData.push(specInst);
-                        }
-                    });
-                }
-                if (this.domain.syncSpecificInstructionSelection) {
-                    this.selectSpecificInstBasedOnOperationStepGridRecord();
-                }
-            }
-        });
-    }
-
     deleteSpecificInstruction () {
         this.specificInstructionRecord = angular.copy( this.domain.currentSelectedSpecificInstructionRecord );
         this.specificInstructionRecord.RStatus = "I";
@@ -419,15 +390,12 @@ class SpecificInstructionListController extends SpecificInstructionController {
     }
 
     processToDeleteSpcificIns() {
-        let params = {};
-        params =  {
-            "isSpecificInstructionDetailUpdated":  true,
-            "isSpecificInstructionCommentUpdated": false,
-            "snSpecificInstruction":               this.specificInstructionRecord
+        let params = {
+            "specInstructions": this.specificInstructionRecord,
         };
-        this.specificInstructionListService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
+        this.dataService.deletespecificinstructiondata(params).then( data =>{
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element( "#specificInstructionWarningModal" ).modal( "show" );
             } else {
                 let rowIndex = this.specificInstructionGridData.findIndex(rec => {

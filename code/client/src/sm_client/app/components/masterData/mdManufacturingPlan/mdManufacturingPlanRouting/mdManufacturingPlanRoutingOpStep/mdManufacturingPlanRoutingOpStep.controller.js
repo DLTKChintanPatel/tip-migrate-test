@@ -1,4 +1,4 @@
-// LINT_TAG 67DC7285AD9AAB3A7BA2A0D76C989830AAB12E4E7300519EB23DB42E9F1E436B
+// LINT_TAG 6909B57A43737BF474C2106E44855E5DE56E78629BC09C8D0E56391712487AA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -30,6 +30,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.continueModel = [];
         this.isCommaneOperation = false;
         this.dataWithCommaneOperation = null;
+        this.alternateGrpPopulating = false;
 
         var self = this;
 
@@ -45,7 +46,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
                 let dataGrid = getGridInstance( self.gridListContainer );
-                dataGrid.selectRows(self.selectedStep, false );
+                if (dataGrid) {
+                    dataGrid.selectRows(self.selectedStep, false );
+                }
             } else {
                 self.opStepListGridData = [];
                 self.domain.routingData.operationSteps = self.opStepListGridData;
@@ -172,6 +175,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.recordEdited = true;
             this.opNewRecord = false;
             this.newRec = this.selectedStepIndex;
+            this.alternateGrpPopulating = false;
             // if (this.dataWithCommaneOperation != null && this.isCommaneOperation) {
             //     let warningMessage = this.vari[0].REMOVING_THE_OPERATION_COMMON_OPERATION_FLAG_WILL_CLONE_THE_OPERATION_CODE_AND_UPDATE_THE_ROUGING_TO_MAKE_THE_OPERATION_CODE_PLAN_SPECIFIC;
             //     warningMessage = warningMessage.replace("%1%", '(' + this.dataWithCommaneOperation.operationCode + ')');
@@ -216,6 +220,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.opRecordedEdited = false;
         this.domain.recordEdited = false;
         this.opNewRecord = false;
+        this.alternateGrpPopulating = false;
         this.clearCommonOperationCheck(this);
     }
 
@@ -355,6 +360,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.opRecordedEdited = false;
         this.domain.recordEdited = false;
         this.recordEdited = false;
+        this.alternateGrpPopulating = false;
         this.cancelRouting();
     }
 
@@ -523,7 +529,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     };
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.altOperation);
-                        if (options.data.alternateGrp) {
+                        if (options.data.alternateGrp && !self.alternateGrpPopulating) {
                             container.addClass('readonly');
                         } else {
                             container.removeClass('readonly');
@@ -614,7 +620,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 if (col.dataField === 'stepOrder') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.stepOrder);
-                        if (options.data.alternateGrp) {
+                        if (options.data.alternateGrp && !self.alternateGrpPopulating) {
                             container.addClass('readonly');
                         } else {
                             container.removeClass('readonly');
@@ -624,7 +630,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 if (col.dataField === 'stepOrderSub') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.stepOrderSub);
-                        if (options.data.alternateGrp) {
+                        if (options.data.alternateGrp && !self.alternateGrpPopulating) {
                             container.addClass('readonly');
                         } else {
                             container.removeClass('readonly');
@@ -703,7 +709,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         self.opRecordedEdited = true;
                     };
                 } else if ( e.dataField == 'altOperation' ) {
-                    e.editorOptions.readOnly = !!e.row.data.alternateGrp;
+                    e.editorOptions.readOnly = e.row.data.alternateGrp && !self.alternateGrpPopulating;
                     e.editorElement.addClass( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false)  {
@@ -753,7 +759,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         }
                     };
                 } else if (e.dataField == 'stepOrder') {
-                    e.editorOptions.readOnly = !!e.row.data.alternateGrp;
+                    e.editorOptions.readOnly = e.row.data.alternateGrp && !self.alternateGrpPopulating;
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -770,7 +776,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         self.opRecordedEdited = true;
                     };
                 } else if (e.dataField == 'stepOrderSub') {
-                    e.editorOptions.readOnly = !!e.row.data.alternateGrp;
+                    e.editorOptions.readOnly = e.row.data.alternateGrp && !self.alternateGrpPopulating;
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -788,6 +794,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     e.editorOptions.onValueChanged = (args) => this.onValueChangedForEditableCheckboxInStepGrid(e, args);
                 } else if ( e.dataField == 'alternateGrp' ) {
                     e.editorOptions.onValueChanged = (args) => {
+                        if (self.isNullOrEmptyString(args.previousValue)) {
+                            self.alternateGrpPopulating = true;
+                        }
                         if (self.opRecordedEdited == false) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
@@ -934,6 +943,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 this.gridKey.commonOperation = rows[0].commonOperation;
                 this.gridKey.planNumber = rows[0].planNumber;
                 this.gridKey.planRevision = rows[0].planRevision;
+                this.gridKey.goperationHistPk = rows[0].goperationHistPk;
                 this.opRecordedEdited = true;
                 this.domain.recordEdited = true;
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 5E5D0A424DE4A08857AC1FDE1C3845DBF2F48268FD26A2ADA2950BDC4B7C9D1E
+// LINT_TAG 41084E4CA2CFFDC9C8C6C35C7C972C07D851DB4D2F185F8C70E9C91823497260
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -22,6 +22,7 @@ class SmCommodityController extends SupplierMasterController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
+        this.gridCancelDisable = true;
         this.$scope = $scope;
         this.$compile = $compile;
         if (!this.domain.accessMap.tsCommCodeStatus7) {
@@ -95,11 +96,13 @@ class SmCommodityController extends SupplierMasterController {
         });
 
         $scope.$on('SR_RECORD_SAVE', function () {
+            self.gridCancelDisable = true;
             self.saveCommodityStatus();
             //self.processMassUpdate();
         });
 
         $scope.$on('SR_RECORD_CANCEL', function () {
+            self.gridCancelDisable = true;
             $log.info("cancel");
         });
 
@@ -437,8 +440,10 @@ class SmCommodityController extends SupplierMasterController {
     clickAdd() {
         $log.info('clickAdd');
         this.shadowGrid = this.smCommodityGridData;
-        this.gridInstance.addRow(this.smCommodityGridContainer);
+        let dataGrid = getGridInstance(this.smCommodityGridContainer);
+        dataGrid.addRow(this.smCommodityGridContainer);
         this.domain.dataEdited = true;
+        this.gridCancelDisable = false;
     }
 
     setDomainData(result) {
@@ -668,7 +673,10 @@ class SmCommodityController extends SupplierMasterController {
     }
 
     clickCancel() {
+        let dataGrid = getGridInstance(this.smCommodityGridContainer);
+        dataGrid.cancelEditData();
         this.smCommodityGridData = angular.copy(this.originalCommodityGridData);
+        this.gridCancelDisable = true;
     }
 
     drilldownRevisedBy(index) {

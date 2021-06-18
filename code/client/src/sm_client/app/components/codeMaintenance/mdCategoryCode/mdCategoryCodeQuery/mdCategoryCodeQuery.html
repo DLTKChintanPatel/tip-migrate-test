@@ -1,5 +1,5 @@
 <div class=" white-bk" style="padding:20px">
-    <div class="row">   
+    <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="pull-right flex-box">
                 <div class="active-box">
@@ -38,6 +38,12 @@
             <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="appliesToApqViewer" dx-check-box='{value: undefined}' ng-model="vm.domain.queryData.appliesToApq" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:4')"></div>&nbsp;
                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
+            </div>
+        </div>
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="appliesToFmeViewer" dx-check-box='{value: undefined}' ng-model="vm.domain.queryData.appliesToFme"></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_FAILURE_MODE_EFFECTS}}">{{vm.vari[0].APPLIES_TO_FME}}</label>
             </div>
         </div>
     </div>

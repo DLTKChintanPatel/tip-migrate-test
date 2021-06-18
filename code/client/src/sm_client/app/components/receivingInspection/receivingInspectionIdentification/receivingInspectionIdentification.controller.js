@@ -1,4 +1,4 @@
-// LINT_TAG F8974BFB977FBCC5DDE5C6F8934A9E821465D1A80AB4D59EC2290A413A00F339
+// LINT_TAG 68D9A3F34F49712D2AB411AC90EA483203DB658E001D0FB3ABAAF46EE0162CC
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -70,8 +70,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup;
-
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.isReadOnlyInspectionRecord();
         let self = this;
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
@@ -138,7 +137,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.initializeUILayout();
             }
         });
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.isReadOnlyInspectionRecord();
     }
 
     formatDate(riRecord) {
@@ -191,6 +190,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             if (this.isFromRiUIConfig) {
                 this.uiConfigSetup(); //Only for Ri Setup
             }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
 
@@ -311,7 +311,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             });
         }
         return this.$q((resolve, reject) => {
-            this.loadCustomElements().then(() => {
+            this.loadCustomElements(this.isFieldsReadOnly).then(() => {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
@@ -731,7 +731,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               15,
                 "bindValue":               "partCriticalityCode",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
@@ -751,7 +751,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isRequired":               this.domain.riSetup.poNumberValidate == 'V',
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['poNumber'],
                 "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":                255,
+                "maxlength":                20,
                 "bindValue":                "poNumber",
                 "ngChangeEventName":        "valueChanged",
                 "isLockIconVisible":        true,
@@ -1292,7 +1292,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               20,
                 "bindValue":               "partGroup",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
@@ -2200,6 +2200,13 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.isFieldsReadOnly = true;
         let combinedArrayOfAllSection = [ this.RIDrawerView, this.criticalView, this.revisionView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.revisionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 }
 

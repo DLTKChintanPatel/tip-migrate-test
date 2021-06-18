@@ -1,4 +1,4 @@
-// LINT_TAG A01CF0E47768F9E64894FA5E2302A75FA2D3A197695095E3DF5ED47BFF4A6F65
+// LINT_TAG B1CA5EABEB0FC35087E449601DC3BDE73537F748EE546B83A2035621F6CD9AEC
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class PurchasingDetailService {
         this.currentlyActive = true;
         this.multipleSelection = false;
         this.riPwAdmin = {};
+        this.allAttachmentBarSettings = [];
         this.getPwAdmin();
         this.getRiSetupData();
     }

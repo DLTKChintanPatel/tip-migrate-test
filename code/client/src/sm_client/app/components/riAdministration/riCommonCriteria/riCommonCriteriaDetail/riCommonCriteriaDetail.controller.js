@@ -1,4 +1,4 @@
-// LINT_TAG 9A2F044C982A072E207E5DD416849C99A90E10F202280E561C22E924AA49898A
+// LINT_TAG 991C7FAE429C990FFF636D8FA7941C6F87883868EDFE2F998CB4F406E078D5BC
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -195,6 +195,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings,
+            this.auditTextAttachSettings
+        ];
     }
 
     loadDataOnScreen () {

@@ -1,4 +1,4 @@
-// LINT_TAG 3EC06B3E31D608FE2C751AF29A3D6FE539862D7C11DA372B208AB6B885E184F4
+// LINT_TAG 744B58077EC92DE7BFE51ADDECE15F81172CED06C7C04DD571473F959EECDAE2
 'use strict';
 import $log from 'hlog';
 
@@ -56,7 +56,33 @@ class sfeInstructionsService {
         return this.dataService.getTimeLapseOperationData(params).then(result => result.data);
     }
 
-    getSpcDataEntryGridColumns(lang) {
+    getDataSegmentOverrideList(params) {
+        return this.dataService.getDataSegmentOverrideList(params).then(result => result.data);
+    }
+
+    getMaterialExpirViewOverrideGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'whoApproved',
+                "caption":   lang.LOGINID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateApproved',
+                "dataType":  'datetime',
+                "caption":   lang.DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'comments',
+                "caption":   lang.COMMENTS
+            },
+        ];
+        return columns;
+    }
+
+    getSpcDataEntryGridColumns(lang, element) {
         let columns = [
             {
                 "alignment":    'center',
@@ -72,7 +98,11 @@ class sfeInstructionsService {
                 "dataType":     'number',
                 "allowEditing": true,
                 "visible":      true,
-                "caption":      lang.VARIABLE
+                "caption":      lang.VARIABLE,
+                "cellTemplate": (container, options) => {
+                    container.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
+                    container[0].innerText = options.data.variable || "";
+                }
             },
             {
                 "alignment":    'center',
@@ -176,6 +206,18 @@ class sfeInstructionsService {
             }
         }
 
+        return "";
+    }
+
+    getSpcDataEntryCellClass(value, minValue, maxValue) {
+        if (value) {
+            if ((minValue === 0 || minValue) && (value < minValue)) {
+                return 'tip-red-background';
+            }
+            if ((maxValue === 0 || maxValue) && (value > maxValue)) {
+                return 'tip-red-background';
+            }
+        }
         return "";
     }
 

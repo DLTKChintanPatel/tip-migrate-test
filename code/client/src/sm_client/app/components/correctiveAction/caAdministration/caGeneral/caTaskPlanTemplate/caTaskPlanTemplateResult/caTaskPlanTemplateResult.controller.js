@@ -1,11 +1,12 @@
 
-// LINT_TAG 4771F0AD8A3AB7E3F20BE84EDEBC1222EB689F981B61FC9B8F1019CDD64C2EBF
+// LINT_TAG DE45EB7BBE28980E1C726742CA5158EC012E0D91A3134EE040C70B81096DEA7F
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
 import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 import { openCaCodeFindForm } from '../../../../../common/caCodeFindForm/caCodeFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachmentBar/attachmentBar';
 import {
     openPersonApprovalGroupModal
 } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -120,6 +121,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         };
 
         this.setupAttachBars(this.caCodeAttachSettings);
+        this.allAttachmentBarSettings = [ this.caCodeAttachSettings ];
 
         $scope.$on('tip:logout', () => {
             $log.info("caTaskPlanTemplateResult tip:logout");
@@ -404,28 +406,30 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     saveCaCodeData() {
-        let data = [];
-        let param = {
-            "caTaskPlanTemplateLowPk": this.selectedCaCode.caTaskPlanTemplateLowPk,
-            "correctCode":             this.selectedCaCode.correctCode ? this.selectedCaCode.correctCode.toUpperCase() : null,
-            "businessUnit":            this.selectedCaCode.businessUnit,
-            "correctLongDesc":         this.selectedCaCode.correctLongDesc ? this.selectedCaCode.correctLongDesc : null,
-            "assignTo":                this.selectedCaCode.assignTo ? this.selectedCaCode.assignTo : null,
-            "templateName":            this.domain.selectedTemplateName.templateName,
-            "templateLlsn":            this.selectedCaCode.templateLlsn ? this.selectedCaCode.templateLlsn : 0,
-            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
-            "taskSequence":            this.selectedCaCode.taskSequence || this.findNextSequenceNumber(),
-            "whoModified":             this.userData.loginId,
-            "dateModified":            this.getCurrentDate(),
-            "attachGrpTaskPlan":       this.selectedCaCode.attachGrpTaskPlan ? this.selectedCaCode.attachGrpTaskPlan : 0,
-            "memoText":                this.selectedCaCode.memoText ? this.selectedCaCode.memoText : null,
-            "textEdited":              this.selectedCaCode.textEdited ? true : false,
-            "codeEdited":              this.selectedCaCode.codeEdited ? true : false,
-        };
-        data.push(param);
-        if (!this.multiSelectCaCodeFindForm) {
-            this.saveCaCodeTemplateData(data);
-        }
+        saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            let data = [];
+            let param = {
+                "caTaskPlanTemplateLowPk": this.selectedCaCode.caTaskPlanTemplateLowPk,
+                "correctCode":             this.selectedCaCode.correctCode ? this.selectedCaCode.correctCode.toUpperCase() : null,
+                "businessUnit":            this.selectedCaCode.businessUnit,
+                "correctLongDesc":         this.selectedCaCode.correctLongDesc ? this.selectedCaCode.correctLongDesc : null,
+                "assignTo":                this.selectedCaCode.assignTo ? this.selectedCaCode.assignTo : null,
+                "templateName":            this.domain.selectedTemplateName.templateName,
+                "templateLlsn":            this.selectedCaCode.templateLlsn ? this.selectedCaCode.templateLlsn : 0,
+                "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
+                "taskSequence":            this.selectedCaCode.taskSequence || this.findNextSequenceNumber(),
+                "whoModified":             this.userData.loginId,
+                "dateModified":            this.getCurrentDate(),
+                "attachGrpTaskPlan":       this.selectedCaCode.attachGrpTaskPlan ? this.selectedCaCode.attachGrpTaskPlan : 0,
+                "memoText":                this.selectedCaCode.memoText ? this.selectedCaCode.memoText : null,
+                "textEdited":              this.selectedCaCode.textEdited ? true : false,
+                "codeEdited":              this.selectedCaCode.codeEdited ? true : false,
+            };
+            data.push(param);
+            if (!this.multiSelectCaCodeFindForm) {
+                this.saveCaCodeTemplateData(data);
+            }
+        });
     }
 
     rowCancelChanges() {
@@ -447,10 +451,12 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         //     this.templateCaCodeGridData[this.selectedCaCodeIndex] = this.selectedCaCodeCopy;
         //     this.getCaCodeNotesData(this.selectedCaCode);
         // }
-        this.templateCaCodeGridData = angular.copy(this.curruntGridDataCopy);
-        this.domain.taskPlanTemplateNameData = angular.copy(this.curruntGridDataCopy);
-        this.domain.caCodeDataEdited = false;
-        this.templateNameNewRecord = false;
+        cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            this.templateCaCodeGridData = angular.copy(this.curruntGridDataCopy);
+            this.domain.taskPlanTemplateNameData = angular.copy(this.curruntGridDataCopy);
+            this.domain.caCodeDataEdited = false;
+            this.templateNameNewRecord = false;
+        });
     }
 
     getListGridConfigs() {

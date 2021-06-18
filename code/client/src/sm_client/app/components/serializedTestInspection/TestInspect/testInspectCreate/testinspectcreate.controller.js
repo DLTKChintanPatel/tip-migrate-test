@@ -1,4 +1,4 @@
-// LINT_TAG E37E7AD7E41EDE0CC6B09E0285C02F64328E417BCCC74C464941964BF4F4B947
+// LINT_TAG DE3CE139C9E5969EE55F2D6512E7F6133ECB6E6043D34E7B6C0AE7FEC1712193
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -38,7 +38,6 @@ class TetsInspectionCreateController extends TestInspectController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.initProperties();
         this.initMiscObjects();
-        this.initAttachSettingsObjects();
         this.loadData();
         this.testAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
         if (this.testAccess.accessType === "V") {
@@ -46,6 +45,7 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
+        this.initAttachSettingsObjects();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "testInspectCreate tip:logout" );
@@ -124,7 +124,7 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     initAttachSettingsObjects() {
-        let attachSettings = this.testInspectService.getAttachSettings();
+        let attachSettings = this.testInspectService.getAttachSettings(this.inspectionViewOnly);
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
@@ -291,7 +291,8 @@ class TetsInspectionCreateController extends TestInspectController {
                 'snSetup':            this.dataObject.snSetup,
                 'businessUnit':       this.userData.businessUnit,
                 'operationCode':      this.dataObject.operationCode,
-                'masterBusinessUnit': this.userData.masterBusinessUnit
+                'masterBusinessUnit': this.userData.masterBusinessUnit,
+                'goperationHistPk':   this.dataObject.goperationHistPk
             };
             this.dataService.getDefectCodeListByOperation(params).then(data => {
                 if (data.data.message) {
@@ -449,6 +450,7 @@ class TetsInspectionCreateController extends TestInspectController {
             "skipSupplierValidation": this.skipSupplierValidation ? this.skipSupplierValidation : false,
             "planNumber":             this.workOrder ? this.workOrder.planNumber : 0,
             "planRevision":           this.workOrder ? this.workOrder.planRevision : 0,
+            "goperationHistPk":       null
         };
     }
 
@@ -786,6 +788,10 @@ class TetsInspectionCreateController extends TestInspectController {
         this.clearPartial();
         this.dataObject.loginId = this.userData.loginId;//set to current user
         this.dataObject.password = "";
+        this.dataObject.operationCode = null;
+        this.dataObject.stepOrderSub = null;
+        this.dataObject.stepOrder = null;
+        this.clearComponents();
     }
 
     clearComponents() {
@@ -2322,6 +2328,12 @@ class TetsInspectionCreateController extends TestInspectController {
             openNcWorkflowHoldStatusPrompt(this, params, deferred);
         }, 0);
         return deferred.promise;
+    }
+
+    ncWorkFlowHoldStatusPromptOkClicked() {
+        this.timeout(() => {
+            this.findFormLoaded.ncWorkflowHoldStatusPrompt = false;
+        }, 0);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F2218B305329C1DF2D871248B30E35CF693BD7ADDF164882C53F5F2DB7D762CF
+// LINT_TAG 932B1AF92526F96BC220F07265027F5F61B93FB1EEE5DBE66FA8717D94DACDE9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -234,6 +234,8 @@ class TcListController extends TraceableConfigurationController {
                 e.component.selectRows(self.domain.allSelectedListRows, false);
             }
 
+            self.domain.allSelectedListRows = e.component.getSelectedRowsData();
+
             if (self.mapSource) {
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -312,6 +314,8 @@ class TcListController extends TraceableConfigurationController {
                     "businessUnit": this.userData.businessUnit
                 };
                 this.tcListService.getTraceableConfigList(wparams).then(data => {
+                    this.domain.tcSelectedRow = null;
+                    this.domain.allSelectedListRows = [];
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -323,8 +327,6 @@ class TcListController extends TraceableConfigurationController {
                             "paginate": false
                         });
                     } else {
-                        this.domain.allSelectedListRows = [];
-                        this.domain.tcSelectedRow = null;
                         this.traceableConfigList = data.tcList;
                         this.domain.tcList = this.traceableConfigList;
                         this.mapSource = new DevExpress.data.DataSource({

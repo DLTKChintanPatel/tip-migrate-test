@@ -1,8 +1,8 @@
-// LINT_TAG 3E181D47F412E69B1FFF4CEA3542D770DB0473FB30194B5A2ADD6EAB5DB9AE5
+// LINT_TAG EC148583B9DDAA2F55109406607C642C730DA33E47B4EFAFC50C7176F9A29BDB
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import $log from 'hlog';
 
 class WorkInstructionListController extends WorkInstructionController {
@@ -16,14 +16,16 @@ class WorkInstructionListController extends WorkInstructionController {
         }
         this.clickTimer = null;
         this.routeListGridData = [];
-        this.routeListGridContainer = 'routeListGridContainer';
+        this.routeListGridContainer = this.enums.SFE_WORK_INST_ROUTE_GRID_CONTAINER;
+        this.routeListGridGenericName = this.enums.SFE_WORK_INST_ROUTE_GRID_GENERIC_NAME;
         this.routeListGridConfig = this.routeListGridConfig(this);
         if (this.domain.workInstructions.routingList) {
             this.routeListGridData = this.domain.workInstructions.routingList;
         }
 
         this.woListGridData = [];
-        this.woListGridContainer = 'woListGridContainer';
+        this.woListGridContainer = this.enums.SFE_WORK_INST_WO_GRID_CONTAINER;
+        this.woListGridGenericName = this.enums.SFE_WORK_INST_WO_GRID_GENERIC_NAME;
         this.woListGridConfig = this.woListGridConfig(this);
         if ( this.domain.workInstructions.workOrderList) {
             this.woListGridData = this.domain.workInstructions.workOrderList;
@@ -115,6 +117,10 @@ class WorkInstructionListController extends WorkInstructionController {
             // self.domain.workInstructions.selectedRouting = e.data;
             // self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.routeListGridContainer, self.routeListGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.routeListGridContainer, self.routeListGridGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
     }
 
@@ -183,6 +189,10 @@ class WorkInstructionListController extends WorkInstructionController {
                 }
                 this.lastRowCLickedId = e.rowIndex;
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.woListGridContainer, self.woListGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.woListGridContainer, self.woListGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

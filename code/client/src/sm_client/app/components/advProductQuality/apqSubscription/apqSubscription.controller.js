@@ -69,8 +69,8 @@ class ApqSubscriptionController extends ComponentController {
         gridConfig.height = '350';
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": selfScope.parentInfo.allowSubscribeOwnLogin === 'T' ||
-                                selfScope.parentInfo.allowSubscribeAllLogin === 'T'
+            "allowUpdating": ((selfScope.parentInfo.allowSubscribeOwnLogin === 'T' ||
+                                selfScope.parentInfo.allowSubscribeAllLogin === 'T' ) && selfScope.parentInfo.userHasEditAccess)
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -359,6 +359,7 @@ class ApqSubscriptionController extends ComponentController {
     }
 
     canCreateApqSubscription() {
+        if (!selfScope.parentInfo.userHasEditAccess) return false;
         if (!this.apqSubscriptionModified) {
             if (selfScope.parentInfo.allowSubscribeAllLogin != 'T') {
                 for (let row of this.apqSubscriptionGridData) {
@@ -373,6 +374,7 @@ class ApqSubscriptionController extends ComponentController {
     }
 
     canDeleteApqSubscription() {
+        if (!selfScope.parentInfo.userHasEditAccess) return false;
         if (!this.apqSubscriptionModified) {
             let dataGrid = getGridInstance(this.apqSubscriptionGridContainer);
             if (dataGrid) {

@@ -1,4 +1,4 @@
-// LINT_TAG FBE9681E9B5D05C2772F430672653FBE72DD7B1FC2C0F9FCB5DB020ECB899926
+// LINT_TAG F651671649726C14B63A40C400B1BC6832EA60500A5D774A95EDF546BD20B08F
 'use strict';
 import $log from 'hlog';
 
@@ -46,6 +46,7 @@ class NonconformanceDomain {
         this.dispositionNeedsToBeSaved = false;
         this.childNcNotSaved = false;
         this.findFormLoaded = {};
+        this.allAttachmentBarSettings = [];
     }
 
     dumpToLog () {
@@ -75,8 +76,8 @@ class NonconformanceDomain {
         this.ncTypeObject = null;
         this.failedLinkedRecMessage = "";
         this.hasCanumber = false;
-        this.dispositionNeedsToBeSaved = false;
         this.childNcNotSaved = false;
+        this.allAttachmentBarSettings = [];
         this.clearMemoText();
     }
 

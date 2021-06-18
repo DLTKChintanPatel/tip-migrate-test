@@ -1,7 +1,8 @@
-// LINT_TAG A73E1DC3276A8A908931163F4577E5EC1E98F502286CAC1F70BAD77B8C0189CA
+// LINT_TAG CA92CE97ED1C9FEF1024DB838DADBD3978C1226923D120D267F345E977F15E11
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class CaTypeController extends ComponentController {
     constructor(name, caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -14,6 +15,7 @@ class CaTypeController extends ComponentController {
         this.caTypeService = caTypeService;
         this.useHistory = null;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -106,6 +108,18 @@ class CaTypeController extends ComponentController {
         }
     }
 
+    allowNext() {
+        return this.allowNavigation() && this.domain.currentRecordIndex < ( this.domain.caTypeGridResults.length - 1 );
+    }
+
+    allowPrev() {
+        return this.allowNavigation() && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNavigation() {
+        return this.domain.caTypeGridResults && this.domain.caTypeGridResults.length > 1 && !this.domain.recordEdited && this.domain.saveDataDisable && !this.domain.relationDataEdited;
+    }
+
     createNewCaType() {
         this.domain.newRecord = true;
         this.domain.saveDataDisable = false;
@@ -172,31 +186,33 @@ class CaTypeController extends ComponentController {
             "useHistory":   this.useHistory
         };
         if (params.caTypeRecord.type && params.caTypeRecord.type != '') {
-            this.caTypeService.updateSaveCaTypeRecord(params).then(data => {
-                if (data.message == "DUPLICATE_CA_TYPE_USE_HISTORY") {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.useHistory = true;
-                            } else {
-                                this.useHistory = false;
-                            }
-                            this.saveChanges();
-                        });
-                } else if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.useHistory = null;
-                    this.domain.currentSelectedRecordOriginalData = data.caTypeRecord;
-                    this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
-                    this.domain.updateCaTypeGridData();
-                    this.domain.clearFlags();
-                    this.Scope.$broadcast("CA_TYPE_RECORD_CHANGED");
-                    this.Scope.$broadcast("SAVE_CONFIGURATION");
-                }
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.caTypeService.updateSaveCaTypeRecord(params).then(data => {
+                    if (data.message == "DUPLICATE_CA_TYPE_USE_HISTORY") {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.useHistory = true;
+                                } else {
+                                    this.useHistory = false;
+                                }
+                                this.saveChanges();
+                            });
+                    } else if (data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.useHistory = null;
+                        this.domain.currentSelectedRecordOriginalData = data.caTypeRecord;
+                        this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
+                        this.domain.updateCaTypeGridData();
+                        this.domain.clearFlags();
+                        this.Scope.$broadcast("CA_TYPE_RECORD_CHANGED");
+                        this.Scope.$broadcast("SAVE_CONFIGURATION");
+                    }
+                });
             });
         } else {
             this.messageDialogBoxService.show("Enter CA Type", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -204,9 +220,11 @@ class CaTypeController extends ComponentController {
     }
 
     cancelChanges() {
-        this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
-        this.domain.clearFlags();
-        this.Scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.currentSelectedRecord = angular.merge(this.domain.currentSelectedRecord, this.domain.currentSelectedRecordOriginalData);
+            this.domain.clearFlags();
+            this.Scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
+        });
     }
 
     getNewCAType() {
