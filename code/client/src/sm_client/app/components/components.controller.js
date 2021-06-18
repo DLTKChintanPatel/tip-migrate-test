@@ -1,4 +1,4 @@
-// LINT_TAG 9220ECFC6A053A07691D2727EE300E132536D8E3CBC4289CE3B2E8AE59D03F67
+// LINT_TAG A9319477BBCBAC75263E48E10B245CB73604666002BE882F16261D558D70C96C
 /**
  * Base controller class
  */
@@ -2597,6 +2597,65 @@ class ComponentController {
         if (focusId) {
             $('#' + focusId).focus();
         }
+    }
+
+    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore) {
+        if (!fieldsToIgnore) {
+            fieldsToIgnore = [];
+        }
+
+        let addon;
+        if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
+            addon = gridDataList[0].additionalFields;
+        }
+
+        if (!addon) {
+            return [];
+        }
+
+        let state = dataGrid.state();
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            gridColumns.push(column);
+        }
+
+        dataGrid.option("columns", gridColumns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        return gridColumns;
     }
 }
 

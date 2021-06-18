@@ -9566,6 +9566,10 @@ class DataService {
         return this.doPut('saveOrUpdateFailureModeEffectsModule', params);
     }
 
+    saveOrUpdateRiskManagementModule(params) {
+        return this.doPut('saveOrUpdateRiskManagementModule', params);
+    }
+
     getSecGrpToApqTypeRelList(params) {
         return this.doPut("securityGroup/apqTypeRel/list", params);
     }
@@ -10072,9 +10076,9 @@ class DataService {
         return this.doPut('SFEDashboard/saveSfeOperator', params);
     }
 
-    saveOrUpdateRiskManagementModule(params) {
-        return this.doPut('saveriskmanagementmoduledata', params);
-    }
+    // saveOrUpdateRiskManagementModule(params) {
+    //     return this.doPut('saveriskmanagementmoduledata', params);
+    // }
 
     getSecGrpToRskTypeRelList(params) {
         return this.doPut("securityGroup/rskTypeRel/list", params);
