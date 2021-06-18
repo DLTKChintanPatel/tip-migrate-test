@@ -1,4 +1,4 @@
-// LINT_TAG 498AD63A7319AE4C922BFC6A93CEEEB7CAFF1450000F236880CB1712E1CC9E0D
+// LINT_TAG 2AEA5CC4ED7A8D3CBBF6D6448513914E43E54ABC09151EBE98BBAB95AB53295B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -359,6 +359,7 @@ public class NclineDHist  extends DomainBase {
     public void setCustomerReportable(String customerReportable) {
         this.customerReportable = customerReportable;
     }
+
 }
 
 
