@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210617e'
+select @filename = 'm210618c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -100,7 +100,7 @@ Begin
       RSK_RECORD_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
       CONSTRAINT RSK_RECORD_HIST_PK PRIMARY KEY (RSK_RECORD_HIST_PK)
     );
-    CREATE UNIQUE INDEX RSK_RECORD_HIST001 ON dbo.RSK_RECORD_HIST (  RSKSN , BUSINESS_UNIT );
+    CREATE UNIQUE INDEX RSK_RECORD_HIST001 ON dbo.RSK_RECORD_HIST (  RSKSN , REVISION, BUSINESS_UNIT );
 	end;
 
 	-- ----------------------------------------------------------------------

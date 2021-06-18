@@ -413,7 +413,7 @@
 
     <database-object>
         <create>
-            CREATE UNIQUE INDEX RSK_RECORD_HIST001 ON RSK_RECORD_HIST ( RSKSN , BUSINESS_UNIT )
+            CREATE UNIQUE INDEX RSK_RECORD_HIST001 ON RSK_RECORD_HIST ( RSKSN , REVISION, BUSINESS_UNIT )
         </create>
         <drop></drop>
     </database-object>
