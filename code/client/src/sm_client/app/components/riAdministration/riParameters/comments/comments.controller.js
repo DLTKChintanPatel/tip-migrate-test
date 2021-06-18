@@ -1,4 +1,4 @@
-// LINT_TAG C6B2524C7D3F2A2D30E10C7329D068B18D8B3512AA423858CB9A240282ADB7AE
+// LINT_TAG 4F0E43DEE4233C6B8F02F4BD65BAA75338A5E2849F278C8883DDD0880573965A
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -16,6 +16,7 @@ class CommentsController extends RiParametersController {
         this.riParametersService = riParametersService;
         this.timeout = $timeout;
         this.suppressSave = false;
+        this.hasSavedAttachmentBars = false;
         let self = this;
 
         this.getAttachmentSettings();

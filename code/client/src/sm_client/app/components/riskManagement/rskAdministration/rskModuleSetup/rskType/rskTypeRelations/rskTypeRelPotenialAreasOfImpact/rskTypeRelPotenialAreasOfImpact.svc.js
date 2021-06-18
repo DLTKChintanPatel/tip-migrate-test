@@ -1,4 +1,4 @@
-// LINT_TAG 5EB3F55947B7755830D918F9096E9D7580C0419346B0BE7007468DE26DD16E85
+// LINT_TAG F47AE450F58559697E81F62375B1982AC95DC052A734B34E3465C66A45D952B8
 'use strict';
 
 class RskTypeRelPotenialAreasOfImpactService {
@@ -22,12 +22,12 @@ class RskTypeRelPotenialAreasOfImpactService {
         let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'potentialAreasOfImpact',
-                caption: lang.POTENTIAL_AREAS_OF_IMPACT
+                "alignment": 'center',
+                "dataField": 'potentialAreasOfImpact',
+                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT
             }
 
-        ]
+        ];
         return columns;
     }
 
@@ -36,5 +36,5 @@ class RskTypeRelPotenialAreasOfImpactService {
     }
 }
 
-RskTypeRelPotenialAreasOfImpactService.factory.$inject = ['dataService'];
+RskTypeRelPotenialAreasOfImpactService.factory.$inject = [ 'dataService' ];
 export default RskTypeRelPotenialAreasOfImpactService;

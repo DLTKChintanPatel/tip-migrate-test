@@ -1,4 +1,4 @@
-// LINT_TAG 4BBC9F7EB26181AA93CA671697477DC751D7BA7AA6FD8E19D18BAC8A3DA59E19
+// LINT_TAG 62599A0A92C870AA961A2E12FAFDE80148E5276AD4FD1B5055A210B61E80771D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import rskProcessReportTypeComponent from './rskProcessReportType.component';
 import rskProcessReportTypeService from './rskProcessReportType.svc';
-// import rskProcessReportTypeDomain from './rskProcessReportType.domain';
+import rskProcessReportTypeDomain from './rskProcessReportType.domain';
 import rskProcessReportTypeList from './rskProcessReportTypeList/rskProcessReportTypeList';
 import rskProcessReportTypeGeneral from './rskProcessReportTypeGeneral/rskProcessReportTypeGeneral';
 import rskProcessReportTypeIntroduction from './rskProcessReportTypeIntroduction/rskProcessReportTypeIntroduction';
@@ -37,7 +37,7 @@ let rskProcessReportType = angular.module('app.rskProcessReportType', [
             });
     })
     .directive('rskprocessreporttype', rskProcessReportTypeComponent)
-    .factory('rskProcessReportTypeService', rskProcessReportTypeService.factory);
-    // .factory('rskProcessReportTypeDomain', rskProcessReportTypeDomain.factory)
+    .factory('rskProcessReportTypeService', rskProcessReportTypeService.factory)
+    .factory('rskProcessReportTypeDomain', rskProcessReportTypeDomain.factory);
 
 export default rskProcessReportType;

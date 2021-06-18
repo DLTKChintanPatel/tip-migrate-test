@@ -1,10 +1,11 @@
+// LINT_TAG B10BCB1E9E6C7A065E5B319BE1619061B4EE32B6E3EB66CC764B76339782FB
 'use strict';
 import $log from 'hlog';
-import WorkCenterController from '../workCenter.controller'
+import WorkCenterController from '../workCenter.controller';
 
 class WorkCenterQueryController extends WorkCenterController {
     constructor(workCenterQueryService, dataService, $state, workcenterdomain, $stateParams, $q, $scope, $location, $timeout, workcenterservice) {
-        super(workCenterQueryService, dataService, $state, workcenterdomain, $stateParams, $q, $scope)
+        super(workCenterQueryService, dataService, $state, workcenterdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -25,6 +26,7 @@ class WorkCenterQueryController extends WorkCenterController {
     clearQuery(){
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData(){

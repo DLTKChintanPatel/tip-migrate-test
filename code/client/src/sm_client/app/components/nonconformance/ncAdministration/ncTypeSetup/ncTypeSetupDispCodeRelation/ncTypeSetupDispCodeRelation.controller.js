@@ -62,8 +62,11 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
-        this.getDispCodeList();
-        this.getNcTypeToDispCodeTypeListData();
+
+        this.getDispCodeList().then(() =>{
+            this.getNcTypeToDispCodeTypeListData();
+        });
+
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
@@ -429,6 +432,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
     }
 
     getDispCodeList() {
+        var deferred = this.$q.defer();
         if (this.domain.disCodeList && this.domain.disCodeList.length == 0) {
             let params = {
                 "disCode":      "",
@@ -442,8 +446,12 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
                 } else {
                     this.domain.disCodeList = data.data.dispositionCodeList;
                 }
+                deferred.resolve( [] );
             });
+        } else {
+            deferred.resolve( [] );
         }
+		return deferred.promise;
     }
 
     cleanup ( eventType, event ) {

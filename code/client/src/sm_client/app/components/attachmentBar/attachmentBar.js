@@ -1,4 +1,4 @@
-// LINT_TAG 4FBA1170B2818E439B82CFA7BCB24A3446EE34B4ACA1428DB15A3BF12266CA28
+// LINT_TAG 95AC9B6CF85E48F98624D88E1FC31E177C68B4EAD17C8D605657E03A52ECA892
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -62,66 +62,31 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         scope.hasAttachments = ( newValue.length > 0 );
     } );
 
-    thisScope.$watch(scope => {
-        if (scope && scope.settings) {
-            return scope.settings.uploadSavedFiles;
-        } else {
-            return false;
-        }
-    }, (newValue, oldValue, scope) => {
-        if (newValue && !oldValue) {
-            scope.settings.uploadSavedFiles = false;
-            $q.all(thisScope.editedFiles.map(aFile => thisScope.updateFile(aFile))).then(() => {
+    thisScope.doUploadSavedFiles = () => {
+        return $q((resolve, reject) => {
+            $q.all(thisScope.editedFiles.map(aFile => thisScope.updateFile(aFile))).then(updated => {
                 thisScope.savedFiles = [];
                 thisScope.editedFiles = [];
-                thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
+                if (updated.findIndex(updated => updated) != -1) {
+                    thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
+                }
                 this.getFiles(thisScope.settings);
-                if (scope.settings.uploadedSavedFiles) {
-                    $timeout(() => {
-                        scope.settings.uploadedSavedFiles();
-                    }, 0);
-                }
+                $timeout(() => {
+                    resolve([]);
+                }, 0);
             });
-        }
-    });
+        });
+    };
 
-    thisScope.$watch(scope => {
-        if (scope && scope.settings) {
-            return scope.settings.deleteEditedFilesFromDirectory;
-        } else {
-            return false;
-        }
-    }, (newValue, oldValue, scope) => {
-        if (newValue && !oldValue) {
-            scope.settings.deleteEditedFilesFromDirectory = false;
-            thisScope.deleteEditedFilesFromDirectory().then(() => {
-                if (scope.settings.deletedEditedFilesFromDirectory) {
-                    $timeout(() => {
-                        scope.settings.deletedEditedFilesFromDirectory();
-                    }, 0);
-                }
-            });
-        }
-    });
-
-    thisScope.$watch(scope => {
-        if (scope && scope.settings) {
-            return scope.settings.cancelSavedFiles;
-        } else {
-            return false;
-        }
-    }, (newValue, oldValue, scope) => {
-        if (newValue && !oldValue) {
-            scope.settings.cancelSavedFiles = false;
+    thisScope.doCancelSavedFiles = () => {
+        return $q((resolve, reject) => {
             thisScope.savedFiles = [];
             thisScope.editedFiles = [];
-            if (scope.settings.canceledSavedFiles) {
-                $timeout(() => {
-                    scope.settings.canceledSavedFiles();
-                }, 0);
-            }
-        }
-    });
+            $timeout(() => {
+                resolve([]);
+            }, 0);
+        });
+    };
 
     thisScope.$on('tip:logout', (event, arg) => {
         thisScope.savedFiles = [];
@@ -355,15 +320,18 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
                     return thisScope.dataService.updateAttachmentWithMultipart(file, attachmentUploadDTO).then(response => {
                         thisScope.settings.attachmentGrp = response.data.attachmentGrp;
+                        return true;
+                    }, () => {
+                        return false;
                     });
                 } else {
-                    return Promise.resolve([]);
+                    return Promise.resolve(false);
                 }
             }, () => {
-                return Promise.resolve([]);
+                return Promise.resolve(false);
             });
         } else {
-            return Promise.resolve([]);
+            return Promise.resolve(false);
         }
     };
 
@@ -1141,6 +1109,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         switch (thisScope.settings.moduleType) {
             case 'RI': return false;
             case 'NC': return false;
+            case 'CA': return false;
+            case 'AM': return false;
+            case 'IP': return false;
             default: return true;
         }
     };
@@ -1764,6 +1735,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             },
             function ( newValue, oldValue, scope_ ) {
                 if ( newValue ) {
+                    scope.settings.doUploadSavedFiles = scope.doUploadSavedFiles;
+                    scope.settings.doCancelSavedFiles = scope.doCancelSavedFiles;
+                    scope.settings.deleteEditedFilesFromDirectory = scope.deleteEditedFilesFromDirectory;
                     attachCtrl.getFiles( scope.settings );
                 }
             } );
@@ -1787,24 +1761,25 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 export function saveAttachmentBars (attachmentBarsToSave) {
     if (attachmentBarsToSave && attachmentBarsToSave.length > 0) {
         return new Promise((resolve, reject) => {
-            attachmentBarsToSave = attachmentBarsToSave.slice();
             let firstAttachmentBar = attachmentBarsToSave[0];
-            let saveAttachmentBar = () => {
-                let attachmentBar = attachmentBarsToSave[0];
-                attachmentBarsToSave.shift();
-                attachmentBar.uploadedSavedFiles = () => {
-                    if (attachmentBarsToSave.length > 0) {
-                        saveAttachmentBar();
-                    } else {
-                        firstAttachmentBar.deletedEditedFilesFromDirectory = () => {
-                            resolve([]);
-                        };
-                        firstAttachmentBar.deleteEditedFilesFromDirectory = true;
-                    }
-                };
-                attachmentBar.uploadSavedFiles = true;
-            };
-            saveAttachmentBar();
+            let promises = attachmentBarsToSave.map(attachmentBar => new Promise((resolve1, reject1) => {
+                if (attachmentBar.doUploadSavedFiles) {
+                    attachmentBar.doUploadSavedFiles().then(() => {
+                        resolve1([]);
+                    });
+                } else {
+                    resolve1([]);
+                }
+            }));
+            Promise.all(promises).then(() => {
+                if (firstAttachmentBar.deleteEditedFilesFromDirectory) {
+                    firstAttachmentBar.deleteEditedFilesFromDirectory().then(() => {
+                        resolve([]);
+                    });
+                } else {
+                    resolve([]);
+                }
+            });
         });
     } else {
         return Promise.resolve([]);
@@ -1814,24 +1789,25 @@ export function saveAttachmentBars (attachmentBarsToSave) {
 export function cancelAttachmentBars (attachmentBarsToCancel) {
     if (attachmentBarsToCancel && attachmentBarsToCancel.length > 0) {
         return new Promise((resolve, reject) => {
-            attachmentBarsToCancel = attachmentBarsToCancel.slice();
             let firstAttachmentBar = attachmentBarsToCancel[0];
-            let cancelAttachmentBar = () => {
-                let attachmentBar = attachmentBarsToCancel[0];
-                attachmentBarsToCancel.shift();
-                attachmentBar.canceledSavedFiles = () => {
-                    if (attachmentBarsToCancel.length > 0) {
-                        cancelAttachmentBar();
-                    } else {
-                        firstAttachmentBar.deletedEditedFilesFromDirectory = () => {
-                            resolve([]);
-                        };
-                        firstAttachmentBar.deleteEditedFilesFromDirectory = true;
-                    }
-                };
-                attachmentBar.cancelSavedFiles = true;
-            };
-            cancelAttachmentBar();
+            let promises = attachmentBarsToCancel.map(attachmentBar => new Promise((resolve1, reject1) => {
+                if (attachmentBar.doCancelSavedFiles) {
+                    attachmentBar.doCancelSavedFiles().then(() => {
+                        resolve1([]);
+                    });
+                } else {
+                    resolve1([]);
+                }
+            }));
+            Promise.all(promises).then(() => {
+                if (firstAttachmentBar.deleteEditedFilesFromDirectory) {
+                    firstAttachmentBar.deleteEditedFilesFromDirectory().then(() => {
+                        resolve([]);
+                    });
+                } else {
+                    resolve([]);
+                }
+            });
         });
     } else {
         return Promise.resolve([]);

@@ -1,4 +1,4 @@
-// LINT_TAG 214DEF91926487FA0882524EF06DBF48B6A0CCD29948E8309109FB41A946AADD
+// LINT_TAG 641DF0A5470A7086D57A15F9BBA327F97D0639F311ECF4E5B5AEFC9E98FCE0E6
 'use strict';
 import $log from 'hlog';
 import RSKVoidController from '../rskVoid.controller';
@@ -52,7 +52,7 @@ class RSKVoidQueryController extends RSKVoidController {
                 "dataSourceName": "query",
                 "bindValue":      "rskNumber",
                 "maxlength":      10,
-                "helpdoc_key": "RSK_Number"
+                "helpdoc_key":    "RSK_Number"
             },
             {
                 "id":                "rskStatus",
@@ -82,7 +82,7 @@ class RSKVoidQueryController extends RSKVoidController {
                 "dataSourceName": "query",
                 "maxlength":      20,
                 "bindValue":      "rskPo",
-                "helpdoc_key": "PO_NUMBER"
+                "helpdoc_key":    "PO_NUMBER"
             },
             {
                 "id":             "rskLn",
@@ -96,7 +96,7 @@ class RSKVoidQueryController extends RSKVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "rskLn",
-                "helpdoc_key": "PO_LINE_NUMBER"
+                "helpdoc_key":    "PO_LINE_NUMBER"
             }
         ];
     }

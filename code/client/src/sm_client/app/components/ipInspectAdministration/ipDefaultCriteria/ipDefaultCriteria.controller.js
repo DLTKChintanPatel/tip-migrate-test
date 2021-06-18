@@ -1,8 +1,9 @@
-// LINT_TAG FBDC5662CAEF207AA1CC2C7F5F3451FCFD7C646FC54AA010CB5F5EA59E7CB36D
+// LINT_TAG 4EC46E71A59EE0C9B012E71259F7CC63BDC8AB07F501B816B46DBF608780F3FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openDefectLocationFindForm } from '../../common/defectLocationFindForm/defectLocationFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class IpDefaultCriteriaController extends ComponentController {
     constructor(name, dataService, ipdefaultcriteriadomain, ipdefaultcriteriaservice, $state, $stateParams, $q, $scope, $timeout) {
@@ -16,6 +17,7 @@ class IpDefaultCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.defaultCriteriaService = ipdefaultcriteriaservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         this.critRecord = {};
 
@@ -154,6 +156,11 @@ class IpDefaultCriteriaController extends ComponentController {
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.setupAttachBars(this.visibleAttachmentSettings);
         this.setupAttachBars(this.instructionAttachSettings);
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen() {
@@ -276,32 +283,36 @@ class IpDefaultCriteriaController extends ComponentController {
     }
 
     saveDataToDb() {
-        $log.info("saveDataToDb");
-        this.critRecord.dateApproved = this.frmtDateDetailedToDate(this.critRecord.dateApproved, false);
-        this.critRecord.dateCompleted = this.frmtDateDetailedToDate(this.critRecord.dateCompleted, false);
-        this.critRecord.dateNextLoad = this.dateToFrmtDate(this.critRecord.dateNextLoad);
-        this.critRecord.hostLastImportDate = this.dateToFrmtDate(this.critRecord.hostLastImportDate);
-        this.critRecord.critDate = this.dateToFrmtDate(this.critRecord.critDate);
-        this.critRecord.dateExpires = this.critRecord.dateExpires ? this.dateToFrmtDate(this.critRecord.dateExpires) : null;
-        let params = {
-            "critRecord":   this.critRecord,
-            "businessUnit": this.userData.businessUnit,
-            "parentBu":     this.userData.masterBusinessUnit
-        };
-        this.dataService.updateIpDefaultCriteriaRecord(params).then(data => {
-            $log.info("saveDataToDb result: ", data);
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#ipCommCriteriaParentWarningModal").modal("show");
-            } else {
-                this.activate();
-            }
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            $log.info("saveDataToDb");
+            this.critRecord.dateApproved = this.frmtDateDetailedToDate(this.critRecord.dateApproved, false);
+            this.critRecord.dateCompleted = this.frmtDateDetailedToDate(this.critRecord.dateCompleted, false);
+            this.critRecord.dateNextLoad = this.dateToFrmtDate(this.critRecord.dateNextLoad);
+            this.critRecord.hostLastImportDate = this.dateToFrmtDate(this.critRecord.hostLastImportDate);
+            this.critRecord.critDate = this.dateToFrmtDate(this.critRecord.critDate);
+            this.critRecord.dateExpires = this.critRecord.dateExpires ? this.dateToFrmtDate(this.critRecord.dateExpires) : null;
+            let params = {
+                "critRecord":   this.critRecord,
+                "businessUnit": this.userData.businessUnit,
+                "parentBu":     this.userData.masterBusinessUnit
+            };
+            this.dataService.updateIpDefaultCriteriaRecord(params).then(data => {
+                $log.info("saveDataToDb result: ", data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#ipCommCriteriaParentWarningModal").modal("show");
+                } else {
+                    this.activate();
+                }
+            });
         });
     }
 
     cancelEdit() {
-        this.emptyDescriptionFields();
-        this.activate();
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.emptyDescriptionFields();
+            this.activate();
+        });
     }
 
     requiredToolChanged() {
@@ -753,6 +764,35 @@ class IpDefaultCriteriaController extends ComponentController {
         } else {
             this.htmlEditor.option('height', '250px');
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.recordEdited ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#ipCommonCriteriaDetailWarningModal' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

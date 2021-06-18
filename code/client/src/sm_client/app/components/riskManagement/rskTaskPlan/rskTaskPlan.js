@@ -1,4 +1,4 @@
-// LINT_TAG BB290F22AF5CC3B8A3AAD6AABE657A4BBFB198F84A17ABAA2AFA410380423275
+// LINT_TAG 7D94F80F0AEFF070E4D72B8DF453DE183CD90C6E15BD3699FDA4B8B50F13D701
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,7 +20,7 @@ let rskTaskPlan = angular.module('rskTaskPlan', [
     Grid.name
 ]).config(($stateProvider, $urlRouterProvider) => {
     $urlRouterProvider.otherwise('/');
-    $stateProvider.state('app.failuremodeeffects.rsktaskplan', {
+    $stateProvider.state('app.riskmanagement.rsktaskplan', {
         "url":      '/rsktaskplan',
         "template": '<rsktaskplan></rsktaskplan>'
     });

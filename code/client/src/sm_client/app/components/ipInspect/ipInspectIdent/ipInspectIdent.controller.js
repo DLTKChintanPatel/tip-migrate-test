@@ -1,4 +1,4 @@
-// LINT_TAG ECCB02E1D6050B4EEB5671351AE1842D2BB34ABC285FF8BFB6E9AA8367EF0C67
+// LINT_TAG 755C20E32C40BACBD7451417AB2B6700D5B25BA860C255E6EA2F5B19600BFF5A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -22,6 +22,7 @@ import { openLocationFindForm } from '../../common/locationFindForm/locationFind
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 import GridController from '../../grid/grid.controller';
 
@@ -164,7 +165,9 @@ class IpInspectIdentController extends IpInspectController {
         this.domain.setFlagChange( false );
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
         if ( this.goingToStateWithoutSaving ) {
-            this.$state.go( this.goingToStateWithoutSaving, {} );
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go( this.goingToStateWithoutSaving, {} );
+            });
         }
     }
 
@@ -346,6 +349,7 @@ class IpInspectIdentController extends IpInspectController {
                         }
                     }
                     this.loadCustomElementsData();
+                    this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                     setTimeout(() => {
                         this.scope.$apply();
                     });
@@ -356,6 +360,12 @@ class IpInspectIdentController extends IpInspectController {
         if (!this.canEditIP()) {
             this.setScreenViewOnly();
         }
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     //**Draw red borders around required fields. */
@@ -2115,6 +2125,10 @@ class IpInspectIdentController extends IpInspectController {
                 }
             });
         }
+    }
+
+    dataModified() {
+        this.domain.setFlagChange(true);
     }
 }
 
