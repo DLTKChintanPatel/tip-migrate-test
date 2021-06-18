@@ -1,4 +1,4 @@
-// LINT_TAG 201D6C2EDD885DD5B3BDA24511DE972C305C7669893B4F6D9E307D9989C02236
+// LINT_TAG 4FD5A00E8C626612A956D80FD83CB3A812936EDD8CE795B2CD91AAC726BFDDE5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -342,9 +342,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //     'ui-floating': true,
         //     'disabled': true
         // };
-        if (this.$state.previousState.name.includes("app.shopfloorexecution.sfenonconformance")) {
+        if (this.$state.previousState.name.includes("app.shopfloorexecution.sfenonconformance") && this.entryStateParams.ncsn) {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
+            this.dataObject.ncsn = this.entryStateParams.ncsn;
             this.ncCreationDone = true;
         }
     }
@@ -1502,7 +1503,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         this.serialNumbers.splice(0);
                     }
                     if (this.dataObject.isTraceBySerialNumber) {
-                        if (this.assignedSerialNumbers && this.assignedSerialNumbers.length > 0) {
+                        if (this.dataObject.ncsn) {
+                            this.assignedSerialNumbers = this.dataObject.selectedSerials;
+                            this.serialNumbers = this.serialNumbers.filter(x => {
+                                return !this.assignedSerialNumbers.includes(x);
+                            });
+                        } else if (this.assignedSerialNumbers && this.assignedSerialNumbers.length > 0) {
                             this.dataObject.inspQty = this.assignedSerialNumbers.length;
                             if (this.dataObject.selectedSerials == undefined) {
                                 this.dataObject.selectedSerials = [];
