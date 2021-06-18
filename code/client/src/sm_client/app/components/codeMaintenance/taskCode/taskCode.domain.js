@@ -1,4 +1,4 @@
-// LINT_TAG E77C5658E242DC876D3F17E78AC831784E59092E6DD61C71C1788A46BEDC7C9F
+// LINT_TAG C9A150A11F67CE2E2C86A09A88C7DAD50F11A66180A2BFEE6C417C99A0DAC8E2
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class TaskCodeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentTaskCodeGridResults = [];
+        this.allAttachmentBarSettings = [];
     }
 
     createRecord() {
@@ -34,6 +35,7 @@ class TaskCodeDomain {
     }
 
     clear () {
+        this.allAttachmentBarSettings = [];
         AP.set( this, {} );
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9B82F20B69E8912977744FA47586A9EE6A5508EC8D780F00C0CD582276163626
+// LINT_TAG 4ABA3CF5BDA8ED761BF8715ACA143E23D7C690130FD60D59BA5F524A1D154682
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -288,6 +288,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings,
+            this.auditTextAttachSettings
+        ];
     }
 
     loadDataOnScreen () {

@@ -1,10 +1,12 @@
-// LINT_TAG B5889D38152FEDEA7F873BFDF40F41BFF3E3DA3307B1FA833CFC1C98ED332F48
+// LINT_TAG 4F0E43DEE4233C6B8F02F4BD65BAA75338A5E2849F278C8883DDD0880573965A
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+
 class CommentsController extends RiParametersController {
     constructor(commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
-        super("comments", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("comments", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -13,6 +15,8 @@ class CommentsController extends RiParametersController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.riParametersService = riParametersService;
         this.timeout = $timeout;
+        this.suppressSave = false;
+        this.hasSavedAttachmentBars = false;
         let self = this;
 
         this.getAttachmentSettings();
@@ -36,12 +40,12 @@ class CommentsController extends RiParametersController {
         });
     }
 
-    setCommentsElement(){
+    setCommentsElement() {
         this.memoLoading = true;
         this.unusedHeaderModel = this.domain.currentSelectedRevision.commentsText;
         this.timeout(()=>{
             this.memoLoading = false;
-        },300);
+        }, 300);
     }
 
     setContentEditableAttributes() {
@@ -72,21 +76,23 @@ class CommentsController extends RiParametersController {
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly": !this.domain.recordIsEdited,
-            "moduleType": "RI",
+            "isViewOnly":          this.isFieldDisabled(),
+            "moduleType":          "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.domain.currentSelectedRevision.attachmentGrp,
+            "viewingDoc":          false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentsAttachSettings ];
     }
 
     commentsAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRevision.attachmentGrp = attachmentGrp;
+        this.domain.recordIsEdited = this.domain.recordIsEdited || !this.suppressSave;
     }
 
     getEditorConfig() {
@@ -110,6 +116,47 @@ class CommentsController extends RiParametersController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                if (((super.getGoingToState() == 'app.riparameters.revisionhistory' || !super.getGoingToState().includes('app.riparameters')) && this.checkNavigationValidity())
+                        || this.domain.identificationUILayoutChanged || this.domain.traceableResultUILayoutChanged || this.domain.nontraceableResultUILayoutChanged) {
+                    // event.preventDefault();
+                    // this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    // this.openSaveCancelWarningModal();
+                } else {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        this.suppressSave = true;
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(super.getGoingToState());
+                        });
+                    } else {
+                        this.suppressSave = false;
+                        this.hasSavedAttachmentBars = false;
+                    }
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

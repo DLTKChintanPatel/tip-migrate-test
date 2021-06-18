@@ -11,14 +11,14 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:0')" ></div>
                     </div>
                 </div>
-                <div class="row equal-margin">
+                <!-- <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vm.vari[0].WCA_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromWcaValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].WCA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:1')" ></div>
                     </div>
-                </div>
+                </div> -->
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vm.vari[0].WA_ONLY}}</label>
@@ -27,14 +27,14 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:2')" ></div>
                     </div>
                 </div>
-                <div class="row equal-margin">
+                <!-- <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vm.vari[0].WFL_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromWflValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].WFL_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:3')"></div>
                     </div>
-                </div>
+                </div> -->
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{vm.vari[0].WCL_ONLY}}</label>
@@ -100,33 +100,25 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.reasCmntPrmptValueModified()"
-                                ng-model="vm.domain.currentSelectedRecord.reasCmntPrmptValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:10')" ></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.reasCmntPrmptValueModified()" ng-model="vm.domain.currentSelectedRecord.reasCmntPrmpt" ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.reasCmntPrmptValue'}}"
-                                ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReassignCommentValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:11')" ></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.reasCmntPrmpt'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReassignComment" ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REVERSAL_REASSIGNMENT, 'Force_Reversal_Reassignment')" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.resetEscIfReassignValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:12')" ></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.resetEscIfReassign" ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_Reassinging_Doc_Reset_Escalation')" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.limitReassignToAuthorValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:13')" ></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.limitReassignToAuthor" ng-focus="vm.helpModalListener(vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign')" ></div>
                             </div>
                         </div>
                     </fieldset>
@@ -134,7 +126,7 @@
             </div>
         </div>
     </div>
-    <div class="row">
+    <!-- <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vm.vari[0].ALLOW_EDITING_OF_THESE_FIELDS_WHEN_SECURITY_GROUP_ALLOWS_EDIT_WITHOUT_REVERSING}}</legend>
@@ -454,5 +446,5 @@
                 </div>
             </fieldset>
         </div>
-    </div>
+    </div> -->
 </div>

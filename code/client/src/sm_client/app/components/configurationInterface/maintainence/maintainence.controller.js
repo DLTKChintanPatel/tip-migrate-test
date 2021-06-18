@@ -1,4 +1,4 @@
-// LINT_TAG 5D321914EEF6ACBCB00B1E737AAE1639D6AB4D6E8832819C29464A131718F4B4
+// LINT_TAG 914BE725985901A222112CB2254973A50DC756B1C8A46F597381F334C31E9A16
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -400,7 +400,7 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM;
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     agent = {
                         "grid": "personnelBumJob"
                     };
@@ -446,7 +446,7 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].TRACEABLE_ELEMENTS;
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     agent = {
                         "grid": "receiverDates"
                     };
@@ -880,7 +880,7 @@ class maintainenceController extends configurationInterface {
             case "Personnel":
                 saveRequest.stgPersonnelData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgPersonnelBumData = toBeSavedOrUpdatedRows[1];
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     saveRequest.stgPersonnelBumJobData = toBeSavedOrUpdatedRows[2];
                 }
                 break;
@@ -893,7 +893,7 @@ class maintainenceController extends configurationInterface {
             case "Receiver":
                 saveRequest.stgReceiverData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgSerialNumData = toBeSavedOrUpdatedRows[1];
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     saveRequest.stgReceiverDatesData = toBeSavedOrUpdatedRows[2];
                 }
                 break;
@@ -1362,7 +1362,7 @@ class maintainenceController extends configurationInterface {
             case "Personnel":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgPersonnelBumJobData ? agentGridData.stgPersonnelBumJobData : [];
                 }
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
@@ -1387,7 +1387,7 @@ class maintainenceController extends configurationInterface {
             case "Receiver":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverData ? agentGridData.stgReceiverData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgSerialNumData ? agentGridData.stgSerialNumData : [];
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgReceiverDatesData ? agentGridData.stgReceiverDatesData : [];
                 }
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];

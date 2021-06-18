@@ -31,6 +31,7 @@
         <div style="padding-bottom: 10px">
             <span style="white-space:nowrap; display:inline-block" class="pull-right" style="padding-bottom: 10px">
                 <button class="btn btn-md btn-sm btn-primary" ng-if="vm.domain.doneReturn" ng-disabled="vm.domain.dataEdited" ng-click="vm.goDone()"> {{ vm.vari[0].DONE }}</button>
+                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"  ng-click="vm.openAuditTrail()" ng-disabled="vm.isAuditHistoryDisabled()"><i class="fa fa-history"></i></button>
                 <button class="btn btn-default" ng-attr-title="{{vm.vari[0].FIRST_SUPPLIER}}" ng-disabled="vm.domain.dataEdited || !vm.hasPrevSup()" ng-click="vm.moveToFirstSupplier()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn btn-default" ng-attr-title="{{vm.vari[0].PREVIOUS_SUPPLIER}}" ng-disabled="vm.domain.dataEdited || !vm.hasPrevSup()" ng-click="vm.moveToPrevSupplier()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
                 <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEXT_SUPPLIER}}" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
@@ -240,3 +241,4 @@
         </div>
     </div>
 </div>
+<tipsuppliermasteraudittrail instance-name="vm.name"/>

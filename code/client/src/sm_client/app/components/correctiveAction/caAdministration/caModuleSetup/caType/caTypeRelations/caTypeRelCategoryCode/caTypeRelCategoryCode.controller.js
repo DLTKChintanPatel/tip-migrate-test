@@ -1,4 +1,4 @@
-// LINT_TAG 6CCB637E92782B5E903723A63570C8C391527B0605D4A9379CBA1932B421CF17
+// LINT_TAG 9EEC2410F7C2D155DCECBB6B4DBA251BE2C57486E5057A8FE34D62F7047F3233
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -30,15 +30,33 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
+
+        this.setEditingBasedOnMenuItemAccess();
+
+        if (!this.relationIsScreenReadOnly) {
+            this.relationIsScreenReadOnly = this.domain.showHistory;
+        }
+
+        this.scope.$on('CA_SHOW_HISTORY_CHANGED', () => {
+            if (!this.relationIsScreenReadOnly) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.setEditingBasedOnMenuItemAccess();
+            }
+        });
+
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
+            self.loadGridData.call(self);
+        });
+        this.loadGridData();
+    }
+
+    setEditingBasedOnMenuItemAccess() {
         if (this.userData.menuAccessMap.CAtsCategoryCodeRelations182 && this.userData.menuAccessMap.CAtsCategoryCodeRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
-            self.loadGridData.call(self);
-        });
-        this.loadGridData();
     }
 
     loadGridData() {

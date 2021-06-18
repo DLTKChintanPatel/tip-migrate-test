@@ -1,4 +1,4 @@
-// LINT_TAG EB171056824987A41B4F7B54A552E1ABDAF4AA6F583D3EADB8100D45300EB4B7
+// LINT_TAG 7A610B6B12D37A15B226744E8E276CF8F6BD50994E51D6EDEF4AEDA4D4E85E2A
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -69,6 +69,7 @@ let appModule = angular.module( 'app', [
                             $log.info("isSamlUser :", data.data.samlUser);
                             if (data.data.samlUser === true) {
                                 window.localStorage.setItem('ssoapproverlogin', true);
+                                dataService.loginSuccess(data.data.loginId, data.data.businessUnit);
                             } else {
                                 window.localStorage.removeItem('ssoapproverlogin');
                                 window.localStorage.removeItem('moduleSn');
@@ -105,8 +106,8 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('loginIdModify');
                                 window.localStorage.removeItem('ncNumber');
                                 window.localStorage.removeItem('siteCode');
-                                window.localStorage.removeItem('supplierNumber');        
-                                window.localStorage.removeItem('securityGroups');  
+                                window.localStorage.removeItem('supplierNumber');
+                                window.localStorage.removeItem('securityGroups');
                             }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );

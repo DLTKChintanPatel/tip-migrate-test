@@ -1,4 +1,4 @@
-// LINT_TAG D43EF95967AC634BD1A6BD6E1FEC5F1B77ED21650CB92C16F407236040F09513
+// LINT_TAG EBDDF92A0804463CA4B0AF8CF50402E2451FA94CD5F34EF2F86082442E8A79AD
 'use strict';
 import $log from 'hlog';
 
@@ -49,6 +49,8 @@ class RiParametersDomain {
         this.actualPageHeaderText = "";
         this.pageFooterTextUpdated = false;
         this.actualPageFooterText = "";
+
+        this.allAttachmentBarSettings = [];
     }
 
     cancelChanges() {

@@ -1,7 +1,8 @@
-// LINT_TAG 6362B54C08CA7FD96B1FC4F5C8C52AC48EA97E2F9AAF19BE4BE19DB0F9087DC6
+// LINT_TAG F8A52944E30F518B81DE99B52D08927D296F7437DCC2AD3DD85C79DAB458242E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class StandardDispositionController extends CodeMaintenanceController {
     constructor(standarddispositionservice, dataService, $state, standarddispositiondomain, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -14,6 +15,7 @@ class StandardDispositionController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.standardDispositionService = standarddispositionservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -43,32 +45,34 @@ class StandardDispositionController extends CodeMaintenanceController {
     }
 
     saveData(record, memoText, textUpdated) {
-        let params = {
-            "isNew":             this.domain.newRecord,
-            "dispositionRecord": record,
-            "memoText":          this.removeHeadAndBodyTagsFromHTML(memoText),
-            "textUpdated":       textUpdated,
-            "businessUnit":      this.userData.businessUnit
-        };
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let params = {
+                "isNew":             this.domain.newRecord,
+                "dispositionRecord": record,
+                "memoText":          this.removeHeadAndBodyTagsFromHTML(memoText),
+                "textUpdated":       textUpdated,
+                "businessUnit":      this.userData.businessUnit
+            };
 
-        this.dataService.saveUpdateStandardDisposition( params )
-            .then( data => {
-                $log.info( 'saveUpdateStandardDisposition: ', data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION);
-                        angular.element('#warningMess').modal('show');
+            this.dataService.saveUpdateStandardDisposition( params )
+                .then( data => {
+                    $log.info( 'saveUpdateStandardDisposition: ', data );
+                    if ( data.data.message ) {
+                        if ( data.data.message == "DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION" ) {
+                            this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION);
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                            angular.element('#warningMess').modal('show');
+                        }
                     } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.domain.currentSelectedRecord = data.data.dispositionRecord;
+                        this.addOrUpdateToGridList();
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('RECORD_CHANGED');
                     }
-                } else {
-                    this.domain.currentSelectedRecord = data.data.dispositionRecord;
-                    this.addOrUpdateToGridList();
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-            } );
+                } );
+        });
     }
 
     addOrUpdateToGridList() {
@@ -90,18 +94,20 @@ class StandardDispositionController extends CodeMaintenanceController {
     }
 
     cancelData() {
-        if (this.domain.newRecord) {
-            if (this.domain.currentSelectedRecord) {
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.newRecord) {
+                if (this.domain.currentSelectedRecord) {
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('CANCEL_DATA');
+                } else {
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
+                }
             } else {
                 this.domain.saveCancel();
-                this.navToQueryTab();
+                this.segmentScope.$broadcast('CANCEL_DATA');
             }
-        } else {
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-        }
+        });
     }
 
     createNewSegment() {

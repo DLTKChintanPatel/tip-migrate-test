@@ -1,4 +1,4 @@
-// LINT_TAG 58EA6C85DD50CDD944B6B7BE7F8A7B70EE5AB575C2288C92FC8C41A6F4313867
+// LINT_TAG 8D5BB059BD2E61050023F2ACE978DCE4E16F3F68D64B3688E0909E757CD5CC68
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,6 +8,7 @@ import { openCommonCriteriaFindForm } from "../../common/commonCriteriaFindForm/
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, initGridStateStoring } from '../../grid/grid.controller';
 import ReceivingInspectionController from '../receivingInspection.controller';
 
@@ -471,6 +472,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.instructionEditAttachSettings);
         this.setupAttachBars(this.resultAttachSettings);
+        this.domain.allAttachmentBarSettings = [
+            this.resultAttachSettings,
+            this.instructionEditAttachSettings
+        ];
     }
 
     criteriaStatusUpdate(row) {
@@ -953,8 +958,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            const selectedRowKeys = e.selectedRowKeys;
             this.$timeout(() => {
-                this.handleSelection();
+                this.handleSelection(selectedRowKeys);
             }, 100);
             // this.waitForEditingToFinishBeforeSelecting();
         };
@@ -996,9 +1002,23 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         return result;
     }
 
-    handleSelection() {
+    handleSelection(forSelectedRowKeys) {
         let dxdatagrid = getGridInstance(this.RICriteriaGridContainer);
         let selectedRowsData = dxdatagrid.getSelectedRowsData();
+        let currentSelectedRowKeys = dxdatagrid.getSelectedRowKeys();
+
+        // handleSelection is being called inside timeout of 100ms and it appears that the grid selection can be changed within 100ms again
+        // as a result when this function starts execution, it gets the latest selection and not the one for which it was called
+        // E.g selection changed from 0 to 1 at 15 ms and handle selection is called,
+        // and selection again get changed from 1 to 2 at 30ms and handle selection is called again
+        // after 100ms both of the handleSelection will get the selected data as 2 and will do similar stuff again like saving same record two times
+        if (forSelectedRowKeys && currentSelectedRowKeys) {
+            const notSame = Boolean(forSelectedRowKeys.find(r => !currentSelectedRowKeys.includes(r)));
+            if (notSame) {
+                return;
+            }
+        }
+
         if (!this.canEditCriteriaGridAndResults) {
             if (this.domain.getFlagChange()) {
                 // This case will never arise but just to be safe we added it if data was edited by any means.
@@ -1324,102 +1344,105 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     saveMultiRow(rowData) {
         let deferred = this.$q.defer();
 
-        if (!rowData || rowData.length == 0) {
-            deferred.resolve([]);
-            return deferred.promise;
-        }
-
-        //rowData = angular.copy(rowData);
-
-        $log.info('saveMultiRow');
-
-        let saveInspectionRowRequestDTO = {
-            "risn":                 this.inspectionData.riRecord.risn,
-            "businessUnit":         this.inspectionData.riRecord.businessUnit,
-            "riCriteriaRecords":    [],
-            "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-            "inspOrigin":           this.inspectionData.riRecord.inspOrigin
-        };
-        let saveChecks = {
-            "isNewCriteriaRow":             false,
-            "isNewMeasurement":             false,
-            "isTextRevised":                false,
-            "isBlankInstRevised":           false,
-            "isSuppressedCriteriaClearing": false
-        };
-        for (let i = 0; i < rowData.length; i++) {
-            if (rowData[i]) {
-                if (!rowData[i].isNewCriteriaRow) {
-                    rowData[i].isNewCriteriaRow = false;
-                }
-                if (!rowData[i].isNewMeasurement) {
-                    rowData[i].isNewMeasurement = false;
-                }
-                if (!rowData[i].isTextRevised) {
-                    rowData[i].isTextRevised = false;
-                }
-                if (!rowData[i].isBlankInstRevised) {
-                    rowData[i].isBlankInstRevised = false;
-                }
-                if (!rowData[i].isSuppressedCriteriaClearing) {
-                    rowData[i].isSuppressedCriteriaClearing = false;
-                }
-
-                this.processResultsRemarks(rowData[i]);
-            }
-        }
-        for (let i = 0; i < rowData.length; i++) {
-            if (rowData[i]) {
-                saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
-
-                // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
-                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
-            }
-            $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
-            //$log.info('this.rowDelta', this.rowDelta); //could be useful
-        }
-
-        this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
-            $log.info("riInspectionSave result", result);
-            saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-            if (result.message) {
-                this.saveFunction = this.saveMultiRow;
-                this.handleSaveCriteriaValidation(result.message, rowData, deferred);
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (!rowData || rowData.length == 0) {
+                deferred.resolve(false);
                 return;
-            } else {
-                if (rowData) {
-                    if (angular.isArray(result.riCriteriaRecords)) {
-                        for (let i = 0; i < result.riCriteriaRecords.length; i++) {
-                            for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
-                                if (result.riCriteriaRecords[i].numResultSn) {
-                                    if (this.domain.RICriteriaListData[j].numResultSn == result.riCriteriaRecords[i].numResultSn &&
-                                        this.domain.RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
-                                        this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
-                                        this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
-                                    }
-                                } else {
-                                    if (this.domain.RICriteriaListData[j].riResultPk == result.riCriteriaRecords[i].riResultPk) {
-                                        this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
-                                        this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
+            }
+
+            //rowData = angular.copy(rowData);
+
+            $log.info('saveMultiRow');
+
+            let saveInspectionRowRequestDTO = {
+                "risn":                 this.inspectionData.riRecord.risn,
+                "businessUnit":         this.inspectionData.riRecord.businessUnit,
+                "riCriteriaRecords":    [],
+                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+                "inspOrigin":           this.inspectionData.riRecord.inspOrigin
+            };
+            let saveChecks = {
+                "isNewCriteriaRow":             false,
+                "isNewMeasurement":             false,
+                "isTextRevised":                false,
+                "isBlankInstRevised":           false,
+                "isSuppressedCriteriaClearing": false
+            };
+            for (let i = 0; i < rowData.length; i++) {
+                if (rowData[i]) {
+                    if (!rowData[i].isNewCriteriaRow) {
+                        rowData[i].isNewCriteriaRow = false;
+                    }
+                    if (!rowData[i].isNewMeasurement) {
+                        rowData[i].isNewMeasurement = false;
+                    }
+                    if (!rowData[i].isTextRevised) {
+                        rowData[i].isTextRevised = false;
+                    }
+                    if (!rowData[i].isBlankInstRevised) {
+                        rowData[i].isBlankInstRevised = false;
+                    }
+                    if (!rowData[i].isSuppressedCriteriaClearing) {
+                        rowData[i].isSuppressedCriteriaClearing = false;
+                    }
+
+                    this.processResultsRemarks(rowData[i]);
+                }
+            }
+            for (let i = 0; i < rowData.length; i++) {
+                if (rowData[i]) {
+                    saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+
+                    // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
+                    saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+                }
+                $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+                //$log.info('this.rowDelta', this.rowDelta); //could be useful
+            }
+
+            this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
+                $log.info("riInspectionSave result", result);
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                if (result.message) {
+                    this.saveFunction = this.saveMultiRow;
+                    this.handleSaveCriteriaValidation(result.message, rowData, deferred);
+                    return;
+                } else {
+                    if (rowData) {
+                        if (angular.isArray(result.riCriteriaRecords)) {
+                            for (let i = 0; i < result.riCriteriaRecords.length; i++) {
+                                for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
+                                    if (result.riCriteriaRecords[i].numResultSn) {
+                                        if (this.domain.RICriteriaListData[j].numResultSn == result.riCriteriaRecords[i].numResultSn &&
+                                            this.domain.RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
+                                            this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
+                                            this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
+                                        }
+                                    } else {
+                                        if (this.domain.RICriteriaListData[j].riResultPk == result.riCriteriaRecords[i].riResultPk) {
+                                            this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
+                                            this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
+                                        }
                                     }
                                 }
                             }
+                            // for (let i = 0; i < rowData.length; i++) {
+                            //     lodash.merge(rowData[i], saveChecks); //Reset criteria save state.
+                            // }
+                            this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
                         }
-                        // for (let i = 0; i < rowData.length; i++) {
-                        //     lodash.merge(rowData[i], saveChecks); //Reset criteria save state.
-                        // }
-                        this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
                     }
+                    this.domain.setFlagChange(false);
+                    if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedRI.risn);
+                    }
+                    this.isInAutoAcceptMode = false;
+                    // this.resetSaveChecks();
+                    deferred.resolve(true);
                 }
-                this.domain.setFlagChange(false);
-                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                    this.unlockRecord(this.domain.currentSelectedRI.risn);
-                }
-                this.isInAutoAcceptMode = false;
-                // this.resetSaveChecks();
-                deferred.resolve(true);
-            }
+            });
         });
+
         return deferred.promise;
     }
 
@@ -2157,11 +2180,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     saveInstructionsAttachments(attachmentGrp) {
         this.dataModified();
         this.domain.currentSelectedRICriteria.instAttachmentGrp = attachmentGrp;
-        this.insertCriteriaObj.attachmentGrp = attachmentGrp;
+        if (this.insertCriteriaObj) {
+            this.insertCriteriaObj.attachmentGrp = attachmentGrp;
+        }
     }
 
     saveEditInstructionsAttachments(attachmentGrp) {
-        this.insertCriteriaObj.attachmentGrp = attachmentGrp;
+        if (this.insertCriteriaObj) {
+            this.insertCriteriaObj.attachmentGrp = attachmentGrp;
+        }
     }
 
     // validation Part

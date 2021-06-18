@@ -1,4 +1,4 @@
-// LINT_TAG 4E8E24AF0A3382DA9FA2596738F3538763F8FC28EEE3808FF910243FB5C55CB4
+// LINT_TAG 613A6805AD166029AD1A810B41382871A96310AC6E77FEE65AE29CF5D7DF645E
 'use strict';
 
 import angular from 'angular';
@@ -15,7 +15,7 @@ let rskNotification = angular.module('rskNotification', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.rsktypenotififications.rsknotification', {
+            .state('app.rsktype.rsktypenotifications.rsknotification', {
                 "url":      '/rsknotification',
                 "template": '<rsknotification></rsknotification>'
             });

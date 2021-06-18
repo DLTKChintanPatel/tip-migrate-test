@@ -1,9 +1,10 @@
-// LINT_TAG 9DA2F1772AEC02BD71B5E640A4BC90B4996593F869414DA480F057EA4C67DE59
+// LINT_TAG D0483AE3415988930937600B51D0AEC45E0994AE43E0D712FCCF000E65767203
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class NcTypeSetupController extends ComponentController {
     constructor ( name, dataService, nctypesetupdomain, nctypesetupservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -17,6 +18,7 @@ class NcTypeSetupController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.useHistory = false;
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -103,63 +105,67 @@ class NcTypeSetupController extends ComponentController {
             return;
         }
 
-        // TWJ-3786
-        ncTypeReq.productSubGroupValidate = ncTypeReq.productSubgroupValidate || ncTypeReq.productSubGroupValidate;
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            // TWJ-3786
+            ncTypeReq.productSubGroupValidate = ncTypeReq.productSubgroupValidate || ncTypeReq.productSubGroupValidate;
 
-        let params = {
-            "ncType":        ncTypeReq,
-            "newNcType":     ncTypeReq.ncTypePk ? false : true,
-            "historyRecord": (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0) ? true : false,
-            "useHistory":    this.useHistory
-        };
-        this.dataService.saveOrUpdateNcType(params).then(data =>{
-            if (data.data.message == "NC_TYPE_EXIST") {
-                this.warningMessage = this.vari[0].NC_TYPE_EXIST;
-                angular.element("#parentWarningMess").modal("show");
-                this.preventWarningMessageClickOk = null;
-            } else if (data.data.message == "NC_TYPE_HIST_EXIST") {
-                this.warningYesNoMessage = this.vari[0].NC_TYPE_HIST_EXIST;
-                angular.element("#warningMessYesNo").modal("show");
-                this.typeHist = data.data.ncTypeHist;
-                this.domain.ncType.typeRev = this.typeHist.typeRev;
-                this.clickWarningYes = this.setHistoryToData;
-                this.clickWarningNo = this.saveData;
-            } else if (data.data.message == "PLEASE_ENTER_VALID_DISPOSITION") {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
-                angular.element("#parentWarningMess").modal("show");
-                this.preventWarningMessageClickOk = function() {
-                    this.$state.go('app.nctypesetup.nctypesetupcodeusage.general');
-                };
-            } else if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#parentWarningMess").modal("show");
-                this.preventWarningMessageClickOk = null;
-            } else {
-                if (data.data.ncType) {
-                    this.useHistory = false;
-                    this.domain.ncType = data.data.ncType;
-                    this.domain.ncType.isCommentRevised = "F";
-                    this.domain.ncType.isAttachmentModified = "F";
-                    this.domain.ncType.commentText = "";
-                    this.domain.originalNcType = angular.copy(this.domain.ncType);
-                    if ( !params.newNcType ) {
-                        this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.data.ncType;
-                    } else {
-                        this.domain.ncTypeListGridData.push( data.data.ncType );
-                        this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+            let params = {
+                "ncType":        ncTypeReq,
+                "newNcType":     ncTypeReq.ncTypePk ? false : true,
+                "historyRecord": (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0) ? true : false,
+                "useHistory":    this.useHistory
+            };
+            this.dataService.saveOrUpdateNcType(params).then(data =>{
+                if (data.data.message == "NC_TYPE_EXIST") {
+                    this.warningMessage = this.vari[0].NC_TYPE_EXIST;
+                    angular.element("#parentWarningMess").modal("show");
+                    this.preventWarningMessageClickOk = null;
+                } else if (data.data.message == "NC_TYPE_HIST_EXIST") {
+                    this.warningYesNoMessage = this.vari[0].NC_TYPE_HIST_EXIST;
+                    angular.element("#warningMessYesNo").modal("show");
+                    this.typeHist = data.data.ncTypeHist;
+                    this.domain.ncType.typeRev = this.typeHist.typeRev;
+                    this.clickWarningYes = this.setHistoryToData;
+                    this.clickWarningNo = this.saveData;
+                } else if (data.data.message == "PLEASE_ENTER_VALID_DISPOSITION") {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
+                    angular.element("#parentWarningMess").modal("show");
+                    this.preventWarningMessageClickOk = function() {
+                        this.$state.go('app.nctypesetup.nctypesetupcodeusage.general');
+                    };
+                } else if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#parentWarningMess").modal("show");
+                    this.preventWarningMessageClickOk = null;
+                } else {
+                    if (data.data.ncType) {
+                        this.useHistory = false;
+                        this.domain.ncType = data.data.ncType;
+                        this.domain.ncType.isCommentRevised = "F";
+                        this.domain.ncType.isAttachmentModified = "F";
+                        this.domain.ncType.commentText = "";
+                        this.domain.originalNcType = angular.copy(this.domain.ncType);
+                        if ( !params.newNcType ) {
+                            this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.data.ncType;
+                        } else {
+                            this.domain.ncTypeListGridData.push( data.data.ncType );
+                            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+                        }
+                        this.domain.createNewDisable = false;
+                        this.domain.deleteDisable = false;
+                        this.domain.saveDataDisable = true;
+                        this.ncscope.$broadcast('SAVE_CONFIGURATION');
                     }
-                    this.domain.createNewDisable = false;
-                    this.domain.deleteDisable = false;
-                    this.domain.saveDataDisable = true;
-                    this.ncscope.$broadcast('SAVE_CONFIGURATION');
                 }
-            }
+            });
         });
     }
 
     cancelData() {
-        this.domain.resetNcType(this.userData);
-        this.ncscope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.resetNcType(this.userData);
+            this.ncscope.$broadcast('CANCEL_DATA');
+        });
     }
 
     createNewNcType() {
