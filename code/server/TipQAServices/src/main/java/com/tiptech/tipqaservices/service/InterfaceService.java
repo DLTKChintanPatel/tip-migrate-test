@@ -2912,6 +2912,10 @@ public class InterfaceService {
                         "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP", "SUPERSEDE_PREV", "LAUNCH_EXTERNAL_TYPE", "ALT_OPERATION",
                         "ROUTE_RELEASED", "ROUTE_TYPE", "STEP_ORDER_SUB"};
                 break;
+            case SAP:
+                missingColumns = new String[]{"ROUTE_DESC", "ROUTE_REV", "LINE_NUMBER", "MRP_ROUTE_REV", "SUPERSEDE_PREV", "ROUTE_TYPE",
+                        "ROUTE_RELEASED", "ROUTE_NUMBER", "ALTERNATE", "PLAN_NUMBER", "PLAN_REVISION"};
+                break;
             default:
                 break;
         }
