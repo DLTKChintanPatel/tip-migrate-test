@@ -1,4 +1,4 @@
-// LINT_TAG C5C6E34FCB0FE8C6A367F1A8BF60D4BCF58BD3A34E9C3B8A9B8BE594CCD94A11
+// LINT_TAG FE5B66D759BBDD0291B3C02494D76ACA41910E6D178D01101D99CC1D36D32A8D
 
 'use strict';
 import $log from 'hlog';
@@ -802,12 +802,17 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
+    isMemberOfContainmentGroup(element) {
+        return element && this.containmentActionView && this.containmentActionView.find(e => e.id == element.id);
+    }
+
     /** Disable and enable field based on CA type */
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
+        const readOnlyNonContainmentField = (!this.isMemberOfContainmentGroup(element)) && this.hasEditAccessForContainmentOnly();
         if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(NEW|NA)$/) ) || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
+            this.lookUpUIElementById[element].isReadOnly = readOnlyNonContainmentField || !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(NEW|NA)$/) ) || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
@@ -887,7 +892,9 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
         //set containment element state - due to allowFullAccessDiscrep pwadmin param
-        this.setContainmentElementState("containmentText");
+        if (this.domain.userHasEditAccess && this.hasEditAccessForContainmentOnly()) {
+            this.setContainmentFieldsEditable();
+        }
         setTimeout(() =>{
             $('#eraText').attr('contenteditable', !this.lookUpUIElementById["eraText"].isReadOnly);
             $('#riskAssessmentText').attr('contenteditable', !this.lookUpUIElementById["riskAssessmentText"].isReadOnly);
@@ -901,16 +908,9 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    setContainmentElementState(element) {
-        if ( this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" &&  this.caRecord.caStatus.match(/^(NEW|NA)$/) && this.caPwadmin.allowFullAccessDiscrep == "T") {
-            this.lookUpUIElementById[element].isReadOnly = false;
-        } else {
-            if (this.getIsStatusViewOnly() ) {
-                this.lookUpUIElementById[element].isReadOnly = true;
-            } else {
-                this.lookUpUIElementById[element].isReadOnly = !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(NEW|NA)$/) ) );
-            }
-        }
+    hasEditAccessForContainmentOnly() {
+        const caType = this.domain.getCaType();
+        return caType && caType.containment == 'T' &&  this.caPwadmin.allowFullAccessDiscrep == "F";
     }
 
     populateCodes () {
@@ -1639,8 +1639,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    setScreenViewOnly () {
-        this.setIsStatusViewOnly( true );
+    setScreenViewOnly (allowProcess) {
+        this.setIsStatusViewOnly( true, allowProcess );
         this.discrepancyAttachSettings.isViewOnly = true;
         this.eraAttachSettings.isViewOnly = true;
         this.containmentAttachSettings.isViewOnly = true;
@@ -1661,8 +1661,14 @@ class caDiscrepancyController extends CorrectiveActionController {
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
-    setIsStatusViewOnly ( disabled ) {
+    setContainmentFieldsEditable() {
+        const combinedArrayOfAllSection = [ this.containmentActionView ];
+        super.restoreScreenViewable( combinedArrayOfAllSection );
+    }
+
+    setIsStatusViewOnly ( disabled, allowProcess ) {
         this.isStatusViewOnly = disabled;
+        disabled = !allowProcess && disabled;
         if (this.caRecord && this.caRecord.caStatus != "NEW" || this.domain.getCaPwadmin().allowProcNew !== "T") {
             disabled = true;
         }
@@ -1678,6 +1684,10 @@ class caDiscrepancyController extends CorrectiveActionController {
         if ( this.isFromCaUIConfig == false ) {
             if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsDiscrepancy336 ) ) {
                 if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsDiscrepancy336 ) ) {
+                    if (this.hasEditAccessForContainmentOnly()) {
+                        this.setScreenViewOnly( true );
+                        this.setContainmentFieldsEditable();
+                    }
                     this.setIsStatusViewOnly( false );
                     this.domain.userHasEditAccess = true;
                 } else {
@@ -2009,7 +2019,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
-                    this.setIsStatusViewOnly(!this.canEditThisStatus);
+                    this.setIsStatusViewOnly(!this.canEditThisStatus || this.hasEditAccessForContainmentOnly(), this.canEditThisStatus);
                     this.canEditWithoutReverse = canEditWithoutReverse;
                     if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
