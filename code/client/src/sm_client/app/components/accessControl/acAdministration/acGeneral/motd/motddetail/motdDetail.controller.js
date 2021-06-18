@@ -1,4 +1,4 @@
-// LINT_TAG CE671E6C8DC99E97C34CB31A77B2DFB6D6C4A028C28C97C8498EEA91859B4672
+// LINT_TAG 90551C48DEB8EFBD662603DEE48E944C61F129D6C117B53238C1AB1FF1AB158A
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -181,6 +181,7 @@ class MotdDetailController extends MotdController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.motdAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.motdAttachmentSettings ];
     }
 
     saveMotdAttachment(attachmentGrp) {

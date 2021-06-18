@@ -1,4 +1,4 @@
-// LINT_TAG 77E9314E313E85CD27FC6D0D63DFAAF533DB22119217D5B1B22CCD2292DEFE31
+// LINT_TAG 566F7601AE6EC51ACB7F14F952307BD2BEDFD18A1CEE4431747936A895770123
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,7 @@ class MotdDomain {
         this.currentMotdGridResults = [];
         this.accessType = "";
         this.readOnly = false;
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
