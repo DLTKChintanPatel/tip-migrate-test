@@ -2,11 +2,11 @@
     <div id="NCIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-8">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="!vm.domain.userHasEditAccess || vm.isStatusViewOnly || vm.disSerial" ng-click="vm.updateSerial()">{{vm.vari[0].ADDREMOVE_SN}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="!vm.domain.userHasEditAccess || vm.isStatusViewOnly || vm.disTraceability" ng-click="vm.tracebilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button> 
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="!vm.domain.userHasEditAccess || vm.isStatusViewOnly || vm.disSerial || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.updateSerial()">{{vm.vari[0].ADDREMOVE_SN}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="!vm.domain.userHasEditAccess || vm.isStatusViewOnly || vm.disTraceability || !this.domain.relatedNcTypeAllowsEdit" ng-click="vm.tracebilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button> 
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.isFromNcUIConfig || vm.ncRecord.ncRev != 'A' || !vm.canEditThisStatus || vm.assocWoCount > 1 || vm.assocaitedReceiversGridData.length > 1 " ng-click="vm.openNcTypeChangeModal()">{{vm.vari[0].CHANGE_TYPE}}</button>
                 <button class="btn btn-sm btn-primary" ng-click="vm.releaseHoldNc()"  ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (vm.ncIsOnHold )">{{vm.vari[0].RELEASE_HOLD}}</button>
-                <button class="btn btn-sm btn-primary" ng-click="vm.holdNc()" ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (!vm.ncIsOnHold)" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.ncStatus == 'VD'">{{vm.vari[0].HOLD_NC}}</button>
+                <button class="btn btn-sm btn-primary" ng-click="vm.holdNc()" ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (!vm.ncIsOnHold)" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].HOLD_NC}}</button>
                 <label ng-attr-title="{{vm.vari[0].ON_HOLD}}">{{vm.vari[0].ON_HOLD}}</label>
                 <input type="checkbox" class="sqm-checkbox" ng-model="vm.ncIsOnHold" ng-disabled="true"
                 ng-focus="vm.helpModalListener(vm.vari[0].ON_HOLD, 'On_Hold_chkbx', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:0')" />
@@ -20,7 +20,7 @@
                     <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled"
                         ng-click="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button> -->
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')"
-                        ng-click="vm.openPhysicalAccountability()" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.nStatus == 'VD'">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                        ng-click="vm.openPhysicalAccountability()" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.nStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                     <!-- ng-disabled="physical accountability button: !(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" -->
                 </div>
             </div>
@@ -483,9 +483,9 @@
                         </button>
                     </div>
                     <div class="col-sm-4 pull-right">
-                        <button class="btn" title="New" ng-disabled="!vm.traceByLotGridCanEdit" ng-click="vm.lotTraceAdd()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
+                        <button class="btn" title="New" ng-disabled="!vm.traceByLotGridCanEdit || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.lotTraceAdd()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" ng-disabled="!vm.traceByLotGridCanEdit" ng-click="vm.lotTraceDelete()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
+                        <button class="btn" title="Delete" ng-disabled="!vm.traceByLotGridCanEdit || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.lotTraceDelete()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
                                 class="glyphicon glyphicon-minus noMargin"></i></button>
                         <!-- <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button> -->
                         <!-- <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-mousedown="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->

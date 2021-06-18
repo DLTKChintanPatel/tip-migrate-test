@@ -1,4 +1,4 @@
-// LINT_TAG C07D3CFBD2C107AD316451BF36BE8E03A15209EA8184B0A3DDD3FD2221920D0
+// LINT_TAG 7D2FC7E0971C09D1585DBD89C590A06D494FADE5A6290E5E2B68355316793047
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -328,8 +328,10 @@ class NcListController extends NonconformanceController {
                     } else {
                         $('#ncDisposition').show();
                     }
+                    this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow();
+                    this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
                 }
 
                 if (self.mapSource) {
@@ -595,7 +597,6 @@ class NcListController extends NonconformanceController {
             self.changeSelectedRow();
             self.domain.setNcType({});
             this.domain.ncTypeObject = null;
-            this.domain.ncTypeHasEditAllowPermission = !rowData.isNcViewOnly;
             setTimeout(function () {
                 let request = {
                     "loginId":        self.userData.loginId,
