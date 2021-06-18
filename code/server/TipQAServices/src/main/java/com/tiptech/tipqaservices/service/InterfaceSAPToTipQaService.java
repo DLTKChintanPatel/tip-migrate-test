@@ -2091,6 +2091,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgRepairOrder.setSerialNumber(hostRepairOrder.get("Sernr").asText());
         stgRepairOrder.setProblemDescription(hostRepairOrder.get("Ktext").asText());
         stgRepairOrder.setDateCreated(parseDateFromJSON(hostRepairOrder.get("Erdat").asText()));
+        stgRepairOrder.setQuantity(hostRepairOrder.get("Gamng").decimalValue());
         stgRepairOrder.setWorkOrder(hostRepairOrder.get("Refnr").asText());
         stgRepairOrder.setHostLastModifiedDate(parseDateFromJSON(hostRepairOrder.get("Aedat").asText()));
         return stgRepairOrder;
