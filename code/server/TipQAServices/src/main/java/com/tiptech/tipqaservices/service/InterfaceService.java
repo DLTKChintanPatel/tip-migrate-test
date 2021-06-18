@@ -1,4 +1,4 @@
-// LINT_TAG 2B72B13360BD110EEA9ADD141E81A795122EE1B3D40213002188A88EFF030679
+// LINT_TAG 8054F676AC7A3E7BDB36BC5F5E8304CC175C582E84F7AD66470636C22608C2E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2885,6 +2885,12 @@ public class InterfaceService {
                         "RECEIPT_LINE", "MANUFACTURER", "DUE_DATE", "FACTORY_CODE", "DATE_COMPLETED", "UNIT_OF_MEASURE",
                         "INSP_ORIGIN", "STEP_ORDER", "ATTACHMENT_GRP" , "ATTACHMENT_ONLY_UPDATE"};
                 break;
+            case SAP:
+                missingColumns = new String[] {"MANUFACTURER", "DATE_COMPLETED", "DUE_DATE", "LOT_NUMBER", "WORK_ORDER",
+                        "WAREHOUSE", "PROJECT", "INSP_PRIORITY", "FACTORY_CODE", "HOST_ORDER_NUMBER", "INSP_ORIGIN", "RELEASE_NUM",
+                        "PART_BUYER", "SITE_CODE", "HOST_PO_KEY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER", "STEP_ORDER", "STEP_ORDER_DESC",
+                        "CUSTOMER_NUMBER", "RECEIPT_LINE"};
+                break;
             default:
                 break;
         }
@@ -2905,6 +2911,10 @@ public class InterfaceService {
                         "REWORK_TYPE", "PROCESS_CODE", "TOOL_NUM", "PRIORITY_OVERRIDE_TYPE", "SKILL_LEVEL", "OP_CONTROL_INSPECTION",
                         "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP", "SUPERSEDE_PREV", "LAUNCH_EXTERNAL_TYPE", "ALT_OPERATION",
                         "ROUTE_RELEASED", "ROUTE_TYPE", "STEP_ORDER_SUB"};
+                break;
+            case SAP:
+                missingColumns = new String[]{"ROUTE_DESC", "ROUTE_REV", "LINE_NUMBER", "MRP_ROUTE_REV", "SUPERSEDE_PREV", "ROUTE_TYPE",
+                        "ROUTE_RELEASED", "ROUTE_NUMBER", "ALTERNATE", "PLAN_NUMBER", "PLAN_REVISION"};
                 break;
             default:
                 break;
