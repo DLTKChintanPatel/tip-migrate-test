@@ -9798,6 +9798,10 @@ class DataService {
         return this.doPut('apq/createOrUpdate', params);
     }
 
+    saveOrUpdateRskRecord(params) {
+        return this.doPut('rsk/createOrUpdate', params);
+    }
+
     getApqTypesToCreate(params) {
         return this.doPut('apq/getApqTypesToCreate', params);
     }
@@ -9825,6 +9829,11 @@ class DataService {
     getApqTaskPlanList(params) {
         return this.doPut('apq/getApqTaskPlanList', params);
     }
+
+    getRskTaskPlanList(params) {
+        return this.doPut('rsk/getRskTaskPlanList', params);
+    }
+
 
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
