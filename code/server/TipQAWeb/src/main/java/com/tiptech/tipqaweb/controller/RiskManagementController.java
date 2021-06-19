@@ -54,6 +54,8 @@ import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.RskAuxiliaryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.RskCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RskCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
@@ -178,37 +180,37 @@ public class RiskManagementController {
         return response;
     }
 
-//    @RequestMapping(value = "rsk/getRskTypesToCreate", method = RequestMethod.PUT)
-//    public RskTypeResponseDTO getRskTypesToCreate(@RequestBody BaseRequestDTO request) {
-//        RskTypeResponseDTO response = null;
-//        try {
-//            if (request != null && request.validate()) {
-//                response = rskTypeService.getRskTypesToCreate(request);
-//            }
-//        } catch(Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new RskTypeResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "rsk/getRskTypesToCreate", method = RequestMethod.PUT)
+    public RskTypeResponseDTO getRskTypesToCreate(@RequestBody BaseRequestDTO request) {
+        RskTypeResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = rskTypeService.getRskTypesToCreate(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
-//    @RequestMapping(value = "/apq/createOrUpdate", method = RequestMethod.PUT)
-//    public ApqCreateOrUpdateResponseDTO createOrUpdate(@RequestBody ApqCreateOrUpdateRequestDTO req) {
-//        ApqCreateOrUpdateResponseDTO response = null;
-//        try {
-//            if (req != null && req.validate()) {
-//                response = advProductQualityService.createOrUpdate(req);
-//            }
-//        } catch (Exception e) {
-//            response = new ApqCreateOrUpdateResponseDTO();
-//            System.out.println(req.toString());
-//            logger.error(e.getMessage(), e);
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "/rsk/createOrUpdate", method = RequestMethod.PUT)
+    public RskCreateOrUpdateResponseDTO createOrUpdate(@RequestBody RskCreateOrUpdateRequestDTO req) {
+        RskCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.createOrUpdate(req);
+            }
+        } catch (Exception e) {
+            response = new RskCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 //
 //    @RequestMapping(value = "/apq/delete", method = RequestMethod.PUT)
 //    public BaseDTO deleteApq(@RequestBody ApqDeleteRequestDTO req) {
@@ -241,20 +243,7 @@ public class RiskManagementController {
 //        return response;
 //    }
 //
-//    @RequestMapping(value = "/apq/getApqAuxiliaryData", method = RequestMethod.PUT)
-//    public ApqAuxiliaryDataResponseDTO getApqAuxiliaryData(@RequestBody BaseRequestDTO request) {
-//        ApqAuxiliaryDataResponseDTO response = null;
-//        try {
-//            if (request != null && request.validate()) {
-//                response = advProductQualityService.getApqAuxiliaryData(request);
-//            }
-//        } catch (Exception e) {
-//            response = new ApqAuxiliaryDataResponseDTO();
-//            logger.error(e.getMessage(), e);
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
+
 //
 //    @RequestMapping(value = "apq/getApqVoidData", method = RequestMethod.PUT)
 //    public ApqVoidDataResponseDTO getApqVoidData(@RequestBody ApqVoidDataRequestDTO req) {
