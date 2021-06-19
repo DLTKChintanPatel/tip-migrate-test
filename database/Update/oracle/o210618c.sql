@@ -1,7 +1,7 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: tab
+    mods by: selva
        date: 06/17/2021
    versions: 10.0.0.16
       issue: TWJ-860
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o210617e';
+  filename := 'o210618c';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -108,7 +108,7 @@ BEGIN
 
 	BEGIN
 	  Execute Immediate
-		'CREATE UNIQUE INDEX RSK_RECORD_HIST001 ON RSK_RECORD_HIST (  RSKSN  , BUSINESS_UNIT  )';
+		'CREATE UNIQUE INDEX RSK_RECORD_HIST001 ON RSK_RECORD_HIST (  RSKSN  , REVISION, BUSINESS_UNIT  )';
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;
