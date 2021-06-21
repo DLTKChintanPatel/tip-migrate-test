@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 05/31/2021
+       date: 06/22/2021
    versions: 10.0.0.16
       issue: TWJ-2268
        desc: Add RELEASE_NUM column in GT_VEND_USE
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210531a';
+  filename := 'o210622a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
