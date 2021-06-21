@@ -1,4 +1,4 @@
-// LINT_TAG B28446DD57F62E2C61BCF67A81F86DA0CFC02BFF64AB00D8DD7D2048146F55CC
+// LINT_TAG 9D74DB094D9B0BE2DB4C280D386FED6BFB0C185EE28626E966850C6AC45B83A4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2700,7 +2700,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked );
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked && this.domain.relatedChTypeAllowsEdit);
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if ( userCanEdit ) {
