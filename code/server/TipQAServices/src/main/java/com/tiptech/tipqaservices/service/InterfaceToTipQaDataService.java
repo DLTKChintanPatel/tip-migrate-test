@@ -1,4 +1,4 @@
-// LINT_TAG E3D1EF43F98E37AA22DA5DA8BD953C6ED187E795FB18FCF7E61E31E9878EE7F3
+// LINT_TAG 58CF856E0FEB1ABEB6AD52128E75AE99D51953FF8D62C59C0417050B976E1BEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2735,6 +2735,10 @@ public class InterfaceToTipQaDataService {
             workOrder.setPlanApprovalStatus("APPROVED");
             workOrder.setRouteRev(1L);
             workOrder.setWorkOrderNoteMtsn(stgWorkOrderCopy.getWorkOrderNoteMtsn());
+        }
+
+        if (workOrder.getRouteRev() == null) {
+            workOrder.setRouteRev(1L);
         }
 
         applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), null);

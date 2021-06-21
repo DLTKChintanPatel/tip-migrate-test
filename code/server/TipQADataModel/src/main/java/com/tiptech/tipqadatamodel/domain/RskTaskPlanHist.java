@@ -1,0 +1,425 @@
+// LINT_TAG 6613DA2279069B2C811678F38CB676A67D34A03B80D0D4C9FC6810BC52AA51AF
+package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.util.Date;
+
+
+import java.math.BigDecimal;
+
+public class RskTaskPlanHist extends DomainBase {
+    private long tpsn;
+    private long parentTpsn;
+    private long rsksn;
+    private String businessUnit;
+    private String taskCode;
+    private String taskDesc;
+    private Long taskPlanMtsn;
+    private long attachGrpTaskPlan;
+    private String isTaskPlanTextRevised;
+    private String taskComplete;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateCompleted;
+    private String completedBy;
+    private String inspectComplete;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateInspected;
+    private String inspectedBy;
+    private long revision;
+    private String whoModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateModified;
+    private Long taskId;
+    private Long predecessorId;
+    private String assignTo;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateActionDue;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateExtended;
+    private String extendedBy;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date nextEscDate;
+    private String lastEscLoginid;
+    private Long taskSequence;
+    private Long resultMtsn;
+    private long attachGrpResult;
+    private String isResultTextRevised;
+    private Long escsn;
+    private String isHeader;
+    private BigDecimal percentComplete;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date scheduledStartDate;
+    private String riskAssessmentLevel;
+    private BigDecimal occurrence;
+    private BigDecimal organization;
+    private BigDecimal effectiveness;
+    private long daysRequired;
+    private String riskDesc;
+    private String riskMitigations;
+    private long rskTaskPlanPk;
+    private long rskTaskPlanHistPk;
+    private String scheduleStatus;
+
+    public long getTpsn() {
+        return tpsn;
+    }
+
+    public void setTpsn(long tpsn) {
+        this.tpsn = tpsn;
+    }
+
+    public long getParentTpsn() {
+        return parentTpsn;
+    }
+
+    public void setParentTpsn(long parentTpsn) {
+        this.parentTpsn = parentTpsn;
+    }
+
+    public long getRsksn() {
+        return rsksn;
+    }
+
+    public void setRsksn(long rsksn) {
+        this.rsksn = rsksn;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getTaskCode() {
+        return taskCode;
+    }
+
+    public void setTaskCode(String taskCode) {
+        this.taskCode = taskCode;
+    }
+
+    public String getTaskDesc() {
+        return taskDesc;
+    }
+
+    public void setTaskDesc(String taskDesc) {
+        this.taskDesc = taskDesc;
+    }
+
+    public Long getTaskPlanMtsn() {
+        return taskPlanMtsn;
+    }
+
+    public void setTaskPlanMtsn(Long taskPlanMtsn) {
+        this.taskPlanMtsn = taskPlanMtsn;
+    }
+
+    public long getAttachGrpTaskPlan() {
+        return attachGrpTaskPlan;
+    }
+
+    public void setAttachGrpTaskPlan(long attachGrpTaskPlan) {
+        this.attachGrpTaskPlan = attachGrpTaskPlan;
+    }
+
+    public String getIsTaskPlanTextRevised() {
+        return isTaskPlanTextRevised;
+    }
+
+    public void setIsTaskPlanTextRevised(String isTaskPlanTextRevised) {
+        this.isTaskPlanTextRevised = isTaskPlanTextRevised;
+    }
+
+    public String getTaskComplete() {
+        return taskComplete;
+    }
+
+    public void setTaskComplete(String taskComplete) {
+        this.taskComplete = taskComplete;
+    }
+
+    public Date getDateCompleted() {
+        return dateCompleted;
+    }
+
+    public void setDateCompleted(Date dateCompleted) {
+        this.dateCompleted = dateCompleted;
+    }
+
+    public String getCompletedBy() {
+        return completedBy;
+    }
+
+    public void setCompletedBy(String completedBy) {
+        this.completedBy = completedBy;
+    }
+
+    public String getInspectComplete() {
+        return inspectComplete;
+    }
+
+    public void setInspectComplete(String inspectComplete) {
+        this.inspectComplete = inspectComplete;
+    }
+
+    public Date getDateInspected() {
+        return dateInspected;
+    }
+
+    public void setDateInspected(Date dateInspected) {
+        this.dateInspected = dateInspected;
+    }
+
+    public String getInspectedBy() {
+        return inspectedBy;
+    }
+
+    public void setInspectedBy(String inspectedBy) {
+        this.inspectedBy = inspectedBy;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public Long getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
+    }
+
+    public Long getPredecessorId() {
+        return predecessorId;
+    }
+
+    public void setPredecessorId(Long predecessorId) {
+        this.predecessorId = predecessorId;
+    }
+
+    public String getAssignTo() {
+        return assignTo;
+    }
+
+    public void setAssignTo(String assignTo) {
+        this.assignTo = assignTo;
+    }
+
+    public Date getDateActionDue() {
+        return dateActionDue;
+    }
+
+    public void setDateActionDue(Date dateActionDue) {
+        this.dateActionDue = dateActionDue;
+    }
+
+    public Date getDateExtended() {
+        return dateExtended;
+    }
+
+    public void setDateExtended(Date dateExtended) {
+        this.dateExtended = dateExtended;
+    }
+
+    public String getExtendedBy() {
+        return extendedBy;
+    }
+
+    public void setExtendedBy(String extendedBy) {
+        this.extendedBy = extendedBy;
+    }
+
+    public Date getNextEscDate() {
+        return nextEscDate;
+    }
+
+    public void setNextEscDate(Date nextEscDate) {
+        this.nextEscDate = nextEscDate;
+    }
+
+    public String getLastEscLoginid() {
+        return lastEscLoginid;
+    }
+
+    public void setLastEscLoginid(String lastEscLoginid) {
+        this.lastEscLoginid = lastEscLoginid;
+    }
+
+    public Long getTaskSequence() {
+        return taskSequence;
+    }
+
+    public void setTaskSequence(Long taskSequence) {
+        this.taskSequence = taskSequence;
+    }
+
+    public Long getResultMtsn() {
+        return resultMtsn;
+    }
+
+    public void setResultMtsn(Long resultMtsn) {
+        this.resultMtsn = resultMtsn;
+    }
+
+    public long getAttachGrpResult() {
+        return attachGrpResult;
+    }
+
+    public void setAttachGrpResult(long attachGrpResult) {
+        this.attachGrpResult = attachGrpResult;
+    }
+
+    public String getIsResultTextRevised() {
+        return isResultTextRevised;
+    }
+
+    public void setIsResultTextRevised(String isResultTextRevised) {
+        this.isResultTextRevised = isResultTextRevised;
+    }
+
+    public Long getEscsn() {
+        return escsn;
+    }
+
+    public void setEscsn(Long escsn) {
+        this.escsn = escsn;
+    }
+
+    public String getIsHeader() {
+        return isHeader;
+    }
+
+    public void setIsHeader(String isHeader) {
+        this.isHeader = isHeader;
+    }
+
+    public BigDecimal getPercentComplete() {
+        return percentComplete;
+    }
+
+    public void setPercentComplete(BigDecimal percentComplete) {
+        this.percentComplete = percentComplete;
+    }
+
+    public Date getScheduledStartDate() {
+        return scheduledStartDate;
+    }
+
+    public void setScheduledStartDate(Date scheduledStartDate) {
+        this.scheduledStartDate = scheduledStartDate;
+    }
+
+    public String getRiskAssessmentLevel() {
+        return riskAssessmentLevel;
+    }
+
+    public void setRiskAssessmentLevel(String riskAssessmentLevel) {
+        this.riskAssessmentLevel = riskAssessmentLevel;
+    }
+
+    public BigDecimal getOccurrence() {
+        return occurrence;
+    }
+
+    public void setOccurrence(BigDecimal occurrence) {
+        this.occurrence = occurrence;
+    }
+
+    public BigDecimal getOrganization() {
+        return organization;
+    }
+
+    public void setOrganization(BigDecimal organization) {
+        this.organization = organization;
+    }
+
+    public BigDecimal getEffectiveness() {
+        return effectiveness;
+    }
+
+    public void setEffectiveness(BigDecimal effectiveness) {
+        this.effectiveness = effectiveness;
+    }
+
+    public long getDaysRequired() {
+        return daysRequired;
+    }
+
+    public void setDaysRequired(long daysRequired) {
+        this.daysRequired = daysRequired;
+    }
+
+    public String getRiskDesc() {
+        return riskDesc;
+    }
+
+    public void setRiskDesc(String riskDesc) {
+        this.riskDesc = riskDesc;
+    }
+
+    public String getRiskMitigations() {
+        return riskMitigations;
+    }
+
+    public void setRiskMitigations(String riskMitigations) {
+        this.riskMitigations = riskMitigations;
+    }
+
+    public long getRskTaskPlanPk() {
+        return rskTaskPlanPk;
+    }
+
+    public void setRskTaskPlanPk(long rskTaskPlanPk) {
+        this.rskTaskPlanPk = rskTaskPlanPk;
+    }
+
+    public long getRskTaskPlanHistPk() {
+        return rskTaskPlanHistPk;
+    }
+
+    public void setRskTaskPlanHistPk(long rskTaskPlanHistPk) {
+        this.rskTaskPlanHistPk = rskTaskPlanHistPk;
+    }
+
+    public String getScheduleStatus() {
+        return scheduleStatus;
+    }
+
+    public void setScheduleStatus(String scheduleStatus) {
+        this.scheduleStatus = scheduleStatus;
+    }
+}

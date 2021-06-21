@@ -1,4 +1,4 @@
-// LINT_TAG D1E4B0613028DB4B0F27242F936F9454C1D17A82DAAF512F7A2DA880AB2BE331
+// LINT_TAG E8213166F42749DCEED2D61E41C8F39FC8E08277F4DA2A7469CB48304066E16D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1200,9 +1200,9 @@ public class ValidationService {
         } else {
             List<GProject> aRecord;
             if(session == null) {
-                aRecord = projectDAO.getContractList(null, null, value, "A", aBusinessUnits);
+                aRecord = projectDAO.getContractList(null, null, value, "A", aBusinessUnits, null);
             } else {
-                aRecord = projectDAO.getContractList(session, null, null, value, "A", aBusinessUnits);
+                aRecord = projectDAO.getContractList(session, null, null, value, "A", aBusinessUnits, null);
             }
             resultPair.isSuccessful = (!isNull(aRecord) && (!aRecord.isEmpty()) && "A".equals(aRecord.get(0).getrStatus()) && value.equals(aRecord.get(0).getPriorityRating()));
             if(!resultPair.isSuccessful) {

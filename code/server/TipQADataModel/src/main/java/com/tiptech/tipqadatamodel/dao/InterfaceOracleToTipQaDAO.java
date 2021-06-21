@@ -1,4 +1,4 @@
-// LINT_TAG 2CD4B042A2BF417BF22A70853B6051A5171742C4041585084550E70815E1BA3D
+// LINT_TAG 10E4792ED5A17753D9C9F0F955757DC403595DFA7E9292D063DD42394F11873B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5697,9 +5697,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if(serialPatternMatch(itemMasterForGeneration.getPatternNumber(), itemMasterForGeneration.getStartingSerialNumber())){
             SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
             serialNumberRangeRequestDTO.setStartingSerial(startingSerial);
-            if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber())) {
+            //skipping setting ending serial number as it creates issue with generation
+            /*if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber())) {
                 serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
-            }
+            }*/
             serialNumberRangeRequestDTO.setBusinessUnit(itemMasterForGeneration.getBusinessUnit());
             serialNumberRangeRequestDTO.setPartNumber(itemMasterForGeneration.getPartNumber());
             serialNumberRangeRequestDTO.setSerialPattern(itemMasterForGeneration.getPatternNumber());
