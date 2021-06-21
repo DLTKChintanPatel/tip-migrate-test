@@ -14,7 +14,7 @@
                         ng-click="vm.openChangeStatusPrompt()">
                     {{vm.vari[0].CHANGE_STATUS}}
                 </button>
-                <button class="btn btn-md bg-primary" type="button" ng-click="vm.downloadReport('Label')" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">
+                <button class="btn btn-md bg-primary" type="button" ng-disabled="!vm.domain.inventoryMasterListGridData.length" ng-click="vm.downloadReport('Label')" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">
                     {{vm.vari[0].PRINT_LABEL}}
                 </button>
                 <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.disableCopyRecordBtn()" ng-click="vm.copyRecordBtnClicked()">
@@ -248,7 +248,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
-                            <select class="form-control" style="width:80%"
+                            <select class="form-control" style="width:80%" ng-disabled = "vm.domain.isScreenReadOnly"
                                 ng-model="vm.domain.inventoryStatus" ng-options="x for x in vm.domain.statusListForChangeStatus"
                                 >
                             </select>
