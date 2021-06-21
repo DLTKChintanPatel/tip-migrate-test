@@ -1,4 +1,4 @@
-// LINT_TAG 3CBD10EF15BE9B4B9B675E485E31B462A515E860BA1495303B7E3C1DE7AB45D
+// LINT_TAG DD1E6D64471557B93F28D75F0D76275789E5115A4E994CC83B7F53A00993168A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -608,6 +608,9 @@ class CaClosureController extends CorrectiveActionController {
 
     saveCAData() {
         return new Promise( (resolve, reject) => {
+            //if auto processing flags are not resetting properly. setting default to false as closure does not have follow  up editability.
+            this.caRecord.isFollowupTextRevised = "F";
+            this.caRecord.isFollowupAttachmentRevised = "F";
             let coRecordParams = angular.copy( this.caRecord );
             coRecordParams.correct = angular.copy(this.caRecord);
             this.formatDatesDB ( coRecordParams );
