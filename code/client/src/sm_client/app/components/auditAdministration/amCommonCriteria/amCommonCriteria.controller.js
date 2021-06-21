@@ -1,7 +1,8 @@
-// LINT_TAG D936E9FC4C15DF7A533B246452FFBC720EEDC466FC227C66D1364E04C765DCA5
+// LINT_TAG 56FC0D21F78688AADBDBC94F185196CB2B611F078B0123A8942DFEF9242A550F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class AmCommonCriteriaController extends ComponentController {
     constructor ( name, dataService, amcommoncriteriadomain, amCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
@@ -20,6 +21,8 @@ class AmCommonCriteriaController extends ComponentController {
         this.domain.isScreenReadOnly = this.domain.accessType !== "E" || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit);
 
         this.vari = this.dataService.returnLanguage();
+
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -207,14 +210,16 @@ class AmCommonCriteriaController extends ComponentController {
     }
 
     cancelRecordChanges () {
-        this.domain.modifiedCritRecord = null;
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.recordCreationInProcess = false;
-        //this.updateButtons();
-        this.updateTextRevision();
-        this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.modifiedCritRecord = null;
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.recordCreationInProcess = false;
+            //this.updateButtons();
+            this.updateTextRevision();
+            this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     // newRecord () {
@@ -293,47 +298,49 @@ class AmCommonCriteriaController extends ComponentController {
     }
 
     saveDataToDb () {
-        $log.info( "saveDataToDb" );
-        let params = {
-            "auditCommonCriteria": this.domain.modifiedCritRecord,
-            "businessUnit":        this.userData.businessUnit,
-            "memoText":            this.domain.memoText,
-            "memoTextEdited":      this.domain.memoTextEdited,
-            "isDeleting":          false,
-            "histReactivate":      this.domain.histReactivate
-        };
-        this.amCommonCriteriaService.saveAmCommonCriteria( params ).then( data =>{
-            $log.info( "saveDataToDb result: ", data );
-            if ( data.message ) {
-                if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
-                    this.warningMessage = this.vari[0][data.message];
-                    angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
-                } else if ( data.message == "AM_CRIT_NOT_FOUND" ) {
-                    this.warningMessage = this.vari[0][data.message];
-                    angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
-                } else if (data.message == "USE_AM_COMM_HISTORY") {
-                    this.warningYesNoMessage = this.vari[0][data.message];
-                    angular.element('#duplicateCritWarningYesNoModal').modal('show');
-                } else {
-                    this.saveFunc = this.saveDataToDb;
-                    this.handleValidationErrors( data.message );
-                }
-            } else {
-                // this.domain.modifiedCritRecord = null;
-                if ( params.auditCommonCriteria.amCommCritPk ) {
-                    let index = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
-                    if ( index != -1 ) {
-                        this.domain.criteriaGridData[index] = data.auditCommonCriteria;
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            $log.info( "saveDataToDb" );
+            let params = {
+                "auditCommonCriteria": this.domain.modifiedCritRecord,
+                "businessUnit":        this.userData.businessUnit,
+                "memoText":            this.domain.memoText,
+                "memoTextEdited":      this.domain.memoTextEdited,
+                "isDeleting":          false,
+                "histReactivate":      this.domain.histReactivate
+            };
+            this.amCommonCriteriaService.saveAmCommonCriteria( params ).then( data =>{
+                $log.info( "saveDataToDb result: ", data );
+                if ( data.message ) {
+                    if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
+                        this.warningMessage = this.vari[0][data.message];
+                        angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
+                    } else if ( data.message == "AM_CRIT_NOT_FOUND" ) {
+                        this.warningMessage = this.vari[0][data.message];
+                        angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
+                    } else if (data.message == "USE_AM_COMM_HISTORY") {
+                        this.warningYesNoMessage = this.vari[0][data.message];
+                        angular.element('#duplicateCritWarningYesNoModal').modal('show');
+                    } else {
+                        this.saveFunc = this.saveDataToDb;
+                        this.handleValidationErrors( data.message );
                     }
-                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.auditCommonCriteria;
                 } else {
-                    // this.domain.criteriaGridData.push( data.critRecord );
-                    this.domain.currentGridResults.push( data.auditCommonCriteria );
-                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    // this.domain.modifiedCritRecord = null;
+                    if ( params.auditCommonCriteria.amCommCritPk ) {
+                        let index = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                        if ( index != -1 ) {
+                            this.domain.criteriaGridData[index] = data.auditCommonCriteria;
+                        }
+                        this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.auditCommonCriteria;
+                    } else {
+                        // this.domain.criteriaGridData.push( data.critRecord );
+                        this.domain.currentGridResults.push( data.auditCommonCriteria );
+                        this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    }
+                    this.setRecord( data.auditCommonCriteria, this.Scope );
                 }
-                this.setRecord( data.auditCommonCriteria, this.Scope );
-            }
-        } );
+            } );
+        });
     }
 
     openReactiveConfirmModal() {

@@ -863,7 +863,7 @@ class RskProcessingController extends RiskManagementController {
     }
 
     openTaskPlanning() {
-        this.$state.go('app.advproductquality.rsktaskplan');
+        this.$state.go('app.riskmanagement.rsktaskplan');
     }
 }
 

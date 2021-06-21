@@ -1,4 +1,4 @@
-// LINT_TAG F0AAA76D06681A61492F56C1290E4C7A8648DAB115B72A9CC624940B7F568B78
+// LINT_TAG D78FDB01D948A27EA82EAA4BD93DD0F80BF3660EED9B14B27F1CC32CE5A78855
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -94,6 +94,7 @@ class LoginIdDetailsController extends LoginIdController {
             this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
         }
         this.domain.digitalSignatureAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
+        this.domain.allAttachmentBarSettings = [ this.domain.digitalSignatureAttachmentSettings ];
     }
 
     saveDigitalSignatureAttachment(attachmentGrp) {

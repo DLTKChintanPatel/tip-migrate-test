@@ -1,4 +1,4 @@
-// LINT_TAG 5EFEECED6CE562BB0987C5F8A5A35DE8A5D9B4256D3479DEFA68465C74E955F6
+// LINT_TAG CFE246D6B7DF0EBC8D4ABD278E11D0C453E5B47BDAF7DA9D7889EAFE2E0A2DA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,7 @@ class DMTaskPlanTemplateController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.dmTaskPlanTemplateService = dmTaskPlanTemplateService;
         this.vari = this.dataService.returnLanguage();
+        this.validateUnAuthorizedAccess("DMfrmGTaskPlanTemplates657");
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -129,6 +130,17 @@ class DMTaskPlanTemplateController extends ComponentController {
 
     showWarningMessage(message) {
         this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_PLAN_TEMPLATE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSelectedRecord();
+                }
+            });
     }
 
     reactivateSelectedRecord() {
