@@ -324,7 +324,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}" >{{vm.vari[0].SITE_CODE}}</label>
                                     <!-- <input type="text" maxlength="15" class="form-control" ng-model="vm.record.siteCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                         ng-change="vm.dataModified()" name="none" autocomplete="off"> -->
-                                    <select class="form-control" class="form-control input-sm " ng-model="vm.record.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:44')"></select>
+                                    <select class="form-control" class="form-control input-sm " ng-model="vm.record.siteCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-options="siteCode for siteCode in vm.siteCodeList" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:44')"></select>
                                 </div>
                             </div>
 
