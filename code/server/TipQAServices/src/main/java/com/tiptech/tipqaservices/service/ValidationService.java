@@ -1,4 +1,4 @@
-// LINT_TAG 74BCDA3F23D0E2C0016539731381E4D4FDDE65105B673B6B16D91E18768911C7
+// LINT_TAG E8D494B05E1EE726B738CFD0ED73B3D9E55622AE565380A82B22D22F6D49EFB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1503,10 +1503,12 @@ public class ValidationService {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
-        }
-        else if(poLineNumber == null || poReleaseNum == null) {
+        } else if(poLineNumber == null) {
             resultPair.isSuccessful = false;
-            resultPair.message = constructFailMessage(aValidationType, "Po Number", poNumber);
+            resultPair.message = constructFailMessage(aValidationType, "Po Line Number", poLineNumber.toString());
+        } else if(poReleaseNum == null) {
+            resultPair.isSuccessful = false;
+            resultPair.message = constructFailMessage(aValidationType, "Po Release Number", poReleaseNum.toString());
         } else {
             RiPoLineItem aRecord = riPoLineItemDAO.getSiRecordsForPOWithSupplier(businessUnit, poNumber, poLineNumber.longValue(), poReleaseNum.longValue(), supplier);
             resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
