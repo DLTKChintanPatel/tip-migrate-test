@@ -2,16 +2,16 @@
     <div id="CADiscrepancyParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-4">
-                <button class="btn btn-default" ng-click="vm.clickFirst()" ng-attr-title="{{vm.vari[0].FIRST_LETTER}}">
+                <button class="btn btn-default" ng-disabled = "!vm.allowFirst()" ng-click="vm.clickFirst()" ng-attr-title="{{vm.vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()" ng-attr-title="{{vm.vari[0].PREVIOUS_LETTER}}">
+                <button class="btn btn-default" ng-disabled = "!vm.allowPrevious()" ng-click="vm.clickPrevious()" ng-attr-title="{{vm.vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()" ng-attr-title="{{vm.vari[0].NEXT_LETTER}}">
+                <button class="btn btn-default" ng-disabled = "!vm.allowNext()" ng-click="vm.clickNext()" ng-attr-title="{{vm.vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
+                <button class="btn btn-default" ng-disabled = "!vm.allowLast()" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.caRecord.caStatus != 'NEW'" ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
