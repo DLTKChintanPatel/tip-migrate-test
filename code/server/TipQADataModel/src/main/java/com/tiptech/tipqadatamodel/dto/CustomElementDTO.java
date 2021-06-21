@@ -45,6 +45,7 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToSN;
     private String appliesToSR;
     private String appliesToAPQ;
+    private String appliesToRSK;
     private String appliesToFME;
     private String dataCaptureLevel;
     private String carryForwardData;
@@ -319,6 +320,14 @@ public class CustomElementDTO extends BaseDTO{
         this.appliesToAPQ = appliesToAPQ;
     }
 
+    public String getAppliesToRSK() {
+        return appliesToRSK;
+    }
+
+    public void setAppliesToRSK(String appliesToRSK) {
+        this.appliesToRSK = appliesToRSK;
+    }
+
     public String getAppliesToFME() {
         return appliesToFME;
     }
@@ -345,7 +354,7 @@ public class CustomElementDTO extends BaseDTO{
 
     @Override
     public String toString() {
-        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToAM=" + appliesToAM + ", appliesToCA=" + appliesToCA + ", appliesToCH=" + appliesToCH + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", appliesToIP=" + appliesToIP + ", appliesToNC=" + appliesToNC + ", appliesToRI=" + appliesToRI + ", appliesToSN=" + appliesToSN + ", appliesToSR=" + appliesToSR + ", appliesToAPQ=" + appliesToAPQ + "appliesToFME=" + appliesToFME + ", RStatus=" + RStatus + '}';
+        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToAM=" + appliesToAM + ", appliesToCA=" + appliesToCA + ", appliesToCH=" + appliesToCH + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", appliesToIP=" + appliesToIP + ", appliesToNC=" + appliesToNC + ", appliesToRI=" + appliesToRI + ", appliesToSN=" + appliesToSN + ", appliesToSR=" + appliesToSR + ", appliesToAPQ=" + appliesToAPQ + ", appliesToRSK=" + appliesToRSK + ",appliesToFME=" + appliesToFME + ", RStatus=" + RStatus + '}';
     }
 
 }
