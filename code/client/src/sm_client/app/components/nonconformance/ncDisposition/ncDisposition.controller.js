@@ -1,4 +1,4 @@
-// LINT_TAG 69E51050A720ED953EED6FECBB6A3D9F196299B5B2A20FFCAADFE61BB9075C8B
+// LINT_TAG FB28E7F20CF572EB8E797E259AD421C03DEE4115C0B966C4A468FA7AC888BF36
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1645,6 +1645,7 @@ class ncDispositionController extends NonconformanceController {
 
     saveDispositionData(autoDisplayPopup) {
         return this.$q((resolve, reject) => {
+            this.domain.saveDispositionCalled = true;
             let ncLineList = angular.copy(this.ncData.nclinesD);
             for (var i = 0; i < ncLineList.length; i++) {
                 ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -1661,6 +1662,7 @@ class ncDispositionController extends NonconformanceController {
             this.ncDispositionService.saveNcDisposition(params).then(data => {
                 $log.info('Received: ', data);
                 let message = data.message;
+                this.domain.saveDispositionCalled = false;
                 if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -1798,9 +1800,11 @@ class ncDispositionController extends NonconformanceController {
                                     this.processChildNc();
                                     resolve([]);
                                 } else {
+                                    if (!this.domain.saveDispositionCalled) {
                                     this.saveDispositionData(autoDisplayPopup).then( () => {
                                         resolve([]);
                                     });
+                                }
                                 }
                             });
                     }
