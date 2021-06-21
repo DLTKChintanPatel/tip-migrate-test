@@ -1,4 +1,4 @@
-// LINT_TAG ED5E9980982037E1EE88203ED6FA628972DBDA1605216209A7DFCC34AFD57D33
+// LINT_TAG 15C1E883761BB27F4EB2DF6A6781FEE0827D95232D03251E32FF6AE064168865
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2358,7 +2358,8 @@ class NcIdentificationController extends NonconformanceController {
         if (this.isFromNcUIConfig) {
             this.setIsStatusViewOnly(true);
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && (this.domain.isNcCreating || !this.ncData.recordAlreadyLocked));
+            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus &&
+                                    (this.domain.isNcCreating || !this.ncData.recordAlreadyLocked) && this.domain.relatedNcTypeAllowsEdit);
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -4162,7 +4163,7 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.serialTracebilityBtn();
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
-        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess);
+        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess && this.domain.relatedNcTypeAllowsEdit);
     }
 
     serialTracebilityBtn() {
