@@ -109,6 +109,9 @@ public class InfoDrilldownService {
 
     @Autowired
     private AcIdsDAO acIdsDAO;
+
+    @Autowired
+    private UserService userService;
     
     final static Logger logger = LogManager.getLogger(InfoDrilldownService.class);
  
@@ -453,7 +456,7 @@ public class InfoDrilldownService {
     
     private Map<String, String> getSupplierInfo(InfoDrilldownRequestDTO request) {
         Map<String,String> response = new LinkedHashMap();
-        GVendor supplier = supplierDAO.getSupplier(request.getDrilldownValue(), request.getBusinessUnit(), null);
+        GVendor supplier = supplierDAO.getSupplier(request.getDrilldownValue(), request.getBusinessUnit(), userService.getParentBusinessUnit(request.getBusinessUnit()));
         if (supplier == null) {
             response.put("RECORD_NOT_FOUND", "");
         } else {
@@ -471,7 +474,7 @@ public class InfoDrilldownService {
                 response.put("SUBTIER_TYPE", supplier.getSubtierType());
                 response.put("BUSINESS_UNIT", supplier.getBusinessUnit());
             } else {
-                GVendorSites venderSites = gVenderSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getDrilldownValue2(), request.getDrilldownValue());
+                GVendorSites venderSites = gVenderSitesDAO.getVendorDetails(supplier.getBusinessUnit(), request.getDrilldownValue2(), request.getDrilldownValue());
                 if(venderSites == null) {
                     response.put("RECORD_NOT_FOUND", "");
                 } else {

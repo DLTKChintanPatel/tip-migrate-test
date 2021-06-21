@@ -1,4 +1,4 @@
-// LINT_TAG 24FFDFCED864440843102ECA8FD33D83ADD403B546264FC3A93B5AFAD3162BE9
+// LINT_TAG 9E5BEA617FAD4514082967440D84C65F70B19D7A095F631E660B80B5FA8E90A2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -869,6 +869,10 @@ public class UserService {
         List userAPQTypesCreate = securityDAO.getUserAPQTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userAPQTypesEdit = securityDAO.getUserAPQTypesEdit(businessUnit, businessUnitList, securityGroupList);
         List userAPQTypesClose = securityDAO.getUserAPQTypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesView = securityDAO.getUserRSKTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesCreate = securityDAO.getUserRSKTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesEdit = securityDAO.getUserRSKTypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesClose = securityDAO.getUserRSKTypesClose(businessUnit, businessUnitList, securityGroupList);
 
         Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
@@ -893,6 +897,10 @@ public class UserService {
         allowDenyMap.put("APQTypesCreate", userAPQTypesCreate);
         allowDenyMap.put("APQTypesEdit", userAPQTypesEdit);
         allowDenyMap.put("APQTypesClose", userAPQTypesClose);
+        allowDenyMap.put("RSKTypesView", userRSKTypesView);
+        allowDenyMap.put("RSKTypesCreate", userRSKTypesCreate);
+        allowDenyMap.put("RSKTypesEdit", userRSKTypesEdit);
+        allowDenyMap.put("RSKTypesClose", userRSKTypesClose);
         return allowDenyMap;
     }
 
@@ -1223,6 +1231,12 @@ public class UserService {
         ValidatePasswordResponseDTO response = new ValidatePasswordResponseDTO();
         AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
         response.setIsValid(validate(request.getLoginId(), request.getPassword(), acIds));
+        return response;
+    }
+
+    public UserLoginResponseDTO loginSuccess(UserLoginRequestDTO userLoginRequestDTO) throws SQLException {
+        UserLoginResponseDTO response = new UserLoginResponseDTO();
+        businessUnitDAO.setLoginSuccess(userLoginRequestDTO.getLoginId(), true);
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A038ED49C0938208057A0C30B6CD00BDCBB132B6B63051E3427A93A2B4BC823F
+// LINT_TAG 10EB79BF26DDAEACF1DA95FCD078958FBB92D3BD6502830BC1CA2905CBC4C098
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1276,7 +1276,10 @@ public class GageAndToolService {
                     this.updateMemoText(req, gtMaster);
                     if(!isNullorEmpty(gtMaster.getRecalcCalDue()) && "T".equals(gtMaster.getRecalcCalDue()) && gtMaster.getRecalcCalStatusDate() == null) {
                         gtMaster.setRecalcCalStatusDate(now);
-                     }
+                    }
+                    if (!isNull(gtMaster.getCalDueDate())) {
+                        gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscOverdueCalib(), gtMaster.getBusinessUnit()));
+                    }
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
                 }

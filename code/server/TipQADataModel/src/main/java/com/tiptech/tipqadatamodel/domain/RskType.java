@@ -2017,4 +2017,6 @@ public class RskType extends DomainBase {
     public void setAppliesToSr(String appliesToSr) {
         this.appliesToSr = appliesToSr;
     }
+
+
 }

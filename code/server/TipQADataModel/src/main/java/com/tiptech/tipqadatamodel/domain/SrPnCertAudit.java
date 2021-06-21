@@ -26,6 +26,7 @@ public class SrPnCertAudit  extends DomainBase {
      private String skipLotApproved;
      private String mfgPartNumber;
      private String hostOrganization;
+     private SrPnCertAuditExt srPnCertAuditExt;
 
     public SrPnCertAudit() {
         super();
@@ -167,6 +168,13 @@ public class SrPnCertAudit  extends DomainBase {
         this.hostOrganization = hostOrganization;
     }
 
+    public SrPnCertAuditExt getSrPnCertAuditExt() {
+        return srPnCertAuditExt;
+    }
+
+    public void setSrPnCertAuditExt(SrPnCertAuditExt srPnCertAuditExt) {
+        this.srPnCertAuditExt = srPnCertAuditExt;
+    }
 }
 
 

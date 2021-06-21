@@ -20,6 +20,8 @@ public class DashboardActionCountDTO {
     private int dmTaskCount;
     private int apqCount;
     private int apqTaskCount;
+    private int rskCount;
+    private int rskTaskCount;
     /*private int ipCriteriaCount;
     private int ipCommCritCount;
     private int riCriteriaCount;
@@ -120,6 +122,22 @@ public class DashboardActionCountDTO {
 
     public void setDmCount(int dmCount) {
         this.dmCount = dmCount;
+    }
+
+    public int getRskCount() {
+        return rskCount;
+    }
+
+    public void setRskCount(int rskCount) {
+        this.rskCount = rskCount;
+    }
+
+    public int getRskTaskCount() {
+        return rskTaskCount;
+    }
+
+    public void setRskTaskCount(int rskTaskCount) {
+        this.rskTaskCount = rskTaskCount;
     }
 
     /*public int getIpCriteriaCount() {

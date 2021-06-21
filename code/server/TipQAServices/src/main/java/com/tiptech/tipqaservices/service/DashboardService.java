@@ -833,6 +833,7 @@ public class DashboardService {
         List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
         List<String> amTypesToView = allowDenyMap.get("AMTypesView");
         List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
+        List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -1050,6 +1051,17 @@ public class DashboardService {
                     }
                 }
 
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), rskTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setRskCount(userMap.get(log));
+                        }
+                    }
+                }
+
                 mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
@@ -1257,6 +1269,28 @@ public class DashboardService {
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
                         dto.setApqTaskCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getAssignedRskCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setRskCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getAssignedToRskTaskCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setRskTaskCount(userMap.get(log));
                     }
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 1F7834A320009ECA7B3BA2B6DC1C0B4CF6025590E4DFBF375AEBE44392C67BC6
+// LINT_TAG D560260422CA70C1DC4DA4DB727D4D18AC6DBC3A3A50834FBE314FAA3F1AEBFB
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -463,7 +463,8 @@ public final class EnumTypes {
         PO_CLAUSE ("POClause"),
         SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
         WORK_ORDER_BOM("WorkOrderBOM"),
-        WORK_ORDER_PICKLIST("WorkOrderPickList");
+        WORK_ORDER_PICKLIST("WorkOrderPickList"),
+        WORK_ORDER_ROUTING("WorkOrderRouting");
 
         private final String value;
 
@@ -817,6 +818,22 @@ public final class EnumTypes {
         }
     }
 
+    public static enum RSK_SCREEN_NAME {
+        RSK_IDENTIFICATION("rskIdentification"),
+        RSK_PROCESSING("rskProcessing"),
+        RSK_CLOSURE("rskClosure");
+
+        private final String value;
+
+        private RSK_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
 	public enum PLAN_APPROVAL_STATUS {
         NEW("NEW"),
         WAITING("WAITING"),
@@ -842,6 +859,22 @@ public final class EnumTypes {
         private final String value;
 
         SAP_MSGFN(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum SR_UPDATE_TYPE {
+        ADDED("ADDED"),
+        UPDATED("UPDATED"),
+        DELETED("DELETED");
+
+        private final String value;
+
+        SR_UPDATE_TYPE(String value) {
             this.value = value;
         }
 
