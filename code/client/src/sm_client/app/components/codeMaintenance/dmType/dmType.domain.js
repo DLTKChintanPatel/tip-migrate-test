@@ -1,4 +1,4 @@
-// LINT_TAG 196B78DE92F9F81CC90DD6F13593CC3BAB5EE9BC825774B911B816BD7D2E15FA
+// LINT_TAG F7F9BE05FBD88F1A9D75B80ADDCDF7B555481C10DC5D3C97DF27313DF68A00EC
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -107,7 +107,7 @@ class dmTypeDomain {
             "editAuthorWoReverse":       "F",
             "editOwnerWoReverse":        "F",
             "editDocRevisionWoReverse":  "F",
-            "activeViewReleasedNoti":    "P",
+            "activeViewReleasedNoti":    "F",
             "dmTypeExt":                 {
                 "useEmailForDm":        userData.businessUnitObj.useEmailForDm,
                 "notiTempltWarnUser":   'Default DM Escalation Template',
