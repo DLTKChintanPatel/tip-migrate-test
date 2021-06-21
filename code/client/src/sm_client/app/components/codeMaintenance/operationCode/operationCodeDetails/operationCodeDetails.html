@@ -283,7 +283,7 @@
                         </div>
                         <div class="col-sm-12" >
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                            <input type="text" validate-number ng-model="vm.operationRecord.minToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isPlanApproved || vm.isToolNumberDisable"
+                            <input type="text" maxlength = "10" validate-number ng-model="vm.operationRecord.minToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isPlanApproved || vm.isToolNumberDisable"
                             class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"
                             ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:38')" />                     
                         </div>
