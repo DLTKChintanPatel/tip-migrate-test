@@ -1,4 +1,4 @@
-// LINT_TAG EF531175251CCEC963E0B819E80636EF077AE3A03F22B36B1BA2EA139B844FA9
+// LINT_TAG CF15A071363F6312672F7FE9F47877748877ADBF94ACFCFB8509CD3785D6CBF1
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -298,7 +298,7 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
                     self.dataModified(true, false);
                 };
             }
-            if ( e.dataField == "allowEdit" ) {
+            if ( e.parentType == 'dataRow' && e.dataField == "allowEdit" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowEdit = args.value == true ? 'T' : 'F';
