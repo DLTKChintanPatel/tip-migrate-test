@@ -1,4 +1,4 @@
-// LINT_TAG 73DB31BFA8CBF682BA9A5545D29904066A2F606C45A00B537857B17AC5331938
+// LINT_TAG 1C6D644B99DB2E91C8F74405B25998D2C3DB2FE8F4DAF3422938D3B2B1E71FE8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1191,6 +1191,14 @@ class DataService {
         } else {
             return this.doPut('deleteLoggedInUsers', params);
         }
+    }
+
+    loginSuccess(loginId, businessUnit) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut('loginSuccess', params);
     }
     // Start NonconformanceClosureController
 
@@ -2506,8 +2514,16 @@ class DataService {
         return this.doPut('ca/getCaTypeApprGroupRelList', params);
     }
 
+    getRskTypeApprGroupRelList(params) {
+        return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
     updateSaveCaApprGroupRelRecord(params) {
         return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
+    }
+
+    updateSaveRskApprGroupRelRecord(params) {
+        return this.doPut('rsk/updateSaveRskApprGroupRelRecord', params);
     }
 
     deleteCaTypeApprGroupRelRecord(params) {
@@ -2560,6 +2576,10 @@ class DataService {
 
     deleteCaTypeFactoryCdRelRecord(params) {
         return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getRskTypeProcessCdRelList(params) {
+        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
     }
 
     getCaTypeProcessCdRelList(params) {
@@ -9546,6 +9566,10 @@ class DataService {
         return this.doPut('saveOrUpdateFailureModeEffectsModule', params);
     }
 
+    saveOrUpdateRiskManagementModule(params) {
+        return this.doPut('saveOrUpdateRiskManagementModule', params);
+    }
+
     getSecGrpToApqTypeRelList(params) {
         return this.doPut("securityGroup/apqTypeRel/list", params);
     }
@@ -9774,6 +9798,10 @@ class DataService {
         return this.doPut('apq/createOrUpdate', params);
     }
 
+    saveOrUpdateRskRecord(params) {
+        return this.doPut('rsk/createOrUpdate', params);
+    }
+
     getApqTypesToCreate(params) {
         return this.doPut('apq/getApqTypesToCreate', params);
     }
@@ -9801,6 +9829,11 @@ class DataService {
     getApqTaskPlanList(params) {
         return this.doPut('apq/getApqTaskPlanList', params);
     }
+
+    getRskTaskPlanList(params) {
+        return this.doPut('rsk/getRskTaskPlanList', params);
+    }
+
 
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
@@ -10052,9 +10085,9 @@ class DataService {
         return this.doPut('SFEDashboard/saveSfeOperator', params);
     }
 
-    saveOrUpdateRiskManagementModule(params) {
-        return this.doPut('saveriskmanagementmoduledata', params);
-    }
+    // saveOrUpdateRiskManagementModule(params) {
+    //     return this.doPut('saveriskmanagementmoduledata', params);
+    // }
 
     getSecGrpToRskTypeRelList(params) {
         return this.doPut("securityGroup/rskTypeRel/list", params);
@@ -10066,6 +10099,20 @@ class DataService {
 
     saveOrUpdateRskType(params) {
         return this.doPut('rsk/saveOrUpdateRskType', params);
+    }
+
+    getRskAuxiliaryData(params) {
+        return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+    getRskTypesForReport(params) {
+        return this.doPut('rsk/getRskTypesForReport', params);
+    }
+    getRskTypeListforCurrentBu(params) {
+        return this.doPut('rsk/getRskTypeListForEscRsk', params);
+    }
+    getRskTypesToCreate(params) {
+        return this.doPut('rsk/getRskTypesToCreate', params);
     }
 
     lookupLotCode (params, hideLoadPanel = false) {
@@ -10158,6 +10205,54 @@ class DataService {
 
     downloadMenuItemAccessReport(params) {
         return this.doPut('ac/getMenuItemAccessReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getSupplierProcessCapabilitiesForHist(params) {
+        return this.doPut('sm/supplierProcessCapability/history', params);
+    }
+
+    getSupplierAuditList(params) {
+        return this.doPut('sm/supplierHistory', params);
+    }
+
+    getPartStatusBySupplierRevision(params) {
+        return this.doPut('sm/getPartStatusBySupplierRevision', params);
+    }
+
+    getSupplierAddressBySupplierRevision(params) {
+        return this.doPut('sm/supplierAddress/history', params);
+    }
+
+    getSupplierReportSetupBySupplierRevision(params) {
+        return this.doPut('sm/supplierReportSetup/history', params);
+    }
+
+    getSupplierStatusHistBySupplierRevision(params) {
+        return this.doPut('sm/supplierStatus/history', params);
+    }
+
+    getCommodityStatusBySupplierRevision(params) {
+        return this.doPut('sm/getCommodityStatusBySupplierRevision', params);
+    }
+
+    getSupplierCurrentRatingBySupplierRevision(params) {
+        return this.doPut('sm/currentRating/history', params);
+    }
+
+    getDocumentsForSupplierRevision(params) {
+        return this.doPut('sm/getDocumentsForSupplierRevision', params);
+    }
+
+    getSupplierSurveyResultsBySupplierRevision(params) {
+        return this.doPut('sm/surveyResults/history', params);
+    }
+
+    getSubtiersForSupplierRevision(params) {
+        return this.doPut('sm/getSubtiersForSupplierRevision', params);
+    }
+
+    getPartCertificationBySupplierRevision(params) {
+        return this.doPut('sm/getPartCertificationBySupplierRevision', params);
     }
 
     static factory($q, $http, restService) {

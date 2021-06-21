@@ -1,4 +1,4 @@
-// LINT_TAG 14710A02911C9D65658B5562B4AB3B8935CB62E4B7C7F70148D59019C1DA681D
+// LINT_TAG 7DF760FD5F78BE0595DAAE389D5EC08A631A6D17DBD1A19F0DC8F5E0971EF23
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
@@ -66,15 +66,15 @@ class RskTypeListController extends RskTypeController {
             } else {
                 if (data.rskTypeList) {
                     let dateModifiedData = data.rskTypeList.map(row => {
-                        this.domain.convertDataForUi(row);
-
+                        this.prepareDataForUi(row);
                         return row;
                     });
-                    this.domain.rskTypeGridOriginalData = dateModifiedData;
+                    this.domain.rskTypeGridOriginalData = angular.copy(dateModifiedData);
+                    this.domain.rskTypeGridData = angular.copy(dateModifiedData);
+                    this.domain.createMapSource();
                 } else {
                     this.domain.rskTypeGridData = [];
                 }
-                this.rskTypeFilter();
                 this.domain.firstLoad = true;
             }
         });
@@ -167,6 +167,16 @@ class RskTypeListController extends RskTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.rskTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    prepareDataForUi(record) {
+        record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
+        this.convertDataForUi(record);
+        record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
+    }
+
+    convertDataForUi(item) {
+        this.domain.dataToConvert.forEach(x => item[x] = item[x] == "T");
     }
 
     rskTypeFilter() {

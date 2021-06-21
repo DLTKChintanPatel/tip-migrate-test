@@ -61,8 +61,11 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
-        this.getDefectCodeList();
-        this.getNcTypeToDefectCodeTypeListData();
+
+        this.getDefectCodeList().then(() =>{
+            this.getNcTypeToDefectCodeTypeListData();
+        });
+        
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
@@ -430,6 +433,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
     }
 
     getDefectCodeList() {
+        var deferred = this.$q.defer();
         if (this.domain.defectCodeList && this.domain.defectCodeList.length == 0) {
             let params = {
                 "defectCode":   "",
@@ -444,8 +448,12 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
                 } else {
                     this.domain.defectCodeList = data.data.gDefectCodes ? data.data.gDefectCodes : [];
                 }
+                deferred.resolve( [] );
             });
+        } else {
+            deferred.resolve( [] );
         }
+		return deferred.promise;
     }
 
     cleanup ( eventType, event ) {

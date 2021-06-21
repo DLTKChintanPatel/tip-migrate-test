@@ -1,4 +1,4 @@
-// LINT_TAG 403DC71B0B561758F922A6DC4BFBBE25763ADDF6C484F727C5B6EBCBABAF97A4
+// LINT_TAG D73DBBB02299094F23C3237620DE1B5C43E4DCD8999F3EF19EBC561137FD0C09
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -6,6 +6,7 @@ import GridController from '../grid/grid.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport, openReportOption } from './../common/emailReport/emailReport.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class AuditProcessController extends ComponentController {
     constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -21,6 +22,7 @@ class AuditProcessController extends ComponentController {
         this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -109,6 +111,9 @@ class AuditProcessController extends ComponentController {
     }
 
     canDeleteAudit() {
+        if (this.domain.recordChanged) {
+            return true;
+        }
         if ((this.domain.isAuditReadOnly)) {
             return true;
         }
@@ -202,7 +207,7 @@ class AuditProcessController extends ComponentController {
 
     canEditAudits() {
         let allowScheduling = false;
-        if ((!this.domain.isAuditReadOnly) && (!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if (!this.domain.recordChanged && (!this.domain.isAuditReadOnly) && (!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             allowScheduling = true;
         }
         return allowScheduling;
@@ -228,7 +233,9 @@ class AuditProcessController extends ComponentController {
     }
 
     saveChanges() {
-        this.scope.$broadcast('AM_RECORD_SAVE');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('AM_RECORD_SAVE');
+        });
     }
 
     viewReactivateButton() {
@@ -795,15 +802,17 @@ class AuditProcessController extends ComponentController {
     }
 
     cancelChanges() {
-        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
-            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
-            this.scope.$broadcast('AM_RECORD_CHANGED');
-            this.unlockAudit();
-            this.clearRecordChanged();
-        } else {
-            this.clearRecordChanged();
-            this.$state.go('app.auditprocess.auditlist');
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
+                this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
+                this.scope.$broadcast('AM_RECORD_CHANGED');
+                this.unlockAudit();
+                this.clearRecordChanged();
+            } else {
+                this.clearRecordChanged();
+                this.$state.go('app.auditprocess.auditlist');
+            }
+        });
     }
 
     // showAuditTrail() {
@@ -1017,6 +1026,8 @@ class AuditProcessController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;

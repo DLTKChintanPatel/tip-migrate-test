@@ -1,4 +1,4 @@
-// LINT_TAG 8D7C167E8044839745A7E8B389BDF579DFF371278877F9976F4D8566A836B254
+// LINT_TAG 575491BD0092DF09B6D3B66C9369EB6D839A94876869A9966DE0D34F4CEB6E91
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -103,6 +103,7 @@ class AssetRepairController extends CodeMaintenanceController {
             "ncRequired":       this.domain.currentSelectedRecord.ncRequired,
             "replaceAction":    this.domain.currentSelectedRecord.replaceAction,
             "RStatus":          "I",
+            "warningAccepted":  []
         };
 
         this.deleteAssetRepair( params )
@@ -140,6 +141,7 @@ class AssetRepairController extends CodeMaintenanceController {
             "ncRequired":       this.domain.currentSelectedRecord.ncRequired,
             "replaceAction":    this.domain.currentSelectedRecord.replaceAction,
             "RStatus":          "A",
+            "warningAccepted":  []
         };
 
         this.deleteAssetRepair( params )

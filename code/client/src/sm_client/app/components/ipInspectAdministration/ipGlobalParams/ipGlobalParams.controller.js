@@ -1,7 +1,8 @@
-// LINT_TAG D7E694DEA7E93B4A2CD30D62E2AA26162333A484C58F3569F603652F48F62884
+// LINT_TAG 620C718B582B85D137A47DE548B6DE0E205C1E44895C27B1B8FAE6142FB6AB31
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class IpGlobalParamsController extends ComponentController {
     constructor ( name, dataService, ipglobalparamsdomain, ipglobalparamsservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -14,6 +15,8 @@ class IpGlobalParamsController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.ipGlobalParamsService = ipglobalparamsservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
+        this.hasSavedAttachmentBars = false;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -179,11 +182,13 @@ class IpGlobalParamsController extends ComponentController {
     }
 
     cancelEdit() {
-        this.domain.dataChanged = false;
-        this.domain.saveDataDisable = true;
-        this.domain.screenEditable = false;
-        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.dataChanged = false;
+            this.domain.saveDataDisable = true;
+            this.domain.screenEditable = false;
+            this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     checkSaveDataFlag () {
@@ -223,34 +228,36 @@ class IpGlobalParamsController extends ComponentController {
     }
 
     saveDataToDb () {
-        $log.info( "saveDataToDb" );
-        this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
-        this.domain.selectedListRow.aqlDflt = parseFloat(this.domain.selectedListRow.aqlDflt);
-        let params = {
-            "ipSetup":      this.domain.selectedListRow,
-            "businessUnit": this.domain.selectedListRow.businessUnit,
-        //     "isCreating":           ( this.domain.selectedListRow.ipSetupPk != 0 && this.domain.selectedListRow.ipSetupPk > 0 ) ? false : true,
-        //     "isUpdating":            this.domain.selectedListRow.ipSetupPk > 0 ? true : false,
-        };
-        this.dataService.saveUpdateIpSetupRecord( params ).then( data =>{
-            $log.info( "saveDataToDb result: ", data );
-            if ( data.data.message && data.data.message != "NO_MODIFICATION_MADE" ) {
-                this.warningMessage = data.data.message;
-                angular.element( "#ipGlobalParamsParentWarningModal" ).modal( "show" );
-            } else {
-                if (data.data.message == "NO_MODIFICATION_MADE") {
-                    this.cancelEdit();
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            $log.info( "saveDataToDb" );
+            this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
+            this.domain.selectedListRow.aqlDflt = parseFloat(this.domain.selectedListRow.aqlDflt);
+            let params = {
+                "ipSetup":      this.domain.selectedListRow,
+                "businessUnit": this.domain.selectedListRow.businessUnit,
+            //     "isCreating":           ( this.domain.selectedListRow.ipSetupPk != 0 && this.domain.selectedListRow.ipSetupPk > 0 ) ? false : true,
+            //     "isUpdating":            this.domain.selectedListRow.ipSetupPk > 0 ? true : false,
+            };
+            this.dataService.saveUpdateIpSetupRecord( params ).then( data =>{
+                $log.info( "saveDataToDb result: ", data );
+                if ( data.data.message && data.data.message != "NO_MODIFICATION_MADE" ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#ipGlobalParamsParentWarningModal" ).modal( "show" );
                 } else {
-                    //data.data.ipSetup.aqlDflt = `${data.data.ipSetup.aqlDflt}`;
-                    this.domain.originalRecord.isActive = 'F';
-                    this.domain.globalParamsGridData[this.domain.currentIpGlobalParamsRecordIndex] = angular.copy(this.domain.originalRecord);
-                    this.domain.globalParamsGridData.unshift( data.data.ipSetup );
-                    this.domain.currentIpGlobalParamsRecordIndex = 0;
-                    this.domain.selectedListRow.isActive = "F";
-                    this.setRecord( data.data.ipSetup );
+                    if (data.data.message == "NO_MODIFICATION_MADE") {
+                        this.cancelEdit();
+                    } else {
+                        //data.data.ipSetup.aqlDflt = `${data.data.ipSetup.aqlDflt}`;
+                        this.domain.originalRecord.isActive = 'F';
+                        this.domain.globalParamsGridData[this.domain.currentIpGlobalParamsRecordIndex] = angular.copy(this.domain.originalRecord);
+                        this.domain.globalParamsGridData.unshift( data.data.ipSetup );
+                        this.domain.currentIpGlobalParamsRecordIndex = 0;
+                        this.domain.selectedListRow.isActive = "F";
+                        this.setRecord( data.data.ipSetup );
+                    }
                 }
-            }
-        } );
+            } );
+        });
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
@@ -275,6 +282,16 @@ class IpGlobalParamsController extends ComponentController {
                     event.preventDefault();
                     this.parentScope.ipGlobalParamsScope.vm.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#ipGlobalParamsParentWarningModal' ).modal( 'show' );
+                } else {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(super.getGoingToState());
+                        });
+                    } else {
+                        this.hasSavedAttachmentBars = false;
+                    }
                 }
                 doLogout = false;
 

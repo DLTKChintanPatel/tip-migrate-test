@@ -1,8 +1,7 @@
-// LINT_TAG 7FA0E08185C545F6A3064647D180F1E9FBC4D4D394AFD7657EB530B977EFB59F
+// LINT_TAG 204FB47FDE7AE2295686AADB0183DCEFE31C72B83B2F33250C9CE319E251889C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class RiParametersController extends ComponentController {
     constructor(name, riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {

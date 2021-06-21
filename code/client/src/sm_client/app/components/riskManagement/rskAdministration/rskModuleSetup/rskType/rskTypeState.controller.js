@@ -1,3 +1,4 @@
+// LINT_TAG 253A07F69CC0C9345B6AB19917287D90CFCF9B16ACAAA5D19AFC6CFE799BB86C
 'use strict';
 
 import RskTypeController from './rskType.controller';

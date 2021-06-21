@@ -1,4 +1,4 @@
-// LINT_TAG AC94D48326838E7031A151271E14DFBBE5C7C043AB53DB9A28BE43CAE94EDED9
+// LINT_TAG A976A6544CE7B434BF062288D18DA2B63525D630E541EB1CA03CC8148962C5E1
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
@@ -14,7 +14,7 @@ import { openLocationFindForm } from '../../../../../../common/locationFindForm/
 import { openPersonApprovalGroupModal } from '../../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class RskTypeRelApprovalGroupController extends RskTypeController {
-    constructor(rskTypeRelApprovalGroupService, dataService, $state, rskTypeDomain, $q,$scope, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+    constructor(rskTypeRelApprovalGroupService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, $compile, rskTypeService, messageDialogBoxService) {
         super("rskTypeRelApprovalGroup", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.$state = $state;
@@ -313,7 +313,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                         if (element.apprGrp) {
                             let params = {
                                 "rskTypeApprGroupRelRecord": {
-                                    "rskType":           self.domain.currentSelectedRecord.type,
+                                    "rskType":          self.domain.currentSelectedRecord.type,
                                     "groupId":          element.apprGrp,
                                     "asmntOrder":       null,
                                     "groupDesc":        null,
@@ -326,7 +326,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                 "isNew": true
                             };
 
-                            self.rskTypeRelApprovalGroupService.updateSaveCaApprGroupRelRecord(params).then(data => {
+                            self.rskTypeRelApprovalGroupService.updateSaveRskApprGroupRelRecord(params).then(data => {
                                 if (data.message) {
                                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -352,7 +352,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "rskType":           this.domain.currentSelectedRecord.type,
+            "rskType":          this.domain.currentSelectedRecord.type,
             "groupId":          null,
             "asmntOrder":       null,
             "groupDesc":        null,
@@ -390,11 +390,11 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
     saveRelationChanges() {
         let params = {
             "rskTypeApprGroupRelRecord": this.selectedRelation,
-            "isNew":                    this.isCreatingNewRelation
+            "isNew":                     this.isCreatingNewRelation
         };
 
         if (params.rskTypeApprGroupRelRecord.groupId) {
-            this.rskTypeRelApprovalGroupService.updateSaveCaApprGroupRelRecord(params).then(data => {
+            this.rskTypeRelApprovalGroupService.updateSaveRskApprGroupRelRecord(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -424,7 +424,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
 
     deleteRelation() {
         let params = {
-            "rskType":       this.selectedRelation.rskType,
+            "rskType":      this.selectedRelation.rskType,
             "groupId":      this.selectedRelation.groupId,
             "businessUnit": this.selectedRelation.businessUnit
         };

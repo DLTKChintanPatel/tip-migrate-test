@@ -1,4 +1,4 @@
-// LINT_TAG 34F3FE28E4A957BD9F75A88BA8F2A61746806C4B2346CA863779F29487557C30
+// LINT_TAG C2660BF345B1843826CFBC5C4078D637F8068A16CE8A3FAF20F7CC11E9AD414E
 'use strict';
 const AP = new WeakMap();
 class globalProductParametersDomain {
@@ -12,6 +12,7 @@ class globalProductParametersDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.viewOnly = false;
+        this.allAttachmentBarSettings = [];
     }
 
     createRecord() {

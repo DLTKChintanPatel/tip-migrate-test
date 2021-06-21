@@ -1,4 +1,4 @@
-// LINT_TAG 5DCAE4CCC047DE4A753C28D9A0BADB0F4F3D6E919537FEE969D61078135EF9AE
+// LINT_TAG 274AFA908F033D4EB70D6C58B1176608DF33F47F927F716B3D2E798628D73509
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -260,12 +260,24 @@ class GtProcessController extends ComponentController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            let selectedKeys = e.selectedRowKeys;
+            let pmTypesToBeCheckedSet = new Set(selectedKeys.map(item => item.pmType));
+            let pmTypesToBeChecked = [ ...pmTypesToBeCheckedSet ];
+            this.checkPmTypes(pmTypesToBeChecked);
+        };
         gridConfig.height = 260;
         return gridConfig;
     }
 
     getProcedureListGridColumns(lang) {
         let columns = [
+            {
+                "alignment": "center",
+                "dataField": 'pmType',
+                "caption":   lang.PM_TYPE
+            },
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
@@ -321,6 +333,7 @@ class GtProcessController extends ComponentController {
                 this.pmTypeList[i].selected = true;
             }
         }
+        this.changeSelectionForInitGird();
     }
 
     performAllPmDue() {
@@ -329,11 +342,37 @@ class GtProcessController extends ComponentController {
                 this.pmTypeList[i].selected = true;
             }
         }
+        this.changeSelectionForInitGird();
     }
 
     resetToSelectedPm() {
         this.resetPmTypeList();
         this.enableDisablePmType();
+    }
+
+    changeSelectionForInitGird() {
+        let selectedRowsInInitModal = [];
+        let hasCheckedPmType = false;
+        this.pmTypeList.forEach(pmType => {
+            if (pmType.selected) {
+                let matchedPMs = this.allPreventMaintenanceData.filter(item => item.pmType == pmType.name);
+                selectedRowsInInitModal.push(...matchedPMs);
+            }
+            hasCheckedPmType |= pmType.selected;
+        });
+        this.enableInitOk = hasCheckedPmType;
+        let dataGrid = getGridInstance(this.procedureCodeGridContainer);
+        if (dataGrid) {
+            dataGrid.selectRows(selectedRowsInInitModal, false);
+        }
+    }
+
+    checkPmTypes(pmTypesToBeChecked) {
+        this.pmTypeList.forEach(pmType => {
+            let found = pmTypesToBeChecked.find(item => item == pmType.name);
+            pmType.selected = found ? true : false;
+        });
+        this.changeSelectionForInitGird();
     }
 
     getMasterPreventiveMaintenance() {

@@ -1,4 +1,4 @@
-// LINT_TAG 88BB508BF856CA7051F51D31356B380D4510EDC17A12FFC15CFE04F1690E1424
+// LINT_TAG 4F0E43DEE4233C6B8F02F4BD65BAA75338A5E2849F278C8883DDD0880573965A
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -15,6 +15,8 @@ class CommentsController extends RiParametersController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.riParametersService = riParametersService;
         this.timeout = $timeout;
+        this.suppressSave = false;
+        this.hasSavedAttachmentBars = false;
         let self = this;
 
         this.getAttachmentSettings();
@@ -74,14 +76,14 @@ class CommentsController extends RiParametersController {
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly":          !this.domain.recordIsEdited,
+            "isViewOnly":          this.isFieldDisabled(),
             "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       0,
+            "attachmentGrp":       this.domain.currentSelectedRevision.attachmentGrp,
             "viewingDoc":          false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
@@ -90,6 +92,7 @@ class CommentsController extends RiParametersController {
 
     commentsAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRevision.attachmentGrp = attachmentGrp;
+        this.domain.recordIsEdited = this.domain.recordIsEdited || !this.suppressSave;
     }
 
     getEditorConfig() {
@@ -129,11 +132,13 @@ class CommentsController extends RiParametersController {
                 } else {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
+                        this.suppressSave = true;
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
                             this.$state.go(super.getGoingToState());
                         });
                     } else {
+                        this.suppressSave = false;
                         this.hasSavedAttachmentBars = false;
                     }
                 }
