@@ -1,4 +1,4 @@
-// LINT_TAG 683BB492835E64357E361175ABAC08F1D79264F77A8FD8FEDC9117ADF646A61
+// LINT_TAG EAA7AF094D4745ED15937767BDE4FE32AB73A5923C13BD5D009B11211A1D64C9
 'use strict';
 import $log from 'hlog';
 
@@ -43,6 +43,7 @@ class IpCommonCriteriaDomain {
         this.locus = 'IP';
         this.segmentRecord = {};
         this.customDataEdited = false;
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
@@ -55,6 +56,7 @@ class IpCommonCriteriaDomain {
         this.headerData = {};
         this.segmentRecord = {};
         this.customDataEdited = false;
+        this.allAttachmentBarSettings = [];
     }
 
     getSelectedListRow () {

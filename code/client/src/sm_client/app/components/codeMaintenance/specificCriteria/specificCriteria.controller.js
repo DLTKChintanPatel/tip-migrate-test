@@ -1,4 +1,4 @@
-// LINT_TAG 69F6D14CDA4A1BB6FFB7647B57F698B34B895F6070A163509190B03A71637736
+// LINT_TAG 211A53493F7700B5717DEBCD02330F7DE3A70D043CD3318534E3DA8CF0ABB516
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -9,6 +9,7 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 // import GridController from '../grid/grid.controller';
 // import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 // import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -30,6 +31,7 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         // this.specificcriteriadomain = specificcriteriadomain
         this.$timeout = $timeout;
@@ -410,17 +412,19 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     cancelEdit () {
-        this.domain.modifiedCritRecord = null;
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.recordCreationInProcess = false;
-        this.domain.headerDisable = false;
-        this.domain.headerData = {};
-        if (this.userData.restrictCustomer) {
-            this.domain.headerData.customerNumber = this.userData.restrictCustomer;
-        }
-        this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.modifiedCritRecord = null;
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.recordCreationInProcess = false;
+            this.domain.headerDisable = false;
+            this.domain.headerData = {};
+            if (this.userData.restrictCustomer) {
+                this.domain.headerData.customerNumber = this.userData.restrictCustomer;
+            }
+            this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     createNewCrit () {
@@ -506,52 +510,54 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     saveDataToDb () {
-        $log.info( "saveDataToDb" );
-        let params = {
-            "critRecord":           angular.copy(this.domain.modifiedCritRecord),
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.domain.modifiedCritRecord.ipCriteriaPk != 0 && this.domain.modifiedCritRecord.ipCriteriaPk > 0 ) ? false : true,
-            "isUpdating":           this.domain.modifiedCritRecord.ipCriteriaPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings,
-            "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
-        };
-        params.critRecord.requiredToolsList = this.domain.requiredToolsList;
-        return this.dataService.saveIpCriteriaRecord( params ).then( data =>{
-            let isSuccess = false;
-            $log.info( "saveDataToDb result: ", data );
-            if ( data.data.message ) {
-                if ( data.data.message == "IP_CRIT_EXIST" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-                } else if ( data.data.message == "IP_CRIT_NOT_FOUND" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            $log.info( "saveDataToDb" );
+            let params = {
+                "critRecord":           angular.copy(this.domain.modifiedCritRecord),
+                "businessUnit":         this.userData.businessUnit,
+                "isCreating":           ( this.domain.modifiedCritRecord.ipCriteriaPk != 0 && this.domain.modifiedCritRecord.ipCriteriaPk > 0 ) ? false : true,
+                "isUpdating":           this.domain.modifiedCritRecord.ipCriteriaPk > 0 ? true : false,
+                "userAcceptedWarnings": this.domain.userAcceptedWarnings,
+                "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
+            };
+            params.critRecord.requiredToolsList = this.domain.requiredToolsList;
+            return this.dataService.saveIpCriteriaRecord( params ).then( data =>{
+                let isSuccess = false;
+                $log.info( "saveDataToDb result: ", data );
+                if ( data.data.message ) {
+                    if ( data.data.message == "IP_CRIT_EXIST" ) {
+                        this.warningMessage = this.vari[0][data.data.message];
+                        angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                    } else if ( data.data.message == "IP_CRIT_NOT_FOUND" ) {
+                        this.warningMessage = this.vari[0][data.data.message];
+                        angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                    } else {
+                        this.saveFunc = this.saveDataToDb;
+                        this.handleValidationErrors( data.data.message );
+                    }
                 } else {
-                    this.saveFunc = this.saveDataToDb;
-                    this.handleValidationErrors( data.data.message );
+                    // this.domain.modifiedCritRecord = null;
+                    isSuccess = true;
+                    if ( params.isUpdating ) {
+                        this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                    } else {
+                        this.domain.currentGridResults.push( data.data.critRecord );
+                        this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                        // this.domain.criteriaGridData.push( data.data.critRecord );
+                        // this.domain.headerDisable = false
+                    }
+                    // if ( params.isUpdating ) {
+                    //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                    // } else {
+                    //     this.domain.criteriaGridData.push( data.data.critRecord );
+                    //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
+                    //     this.domain.criteriaGridData.push(data.data.critRecord);
+                    // }
+                    this.setRecord( data.data.critRecord, this.Scope );
                 }
-            } else {
-                // this.domain.modifiedCritRecord = null;
-                isSuccess = true;
-                if ( params.isUpdating ) {
-                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
-                } else {
-                    this.domain.currentGridResults.push( data.data.critRecord );
-                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                    // this.domain.criteriaGridData.push( data.data.critRecord );
-                    // this.domain.headerDisable = false
-                }
-                // if ( params.isUpdating ) {
-                //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
-                // } else {
-                //     this.domain.criteriaGridData.push( data.data.critRecord );
-                //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
-                //     this.domain.criteriaGridData.push(data.data.critRecord);
-                // }
-                this.setRecord( data.data.critRecord, this.Scope );
-            }
-            return isSuccess;
-        } );
+                return isSuccess;
+            } );
+        });
     }
 
     preventWarningMessageClickOk () {

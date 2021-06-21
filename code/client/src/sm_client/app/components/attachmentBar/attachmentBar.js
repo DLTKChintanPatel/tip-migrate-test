@@ -1,4 +1,4 @@
-// LINT_TAG 85428F816306C9A79B53280396F2DC44D513D6EE18E7B538ED6C3220CD93A672
+// LINT_TAG A3CF148EC746674E26B0A88E5C8A621A7D434797EA6FCF412CE3EE80DBFEA5D8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -64,10 +64,12 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
     thisScope.doUploadSavedFiles = () => {
         return $q((resolve, reject) => {
-            $q.all(thisScope.editedFiles.map(aFile => thisScope.updateFile(aFile))).then(() => {
+            $q.all(thisScope.editedFiles.map(aFile => thisScope.updateFile(aFile))).then(updated => {
                 thisScope.savedFiles = [];
                 thisScope.editedFiles = [];
-                thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
+                if (updated.findIndex(updated => updated) != -1) {
+                    thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
+                }
                 this.getFiles(thisScope.settings);
                 $timeout(() => {
                     resolve([]);
@@ -78,13 +80,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
     thisScope.doCancelSavedFiles = () => {
         return $q((resolve, reject) => {
-            $q.all(thisScope.editedFiles.map(aFile => thisScope.updateFile(aFile))).then(() => {
-                thisScope.savedFiles = [];
-                thisScope.editedFiles = [];
-                $timeout(() => {
-                    resolve([]);
-                }, 0);
-            });
+            thisScope.savedFiles = [];
+            thisScope.editedFiles = [];
+            $timeout(() => {
+                resolve([]);
+            }, 0);
         });
     };
 
@@ -320,15 +320,18 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
                     return thisScope.dataService.updateAttachmentWithMultipart(file, attachmentUploadDTO).then(response => {
                         thisScope.settings.attachmentGrp = response.data.attachmentGrp;
+                        return true;
+                    }, () => {
+                        return false;
                     });
                 } else {
-                    return Promise.resolve([]);
+                    return Promise.resolve(false);
                 }
             }, () => {
-                return Promise.resolve([]);
+                return Promise.resolve(false);
             });
         } else {
-            return Promise.resolve([]);
+            return Promise.resolve(false);
         }
     };
 
@@ -1077,11 +1080,13 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         hiddenField.setAttribute("value", aFile.dmsn);
         form.appendChild(hiddenField);
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "docRev");
-        hiddenField.setAttribute("value", aFile.docRev);
-        form.appendChild(hiddenField);
+        if (aFile.docRev != null) {
+            hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", "docRev");
+            hiddenField.setAttribute("value", aFile.docRev);
+            form.appendChild(hiddenField);
+        }
 
         hiddenField = document.createElement("input");
         hiddenField.setAttribute("type", "hidden");
@@ -1107,6 +1112,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             case 'RI': return false;
             case 'NC': return false;
             case 'CA': return false;
+            case 'AM': return false;
+            case 'IP': return false;
+            case 'AC': return false;
             default: return true;
         }
     };
@@ -1786,8 +1794,8 @@ export function cancelAttachmentBars (attachmentBarsToCancel) {
         return new Promise((resolve, reject) => {
             let firstAttachmentBar = attachmentBarsToCancel[0];
             let promises = attachmentBarsToCancel.map(attachmentBar => new Promise((resolve1, reject1) => {
-                if (attachmentBar.doUploadSavedFiles) {
-                    attachmentBar.doUploadSavedFiles().then(() => {
+                if (attachmentBar.doCancelSavedFiles) {
+                    attachmentBar.doCancelSavedFiles().then(() => {
                         resolve1([]);
                     });
                 } else {
