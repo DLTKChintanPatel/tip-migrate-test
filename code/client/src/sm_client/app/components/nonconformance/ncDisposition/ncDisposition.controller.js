@@ -1647,6 +1647,7 @@ class ncDispositionController extends NonconformanceController {
 
     saveDispositionData(autoDisplayPopup) {
         return this.$q((resolve, reject) => {
+            this.domain.saveDispositionCalled = true;
             let ncLineList = angular.copy(this.ncData.nclinesD);
             for (var i = 0; i < ncLineList.length; i++) {
                 ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -1663,6 +1664,7 @@ class ncDispositionController extends NonconformanceController {
             this.ncDispositionService.saveNcDisposition(params).then(data => {
                 $log.info('Received: ', data);
                 let message = data.message;
+                this.domain.saveDispositionCalled = false;
                 if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -1800,9 +1802,11 @@ class ncDispositionController extends NonconformanceController {
                                     this.processChildNc();
                                     resolve([]);
                                 } else {
-                                    this.saveDispositionData(autoDisplayPopup).then( () => {
-                                        resolve([]);
-                                    });
+                                    if (!this.domain.saveDispositionCalled) {
+                                        this.saveDispositionData(autoDisplayPopup).then( () => {
+                                            resolve([]);
+                                        });
+                                    }
                                 }
                             });
                     }
