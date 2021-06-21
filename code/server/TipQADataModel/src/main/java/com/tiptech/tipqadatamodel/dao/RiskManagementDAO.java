@@ -1,17 +1,17 @@
 // LINT_TAG 943989AC889D3A1D4AA896016A923327E5AF8EC8B37D1437D71410BFA9FF3DD0
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.ApqAging;
-import com.tiptech.tipqadatamodel.domain.ApqAppr;
-import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
-import com.tiptech.tipqadatamodel.domain.ApqRecord;
-import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
-import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
-import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.RskAging;
+import com.tiptech.tipqadatamodel.domain.RskAppr;
+import com.tiptech.tipqadatamodel.domain.RskProcessReport;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.RskRecordHist;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
+import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
-import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
+import com.tiptech.tipqadatamodel.dto.RskListResultDTO;
+import com.tiptech.tipqadatamodel.dto.RskTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -43,15 +43,15 @@ public class RiskManagementDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit) {
-        return getApqList(null, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0, null);
+    public List<RskListResultDTO> getRskList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit) {
+        return getRskList(null, suppliers, customer, businessUnit, buList, rskTypes, qOptions, limit, 0, null);
     }
 
-    public List<ApqListResultDTO> getApqList(Session session, List<String> suppliers, String customer, String businessUnit,
-                                             List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit,
-                                             long apqsn, List<Long> apqsnList) {
+    public List<RskListResultDTO> getRskList(Session session, List<String> suppliers, String customer, String businessUnit,
+                                             List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit,
+                                             long rsksn, List<Long> rsksnList) {
 
-        List<ApqListResultDTO> response = new ArrayList<>();
+        List<RskListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
             qOptions = new QueryOptionsDTO();
         }
@@ -59,59 +59,59 @@ public class RiskManagementDAO extends BaseDAO {
 
         if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT APQ_RECORD.APQSN, \n");
-            sql.append("    APQ_RECORD.APQNUMBER, \n");
-            sql.append("    APQ_RECORD.APQ_STATUS, \n");
-            sql.append("    APQ_RECORD.APQ_SUMMARY, \n");
-            sql.append("    APQ_RECORD.APQ_DATE_CREAT, \n");
-            sql.append("    APQ_RECORD.APQ_INSPECTOR, \n");
+            sql.append("SELECT RSK_RECORD.RSKSN, \n");
+            sql.append("    RSK_RECORD.RSKNUMBER, \n");
+            sql.append("    RSK_RECORD.RSK_STATUS, \n");
+            sql.append("    RSK_RECORD.RSK_SUMMARY, \n");
+            sql.append("    RSK_RECORD.RSK_DATE_CREAT, \n");
+            sql.append("    RSK_RECORD.RSK_INSPECTOR, \n");
             sql.append("    AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME,\n");
             sql.append("    AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
-            sql.append("    APQ_RECORD.APQ_WHO_RESP, \n");
+            sql.append("    RSK_RECORD.RSK_WHO_RESP, \n");
             sql.append("    AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, \n");
             sql.append("    AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
-            sql.append("    APQ_RECORD.APQ_PN, \n");
+            sql.append("    RSK_RECORD.RSK_PN, \n");
             sql.append("    G_ITEM_MASTER.PART_DESC, \n");
-            sql.append("    APQ_RECORD.APQ_PN_REV, \n");
-            sql.append("    APQ_RECORD.APQ_MODEL_NUMBER, \n");
-            sql.append("    APQ_RECORD.CUSTOMER_NUMBER, \n");
+            sql.append("    RSK_RECORD.RSK_PN_REV, \n");
+            sql.append("    RSK_RECORD.RSK_MODEL_NUMBER, \n");
+            sql.append("    RSK_RECORD.CUSTOMER_NUMBER, \n");
             sql.append("    G_CUSTOMER.CUSTOMER_NAME, \n");
-            sql.append("    APQ_RECORD.SALES_ORDER_NUMBER, \n");
-            sql.append("    APQ_RECORD.SALES_ORDER_LINE_NUMBER, \n");
-            sql.append("    APQ_RECORD.APQ_SUPPLIER, \n");
+            sql.append("    RSK_RECORD.SALES_ORDER_NUMBER, \n");
+            sql.append("    RSK_RECORD.SALES_ORDER_LINE_NUMBER, \n");
+            sql.append("    RSK_RECORD.RSK_SUPPLIER, \n");
             sql.append("    G_VENDOR.V_NAME, \n");
-            sql.append("    APQ_RECORD.SITE_CODE, \n");
-            sql.append("    APQ_RECORD.APQ_SUP_PN, \n");
-            sql.append("    APQ_RECORD.APQ_PO, \n");
-            sql.append("    APQ_RECORD.APQ_LN, \n");
-            sql.append("    APQ_RECORD.RELEASE_NUM, \n");
-            sql.append("    APQ_RECORD.APQ_DRAW_NUM, \n");
-            sql.append("    APQ_RECORD.APQ_DRAW_REV, \n");
-            sql.append("    APQ_RECORD.APQ_CONTRACT, \n");
-            sql.append("    APQ_RECORD.APQ_PROJECT, \n");
-            sql.append("    APQ_RECORD.APQ_PRIORITY, \n");
-            sql.append("    APQ_RECORD.APQ_PROGRAMCODE, \n");
-            sql.append("    APQ_RECORD.APQ_PART_CRITICALITY, \n");
-            sql.append("    APQ_RECORD.PRODUCT_GROUP, \n");
-            sql.append("    APQ_RECORD.PRODUCT_SUBGROUP, \n");
-            sql.append("    APQ_RECORD.MFG_PART_NUMBER, \n");
-            sql.append("    APQ_RECORD.PLANNER, \n");
-            sql.append("    APQ_RECORD.APQ_BUYER, \n");
-            sql.append("    APQ_RECORD.NEXT_ESC_DATE, \n");
-            sql.append("    APQ_RECORD.LAST_ESC_LOGINID, \n");
-            sql.append("    APQ_RECORD.APQ_REV, \n");
-            sql.append("    APQ_RECORD.APQ_TYPE, \n");
-            sql.append("    APQ_RECORD.TYPE_REV, \n");
-            sql.append("    APQ_RECORD.REVISION, \n");
-            sql.append("    APQ_RECORD.WHO_MODIFIED, \n");
-            sql.append("    APQ_RECORD.DATE_MODIFIED, \n");
-            sql.append("    APQ_RECORD.BUSINESS_UNIT, \n");
-            sql.append("    APQ_RECORD.DUE_DATE, \n");
-            sql.append("    APQ_RECORD.OWNER \n");
+            sql.append("    RSK_RECORD.SITE_CODE, \n");
+            sql.append("    RSK_RECORD.RSK_SUP_PN, \n");
+            sql.append("    RSK_RECORD.RSK_PO, \n");
+            sql.append("    RSK_RECORD.RSK_LN, \n");
+            sql.append("    RSK_RECORD.RELEASE_NUM, \n");
+            sql.append("    RSK_RECORD.RSK_DRAW_NUM, \n");
+            sql.append("    RSK_RECORD.RSK_DRAW_REV, \n");
+            sql.append("    RSK_RECORD.RSK_CONTRACT, \n");
+            sql.append("    RSK_RECORD.RSK_PROJECT, \n");
+            sql.append("    RSK_RECORD.RSK_PRIORITY, \n");
+            sql.append("    RSK_RECORD.RSK_PROGRAMCODE, \n");
+            sql.append("    RSK_RECORD.RSK_PART_CRITICALITY, \n");
+            sql.append("    RSK_RECORD.PRODUCT_GROUP, \n");
+            sql.append("    RSK_RECORD.PRODUCT_SUBGROUP, \n");
+            sql.append("    RSK_RECORD.MFG_PART_NUMBER, \n");
+            sql.append("    RSK_RECORD.PLANNER, \n");
+            sql.append("    RSK_RECORD.RSK_BUYER, \n");
+            sql.append("    RSK_RECORD.NEXT_ESC_DATE, \n");
+            sql.append("    RSK_RECORD.LAST_ESC_LOGINID, \n");
+            sql.append("    RSK_RECORD.RSK_REV, \n");
+            sql.append("    RSK_RECORD.RSK_TYPE, \n");
+            sql.append("    RSK_RECORD.TYPE_REV, \n");
+            sql.append("    RSK_RECORD.REVISION, \n");
+            sql.append("    RSK_RECORD.WHO_MODIFIED, \n");
+            sql.append("    RSK_RECORD.DATE_MODIFIED, \n");
+            sql.append("    RSK_RECORD.BUSINESS_UNIT, \n");
+            sql.append("    RSK_RECORD.DUE_DATE, \n");
+            sql.append("    RSK_RECORD.OWNER \n");
 
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
-            // Only selecting those records but no database changes for APQ_CUSTOM_DATA in Q_JOIN
+            // Only selecting those records but no database changes for RSK_CUSTOM_DATA in Q_JOIN
             for(SelectDTO s : selects) {
                 sql.append(", \n");
                 sql.append(s.getDbField());
@@ -120,38 +120,38 @@ public class RiskManagementDAO extends BaseDAO {
             }
             sql.append(" \n");
 
-            sql.append("FROM APQ_RECORD \n");
+            sql.append("FROM RSK_RECORD \n");
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
                 sql.append("\n");
             }
-            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (APQ_RECORD.APQ_WHO_RESP = AC_IDS1.LOGINID) \n");
-            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (APQ_RECORD.APQ_INSPECTOR = AC_IDS2.LOGINID) \n");
-            sql.append("LEFT JOIN G_VENDOR ON (APQ_RECORD.APQ_SUPPLIER = G_VENDOR.V_NUMBER) \n");
-            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_CUSTOMER ON (APQ_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
-            sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = APQ_RECORD.APQ_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (RSK_RECORD.RSK_WHO_RESP = AC_IDS1.LOGINID) \n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (RSK_RECORD.RSK_INSPECTOR = AC_IDS2.LOGINID) \n");
+            sql.append("LEFT JOIN G_VENDOR ON (RSK_RECORD.RSK_SUPPLIER = G_VENDOR.V_NUMBER) \n");
+            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_CUSTOMER ON (RSK_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
+            sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
             sql.append("WHERE 1=1 \n");
-            boolean getRecordWithOnlyApqsnCondition = apqsn != 0;
-            if(getRecordWithOnlyApqsnCondition) {
-                sql.append(" AND (APQ_RECORD.APQSN = :apqsn) \n");
+            boolean getRecordWithOnlyRsksnCondition = rsksn != 0;
+            if(getRecordWithOnlyRsksnCondition) {
+                sql.append(" AND (RSK_RECORD.RSKSN = :rsksn) \n");
             } else {
-                if(apqsnList == null){
-                    sql.append(" AND (APQ_RECORD.APQ_TYPE IN (:apqTypes)) \n");
+                if(rsksnList == null){
+                    sql.append(" AND (RSK_RECORD.RSK_TYPE IN (:rskTypes)) \n");
                 }else{
-                    sql.append(" AND (APQ_RECORD.APQSN IN (:apqsnList)) \n");
+                    sql.append(" AND (RSK_RECORD.RSKSN IN (:rsksnList)) \n");
                 }
-                if (!StringHelper.stringListHasSubstring(qOptions.getCriteria(), "APQ_RECORD.APQ_STATUS") &&
-                        !StringHelper.stringListHasSubstring(qOptions.getCriteria(), "APQ_RECORD.APQNUMBER =")
+                if (!StringHelper.stringListHasSubstring(qOptions.getCriteria(), "RSK_RECORD.RSK_STATUS") &&
+                        !StringHelper.stringListHasSubstring(qOptions.getCriteria(), "RSK_RECORD.RSKNUMBER =")
                 ) {
-                    sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
+                    sql.append("AND (RSK_RECORD.RSK_STATUS <> 'VD') \n");
                 }
                 if (suppliers != null && !suppliers.isEmpty()) {
-                    sql.append("AND (APQ_RECORD.APQ_SUPPLIER IN (:apqSupplier)) \n");
+                    sql.append("AND (RSK_RECORD.RSK_SUPPLIER IN (:rskSupplier)) \n");
                 }
                 if (!isNull(customer) && !customer.isEmpty()) {
-                    sql.append("AND (APQ_RECORD.CUSTOMER_NUMBER = :customer) \n");
+                    sql.append("AND (RSK_RECORD.CUSTOMER_NUMBER = :customer) \n");
                 }
 
                 for (String crit : qOptions.getCriteria()) {
@@ -161,9 +161,9 @@ public class RiskManagementDAO extends BaseDAO {
                     }
                 }
             }
-            sql.append("AND (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
-            sql.append("ORDER BY APQ_RECORD.APQSN \n");
-            logger.debug("getAPQList: " + sql.toString());
+            sql.append("AND (RSK_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append("ORDER BY RSK_RECORD.RSKSN \n");
+            logger.debug("getRSKList: " + sql.toString());
 
             if(session == null) {
                 session = sessionFactory.getCurrentSession();
@@ -174,24 +174,24 @@ public class RiskManagementDAO extends BaseDAO {
                 query.setMaxResults(limit);
             }
 
-            if(getRecordWithOnlyApqsnCondition) {
-                query.setParameter("apqsn", apqsn);
+            if(getRecordWithOnlyRsksnCondition) {
+                query.setParameter("rsksn", rsksn);
             } else {
                 if (suppliers != null && !suppliers.isEmpty()) {
-                    query.setParameterList("apqSupplier", suppliers);
+                    query.setParameterList("rskSupplier", suppliers);
                 }
 
                 if (!isNull(customer) && !customer.isEmpty()) {
                     query.setParameter("customer", customer);
                 }
 
-                if(apqsnList == null){
-                    if(apqTypes.isEmpty()){
-                        apqTypes.add("");
+                if(rsksnList == null){
+                    if(rskTypes.isEmpty()){
+                        rskTypes.add("");
                     }
-                    query.setParameterList("apqTypes", apqTypes);
+                    query.setParameterList("rskTypes", rskTypes);
                 }else{
-                    query.setParameterList("apqsnList", apqsnList);
+                    query.setParameterList("rsksnList", rsksnList);
                 }
 
                 Map<String, List> vars = qOptions.getLists();
@@ -210,34 +210,34 @@ public class RiskManagementDAO extends BaseDAO {
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
-                response.add(new ApqListResultDTO(item, selects, false));
+                response.add(new RskListResultDTO(item, selects, false));
             }
         }
         return response;
     }
 
-    public ApqRecord getApqRecordByApqSn(long apqsn, String businessUnit) {
+    public RskRecord getRskRecordByRskSn(long rsksn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getApqRecordByApqSn(session, apqsn, businessUnit);
+        return getRskRecordByRskSn(session, rsksn, businessUnit);
     }
 
-    public ApqRecord getApqRecordByApqSn(Session session, long apqsn, String businessUnit) {
+    public RskRecord getRskRecordByRskSn(Session session, long rsksn, String businessUnit) {
         List<QueryCondition> queryConditionList = new ArrayList<>();
-        queryConditionList.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        ApqRecord response = querySingle(session, ApqRecord.class, queryConditionList);
+        RskRecord response = querySingle(session, RskRecord.class, queryConditionList);
         if(response != null) {
             session.detach(response);
         }
         return response;
     }
 
-    public void updateApqRecord(ApqRecord apqRecord) {
+    public void updateRskRecord(RskRecord rskRecord) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            updateApqRecord(session, apqRecord);
+            updateRskRecord(session, rskRecord);
             tx.commit();
         }catch (Exception e) {
             if(tx != null) {
@@ -249,246 +249,246 @@ public class RiskManagementDAO extends BaseDAO {
         }
     }
 
-    public void updateApqRecord(Session session, ApqRecord apqRecord) {
-        ZNextId zNextIdApq;
-        if(apqRecord.getApqsn() == 0){
-            zNextIdApq = getNext("APQ_RECORD", apqRecord.getBusinessUnit(), "APQSN");
-            apqRecord.setApqsn(zNextIdApq.getNextId());
-            String apqnumber = apqRecord.getApqType() + getPaddedApqsn(apqRecord.getApqsn());
-            apqRecord.setApqnumber(apqnumber);
+    public void updateRskRecord(Session session, RskRecord rskRecord) {
+        ZNextId zNextIdRsk;
+        if(rskRecord.getRsksn() == 0){
+            zNextIdRsk = getNext("RSK_RECORD", rskRecord.getBusinessUnit(), "RSKSN");
+            rskRecord.setRsksn(zNextIdRsk.getNextId());
+            String rsknumber = rskRecord.getRskType() + getPaddedRsksn(rskRecord.getRsksn());
+            rskRecord.setRsknumber(rsknumber);
         }
-        ApqRecordHist apqRecordHist = new ApqRecordHist();
-        copyProperties(apqRecord, apqRecordHist);
-        session.saveOrUpdate(apqRecord);
-        session.save(apqRecordHist);
+        RskRecordHist rskRecordHist = new RskRecordHist();
+        copyProperties(rskRecord, rskRecordHist);
+        session.saveOrUpdate(rskRecord);
+        session.save(rskRecordHist);
     }
 
-    private String getPaddedApqsn(long aApqsn) {
-        String apqsn = String.valueOf(aApqsn);
-        String paddedApqsn = "00000000".substring(apqsn.length()) + apqsn;
-        return paddedApqsn;
+    private String getPaddedRsksn(long aRsksn) {
+        String rsksn = String.valueOf(aRsksn);
+        String paddedRsksn = "00000000".substring(rsksn.length()) + rsksn;
+        return paddedRsksn;
     }
 
-    public List<ApqTrackingReportResultDTO> getApqRecordsForTrackingReport(List<String> buList, ApqTrackingReportRequestDTO req) {
+    public List<RskTrackingReportResultDTO> getRskRecordsForTrackingReport(List<String> buList, RskTrackingReportRequestDTO req) {
         StringBuilder sql = new StringBuilder(512);
 
-        sql.append("SELECT APQ_RECORD.APQNUMBER, \n");
-        sql.append("APQ_RECORD.APQ_STATUS, \n");
-        sql.append("APQ_RECORD.OWNER, \n");
-        sql.append("APQ_RECORD.DUE_DATE, \n");
-        sql.append("APQ_RECORD.APQ_EXTENSION, \n");
-        sql.append("APQ_RECORD.APQ_PN, \n");
+        sql.append("SELECT RSK_RECORD.RSKNUMBER, \n");
+        sql.append("RSK_RECORD.RSK_STATUS, \n");
+        sql.append("RSK_RECORD.OWNER, \n");
+        sql.append("RSK_RECORD.DUE_DATE, \n");
+        sql.append("RSK_RECORD.RSK_EXTENSION, \n");
+        sql.append("RSK_RECORD.RSK_PN, \n");
         sql.append("G_ITEM_MASTER.PART_DESC, \n");
-        sql.append("APQ_RECORD.SCHEDULE_STATUS \n");
+        sql.append("RSK_RECORD.SCHEDULE_STATUS \n");
 
-        sql.append("FROM APQ_RECORD \n");
+        sql.append("FROM RSK_RECORD \n");
 
         sql.append("LEFT JOIN G_ITEM_MASTER ON \n");
-        sql.append("(APQ_RECORD.APQ_PN = G_ITEM_MASTER.PART_NUMBER AND \n");
+        sql.append("(RSK_RECORD.RSK_PN = G_ITEM_MASTER.PART_NUMBER AND \n");
         sql.append("G_ITEM_MASTER.BUSINESS_UNIT IN (:buList)) \n");
 
-        sql.append("WHERE APQ_RECORD.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE RSK_RECORD.BUSINESS_UNIT IN (:buList) \n");
 
-        if (req.getApqTypeList() != null && !req.getApqTypeList().isEmpty()) {
-            sql.append("AND APQ_RECORD.APQ_TYPE IN (:apqTypeList) \n");
+        if (req.getRskTypeList() != null && !req.getRskTypeList().isEmpty()) {
+            sql.append("AND RSK_RECORD.RSK_TYPE IN (:rskTypeList) \n");
         }
 
         if (req.getDateCreatedFrom() != null) {
-            sql.append("AND APQ_RECORD.APQ_DATE_CREAT >= :dateCreatedFrom \n");
+            sql.append("AND RSK_RECORD.RSK_DATE_CREAT >= :dateCreatedFrom \n");
         }
 
         if (req.getDateCreatedTo() != null) {
-            sql.append("AND APQ_RECORD.APQ_DATE_CREAT <= :dateCreatedTo \n");
+            sql.append("AND RSK_RECORD.RSK_DATE_CREAT <= :dateCreatedTo \n");
         }
 
         if (req.getDateDueFrom() != null) {
-            sql.append("AND APQ_RECORD.DUE_DATE >= :dateDueFrom \n");
+            sql.append("AND RSK_RECORD.DUE_DATE >= :dateDueFrom \n");
         }
 
         if (req.getDateDueTo() != null) {
-            sql.append("AND APQ_RECORD.DUE_DATE <= :dateDueTo \n");
+            sql.append("AND RSK_RECORD.DUE_DATE <= :dateDueTo \n");
         }
 
-        if (req.getApqStatusList() != null && !req.getApqStatusList().isEmpty()) {
-            sql.append("AND APQ_RECORD.APQ_STATUS IN (:apqStatusList) \n");
+        if (req.getRskStatusList() != null && !req.getRskStatusList().isEmpty()) {
+            sql.append("AND RSK_RECORD.RSK_STATUS IN (:rskStatusList) \n");
         }
 
         if (StringUtils.isNotEmpty(req.getPartNumber())) {
             if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_PN LIKE :partNumber \n");
+                sql.append("AND RSK_RECORD.RSK_PN LIKE :partNumber \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_PN = :partNumber \n");
+                sql.append("AND RSK_RECORD.RSK_PN = :partNumber \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getPlanner())) {
             if (req.getPlanner().contains("%") || req.getPlanner().contains("_")) {
-                sql.append("AND APQ_RECORD.PLANNER LIKE :planner \n");
+                sql.append("AND RSK_RECORD.PLANNER LIKE :planner \n");
             } else {
-                sql.append("AND APQ_RECORD.PLANNER = :planner \n");
+                sql.append("AND RSK_RECORD.PLANNER = :planner \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getModelNumber())) {
             if (req.getModelNumber().contains("%") || req.getModelNumber().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_MODEL_NUMBER LIKE :modelNumber \n");
+                sql.append("AND RSK_RECORD.RSK_MODEL_NUMBER LIKE :modelNumber \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_MODEL_NUMBER = :modelNumber \n");
+                sql.append("AND RSK_RECORD.RSK_MODEL_NUMBER = :modelNumber \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getWhoModified())) {
             if (req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
-                sql.append("AND APQ_RECORD.OWNER LIKE :owner \n");
+                sql.append("AND RSK_RECORD.OWNER LIKE :owner \n");
             } else {
-                sql.append("AND APQ_RECORD.OWNER = :owner \n");
+                sql.append("AND RSK_RECORD.OWNER = :owner \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getCustomer())) {
             if (req.getCustomer().contains("%") || req.getCustomer().contains("_")) {
-                sql.append("AND APQ_RECORD.CUSTOMER_NUMBER LIKE :customer \n");
+                sql.append("AND RSK_RECORD.CUSTOMER_NUMBER LIKE :customer \n");
             } else {
-                sql.append("AND APQ_RECORD.CUSTOMER_NUMBER = :customer \n");
+                sql.append("AND RSK_RECORD.CUSTOMER_NUMBER = :customer \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getSupplierNumber())) {
             if (req.getSupplierNumber().contains("%") || req.getSupplierNumber().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_SUPPLIER LIKE :supplierNumber \n");
+                sql.append("AND RSK_RECORD.RSK_SUPPLIER LIKE :supplierNumber \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_SUPPLIER = :supplierNumber \n");
+                sql.append("AND RSK_RECORD.RSK_SUPPLIER = :supplierNumber \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getSiteCode())) {
             if (req.getSiteCode().contains("%") || req.getSiteCode().contains("_")) {
-                sql.append("AND APQ_RECORD.SITE_CODE LIKE :siteCode \n");
+                sql.append("AND RSK_RECORD.SITE_CODE LIKE :siteCode \n");
             } else {
-                sql.append("AND APQ_RECORD.SITE_CODE = :siteCode \n");
+                sql.append("AND RSK_RECORD.SITE_CODE = :siteCode \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getPoNumber())) {
             if (req.getPoNumber().contains("%") || req.getPoNumber().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_PO LIKE :poNumber \n");
+                sql.append("AND RSK_RECORD.RSK_PO LIKE :poNumber \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_PO = :poNumber \n");
+                sql.append("AND RSK_RECORD.RSK_PO = :poNumber \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getPartCriticalityCode())) {
             if (req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_PART_CRITICALITY LIKE :partCriticalityCode \n");
+                sql.append("AND RSK_RECORD.RSK_PART_CRITICALITY LIKE :partCriticalityCode \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_PART_CRITICALITY = :partCriticalityCode \n");
+                sql.append("AND RSK_RECORD.RSK_PART_CRITICALITY = :partCriticalityCode \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getCommRefNum())) {
             if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_COMMODITY LIKE :commRefNum \n");
+                sql.append("AND RSK_RECORD.RSK_COMMODITY LIKE :commRefNum \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_COMMODITY = :commRefNum \n");
+                sql.append("AND RSK_RECORD.RSK_COMMODITY = :commRefNum \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getProductGroup())) {
             if (req.getProductGroup().contains("%") || req.getProductGroup().contains("_")) {
-                sql.append("AND APQ_RECORD.PRODUCT_GROUP LIKE :productGroup \n");
+                sql.append("AND RSK_RECORD.PRODUCT_GROUP LIKE :productGroup \n");
             } else {
-                sql.append("AND APQ_RECORD.PRODUCT_GROUP = :productGroup \n");
+                sql.append("AND RSK_RECORD.PRODUCT_GROUP = :productGroup \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getProgramCode())) {
             if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_PROGRAMCODE LIKE :programCode \n");
+                sql.append("AND RSK_RECORD.RSK_PROGRAMCODE LIKE :programCode \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_PROGRAMCODE = :programCode \n");
+                sql.append("AND RSK_RECORD.RSK_PROGRAMCODE = :programCode \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getSalesOrder())) {
             if (req.getSalesOrder().contains("%") || req.getSalesOrder().contains("_")) {
-                sql.append("AND APQ_RECORD.SALES_ORDER_NUMBER LIKE :salesOrder \n");
+                sql.append("AND RSK_RECORD.SALES_ORDER_NUMBER LIKE :salesOrder \n");
             } else {
-                sql.append("AND APQ_RECORD.SALES_ORDER_NUMBER = :salesOrder \n");
+                sql.append("AND RSK_RECORD.SALES_ORDER_NUMBER = :salesOrder \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getProject())) {
             if (req.getProject().contains("%") || req.getProject().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_PROJECT LIKE :project \n");
+                sql.append("AND RSK_RECORD.RSK_PROJECT LIKE :project \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_PROJECT = :project \n");
+                sql.append("AND RSK_RECORD.RSK_PROJECT = :project \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getContract())) {
             if (req.getContract().contains("%") || req.getContract().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_CONTRACT LIKE :contract \n");
+                sql.append("AND RSK_RECORD.RSK_CONTRACT LIKE :contract \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_CONTRACT = :contract \n");
+                sql.append("AND RSK_RECORD.RSK_CONTRACT = :contract \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getPoLine())) {
-            sql.append("AND APQ_RECORD.APQ_LN = :poLine \n");
+            sql.append("AND RSK_RECORD.RSK_LN = :poLine \n");
         }
 
         if (StringUtils.isNotEmpty(req.getRiskAssessmentLevel())) {
             if (req.getRiskAssessmentLevel().contains("%") || req.getRiskAssessmentLevel().contains("_")) {
-                sql.append("AND APQ_RECORD.RISK_ASSESSMENT_LEVEL LIKE :riskAssessmentLevel \n");
+                sql.append("AND RSK_RECORD.RISK_ASSESSMENT_LEVEL LIKE :riskAssessmentLevel \n");
             } else {
-                sql.append("AND APQ_RECORD.RISK_ASSESSMENT_LEVEL = :riskAssessmentLevel \n");
+                sql.append("AND RSK_RECORD.RISK_ASSESSMENT_LEVEL = :riskAssessmentLevel \n");
             }
         }
 
         if (StringUtils.isNotEmpty(req.getPartBuyer())) {
             if (req.getPartBuyer().contains("%") || req.getPartBuyer().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_BUYER LIKE :apqBuyer \n");
+                sql.append("AND RSK_RECORD.RSK_BUYER LIKE :rskBuyer \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_BUYER = :apqBuyer \n");
+                sql.append("AND RSK_RECORD.RSK_BUYER = :rskBuyer \n");
             }
         }
 
-        if (StringUtils.isNotEmpty(req.getApqDrawNum())) {
-            if (req.getApqDrawNum().contains("%") || req.getApqDrawNum().contains("_")) {
-                sql.append("AND APQ_RECORD.APQ_DRAW_NUM LIKE :apqDrawNum \n");
+        if (StringUtils.isNotEmpty(req.getRskDrawNum())) {
+            if (req.getRskDrawNum().contains("%") || req.getRskDrawNum().contains("_")) {
+                sql.append("AND RSK_RECORD.RSK_DRAW_NUM LIKE :rskDrawNum \n");
             } else {
-                sql.append("AND APQ_RECORD.APQ_DRAW_NUM = :apqDrawNum \n");
+                sql.append("AND RSK_RECORD.RSK_DRAW_NUM = :rskDrawNum \n");
             }
         }
 
         String groupBy = req.getGroupBy();
         switch (groupBy) {
-            case "apqType":
-                sql.append("ORDER BY APQ_RECORD.APQ_TYPE, ");
+            case "rskType":
+                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
                 break;
             case "customer":
-                sql.append("ORDER BY APQ_RECORD.CUSTOMER_NUMBER, ");
+                sql.append("ORDER BY RSK_RECORD.CUSTOMER_NUMBER, ");
                 break;
             case "drawingNumber":
-                sql.append("ORDER BY APQ_RECORD.APQ_DRAW_NUM, ");
+                sql.append("ORDER BY RSK_RECORD.RSK_DRAW_NUM, ");
                 break;
             case "owner":
-                sql.append("ORDER BY APQ_RECORD.OWNER, ");
+                sql.append("ORDER BY RSK_RECORD.OWNER, ");
                 break;
             case "partNumber":
-                sql.append("ORDER BY APQ_RECORD.APQ_PN, ");
+                sql.append("ORDER BY RSK_RECORD.RSK_PN, ");
                 break;
             case "riskAssessmentLevel":
-                sql.append("ORDER BY APQ_RECORD.RISK_ASSESSMENT_LEVEL, ");
+                sql.append("ORDER BY RSK_RECORD.RISK_ASSESSMENT_LEVEL, ");
                 break;
             case "supplierNumber":
-                sql.append("ORDER BY APQ_RECORD.APQ_SUPPLIER, ");
+                sql.append("ORDER BY RSK_RECORD.RSK_SUPPLIER, ");
                 break;
             default:
-                sql.append("ORDER BY APQ_RECORD.SCHEDULE_STATUS, ");
+                sql.append("ORDER BY RSK_RECORD.SCHEDULE_STATUS, ");
                 break;
         }
-        sql.append("APQ_RECORD.APQNUMBER \n");
+        sql.append("RSK_RECORD.RSKNUMBER \n");
 
         logger.debug(sql.toString());
 
@@ -497,8 +497,8 @@ public class RiskManagementDAO extends BaseDAO {
 
         query.setParameterList("buList", buList);
 
-        if (req.getApqTypeList() != null && !req.getApqTypeList().isEmpty()) {
-            query.setParameterList("apqTypeList", req.getApqTypeList());
+        if (req.getRskTypeList() != null && !req.getRskTypeList().isEmpty()) {
+            query.setParameterList("rskTypeList", req.getRskTypeList());
         }
 
         if (req.getDateCreatedFrom() != null) {
@@ -517,8 +517,8 @@ public class RiskManagementDAO extends BaseDAO {
             query.setParameter("dateDueTo", req.getDateDueTo());
         }
 
-        if (req.getApqStatusList() != null && !req.getApqStatusList().isEmpty()) {
-            query.setParameterList("apqStatusList", req.getApqStatusList());
+        if (req.getRskStatusList() != null && !req.getRskStatusList().isEmpty()) {
+            query.setParameterList("rskStatusList", req.getRskStatusList());
         }
 
         if (StringUtils.isNotEmpty(req.getPartNumber())) {
@@ -590,164 +590,164 @@ public class RiskManagementDAO extends BaseDAO {
         }
 
         if (StringUtils.isNotEmpty(req.getPartBuyer())) {
-            query.setParameter("apqBuyer", req.getPartBuyer());
+            query.setParameter("rskBuyer", req.getPartBuyer());
         }
 
-        if (StringUtils.isNotEmpty(req.getApqDrawNum())) {
-            query.setParameter("apqDrawNum", req.getApqDrawNum());
+        if (StringUtils.isNotEmpty(req.getRskDrawNum())) {
+            query.setParameter("rskDrawNum", req.getRskDrawNum());
         }
 
         List<Object[]> queryResponse = query.list();
 
-        List<ApqTrackingReportResultDTO> response = new ArrayList<>();
+        List<RskTrackingReportResultDTO> response = new ArrayList<>();
         for (Object[] item : queryResponse) {
-            ApqTrackingReportResultDTO dto = new ApqTrackingReportResultDTO(item);
+            RskTrackingReportResultDTO dto = new RskTrackingReportResultDTO(item);
             response.add(dto);
         }
 
         return response;
     }
 
-    public List<ApqRecord> getApqRecordListForEscalation(String businessUnit) {
-        List<String> apqStatusList = new ArrayList<>();
-        apqStatusList.add("NEW");
-        apqStatusList.add("WA");
-        apqStatusList.add("WCL");
-        apqStatusList.add("WP");
+    public List<RskRecord> getRskRecordListForEscalation(String businessUnit) {
+        List<String> rskStatusList = new ArrayList<>();
+        rskStatusList.add("NEW");
+        rskStatusList.add("WA");
+        rskStatusList.add("WCL");
+        rskStatusList.add("WP");
         List<QueryCondition> queryConditionList = new ArrayList<>();
-        queryConditionList.add(new QueryCondition(ConditionType.IN, "apqStatus", apqStatusList));
+        queryConditionList.add(new QueryCondition(ConditionType.IN, "rskStatus", rskStatusList));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "nextEscDate", null));
-        return queryList(ApqRecord.class, queryConditionList);
+        return queryList(RskRecord.class, queryConditionList);
     }
 
-    public List<ApqAppr> getApprovalsForApqRecord(Session session, long apqsn, String businessUnit, boolean onlyOpen) {
+    public List<RskAppr> getApprovalsForRskRecord(Session session, long rsksn, String businessUnit, boolean onlyOpen) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
         List<QueryCondition> queryConditionList = new ArrayList<>();
-        queryConditionList.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(onlyOpen) {
             queryConditionList.add(new QueryCondition(ConditionType.NULL, "approvalStatus", null));
             queryConditionList.add(new QueryCondition(ConditionType.NULL, "datetimeAppr", null));
         }
-        return queryList(ApqAppr.class, queryConditionList, session);
+        return queryList(RskAppr.class, queryConditionList, session);
     }
 
     public void saveObject(Session session, Object object) {
         session.save(object);
     }
 
-    public List<ApqAppr> getApqApprovalsList(Long apqsn) {
+    public List<RskAppr> getRskApprovalsList(Long rsksn) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
-        return queryList(ApqAppr.class, conditions, orderConditions);
+        return queryList(RskAppr.class, conditions, orderConditions);
     }
 
-    public List<ApqAppr> getApqApprovalsByPresp(long apqsn, String presp, String businessUnit) {
+    public List<RskAppr> getRskApprovalsByPresp(long rsksn, String presp, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
         conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return queryList(ApqAppr.class, conditions);
+        return queryList(RskAppr.class, conditions);
     }
 
-    public List<ApqAging> getApqActionHistoryList(long apqsn, String businessUnit) {
+    public List<RskAging> getRskActionHistoryList(long rsksn, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
-        return queryList(ApqAging.class, conditions, orders);
+        return queryList(RskAging.class, conditions, orders);
     }
 
-    public List<ApqTypeRptTypeRel> getApqTypeToRptTypeRelList(List<String> businessUnitList) {
+    public List<RskTypeRptTypeRel> getRskTypeToRptTypeRelList(List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return queryList(ApqTypeRptTypeRel.class, conditions);
+        return queryList(RskTypeRptTypeRel.class, conditions);
     }
 
-    public ApqProcessReport getApqProcessReportRecordData(String apqRptType, String businessUnit) {
+    public RskProcessReport getRskProcessReportRecordData(String rskRptType, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqRptType", apqRptType));
-        return querySingle(ApqProcessReport.class, conditions);
+        conditions.add(new QueryCondition(ConditionType.EQ, "rskRptType", rskRptType));
+        return querySingle(RskProcessReport.class, conditions);
     }
 
-    public List<ApqAppr> getApqApprovals(long apqsn, String busUnit) {
+    public List<RskAppr> getRskApprovals(long rsksn, String busUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
 
         List<OrderCondition> orderConditions = new ArrayList<>();
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
 
-        List<ApqAppr> response = queryList(ApqAppr.class, conditions, orderConditions);
+        List<RskAppr> response = queryList(RskAppr.class, conditions, orderConditions);
 
         return response;
     }
 
-    public List<ApqAging> getApqActionHistory(long apqsn, String businessUnit) {
+    public List<RskAging> getRskActionHistory(long rsksn, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
 
         List<OrderCondition> orderConditions = new ArrayList<>();
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
 
-        List<ApqAging> actionHistory = queryList(ApqAging.class, conditions, orderConditions);
+        List<RskAging> actionHistory = queryList(RskAging.class, conditions, orderConditions);
 
         return actionHistory;
     }
 
-    public List<ApqTaskPlan> getApqTaskPlansFromDb(String businessUnit, long apqsn) {
+    public List<RskTaskPlan> getRskTaskPlansFromDb(String businessUnit, long rsksn) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
 
-        List<ApqTaskPlan> taskPlanList = queryList(ApqTaskPlan.class, conditions);
+        List<RskTaskPlan> taskPlanList = queryList(RskTaskPlan.class, conditions);
 
         return taskPlanList;
     }
 
-    public void deleteApq(Session session, String businessUnit, long apqsn) {
-        SQLQuery query = session.createSQLQuery("DELETE FROM APQ_RECORD WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
-        query.setParameter("apqsn", apqsn);
+    public void deleteRsk(Session session, String businessUnit, long rsksn) {
+        SQLQuery query = session.createSQLQuery("DELETE FROM RSK_RECORD WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_APPR WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
-        query.setParameter("apqsn", apqsn);
+        query = session.createSQLQuery("DELETE FROM RSK_APPR WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_CUSTOM_DATA WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
-        query.setParameter("apqsn", apqsn);
+        query = session.createSQLQuery("DELETE FROM RSK_CUSTOM_DATA WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_RECORD_HIST WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
-        query.setParameter("apqsn", apqsn);
+        query = session.createSQLQuery("DELETE FROM RSK_RECORD_HIST WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_SUBSCRIPTION_RELATION WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
-        query.setParameter("apqsn", apqsn);
+        query = session.createSQLQuery("DELETE FROM RSK_SUBSCRIPTION_RELATION WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_TASK_PLAN WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
-        query.setParameter("apqsn", apqsn);
+        query = session.createSQLQuery("DELETE FROM RSK_TASK_PLAN WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_TASK_PLAN_HIST WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
-        query.setParameter("apqsn", apqsn);
+        query = session.createSQLQuery("DELETE FROM RSK_TASK_PLAN_HIST WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
     }

@@ -818,6 +818,22 @@ public final class EnumTypes {
         }
     }
 
+    public static enum RSK_SCREEN_NAME {
+        RSK_IDENTIFICATION("rskIdentification"),
+        RSK_PROCESSING("rskProcessing"),
+        RSK_CLOSURE("rskClosure");
+
+        private final String value;
+
+        private RSK_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
 	public enum PLAN_APPROVAL_STATUS {
         NEW("NEW"),
         WAITING("WAITING"),
