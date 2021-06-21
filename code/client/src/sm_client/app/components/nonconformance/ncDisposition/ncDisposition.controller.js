@@ -1,4 +1,4 @@
-// LINT_TAG 7B85CF879D0CED40DDB30593D5FDAE2E745014B95113B89747098F52EFCEAA47
+// LINT_TAG FB28E7F20CF572EB8E797E259AD421C03DEE4115C0B966C4A468FA7AC888BF36
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1646,6 +1646,7 @@ class ncDispositionController extends NonconformanceController {
 
     saveDispositionData(autoDisplayPopup) {
         return this.$q((resolve, reject) => {
+            this.domain.saveDispositionCalled = true;
             let ncLineList = angular.copy(this.ncData.nclinesD);
             for (var i = 0; i < ncLineList.length; i++) {
                 ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -1662,6 +1663,7 @@ class ncDispositionController extends NonconformanceController {
             this.ncDispositionService.saveNcDisposition(params).then(data => {
                 $log.info('Received: ', data);
                 let message = data.message;
+                this.domain.saveDispositionCalled = false;
                 if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -1799,9 +1801,11 @@ class ncDispositionController extends NonconformanceController {
                                     this.processChildNc();
                                     resolve([]);
                                 } else {
-                                    this.saveDispositionData(autoDisplayPopup).then( () => {
-                                        resolve([]);
-                                    });
+                                    if (!this.domain.saveDispositionCalled) {
+                                        this.saveDispositionData(autoDisplayPopup).then( () => {
+                                            resolve([]);
+                                        });
+                                    }
                                 }
                             });
                     }
