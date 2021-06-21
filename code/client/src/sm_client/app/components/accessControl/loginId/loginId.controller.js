@@ -1,8 +1,9 @@
-// LINT_TAG 22449E17DA6377B3BE71CEA083970A4CC255F86086448270B051B22CF8B472C5
+// LINT_TAG 7F207CDB036F6992B928775789E487D7BF70EF0F6711A0F65AFA256BE2CE3401
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
 import { openPersonnelIdFindForm } from '../../common/personnelIdFindForm/personnelIdFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class LoginIdController extends ComponentController {
     constructor ( name, dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -17,8 +18,9 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
+        this.domain.allAttachmentBarSettings = [];
         this.domain.cantAddNewLoginId = !(this.userCanEditPage('ACfrmLoginIdSetup318') && this.userCanEditPage('ACtsFormView319') && this.userCanEditPage('ACtsAccessControlPrivileges319') && this.userCanEditPage('ACtsSecurityGroups319'));
-
+        this.hasSavedAttachmentBars = false;
         let self = this;
 
         if ( !this.vari ) {
@@ -301,11 +303,15 @@ class LoginIdController extends ComponentController {
     proceedSavingData() {
         if ((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified || this.domain.associationDataModified)) {
             this.validateAssociationData().done(() => {
-                this.saveLoginIdData();
+                saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    this.saveLoginIdData();
+                });
             });
         }
         if (!this.domain.isCreatingNew) {
-            this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
+            });
         }
     }
 
@@ -685,18 +691,20 @@ class LoginIdController extends ComponentController {
     }
 
     cancelData() {
-        if (this.domain.isCreatingNew) {
-            this.domain.securityGroupGridData = [];
-        }
-        this.resetEditStatus();
-        this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
-        this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
-        this.domain.loginIdAssociationGridData = angular.copy( this.domain.preserveLoginIdAssociationGridData );
-        this.domain.addedAssociationList = [];
-        this.domain.deletedAssociationList = [];
-        this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
-        this.triggerDisablePersonnelId();
-        this.Scope.$broadcast('CANCEL_EDIT_MODE');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.isCreatingNew) {
+                this.domain.securityGroupGridData = [];
+            }
+            this.resetEditStatus();
+            this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
+            this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
+            this.domain.loginIdAssociationGridData = angular.copy( this.domain.preserveLoginIdAssociationGridData );
+            this.domain.addedAssociationList = [];
+            this.domain.deletedAssociationList = [];
+            this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
+            this.triggerDisablePersonnelId();
+            this.Scope.$broadcast('CANCEL_EDIT_MODE');
+        });
     }
 
     setRecord(record) {
@@ -927,6 +935,16 @@ class LoginIdController extends ComponentController {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element('#loginIdModal').modal( 'show' );
+                } else if (this.$state.current.name == 'app.accesscontrol.loginid.loginiddetails') {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(super.getGoingToState());
+                        });
+                    } else {
+                        // this.hasSavedAttachmentBars = false;
+                    }
                 }
                 doLogout = false;
                 break; }
