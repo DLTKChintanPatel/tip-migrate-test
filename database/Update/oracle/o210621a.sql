@@ -62,6 +62,8 @@ BEGIN
 					
 			END IF;
 			
+			END;
+			
 			DECLARE option_exist number := 0;
 			BEGIN
 			   SELECT COUNT(*) INTO option_exist from G_AGENT_STATUS_V WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = ServiceTye AND AGENT_TYPE = AgentType AND INTERFACE_TYPE = InterfaceType;
