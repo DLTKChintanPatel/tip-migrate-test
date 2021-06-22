@@ -8,8 +8,7 @@ public class RskTaskPlanDTO extends RskTaskPlan {
     private String taskReopening;
     private String existInDb;
     private int index;
-    private String taskPlanText;
-    private String taskResultText;
+    private String caStatus;
 
     public String getTaskCompleting() {
         return taskCompleting;
@@ -43,19 +42,11 @@ public class RskTaskPlanDTO extends RskTaskPlan {
         this.index = index;
     }
 
-    public String getTaskPlanText() {
-        return taskPlanText;
+    public String getCaStatus() {
+        return caStatus;
     }
 
-    public void setTaskPlanText(String taskPlanText) {
-        this.taskPlanText = taskPlanText;
-    }
-
-    public String getTaskResultText() {
-        return taskResultText;
-    }
-
-    public void setTaskResultText(String taskResultText) {
-        this.taskResultText = taskResultText;
+    public void setCaStatus(String caStatus) {
+        this.caStatus = caStatus;
     }
 }

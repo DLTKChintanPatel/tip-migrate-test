@@ -27,6 +27,7 @@ public class FindCustomElementsRequestDTO {
     private String appliesToGT;
     private String appliesToSR;
     private String appliesToAPQ;
+    private String appliesToRSK;
     private String appliesToFME;
     private String dataCaptureLevel;
     private boolean isFromDataSegmentQuery;
@@ -187,6 +188,22 @@ public class FindCustomElementsRequestDTO {
 
     public void setAppliesToAPQ(String appliesToAPQ) {
         this.appliesToAPQ = appliesToAPQ;
+    }
+
+    public String getAppliesToRSK() {
+        return appliesToRSK;
+    }
+
+    public void setAppliesToRSK(String appliesToRSK) {
+        this.appliesToRSK = appliesToRSK;
+    }
+
+    public boolean isFromDataSegmentQuery() {
+        return isFromDataSegmentQuery;
+    }
+
+    public void setFromDataSegmentQuery(boolean fromDataSegmentQuery) {
+        isFromDataSegmentQuery = fromDataSegmentQuery;
     }
 
     public String getAppliesToFME() {

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
@@ -18,6 +19,11 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
+import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskAging;
 import com.tiptech.tipqadatamodel.domain.RskAppr;
 import com.tiptech.tipqadatamodel.domain.RskPwadmin;
@@ -34,6 +40,8 @@ import com.tiptech.tipqadatamodel.domain.RskPwadmin;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
+import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.RskApprovalCommentsAttachRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskListEscalationRequestDTO;
@@ -68,6 +76,8 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.RskActionHistoryListRequestDTO;
@@ -106,10 +116,13 @@ import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -132,6 +145,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.IncRevLetter;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.TipUtils.dateEqual;
@@ -223,6 +237,9 @@ public class RiskManagementService extends BaseDAO {
     private GRiskAssessmentLevelDAO gRiskAssessmentLevelDAO;
 
     @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
+
+    @Autowired
     private RskTaskPlanDAO rskTaskPlanDAO;
 
     public RskPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
@@ -245,7 +262,7 @@ public class RiskManagementService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), RskPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, "T", null), buList);
+                "A", null, "T","T", null), buList);
         List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(buList);
         response.setRskPwadmin(rskPwAdmin);
         response.setCategoryList(categoryList);
@@ -1336,7 +1353,7 @@ public class RiskManagementService extends BaseDAO {
                 canSave = true;
 
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, rskType, req.getLoginId(), priorTaskPlan);
-                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+//                updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
             } else {
@@ -1344,21 +1361,29 @@ public class RiskManagementService extends BaseDAO {
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
                 updateTaskPlan(taskPlanFromReq, taskPlanOrig, rskType, req.getLoginId(), priorTaskPlan);
-                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+//                updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
 
-                String[] excludedProperties = {"rskTaskPlanPk", "nextEscDate", "dateModified", "isResultTextRevised", "isTaskPlanTextRevised", "revision"};
+                String[] excludedProperties = {"rskTaskPlanPk", "nextEscDate", "dateModified", "revision"};
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
 
-                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
+                canSave = recordModified;
+//                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
             }
 
             taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
 
             // Send email when previous task is completed
-            if (priorTaskCompleted && "T".equals(rskType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                notificationTemplateService.writeEmailRecordForRsk(rskRecord, rskType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);
+            if (priorTaskCompleted && "T".equals(rskType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+//            if (priorTaskCompleted && "T".equals(rskType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+                RskTaskPlanDTO dto = new RskTaskPlanDTO();
+                copyProperties(taskPlanToSave, dto);
+                if(!isNullorEmpty(taskPlanToSave.getCaNumber())) {
+                    Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(taskPlanToSave.getBusinessUnit(), taskPlanToSave.getCaNumber());
+                    dto.setCaStatus(caRecord.getCaStatus());
+                }
+                notificationTemplateService.writeEmailRecordForRsk(rskRecord, rskType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, dto, false); //TODO: Add notification template support
             }
 
             if (canSave) {
@@ -1366,10 +1391,15 @@ public class RiskManagementService extends BaseDAO {
                 taskPlanToSave.setWhoModified(req.getLoginId());
                 taskPlanToSave.setDateModified(dateUtils.getCurrentDBDate());
                 rskTaskPlanDAO.saveOrUpdateRskTaskPlan(taskPlanToSave);
-
+                RskTaskPlanDTO dto = new RskTaskPlanDTO();
+                copyProperties(taskPlanToSave, dto);
+                if(!isNullorEmpty(taskPlanToSave.getCaNumber())) {
+                    Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(taskPlanToSave.getBusinessUnit(), taskPlanToSave.getCaNumber());
+                    dto.setCaStatus(caRecord.getCaStatus());
+                }
                 // Send email on assignedTo
                 if ("T".equals(rskType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                    notificationTemplateService.writeEmailRecordForRsk(rskRecord, rskType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave, false);
+                    notificationTemplateService.writeEmailRecordForRsk(rskRecord, rskType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, dto, false); //TODO: Add notification template support
                 }
             }
 
@@ -1378,11 +1408,11 @@ public class RiskManagementService extends BaseDAO {
             responseTaskPlanList.add(taskPlanToSave);
         }
 
-        response.setRskTaskPlanList(responseTaskPlanList);
+       // response.setRskTaskPlanList(rskTaskPlanDAO.convertRskTaskPlanDTOList(responseTaskPlanList));
         return response;
     }
 
-    private void updateTaskPlan(RskTaskPlanDTO taskPlanFromReq, RskTaskPlan taskPlanOrig, RskTypeHist rskType, String loginId, RskTaskPlan priorTaskPlan) {
+    private void updateTaskPlan(RskTaskPlanDTO taskPlanFromReq, RskTaskPlan taskPlanOrig, RskTypeHist rskType, String loginId, RskTaskPlan priorTaskPlan) { //NOPMD
         Date dateToday = dateUtils.getCurrentDBDate();
 
         // Clear escalation fields on clear of assignedTo field
@@ -1397,21 +1427,18 @@ public class RiskManagementService extends BaseDAO {
         }
 
         // set new escalation date on assignedTo value change
-        if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
-                //(taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
-                (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null)) {
-            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+//        if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
+//                (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
+//            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
 //            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
-            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, 0, taskPlanFromReq.getBusinessUnit()));
-
-        }
+//        }
 
         // Clear last escalation fields on task completion
         if ("T".equals(taskPlanFromReq.getTaskCompleting())) {
             taskPlanFromReq.setNextEscDate(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("T");
-            taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
+//            taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
             taskPlanFromReq.setDateCompleted(dateToday);
             taskPlanFromReq.setCompletedBy(loginId);
         }
@@ -1422,41 +1449,40 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setDateCompleted(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("F");
-            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
-            //if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
+//            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
+         //   if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
             if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null)) {
                 Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
-                //taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
-                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, 0,taskPlanFromReq.getBusinessUnit()));
+             //   taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
         }
 
-        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete()) && taskPlanFromReq.getDaysRequired() > 0) {
-            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
-//            if (rskType.getEscNotifyWp() != null) {
+        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete())) {
+//            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
+//            if (rskType.getEscNotifyWp() != null) { //NOPMD
 //                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
 //            }
-            taskPlanFromReq.setScheduledStartDate(dateToday);
+//            taskPlanFromReq.setScheduledStartDate(dateToday);
         }
     }
 
-    private void updateTaskPlanMemoText(RskTaskPlanDTO taskPlan, boolean isNew) {
-        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
-            String memoText = taskPlan.getTaskPlanText();
-            if (isNew) {
-                MemoRequestDTO memoReq = new MemoRequestDTO();
-                memoReq.setModuleType("G");
-                memoReq.setMtsn(taskPlan.getTaskPlanMtsn());
-                memoReq.setrStatus("A");
-                memoText = memoService.getMemoText(memoReq, taskPlan.getBusinessUnit()).getMemoHtml();
-                taskPlan.setTaskPlanMtsn(0L);
-            }
-            taskPlan.setTaskPlanMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), memoText, taskPlan.getTaskPlanMtsn()));
-        }
-        if ("T".equals(taskPlan.getIsResultTextRevised())) {
-            taskPlan.setResultMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
-        }
-    }
+//    private void updateTaskPlanMemoText(RskTaskPlanDTO taskPlan, boolean isNew) {
+//        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
+//            String memoText = taskPlan.getTaskPlanText();
+//            if (isNew) {
+//                MemoRequestDTO memoReq = new MemoRequestDTO();
+//                memoReq.setModuleType("G");
+//                memoReq.setMtsn(taskPlan.getTaskPlanMtsn());
+//                memoReq.setrStatus("A");
+//                memoText = memoService.getMemoText(memoReq, taskPlan.getBusinessUnit()).getMemoHtml();
+//                taskPlan.setTaskPlanMtsn(0L);
+//            }
+//            taskPlan.setTaskPlanMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), memoText, taskPlan.getTaskPlanMtsn()));
+//        }
+//        if ("T".equals(taskPlan.getIsResultTextRevised())) {
+//            taskPlan.setResultMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
+//        }
+//    }
 //
 //    public RskActionHistoryListResponseDTO getRskActionHistoryList(RskActionHistoryListRequestDTO request) {
 //        RskActionHistoryListResponseDTO response = new RskActionHistoryListResponseDTO();

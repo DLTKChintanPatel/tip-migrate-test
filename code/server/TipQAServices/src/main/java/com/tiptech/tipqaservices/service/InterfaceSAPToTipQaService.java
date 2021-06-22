@@ -1,4 +1,4 @@
-// LINT_TAG C9865B9F4BB757EE193EA4334AB8EBF29573E560AB2FFB523432B58A4087D963
+// LINT_TAG F040AB4DA418AA4F9346E2DE3E91DE20E20D6EFE991B34DA9D48CF872053F04C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1854,7 +1854,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         if(sapOptions.activateWorkOrderPickList != null && sapOptions.activateWorkOrderPickList) {
             processSubAgentWorkOrderPickList(logDTO);
         }
-        if(sapOptions.activateWORouting !=null && sapOptions.activateWORouting) {
+        if(sapOptions.activateWORouting != null && sapOptions.activateWORouting) {
             processSubAgentWorkOrderROuting(logDTO);
         }
         return true;
@@ -1873,15 +1873,18 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
         stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
         stgWorkOrderOperationSteps.setStepOrder(hostWoOperations.get("Vornr").asLong());
-        stgWorkOrderOperationSteps.setOperationDesc(hostWoOperations.get("Ltxa1").asText());
+        stgWorkOrderOperationSteps.setStepOrderDesc(hostWoOperations.get("Ltxa1").asText());
         stgWorkOrderOperationSteps.setOperationCode(hostWoOperations.get("Ktsch").asText());
         stgWorkOrderOperationSteps.setWorkCenter(hostWoOperations.get("Arbid").asText());
-        //operation status
+        stgWorkOrderOperationSteps.setOperationDesc(hostWoOperations.get("Opertxt").asText());
+        stgWorkOrderOperationSteps.setOperationStatus(hostWoOperations.get("Operstatus").asText());
+        stgWorkOrderOperationSteps.setOperationRemarks(stgWorkOrderOperationSteps.getOperationDesc());
         stgWorkOrderOperationSteps.setLaunchExternalType("N");
         stgWorkOrderOperationSteps.setAltOperation("N");
         stgWorkOrderOperationSteps.setOpControlOsp("F");
-        stgWorkOrderOperationSteps.setOpControlManufacturing("F");
-        stgWorkOrderOperationSteps.setOpControlInspection("F");
+        stgWorkOrderOperationSteps.setOpControlManufacturing("T");
+        stgWorkOrderOperationSteps.setOpControlInspection("T");
+        stgWorkOrderOperationSteps.setStepOrderSub(1L);
         return stgWorkOrderOperationSteps;
     }
 
@@ -1912,6 +1915,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                                 stgWorkOrderRouteHeader = populateRouteHeaderFromJSON(hostWoOperations, logDTO.getAgentInfo());
                                 stgWorkOrderRouteHeader.setHostLastImportDate(hostLastImportDate);
                                 stgWorkOrderRouteHeader.setHostLastModifiedDate(hostRecordDate);
+                                stgWorkOrderRouteHeader.setHostOrganization(plantCode);
                                 stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, true,
                                         logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
                             }
@@ -1920,7 +1924,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                             stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId());
 
                             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                    "Work Order Operation Step Record: Operation Coce " + stgWorkOrderOperationSteps.getOperationCode()
+                                    "Work Order Operation Step Record: Operation Code " + stgWorkOrderOperationSteps.getOperationCode()
                                             + "; Plant Code : " + plantCode);
 
                             if(!validateRoutingRecord(stgWorkOrderOperationSteps.getOperationCode(), stgWorkOrderOperationSteps.getStepOrder(), "", logDTO)) {
@@ -1931,7 +1935,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                                 maxDateForCurrentPlantCode = hostRecordDate;
                             }
                         }
-                        currentDate = getMinimumHostDate(maxDateForCurrentPlantCode, currentDate);
+                        currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
                     }
                 }
             } finally {
@@ -2062,6 +2066,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                             StgWoPickList stgWoPickList = populateWOPickListFromJSON(hostWoPickList, logDTO.getAgentInfo());
                             stgWoPickList.setHostOrganization(plantCode);
                             stgWoPickList.setHostLastImportDate(hostLastImportDate);
+                            stgWoPickList.setHostLastModifiedDate(hostRecordDate);
                             stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
                         }
                         if (hostRecordDate != null) {
