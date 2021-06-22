@@ -31,6 +31,7 @@ class OutToSupplierController extends CheckOutTransactionController {
         this.findFormLoaded = {};
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToSupplier";
+        this.messageDialogBoxService = messageDialogBoxService;
         this.setDefaultOutToSupplierInfo();
         this.loadTreeList();
 
@@ -143,6 +144,26 @@ class OutToSupplierController extends CheckOutTransactionController {
             this.domain.outToSupplierInfo.supplier = selectedRow[0].supplier;
             this.updateSiteCode();
         }
+    }
+
+    populatePoNumberFields() {
+        let params = {
+            "poNumber":      this.domain.outToSupplierInfo.poNumber,
+            "businessUnit":  this.userData.businessUnit,
+        };
+        this.dataService.getPoNumberList( params ).then( data =>{
+            if ( data.data.message ) {
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let poNumberListGridData = data.data.poLineItemList;
+                if ( poNumberListGridData &&  poNumberListGridData.length > 0 ) {
+                    this.domain.outToSupplierInfo.poLineNumber = poNumberListGridData[0].poLine;
+                    this.domain.outToSupplierInfo.poReleaseNum = poNumberListGridData[0].releaseNum;
+                    this.domain.outToSupplierInfo.supplier = poNumberListGridData[0].supplier;
+                    this.updateSiteCode();
+                }
+            }
+        } );
     }
 
     getEditorConfig() {
