@@ -869,6 +869,10 @@ public class UserService {
         List userAPQTypesCreate = securityDAO.getUserAPQTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userAPQTypesEdit = securityDAO.getUserAPQTypesEdit(businessUnit, businessUnitList, securityGroupList);
         List userAPQTypesClose = securityDAO.getUserAPQTypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesView = securityDAO.getUserRSKTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesCreate = securityDAO.getUserRSKTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesEdit = securityDAO.getUserRSKTypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesClose = securityDAO.getUserRSKTypesClose(businessUnit, businessUnitList, securityGroupList);
 
         Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
@@ -893,6 +897,10 @@ public class UserService {
         allowDenyMap.put("APQTypesCreate", userAPQTypesCreate);
         allowDenyMap.put("APQTypesEdit", userAPQTypesEdit);
         allowDenyMap.put("APQTypesClose", userAPQTypesClose);
+        allowDenyMap.put("RSKTypesView", userRSKTypesView);
+        allowDenyMap.put("RSKTypesCreate", userRSKTypesCreate);
+        allowDenyMap.put("RSKTypesEdit", userRSKTypesEdit);
+        allowDenyMap.put("RSKTypesClose", userRSKTypesClose);
         return allowDenyMap;
     }
 

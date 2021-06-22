@@ -1,4 +1,4 @@
-// LINT_TAG 8CED4E08D79B91C08358D985B0E57189E0D2AD447A78A4200D1DE890A8CF1A74
+// LINT_TAG 6B0978CBFC2CF282502CA59DC68412E05EB4A05FC28D8E2176B90EC1C1D1403C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -75,17 +75,21 @@ public class InterfaceSAPService extends InterfaceERPService {
             case WORK_ORDER:
                 agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavWOAssociation&";
                 break;
+            case REPAIR_ORDER:
+                agentUrl = "etrepairorderSet?$filter= Werks eq '%plantCode%' %repairOrderType% and Aedat eq datetime'%lastRanDate%' &";
+                break;
             case RCEIVER_OUT:
                 agentUrl = "etreceivercreateSet";
                 break;
             case WORK_ORDER_BOM:
-                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'%lastRanDate%' &$expand=NavBOMWOAssociation&";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavBOMWOAssociation&";
                 break;
             case WORK_ORDER_PICKLIST:
-                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'%lastRanDate%' &$expand=NavWOPlistAssociation&";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavWOPlistAssociation&";
                 break;
             case WORK_ORDER_ROUTING:
-                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %movementType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
+                agentUrl = "etwoheaderSet?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
+                break;
             default:
                 break;
         }

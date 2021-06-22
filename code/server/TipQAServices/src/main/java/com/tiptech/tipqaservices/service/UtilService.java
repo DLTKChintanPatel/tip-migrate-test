@@ -1,4 +1,4 @@
-// LINT_TAG C94A49D7B129E284BFB277DFD7EE613D4A3CED2C1FA23619D53B8A5B60426A99
+// LINT_TAG 1DF742DAB43BCBF18E87FBCE20E54B71AB8782BCC457C0917069BA7FB76861AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -190,6 +190,7 @@ public class UtilService {
                     } else {
                         memoTextForReportDTOList.add(new MemoTextForReportDTO(text));
                     }
+                    startIndex = matcher.start();
                 }
                 prefix = String.join("\n", openedTags);
             }

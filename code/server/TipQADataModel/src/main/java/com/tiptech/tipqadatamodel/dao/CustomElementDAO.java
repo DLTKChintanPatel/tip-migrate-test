@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.FmeCustomData;
+import com.tiptech.tipqadatamodel.domain.RskCustomData;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
@@ -947,13 +948,13 @@ public class CustomElementDAO extends BaseDAO {
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
-            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToFme, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable) {
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, appliesToFme, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, "A");
+            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable) {
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, "A");
     }
 
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToFme, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String RStatus) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String RStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n" +
@@ -995,6 +996,10 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesToApq)) {
             sql.append(" AND APPLIES_TO_APQ = :appliesToApq \n");
+        }
+
+        if (!StringHelper.isNullorEmpty(appliesToRsk)) {
+            sql.append(" AND APPLIES_TO_RSK = :appliesToRsk \n");
         }
         if (!StringHelper.isNullorEmpty(appliesToFme)) {
             sql.append(" AND APPLIES_TO_FME = :appliesToFme \n");
@@ -1080,6 +1085,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesToApq)) {
             query.setParameter("appliesToApq", appliesToApq);
+        }
+        if (!StringHelper.isNullorEmpty(appliesToRsk)) {
+            query.setParameter("appliesToRsk", appliesToRsk);
         }
         if(!StringHelper.isNullorEmpty(dataCaptureLevel)){          
             query.setParameter("dataCaptureLevel", dataCaptureLevel);
@@ -1604,6 +1612,33 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
+    public List<RskCustomData> getRskCustomElementsData(long rsksn, String screenName, List<Long> elementIdList, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                "FROM RSK_CUSTOM_DATA A\n" +
+                "LEFT JOIN RSK_CUSTOM_DATA B\n" +
+                "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
+                "AND A.RSKSN = B.RSKSN\n" +
+                "AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
+                "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
+                "AND A.REVISION < B.REVISION\n" +
+                "WHERE B.REVISION IS NULL\n" +
+                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                "AND A.RSKSN = :rsksn \n" +
+                "AND A.BUSINESS_UNIT = :businessUnit \n" +
+                "AND (A.SCREEN_NAME = :screenName)\n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(RskCustomData.class);
+        query.setParameter("rsksn", rsksn);
+        query.setParameter("screenName", screenName);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("elementIdList", elementIdList);
+        List<RskCustomData> result = query.list();
+        return result;
+    }
+
     public List<FmeCustomData> getFmeCustomElementsData(long fmesn, String screenName, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -1647,6 +1682,25 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         ApqCustomData result = (ApqCustomData) cr.uniqueResult();
+        return result;
+    }
+
+    public RskCustomData getAlreadyRskSavedDataForElement(long elementId, long rsksn, String screenName, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RskCustomData.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
+        maxRevisionQuery.add(Restrictions.eq("rsksn", rsksn));
+        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(ApqCustomData.class);
+        cr.add(Restrictions.eq("elementId", elementId));
+        cr.add(Restrictions.eq("rsksn", rsksn));
+        cr.add(Restrictions.eq("screenName", screenName));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        RskCustomData result = (RskCustomData) cr.uniqueResult();
         return result;
     }
 

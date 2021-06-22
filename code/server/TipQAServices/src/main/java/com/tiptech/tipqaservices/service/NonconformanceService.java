@@ -1,4 +1,4 @@
-// LINT_TAG E2E0A53EF730D38C12AF2CEC6DCEB40798EDFD7B57A698E16EB9626CA7C81EF7
+// LINT_TAG 583AA018113AF97C1418B3239A35E51F01CA4E6503127B1C1C9A7E4768A3A4C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5370,7 +5370,10 @@ public class NonconformanceService {
                 boolean phyAcct = isPhysicalAccountabilityOk(aNonconformance, ncTypeHistObj);
                 if ( clsOpen && (phyAcct || (!phyAcct && req.getUserAcceptedAllWarnings()))) {
                     insertDataInIntermediateStatses(aNonconformance, true, ncCauseCodes, ncTypeHistObj);
-                    this.updateGWorkOrderOperationsSteps(aNonconformance);
+                    //ip closure will update operation steps. having both update was causing over allocation issues.
+                    if(!"IP".equals(aNonconformance.getModLinkFrom())) {
+                        this.updateGWorkOrderOperationsSteps(aNonconformance);
+                    }
                     aNonconformance.setNcStatus("CLS");
                     aNonconformance.setNextEscDate(null);
                     Date dbDate = dateUtils.getCurrentDBDate();
@@ -7635,6 +7638,12 @@ public class NonconformanceService {
                     temp.setQuantity(serial.getQuantity());
                     temp.setIpTransactSn(ipSerial.getIpTransactSn());
                     serialList.add(temp);
+                } else {
+                    SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
+                            ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
+                            ipSerial.getHeatCode(), ipSerial.getDateCode());
+                    serialList.add(temp);
+
                 }
             }
         }
@@ -8117,6 +8126,7 @@ public class NonconformanceService {
                                         if (snHist != null) {
                                             snHist.setAccepted("T");
                                             snHist.setRetestInsp("T");
+                                            snHist.setDefectQty(0L);
                                             snProcService.writeSnTestInspectRecord(snHist);
                                         }
                                         ncrQty = ncrQty.subtract(BigDecimal.ONE);

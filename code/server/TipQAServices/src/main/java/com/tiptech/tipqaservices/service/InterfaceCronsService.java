@@ -213,6 +213,9 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     @Autowired
     private SupplierPerformanceReportService supplierPerformanceReportService;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -932,8 +935,8 @@ public class InterfaceCronsService extends InterfaceERPService {
             Date currentDate = dateUtils.getCurrentDBDate();
             if (amRecordList != null && amRecordList.size() > 0) {
                 for (AmRecord record : amRecordList) {
-
-                    AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev() != null ? record.getAuditTypeRev() : 0, record.getBusinessUnit());
+                    List<String> buList = businessUnitService.getBusinessUnitList(record.getBusinessUnit());
+                    AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev() != null ? record.getAuditTypeRev() : 0, buList);
                     AmTypeExt amTypeExt = auditDAO.getAmTypeExt(amType.getAmTypePk());
                     if (amTypeExt == null) {
                         amTypeExt = new AmTypeExt();
@@ -1164,7 +1167,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             record.setToolNumRev(record.getToolNumRev()+1);
                             gtMasterDAO.saveOrUpdateGtMaster(record, false);
                         } else {
-                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, true);
+                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, false);
                         }
                         
                         agentLog.addAgentLogDetails(agentInfo, logId,

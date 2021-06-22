@@ -23,6 +23,7 @@ public class GCategory extends DomainBase {
     private Date dateRevised;
     private String appliesToCa;
     private String appliesToApq;
+    private String appliesToRsk;
     private String appliesToFme;
 
     public String getCategory() {
@@ -95,6 +96,14 @@ public class GCategory extends DomainBase {
 
     public void setAppliesToApq(String appliesToApq) {
         this.appliesToApq = appliesToApq;
+    }
+
+    public String getAppliesToRsk() {
+        return appliesToRsk;
+    }
+
+    public void setAppliesToRsk(String appliesToRsk) {
+        this.appliesToRsk = appliesToRsk;
     }
 
     public String getAppliesToFme() {

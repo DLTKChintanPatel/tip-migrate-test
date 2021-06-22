@@ -297,6 +297,57 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
+    public Map<String,Map<String,Integer>> getAssignedRskCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, RSK_WHO_RESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM RSK_RECORD \n");
+        sql.append("WHERE RSK_WHO_RESP IN ( :whoRespList ) \n");
+
+        sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = RSK_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (APQ_STATUS <> 'VD') \n");
+        sql.append("AND (APQ_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY BUSINESS_UNIT, RSK_WHO_RESP ");
+
+        LOGGER.debug("getAssignedRskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedToRskTaskCounts(Session session, List<String> assignTo) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT RSK_RECORD.BUSINESS_UNIT, RSK_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM RSK_RECORD \n");
+        sql.append("INNER JOIN (SELECT DISTINCT RSKSN, BUSINESS_UNIT, ASSIGN_TO FROM RSK_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) RSK_TASK_PLAN " +
+                "ON RSK_RECORD.RSKSN = RSK_TASK_PLAN.RSKSN AND RSK_RECORD.BUSINESS_UNIT = RSK_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE RSK_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+
+        sql.append("AND (RSK_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = RSK_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (RSK_RECORD.RSK_STATUS <> 'VD') \n");
+        sql.append("AND (RSK_RECORD.RSK_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY RSK_RECORD.BUSINESS_UNIT, RSK_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getAssignedToRskTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("assignToList", assignTo);
+
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
 
     public Map<String,Map<String,Integer>> getAssignedToNcTaskCounts(Session session, List<String> assignTo) {
 
