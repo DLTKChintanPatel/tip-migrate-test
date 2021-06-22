@@ -1,4 +1,4 @@
-// LINT_TAG AD80AE25C066A100BDFE391CF18241D553A96208D4F6E02E4C893E6914D8C149
+// LINT_TAG 7B135C3133B7994CDAFF1A7A6F431B3D2A9CCB9F2D9A9C8DB01B765575DEDA71
 'use strict';
 import $log from 'hlog';
 import TmRoomSetupController from '../tmRoomSetup.controller';
@@ -44,6 +44,7 @@ class TmRoomSetupQueryController extends TmRoomSetupController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.roomSetupList;
+                    this.domain.currentGridResults = data.data.roomSetupList;
                     for (let item of this.domain.originalGridData) {
                         item.dateRevised = new Date(item.dateRevised);
                     }
