@@ -1,4 +1,4 @@
-// LINT_TAG A0B06642EACC6EF839FFA2423CFE0415C04677F449D02270B7D081ED82B42783
+// LINT_TAG 36C8FA32E39217B146C89591C295F100AAC335382EB99D6FBD6D6443472EFB31
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -30,6 +30,8 @@ class globalProductParametersCommentController extends globalProductParametersCo
             "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
             "viewingDoc":          false
         };
+
+        this.domain.allAttachmentBarSettings = [ this.globalParamsAttachmentSettings ];
 
         $scope.$on('RECORD_SAVED', function (event, arg) {
             self.populateComment(self);

@@ -1,4 +1,4 @@
-// LINT_TAG 2D08678A715FBBA4A9743D71FBDE4B1C42D8CD87F050796EC138BF0A08F7D9E9
+// LINT_TAG 2A8C819069450B13DBB28363CBEFEA931506645C4AC24977AB8FD50D743244D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1167,7 +1167,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     let allowCaNumberEdit = (this.ncType.allowCaAssociation === 'T') ;
                     this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
                     this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
-                    this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
+                    this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus
+                                                                        && !this.ncData.recordAlreadyLocked && this.domain.relatedNcTypeAllowsEdit;
                 }
                 // if (this.ncType.activateTaskPlanningDis == 'F') {
                 //     this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
@@ -2814,7 +2815,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             this.canEditThisStatus = false;
                             break;
                     }
-                    this.userCanEdit = ( this.domain.userHasEditAccess && usrStatEdit && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
+                    this.userCanEdit = ( this.domain.userHasEditAccess && usrStatEdit && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.domain.relatedNcTypeAllowsEdit );
                     this.canEditWithoutReverse = false;
                     if ( this.userCanEdit ) {
                         if ( !this.canEditThisStatus ) {
@@ -2838,7 +2839,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) )
                     || (this.domain.isNCOnHold())
                     || (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WCA" || this.ncRecord.ncStatus == "CLS"
-                    || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F')) );
+                    || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F'))
+                    || !this.domain.relatedNcTypeAllowsEdit);
                     if (this.$stateParams.autoDisplayPopup75) {
                         this.openPopup75();
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG 28733570E76F345FDA82290CC7608FBEB22FD326831CFAF78F6E5931693FFE7F
+// LINT_TAG 9B29F0FE239E292EC175EF68E89C40DBAD31D5435244DC2712746305B1367BBA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4441,7 +4441,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord && this.caType && this.caPwadmin) {
             let flag = this.caType[field] ? this.caType[field] : (this.caType.caTypeExt[field] ? this.caType.caTypeExt[field] : 'F');
             let pwadminFlag = this.caRecord.caStatus == 'CLS' ? this.caPwadmin.alwEditWoRevCls : this.caPwadmin.alwEditWoRev;
-            return this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T');
+            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T'));
         } else {
             return true;
         }
@@ -4586,7 +4586,7 @@ class CaIdentificationController extends CorrectiveActionController {
         gridConfig.columns = this.caIdentificationService.getAssociatedPartNumbersColumns(this.vari[0], this);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true
+            "allowUpdating": this.domain.userHasEditAccess
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
