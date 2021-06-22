@@ -1,4 +1,4 @@
-// LINT_TAG F651671649726C14B63A40C400B1BC6832EA60500A5D774A95EDF546BD20B08F
+// LINT_TAG 731342CB5B52929786F54DA58FD07D738E4BAF85BA8745FA6C54BBD74E636900
 'use strict';
 import $log from 'hlog';
 
@@ -46,7 +46,6 @@ class NonconformanceDomain {
         this.dispositionNeedsToBeSaved = false;
         this.childNcNotSaved = false;
         this.findFormLoaded = {};
-        this.allAttachmentBarSettings = [];
     }
 
     dumpToLog () {
