@@ -1,4 +1,4 @@
-// LINT_TAG 45F2281A40E45ADAC1DE877CB8C89883920DA7E4917C2CC05C3BC09E5B29837F
+// LINT_TAG 26361F227AB747416C07492C161306C3E3AB5C443F18A046C1943325D51256D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ public class CheckOutToSupScreenInfoObj {
     private Date dateOfExpectedReturn;
     private String commentsText;
     private String activateSuppBySiteCode;
+    private Long poReleaseNum;
 
     public String getSupplier() {
         return supplier;
@@ -114,6 +115,12 @@ public class CheckOutToSupScreenInfoObj {
     public void setActivateSuppBySiteCode(String activateSuppBySiteCode) {
         this.activateSuppBySiteCode = activateSuppBySiteCode;
     }
-    
-    
+
+    public Long getPoReleaseNum() {
+        return poReleaseNum;
+    }
+
+    public void setPoReleaseNum(Long poReleaseNum) {
+        this.poReleaseNum = poReleaseNum;
+    }
 }

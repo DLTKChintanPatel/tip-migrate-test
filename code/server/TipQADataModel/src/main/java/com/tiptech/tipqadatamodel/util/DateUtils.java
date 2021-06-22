@@ -1,4 +1,4 @@
-// LINT_TAG A18FCE6D4891D3CB568A9D240800E3FA9C8EDB9BC69B77FBD86B6F04A723DEEE
+// LINT_TAG D583E87804ABBCE50BC25D2F665A81E16147C9952C71EE4F5517BDEE0AE4632F
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -639,6 +639,16 @@ public class DateUtils {
             Logger.getLogger(DateUtils.class.getName()).log(Level.SEVERE, ex.getMessage(), ex);
         }
         return lessThanMaxDate;
+    }
+
+    public Date convertObjectToDate(Object obj, String backUpDateFormat) throws Exception {
+        String dateString = obj.toString();
+        Date dateObj = getDateFromISOString(dateString);
+        if (Objects.isNull(dateObj)) {
+            SimpleDateFormat format = new SimpleDateFormat(backUpDateFormat);
+            dateObj = format.parse(dateString);
+        }
+        return dateObj;
     }
 
 }
