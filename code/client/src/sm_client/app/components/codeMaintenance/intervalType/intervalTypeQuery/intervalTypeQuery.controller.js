@@ -1,4 +1,4 @@
-// LINT_TAG 399F76636B96724DC4C3D5E1D0609AC01721FE0E56703BA890DB7ACC1F27FD6D
+// LINT_TAG C02E549B5C85799E72F91AD548777ACF2F9CDAB579F515C3EDA71B29AAD52704
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
@@ -18,15 +18,6 @@ class IntervalTypeQueryController extends IntervalTypeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-        if (this.domain.deleteOrReactivateDataFinished == true) {
-            this.showRecordsNotFoundWarning();
-        }
-    }
-
-    showRecordsNotFoundWarning() {
-        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        this.domain.deleteOrReactivateDataFinished = false;
     }
 
     clearQuery() {
