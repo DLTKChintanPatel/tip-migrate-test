@@ -1,4 +1,4 @@
-// LINT_TAG C4AC3BDFF47838CFD65912FB4C1197508CC713729AC6A4B223576DA5AE28F7A6
+// LINT_TAG CC19C69882C0B28E10B84928CCFD4516E89BF49C216BAC243AB4AC3BE574F52B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1261,7 +1261,7 @@ public class QueryDAO extends BaseDAO {
                 break;
             // Date in last X days
             case "105":
-                fromDays = (((int) objectTargetList.get(0)) + 1) * (-1);
+                fromDays = -(((int) objectTargetList.get(0)) + 1);
                 targetDateEnd= dateUtils.endDate(dateUtils.getCurrentDBDate());
                 targetDateBegin = dateUtils.addDay(targetDateEnd, fromDays);
                 conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
@@ -1282,8 +1282,8 @@ public class QueryDAO extends BaseDAO {
                     fromDays = toDays;
                     toDays = temp;
                 }
-                fromDays = fromDays * (-1);
-                toDays = toDays * (-1);
+                fromDays = -fromDays;
+                toDays = -toDays;
                 targetDateBegin= dateUtils.addDay(dateUtils.getTruncateDBDate(), fromDays);
                 targetDateEnd = dateUtils.addDay(dateUtils.getTruncateDBDate(), toDays);
                 conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
@@ -1305,7 +1305,7 @@ public class QueryDAO extends BaseDAO {
             case "109":
                 fromDays = (((int) objectTargetList.get(0)));
                 toDays = (((int) objectTargetList.get(1)));
-                fromDays = fromDays * (-1);
+                fromDays = -fromDays;
                 targetDateBegin= dateUtils.addDay(dateUtils.getTruncateDBDate(), fromDays);
                 targetDateEnd = dateUtils.addDay(dateUtils.getTruncateDBDate(), toDays);
                 conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
