@@ -1,4 +1,4 @@
-// LINT_TAG FA4C349901264BBBB9F9323F58A8C8E0E6DAA1CE47ED2221264391AD4CECFB76
+// LINT_TAG 105CF841081CE11D6B9721EB534EB087DCCE7EBDDE9DD25DC791FC76C946095
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -204,6 +204,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     this.domain.originalGridData = [];
                 }
                 this.tmPersonnelMasterListGridData = this.domain.originalGridData;
+                this.domain.currentGridResults = this.domain.originalGridData;
                 this.mapSource = new DevExpress.data.DataSource({
                     "store":    this.domain.originalGridData,
                     "paginate": false,

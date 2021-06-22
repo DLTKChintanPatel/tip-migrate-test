@@ -1,7 +1,8 @@
-// LINT_TAG B0601D607B3019FBEC2F4427A231DDE13476DEE90B3F1087DAA684EF13BA8FBD
+// LINT_TAG A06592448F888A97F50841305393CDDD6D2D3CF0948F85219A539B4B7DCB8C70
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class IpCommonCriteriaController extends ComponentController {
     constructor ( name, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -15,6 +16,7 @@ class IpCommonCriteriaController extends ComponentController {
         this.timeout = $timeout;
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
+        this.domain.allAttachmentBarSettings = [];
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService =  messageDialogBoxService;
 
@@ -196,14 +198,16 @@ class IpCommonCriteriaController extends ComponentController {
     }
 
     cancelRecordChanges () {
-        this.domain.modifiedCritRecord = null;
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.recordCreationInProcess = false;
-        this.updateButtons();
-        this.updateTextRevision();
-        this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.modifiedCritRecord = null;
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.recordCreationInProcess = false;
+            this.updateButtons();
+            this.updateTextRevision();
+            this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     // newRecord () {
@@ -249,50 +253,52 @@ class IpCommonCriteriaController extends ComponentController {
     }
 
     saveRecord () {
-        this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-        if ( this.domain.modifiedCritRecord ) {
-            this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
-            this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
-            if ( this.domain.recordCreationInProcess ) {
-                this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
-                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
-                    this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                    angular.element( "#ipCommonCriteriaParentWarningModal" ).modal( "show" );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
+            if ( this.domain.modifiedCritRecord ) {
+                this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
+                this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
+                if ( this.domain.recordCreationInProcess ) {
+                    this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
+                    if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
+                        this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                        angular.element( "#ipCommonCriteriaParentWarningModal" ).modal( "show" );
+                        return;
+                    }
+                    // else if ( this.checkIfHeaderValuesEmpty() ) {
+                    //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
+                    //     angular.element( "#ipCommonCriteriaYesNoParentWarningModal" ).modal( "show" );
+                    //     return;
+                    // }
+                }
+                if (this.checkIfNoApplies()) {
+                    this.warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
+                    angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
                     return;
                 }
-                // else if ( this.checkIfHeaderValuesEmpty() ) {
-                //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                //     angular.element( "#ipCommonCriteriaYesNoParentWarningModal" ).modal( "show" );
-                //     return;
-                // }
-            }
-            if (this.checkIfNoApplies()) {
-                this.warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
-                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
-                return;
-            }
-            if (this.checkIfNoMethodSpecified()) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
-                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
-                return;
-            }
-            if (this.checkIfNoQuantityOrPercentageSpecified()) {
-                if (this.domain.modifiedCritRecord.planCode == 'F') {
-                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
-                } else {
-                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                if (this.checkIfNoMethodSpecified()) {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                    angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                    return;
                 }
-                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
-                return;
+                if (this.checkIfNoQuantityOrPercentageSpecified()) {
+                    if (this.domain.modifiedCritRecord.planCode == 'F') {
+                        this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                    } else {
+                        this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                    }
+                    angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                    return;
+                }
+                if (this.domain.modifiedCritRecord.preloadQtyType == 'S' && (!this.domain.modifiedCritRecord.numberRowsPerPiece || this.domain.modifiedCritRecord.numberRowsPerPiece < 1)) {
+                    this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
+                    angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                    return;
+                }
+                this.domain.userAcceptedWarnings = [];
+                this.checkCustomTolerance(true);
             }
-            if (this.domain.modifiedCritRecord.preloadQtyType == 'S' && (!this.domain.modifiedCritRecord.numberRowsPerPiece || this.domain.modifiedCritRecord.numberRowsPerPiece < 1)) {
-                this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
-                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
-                return;
-            }
-            this.domain.userAcceptedWarnings = [];
-            this.checkCustomTolerance(true);
-        }
+        });
     }
 
     checkCustomTolerance(saveToDb) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3F30858782E9E15CF1ACE82A80DD184185C5F3EB5E82F749B63F0D9308EDFC1F
+// LINT_TAG 41B3B59E33992B40EFB1B7922B3EB6C8487307F54A9A7CE40E2BB40BAC354FDE
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -91,6 +91,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isCustomDataLoading = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
+        this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
 
         // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
@@ -124,6 +125,11 @@ class NonconformanceController extends ComponentController {
     getUserHasEditAccess(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
             && !thisScope.isShopFloorNcViewOnly();
+    }
+
+    getNcTypeAllowEdit(thisScope) {
+        return (!thisScope.domain.getNcData() || !thisScope.domain.getNcData().ncRecord
+                    || thisScope.userData.allowDenyMap.NCTypesEdit.includes(thisScope.domain.getNcData().ncRecord.ncType));
     }
 
     getUserHasViewAccess(thisScope) {
@@ -179,7 +185,8 @@ class NonconformanceController extends ComponentController {
             this.domain.getNcData() &&
             this.domain.getNcData().ncRecord &&
             this.domain.getNcData().ncRecord.ncStatus != 'VD' &&
-            this.domain.getNcData().ncRecord.ncStatus != 'CLS');
+            this.domain.getNcData().ncRecord.ncStatus != 'CLS') &&
+            this.domain.relatedNcTypeAllowsEdit;
         // this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
         //     this.Scope.name.indexOf('nclist') == -1 &&
         //     this.domain.getSelectedListRow() &&
@@ -281,7 +288,8 @@ class NonconformanceController extends ComponentController {
             if (!row.isNcViewOnly) {
                 row.isNcViewOnly = (
                     !this.domain.userHasEditAccess ||
-                    !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC)) ? true : false;
+                    !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC)) ? true : false ||
+                    !this.domain.relatedNcTypeAllowsEdit;
                 // ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
@@ -770,7 +778,8 @@ class NonconformanceController extends ComponentController {
         } else {
             allowNcCreation = true;
         }
-        return (this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag && allowNcCreation);
+        return (this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord()
+                    && this.domain.externalCreateFlag && allowNcCreation);
     }
 
     saveOrCancelData() {
@@ -860,6 +869,7 @@ class NonconformanceController extends ComponentController {
         if (record) {
             this.domain.setSelectedListRow(record);
             // this.setReassignButton();
+            this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
 
             let request = {
                 "loginId":        this.userData.loginId,
@@ -871,6 +881,7 @@ class NonconformanceController extends ComponentController {
                 "supplierNumber": this.userData.restrictSupplier,
                 "isNcViewOnly":   record.isNcViewOnly
             };
+
             this.dataService.getNcRecord(request)
                 .then(data => {
                     if (!data.data.message || data.data.messageType === 'INFO') {
@@ -1450,14 +1461,24 @@ class NonconformanceController extends ComponentController {
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_SERIAL_TO_SPLIT;
             this.splitGridData = angular.copy(this.domain.getNcData().serialMaster);
-            this.splitGridConfig = this.getTraceableSplitGridConfig();
+            if (!this.splitGridConfig) {
+                this.splitGridConfig = this.getTraceableSplitGridConfig();
+            } else {
+                let datagrid = getGridInstance(this.splitGridContainer);
+                datagrid.clearSelection();
+            }
             angular.element("#splitTraceChoose").modal('show');
         } else if (this.splitByLot) {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_TRACEABLE_TO_SPLIT;
             this.splitGridData = angular.copy(this.domain.getNcData().serialMaster);
-            this.splitGridConfig = this.getTraceableSplitGridConfig();
+            if (!this.splitGridConfig) {
+                this.splitGridConfig = this.getTraceableSplitGridConfig();
+            } else {
+                let datagrid = getGridInstance(this.splitGridContainer);
+                datagrid.clearSelection();
+            }
             angular.element("#splitTraceChoose").modal('show');
         } else if (this.splitByLetter) {
             // prep and open serial/lot split
@@ -3850,7 +3871,7 @@ class NonconformanceController extends ComponentController {
             this.isWorkflowEnabled = false;
         }
         if (this.domain.ncData && this.domain.ncData.ncStatus) {
-            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.domain.ncData.ncStatus == "WD" && this.domain.userHasEditAccess)
+            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.domain.ncData.ncStatus == "WD" && this.domain.userHasEditAccess && this.domain.relatedNcTypeAllowsEdit)
                 || ( !pwadminExt ||  pwadminExt.allowModifyNcWorkflow === "F");
         } else {
             this.isWorkflowReadOnly = true;
@@ -4746,14 +4767,17 @@ class NonconformanceController extends ComponentController {
         let splitQty = selectedLetters.map(o=>o.lineQty).reduce((a, b)=>a + b);
         let origNcQty = this.domain.ncData.ncRecord.ncQtyNc;
         let newNcQty = origNcQty - splitQty;
-        let failed = false;
-        for (let i in this.domain.getNcData().nclines) {
-            let letter = this.domain.getNcData().nclines[i];
-            let index = selectedLetters.findIndex(l => l.onlyLetter == letter.ncLetter);
-            if (index == -1) {
-                failed = letter.lineQty > newNcQty && letter.lineQty != origNcQty;
-            } else {
-                failed = letter.lineQty - splitQty > newNcQty;
+        let failed = newNcQty < 1;
+
+        if (!failed) {
+            for (let i in this.domain.getNcData().nclines) {
+                let letter = this.domain.getNcData().nclines[i];
+                let index = selectedLetters.findIndex(l => l.onlyLetter == letter.ncLetter);
+                if ( (index == -1 && letter.lineQty > newNcQty && letter.lineQty != origNcQty)
+                    || (index > -1 && letter.lineQty - splitQty > newNcQty)) {
+                    failed = true;
+                    break;
+                }
             }
         }
 
@@ -4761,11 +4785,13 @@ class NonconformanceController extends ComponentController {
             for (let i in this.domain.getNcData().nclinesD) {
                 let line = this.domain.getNcData().nclinesD[i];
                 let index = selectedLetters.findIndex(l => l.ncLetter == line.letterAndLine);
-                if (index == -1) {
-                    failed = line.lineQty > newNcQty && line.lineQty != origNcQty;
+                if (index == -1 && line.lineQty > newNcQty && line.lineQty != origNcQty) {
+                    failed = true;
+                    break;
                 }
             }
         }
+
         if (failed) {
             let message = this.getVariMessage("CANNOT_SPLIT_NC_LETTER_WILL_LEAVE_PARTIAL_QTY");
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);

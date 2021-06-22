@@ -1,4 +1,4 @@
-// LINT_TAG 36361FDBA8730F809A7B63C7C5987C8CCEBE515404908021EB4FB109CAF2741
+// LINT_TAG 4A1DD15C88C9B09728BE356F3F79888F6A6D1FE2DAFCE84DFCF4C18A3F13168A
 'use strict';
 import $log from 'hlog';
 
@@ -19,9 +19,10 @@ class ExportLicenseDomain {
         this.saveDataDisable = true;
         this.reactivationInProgress = false;
         this.currentSelectedRecord = {};
+        this.allAttachmentBarSettings = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
@@ -43,6 +44,7 @@ class ExportLicenseDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.reactivationInProgress = false;
+        this.allAttachmentBarSettings = [];
     }
 
     dumpToLog() {
