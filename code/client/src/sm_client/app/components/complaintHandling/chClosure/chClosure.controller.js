@@ -1,4 +1,4 @@
-// LINT_TAG D7054DCDFEF168DC6AFD5D831858394617ABA45FC06F84BD09AC3556588408E0
+// LINT_TAG 871F31C3449B8653AAA0CA47C711C7E1B1883F2458728889DC8025A515B371C0
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -883,7 +883,8 @@ class chClosureController extends ComplaintHandlingController {
                     this.setIsStatusViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
-                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.hasClosureTabEditAccess) {
+                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true
+                                || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -891,7 +892,8 @@ class chClosureController extends ComplaintHandlingController {
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
-                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) || !this.hasClosureTabEditAccess) {
+                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH )
+                                || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
                     } else {

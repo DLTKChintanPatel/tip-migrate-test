@@ -4,10 +4,10 @@
                 <h4 class="col-xs-3">{{vm.vari[0].DM_TYPE_SETUP}}</h4>
                 <div class="col-xs-9">
                     <div class="pull-right">
-                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev() || vm.domain.viewOnly" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" ng-disabled="!vm.allowPrev() || vm.domain.viewOnly" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" ng-disabled="!vm.allowNext() || vm.domain.viewOnly" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" ng-disabled="!vm.allowNext() || vm.domain.viewOnly" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                         <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.domain.viewOnly" ng-click="vm.createNewDMType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                         <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.dmTypeListGridData.length == 0 || vm.domain.viewOnly || !vm.domain.dmType || !(vm.domain.dmType.dmTypePk >0)" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
