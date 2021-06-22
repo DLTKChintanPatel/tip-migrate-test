@@ -1,4 +1,4 @@
-// LINT_TAG 5B53C8FB4C2B818B7563498883ECBA8D4B750036751C5D4FB8667426FAC7895C
+// LINT_TAG 914A4872E8FFDE18C09CBC0F57C856361D2B61A58F98B8530DA10868C3673037
 
 'use strict';
 
@@ -86,6 +86,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
             } else {
                 self.domain.clear();
                 self.domain.tmCourseTemplateListData = data.courseTemplates;
+                self.domain.currentTmCourseTemplateGridResults = data.courseTemplates;
                 self.domain.originalGridData = angular.copy(data.courseTemplates);
 
                 if (data.courseTemplates.length) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3F72F13FB89707E4C6F7FA5B6018AF5E77D7EB8539576D2A81F42C7DA5403933
+// LINT_TAG 13294C4092A924AB00A81AC67C3E9E6B507EBC5A0182B7D2EFE71AF48885A772
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1101,7 +1101,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.screenPerm);
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus
+                                        && !this.ncData.recordAlreadyLocked && this.screenPerm && this.domain.relatedNcTypeAllowsEdit);
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if ( userCanEdit ) {
