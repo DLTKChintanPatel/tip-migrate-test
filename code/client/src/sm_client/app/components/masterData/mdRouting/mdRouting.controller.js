@@ -1,4 +1,4 @@
-// LINT_TAG 929487CF9693FFC37160641940B1FAD058D2B11E8856C92479F8E9019B070370
+// LINT_TAG C4C7F26CE0907DEDA634C805711C1DC745BEABE8AC0E188BBAAA3D170E3CB4B4
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -348,8 +348,15 @@ class mdRoutingController extends masterDataController {
                     angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
                     this.domain.routingList.splice(this.domain.selectedRoutingIndex, 1);
-                    this.domain.selectedRouting = null;
-                    this.domain.selectedRoutingIndex = null;
+                    if (this.domain.selectedRoutingIndex == this.domain.routingList.length) {
+                        this.domain.selectedRoutingIndex = this.domain.selectedRoutingIndex - 1;
+                    }
+                    if (this.domain.selectedRoutingIndex > -1) {
+                        this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
+                    } else {
+                        this.domain.selectedRouting = null;
+                        this.domain.selectedRoutingIndex = null;
+                    }
                     this.domain.routingData = [];
                     this.navigateToListTab();
                 }

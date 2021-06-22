@@ -1,4 +1,4 @@
-// LINT_TAG 592483DE90F0D9A819D0DEE54996F704630339F39E923736703CD3CD4EFA5E4C
+// LINT_TAG 35ED5B3D29A99425D062A7578FD88C93A8A1998489CE07BAA1ABADDF4E123FC1
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -56,16 +56,15 @@ class mdRoutingListController extends mdRoutingController {
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0],  self.isBUOracleERPIntegrated);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.scrolling = {
-            "mode": "standard"
+        gridConfig.paging = {
+            "pageSize": 10
         };
         const defaultContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
             $log.info( 'onContentReady', e );
             defaultContentReady(e);
             var keys = e.component.getSelectedRowKeys();
@@ -74,7 +73,10 @@ class mdRoutingListController extends mdRoutingController {
                 self.domain.selectedRoutingIndex = 0;
                 self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0] : {};
                 self.getRouteCodeData(self.domain.selectedRouting, false);
+            } else if (self.domain.selectedRouting) {
+                this.changeSelectedRow();
             }
+            e.component.endUpdate();
         };
 
         let superOnRowScroll = gridConfig.onRowScroll;
@@ -117,19 +119,9 @@ class mdRoutingListController extends mdRoutingController {
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows( this.domain.selectedRouting, false );
-        // this.scrollToSelectedListRow( dataGrid, this.domain.selectedRoutingIndex );
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
-        }
+        dataGrid.selectRows(this.domain.selectedRouting, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.selectedRoutingIndex);
+        });
     }
 
     getListGridColumns(lang, isBUOracleERPIntegrated) {
