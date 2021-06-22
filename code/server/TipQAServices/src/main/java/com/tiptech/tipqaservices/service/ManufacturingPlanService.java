@@ -1,4 +1,4 @@
-// LINT_TAG 4AA196CF89FF0AC8FCFA8F9B73FB705ED485C741D436D37AC9CCE1D443C4C3CF
+// LINT_TAG B489100E3A49D3FEE6186B89321913DB202288F85A35728837287AEC90EF8F8F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -373,7 +373,7 @@ public class ManufacturingPlanService {
     public GetContractListRequestDTO getContractList(GetContractRequestDTO request){
         GetContractListRequestDTO response = new GetContractListRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setContractList(projectDAO.getContractList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getRStatus(), businessUnitList));
+        response.setContractList(projectDAO.getContractList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getRStatus(), businessUnitList, request.getLoginId()));
         return response;
     } 
     

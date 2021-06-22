@@ -1,4 +1,4 @@
-// LINT_TAG E2E0A53EF730D38C12AF2CEC6DCEB40798EDFD7B57A698E16EB9626CA7C81EF7
+// LINT_TAG 583AA018113AF97C1418B3239A35E51F01CA4E6503127B1C1C9A7E4768A3A4C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8126,6 +8126,7 @@ public class NonconformanceService {
                                         if (snHist != null) {
                                             snHist.setAccepted("T");
                                             snHist.setRetestInsp("T");
+                                            snHist.setDefectQty(0L);
                                             snProcService.writeSnTestInspectRecord(snHist);
                                         }
                                         ncrQty = ncrQty.subtract(BigDecimal.ONE);
