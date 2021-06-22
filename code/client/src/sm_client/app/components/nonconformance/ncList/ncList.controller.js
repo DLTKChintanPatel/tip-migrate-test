@@ -1,4 +1,4 @@
-// LINT_TAG C8825959B45AC7DA15997E3A20DB7083A3AE8823F7FE6215B27A567608F86B69
+// LINT_TAG 7D2FC7E0971C09D1585DBD89C590A06D494FADE5A6290E5E2B68355316793047
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -328,8 +328,10 @@ class NcListController extends NonconformanceController {
                     } else {
                         $('#ncDisposition').show();
                     }
+                    this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow();
+                    this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
                 }
 
                 if (self.mapSource) {

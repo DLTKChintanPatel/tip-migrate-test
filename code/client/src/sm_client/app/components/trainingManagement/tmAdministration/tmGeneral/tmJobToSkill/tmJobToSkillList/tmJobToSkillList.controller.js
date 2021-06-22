@@ -1,4 +1,4 @@
-// LINT_TAG 630F9B38A54E9C2389761459435DB7998002953FFA685A186887B0082788BB84
+// LINT_TAG 1A67F175AEE0BC0E37406177D4FACD82B29B0CAEEDB9CB75890E8040C61D49E6
 'use strict';
 import $log from 'hlog';
 import TmJobToSkillController from '../tmJobToSkill.controller';
@@ -42,6 +42,7 @@ class TmJobToSkillListController extends TmJobToSkillController {
         } else {
             this.tmJobToSkillListData = [];
         }
+        this.domain.currentTmJobToSkillGridResults = this.tmJobToSkillListData;
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.tmJobToSkillListData,
             "paginate": false
