@@ -882,4 +882,18 @@ public final class EnumTypes {
             return value;
         }
     }
+
+    public enum QUERY_RELATION {
+        AND ("AND"),
+        OR ("OR");
+        private final String value;
+
+        QUERY_RELATION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
 }
