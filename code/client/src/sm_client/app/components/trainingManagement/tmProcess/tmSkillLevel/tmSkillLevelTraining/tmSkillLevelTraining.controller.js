@@ -1,4 +1,4 @@
-// LINT_TAG C80250C21045066CD8F9492601281ABE3C4AAFE5F69AE3E72BDF84625A063395
+// LINT_TAG 9D74E944C92550700D4F11FA1695359744ED019A5B8FC12E75F8BB98141C9470
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -77,23 +77,27 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
 
     loadCommentData () {
         this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow ? this.domain.selectedListRow.attachmentGrp2 : 0;
-        if (this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0) {
-            let memoRequestDto = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         this.domain.selectedListRow.skillTrainMtsn,
-                "businessUnit": this.domain.selectedListRow.businessUnit
-            };
-            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.dataService.getMemo( memoRequestDto )
-                    .then( data => {
-                        this.trainingText = data.data.memoHtml;
-                    } );
+        if (this.domain.selectedListRow.isTrainingTextRevised != "T") {
+            if (this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0) {
+                let memoRequestDto = {
+                    "moduleType":   "G",
+                    "rStatus":      "A",
+                    "mtsn":         this.domain.selectedListRow.skillTrainMtsn,
+                    "businessUnit": this.domain.selectedListRow.businessUnit
+                };
+                if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                    this.dataService.getMemo( memoRequestDto )
+                        .then( data => {
+                            this.trainingText = data.data.memoHtml;
+                        } );
+                } else {
+                    this.trainingText  = "";
+                }
             } else {
-                this.trainingText  = "";
+                this.trainingText = "";
             }
         } else {
-            this.trainingText = "";
+            this.trainingText = this.domain.selectedListRow.trainingText;
         }
     }
 

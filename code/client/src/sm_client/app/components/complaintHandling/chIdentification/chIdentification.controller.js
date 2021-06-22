@@ -1,4 +1,4 @@
-// LINT_TAG C8CFBA19F19DE2F4E98CFC53B3A4D56BFE56A3A47E822A68B7C6F612C7FC7961
+// LINT_TAG 6F3A431BA168B07322C14EBCC504440B16FC89C02E07B9AF740E274B56E08C17
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1231,7 +1231,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         if (this.isFromChUIConfig) {
             this.setIsStatusViewOnly(true);
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && (this.domain.isChCreating || !this.chData.recordAlreadyLocked));
+            let userCanEdit = (this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus &&
+                    (this.domain.isChCreating || !this.chData.recordAlreadyLocked) && this.domain.relatedChTypeAllowsEdit);
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
