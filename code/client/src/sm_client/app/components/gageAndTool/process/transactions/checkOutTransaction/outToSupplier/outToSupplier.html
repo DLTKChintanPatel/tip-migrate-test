@@ -77,7 +77,7 @@
                         <span class="required" ng-show="vm.domain.gtSetup.poValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" id="poNumber" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.poNumber" ng-change=""
+                        <input type="text" id="poNumber" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.poNumber" ng-blur="vm.populatePoNumberFields()"
                         ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:3')" >
                         <span ng-click="vm.openPoNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -86,10 +86,18 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
+                        <label>{{vm.vari[0].PO_RELEASE_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-8 ">
+                        <input type="number" validate-number id="poLineNumber" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poReleaseNum">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
                         <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
-                        <input type="text" validate-number id="poLineNumber" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poLineNumber" ng-change="" ng-disabled=""
+                        <input type="number" validate-number id="poLineNumber" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poLineNumber"
                         ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:4')" >
                     </div>
                 </div>
