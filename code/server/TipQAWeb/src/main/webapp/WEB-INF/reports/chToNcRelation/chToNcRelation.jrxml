@@ -40,7 +40,7 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement verticalAlignment="Middle"/>
-					<textFieldExpression><![CDATA["  CH Number  " + String.valueOf($F{chnumber})]]></textFieldExpression>
+					<textFieldExpression><![CDATA["  CH Number  " + String.valueOf($F{chnumber}==null ? "" : $F{chnumber})]]></textFieldExpression>
 					<anchorNameExpression><![CDATA[String.valueOf($F{chnumber})]]></anchorNameExpression>
 				</textField>
 				<staticText>
