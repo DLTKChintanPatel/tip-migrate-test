@@ -1,4 +1,4 @@
-// LINT_TAG 263CABFB7DE9CB98A20FDAB5267399C00AEA660362C0314241948EA00F994F57
+// LINT_TAG E11BC3D53BB0E78A4A2FEA8F53180705FAC6B761B068E928FFF1DCF846BED313
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1091,6 +1091,7 @@ class CheckOutTransactionController extends ComponentController {
         this.domain.outToSupplierInfo.dateSentForUI = this.domain.transactionDate;
         this.domain.outToSupplierInfo.commentsText = "";
         this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
+        this.domain.outToSupplierInfo.poReleaseNum = 0;
         this.domain.supplierName = null;
 
         this.domain.outToCustomerInfo = {};

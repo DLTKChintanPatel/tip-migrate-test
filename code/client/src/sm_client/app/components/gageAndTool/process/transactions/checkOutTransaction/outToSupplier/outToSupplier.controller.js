@@ -1,4 +1,4 @@
-// LINT_TAG 12213AE187B03FF46D42659ABB3DFC75B87146FA934615DE4549A75FF0E2B757
+// LINT_TAG 35F7D94AFF9DD316038CC5282F4D3F9FB63A70A6D98D9CEFB04B7D1FB2E55569
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -31,10 +31,7 @@ class OutToSupplierController extends CheckOutTransactionController {
         this.findFormLoaded = {};
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToSupplier";
-        this.domain.supplierName = null;
-        this.domain.outToSupplierInfo = {};
-        this.domain.outToSupplierInfo.dateSentForUI = this.domain.transactionDate;
-        this.domain.outToSupplierInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
+        this.setDefaultOutToSupplierInfo();
         this.loadTreeList();
 
         let self = this;
@@ -45,6 +42,14 @@ class OutToSupplierController extends CheckOutTransactionController {
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
         // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
+    }
+
+    setDefaultOutToSupplierInfo() {
+        this.domain.supplierName = null;
+        this.domain.outToSupplierInfo = {};
+        this.domain.outToSupplierInfo.dateSentForUI = this.domain.transactionDate;
+        this.domain.outToSupplierInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
+        this.domain.outToSupplierInfo.poReleaseNum = 0;
     }
 
     // loadAssetStatus() {
@@ -134,7 +139,9 @@ class OutToSupplierController extends CheckOutTransactionController {
         if (selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
             this.domain.outToSupplierInfo.poNumber = selectedRow[0].poNumber;
             this.domain.outToSupplierInfo.poLineNumber = selectedRow[0].poLine;
+            this.domain.outToSupplierInfo.poReleaseNum = selectedRow[0].releaseNum;
             this.domain.outToSupplierInfo.supplier = selectedRow[0].supplier;
+            this.updateSiteCode();
         }
     }
 
