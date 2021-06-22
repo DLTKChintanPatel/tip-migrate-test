@@ -86,8 +86,6 @@ public class BaseDAO {
         } catch (Exception e) {
             isSuccess = false;
             throw e;
-        } finally {
-            session.close();
         }
         return isSuccess;
     }
