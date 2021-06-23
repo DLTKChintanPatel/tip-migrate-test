@@ -43,8 +43,9 @@ class PartGroupQueryController extends PartGroupController {
                     angular.element('#warningMessPartGroupQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.partGroupList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

@@ -1,9 +1,12 @@
-// LINT_TAG 87AC96AA083AFFCBE0EAFBD155A45BAF85B1C2A307092F1E5E8EDBF327E1957F
+// LINT_TAG E414D53CF1A52F32785F5D110650407D51222EA94D1F5A12B62B064D16414B46
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import SnProcReportTypeController from '../snProcReportType.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring,
+    activatePivotGrid, updatePivotGridConfig, gridDoubleClick,
+    gridGetSelectedRowsDataAll, getAllSortOptions } from '../../../../grid/grid.controller';
 
 class SnProcReportTypeListController extends SnProcReportTypeController {
     constructor(snProcReportTypeListService, dataService, $state, snprocreporttypedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -13,6 +16,7 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
+        this.timeout = $timeout;
         this.domain = snprocreporttypedomain;
         this.snProcReportTypeListService = snProcReportTypeListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -25,7 +29,6 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
 
         this.snProcReportTypeListGridContainer = this.enums.SN_PROC_REPORT_TYPE_LIST_GRID_CONTAINER;
         this.snProcReportTypeListGenericName = this.enums.SN_PROC_REPORT_TYPE_LIST_GENERIC_NAME;
-        this.snProcReportTypeList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -63,6 +66,11 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
             self.changeSelectedRow();
         });
 
+        $scope.$on('DELETE_RECORD', () => {
+            self.resetGridSettings();
+            self.changeSelectedRow();
+        });
+
         this.domain.setCurrentGridResults(this.domain.snProcReportTypeGridData);
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
@@ -71,7 +79,9 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
 
     loadListData() {
         if (this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0 && this.$state.previousState.name.includes("snprocreporttype")) {
-            this.snProcReportTypeList = this.domain.snProcReportTypeGridData ? this.domain.snProcReportTypeGridData : [];
+            if (!this.domain.domain.snProcReportTypeGridData) {
+                this.domain.domain.snProcReportTypeGridData = [];
+            }
             this.resetGridSettings();
         } else {
             this.snProcReportTypeListService.getSnProcReportTypeList().then(data =>{
@@ -80,7 +90,6 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
                     angular.element("#snParamsHistListWarningModal").modal("show");
                 } else {
                     this.domain.snProcReportTypeGridData = data.reportTypeList || [];
-                    this.snProcReportTypeList = this.domain.snProcReportTypeGridData;
                     this.resetGridSettings();
                 }
             });
@@ -90,17 +99,16 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
 
     resetGridSettings() {
         let self_ = this;
+        let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.snProcReportTypeList,
+            "store":    self.domain.snProcReportTypeGridData.slice(),
             "paginate": false
         } );
-        if (this.domain.newQueryExecuted) {
+        this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
             this.firstLoad = true;
-            this.repaintGrid = true;
-            this.domain.newQueryExecuted = false;
-            this.domain.currentRecordIndex = 0;
+        this.sortOptions = null;
+        this.filter = null;
         }
-    }
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -112,13 +120,13 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 10
         };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -127,63 +135,54 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
             if (this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!lodash.isEqual(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                        self.domain.selectedListRow = null;
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedListRow == null) {
+                        self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
+                    }
+                    self.domain.currentSnProcReportTypeRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                    if (self.domain.currentSnProcReportTypeRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
+                }
+
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
-                    self.sortOptions = newSortOptions;
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
                     self.filter = newFilter;
-                    if (self.mapSource) {
+                    self.sortOptions = newSortOptions;
                         self.mapSource.filter(self.filter ? self.filter : null);
                         self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                        self.domain.setCurrentGridResults(self.mapSource.store()._array);
-                        let self_ = self;
-                        if (newFilter || newSortOptions) {
-                            self.mapSource.load()
-                                .done(function (items) {
+
+                    self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
+
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
                                     $log.info('My filtered datasource', items);
-                                    self_.domain.setCurrentGridResults(items);
-                                    if (!self_.firstLoad) {
-                                        self_.domain.currentSnProcReportTypeRecordIndex = 0;
-                                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentSnProcReportTypeRecordIndex]), this.parentScope, false);
-                                        self_.changeSelectedRow();
-                                        self_.domain.createNewDisable = true;
-                                    }
+                            self.domain.setCurrentGridResults(items);
+                            self.setRecordAfterSortOrFilterChanged();
                                 });
-                        } else if (self_.domain.selectedListRow) {
-                            self_.domain.currentSnProcReportTypeRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
-                            self_.changeSelectedRow();
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
                         }
                     }
                 }
-
-                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.firstLoad) {
-                    this.firstLoad = false;
-                    var lastSelectedRow = self.domain.getSelectedListRow();
-                    var keys = e.component.getSelectedRowKeys();
-                    if ( keys.length == 0 && lastSelectedRow == null ) {
-                        e.component.selectRowsByIndexes( 0 );
-                        self.snProcReportTypeRowData = e.component.getSelectedRowsData( 0 )[0];
-                        self.domain.setSelectedListRow( self.snProcReportTypeRowData );
-                        this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.indexOf( self.snProcReportTypeRowData );
-                        // self.updateHeaderInfo(self.critRowData);
-                    } else if ( lastSelectedRow ) {
-                        this.changeSelectedRow();
-                    }
-                }
-
-                // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-                //     self.loadSelectedListRow( self.domain.selectedListRow );
-                // }
-
-                if ( self.repaintGrid ) { // grid isn't always loading showing all data
-                    self.repaintGrid = false;
-                    e.component.repaint();
-                }
-            }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -209,26 +208,42 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.snProcReportTypeListGridContainer, self.snProcReportTypeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.snProcReportTypeListGridContainer, self.snProcReportTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.snProcReportTypeListGridContainer, self.snProcReportTypeListGenericName,
+                self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
         };
         return gridConfig;
     }
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.snProcReportTypeListGridContainer );
-        dataGrid.selectRows( this.domain.selectedListRow, false );
+        dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
+            this.timeout(()=> {
         this.scrollToSelectedListRow( dataGrid, this.domain.currentSnProcReportTypeRecordIndex );
+            }, 100);
+        });
         // this.updateHeaderInfo(this.domain.selectedListRow);
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+        if (this.domain.currentSnProcReportTypeRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentSnProcReportTypeRecordIndex = 0;
+                this.domain.setSelectedListRow(this.domain.currentGridResults[0]);
+            } else {
+                this.clearGridSelection();
             }
+        }
+        this.changeSelectedRow();
+    }
+
+    clearGridSelection() {
+        this.domain.currentSnProcReportTypeRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.snProcReportTypeListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 67E94CD1EA776ABEB32B0CBB98BB6E3FDC570CB67BD87DDC3E70A0BC26D6FAA8
+// LINT_TAG 565394787C35559087FF536F4AD2B940960A2C4364D7A502739276C54D4AFA35
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -20,6 +20,7 @@ class traceableElementTransactionsDomain {
         this.saveDataDisable = true;
         this.dataChanged = false;
         this.siteCodeList = [];
+        this.gridSettings = {};
     }
 
     clear () {

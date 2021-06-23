@@ -46,8 +46,9 @@ class FactoryCodeQueryController extends FactoryCodeController {
                     angular.element('#warningMessFactoryCodeQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gFactoryCodesList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             });
