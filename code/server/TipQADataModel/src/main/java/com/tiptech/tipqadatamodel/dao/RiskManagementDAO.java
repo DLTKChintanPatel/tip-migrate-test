@@ -1,6 +1,8 @@
 // LINT_TAG 943989AC889D3A1D4AA896016A923327E5AF8EC8B37D1437D71410BFA9FF3DD0
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
 import com.tiptech.tipqadatamodel.domain.RskAging;
 import com.tiptech.tipqadatamodel.domain.RskAppr;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;

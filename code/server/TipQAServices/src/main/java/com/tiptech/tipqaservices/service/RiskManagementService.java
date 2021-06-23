@@ -76,6 +76,8 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementRequestDTO;
@@ -274,6 +276,12 @@ public class RiskManagementService extends BaseDAO {
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(buList));
         return responseDTO;
+    }
+
+    public RskTaskPlanListResponseDTO getRskTaskPlanList(RskTaskPlanListRequestDTO request) {
+        RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();
+        response.setRskTaskPlanList(rskTaskPlanDAO.getRskTaskPlanListByRsksn(request.getBusinessUnit(), request.getRsksn()));
+        return response;
     }
 
     @Transactional
@@ -1302,12 +1310,6 @@ public class RiskManagementService extends BaseDAO {
         rskRecord.setWhoModified(userInfo.getLoginId());
         riskManagementDAO.updateRskRecord(rskRecord);
         response.setRskRecord(rskRecord);
-        return response;
-    }
-
-    public RskTaskPlanListResponseDTO getRskTaskPlanList(RskTaskPlanListRequestDTO request) {
-        RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();
-        response.setRskTaskPlanList(rskTaskPlanDAO.getRskTaskPlanListByRsksn(request.getBusinessUnit(), request.getRsksn()));
         return response;
     }
 
