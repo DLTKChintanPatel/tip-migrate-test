@@ -1,4 +1,4 @@
-// LINT_TAG 27ADB24813C8FC9620DD7A417BD8DC857D8A8764016708C79548CDD459FF8EB4
+// LINT_TAG 4F7A598A67FA3EF61D932A77A70EFEC64FAC061C51F84778692B89D5103AEC61
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4245,8 +4245,9 @@ class TcDetailController extends TraceableConfigurationController {
                     if (index != -1) {
                         this.domain.currentGridResults.splice(index, 1);
                     }
+                    this.domain.allSelectedListRows = [];
                     this.domain.tcSelectedRow = null;
-                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentRecordIndex = -1;
                     this.$state.go( "app.traceableconfiguration.tclist");
                 }
             });
