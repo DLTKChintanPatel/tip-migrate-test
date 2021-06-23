@@ -1,4 +1,4 @@
-// LINT_TAG B2E2BEA6F97C88F7BA9EED7EDCA8B8D4E3CC2D4093912D03F89D4F38D10B5983
+// LINT_TAG 577443B3E1EF4C8D2D3C194028ACC2C0570AC273DBE31625E98D2C27AC5B68B3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -264,6 +264,7 @@ class CaLetterController extends ComponentController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.toolbar.items = this.getJasperSupportedToolbarItems(editorConfig.toolbar);
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
@@ -288,6 +289,7 @@ class CaLetterController extends ComponentController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.toolbar.items = this.getJasperSupportedToolbarItems(editorConfig.toolbar);
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;

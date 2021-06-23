@@ -2,23 +2,23 @@
     <div id="" class="white-bk">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isScreenReadOnly || vm.relationDataEdited" ng-click="vm.openCommonCritQueryModal()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+                <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="!vm.canEditRecord() || vm.relationDataEdited" ng-click="vm.openCommonCritQueryModal()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.getCurrentClauseCodeData() || vm.relationDataEdited || vm.isScreenReadOnly)"
+                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.canEditRecord() || vm.relationDataEdited)"
                         ng-click="vm.addClauseCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.getCurrentClauseCodeData() || vm.relationDataEdited  || vm.isScreenReadOnly || vm.domain.clauseCritList.length == 0)"
+                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.canEditRecord() || vm.relationDataEdited  || vm.domain.clauseCritList.length == 0)"
                         ng-click="vm.openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.relationDataEdited || vm.isScreenReadOnly"
+                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canEditRecord() || !vm.relationDataEdited"
                         ng-click="vm.saveClauseToCommonCritData()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.relationDataEdited || vm.isScreenReadOnly"
+                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canEditRecord() || !vm.relationDataEdited"
                         ng-click="vm.rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>

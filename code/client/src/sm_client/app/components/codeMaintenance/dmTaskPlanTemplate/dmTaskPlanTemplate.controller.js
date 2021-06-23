@@ -1,4 +1,4 @@
-// LINT_TAG CFE246D6B7DF0EBC8D4ABD278E11D0C453E5B47BDAF7DA9D7889EAFE2E0A2DA8
+// LINT_TAG 7C71932F3B4E84894BB52643A23A226D7EDE47C80AE1C273249E4E35EC29EA42
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,7 +16,6 @@ class DMTaskPlanTemplateController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.dmTaskPlanTemplateService = dmTaskPlanTemplateService;
         this.vari = this.dataService.returnLanguage();
-        this.validateUnAuthorizedAccess("DMfrmGTaskPlanTemplates657");
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -45,6 +44,8 @@ class DMTaskPlanTemplateController extends ComponentController {
             this.domain.screenReadOnly = ($stateParams.accessType != 'E');
             this.setDefaultFieldValues();
         }
+
+        this.domain.fromModule == "DM" ? this.validateUnAuthorizedAccess("DMfrmGTaskPlanTemplates657") : this.validateUnAuthorizedAccess('APQfrmApqTaskPlanTemplates1079');
     }
 
     setDefaultFieldValues() {
