@@ -1,4 +1,4 @@
-// LINT_TAG C1456BE6BF9733BF1C79E27A9533C4AAEFA65B36F657F083F862720B48FAAC0D
+// LINT_TAG AAEFDDF69ED6375EB6C92A82C64C8795BDC0E12D34577EF2951F3C0CD213CEAF
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -19,6 +19,8 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
+        this.domain.classAccessType = this.userData.menuAccessMap.TMtsFormView671.accessType;
+        this.domain.schedulingAccessType = this.userData.menuAccessMap.TMtsScheduling671.accessType;
 
         this.gridListContainer = 'gridListContainer';
         this.gridListGenericName = 'tmClassSchedulingGridList';
@@ -217,6 +219,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = this.domain.originalGridData[0];
                 this.classSchedulingListGridData = this.domain.originalGridData;
+                this.domain.currentGridResults = this.domain.originalGridData;
                 this.mapSource = new DevExpress.data.DataSource({
                     "store":    this.domain.originalGridData,
                     "paginate": false,

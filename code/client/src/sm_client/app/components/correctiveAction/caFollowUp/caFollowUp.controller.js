@@ -1,4 +1,4 @@
-// LINT_TAG 64DF1AEE4EA47B89F482164B6EB01B9473F3668939C2B2D71E6C5A0124E63D68
+// LINT_TAG 2B3A5510FA94A3B3A8AD8B4F402D8C6A93492C5098EBC1D6FEDB6E040ECE7A1B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class CaFollowUpController extends CorrectiveActionController {
     constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -246,6 +247,16 @@ class CaFollowUpController extends CorrectiveActionController {
         this.assignUILayoutDataSources( d6PermanentCorrectiveView );
         this.assignUILayoutDataSources( adminDrawerView );
         this.assignUILayoutDataSources( popupView );
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.followUpView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.reinspectionResultView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.effectivityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.d6PermanentCorrectiveView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     defaultUiFields () {
@@ -743,6 +754,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.loadMemoText();
         this.resetMemoTextFlags();
         this.assingViewDataSources( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView );
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     validateRequiredFields () {
@@ -1497,12 +1509,14 @@ class CaFollowUpController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+                }
+            });
         }
     }
 

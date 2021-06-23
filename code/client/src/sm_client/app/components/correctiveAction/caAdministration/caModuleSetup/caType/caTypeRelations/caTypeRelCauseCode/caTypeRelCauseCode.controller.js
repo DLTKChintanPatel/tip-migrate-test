@@ -1,4 +1,4 @@
-// LINT_TAG 9FFD525433A1A3469A0F77049073BF282C4CB449586FAE48703D1AD8674D2824
+// LINT_TAG 51C444DF89C4872B16AA3DA1330BCF0965B0F13C353351084ADDF3720758D45F
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -30,7 +30,7 @@ class CaTypeRelCauseCodeController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_GENERIC_NAME;
-        
+
         this.setEditingBasedOnMenuItemAccess();
 
         if (!this.relationIsScreenReadOnly) {
@@ -44,7 +44,7 @@ class CaTypeRelCauseCodeController extends CaTypeController {
                 this.setEditingBasedOnMenuItemAccess();
             }
         });
-        
+
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
         });

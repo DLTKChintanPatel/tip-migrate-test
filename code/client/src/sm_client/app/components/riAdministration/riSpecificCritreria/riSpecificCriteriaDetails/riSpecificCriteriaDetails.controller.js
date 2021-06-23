@@ -1,4 +1,4 @@
-// LINT_TAG FEF6A1D259C0B6967544BAFC4AE1C03C1FF87378CB1203F4AC6FC7CD5EBE9511
+// LINT_TAG 47035B594D98661C80B8FA641DF293D7591F3A9A50629BD90B9C9641DD2F793A
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -80,6 +80,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             self.requiredToolChanged = false;
             self.domain.customDataEdited = false;
             // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
+            self.initializeCustomDataVariables();
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
@@ -1491,7 +1492,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.editCustomDataRow = false;
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         this.numOfCurrentCustomRows = this.customDataCalcGridData.length;
-        this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+        this.currentCustomGrid = null;
+        this.domain.segmentRecord = {};
         this.domain.customDataEdited = false;
     }
 
@@ -1732,7 +1734,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     loadCustomElements() {
-        this.domain.segmentRecord = {};
         this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
         let params = {
@@ -1743,37 +1744,44 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.customDataCaptureView = {};
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.dataService.getAllCustomElements(params).then(data => {
-                angular.element("#customDataCalcModal").modal("show");
-                let message = data.data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                } else {
-                    if (data.data.elements && data.data.elements.length > 0) {
-                        this.customDataCaptureView = data.data.elements[0];
-                        this.customDataCaptureView.id = this.customDataCaptureView.elementId;
-                        //Convert String to JSON object
-                        if (this.customDataCaptureView.attributes) {
-                            let lData = JSON.parse(this.customDataCaptureView.attributes);
-                            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                            lData.tempNumMinValue = angular.copy(lData.numMinValue);
-                            lData.numMaxValue = null;
-                            lData.numMinValue = null;
-                            for (let key in lData) {
-                                this.customDataCaptureView[key] = lData[key];
-                            }
-                        }
-                        if (this.customDataCaptureView.elementType === 'customDataCalculation') {
-                            this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : [];
-                            this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
-                            this.domain.segmentRecord = this.customDataCaptureView;
-                        }
+            if (!this.currentCustomGrid) {
+                this.currentCustomGrid = [];
+                return this.dataService.getAllCustomElements(params).then(data => {
+                    angular.element("#customDataCalcModal").modal("show");
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     } else {
-                        this.createNewCustomElement();
+                        if (data.data.elements && data.data.elements.length > 0) {
+                            this.customDataCaptureView = data.data.elements[0];
+                            this.customDataCaptureView.id = this.customDataCaptureView.elementId;
+                            //Convert String to JSON object
+                            if (this.customDataCaptureView.attributes) {
+                                let lData = JSON.parse(this.customDataCaptureView.attributes);
+                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                                lData.numMaxValue = null;
+                                lData.numMinValue = null;
+                                for (let key in lData) {
+                                    this.customDataCaptureView[key] = lData[key];
+                                }
+                            }
+                            if (this.customDataCaptureView.elementType === 'customDataCalculation') {
+                                this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : [];
+                                this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+                                this.domain.segmentRecord = this.customDataCaptureView;
+                            }
+                        } else {
+                            this.createNewCustomElement();
+                        }
                     }
-                }
-            });
+                });
+            } else {
+                this.customDataCalcGridData = angular.copy(this.currentCustomGrid);
+                angular.element("#customDataCalcModal").modal("show");
+            }
         }
+        return Promise.resolve();
     }
 
     createNewCustomElement() {

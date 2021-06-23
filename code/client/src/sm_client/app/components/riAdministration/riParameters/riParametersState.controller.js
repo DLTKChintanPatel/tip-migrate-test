@@ -1,4 +1,4 @@
-// LINT_TAG 8CC87DF1CE6D5835F4E56FC8108FE810D5FD5297C2C4248FBD08D3ECCB79D5D7
+// LINT_TAG E815652469937045AC4329CD5937D6979F0FD7685597823DD1371322544CFF24
 'use strict';
 import RiParametersController from './riParameters.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';

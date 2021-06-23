@@ -1,4 +1,4 @@
-// LINT_TAG 52D903835EC38970652FFA65B4C1707C417C7AA040A19077FFF13F9F07D51DAE
+// LINT_TAG E623CB446F5BB1DAAE3ACA68AD1E4A38A72E1F2D0ED4113686EAB9BF21D09C81
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,16 +11,16 @@ import rskTypeRelPotenialAreasOfImpactService from './rskTypeRelPotenialAreasOfI
 import causeCodeFindFormModule from '../../../../../../common/causeCodeFindForm/causeCodeFindForm';
 
 let rskTypeRelPotenialAreasOfImpact = angular.module('rskTypeRelPotenialAreasOfImpact', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-        causeCodeFindFormModule.name
-    ])
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    causeCodeFindFormModule.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.rsktype.rsktyperelations.rsktyperelpotentialareasofimpact', {
-                url: '/rsktyperelpotentialareasofimpact',
-                template: '<rsktyperelpotentialareasofimpact></rsktyperelpotentialareasofimpact>'
+                "url":      '/rsktyperelpotentialareasofimpact',
+                "template": '<rsktyperelpotentialareasofimpact></rsktyperelpotentialareasofimpact>'
             });
     })
     .directive('rsktyperelpotentialareasofimpact', rskTypeRelPotenialAreasOfImpactComponent)

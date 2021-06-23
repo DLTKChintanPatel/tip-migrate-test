@@ -372,6 +372,7 @@
                         <div class="col-sm-12">
                             <label>
                                 <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                    ng-change="vm.domain.setEditedDMType('activateParallelEmails', vm.domain.dmType.activateParallelEmails);"
                                     ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                     ng-model="vm.domain.dmType.activateParallelEmails"
                                     ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:31')"/>
@@ -393,8 +394,9 @@
                         <div class="col-sm-12">
                             <label>
                                 <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                    ng-change="vm.domain.setEditedDMType('activeViewReleasedNoti', vm.domain.dmType.activeViewReleasedNoti);"
                                     ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                    ng-model="vm.domain.dmType.activateViewReleasedNoti"
+                                    ng-model="vm.domain.dmType.activeViewReleasedNoti"
                                     ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_VIEW_VISIBILITY_FOR_RELEASE_NOTIFICATION_LIST, 'Activate_View_Visibility_for', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:32')" />
                                 {{vm.vari[0].ACTIVATE_VIEW_VISIBILITY_FOR_RELEASE_NOTIFICATION_LIST}}
                             </label>

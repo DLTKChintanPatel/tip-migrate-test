@@ -1,4 +1,4 @@
-// LINT_TAG 86A0095B0FC011B2DBEDF04F3490E9E6C657795208CC8F520885F5D0D0A045B2
+// LINT_TAG 9914D1F6A6A7C054EC16BB9B6C1079FC8DFC3061532008C47DF2052CF0C43B82
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -139,7 +139,8 @@ class WorkCenterController extends CodeMaintenanceController {
     }
 
     triggerReactivate() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRM;
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-// LINT_TAG C5AA31E83F0FFC232D892BA7E52DBEFDB38CA86FB6B7532873CC6935B15E55C7
+// LINT_TAG FCF180825467145CD93C221B28CEE391614212A42E7F463A949B9877FB923C88
 'use strict';
 import $log from 'hlog';
 import ProductSubgroupController from '../productSubgroup.controller';
@@ -26,6 +26,7 @@ class ProductSubgroupQueryController extends ProductSubgroupController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

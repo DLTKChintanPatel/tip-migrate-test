@@ -339,9 +339,9 @@
                                         {{vm.vari[0].RSK_STATUS}}</legend>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <button class="btn btn-md" ng-click="vm.setApqStatus()"
+                                            <button class="btn btn-md" ng-click="vm.setRskStatus()"
                                                 ng-attr-title="{{vm.vari[0].ALL_OPEN}}">{{vm.vari[0].ALL_OPEN}}</button>
-                                            <button class="btn btn-md" ng-click="vm.clearApqStatus()"
+                                            <button class="btn btn-md" ng-click="vm.clearRskStatus()"
                                                 ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
                                         </div>
                                     </div>
@@ -363,7 +363,7 @@
     </div>
     <div class="row">
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.record.includeInactive" ng-change="vm.includeExcludeInactiveApqTypes()"  ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" />
+            <input type="checkbox" ng-model="vm.record.includeInactive" ng-change="vm.includeExcludeInactiveRskTypes()"  ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" />
             <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
         </div>
     </div>

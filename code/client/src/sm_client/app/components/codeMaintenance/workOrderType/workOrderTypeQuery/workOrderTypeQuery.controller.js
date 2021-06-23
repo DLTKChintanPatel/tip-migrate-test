@@ -1,4 +1,4 @@
-// LINT_TAG 4D9DFBEC8631EC119ABEFA57BE19A2AF348F95E7B0524F196181E3F087DDA23C
+// LINT_TAG 1C58566FAF4D81B6832EB0F24EFD424876FAEEE7CEDF4AF09833398138420478
 'use strict';
 import $log from 'hlog';
 import WorkOrderTypeController from '../workOrderType.controller';
@@ -23,6 +23,7 @@ class WorkOrderTypeQueryController extends WorkOrderTypeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

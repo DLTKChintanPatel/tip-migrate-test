@@ -1,4 +1,4 @@
-// LINT_TAG A24DDB1ECF66EEB2FB6B35C1192BABF16B12561F82335F6882EC09AAE64C763
+// LINT_TAG 39A57B85CD16B1BE87D6B8F6BD47DAAD3EBB7FC1744D111BC881CC0B0DD42551
 'use strict';
 import $log from 'hlog';
 import ProcessCodeController from '../processCode.controller';
@@ -23,6 +23,7 @@ class ProcessCodeQueryController extends ProcessCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

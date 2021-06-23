@@ -1,10 +1,11 @@
-// LINT_TAG 3CF0785FDF8D739460F3C8CC20AA612912DA7F2C580A2D34441EDDA78EF100A8
+// LINT_TAG 7E6B57903915AD6B515ABC7E601ED99507F37057C522FA0044FD3AF15E75E6C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import TmSetupController from '../tmSetup.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class TmSetupCommentsController extends TmSetupController {
     constructor(tmSetupCommentsService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmsetupservice) {
@@ -18,6 +19,7 @@ class TmSetupCommentsController extends TmSetupController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.tmSetupService = tmsetupservice;
         this.domain = tmsetupdomain;
+        this.hasSavedAttachmentBars = false;
 
         var self = this;
 
@@ -127,6 +129,16 @@ class TmSetupCommentsController extends TmSetupController {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#tmParamsCommentsWarningModal' ).modal( 'show' );
+                    } else {
+                        if (!this.hasSavedAttachmentBars) {
+                            event.preventDefault();
+                            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                this.hasSavedAttachmentBars = true;
+                                this.$state.go(super.getGoingToState());
+                            });
+                        } else {
+                            // this.hasSavedAttachmentBars = false;
+                        }
                     }
                 }
                 doLogout = false;

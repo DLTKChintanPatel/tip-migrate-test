@@ -1,4 +1,4 @@
-// LINT_TAG C173626B69B5F3C654DD55B67CC1E0C85B6C3201FD2CB99871EBE5EE602F9817
+// LINT_TAG 27CDE7DFEC9ABA522E577C8A12FEEEBBE6DE33B76DD8A9A54174882B1D797BEB
 'use strict';
 import $log from 'hlog';
 import DefectLocationController from '../defectLocation.controller';
@@ -25,6 +25,7 @@ class DefectLocationQueryController extends DefectLocationController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

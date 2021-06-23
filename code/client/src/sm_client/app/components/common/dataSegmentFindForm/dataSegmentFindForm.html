@@ -27,7 +27,7 @@
                         </div>
                     </div>
                     </br>
-                    <div class="row">   
+                    <div class="row">
                         <div class="col-md-10 col-sm-10">
                             <div class="equal-margin">
                                 <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
@@ -80,6 +80,10 @@
                                         <div id="appliesToAPQ" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromAPQ'}}" ng-model="vm.appliesToAPQ"></div>
                                         <label ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
                                     </div>
+                                    <div class="col-sm-3 col-md-3">
+                                        <div id="appliesToRSK" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromRSK'}}" ng-model="vm.appliesToRSK"></div>
+                                        <label ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">{{vm.vari[0].RSK_MODULE}}</label>
+                                    </div>
                                 </div>
                                 <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
                                 <div class="row">
@@ -117,8 +121,8 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-7 col-sm-7">
                             <!-- <button type="button" class="btn btn-default" ng-hide="vm.isFromSpecificInstruction" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD}}" ng-click="vm.addNewDataSegment()" >{{vm.vari[0].ADD }}</button> -->
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.dataSegmentGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary"  ng-click="vm.dataSegmentGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.dataSegmentGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
+                            <button type="button" class="btn btn-primary"  ng-click="vm.dataSegmentGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

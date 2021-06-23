@@ -1,4 +1,4 @@
-// LINT_TAG 5103F7ED3F89CDB5C6E5A14E10031676AF93AAC30A1AAD4CF356926DAD31B007
+// LINT_TAG 1156918106EB8F8FB74DC560EF2A439815099016C42F7D44DC53048B8A23AB2B
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -25,6 +25,7 @@ class FracasQueryController extends FracasController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

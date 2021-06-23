@@ -1,4 +1,4 @@
-// LINT_TAG CC5D155459E37AAF53A3F6F4E3CFD645B516FBB8C9D53ECEAE296A83D0B297A6
+// LINT_TAG CF06E35EF17B90DE81E13FEFB5BDC4EB22A03CA0789861B17A88BBBFEF95F132
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -124,6 +124,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
         this.setupAttachBars( this.exportLicenseFormViewAttachSettings );
         this.setupAttachBars( this.auditExportLicenseAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.exportLicenseFormViewAttachSettings,
+            this.auditExportLicenseAttachSettings
+        ];
 
         this.exportLicenseFormViewAttachSettings.businessUnit = ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) ? this.domain.currentSelectedRecord.businessUnit : this.exportLicenseFormViewAttachSettings.businessUnit;
         this.auditExportLicenseAttachSettings.businessUnit = (this.domain.currentSelectedRecord &&  this.domain.currentSelectedRecord.businessUnit ) ? this.domain.currentSelectedRecord.businessUnit : this.auditExportLicenseAttachSettings.businessUnit;

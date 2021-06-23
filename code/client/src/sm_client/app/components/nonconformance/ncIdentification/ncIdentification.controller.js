@@ -1,4 +1,4 @@
-// LINT_TAG DECBE41908C30839C9B09FBA61C569D8A86F0A583D5D3D6BBC8D8510E3C86281
+// LINT_TAG 15C1E883761BB27F4EB2DF6A6781FEE0827D95232D03251E32FF6AE064168865
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2358,7 +2358,8 @@ class NcIdentificationController extends NonconformanceController {
         if (this.isFromNcUIConfig) {
             this.setIsStatusViewOnly(true);
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && (this.domain.isNcCreating || !this.ncData.recordAlreadyLocked));
+            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus &&
+                                    (this.domain.isNcCreating || !this.ncData.recordAlreadyLocked) && this.domain.relatedNcTypeAllowsEdit);
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -3287,7 +3288,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "LOT_QUANTITY"
+            "helpdoc_key":             "LOT_QUANTITY",
+            "integerLen":              10,
+            "floatLen":                4
         },
         {
             "id":                      "ncQtyInsp",
@@ -3306,7 +3309,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "INSPECTION_QUANTITY"
+            "helpdoc_key":             "INSPECTION_QUANTITY",
+            "integerLen":              10,
+            "floatLen":                4
         },
         {
             "id":                      "ncQtyNc",
@@ -3325,7 +3330,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "QUANTITY_NONCONFORMING"
+            "helpdoc_key":             "QUANTITY_NONCONFORMING",
+            "integerLen":              10,
+            "floatLen":                4
         },
         {
             "id":                      "ncPnCost",
@@ -4005,7 +4012,9 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncFailChainLvl",
             "ngChangeEventName": "dataModified",
-            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL"
+            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL",
+            "integerLen":        10,
+            "floatLen":          0
         },
         {
             "id":                      "modLinkFrom",
@@ -4158,7 +4167,7 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.serialTracebilityBtn();
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
-        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess);
+        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess && this.domain.relatedNcTypeAllowsEdit);
     }
 
     serialTracebilityBtn() {

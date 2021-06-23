@@ -1,4 +1,4 @@
-// LINT_TAG 837CBEA6CAA25F5D309B1193AF58CBB05EC15083640A91CD9A806BDD3C6DF748
+// LINT_TAG 976AFA746620A41DC9BEDA245E06059664008E8AC4A3415F0EEBE4F9122F4088
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -23,6 +23,7 @@ class PartGroupQueryController extends PartGroupController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

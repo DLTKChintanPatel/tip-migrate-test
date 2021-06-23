@@ -22,6 +22,7 @@ class TmClassSchedulingController extends ComponentController {
         this.tmClassSchedulingService = tmclassschedulingservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.name = name;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -442,6 +443,11 @@ class TmClassSchedulingController extends ComponentController {
         if (this.domain.accessType != 'E' || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
             isReadOnly = true;
         }
+        //need to check screen specific access type
+        if ((this.name === 'tmClass' && this.domain.classAccessType != 'E') || (this.name === 'tmScheduling' && this.domain.schedulingAccessType != 'E')) {
+            isReadOnly = true;
+        }
+
         return isReadOnly;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 29C6E43680277EEF9CE86A14202C3563DD67159B0B2A4FA218D9815F637834D8
+// LINT_TAG EC88848B4C972E9381B6A5336CF7CDFCE4BDFE9F9D6C228F9B0947F230635F41
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -24,6 +24,7 @@ class LocationCodeQueryController extends LocationCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     convertToTF(flag) {

@@ -1,4 +1,4 @@
-// LINT_TAG 9FD4F6C18BF91373BC19061F2EC8CCB4BA28FBA630E50F554A0A1F299CDB3314
+// LINT_TAG A545EEAA11F7D4E1B3BE6F28A8ADB8F1F526EA8A9DB88A34427ED73F7DB63B9E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -198,7 +198,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     updateProcessEnabled () {
-        this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T');
+        this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess
+                && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit);
     }
 
     saveParentDispositionData() {
@@ -1282,7 +1283,7 @@ class ncDispositionController extends NonconformanceController {
         let params = {
             "currentLetter":    this.ncLineItem.ncLetter,
             "fromState":        this.$state.current.name,
-            "recordIsViewOnly": !(this.domain.userHasEditAccess && this.screenPerm),
+            "recordIsViewOnly": !(this.domain.userHasEditAccess && this.screenPerm && this.domain.relatedNcTypeAllowsEdit),
             "lineNumber":       this.ncLineItem.lineNumber,
             "currentNumber":    this.scope.currentNumber,
             "currentDisp":      this.ncLineItem.disposition
@@ -1646,6 +1647,7 @@ class ncDispositionController extends NonconformanceController {
 
     saveDispositionData(autoDisplayPopup) {
         return this.$q((resolve, reject) => {
+            this.domain.saveDispositionCalled = true;
             let ncLineList = angular.copy(this.ncData.nclinesD);
             for (var i = 0; i < ncLineList.length; i++) {
                 ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -1662,6 +1664,7 @@ class ncDispositionController extends NonconformanceController {
             this.ncDispositionService.saveNcDisposition(params).then(data => {
                 $log.info('Received: ', data);
                 let message = data.message;
+                this.domain.saveDispositionCalled = false;
                 if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -1799,9 +1802,11 @@ class ncDispositionController extends NonconformanceController {
                                     this.processChildNc();
                                     resolve([]);
                                 } else {
-                                    this.saveDispositionData(autoDisplayPopup).then( () => {
-                                        resolve([]);
-                                    });
+                                    if (!this.domain.saveDispositionCalled) {
+                                        this.saveDispositionData(autoDisplayPopup).then( () => {
+                                            resolve([]);
+                                        });
+                                    }
                                 }
                             });
                     }
@@ -3562,7 +3567,8 @@ class ncDispositionController extends NonconformanceController {
             this.isFromNcUIConfig = true;
             this.scope.highestLine = '';
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.screenPerm);
+            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus
+                                && !this.ncData.recordAlreadyLocked && this.screenPerm && this.domain.relatedNcTypeAllowsEdit);
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -3875,7 +3881,8 @@ class ncDispositionController extends NonconformanceController {
                     (data.taskCode == "I" && data.inspectionCompleteBool) ||
                     (data.taskCode == "B" && data.actionCompleteBool && data.inspectionCompleteBool) ||
                     this.ncRecord.ncStatus != 'WD' ||
-                    !this.domain.userHasEditAccess);
+                    !this.domain.userHasEditAccess ||
+                    !this.domain.relatedNcTypeAllowsEdit);
             }
 
             this.domain.isNcUpdating = false;
@@ -3885,7 +3892,7 @@ class ncDispositionController extends NonconformanceController {
             if (this.currentRowIsReadOnly) {
                 e.cancel = true;
             } else {
-                if (this.ncRecord.ncStatus == 'WD' && this.domain.userHasEditAccess) {
+                if (this.ncRecord.ncStatus == 'WD' && this.domain.userHasEditAccess && this.domain.relatedNcTypeAllowsEdit) {
                     if (e.column.dataField === 'inspectionCompleteBool' && (e.data.taskCode === 'B' || e.data.taskCode === 'I') && this.ncPwAdmin.allowMarkDispInspectComp == 'T') {
                         e.cancel = false;
                     }
@@ -3937,7 +3944,7 @@ class ncDispositionController extends NonconformanceController {
             }
 
             //if ((dataField == 'actionCompleteBool' /* && !data.actionCompleteIsEditable */) || !this.domain.userHasEditAccess || this.currentRowIsReadOnly) {
-            if (dataField === 'actionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly)) {
+            if (dataField === 'actionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly || !this.domain.relatedNcTypeAllowsEdit)) {
                 $log.info('action complete checkbox is NOT editable');
                 return;
             } else {
@@ -3945,7 +3952,7 @@ class ncDispositionController extends NonconformanceController {
             }
 
             //if ((dataField == 'inspectionCompleteBool' /* && !data.inspectionCompleteIsEditable */) || !this.domain.userHasEditAccess || this.currentRowIsReadOnly) {
-            if (dataField === 'inspectionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly)) {
+            if (dataField === 'inspectionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly || !this.domain.relatedNcTypeAllowsEdit)) {
                 $log.info('inspection complete checkbox is NOT editable');
                 return;
             } else {
@@ -4141,7 +4148,7 @@ class ncDispositionController extends NonconformanceController {
             //request.loginId = this.userData.loginId;
             //request.businessUnit = this.userData.businessUnit;
 
-            if (!this.domain.userHasEditAccess) {
+            if (!this.domain.userHasEditAccess || !this.domain.relatedNcTypeAllowsEdit) {
                 this.ncDescriptionAttachSettings.isViewOnly = true;
                 this.actionNeededAttachSettings.isViewOnly = true;
                 this.actionTakenAttachSettings.isViewOnly = true;

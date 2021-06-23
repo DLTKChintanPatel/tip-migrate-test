@@ -1,4 +1,4 @@
-// LINT_TAG C4819260D3CF1711E97BA175226E75C67A208D6582E2F482E1EA71C6BD6C9D09
+// LINT_TAG B1A01B742450796A698FD9996951F61E0BB8C3CB40AD93F4A20A5854E42CDD1F
 'use strict';
 import $log from 'hlog';
 
@@ -22,6 +22,7 @@ class ProjectDomain {
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = 0;
         this.currentProjectGridResults = [];
+        this.gridSettings = {};
         this.contractCodeOptions = [
             "",
             "DOD CONTRACT (FAR)",

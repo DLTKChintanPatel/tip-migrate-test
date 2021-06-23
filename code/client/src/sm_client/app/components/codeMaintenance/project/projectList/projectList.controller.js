@@ -1,4 +1,4 @@
-// LINT_TAG 81101BCA38EC958E2EC36A3378B378112ADC528ACC9B8508268A5D140F71925
+// LINT_TAG C0CEFEBB65E6A31010C287609EB521227660C45CAA66AD52B77183657471BB2F
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -8,12 +8,14 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     gridDoubleClick,
+    activatePivotGrid,
+    updatePivotGridConfig,
     getAllSortOptions
 } from './../../../grid/grid.controller';
 
 class ProjectListController extends ProjectController {
-    constructor(projectListService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService) {
-        super("projectList", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout);
+    constructor(projectListService, dataService, $state, projectDomain, $stateParams, $q, $scope, $location, $timeout, projectService, messageDialogBoxService) {
+        super("projectList", projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -130,10 +132,7 @@ class ProjectListController extends ProjectController {
                 }
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.projectGridContainer, self.projectGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.projectGridContainer, self.projectGenericName, self.gridConfigList, self.vari[0]);
-        };
+
         return gridConfig;
     }
 

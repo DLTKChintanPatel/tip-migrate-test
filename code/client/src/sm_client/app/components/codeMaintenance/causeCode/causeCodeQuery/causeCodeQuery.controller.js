@@ -1,4 +1,4 @@
-// LINT_TAG BF9082BA03D58C2B534DC12E8D35161EA476018DBF6FD9D5AC09DC3F26B82DC4
+// LINT_TAG 337E0263DB2D99BD8BB54ADA6BAD316BBB31F9D71DAF654B0F0928A18059868F
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller';
@@ -27,6 +27,7 @@ class CauseCodeQueryController extends CauseCodeController {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.queryData.preventClosureIfUsed = "";
+        this.domain.active = true;
     }
 
     queryData() {

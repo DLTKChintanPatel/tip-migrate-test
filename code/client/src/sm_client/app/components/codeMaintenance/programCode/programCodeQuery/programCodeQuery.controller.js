@@ -1,4 +1,4 @@
-// LINT_TAG 821735C1314355B2C954B4046E5987DD92AF0DE320FCC422839F7A68B21B660A
+// LINT_TAG 15B447100B3D44A625087A7D204DE7010D8564E4ACAE820DA2731C2791AC3FC2
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller';
@@ -23,6 +23,7 @@ class ProgramCodeQueryController extends ProgramCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

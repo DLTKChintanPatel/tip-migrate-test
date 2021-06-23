@@ -46,6 +46,7 @@ class CustomerMasterQueryController extends CustomerMasterController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
