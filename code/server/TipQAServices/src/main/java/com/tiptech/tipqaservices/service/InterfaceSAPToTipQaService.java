@@ -1128,7 +1128,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPoDistributions.setReceiverNum(stgReceiver.getReceiverNum());
         stgPoDistributions.setPoNumber(poDistributionObject.get("Ebeln").asText());
         stgPoDistributions.setPoLine(poDistributionObject.get("Ebelp").asLong());
-       // stgPoDistributions.setTransType(getTransType(poDistributionObject.get("Loekz").asText()));
         stgPoDistributions.setQuantityOrdered(convertLongToBigDecimal(poDistributionObject.get("Menge").asLong()));
         stgPoDistributions.setProject(poDistributionObject.get("Prctr").asText());
         if(isNullorEmpty(stgPoDistributions.getProject())) {
@@ -1138,6 +1137,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             stgPoDistributions.setProject(poDistributionObject.get("Nplnr").asText());
         }
         stgPoDistributions.setHostLastImportDate(stgReceiver.getHostLastImportDate());
+        stgPoDistributions.setHostOrganization(stgReceiver.getHostOrganization());
         return  stgPoDistributions;
     }
 
@@ -1153,7 +1153,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                             " Prctr : " + hostPoDistribution.get("Prctr").asText() +
                             " PsPspPnr : "+ hostPoDistribution.get("PsPspPnr").asText() +
                             " Nplnr : "+ hostPoDistribution.get("Nplnr").asText() +
-                            " Project Used for TIPQA :" + stgPoDistributions.getProject() );
+                            " Project Used for TIPQA :" + stgPoDistributions.getProject());
 
             response = stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
         } catch (Exception ex) {
@@ -1201,6 +1201,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         }
         stgSerialNum.setLotCode(serialNumberObject.get("Charg").asText());
         stgSerialNum.setHostLastImportDate(stgReceiver.getHostLastImportDate());
+        stgSerialNum.setHostOrganization(stgReceiver.getHostOrganization());
         return stgSerialNum;
 
     }
