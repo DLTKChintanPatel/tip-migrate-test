@@ -1,4 +1,4 @@
-// LINT_TAG E0194E6DF3E866DE73891E227970D3209DAF0C04B9DF5EE89274E480BC15D520
+// LINT_TAG 2A0A3DB07B9F82C5EEFB23D46DFC1CF88A28B7DF618C29EFAD7869A922B1DE10
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -301,10 +301,10 @@ class ImSetupController extends ComponentController {
     }
 
     openStockRoomFind() {
-        if (this.domain.screenReadOnly)
-            return ;
-        angular.element('#stockRoomFindFormQuery').modal('show');
-        openStockRoomFindForm(this);
+        if (!this.domain.screenReadOnly) {
+            angular.element('#stockRoomFindFormQuery').modal('show');
+            openStockRoomFindForm(this);
+        }
     }
 
     stockRoomFindFormGridClickOK(rows) {
@@ -315,10 +315,10 @@ class ImSetupController extends ComponentController {
     }
 
     openAssetTypeFindForm() {
-        if (this.domain.screenReadOnly)
-            return ;
-        angular.element( '#toolTypeFindFormQuery' ).modal( 'show' );
-        openToolTypeFindForm(this);
+        if (!this.domain.screenReadOnly) {
+            angular.element( '#toolTypeFindFormQuery' ).modal( 'show' );
+            openToolTypeFindForm(this);
+        }
     }
 
     toolTypeFindFormGridClickOK(row) {
