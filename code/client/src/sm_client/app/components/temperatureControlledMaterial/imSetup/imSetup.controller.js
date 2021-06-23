@@ -1,4 +1,4 @@
-// LINT_TAG 2A0A3DB07B9F82C5EEFB23D46DFC1CF88A28B7DF618C29EFAD7869A922B1DE10
+// LINT_TAG F34F8EE6B710AF42CC4C76EC23E5DFF8B03FD6C9F2F5D56EC6E9A8B06EEFD873
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -14,6 +14,7 @@ class ImSetupController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.$timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
+        this.validateUnAuthorizedAccess("TCMfrmIMSetup1010", "NOT_AUTHORIZED");
         this.domain.screenReadOnly = this.getUserAccessTypeValue('TCMfrmIMSetup1010') == 'V';
         if (!this.vari) {
             this.initLanguage($timeout);

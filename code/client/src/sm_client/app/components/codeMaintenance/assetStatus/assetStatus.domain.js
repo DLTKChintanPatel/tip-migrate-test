@@ -1,4 +1,4 @@
-// LINT_TAG 4AD566D4B9A599D8344429C14AC27C8528D0E8877853E9FDAA771CD07DB28502
+// LINT_TAG F9DA7688609980DCA204CD81475C7D6D09C66F821C53759ADD56D815B9E15165
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,6 @@ class AssetStatusDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.deleteOrReactivateDataFinished = false;
     }
 
     createRecord() {

@@ -1,4 +1,4 @@
-// LINT_TAG BE555EB2E55EB486330137D6BBC80AB20AE8405CF1CB1F14361C09C675316DAA
+// LINT_TAG 3611D5990977359843E1D3C0C953A43F3B78778A1A9BC508E437C3C2085DF99
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
@@ -18,15 +18,6 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-        if (this.domain.deleteOrReactivateDataFinished == true) {
-            this.showRecordsNotFoundWarning();
-        }
-    }
-
-    showRecordsNotFoundWarning() {
-        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        this.domain.deleteOrReactivateDataFinished = false;
     }
 
     clearQuery() {

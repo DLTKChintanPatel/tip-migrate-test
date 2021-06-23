@@ -1,11 +1,11 @@
-// LINT_TAG 29C419CED9C647CBFB878F857DE28BD7BBD2DB8A11EDFA302F068F181329F3CA
+// LINT_TAG BBD06F2922D3E5E08BA7D67403E4B130D911F497CFEB8F5E1624FB4EF20FF385
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 
 class ClosingController extends SupplierCommAdminController {
-    constructor(closingService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
-        super(closingService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
+    constructor(closingService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(closingService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.closingService = closingService;
