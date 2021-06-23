@@ -1,4 +1,4 @@
-// LINT_TAG 1664BC4F56A311FF15EA9931503104B4924BD57A2A2846D00A16F12DD8521A37
+// LINT_TAG D9A582576B0CCE22DBFE21596317E5256FEC02A516843C997477544E9734340A
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -220,8 +220,6 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         gridConfig.stateStoring = initGridStateStoring( self, self.processReportNcTypeListGridContainer, self.processReportNcTypeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.processReportNcTypeListGridContainer, self.processReportNcTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.processReportNcTypeList );
         };
         return gridConfig;
     }

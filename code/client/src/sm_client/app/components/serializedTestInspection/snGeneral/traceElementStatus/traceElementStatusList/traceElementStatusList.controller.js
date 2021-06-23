@@ -1,4 +1,4 @@
-// LINT_TAG 7A7BCA21FD3A12CFCC542F345A717CFBD8D01E9F0691CBFC49427D21BECBDBE
+// LINT_TAG F45544F8F469E2FB26A79D258224523635034FFC0BA3BDEEBD335B8FA58FC1EC
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -64,7 +64,6 @@ class TraceElementStatusListController extends TraceElementStatusController {
 
     loadListData() {
         this.traceElementStatusList = this.domain.traceElementStatusGridData ? this.domain.traceElementStatusGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.traceElementStatusList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.traceElementStatusList,
@@ -186,8 +185,6 @@ class TraceElementStatusListController extends TraceElementStatusController {
         gridConfig.stateStoring = initGridStateStoring( self, self.traceElementStatusListGridContainer, self.traceElementStatusListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.traceElementStatusListGridContainer, self.traceElementStatusListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.traceElementStatusList );
         };
         return gridConfig;
     }

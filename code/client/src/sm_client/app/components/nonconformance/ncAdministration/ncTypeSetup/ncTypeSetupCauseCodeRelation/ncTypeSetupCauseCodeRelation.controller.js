@@ -1,4 +1,4 @@
-// LINT_TAG B1FC39B5E66C3A29D5286F99543AF1F915E83D79D64E24758114C7C9CEC3E225
+// LINT_TAG 2F923F3E79B07CE2352862F4B5211B96E31C4E47412A8274CE18B4F414A8D208
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -66,7 +66,7 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         this.getCauseCodeList().then(() =>{
             this.getNcTypeToCauseCodeTypeListData();
         });
-        
+
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
@@ -227,8 +227,6 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ncTypeCauseCodeRelationListGridContainer, self.ncTypeCauseCodeRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ncTypeCauseCodeRelationListGridContainer, self.ncTypeCauseCodeRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncTypeCauseCodeRelationList );
         };
         return gridConfig;
     }

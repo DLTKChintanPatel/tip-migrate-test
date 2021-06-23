@@ -1,4 +1,4 @@
-// LINT_TAG 9D74E944C92550700D4F11FA1695359744ED019A5B8FC12E75F8BB98141C9470
+// LINT_TAG 26EEE25EF4CA7F9D1FFA5C2313B5ABED0B11142C8F5769AB0B279CF6C4308A8C
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -338,8 +338,6 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         gridConfig.stateStoring = initGridStateStoring( self, self.applicableProcListGridContainer, self.applicableProcListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.applicableProcListGridContainer, self.applicableProcListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.applicableProcList );
         };
         return gridConfig;
     }
@@ -535,8 +533,6 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         gridConfig.stateStoring = initGridStateStoring( self, self.preqSkillsReqListGridContainer, self.preqSkillsReqListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.preqSkillsReqListGridContainer, self.preqSkillsReqListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.preqSkillsReqList );
         };
         return gridConfig;
     }
@@ -731,8 +727,6 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         gridConfig.stateStoring = initGridStateStoring( self, self.courseTempListGridContainer, self.courseTempListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.courseTempListGridContainer, self.courseTempListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.courseTempList );
         };
         return gridConfig;
     }

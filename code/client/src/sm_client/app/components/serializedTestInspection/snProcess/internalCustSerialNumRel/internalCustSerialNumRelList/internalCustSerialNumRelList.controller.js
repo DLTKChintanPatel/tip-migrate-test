@@ -1,4 +1,4 @@
-// LINT_TAG 8645CB321ECF229F92AB4339D1AC1C9B2CF934C03E6EEE1B49BD29798A9528B4
+// LINT_TAG FCFD7C8ADA35E036410C8A1DB0145D63E6B0ED16EC6F4B134420636ACF7FE2FB
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -64,7 +64,6 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
 
     loadListData() {
         this.internalCustSerialNumRelList = this.domain.internalCustSerialNumRelGridData ? this.domain.internalCustSerialNumRelGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.internalCustSerialNumRelList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.internalCustSerialNumRelList,
@@ -187,8 +186,6 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
         gridConfig.stateStoring = initGridStateStoring( self, self.internalCustSerialNumRelListGridContainer, self.internalCustSerialNumRelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.internalCustSerialNumRelListGridContainer, self.internalCustSerialNumRelListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.internalCustSerialNumRelList );
         };
         return gridConfig;
     }

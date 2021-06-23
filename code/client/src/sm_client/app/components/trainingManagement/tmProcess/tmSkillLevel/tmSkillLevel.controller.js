@@ -1,4 +1,4 @@
-// LINT_TAG 7E3B487A01F47D7B5ADC3808E1185037124D190B6B8E1E55EBFD69C57FF5E50E
+// LINT_TAG 273D2FEDB8F354CFDF89CF6D1F0BD9917DC616D2BAE21658FB149872A9E89EA2
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -414,8 +414,6 @@ class TmSkillLevelController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring( this, this.skillLevelHistoryListGridContainer, this.skillLevelHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.skillLevelHistoryListGridContainer, this.skillLevelHistoryListGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.domain.skillLevelHistoryList );
         };
         return gridConfig;
     }

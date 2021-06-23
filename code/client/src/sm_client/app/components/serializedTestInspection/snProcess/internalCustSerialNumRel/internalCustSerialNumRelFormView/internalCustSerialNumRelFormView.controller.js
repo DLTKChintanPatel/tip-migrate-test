@@ -1,4 +1,4 @@
-// LINT_TAG DA005E54CAA72ABF4F5D1750B4A92D9748E11A82222D87A13333CABDBCE4963E
+// LINT_TAG B149CA20D8AFF72D0A4987D76EA8003DB3EC355C9EA2CF6E33EF9FA3ABFD9DC4
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -245,8 +245,6 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.historyListGridContainer, this.historyListGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.historyList );
         };
         return gridConfig;
     }

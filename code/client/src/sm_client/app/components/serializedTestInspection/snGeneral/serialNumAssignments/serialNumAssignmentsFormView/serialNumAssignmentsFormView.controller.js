@@ -1,4 +1,4 @@
-// LINT_TAG 784B3821878E8F76FDB71D7D4AB123769A92D7DD72E66E66A1B0578CE689E9E1
+// LINT_TAG 82A9DC61C4716EB15E3C6C53A45D9084612F29AC87415F409AF6BEB6114829BA
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -262,8 +262,6 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.historyListGridContainer, this.historyListGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.historyList );
         };
         return gridConfig;
     }

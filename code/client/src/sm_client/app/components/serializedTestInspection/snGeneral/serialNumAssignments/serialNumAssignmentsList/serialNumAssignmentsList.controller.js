@@ -1,4 +1,4 @@
-// LINT_TAG F3BA05206DA97118140BB23B2CBB3FB2703C4410443D0088244CB6F965D805C9
+// LINT_TAG D8EED9843E8CE176E159251C51B359168AC3C10A89BFB25EBE58FB97C76648EA
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -64,7 +64,6 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
 
     loadListData() {
         this.serialNumAssignmentsList = this.domain.serialNumAssignmentsGridData ? this.domain.serialNumAssignmentsGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.serialNumAssignmentsList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.serialNumAssignmentsList,
@@ -186,8 +185,6 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         gridConfig.stateStoring = initGridStateStoring( self, self.serialNumAssignmentsListGridContainer, self.serialNumAssignmentsListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.serialNumAssignmentsListGridContainer, self.serialNumAssignmentsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.serialNumAssignmentsList );
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG AAFB5C7DF9657E0F2597D539EE02E0BE60FAD81177D98F986DE7F7A6A1C932F3
+// LINT_TAG 87AC96AA083AFFCBE0EAFBD155A45BAF85B1C2A307092F1E5E8EDBF327E1957F
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
@@ -89,7 +89,6 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
     }
 
     resetGridSettings() {
-        this.pivotGridConfig = updatePivotGridConfig( this.snProcReportTypeList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.snProcReportTypeList,
@@ -211,8 +210,6 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         gridConfig.stateStoring = initGridStateStoring( self, self.snProcReportTypeListGridContainer, self.snProcReportTypeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.snProcReportTypeListGridContainer, self.snProcReportTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.snProcReportTypeList );
         };
         return gridConfig;
     }

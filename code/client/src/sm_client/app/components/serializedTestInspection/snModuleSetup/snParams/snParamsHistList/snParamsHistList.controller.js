@@ -1,4 +1,4 @@
-// LINT_TAG 65E54E3361CBBE02088403B4A4DD848669DD63C5E8249ED25AD8860CAD8CB376
+// LINT_TAG 447A9A5B2E5BD6EF7697D5D468B65541D2056DF89A96864E5770EAD9E9B46E84
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -89,7 +89,6 @@ class SnParamsHistListController extends SnParamsController {
     }
 
     resetGridSettings() {
-        this.pivotGridConfig = updatePivotGridConfig( this.snParamsHistList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.snParamsHistList,
@@ -170,7 +169,7 @@ class SnParamsHistListController extends SnParamsController {
                         self.domain.setSelectedListRow( self.snParamsRowData );
                         this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( self.snParamsRowData );
                         this.domain.selectedListRow =   this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                        if(this.domain.selectedListRow && this.domain.selectedListRow.revisionDate) {
+                        if (this.domain.selectedListRow && this.domain.selectedListRow.revisionDate) {
                             this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
                         }
                         // self.updateHeaderInfo(self.ipGlobalRowData);
@@ -202,8 +201,6 @@ class SnParamsHistListController extends SnParamsController {
         gridConfig.stateStoring = initGridStateStoring( self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.snParamsHistList );
         };
         return gridConfig;
     }
