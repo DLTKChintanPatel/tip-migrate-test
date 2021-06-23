@@ -10695,3 +10695,4 @@ NC_QUANTITY = NC Quantity
 CANNOT_SPLIT_NC_LETTER_WILL_LEAVE_PARTIAL_QTY=Cannot split this Nonconformance as the Letter/Lines selected will leave a partial quantity on a Line/Letter that did not equal the total Quantity Nonconforming
 RSK = RSK
 RSK_TASKS = RSK Tasks
+DUPLICATE_APQ_TYPE_USE_HISTORY = The APQ type already exists in the history record. Do you want to use the history data?
