@@ -1,4 +1,4 @@
-// LINT_TAG AF3E93C91421AEE642C9E0AC5B9EECF50BAD3B41BA20422D007C299F57FF072B
+// LINT_TAG CCE2DFB8ACE27161D92D467062F570206BC7AD2DD69F803F9AE1E356607B7F52
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -56,7 +56,9 @@ class ProjectListController extends ProjectController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.projectGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            this.timeout(() => {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
         });
     }
 
