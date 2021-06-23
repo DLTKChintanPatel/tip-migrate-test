@@ -1,4 +1,4 @@
-// LINT_TAG 58CF856E0FEB1ABEB6AD52128E75AE99D51953FF8D62C59C0417050B976E1BEF
+// LINT_TAG DAAC5148CBAC6FD8EE8B248B602ED7C102C6234A2EAA62757EEF2DCA7181E44E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7172,7 +7172,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         for (StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                    "Updating TM Personnel BU record: " + stgPersonnel.getPersonnelId(), logs);
+                                    "Updating TM Personnel BUM record: " + stgPersonnel.getPersonnelId(), logs);
                             TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(agentInfo,
                                     tmPersonnel.getPisn(), stgPersonnelBum.getBusinessUnit(), logId, logs);
                             Boolean bumNewRecord = !(tmPersonnelBum.getTmPersonnelBumPk() > 0);
