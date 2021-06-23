@@ -6,30 +6,30 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <button class="btn" title="Beginning" 
-                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || 1 > vm.domain.currentRecordIndex || vm.domain.lowerRelDataEdited" 
+                    ng-disabled="vm.domain.recordEdited || !vm.domain.traceableBOMUpperListGridData.length || 1 > vm.domain.currentRecordIndex || vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled" 
                     ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Back" 
-                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || 1 > vm.domain.currentRecordIndex || vm.domain.lowerRelDataEdited" 
+                    ng-disabled="vm.domain.recordEdited || !vm.domain.traceableBOMUpperListGridData.length || 1 > vm.domain.currentRecordIndex || vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled" 
                     ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Forward" 
-                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperGridResults.length - 1 || vm.domain.lowerRelDataEdited" 
+                    ng-disabled="vm.domain.recordEdited || !vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperGridResults.length - 1 || vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled" 
                     ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
                 <button class="btn" title="End" 
-                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperGridResults.length - 1 || vm.domain.lowerRelDataEdited" 
+                    ng-disabled="vm.domain.recordEdited || !vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperGridResults.length - 1 || vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled" 
                     ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState" 
+                <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState || vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled" 
                     ng-click="vm.createNew()"
                     ng-show="vm.domain.query.active">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState" ng-click="vm.openDeleteConfirmModal()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState || vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled" ng-click="vm.openDeleteConfirmModal()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-click="vm.saveUpperLevelRecord()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="vm.cancelChanges()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 
@@ -187,7 +187,7 @@
             <div class="row">
                 <div class="col-sm-12" style="height:24px;">
                     <attachmentbar class="dropdown" 
-                        settings="vm.commentsAttachSettings" 
+                        settings="vm.domain.ulCommentsAttachSettings" 
                         save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
                         ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:7')">
                     </attachmentbar>
@@ -366,7 +366,7 @@
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
                                 <attachmentbar class="dropdown" 
-                                    settings="vm.commentsAttachSettings"
+                                    settings="vm.ulHistoryCommentsAttachSettings"
                                     ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:14')"
                                 >
                                 </attachmentbar>
@@ -399,7 +399,7 @@
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
                                 <attachmentbar class="dropdown" 
-                                    settings="vm.commentsAttachSettings"
+                                    settings="vm.llHistoryCommentsAttachSettings"
                                     ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:15')">
                                 </attachmentbar>
                             </div>

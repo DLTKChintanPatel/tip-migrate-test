@@ -1,4 +1,4 @@
-// LINT_TAG DE3CE139C9E5969EE55F2D6512E7F6133ECB6E6043D34E7B6C0AE7FEC1712193
+// LINT_TAG 90B3314FB48AB708453B5DC39E7959E78CC890B3CC886D937D70909957DC7E5D
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -12,6 +12,7 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -40,6 +41,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.initMiscObjects();
         this.loadData();
         this.testAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
+        this.hasCanceledAttachmentBars = false;
         if (this.testAccess.accessType === "V") {
             this.inspectionViewOnly = true;
         } else {
@@ -128,6 +130,11 @@ class TetsInspectionCreateController extends TestInspectController {
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
+        this.domain.allAttachmentBarSettings = [
+            this.instructionAttachSettings,
+            this.resultAttachSettings,
+            this.standardRemarkAttachSettings
+        ];
     }
 
     resultToggle(selected) {
@@ -455,17 +462,19 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     pre2DoTestInspectComplete() {
-        if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
-            if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
-                this.warningMessage = this.validRtn.data.message;
-                this.warningMessOkEvent = this.doCreateNC;
-                angular.element('#warningMess').modal('show');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
+                if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
+                    this.warningMessage = this.validRtn.data.message;
+                    this.warningMessOkEvent = this.doCreateNC;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.doCreateNC();
+                }
             } else {
-                this.doCreateNC();
+                this.doTestInspectComplete();
             }
-        } else {
-            this.doTestInspectComplete();
-        }
+        });
     }
 
     doTestInspectComplete() {
@@ -2334,6 +2343,37 @@ class TetsInspectionCreateController extends TestInspectController {
         this.timeout(() => {
             this.findFormLoaded.ncWorkflowHoldStatusPrompt = false;
         }, 0);
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (!this.hasCanceledAttachmentBars) {
+                    event.preventDefault();
+                    cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        this.hasCanceledAttachmentBars = true;
+                        this.$state.go(super.getGoingToState());
+                    });
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

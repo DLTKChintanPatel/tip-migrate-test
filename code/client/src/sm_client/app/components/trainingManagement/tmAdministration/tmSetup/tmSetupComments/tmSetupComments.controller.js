@@ -1,4 +1,4 @@
-// LINT_TAG 7E6B57903915AD6B515ABC7E601ED99507F37057C522FA0044FD3AF15E75E6C0
+// LINT_TAG 930927DCC40EB2DC5FF1505EF404481B9BF9F2BDD6612E59032FF03E0AB98F91
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -71,16 +71,18 @@ class TmSetupCommentsController extends TmSetupController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.setupAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.setupAttachSettings ];
     }
 
     loadTmSetupCommentsData() {
         this.setupAttachSettings.attachmentGrp = 0;
         if (this.domain.currentSelectedRecord) {
             this.setupAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            this.setupAttachSettings.isViewOnly = !this.domain.setScreenAccess();
+            this.setupAttachSettings.isViewOnly = this.domain.accessType != 'E';
             let memoTextReqDto = {
                 "moduleType":   "TM",
                 "rStatus":      "A",
@@ -102,6 +104,8 @@ class TmSetupCommentsController extends TmSetupController {
                 this.tmComments = "";
             }
         } else {
+            this.setupAttachSettings.attachmentGrp = 0;
+            this.setupAttachSettings.isViewOnly = true;
             this.tmComments = "";
         }
     }

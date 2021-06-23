@@ -1,4 +1,4 @@
-// LINT_TAG A3CF148EC746674E26B0A88E5C8A621A7D434797EA6FCF412CE3EE80DBFEA5D8
+// LINT_TAG C6FD740FF1DF4E1A173B2B6615DE49C38C0C799B904671A92A2258B616DAD0A4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,12 +15,14 @@ import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentF
 import dmtemplatefindform from '../common/dmDocumentFindForm/dmDocumentFindForm';
 
 let attachmentBarModule = angular.module( 'attachmentBar', [ 'ui.router', 'ui.bootstrap', dmtemplatefindform.name ] );
+var attachmentBarDataService;
 
 attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $scope, $http, $filter, $uibModal, $timeout, restService, $log, $q, dataService ) {
     var API_BASE_URL = restService.getUrl();
     let rootScope = $rootScope;
     var thisScope = $scope;
     let timeout = $timeout;
+    attachmentBarDataService = dataService;
     thisScope.attachments = [];
     var generateUid = function (separator) {
         var delim = separator || "-";
@@ -70,10 +72,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 if (updated.findIndex(updated => updated) != -1) {
                     thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
                 }
-                this.getFiles(thisScope.settings);
-                $timeout(() => {
-                    resolve([]);
-                }, 0);
+                this.getFiles(thisScope.settings).then(() => {
+                    $timeout(() => {
+                        resolve([]);
+                    }, 0);
+                });
             });
         });
     };
@@ -293,10 +296,6 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     showModal( modalSettings );
                 }
             });
-    };
-
-    thisScope.deleteEditedFilesFromDirectory = () => {
-        return dataService.deleteEditedFilesFromDirectory();
     };
 
     thisScope.updateFile = function (aFile) {
@@ -1115,7 +1114,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             case 'AM': return false;
             case 'IP': return false;
             case 'AC': return false;
-            default: return true;
+            case 'SN': return false;
+            default:   return !thisScope.settings.isNotLegacy;
         }
     };
 
@@ -1235,71 +1235,82 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
-    this.getFiles = function ( settings ) { //  && (settings.attachmentGrp || settings.attachmentGrpList)
-        if ( settings &&
-            settings.moduleType &&
-            settings.businessUnit) {
-            var request = {};
+    this.getFiles = function ( settings ) {
+        return new Promise((resolve, reject) => {
+            if ( settings &&
+                settings.moduleType &&
+                settings.businessUnit) {
+                var request = {};
 
-            request.moduleType = settings.moduleType;
-            request.businessUnit = settings.businessUnit;
-            request.attachmentGrp = settings.attachmentGrp;
-            request.rStatus = "A";
-            request.atSn = 0;
-            request.atRev = 0;
-            //rjs: attachmentGrpList for concatenated views is view only
-            if (settings.attachmentGrpList) {
-                request.attachmentGrpList = settings.attachmentGrpList;
-            }
-            var jsonData = JSON.stringify( request );
-            var url = API_BASE_URL + "getAttachmentList";
+                request.moduleType = settings.moduleType;
+                request.businessUnit = settings.businessUnit;
+                request.attachmentGrp = settings.attachmentGrp;
+                request.rStatus = "A";
+                request.atSn = 0;
+                request.atRev = 0;
+                //rjs: attachmentGrpList for concatenated views is view only
+                if (settings.attachmentGrpList) {
+                    request.attachmentGrpList = settings.attachmentGrpList;
+                }
+                var jsonData = JSON.stringify( request );
+                var url = API_BASE_URL + "getAttachmentList";
 
-            if (settings.attachmentGrp || settings.attachmentGrpList) {
-                $http.put( url, jsonData )
-                    .then( function ( response ) {
-                        let promises = [];
-                        for (let attachment of response.data) {
-                            if (attachment.dmsn && attachment.dmsnBusinessUnit) {
-                                let params = {
-                                    "dmsn":               attachment.dmsn,
-                                    "isForAttachmentBar": 'T',
-                                    "businessUnit":       attachment.dmsnBusinessUnit
-                                };
-                                promises.push(dataService.retriveDMDocuments(params).then(data => {
-                                    if (data.data.resultList.length > 0) {
-                                        let attachmentExtra = angular.copy(attachment);
-                                        attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
-                                        attachmentExtra.docSuperseded = data.data.resultList[0].docSuperseded;
-                                        attachmentExtra.latestDmStatus = data.data.resultList[0].latestDmStatus;
-                                        attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
-                                        attachmentExtra.filenameShort = attachment.filename;
-                                        return [ attachmentExtra ];
-                                    } else {
-                                        return [];
-                                    }
-                                }));
-                            } else {
-                                if (attachment.filename.indexOf('http://') === 0 || attachment.filename.indexOf('https://') === 0 || attachment.filename.indexOf('ftp://') || attachment.filename.indexOf('file:///')) {
-                                    let parts = attachment.filename.split('/');
-                                    attachment.filenameShort = parts[parts.length - 1];
+                if (settings.attachmentGrp || settings.attachmentGrpList) {
+                    $http.put( url, jsonData )
+                        .then( function ( response ) {
+                            let promises = [];
+                            for (let attachment of response.data) {
+                                if (attachment.dmsn && attachment.dmsnBusinessUnit) {
+                                    let params = {
+                                        "dmsn":               attachment.dmsn,
+                                        "isForAttachmentBar": 'T',
+                                        "businessUnit":       attachment.dmsnBusinessUnit
+                                    };
+                                    promises.push(dataService.retriveDMDocuments(params).then(data => {
+                                        if (data.data.resultList.length > 0) {
+                                            let attachmentExtra = angular.copy(attachment);
+                                            attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
+                                            attachmentExtra.docSuperseded = data.data.resultList[0].docSuperseded;
+                                            attachmentExtra.latestDmStatus = data.data.resultList[0].latestDmStatus;
+                                            attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
+                                            attachmentExtra.filenameShort = attachment.filename;
+                                            return [ attachmentExtra ];
+                                        } else {
+                                            return [];
+                                        }
+                                    }));
                                 } else {
-                                    attachment.filenameShort = attachment.filename;
+                                    if (attachment.filename.indexOf('http://') === 0 || attachment.filename.indexOf('https://') === 0 || attachment.filename.indexOf('ftp://') || attachment.filename.indexOf('file:///')) {
+                                        let parts = attachment.filename.split('/');
+                                        attachment.filenameShort = parts[parts.length - 1];
+                                    } else {
+                                        attachment.filenameShort = attachment.filename;
+                                    }
+                                    promises.push(Promise.resolve([ attachment ]));
                                 }
-                                promises.push(Promise.resolve([ attachment ]));
                             }
-                        }
-                        Promise.all(promises).then(attachments => {
-                            thisScope.attachments = [].concat.apply([], attachments);
-                            enableDisableInsertTab();
-                            thisScope.$apply();
+                            Promise.all(promises).then(attachments => {
+                                thisScope.attachments = [].concat.apply([], attachments);
+                                enableDisableInsertTab();
+                                $timeout(() => {
+                                    resolve([]);
+                                }, 0);
+                            });
+                            // $scope.response = response.data;
+                        }, function ( response ) {
+                            resolve([]);
                         });
-                        // $scope.response = response.data;
-                    }, function ( response ) { } );
+                } else {
+                    thisScope.attachments = [];
+                    enableDisableInsertTab();
+                    $timeout(() => {
+                        resolve([]);
+                    });
+                }
             } else {
-                thisScope.attachments = [];
-                enableDisableInsertTab();
+                resolve([]);
             }
-        }
+        });
     };
 
     thisScope.actuallySelectDmDocument = function (row, page) {
@@ -1730,7 +1741,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 } )
     .directive( 'attachmentbar', function () {
         function link ( scope, element, attrs, attachCtrl ) {
-            attachCtrl.getFiles( scope.settings );
+            if (scope.settings) {
+                scope.settings.doUploadSavedFiles = scope.doUploadSavedFiles;
+                scope.settings.doCancelSavedFiles = scope.doCancelSavedFiles;
+                attachCtrl.getFiles( scope.settings );
+            }
 
             scope.$watchCollection( function ( scope_ ) {
                 return scope_.settings
@@ -1740,7 +1755,6 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 if ( newValue ) {
                     scope.settings.doUploadSavedFiles = scope.doUploadSavedFiles;
                     scope.settings.doCancelSavedFiles = scope.doCancelSavedFiles;
-                    scope.settings.deleteEditedFilesFromDirectory = scope.deleteEditedFilesFromDirectory;
                     attachCtrl.getFiles( scope.settings );
                 }
             } );
@@ -1764,7 +1778,6 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 export function saveAttachmentBars (attachmentBarsToSave) {
     if (attachmentBarsToSave && attachmentBarsToSave.length > 0) {
         return new Promise((resolve, reject) => {
-            let firstAttachmentBar = attachmentBarsToSave[0];
             let promises = attachmentBarsToSave.map(attachmentBar => new Promise((resolve1, reject1) => {
                 if (attachmentBar.doUploadSavedFiles) {
                     attachmentBar.doUploadSavedFiles().then(() => {
@@ -1775,13 +1788,9 @@ export function saveAttachmentBars (attachmentBarsToSave) {
                 }
             }));
             Promise.all(promises).then(() => {
-                if (firstAttachmentBar.deleteEditedFilesFromDirectory) {
-                    firstAttachmentBar.deleteEditedFilesFromDirectory().then(() => {
-                        resolve([]);
-                    });
-                } else {
+                attachmentBarDataService.deleteEditedFilesFromDirectory().then(() => {
                     resolve([]);
-                }
+                });
             });
         });
     } else {
@@ -1792,7 +1801,6 @@ export function saveAttachmentBars (attachmentBarsToSave) {
 export function cancelAttachmentBars (attachmentBarsToCancel) {
     if (attachmentBarsToCancel && attachmentBarsToCancel.length > 0) {
         return new Promise((resolve, reject) => {
-            let firstAttachmentBar = attachmentBarsToCancel[0];
             let promises = attachmentBarsToCancel.map(attachmentBar => new Promise((resolve1, reject1) => {
                 if (attachmentBar.doCancelSavedFiles) {
                     attachmentBar.doCancelSavedFiles().then(() => {
@@ -1803,13 +1811,9 @@ export function cancelAttachmentBars (attachmentBarsToCancel) {
                 }
             }));
             Promise.all(promises).then(() => {
-                if (firstAttachmentBar.deleteEditedFilesFromDirectory) {
-                    firstAttachmentBar.deleteEditedFilesFromDirectory().then(() => {
-                        resolve([]);
-                    });
-                } else {
+                attachmentBarDataService.deleteEditedFilesFromDirectory().then(() => {
                     resolve([]);
-                }
+                });
             });
         });
     } else {

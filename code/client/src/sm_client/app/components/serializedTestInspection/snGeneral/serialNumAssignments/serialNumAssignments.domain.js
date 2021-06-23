@@ -1,4 +1,4 @@
-// LINT_TAG F214AC4D39696B0E9AF6B39AA819E80CECD6673E9CF0C8056B8CA620C95A7F4C
+// LINT_TAG BC0E6425FEF995B9E449758F16D3D508F424E8C927FD60612212000F7BDD3F9E
 'use strict';
 import $log from 'hlog';
 
@@ -28,6 +28,7 @@ class SerialNumAssignmentsDomain {
         this.skillLevelHistoryList = [];
         this.snPwadmin = null;
         this.gridSettings = {};
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
@@ -39,6 +40,7 @@ class SerialNumAssignmentsDomain {
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.gridSettings = {};
+        this.allAttachmentBarSettings = [];
     }
 
     headerFlagsReset() {

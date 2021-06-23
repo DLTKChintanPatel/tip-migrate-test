@@ -1,4 +1,4 @@
-// LINT_TAG B149CA20D8AFF72D0A4987D76EA8003DB3EC355C9EA2CF6E33EF9FA3ABFD9DC4
+// LINT_TAG 273D06BB985314AEB6399B311CB2A48232DA15CEC51ADDC8F3C9560BC6AE547F
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -77,9 +77,11 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.snAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.snAttachmentSettings ];
     }
 
     loadCommentData() {
