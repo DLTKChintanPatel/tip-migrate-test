@@ -1,4 +1,4 @@
-// LINT_TAG 97441EE4B9116E0B211988D9CC9782205B64972D0E58F14BF68DC57763654AF
+// LINT_TAG DBFDC71CFD9BBA7EA231116CC25CAA8B19840E43AD6445E120BAF23610E1B04D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -442,6 +442,7 @@ class SupplierCategoryController extends ComponentController {
                 this.srCategorySpecificData = data;
                 $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
                 this.domain.srCategorySpecificData = this.srCategorySpecificData;
+                this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
                 this.updateCategoryInfo();
             }
         });
@@ -899,6 +900,7 @@ class SupplierCategoryController extends ComponentController {
             //     angular.element('#warningMess').modal('show');
             // }
             this.isQicWeightsUpdating = true;
+            this.domain.saveDataDisable = false;
         };
         qualitativeGridConfig['onRowRemoving'] = (e) => {
             //using direct calculation on removing instead of qualitativeTotal
@@ -943,6 +945,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowInserted', e);
             this.isQicWeightsUpdating = true;
             this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
+            this.domain.saveDataDisable = false;
         };
 
         qualitativeGridConfig.stateStoring = initGridStateStoring(self, self.qicWeightsGridContainer, self.qicWeightsGridGenericName);
