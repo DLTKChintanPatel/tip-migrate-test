@@ -38,6 +38,7 @@ class ProjectDomain {
             "INTERNATIONAL AGREEMENT",
         ];
         this.contractCodeOptions = this.contractCodeOptions.sort();
+        this.gridSettings = {};
     }
 
     dumpToLog() {

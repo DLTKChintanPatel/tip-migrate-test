@@ -136,6 +136,11 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             getToolBarConfig(e, self, self.traceableBOMUpperListGridContainer, self.traceableBOMUpperListGenericName, self.traceableBOMUpperListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
+            let prevIndex = this.domain.currentRecordIndex;
+            let newIndex =  this.domain.traceableBOMUpperGridResults.indexOf(e.data);
+            if (prevIndex != newIndex) {
+                this.domain.currentSelectedLowerRecord = null;
+            }
             if (gridDoubleClick(e)) {
                 this.$state.go('app.traceablebom.traceablebomlowerrel');
             } else {
@@ -152,19 +157,9 @@ class TraceableBOMUpperListController extends TraceableBOMController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.traceableBOMUpperListGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
-            }
-        }
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(()=>{
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+        });
     }
 }
 

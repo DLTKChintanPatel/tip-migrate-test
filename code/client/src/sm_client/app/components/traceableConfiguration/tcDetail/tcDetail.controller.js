@@ -1,4 +1,4 @@
-// LINT_TAG 27ADB24813C8FC9620DD7A417BD8DC857D8A8764016708C79548CDD459FF8EB4
+// LINT_TAG 8240222B430C54C95873374F54A9D3239D7F2B9E21329A69064E8FDB33A2F60
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3683,8 +3683,8 @@ class TcDetailController extends TraceableConfigurationController {
     openReceiverFindFormModal(forModifyKeyData = false) {
         this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.receiver = true;
-        angular.element("#receiverQuery").modal("show");
         this.$timeout(() => {
+            angular.element("#receiverQuery").modal("show");
             openReceiverFindForm(this);
         }, 0);
     }
@@ -3695,8 +3695,8 @@ class TcDetailController extends TraceableConfigurationController {
         let row = getGridInstance(this.tcLowerLevelGridContainer).getVisibleRows()[rowIndex];
         if (row) {
             this.currentLowerRecord = row.data;
-            angular.element("#receiverQuery").modal("show");
             this.$timeout(() => {
+                angular.element("#receiverQuery").modal("show");
                 openReceiverFindForm(this);
             }, 0);
         }
@@ -4245,8 +4245,9 @@ class TcDetailController extends TraceableConfigurationController {
                     if (index != -1) {
                         this.domain.currentGridResults.splice(index, 1);
                     }
+                    this.domain.allSelectedListRows = [];
                     this.domain.tcSelectedRow = null;
-                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentRecordIndex = -1;
                     this.$state.go( "app.traceableconfiguration.tclist");
                 }
             });

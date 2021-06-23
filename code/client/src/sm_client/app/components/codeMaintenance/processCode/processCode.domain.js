@@ -1,4 +1,4 @@
-// LINT_TAG CFB69AD10CED30EFC65F9438DB8A36EC8D7D66D34C73A80BA23FCCD8B591C4B1
+// LINT_TAG 63273710033F29BF84543986BF7497B12DD59F82BE6046606F9EACFE286856B
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,24 @@ class ProcessCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +42,7 @@ class ProcessCodeDomain {
 
     dumpToLog () {
         $log.info( 'ProcessCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new ProcessCodeDomain();

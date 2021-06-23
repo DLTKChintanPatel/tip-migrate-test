@@ -1,9 +1,12 @@
-// LINT_TAG 8645CB321ECF229F92AB4339D1AC1C9B2CF934C03E6EEE1B49BD29798A9528B4
+// LINT_TAG F578456D7987ED5F5A41425096CFCB730E832BD7AFE5384ABF025A6279EABDE4
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring,
+    activatePivotGrid, updatePivotGridConfig, gridDoubleClick,
+    gridGetSelectedRowsDataAll, getAllSortOptions } from '../../../../grid/grid.controller';
 
 class InternalCustSerialNumRelListController extends InternalCustSerialNumRelController {
     constructor(internalCustSerialNumRelListService, dataService, $state, internalcustserialnumreldomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -13,6 +16,7 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
+        this.timeout = $timeout;
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelListService = internalCustSerialNumRelListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -21,7 +25,6 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
 
         this.internalCustSerialNumRelListGridContainer = this.enums.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER;
         this.internalCustSerialNumRelListGenericName = this.enums.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME;
-        this.internalCustSerialNumRelList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -63,19 +66,19 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
     }
 
     loadListData() {
-        this.internalCustSerialNumRelList = this.domain.internalCustSerialNumRelGridData ? this.domain.internalCustSerialNumRelGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.internalCustSerialNumRelList );
-        let self_ = this;
+        if (!this.domain.serialNumAssignmentsGridData) {
+            this.domain.serialNumAssignmentsGridData = [];
+        }
+        this.pivotGridConfig = updatePivotGridConfig( this.domain.internalCustSerialNumRelGridData );
+        let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.internalCustSerialNumRelList,
+            "store":    self.domain.internalCustSerialNumRelGridData.slice(),
             "paginate": false
         } );
-        if (this.domain.newQueryExecuted) {
-            this.firstLoad = true;
-            this.repaintGrid = true;
-            this.domain.newQueryExecuted = false;
-            this.domain.currentRecordIndex = 0;
-        }
+        self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
+        this.firstLoad = true;
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     listGetGridConfig ( self ) {
@@ -88,13 +91,13 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 7
         };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -103,64 +106,53 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
             if (this.domain.internalCustSerialNumRelGridData && this.domain.internalCustSerialNumRelGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!lodash.isEqual(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedListRow == null) {
+                        self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
+                    }
+                    self.domain.currentInternalCustSerialNumRelRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                    if (self.domain.currentInternalCustSerialNumRelRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
+                }
+
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
-                    self.sortOptions = newSortOptions;
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
                     self.filter = newFilter;
-                    if (self.mapSource) {
-                        self.mapSource.filter(self.filter ? self.filter : null);
-                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                        self.domain.setCurrentGridResults(self.mapSource.store()._array);
-                        let self_ = self;
-                        if (newFilter || newSortOptions) {
-                            self.mapSource.load()
-                                .done(function (items) {
-                                    $log.info('My filtered datasource', items);
-                                    self_.domain.setCurrentGridResults(items);
-                                    if (!self_.firstLoad) {
-                                        self_.domain.currentInternalCustSerialNumRelRecordIndex = 0;
-                                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentInternalCustSerialNumRelRecordIndex]), this.parentScope, false);
-                                        self_.changeSelectedRow();
-                                        self_.domain.createNewDisable = true;
-                                    }
-                                });
-                        } else if (self_.domain.selectedListRow) {
-                            self_.domain.currentInternalCustSerialNumRelRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
-                            self_.changeSelectedRow();
-                        }
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
+
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.setCurrentGridResults(items);
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
                     }
-                }
-
-                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.firstLoad) {
-                    this.firstLoad = false;
-
-                    var lastSelectedRow = self.domain.getSelectedListRow();
-                    var keys = e.component.getSelectedRowKeys();
-                    if ( keys.length == 0 && lastSelectedRow == null ) {
-                        e.component.selectRowsByIndexes( 0 );
-                        self.internalCustSerialNumRelRowData = e.component.getSelectedRowsData( 0 )[0];
-                        self.domain.setSelectedListRow( self.internalCustSerialNumRelRowData );
-                        this.domain.currentInternalCustSerialNumRelRecordIndex = this.domain.currentGridResults.indexOf( self.internalCustSerialNumRelRowData );
-                        // self.updateHeaderInfo(self.critRowData);
-                    } else if ( lastSelectedRow ) {
-                        this.changeSelectedRow();
-                    }
-                }
-
-                // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-                //     self.loadSelectedListRow( self.domain.selectedListRow );
-                // }
-
-                if ( self.repaintGrid ) { // grid isn't always loading showing all data
-                    self.repaintGrid = false;
-                    e.component.repaint();
                 }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -186,27 +178,43 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.internalCustSerialNumRelListGridContainer, self.internalCustSerialNumRelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.internalCustSerialNumRelListGridContainer, self.internalCustSerialNumRelListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.internalCustSerialNumRelListGridContainer, self.internalCustSerialNumRelListGenericName,
+                self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.internalCustSerialNumRelList );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.internalCustSerialNumRelGridData );
         };
         return gridConfig;
     }
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.internalCustSerialNumRelListGridContainer );
-        dataGrid.selectRows( this.domain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentInternalCustSerialNumRelRecordIndex );
+        dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
+            this.timeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentInternalCustSerialNumRelRecordIndex);
+            }, 300);
+        });
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentInternalCustSerialNumRelRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+        if (this.domain.currentInternalCustSerialNumRelRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentInternalCustSerialNumRelRecordIndex = 0;
+                this.domain.setSelectedListRow(this.domain.currentGridResults[0]);
+            } else {
+                this.clearGridSelection();
             }
+        }
+        this.changeSelectedRow();
+    }
+
+    clearGridSelection() {
+        this.domain.currentInternalCustSerialNumRelRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.internalCustSerialNumRelListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
         }
     }
 

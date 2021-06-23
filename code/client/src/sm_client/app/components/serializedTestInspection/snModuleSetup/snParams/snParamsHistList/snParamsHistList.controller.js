@@ -1,9 +1,12 @@
-// LINT_TAG 65E54E3361CBBE02088403B4A4DD848669DD63C5E8249ED25AD8860CAD8CB376
+// LINT_TAG 67B6D6ADF3A9465AE8A456FBDCB13171B41D98A725AF623D6AA650F23167255
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import SnParamsController from '../snParams.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring,
+    activatePivotGrid, updatePivotGridConfig, gridDoubleClick,
+    getAllSortOptions } from '../../../../grid/grid.controller';
 
 class SnParamsHistListController extends SnParamsController {
     constructor(snParamsHistListService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -11,6 +14,7 @@ class SnParamsHistListController extends SnParamsController {
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.timeout = $timeout;
         this.snParamsHistListService = snParamsHistListService;
         this.parentScope = $scope.$parent.$parent.vm;
 
@@ -20,7 +24,6 @@ class SnParamsHistListController extends SnParamsController {
 
         this.snParamsHistListGridContainer = this.enums.SN_SETUP_LIST_GRID_CONTAINER;
         this.snParamsHistListGenericName = this.enums.SN_SETUP_LIST_GRID_GENERIC_NAME;
-        this.snParamsHistList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -72,7 +75,9 @@ class SnParamsHistListController extends SnParamsController {
 
     loadListData() {
         if (this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 ) {
-            this.snParamsHistList = this.domain.snParamsGridData ? this.domain.snParamsGridData : [];
+            if (!this.domain.snParamsGridData) {
+                this.domain.snParamsGridData = [];
+            }
             this.resetGridSettings();
         } else {
             this.snParamsHistListService.getSnParamsHistList().then(data =>{
@@ -81,7 +86,7 @@ class SnParamsHistListController extends SnParamsController {
                     angular.element("#snParamsHistListWarningModal").modal("show");
                 } else {
                     this.domain.snParamsGridData = data.snSetupList || [];
-                    this.snParamsHistList = this.domain.snParamsGridData;
+                    this.domain.gridConfig = {};
                     this.resetGridSettings();
                 }
             });
@@ -89,18 +94,16 @@ class SnParamsHistListController extends SnParamsController {
     }
 
     resetGridSettings() {
-        this.pivotGridConfig = updatePivotGridConfig( this.snParamsHistList );
-        let self_ = this;
+        this.pivotGridConfig = updatePivotGridConfig( this.domain.snParamsGridData );
+        let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.snParamsHistList,
+            "store":    self.domain.snParamsGridData.slice(),
             "paginate": false
         } );
-        if (this.domain.newQueryExecuted) {
-            this.firstLoad = true;
-            this.repaintGrid = true;
-            this.domain.newQueryExecuted = false;
-            this.domain.currentRecordIndex = 0;
-        }
+        this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
+        this.firstLoad = true;
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     listGetGridConfig ( self ) {
@@ -113,14 +116,13 @@ class SnParamsHistListController extends SnParamsController {
         };
         gridConfig.paging = {
             "enabled":  false,
-            "pageSize": 14
+            "pageSize": 10
         };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
         // gridConfig.headerFilter = { "visible": false };
         gridConfig.height = 500;
-        // gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -129,62 +131,57 @@ class SnParamsHistListController extends SnParamsController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if (this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0) {
+            if (self.domain.snParamsGridData && self.domain.snParamsGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!lodash.isEqual(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                        self.domain.selectedListRow = null;
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedListRow == null) {
+                        self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
+                    }
+                    self.domain.currentSnParamsRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                    if (self.domain.currentSnParamsRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
+                }
+
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
-                    self.sortOptions = newSortOptions;
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
                     self.filter = newFilter;
-                    if (self.mapSource) {
-                        self.mapSource.filter(self.filter ? self.filter : null);
-                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                        self.domain.setCurrentGridResults(self.mapSource.store()._array);
-                        let self_ = self;
-                        if (newFilter || newSortOptions) {
-                            self.mapSource.load()
-                                .done(function (items) {
-                                    $log.info('My filtered datasource', items);
-                                    self_.domain.setCurrentGridResults(items);
-                                    if (!self_.firstLoad) {
-                                        self_.domain.currentSnParamsRecordIndex = 0;
-                                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentSnParamsRecordIndex]));
-                                        self_.domain.createNewDisable = true;
-                                    }
-                                });
-                        } else if (self_.domain.selectedListRow) {
-                            self_.domain.currentSnParamsRecordIndex = self_.domain.getCurrentGridResults().indexOf(self_.domain.selectedListRow);
-                            self_.changeSelectedRow();
-                        }
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
+
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.setCurrentGridResults(items);
+                            self.setRecordAfterSortOrFilterChanged();
+                            self.timeout(()=> {
+                                e.component.repaint();
+                            }, 100);
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
                     }
                 }
-
-                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.firstLoad) {
-                    this.firstLoad = false;
-                    var lastSelectedRow = self.domain.getSelectedListRow();
-                    if (!lastSelectedRow  || !lastSelectedRow.businessUnit) {
-                        e.component.selectRowsByIndexes( 0 );
-                        self.snParamsRowData = e.component.getSelectedRowsData( 0 )[0];
-                        self.domain.setSelectedListRow( self.snParamsRowData );
-                        this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( self.snParamsRowData );
-                        this.domain.selectedListRow =   this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                        if(this.domain.selectedListRow && this.domain.selectedListRow.revisionDate) {
-                            this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
-                        }
-                        // self.updateHeaderInfo(self.ipGlobalRowData);
-                        this.resetFlags();
-                    } else if ( lastSelectedRow ) {
-                        this.changeSelectedRow();
-                    }
-                }
-
-                // if ( self.repaintGrid ) { // grid isn't always loading showing all data
-                //     self.repaintGrid = false;
-                //     dataGrid.repaint();
-                // }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -201,29 +198,44 @@ class SnParamsHistListController extends SnParamsController {
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.snParamsHistList );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.snParamsGridData );
         };
         return gridConfig;
     }
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.snParamsHistListGridContainer );
-        dataGrid.selectRows( this.domain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentSnParamsRecordIndex );
+        dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
+            this.timeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentSnParamsRecordIndex);
+            }, 100);
+        });
         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
         this.resetFlags();
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentSnParamsRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+        if (this.domain.currentSnParamsRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentSnParamsRecordIndex = 0;
+                this.domain.setSelectedListRow(this.domain.currentGridResults[0]);
+            } else {
+                this.clearGridSelection();
             }
+        }
+        this.changeSelectedRow();
+    }
+
+    clearGridSelection() {
+        this.domain.currentSnParamsRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.snParamsHistListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
         }
     }
 

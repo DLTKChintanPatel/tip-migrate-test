@@ -1,4 +1,4 @@
-// LINT_TAG 74724EAC54E4692328973DFAEE6C8C2158685864E768E6D233E33F390F746DC5
+// LINT_TAG F19440222E4F6DF96584D028DDACDEA1EC0271BF3C5B6D426E3F3DFA5430FE2C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -60,73 +60,36 @@ class ProgramToProjectRelationController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.programList && this.domain.programList.length > 1 && this.domain.selectedProgramIndex > 0) {
-            this.domain.selectedProgramIndex--;
-            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex];
-            this.getProgramData(this.domain.selectedProgram);
-        }
+        this.domain.selectedProgramIndex--;
+        this.setRecord(this.domain.programListGridData[this.domain.selectedProgramIndex]);
     }
 
     nextRecord() {
-        if (this.domain.programList && this.domain.programList.length > 1 && this.domain.selectedProgramIndex < this.domain.programList.length - 1) {
-            this.domain.selectedProgramIndex++;
-            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex];
-            this.getProgramData(this.domain.selectedProgram);
-        }
+        this.domain.selectedProgramIndex++;
+        this.setRecord(this.domain.programListGridData[this.domain.selectedProgramIndex]);
     }
 
     firstRecord() {
-        if (this.domain.programList && this.domain.programList.length > 1) {
-            this.domain.selectedProgramIndex = 0;
-            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex];
-            this.getProgramData(this.domain.selectedProgram);
-        }
+        this.domain.selectedProgramIndex = 0;
+        this.setRecord(this.domain.programListGridData[this.domain.selectedProgramIndex]);
     }
 
     lastRecord() {
-        if (this.domain.programList && this.domain.programList.length > 1) {
-            this.domain.selectedProgramIndex = this.domain.programList.length - 1;
-            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex];
-            this.getProgramData(this.domain.selectedProgram);
-        }
+        this.domain.selectedProgramIndex = this.domain.programListGridData.length - 1;
+        this.setRecord(this.domain.programListGridData[this.domain.selectedProgramIndex]);
     }
 
-    allowFirst() {
-        let result = (this.domain.selectedProgramIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    setRecord(record) {
+        this.domain.selectedProgram = record;
+        this.getProgramData(record);
     }
 
     allowPrev() {
-        let result = (this.domain.selectedProgramIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+        return this.domain.programListGridData && this.domain.selectedProgramIndex > 0 && !this.domain.recordEdited;
     }
 
     allowNext() {
-        let result = false;
-        if (this.domain.programList) {
-            result = (this.domain.selectedProgramIndex < (this.domain.programList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if (this.domain.programList) {
-            result = (this.domain.selectedProgramIndex < (this.domain.programList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+        return this.domain.programListGridData && this.domain.selectedProgramIndex < this.domain.programListGridData.length - 1 && !this.domain.recordEdited;
     }
 }
 export default ProgramToProjectRelationController;

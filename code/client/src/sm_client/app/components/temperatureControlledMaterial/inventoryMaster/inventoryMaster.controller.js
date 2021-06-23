@@ -1,4 +1,4 @@
-// LINT_TAG AE54B70754F3EE9A22557248730C5EE731F37EF75C9BDE744F7D8D62ED0B6DC9
+// LINT_TAG 8895FE048944BEBB83860B748E6F76E8171086D81CE49BBF782EAFDCFE6836B1
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -58,7 +58,7 @@ class InventoryMasterController extends ComponentController {
     }
 
     disableChangeStatus() {
-        return !this.domain.currentSelectedIM.inventoryItemNumber || this.domain.currentSelectedIM.statusType == 'OUT';
+        return !this.domain.currentSelectedIM.inventoryItemNumber || this.domain.currentSelectedIM.statusType == 'OUT' || this.domain.isScreenReadOnly;
     }
 
     downloadReport(reportType) {
