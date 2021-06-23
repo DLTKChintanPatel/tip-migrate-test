@@ -1,4 +1,4 @@
-// LINT_TAG 2B04559A2B1F61ABF3BC0A7B737F0D7677C811E7864404762E8CF1ACD3B23E18
+// LINT_TAG EA9D3B37D6B4637DF777FBF4728A327FCC2F631F3D409310982243CFBB2360DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -639,16 +639,6 @@ class ReceivingInspectionController extends ComponentController {
         } else {
             return null;
         }
-    }
-
-    notAllowedInitForSrcInspRec() {
-        if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
-            if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus == "W"
-                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
-                return true;
-            }
-        }
-        return false;
     }
 
     isReadOnlyInspectionRecord() {
