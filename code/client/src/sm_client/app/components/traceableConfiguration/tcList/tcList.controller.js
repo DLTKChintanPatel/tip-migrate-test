@@ -1,4 +1,4 @@
-// LINT_TAG 95BCB930AAD8517AAD3F15D388F79CFB97189721B57EE12A73AB5A1BD7A346B7
+// LINT_TAG 3416310ACCC464D73C3AE94BEE2CDBD627742D669870BEE1FF89957ADCEC1E50
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -250,9 +250,7 @@ class TcListController extends TraceableConfigurationController {
                     self.domain.gridSettings.selectedRowKeys = [];
                     e.component.state(self.domain.gridSettings);
                 }
-            }
 
-            if (this.domain.tcList && this.domain.tcList.length > 0) {
                 if (this.domain.allSelectedListRows.length == 0) {
                     if (this.domain.currentRecordIndex == -1) {
                         this.domain.currentRecordIndex = 0;
