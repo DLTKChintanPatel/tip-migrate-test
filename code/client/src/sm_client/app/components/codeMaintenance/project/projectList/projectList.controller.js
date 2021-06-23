@@ -1,4 +1,4 @@
-// LINT_TAG BDFB28BE62BBC6AEFB7D4F51EA584FA7679AF5C89BD865262FC1D4D28BFADBDA
+// LINT_TAG AF3E93C91421AEE642C9E0AC5B9EECF50BAD3B41BA20422D007C299F57FF072B
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -125,7 +125,10 @@ class ProjectListController extends ProjectController {
                 }
             }
         };
-
+        gridConfig.stateStoring = initGridStateStoring(self, self.projectGridContainer, self.projectGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.projectGridContainer, self.projectGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
     }
 
