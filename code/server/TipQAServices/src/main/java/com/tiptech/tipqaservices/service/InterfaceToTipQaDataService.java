@@ -6954,34 +6954,34 @@ public class InterfaceToTipQaDataService {
         for (StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
             RiPoDistributions riPoDistributionsbyPoDistId = riPoDistributionsDAO.getRiPodistributionsByPoDistId(
                     businessUnit, stgPoDistributions.getPoDistributionId());
-                RiPoDistributions riPoDistributions = new RiPoDistributions();
-                riPoDistributions.setrStatus("A");
-                riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
-                riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
-                riPoDistributions.setHostOrganization(receiver.getHostOrganization());
-                riPoDistributions.setPoNumber(receiver.getPoNumber());
-                riPoDistributions.setPoLine(receiver.getLineNumber());
-                riPoDistributions.setQuantityOrdered(stgPoDistributions.getQuantityOrdered());
-                riPoDistributions.setProject(stgPoDistributions.getProject());
-                if (!isNull(riPoDistributionsbyPoDistId)) {
-                    riPoDistributions.setQtyOpen(riPoDistributionsbyPoDistId.getQtyOpen());
-                }
-                copyProperties(stgPoDistributions, riPoDistributions, getNullPropertyNames(stgPoDistributions));
-                riPoDistributions.setTransactionType("RECEIVE");
-                riPoDistributions.setBusinessUnit(businessUnit);
-                Boolean saveResult = true;
-                String errorMessage = null;
-                try {
-                        riPoDistributionsDAO.savePoDistribution(riPoDistributions);
+            RiPoDistributions riPoDistributions = new RiPoDistributions();
+            riPoDistributions.setrStatus("A");
+            riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
+            riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
+            riPoDistributions.setHostOrganization(receiver.getHostOrganization());
+            riPoDistributions.setPoNumber(receiver.getPoNumber());
+            riPoDistributions.setPoLine(receiver.getLineNumber());
+            riPoDistributions.setQuantityOrdered(stgPoDistributions.getQuantityOrdered());
+            riPoDistributions.setProject(stgPoDistributions.getProject());
+            if (!isNull(riPoDistributionsbyPoDistId)) {
+                riPoDistributions.setQtyOpen(riPoDistributionsbyPoDistId.getQtyOpen());
+            }
+            copyProperties(stgPoDistributions, riPoDistributions, getNullPropertyNames(stgPoDistributions));
+            riPoDistributions.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue());
+            riPoDistributions.setBusinessUnit(businessUnit);
+            Boolean saveResult = true;
+            String errorMessage = null;
+            try {
+                riPoDistributionsDAO.savePoDistribution(riPoDistributions);
 
-                } catch (Exception e) {
-                    saveResult = false;
-                    errorMessage = e.getMessage();
-                    logger.error(e);
-                }
-                stgPoDistributions.setrStatus(saveResult ? "C" : "E");
-                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoDistributions);
-                stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, false, logId, agentInfo, logs);
+            } catch (Exception e) {
+                saveResult = false;
+                errorMessage = e.getMessage();
+                logger.error(e);
+            }
+            stgPoDistributions.setrStatus(saveResult ? "C" : "E");
+            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoDistributions);
+            stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, false, logId, agentInfo, logs);
         }
     }
 
@@ -7140,9 +7140,12 @@ public class InterfaceToTipQaDataService {
                             stgPersonnel.getPersonnelId());
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
-                    String[] defaultAuditPropToSkip = {"commentsTextString"};
+                    String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord, new HashMap<>(),
                             defaultAuditPropToSkip);
+                    if (newRecord || !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                        tmPersonnel.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                    }
                     tmPersonnel.setRStatus("A");
                     if ("D".equals(stgPersonnel.getTransType())) {
                         tmPersonnel.setRStatus("I");
@@ -7236,9 +7239,12 @@ public class InterfaceToTipQaDataService {
                             acIds.setRStatus("A");
                             newRecord = Boolean.TRUE;
                         }
-                        String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus"};
+                        String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus", "loginid"};
                         applyOverwriteSettings(logId, agentInfo, stgPersonnel, acIds, newRecord, new HashMap<>(),
                                 defaultAuditPropToSkip);
+                        if(newRecord || !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                            acIds.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                        }
                         acIds.setFirstInitial(stgPersonnel.getMiddleInitial());
                         acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         acIds.setDateModified(dateUtils.getCurrentDBDate());
@@ -7272,8 +7278,8 @@ public class InterfaceToTipQaDataService {
                                 //ACIDS BUM UPDATE BEGINS
                                 businessUnit = stgPersonnelBum.getBusinessUnit();
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                        "Updating Login BU Record : " + stgPersonnel.getLoginid(), logs);
-                                AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(stgPersonnel.getLoginid(),
+                                        "Updating Login BU Record : " + acIds.getLoginid(), logs);
+                                AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(acIds.getLoginid(),
                                         businessUnit, agentInfo, logId, logs);
                                 newRecord = Boolean.FALSE;
                                 if (acIdsBum == null) {
@@ -7281,12 +7287,13 @@ public class InterfaceToTipQaDataService {
                                     acIdsBum.setAllowBuAccess("T");
                                     newRecord = Boolean.TRUE;
                                 }
-                                String[] properties = {"revision"};
+                                String[] properties = {"revision", "loginid"};
                                 String[] defaultAcIdsBumProperties = Stream.concat(
                                         Arrays.stream(getNullPropertyNames(stgPersonnelBum)),
                                         Arrays.stream(properties)).toArray(String[]::new);
 
                                 copyProperties(stgPersonnelBum, acIdsBum, defaultAcIdsBumProperties);
+                                acIdsBum.setLoginid(acIds.getLoginid());
                                 acIdsBum.setSupervisor(stgPersonnelBum.getAcSupervisor());
                                 acIdsBum.setAllowBuAccess(stgPersonnelBum.getAcAllowBuAccess());
                                 if ("D".equals(stgPersonnelBum.getTransType()) || stgPersonnelBum.getrStatus().equals(
