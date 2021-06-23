@@ -1,4 +1,4 @@
-// LINT_TAG 37D9BD6DDF28516E7C1CD37C0A030C77A90E17A3F9AB4316955A40197C164B1E
+// LINT_TAG 2A5637F1CD0C7007D02CBCA913890C59875759821A32F5FB53D2B9281353B08
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -108,7 +108,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         this.disabledState.approvalDesc = this.readOnly
             || record == null || record == {}
             || this.domain.currentRecordIndex == -1
-            || record.rstatus == 'I'
+            || record.rStatus == 'I'
             || record.businessUnit != this.userData.businessUnit;
 
         this.disabledState.revisedBy = true,
@@ -282,6 +282,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                             .appendTo(container)
                             .dxTextBox({
                                 "value":     self.customEditField.approvalGroup,
+                                "maxLength": 8,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
@@ -395,7 +396,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             } else if (e.data) {
                 //Do not select/edit another row if there is already a row editing
                 if (self.formMode == self.enums.FROM_MODE_EDIT ||
-                    self.formMode == self.enums.FROM_MODE_NEW) {
+                    self.formMode == self.enums.FROM_MODE_NEW || self.record.rStatus == "I") {
                     return;
                 }
 
@@ -675,7 +676,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             };
         } else {
             this.disableBtn = {
-                "New":    this.isReadOnly() || !this.record.planningApprovalType,
+                "New":    this.isReadOnly() || !this.record.planningApprovalType || this.record.rStatus == "I",
                 "Delete": true,
                 "Accept": true,
                 "Cancel": true
@@ -697,7 +698,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         if (this.visibleItems.length > 1) {
             this.disableBtn = {
-                "New": this.isReadOnly(),
+                "New": this.isReadOnly() || this.currentSelectedRecord.rStatus == "I",
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
@@ -708,7 +709,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             };
         } else {
             this.disableBtn = {
-                "New": this.isReadOnly(),
+                "New": this.isReadOnly() || this.currentSelectedRecord.rStatus == "I",
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
