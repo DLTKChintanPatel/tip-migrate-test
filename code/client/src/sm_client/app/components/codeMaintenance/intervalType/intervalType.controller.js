@@ -1,4 +1,4 @@
-// LINT_TAG 3F6D3D2AC7DE31B3B0082920FC1B95596D549F7C2E73D168D09B9E082C1F1CB5
+// LINT_TAG C60E85D10DB39921DC048196E5828945B3DAE35BF64D32FD89A23EDE2B1C397E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -182,7 +182,6 @@ class IntervalTypeController extends CodeMaintenanceController {
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.saveCancel();
-            this.domain.deleteOrReactivateDataFinished = true;
             this.navToQueryTab();
         }
     }
