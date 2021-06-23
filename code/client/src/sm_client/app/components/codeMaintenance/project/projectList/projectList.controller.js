@@ -1,4 +1,4 @@
-// LINT_TAG C0CEFEBB65E6A31010C287609EB521227660C45CAA66AD52B77183657471BB2F
+// LINT_TAG BDFB28BE62BBC6AEFB7D4F51EA584FA7679AF5C89BD865262FC1D4D28BFADBDA
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -23,10 +23,8 @@ class ProjectListController extends ProjectController {
         this.projectListService = projectListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.projectService = projectService;
-
         this.projectGridContainer = this.enums.PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER;
         this.projectGenericName = this.enums.PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME;
-
         let self = this;
 
         $scope.$on('PROJECT_RECORD_CHANGED', function (event, arg) {
@@ -34,16 +32,13 @@ class ProjectListController extends ProjectController {
         });
         $scope.$on('DELETE_PROJECT_RECORD', function (event, arg) {
             self.createMapSource();
-            self.changeSelectedRow();
+            self.loadData();
         });
         this.loadData();
     }
 
     loadData() {
         this.firstLoad = true;
-        if (!this.domain.originalGridData) {
-            this.domain.originalGridData = [];
-        }
         this.createMapSource();
         this.projectGridConfig = this.getListGridConfig(this);
     }
@@ -61,9 +56,7 @@ class ProjectListController extends ProjectController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.projectGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
-            this.timeout(()=> {
-                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-            }, 300);
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
         });
     }
 
@@ -72,33 +65,22 @@ class ProjectListController extends ProjectController {
         gridConfig.columns = self.projectListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'virtual'
+        gridConfig.editing = {
+            "mode": 'row'
         };
         gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 10
-        };
-        gridConfig.height = 500;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
+            "pageSize": 8
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
             if (self.domain.originalGridData.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
-                    if (!angular.equals(self.domain.gridSettings, {})) {
-                        self.domain.gridSettings.selectedRowKeys = [];
-                        e.component.state(self.domain.gridSettings);
-                    }
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
                         self.domain.currentSelectedRecord = self.domain.currentProjectGridResults[0];
@@ -108,56 +90,39 @@ class ProjectListController extends ProjectController {
                         self.changeSelectedRow();
                     }
                 }
-
                 let newFilter = e.component.getCombinedFilter();
                 let newSortOptions = getAllSortOptions(e.component);
-
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
-
                 if (isFilterOrSortChanged) {
                     self.filter = newFilter;
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-
-                    self.domain.currentProjectGridResults = self.domain.mapSource.store()._array.slice();
-
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.currentProjectGridResults = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentProjectGridResults = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.projectGridContainer, self.projectGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.projectGridContainer, self.projectGenericName, self.gridConfigList, self.vari[0]);
-        };
-        gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    this.$state.go('app.codemaintenance.project.projectformview');
-                }
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentProjectGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-            }
-        };
-
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.currentProjectGridResults.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.codemaintenance.project.projectformview');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentProjectGridResults.indexOf(e.data);
+                }
             }
         };
 
@@ -167,7 +132,7 @@ class ProjectListController extends ProjectController {
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
         this.domain.currentSelectedRecord = null;
-        let dataGrid = getGridInstance(this.projectGridContainer);
+        let dataGrid = getGridInstance(this.gridListContainer);
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);

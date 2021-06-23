@@ -1,4 +1,4 @@
-// LINT_TAG 49775024BB3DF773E0E18BEA45FF1CC08DAB7928849CF0EC68F65AB51A11C851
+// LINT_TAG 9E358F4D7ACB77C420BC95DFA816556E2321DB28EB8422D38433BABDCA55B215
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -33,27 +33,28 @@ class processToDefectRelationQueryController extends processToDefectRelationCont
 
     queryProcess() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            processCode: this.queryData.processCode ? this.queryData.processCode.toUpperCase() : "",
-            processDesc: this.queryData.processDesc ? this.queryData.processDesc : ""
-        }
+            "businessUnit": this.userData.businessUnit,
+            "processCode":  this.queryData.processCode ? this.queryData.processCode.toUpperCase() : "",
+            "processDesc":  this.queryData.processDesc ? this.queryData.processDesc : ""
+        };
         this.dataService.getProcessList(params)
             .then(data => {
                 $log.info('ProcessList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProcessWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.processList = data.data.processList;
+                    this.domain.selectedProcessIndex = -1;
                     this.domain.selectedProcess = null;
+                    this.domain.gridSetting = {};
                     this.navigateToListTab();
                 }
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.processtodefectrelation.processtodefectrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.processtodefectrelation.processtodefectrelationlist');
     }
 
     //Find Form Start
