@@ -1,4 +1,4 @@
-// LINT_TAG B762B08CA4ED4E21C0FF12BD653AD681286373DA5BF92AA1EA2B7B0C7194C7F7
+// LINT_TAG 8240222B430C54C95873374F54A9D3239D7F2B9E21329A69064E8FDB33A2F60
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3683,7 +3683,6 @@ class TcDetailController extends TraceableConfigurationController {
     openReceiverFindFormModal(forModifyKeyData = false) {
         this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.receiver = true;
-        angular.element("#receiverQuery").modal("show");
         this.$timeout(() => {
             angular.element("#receiverQuery").modal("show");
             openReceiverFindForm(this);
