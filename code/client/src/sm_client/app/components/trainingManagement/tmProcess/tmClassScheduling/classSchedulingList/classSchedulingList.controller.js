@@ -19,6 +19,8 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
+        this.domain.classAccessType = this.userData.menuAccessMap.TMtsFormView671.accessType;
+        this.domain.schedulingAccessType = this.userData.menuAccessMap.TMtsScheduling671.accessType;
 
         this.gridListContainer = 'gridListContainer';
         this.gridListGenericName = 'tmClassSchedulingGridList';
