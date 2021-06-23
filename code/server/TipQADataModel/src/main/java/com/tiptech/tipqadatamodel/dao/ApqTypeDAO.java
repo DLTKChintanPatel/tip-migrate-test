@@ -1,4 +1,4 @@
-// LINT_TAG 52A9EDC6448414016A2B92A77A8F977A17FAA7E7502CB268976668E8535AD1B4
+// LINT_TAG 630462678E341F071ECBDB64065A8E1F514D3399F78CD15D13A4E1DFC2E8BD16
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Repository(value = "ApqTypeDAO")
@@ -207,8 +208,7 @@ public class ApqTypeDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("apqType", apqType);
-
-        List<Object[]> queryResponse = query.list();
+        
         List<Object[]> queryList = query.list();
         List<ApqTypeTaskPlanTempRelDTO> response = new ArrayList<>();
         if (queryList != null && !queryList.isEmpty()) {
@@ -275,5 +275,13 @@ public class ApqTypeDAO extends BaseDAO {
 
         List<String> response = query.list();
         return response;
+    }
+
+    public ApqTypeHist getApqTypeHistMaxTypeRev(String type, List<String> businessUnitList) {
+        List<ApqTypeHist> apqTypeHistList = getApqTypeHistList(type, businessUnitList);
+        if (!Objects.isNull(apqTypeHistList) && !apqTypeHistList.isEmpty()) {
+            return apqTypeHistList.get(0);
+        }
+        return null;
     }
 }
