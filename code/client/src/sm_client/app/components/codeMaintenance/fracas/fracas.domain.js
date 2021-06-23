@@ -1,4 +1,4 @@
-// LINT_TAG F95930DB359A1A4834620A6F009D05F6D8AAC90BB1A609E5C83B944F940A5C33
+// LINT_TAG 98EFDA8806031B2E1C08A144A0CEC13F09A18CB57D0BFDCA1633C35B728BDA2C
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class FracasDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }

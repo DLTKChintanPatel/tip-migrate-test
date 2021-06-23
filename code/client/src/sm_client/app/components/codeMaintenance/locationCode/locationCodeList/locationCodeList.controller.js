@@ -1,4 +1,4 @@
-// LINT_TAG 51683B4719668D6D93B6EFA1AAD8434D48F5983DCB8B51FD0EAEC073D5D9E65F
+// LINT_TAG 91A23925699510C319E2C86E8EDC1979BA85B62E072E9B61B3FC0FC15BB77A80
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -95,16 +95,11 @@ class LocationCodeListController extends LocationCodeController {
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.mapSourceGridData = self.domain.mapSource.store()._array.slice();
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.mapSourceGridData = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.mapSourceGridData = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.domain.gridSettings = e.component.state();
@@ -115,8 +110,6 @@ class LocationCodeListController extends LocationCodeController {
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.mapSourceGridData.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
             }
         };
         gridConfig.onRowClick = ( e ) => {

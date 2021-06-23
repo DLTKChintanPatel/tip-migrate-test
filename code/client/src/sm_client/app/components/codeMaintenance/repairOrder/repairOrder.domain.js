@@ -1,4 +1,4 @@
-// LINT_TAG 449A55082D7E775A487EE17F05660B54E8C39A45E67223777FE3E75A122CE3D0
+// LINT_TAG 9935358A239B5B4565021D6B13F3879FB30146066ABF680386B80D03F7714DC6
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class RepairOrderDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }

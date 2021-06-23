@@ -1,4 +1,4 @@
-// LINT_TAG C0CEFEBB65E6A31010C287609EB521227660C45CAA66AD52B77183657471BB2F
+// LINT_TAG BDFB28BE62BBC6AEFB7D4F51EA584FA7679AF5C89BD865262FC1D4D28BFADBDA
 'use strict';
 import $log from 'hlog';
 import ProjectController from '../project.controller';
@@ -98,16 +98,11 @@ class ProjectListController extends ProjectController {
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.currentProjectGridResults = self.domain.mapSource.store()._array.slice();
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.currentProjectGridResults = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentProjectGridResults = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.domain.gridSettings = e.component.state();
@@ -118,8 +113,6 @@ class ProjectListController extends ProjectController {
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.currentProjectGridResults.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
             }
         };
         gridConfig.onRowClick = (e) => {

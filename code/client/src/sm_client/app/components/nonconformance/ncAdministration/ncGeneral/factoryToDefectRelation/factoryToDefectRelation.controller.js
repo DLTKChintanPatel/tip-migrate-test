@@ -1,4 +1,4 @@
-// LINT_TAG 612E3FFF2B889EF8D68F67190CFB88191673DDF89849B20CE0C3F3CA86008D6C
+// LINT_TAG 97D4E530ADCBD2C67B4461A1B42A43DAAB227172290974275BFDECBED2D030B2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -60,22 +60,22 @@ class FactoryToDefectRelationController extends ComponentController {
     //navigation
     prevRecord() {
         this.domain.selectedFactoryIndex--;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     nextRecord() {
         this.domain.selectedFactoryIndex++;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     firstRecord() {
         this.domain.selectedFactoryIndex = 0;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     lastRecord() {
-        this.domain.selectedFactoryIndex = this.domain.mapSourceGridData.length - 1;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.domain.selectedFactoryIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     setRecord(record) {
@@ -84,11 +84,11 @@ class FactoryToDefectRelationController extends ComponentController {
     }
 
     allowPrev () {
-        return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex > 0;
+        return this.domain.gridDataResults && !this.domain.recordEdited && this.domain.selectedFactoryIndex > 0;
     }
 
     allowNext () {
-        return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex < this.domain.mapSourceGridData.length - 1;
+        return this.domain.gridDataResults && !this.domain.recordEdited && this.domain.selectedFactoryIndex < this.domain.gridDataResults.length - 1;
     }
 }
 export default FactoryToDefectRelationController;

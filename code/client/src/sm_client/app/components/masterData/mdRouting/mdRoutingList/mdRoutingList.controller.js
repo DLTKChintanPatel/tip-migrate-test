@@ -1,4 +1,4 @@
-// LINT_TAG 6C13F35DAB50AD93B1156CB5C72B88B640E3F77658EC20BC5160AE9522F6F168
+// LINT_TAG D6729EAA946E086775C62A60E75B02B6B0267179E45CBFC367830C9FDE6F454B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -55,7 +55,7 @@ class mdRoutingListController extends mdRoutingController {
             "store":    this.domain.routingList.slice(),
             "paginate": false
         });
-        this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
         this.sortOptions = null;
         this.filter = null;
     }
@@ -83,9 +83,9 @@ class mdRoutingListController extends mdRoutingController {
                     e.component.state(self.domain.gridSettings);
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.selectedRouting == null) {
-                        self.domain.selectedRouting = self.domain.mapSourceGridData[0];
+                        self.domain.selectedRouting = self.domain.gridDataResults[0];
                     }
-                    self.domain.selectedRoutingIndex = self.domain.mapSourceGridData.indexOf(self.domain.selectedRouting);
+                    self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(self.domain.selectedRouting);
                     if (self.domain.selectedRoutingIndex >= 0) {
                         self.updateGridRow();
                     }
@@ -98,16 +98,11 @@ class mdRoutingListController extends mdRoutingController {
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.mapSourceGridData = self.domain.mapSource.store()._array.slice();
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.mapSourceGridData = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.gridDataResults = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.domain.gridSettings = e.component.state();
@@ -120,11 +115,9 @@ class mdRoutingListController extends mdRoutingController {
             superOnRowScroll(e);
             if (e.selectedRowsData.length > 0) {
                 self.domain.selectedRouting = e.selectedRowsData[0];
-                self.domain.selectedRoutingIndex = self.domain.mapSourceGridData.indexOf(e.selectedRowsData[0]);
+                self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
                 self.domain.isRouteReadOnly = self.domain.selectedRouting.planNumber > 0;
                 self.getRouteCodeDataIfNotDoubleClicked();
-            } else {
-                self.clearGridSelection();
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -135,7 +128,7 @@ class mdRoutingListController extends mdRoutingController {
                     self.getRouteCodeData(self.domain.selectedRouting, true);
                 } else {
                     self.domain.selectedRouting = e.data;
-                    self.domain.selectedRoutingIndex = self.domain.mapSourceGridData.indexOf(e.data);
+                    self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(e.data);
                     self.getRouteCodeDataIfNotDoubleClicked();
                 }
             }
@@ -166,11 +159,11 @@ class mdRoutingListController extends mdRoutingController {
     }
 
     setRecordAfterSortOrFilterChanged() {
-        this.domain.selectedRoutingIndex = this.domain.mapSourceGridData.indexOf(this.domain.selectedRouting);
+        this.domain.selectedRoutingIndex = this.domain.gridDataResults.indexOf(this.domain.selectedRouting);
         if (this.domain.selectedRoutingIndex == -1) {
-            if (this.domain.mapSourceGridData.length > 0) {
+            if (this.domain.gridDataResults.length > 0) {
                 this.domain.selectedRoutingIndex = 0;
-                this.domain.selectedRouting = this.domain.mapSourceGridData[0];
+                this.domain.selectedRouting = this.domain.gridDataResults[0];
             } else {
                 this.clearGridSelection();
             }

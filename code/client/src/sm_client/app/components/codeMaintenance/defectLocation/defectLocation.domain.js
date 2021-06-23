@@ -1,4 +1,4 @@
-// LINT_TAG 2E2D6B7E2E0134A65C68D9E4D0CAAF485055DE24C355DFB0AA80833A3B850FC4
+// LINT_TAG E912F63243EC597606A49238D401238618A97BB0BE4270AE68AC04C46E02BFBB
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class DefectLocationDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }

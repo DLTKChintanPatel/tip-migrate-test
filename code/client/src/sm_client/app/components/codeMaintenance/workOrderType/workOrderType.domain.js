@@ -1,4 +1,4 @@
-// LINT_TAG BFC126CE4174472DE7B17B7B4EE10D9B5D2B68A1549AED3B38A9530ECD6A5919
+// LINT_TAG E76CC811744DBE9E400E71D1DA0764B8D0587EFAA0D47D33D741044C867F5FD4
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class WorkOrderTypeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }

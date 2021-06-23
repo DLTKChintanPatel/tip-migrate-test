@@ -1,4 +1,4 @@
-// LINT_TAG 26EF1D0781F136032DDBEBF518306B8E47AB1117650B8C66C28D29534F763A7D
+// LINT_TAG 23BD9310556A0C4B3A3DC85277582557A1D9B9A06AC1B8C04D24E76A79755D5B
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class ProgramCodeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }

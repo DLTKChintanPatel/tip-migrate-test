@@ -1,4 +1,4 @@
-// LINT_TAG E596ED6099B4F9382133041236A256047BC4FC06DB316281B621E9D421D0D357
+// LINT_TAG 8474C01591D56F5E18F5ACB50DD7E45D305ED33D8EF8EB5F0819EA844D577F7F
 'use strict';
 import $log from 'hlog';
 import WorkCenterController from '../workCenter.controller';
@@ -45,7 +45,7 @@ class WorkCenterListController extends WorkCenterController {
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
-        this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
         this.sortOptions = null;
         this.filter = null;
     }
@@ -80,9 +80,9 @@ class WorkCenterListController extends WorkCenterController {
                     e.component.state(self.domain.gridSettings);
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
-                        self.domain.currentSelectedRecord = self.domain.mapSourceGridData[0];
+                        self.domain.currentSelectedRecord = self.domain.gridDataResults[0];
                     }
-                    self.domain.currentRecordIndex = self.domain.mapSourceGridData.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(self.domain.currentSelectedRecord);
                     if (self.domain.currentRecordIndex >= 0) {
                         self.updateGridRow();
                     }
@@ -95,16 +95,11 @@ class WorkCenterListController extends WorkCenterController {
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.mapSourceGridData = self.domain.mapSource.store()._array.slice();
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.mapSourceGridData = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.gridDataResults = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.domain.gridSettings = e.component.state();
@@ -114,9 +109,7 @@ class WorkCenterListController extends WorkCenterController {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
-                self.domain.currentRecordIndex = self.domain.mapSourceGridData.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
+                self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -126,7 +119,7 @@ class WorkCenterListController extends WorkCenterController {
                     self.navToFormViewTab();
                 } else {
                     self.domain.currentSelectedRecord = e.data;
-                    self.domain.currentRecordIndex = self.domain.mapSourceGridData.indexOf(e.data);
+                    self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.data);
                 }
             }
         };
@@ -148,11 +141,11 @@ class WorkCenterListController extends WorkCenterController {
     }
 
     setRecordAfterSortOrFilterChanged() {
-        this.domain.currentRecordIndex = this.domain.mapSourceGridData.indexOf(this.domain.currentSelectedRecord);
+        this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(this.domain.currentSelectedRecord);
         if (this.domain.currentRecordIndex == -1) {
-            if (this.domain.mapSourceGridData.length > 0) {
+            if (this.domain.gridDataResults.length > 0) {
                 this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = this.domain.mapSourceGridData[0];
+                this.domain.currentSelectedRecord = this.domain.gridDataResults[0];
             } else {
                 this.clearGridSelection();
             }

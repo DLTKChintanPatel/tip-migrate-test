@@ -1,4 +1,4 @@
-// LINT_TAG 843AF248EF0D56F5CCE21453999A185BA92EF106CE1E4B996D68122B69F6818D
+// LINT_TAG 8E54B186B441505330135A4D3CFFC381CEB27905E8F302461932E256ABB54FCC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -73,14 +73,14 @@ class ComplaintCodeController extends CodeMaintenanceController {
                     let complaintRecord = data.data.complaintRecord;
                     if (this.domain.newRecord) {
                         this.domain.originalGridData.push(complaintRecord);
-                        this.domain.mapSourceGridData.push(complaintRecord);
-                        this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
+                        this.domain.gridDataResults.push(complaintRecord);
+                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
                     } else {
                         let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         if (index != -1) {
                             this.domain.originalGridData.splice(index, 1, complaintRecord);
                         }
-                        this.domain.mapSourceGridData[this.domain.currentRecordIndex] = complaintRecord;
+                        this.domain.gridDataResults[this.domain.currentRecordIndex] = complaintRecord;
                     }
                     this.domain.currentSelectedRecord = complaintRecord;
                     this.domain.saveCancel();
@@ -167,12 +167,12 @@ class ComplaintCodeController extends CodeMaintenanceController {
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
-        if (this.domain.mapSourceGridData.length > 0) {
-            this.domain.mapSourceGridData.splice(this.domain.currentRecordIndex, 1);
+        if (this.domain.gridDataResults.length > 0) {
+            this.domain.gridDataResults.splice(this.domain.currentRecordIndex, 1);
             if (this.domain.currentRecordIndex > 0) {
                 this.domain.currentRecordIndex--;
             }
-            this.domain.currentSelectedRecord = this.domain.mapSourceGridData[this.domain.currentRecordIndex];
+            this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
             this.domain.saveCancel();
             this.segmentScope.$broadcast('DELETE_DATA');
         }
@@ -185,22 +185,22 @@ class ComplaintCodeController extends CodeMaintenanceController {
 
     prevRecord() {
         this.domain.currentRecordIndex--;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
         this.domain.currentRecordIndex++;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
         this.domain.currentRecordIndex = 0;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
+        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     setRecord(record) {
@@ -209,11 +209,11 @@ class ComplaintCodeController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return this.domain.mapSourceGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+        return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
     }
 
     allowNext () {
-        return this.domain.mapSourceGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.mapSourceGridData.length - 1;
+        return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
     navToListTab() {

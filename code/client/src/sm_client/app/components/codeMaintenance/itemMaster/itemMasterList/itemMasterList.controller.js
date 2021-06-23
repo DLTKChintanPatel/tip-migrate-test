@@ -1,4 +1,4 @@
-// LINT_TAG FF0C9D79DC9325A0CACBA5F9C4E4BC18B37A79B77F883E15BB353588AF07ED77
+// LINT_TAG 3698215B5A4387C71421C17D1B4D84C8336148A3FB3D29BFA138939C3E697B53
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -167,16 +167,11 @@ class ItemMasterListController extends ItemMasterController {
                     self.sortOptions = newSortOptions;
                     self.itemmasterdomain.mapSource.filter(self.filter ? self.filter : null);
                     self.itemmasterdomain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.itemmasterdomain.itemMasterList = self.itemmasterdomain.mapSource.store()._array.slice();
-                    if (self.filter || self.sortOptions) {
-                        self.itemmasterdomain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.itemmasterdomain.itemMasterList = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.itemmasterdomain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.itemmasterdomain.itemMasterList = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.itemmasterdomain.gridSettings = e.component.state();
@@ -187,8 +182,6 @@ class ItemMasterListController extends ItemMasterController {
             if (e.selectedRowsData.length > 0) {
                 self.itemmasterdomain.selectedListRow = e.selectedRowsData[0];
                 self.itemmasterdomain.currentItemMasterRecordIndex = self.itemmasterdomain.itemMasterList.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
             }
         };
         gridConfig.onRowClick = ( e ) => {

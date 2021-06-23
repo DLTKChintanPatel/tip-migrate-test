@@ -1,4 +1,4 @@
-// LINT_TAG 1779D9AEDD78BB16680FD1EF38224C2F26ADFA0B61A2CA9EB871EDF037715D81
+// LINT_TAG B8C5AEFE3E395F0B4D24071F15711C800258EB02F1779F0CE9D5906E4A88FD89
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -60,22 +60,22 @@ class FactoryToOperationRelationController extends ComponentController {
     //navigation
     prevRecord() {
         this.domain.selectedFactoryIndex--;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     nextRecord() {
         this.domain.selectedFactoryIndex++;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     firstRecord() {
         this.domain.selectedFactoryIndex = 0;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     lastRecord() {
-        this.domain.selectedFactoryIndex = this.domain.mapSourceGridData.length - 1;
-        this.setRecord(this.domain.mapSourceGridData[this.domain.selectedFactoryIndex]);
+        this.domain.selectedFactoryIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     setRecord(record) {
@@ -84,11 +84,11 @@ class FactoryToOperationRelationController extends ComponentController {
     }
 
     allowPrev () {
-        return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex > 0;
+        return this.domain.gridDataResults && !this.domain.recordEdited && this.domain.selectedFactoryIndex > 0;
     }
 
     allowNext () {
-        return this.domain.mapSourceGridData && !this.domain.recordEdited && this.domain.selectedFactoryIndex < this.domain.mapSourceGridData.length - 1;
+        return this.domain.gridDataResults && !this.domain.recordEdited && this.domain.selectedFactoryIndex < this.domain.gridDataResults.length - 1;
     }
 }
 export default FactoryToOperationRelationController;

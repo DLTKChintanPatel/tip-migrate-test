@@ -1,4 +1,4 @@
-// LINT_TAG BA08C6F7176C8B3F50D09EC90827EEE222EC3C4C96C038FE1A47B2D17C1F729E
+// LINT_TAG 82DDC1E717711FF00323BDE0D48308CBE17EFFD2C663E9DA9806E2F635D322BE
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class WorkCenterDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }

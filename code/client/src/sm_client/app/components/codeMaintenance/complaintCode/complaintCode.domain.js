@@ -1,4 +1,4 @@
-// LINT_TAG 5E4F2660A93B5212BDB62D1ACEB8F0F673038B7F9E479272048A77F6DFB48E8
+// LINT_TAG 88992FBB115FFA345C026BE887EFEBFD0C41BD17D3BB33BDA79DBDF9FC4DC408
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class complaintCodeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }

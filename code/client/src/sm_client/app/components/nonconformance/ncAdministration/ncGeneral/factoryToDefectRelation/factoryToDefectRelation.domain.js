@@ -1,4 +1,4 @@
-// LINT_TAG 852D510E701500BC61DBCC2A2CF0EE18EE3BD0DD0B00731A9A796CBE5E890E84
+// LINT_TAG 9064560C2B978B537B2663383900413B75B8159B2DFAA84DCF67485189F22304
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -9,7 +9,7 @@ class factoryToDefectRelationDomain {
         AP.set( this, {} );
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.selectedFactoryIndex = -1;
         this.selectedFactory = null;
         this.recordEdited = false;

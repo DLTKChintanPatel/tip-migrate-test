@@ -1,4 +1,4 @@
-// LINT_TAG E36D07AC4B8EFB0AB2F9C6361A81FBD8353D98F2F148067FA6A88896C8D17FA
+// LINT_TAG 43A33D399E68FA599F0170315BE604EBFD9681968CEF70759A10B22DCBAB122F
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -51,7 +51,7 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
-        this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
     }
 
     updateGridRow() {
@@ -85,9 +85,9 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
                     e.component.state(self.domain.gridSettings);
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.selectedFactory == null) {
-                        self.domain.selectedFactory = self.domain.mapSourceGridData[0];
+                        self.domain.selectedFactory = self.domain.gridDataResults[0];
                     }
-                    self.domain.selectedFactoryIndex = self.domain.mapSourceGridData.indexOf(self.domain.selectedFactory);
+                    self.domain.selectedFactoryIndex = self.domain.gridDataResults.indexOf(self.domain.selectedFactory);
                     if (self.domain.selectedFactoryIndex >= 0) {
                         self.updateGridRow();
                         self.getFactoryData(self.domain.selectedFactory, false);
@@ -101,16 +101,11 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.mapSourceGridData = self.domain.mapSource.store()._array.slice();
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.mapSourceGridData = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.gridDataResults = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.domain.gridSettings = e.component.state();
@@ -120,9 +115,7 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.selectedFactory = e.selectedRowsData[0];
-                self.domain.selectedFactoryIndex = self.domain.mapSourceGridData.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
+                self.domain.selectedFactoryIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -132,7 +125,7 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
                     self.getFactoryData(self.domain.selectedFactory, true);
                 } else {
                     self.domain.selectedFactory = e.data;
-                    self.domain.selectedFactoryIndex = self.domain.mapSourceGridData.indexOf(e.data);
+                    self.domain.selectedFactoryIndex = self.domain.gridDataResults.indexOf(e.data);
                 }
             }
         };
@@ -154,11 +147,11 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
     }
 
     setRecordAfterSortOrFilterChanged() {
-        this.domain.selectedFactoryIndex = this.domain.mapSourceGridData.indexOf(this.domain.selectedFactory);
+        this.domain.selectedFactoryIndex = this.domain.gridDataResults.indexOf(this.domain.selectedFactory);
         if (this.domain.selectedFactoryIndex == -1) {
-            if (this.domain.mapSourceGridData.length > 0) {
+            if (this.domain.gridDataResults.length > 0) {
                 this.domain.selectedFactoryIndex = 0;
-                this.domain.selectedFactory = this.domain.mapSourceGridData[0];
+                this.domain.selectedFactory = this.domain.gridDataResults[0];
             } else {
                 this.clearGridSelection();
             }

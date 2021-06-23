@@ -1,4 +1,4 @@
-// LINT_TAG 89462A5FD4E63B34EC1F4EA3131E072514E40D2104623E50192B9D13A6D784E7
+// LINT_TAG 798741A27322363A6CEF9F797E3A21670536D4E318C5B0CE45AB7126495319D9
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -105,18 +105,11 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-
-                    self.domain.projectListGridData = self.domain.mapSource.store()._array.slice();
-
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.projectListGridData = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.projectListGridData = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.domain.gridSettings = e.component.state();
@@ -127,8 +120,6 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
             if (e.selectedRowsData.length > 0) {
                 self.domain.selectedProject = e.selectedRowsData[0];
                 self.domain.selectedProjectIndex = self.domain.projectListGridData.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
             }
         };
         gridConfig.onRowClick = (e) => {

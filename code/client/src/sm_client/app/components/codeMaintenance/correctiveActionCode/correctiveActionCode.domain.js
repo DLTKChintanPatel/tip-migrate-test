@@ -1,4 +1,4 @@
-// LINT_TAG 26E2371E0136FF11DD881B809B38976422F75D57ABE29BF7DED9E6400FB5B597
+// LINT_TAG C49292027E03E4ADFD1BD57609141E1B284F07B265D4D1C104816ACC73F4016B
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class CorrectiveActionCodeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }

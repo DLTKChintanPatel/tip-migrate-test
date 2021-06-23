@@ -1,4 +1,4 @@
-// LINT_TAG 4A5AF192DAD31F69FB08E5DBE75BE46F2CDAF00D604E031983ADB887FF324AAD
+// LINT_TAG E648E2BB1987A8971445C35085589C1456E74628739D29D98CB531584462ABFA
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -51,7 +51,7 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
-        this.domain.mapSourceGridData = this.domain.mapSource.store()._array.slice();
+        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
     }
 
     updateGridRow() {
@@ -85,9 +85,9 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
                     e.component.state(self.domain.gridSettings);
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.selectedFactory == null) {
-                        self.domain.selectedFactory = self.domain.mapSourceGridData[0];
+                        self.domain.selectedFactory = self.domain.gridDataResults[0];
                     }
-                    self.domain.selectedFactoryIndex = self.domain.mapSourceGridData.indexOf(self.domain.selectedFactory);
+                    self.domain.selectedFactoryIndex = self.domain.gridDataResults.indexOf(self.domain.selectedFactory);
                     if (self.domain.selectedFactoryIndex >= 0) {
                         self.updateGridRow();
                         self.getFactoryData(self.domain.selectedFactory, false);
@@ -101,16 +101,11 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.mapSourceGridData = self.domain.mapSource.store()._array.slice();
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.mapSourceGridData = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.gridDataResults = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.domain.gridSettings = e.component.state();
@@ -120,9 +115,7 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.selectedFactory = e.selectedRowsData[0];
-                self.domain.selectedFactoryIndex = self.domain.mapSourceGridData.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
+                self.domain.selectedFactoryIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -132,7 +125,7 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
                     self.getFactoryData(self.domain.selectedFactory, true);
                 } else {
                     self.domain.selectedFactory = e.data;
-                    self.domain.selectedFactoryIndex = self.domain.mapSourceGridData.indexOf(e.data);
+                    self.domain.selectedFactoryIndex = self.domain.gridDataResults.indexOf(e.data);
                 }
             }
         };
@@ -154,11 +147,11 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
     }
 
     setRecordAfterSortOrFilterChanged() {
-        this.domain.selectedFactoryIndex = this.domain.mapSourceGridData.indexOf(this.domain.selectedFactory);
+        this.domain.selectedFactoryIndex = this.domain.gridDataResults.indexOf(this.domain.selectedFactory);
         if (this.domain.selectedFactoryIndex == -1) {
-            if (this.domain.mapSourceGridData.length > 0) {
+            if (this.domain.gridDataResults.length > 0) {
                 this.domain.selectedFactoryIndex = 0;
-                this.domain.selectedFactory = this.domain.mapSourceGridData[0];
+                this.domain.selectedFactory = this.domain.gridDataResults[0];
             } else {
                 this.clearGridSelection();
             }

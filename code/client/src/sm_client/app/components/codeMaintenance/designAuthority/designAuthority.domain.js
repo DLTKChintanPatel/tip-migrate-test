@@ -1,4 +1,4 @@
-// LINT_TAG 3D4446A8D8EA89FC22BD2BAB08834C6289A25AB92753B6347814A5A0DCE7FE99
+// LINT_TAG CFD4531C8745075B7D2BE58305CA936336E028114BBD736790B46DE50D6C5036
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class DesignAuthorityDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.gridSettings = {};
-        this.mapSourceGridData = [];
+        this.gridDataResults = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }

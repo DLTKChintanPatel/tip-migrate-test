@@ -1,4 +1,4 @@
-// LINT_TAG 7C3032EE3B5856A3D76766615C204A3430491D52BE8C694F6E48B4291B8A62A5
+// LINT_TAG A995A948E3C79E81B24E238230A3919A63348362ED88450BE85F9D2F1E5334CE
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -105,18 +105,11 @@ class processToDefectRelationListController extends processToDefectRelationContr
                     self.sortOptions = newSortOptions;
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-
-                    self.domain.processListGridData = self.domain.mapSource.store()._array.slice();
-
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.processListGridData = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.processListGridData = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
             self.domain.gridSettings = e.component.state();
@@ -127,8 +120,6 @@ class processToDefectRelationListController extends processToDefectRelationContr
             if (e.selectedRowsData.length > 0) {
                 self.domain.selectedProcess = e.selectedRowsData[0];
                 self.domain.selectedProcessIndex = self.domain.processListGridData.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
             }
         };
         gridConfig.onRowClick = (e) => {
