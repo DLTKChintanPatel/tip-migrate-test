@@ -1,4 +1,4 @@
-// LINT_TAG F040AB4DA418AA4F9346E2DE3E91DE20E20D6EFE991B34DA9D48CF872053F04C
+// LINT_TAG 5E05C30DB29C975DDBBA606CA9D0DC286BDF08877766A5646FAE1E1C5F15286A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -266,7 +266,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgPersonnel populatePersonnelFromJSON(JsonNode personnelObject, AgentInfoDTO agentInfo) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
         populateDefaultValuesForPersonnel(personnel, agentInfo);
-        personnel.setTmAcRecord("B");
         personnel.setPersonnelId(personnelObject.get("Pernr").asText());
         personnel.setWorkCenter(personnelObject.get("Workcenter").asText());
         personnel.setFirstname(personnelObject.get("Vorna").asText());
@@ -274,6 +273,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         personnel.setLastname(personnelObject.get("Nachn").asText());
         personnel.setPhone(personnelObject.get("Telnr").asText());
         personnel.setEmail(personnelObject.get("UsridLong").asText());
+        personnel.setLoginidAlias(personnelObject.get("Usrid").asText());
+        personnel.setTmAcRecord(isNullorEmpty(personnel.getLoginidAlias()) ? "T" : "B");
         personnel.setHostLastModifiedDate(parseDateFromJSON(personnelObject.get("Aedtm").asText()));
         return personnel;
     }
@@ -523,6 +524,10 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                                 "Personnel record: " + stgPersonnel.getPersonnelId());
 
                         response = stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logId, agentInfo, logDTO.getLogs());
+                        if("B".equals(stgPersonnel.getTmAcRecord())) {
+                            stgPersonnel.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                            stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, false, logId, agentInfo, logDTO.getLogs());
+                        }
 
                         response = processSubAgentPersonnelBum(personnelObject, logDTO);
 
@@ -1060,7 +1065,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             }
             if(isNullorEmpty(sapOptions.receiverAllowableMovementTypes)) {
                 agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Receiver agent Error: 'Movement Typpe' is empty");
+                        "Receiver agent Error: 'Movement Type' is empty");
                 return false;
             }
             String [] plantCodes = sapOptions.receiverAllowablePlants.split(";");
