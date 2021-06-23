@@ -56,7 +56,9 @@ import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 //import com.tiptech.tipqaservices.dto.RskTypeHistListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypesForReportResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
@@ -134,6 +136,22 @@ public class RskTypeService {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<RskType> rskTypeList = rskTypeDAO.getRskTypeList(businessUnitList);
         response.setRskTypeList(rskTypeList);
+        return response;
+    }
+
+    public RskTypeResponseDTO getRskTypesToCreate(BaseRequestDTO request) {
+        RskTypeResponseDTO response = new RskTypeResponseDTO();
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        List<String> rskTypesCreate = securityDAO.getUserRSKTypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        //Update the allow deny map in userInfo
+        allowDenyMap.put("RSKTypesCreate", rskTypesCreate);
+
+        List<RskType> rskTypes = rskTypeDAO.getRskTypeList(rskTypesCreate, request.getBusinessUnit());
+        response.setRskTypeList(rskTypes);
         return response;
     }
 
@@ -277,13 +295,13 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public RskTypeApprGroupRelListResponseDTO getRskTypeApprGroupRelList(RskTypeRequestDTO request) {
-//        RskTypeApprGroupRelListResponseDTO response = new RskTypeApprGroupRelListResponseDTO();
-//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<RskTypeApprGroupRelDTO> rskTypeApprGroupRelList = rskTypeDAO.getRskTypeApprGroupRelList(request.getType(), businessUnitList);
-//        response.setRskTypeApprGroupRelList(rskTypeApprGroupRelList);
-//        return response;
-//    }
+    public RskTypeApprGroupRelListResponseDTO getRskTypeApprGroupRelList(RskTypeRequestDTO request) {
+        RskTypeApprGroupRelListResponseDTO response = new RskTypeApprGroupRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RskTypeApprGroupRelDTO> rskTypeApprGroupRelList = rskTypeDAO.getRskTypeApprGroupRelList(request.getType(), businessUnitList);
+        response.setRskTypeApprGroupRelList(rskTypeApprGroupRelList);
+        return response;
+    }
 //
 //    public RskTypeApprGroupRelUpdateSaveResponseDTO updateSaveCaApprGroupRelRecord(RskTypeApprGroupRelUpdateSaveRequestDTO request) {
 //        RskTypeApprGroupRelUpdateSaveResponseDTO response = new RskTypeApprGroupRelUpdateSaveResponseDTO();

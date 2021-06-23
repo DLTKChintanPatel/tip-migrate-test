@@ -1,4 +1,4 @@
-// LINT_TAG 394604E3399FDC1B2D275673515196377F4AB8C755DA0F845662D37D768B0F97
+// LINT_TAG F7029449F9D2F9EF59FF2462ACDE71466A9F18535A409228BA9DF57FACCBB2F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
+import com.tiptech.tipqadatamodel.domain.RskCustomData;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
@@ -137,6 +138,9 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RskCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.RskCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.RskCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
@@ -946,8 +950,8 @@ public class CustomDataCaptureService {
                     null,
                     null,
                     null,
-                    false,
                     null,
+                    false,
                     null);
             
             if(!customElements.isEmpty()) {
@@ -1002,7 +1006,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getDataCaptureLevel(), false, null);
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(),customElementCreateReq.getAppliesToRSK(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getDataCaptureLevel(), false, null);
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -1442,13 +1446,14 @@ public class CustomDataCaptureService {
         uiElement.setAppliesToGT(request.getAppliesToGT());
         uiElement.setAppliesToSR(request.getAppliesToSR());
         uiElement.setAppliesToAPQ(request.getAppliesToAPQ() != null ? request.getAppliesToAPQ() : "F");
+        uiElement.setAppliesToRSK(request.getAppliesToRSK() != null ? request.getAppliesToRSK() : "F");
         uiElement.setAppliesToFME(request.getAppliesToFME() != null ? request.getAppliesToFME() : "F");
         uiElement.setDataCaptureLevel(request.getDataCaptureLevel());
         uiElement.setMachineCapable(request.getMachineCapable());
         uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
         uiElement.setMachineDataRetrievalMethod(request.getMachineDataRetrievalMethod());
         uiElement.setMachineDataTestName(request.getMachineDataTestName());
-        uiElement.setToleranceValidation(request.getToleranceValidation());
+        uiElement.setToleranceValidation(request.getToleranceValidation() != null ? request.getToleranceValidation() : "N");
     }
     
     private boolean processFormatCriteria(QueryCriteria crit, List<SnCustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
@@ -2272,7 +2277,7 @@ public class CustomDataCaptureService {
                 session, request.getLabel(), request.getElementType(), request.getBusinessUnit(),
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
-                request.getAppliesToSR(), request.getAppliesToAPQ(), request.getAppliesToFME(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
+                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();
@@ -2758,6 +2763,17 @@ public class CustomDataCaptureService {
         return response;
     }
 
+    public RskCustomDataGetResponseDTO getRskCustomElementsData(RskCustomDataGetRequestDTO request) throws SQLException{
+        RskCustomDataGetResponseDTO response = new RskCustomDataGetResponseDTO();
+        if(request.getElementIdList() != null && !request.getElementIdList().isEmpty() && !StringHelper.isNullorEmpty(request.getScreenName())) {
+            List<Long> elementIdList = request.getElementIdList();
+            List<RskCustomData> savedData = customElementDao.getRskCustomElementsData(request.getRsksn(),
+                    request.getScreenName(), elementIdList, request.getBusinessUnit());
+            response.setCustomElementsData(savedData);
+        }
+        return response;
+    }
+
     public FmeCustomDataGetResponseDTO getFmeCustomElementsData(FmeCustomDataGetRequestDTO request) throws SQLException{
         FmeCustomDataGetResponseDTO response = new FmeCustomDataGetResponseDTO();
         if(request.getElementIdList() != null && !request.getElementIdList().isEmpty() && !StringHelper.isNullorEmpty(request.getScreenName())) {
@@ -2806,6 +2822,62 @@ public class CustomDataCaptureService {
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
                 long mtsn = memoService.saveMemo("APQ", businessUnit, elementData.getMemoText(), 0L);
+                customData.setTextMtsn(mtsn);
+            }
+            customData.setTextValue(elementData.getTextValue());
+            customData.setNumberValue(elementData.getNumberValue());
+            customData.setDateValue(elementData.getDateValue());
+            customData.setAttachmentGrp(elementData.getAttachmentGrp());
+            customData.setStartTime(elementData.getStartTime());
+            customData.setEndTime(elementData.getEndTime());
+            customData.setElapsedTime(elementData.getElapsedTime());
+            //End-----------actual data attributes
+
+            customData.setWhoModified(whoModified);
+            customData.setDateModified(dateUtils.getCurrentDBDate());
+            success = customElementDao.saveOrUpdateCustomData(customData);
+        }
+        return success;
+    }
+
+
+    public CustomElementSaveResponseDTO saveRskCustomData(RskCustomDataSaveRequestDTO req) throws SQLException, Exception{
+        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        boolean success = true;
+        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && !StringHelper.isNullorEmpty(req.getScreenName())) {
+            success = this.saveRskCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getRsksn(),
+                    req.getScreenName(), req.getBusinessUnit());
+        }
+        response.setSuccess(success);
+        return response;
+    }
+
+    public boolean saveRskCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long rsksn,
+                                            String screenName, String businessUnit) throws Exception {
+        boolean success = true;
+        for(CustomElementDataDTO elementData : elementDataList) {
+            RskCustomData customDataOld = customElementDao.getAlreadyRskSavedDataForElement(elementData.getElementId(), rsksn,
+                    screenName, businessUnit);
+            RskCustomData customData = new RskCustomData();
+            if(customDataOld != null) {
+                if(!isCustomDataModified(customDataOld, elementData)) {
+                    //skip the iteration without saving data if data is not being modified
+                    continue;
+                }
+                BeanUtils.copyProperties(customDataOld, customData);
+                customData.setRskCustomDataPk(0);
+                customData.setRevision(customData.getRevision() + 1);
+            } else {
+                customData.setRevision(1);
+                customData.setElementId(elementData.getElementId());
+                customData.setGUiElementsFk(elementData.getGUiElementsFk());
+                customData.setScreenName(screenName);
+                customData.setBusinessUnit(businessUnit);
+                customData.setRsksn(rsksn);
+            }
+            //Starts--------actual data attributes
+            if(elementData.isIsMemoTextChanged()) {
+                long mtsn = memoService.saveMemo("RSK", businessUnit, elementData.getMemoText(), 0L);
                 customData.setTextMtsn(mtsn);
             }
             customData.setTextValue(elementData.getTextValue());
