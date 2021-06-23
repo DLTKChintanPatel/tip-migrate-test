@@ -1,4 +1,4 @@
-// LINT_TAG 7AE62C67D549D91DAAA55AC72261B830F6F9BCD916230F148B839FBA77B2B5C8
+// LINT_TAG 68C69447822A46661E56310A8172CE4B9E215AC28215862B45CFE3D787CFFCE9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -76,16 +76,16 @@ class TraceElementStatusListController extends TraceElementStatusController {
 
     loadListData() {
         this.traceElementStatusList = this.domain.traceElementStatusGridData ? this.domain.traceElementStatusGridData : [];
-        let self_ = this;
+        let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self.domain.traceElementStatusGridData.slice(),
             "paginate": false
         } );
         this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
-            this.firstLoad = true;
+        this.firstLoad = true;
         this.sortOptions = null;
         this.filter = null;
-        }
+    }
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -141,22 +141,22 @@ class TraceElementStatusListController extends TraceElementStatusController {
                 if (isFilterOrSortChanged) {
                     self.filter = newFilter;
                     self.sortOptions = newSortOptions;
-                        self.mapSource.filter(self.filter ? self.filter : null);
-                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
                     self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
 
                     if (self.filter || self.sortOptions) {
                         self.mapSource.load().done((items) => {
-                                    $log.info('My filtered datasource', items);
+                            $log.info('My filtered datasource', items);
                             self.domain.setCurrentGridResults(items);
                             self.setRecordAfterSortOrFilterChanged();
-                                });
+                        });
                     } else {
                         self.setRecordAfterSortOrFilterChanged();
-                        }
                     }
                 }
+            }
             self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
@@ -194,7 +194,7 @@ class TraceElementStatusListController extends TraceElementStatusController {
         let dataGrid = getGridInstance( this.traceElementStatusListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
             this.timeout(()=> {
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentTraceElementStatusRecordIndex );
+                this.scrollToSelectedListRow( dataGrid, this.domain.currentTraceElementStatusRecordIndex );
             }, 100);
         });
     }

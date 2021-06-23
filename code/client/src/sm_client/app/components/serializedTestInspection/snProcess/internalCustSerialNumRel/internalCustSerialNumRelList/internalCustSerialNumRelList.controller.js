@@ -1,4 +1,4 @@
-// LINT_TAG F578456D7987ED5F5A41425096CFCB730E832BD7AFE5384ABF025A6279EABDE4
+// LINT_TAG 50E58692A3A665FA2E9029C9A98392FD827BBF3948F1CFF1BA51711EFD6921A3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,10 +75,10 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
             "paginate": false
         } );
         self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
-            this.firstLoad = true;
+        this.firstLoad = true;
         this.sortOptions = null;
         this.filter = null;
-        }
+    }
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -115,11 +115,11 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
                     if (!lodash.isEqual(self.domain.gridSettings, {})) {
                         self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
-                                    }
+                    }
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.selectedListRow == null) {
                         self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
-                        }
+                    }
                     self.domain.currentInternalCustSerialNumRelRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
                     if (self.domain.currentInternalCustSerialNumRelRecordIndex >= 0) {
                         self.changeSelectedRow();
@@ -147,8 +147,8 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
                         });
                     } else {
                         self.setRecordAfterSortOrFilterChanged();
+                    }
                 }
-            }
             }
             self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
@@ -187,7 +187,7 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
         let dataGrid = getGridInstance( this.internalCustSerialNumRelListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
             this.timeout(()=> {
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentInternalCustSerialNumRelRecordIndex );
+                this.scrollToSelectedListRow( dataGrid, this.domain.currentInternalCustSerialNumRelRecordIndex );
             }, 300);
         });
     }

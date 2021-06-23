@@ -1,4 +1,4 @@
-// LINT_TAG 9A847DC84458E0E9C38FDD314C93913C6416DE1D5671279D12B85DCC18F5D009
+// LINT_TAG 3A94FAB4C7F4EF4A7EAD8A54F9C11B7FF549029094ED5C96209A7597E0FD15C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -80,10 +80,10 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
             "paginate": false
         } );
         this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
-            this.firstLoad = true;
+        this.firstLoad = true;
         this.sortOptions = null;
         this.filter = null;
-        }
+    }
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -139,22 +139,22 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
                 if (isFilterOrSortChanged) {
                     self.filter = newFilter;
                     self.sortOptions = newSortOptions;
-                        self.mapSource.filter(self.filter ? self.filter : null);
-                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
                     self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
 
                     if (self.filter || self.sortOptions) {
                         self.mapSource.load().done((items) => {
-                                    $log.info('My filtered datasource', items);
+                            $log.info('My filtered datasource', items);
                             self.domain.setCurrentGridResults(items);
                             self.setRecordAfterSortOrFilterChanged();
-                                });
+                        });
                     } else {
                         self.setRecordAfterSortOrFilterChanged();
-                        }
                     }
                 }
+            }
             self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
@@ -192,7 +192,7 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         let dataGrid = getGridInstance( this.serialNumAssignmentsListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(() => {
             this.timeout(()=> {
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentSerialNumAssignmentsRecordIndex );
+                this.scrollToSelectedListRow( dataGrid, this.domain.currentSerialNumAssignmentsRecordIndex );
             }, 100);
         });
     }

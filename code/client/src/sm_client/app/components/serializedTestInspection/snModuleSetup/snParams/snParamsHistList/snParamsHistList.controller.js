@@ -1,4 +1,4 @@
-// LINT_TAG 67B6D6ADF3A9465AE8A456FBDCB13171B41D98A725AF623D6AA650F23167255
+// LINT_TAG B288459892B828902830DD0E358C5E3EB971822AAE7945740B9D7113475D3038
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -94,17 +94,16 @@ class SnParamsHistListController extends SnParamsController {
     }
 
     resetGridSettings() {
-        let self_ = this;
         let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self.domain.snParamsGridData.slice(),
             "paginate": false
         } );
         this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
-            this.firstLoad = true;
+        this.firstLoad = true;
         this.sortOptions = null;
         this.filter = null;
-        }
+    }
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -161,25 +160,25 @@ class SnParamsHistListController extends SnParamsController {
                 if (isFilterOrSortChanged) {
                     self.filter = newFilter;
                     self.sortOptions = newSortOptions;
-                        self.mapSource.filter(self.filter ? self.filter : null);
-                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
                     self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
 
                     if (self.filter || self.sortOptions) {
                         self.mapSource.load().done((items) => {
-                                    $log.info('My filtered datasource', items);
+                            $log.info('My filtered datasource', items);
                             self.domain.setCurrentGridResults(items);
                             self.setRecordAfterSortOrFilterChanged();
                             self.timeout(()=> {
                                 e.component.repaint();
                             }, 100);
-                                });
+                        });
                     } else {
                         self.setRecordAfterSortOrFilterChanged();
-                        }
                     }
                 }
+            }
             self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
@@ -207,7 +206,7 @@ class SnParamsHistListController extends SnParamsController {
         let dataGrid = getGridInstance( this.snParamsHistListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
             this.timeout(()=> {
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentSnParamsRecordIndex );
+                this.scrollToSelectedListRow( dataGrid, this.domain.currentSnParamsRecordIndex );
             }, 100);
         });
         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);

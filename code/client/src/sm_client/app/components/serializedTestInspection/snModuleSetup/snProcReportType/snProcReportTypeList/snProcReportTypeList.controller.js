@@ -1,4 +1,4 @@
-// LINT_TAG E414D53CF1A52F32785F5D110650407D51222EA94D1F5A12B62B064D16414B46
+// LINT_TAG 6FD8A2287EFCE6EE87187D502BFE91D7EE3CD60345095A3E8DC4874E534E6F93
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -98,17 +98,16 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
     }
 
     resetGridSettings() {
-        let self_ = this;
         let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self.domain.snProcReportTypeGridData.slice(),
             "paginate": false
         } );
         this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
-            this.firstLoad = true;
+        this.firstLoad = true;
         this.sortOptions = null;
         this.filter = null;
-        }
+    }
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -165,22 +164,22 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
                 if (isFilterOrSortChanged) {
                     self.filter = newFilter;
                     self.sortOptions = newSortOptions;
-                        self.mapSource.filter(self.filter ? self.filter : null);
-                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
                     self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
 
                     if (self.filter || self.sortOptions) {
                         self.mapSource.load().done((items) => {
-                                    $log.info('My filtered datasource', items);
+                            $log.info('My filtered datasource', items);
                             self.domain.setCurrentGridResults(items);
                             self.setRecordAfterSortOrFilterChanged();
-                                });
+                        });
                     } else {
                         self.setRecordAfterSortOrFilterChanged();
-                        }
                     }
                 }
+            }
             self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
@@ -218,7 +217,7 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         let dataGrid = getGridInstance( this.snProcReportTypeListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
             this.timeout(()=> {
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentSnProcReportTypeRecordIndex );
+                this.scrollToSelectedListRow( dataGrid, this.domain.currentSnProcReportTypeRecordIndex );
             }, 100);
         });
         // this.updateHeaderInfo(this.domain.selectedListRow);
