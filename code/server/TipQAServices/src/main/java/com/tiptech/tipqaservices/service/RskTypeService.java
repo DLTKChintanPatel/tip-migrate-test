@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypesForReportResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
@@ -294,13 +295,13 @@ public class RskTypeService {
 //        return response;
 //    }
 //
-//    public RskTypeApprGroupRelListResponseDTO getRskTypeApprGroupRelList(RskTypeRequestDTO request) {
-//        RskTypeApprGroupRelListResponseDTO response = new RskTypeApprGroupRelListResponseDTO();
-//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<RskTypeApprGroupRelDTO> rskTypeApprGroupRelList = rskTypeDAO.getRskTypeApprGroupRelList(request.getType(), businessUnitList);
-//        response.setRskTypeApprGroupRelList(rskTypeApprGroupRelList);
-//        return response;
-//    }
+    public RskTypeApprGroupRelListResponseDTO getRskTypeApprGroupRelList(RskTypeRequestDTO request) {
+        RskTypeApprGroupRelListResponseDTO response = new RskTypeApprGroupRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RskTypeApprGroupRelDTO> rskTypeApprGroupRelList = rskTypeDAO.getRskTypeApprGroupRelList(request.getType(), businessUnitList);
+        response.setRskTypeApprGroupRelList(rskTypeApprGroupRelList);
+        return response;
+    }
 //
 //    public RskTypeApprGroupRelUpdateSaveResponseDTO updateSaveCaApprGroupRelRecord(RskTypeApprGroupRelUpdateSaveRequestDTO request) {
 //        RskTypeApprGroupRelUpdateSaveResponseDTO response = new RskTypeApprGroupRelUpdateSaveResponseDTO();

@@ -149,7 +149,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        --qbOrder := qbOrder + 1;
 
 	  	BEGIN
             INSERT INTO Q_FIELD
@@ -171,7 +171,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        --qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -203,7 +203,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -249,7 +249,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -272,7 +272,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -295,7 +295,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -330,7 +330,7 @@ BEGIN
 
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -365,7 +365,7 @@ BEGIN
 
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -398,7 +398,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -431,7 +431,7 @@ BEGIN
 
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -454,7 +454,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 	  	BEGIN
             INSERT INTO Q_FIELD
@@ -476,7 +476,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -509,7 +509,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -532,7 +532,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 	  	BEGIN
             INSERT INTO Q_FIELD
@@ -556,7 +556,7 @@ BEGIN
 
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -581,7 +581,7 @@ BEGIN
 
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -606,7 +606,7 @@ BEGIN
 
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -629,7 +629,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 	  	BEGIN
             INSERT INTO Q_FIELD
@@ -651,7 +651,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -698,7 +698,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -723,7 +723,7 @@ BEGIN
 
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -746,7 +746,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -771,7 +771,7 @@ BEGIN
 
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 
 	  	BEGIN
@@ -947,7 +947,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 	  	BEGIN
             INSERT INTO Q_FIELD
@@ -1554,7 +1554,7 @@ BEGIN
         END;
 
         currId := currId + 1;
-        qbOrder := qbOrder + 1;
+        -- qbOrder := qbOrder + 1;
 
 	  	BEGIN
             INSERT INTO Q_FIELD

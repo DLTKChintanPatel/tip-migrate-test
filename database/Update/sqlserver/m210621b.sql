@@ -32,11 +32,11 @@ Begin
       CREATE TABLE RSK_TASK_PLAN_HIST (
 			TPSN numeric(10,0) NOT NULL,
 			RSKSN numeric(10,0) NOT NULL,
-      FAILURE_MODE nvarchar(3) NOT NULL,
+      BUSINESS_UNIT nvarchar(3) NOT NULL,
       ITEM nvarchar(255),
       FUNCTIONS nvarchar(255),
       REQUIREMENTS nvarchar(255),
-      RISK_MANAGEMENT nvarchar(255),
+      FAILURE_MODE nvarchar(255),
       EFFECTS nvarchar(255),
       SEVERITY numeric(10, 0),
       CLASS nvarchar(1),
@@ -68,6 +68,7 @@ Begin
       LAST_ESC_LOGINID nvarchar(8),
       TASK_SEQUENCE numeric(10, 0),
       ESCSN numeric(10, 0),
+      RSK_TASK_PLAN_PK numeric(10,0) NOT NULL,
 			RSK_TASK_PLAN_HIST_PK numeric(10,0) NOT NULL IDENTITY(1,1),
 			CONSTRAINT RSK_TASK_PLAN_HIST_PK PRIMARY KEY (RSK_TASK_PLAN_HIST_PK)
 		);
