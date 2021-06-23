@@ -29,13 +29,13 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-        -- Entering 41 items in Q_FIELD and Q_TYPE_FIELDS and 5 fields in Q_TYPE_QUICKFIELD
+        -- Entering 70 items in Q_FIELD and Q_TYPE_FIELDS and 12 fields in Q_TYPE_QUICKFIELD
 
         SET @currId = 1175;
 
         SET @qOpId = 415;
 
-        SET @qbOrder = 1;
+      --  SET @qbOrder = 1;
 
 
 
@@ -53,11 +53,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 1, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+      --  SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -72,7 +72,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'approvalFindForm');
+            VALUES('RSK', @currId, 2, 'RSK_INFO_GROUP', 'textfind', NULL, 'approvalFindForm');
         END;
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'RSK' and q_field_id = @currId;
@@ -80,11 +80,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'textfind', NULL, 'approvalFindForm');
+            VALUES('RSK', @currId, 1, 'textfind', NULL, 'approvalFindForm');
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+      --  SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -100,10 +100,10 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'loginIdFindForm');
+            VALUES('RSK', @currId, 3, 'RSK_INFO_GROUP', 'textfind', NULL, 'loginIdFindForm');
         END;
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+      --  SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -119,11 +119,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 4, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+     --   SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -139,11 +139,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 5, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+    --    SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -159,11 +159,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'contractFindForm');
+            VALUES('RSK', @currId, 6, 'RSK_INFO_GROUP', 'textfind', NULL, 'contractFindForm');
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --     SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -180,7 +180,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 7, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'RSK' and q_field_id = @currId;
@@ -188,11 +188,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'text', NULL, NULL);
+            VALUES('RSK', @currId, 2, 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+    --    SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -209,11 +209,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'date', NULL, NULL);
+            VALUES('RSK', @currId, 8, 'RSK_INFO_GROUP', 'date', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --     SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -230,11 +230,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 9, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+    --    SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -251,11 +251,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 10, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+     --   SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -272,11 +272,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 11, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+     --   SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -293,7 +293,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 12, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
 
@@ -302,13 +302,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'text', NULL, NULL);
+            VALUES('RSK', @currId, 3, 'text', NULL, NULL);
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+       -- SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -325,7 +325,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'rskStatus', NULL, NULL);
+            VALUES('RSK', @currId, 13, 'RSK_INFO_GROUP', 'rskStatus', NULL, NULL);
         END;
 
 
@@ -334,13 +334,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'rskStatus', NULL, NULL);
+            VALUES('RSK', @currId, 4, 'rskStatus', NULL, NULL);
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+    --    SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -357,7 +357,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'rskType', NULL, NULL);
+            VALUES('RSK', @currId, 14, 'RSK_INFO_GROUP', 'rskType', NULL, NULL);
         END;
 
 
@@ -366,11 +366,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'rskType', NULL, NULL);
+            VALUES('RSK', @currId, 5, 'rskType', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+    --    SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -387,7 +387,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 15, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'RSK' and q_field_id = @currId;
@@ -395,12 +395,12 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'text', NULL, NULL);
+            VALUES('RSK', @currId, 6, 'text', NULL, NULL);
         END;
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --   SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -417,11 +417,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 16, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --   SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -437,11 +437,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 17, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --     SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -458,7 +458,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'partNumberFindForm');
+            VALUES('RSK', @currId, 18, 'RSK_INFO_GROUP', 'textfind', NULL, 'partNumberFindForm');
         END;
 
 
@@ -467,11 +467,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'textfind', NULL, 'partNumberFindForm');
+            VALUES('RSK', @currId, 7, 'textfind', NULL, 'partNumberFindForm');
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -488,11 +488,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 19, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -508,13 +508,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 20, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -531,13 +531,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'poNumberFindForm');
+            VALUES('RSK', @currId, 21, 'RSK_INFO_GROUP', 'textfind', NULL, 'poNumberFindForm');
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --     SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -554,7 +554,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'number', NULL, NULL);
+            VALUES('RSK', @currId, 22, 'RSK_INFO_GROUP', 'number', NULL, NULL);
         END;
 
 
@@ -577,11 +577,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'number', NULL, NULL);
+            VALUES('RSK', @currId, 23, 'RSK_INFO_GROUP', 'number', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -597,11 +597,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 24, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -618,13 +618,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'productGroupFindForm');
+            VALUES('RSK', @currId, 25, 'RSK_INFO_GROUP', 'textfind', NULL, 'productGroupFindForm');
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -641,11 +641,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'productSubGroupFindForm');
+            VALUES('RSK', @currId, 26, 'RSK_INFO_GROUP', 'textfind', NULL, 'productSubGroupFindForm');
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -662,13 +662,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'programFindForm');
+            VALUES('RSK', @currId, 27, 'RSK_INFO_GROUP', 'textfind', NULL, 'programFindForm');
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --     SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -685,11 +685,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'projectFindForm');
+            VALUES('RSK', @currId, 28, 'RSK_INFO_GROUP', 'textfind', NULL, 'projectFindForm');
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --     SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -706,13 +706,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 29, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -729,7 +729,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 30, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
 
@@ -752,13 +752,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'siteCodeFindForm');
+            VALUES('RSK', @currId, 31, 'RSK_INFO_GROUP', 'textfind', NULL, 'siteCodeFindForm');
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -775,7 +775,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 32, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
 
@@ -798,13 +798,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'textfind', NULL, 'supplierFindForm');
+            VALUES('RSK', @currId, 33, 'RSK_INFO_GROUP', 'textfind', NULL, 'supplierFindForm');
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -821,7 +821,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_INFO_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 34, 'RSK_INFO_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
@@ -840,7 +840,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_PROCESSING_GROUP', 'date');
+            VALUES('RSK', @currId, 35, 'RSK_PROCESSING_GROUP', 'date');
         END;
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'RSK' and q_field_id = @currId;
@@ -848,11 +848,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'date', NULL, NULL);
+            VALUES('RSK', @currId, 8, 'date', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -867,7 +867,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_PROCESSING_GROUP', 'scheduleStatus');
+            VALUES('RSK', @currId, 36, 'RSK_PROCESSING_GROUP', 'scheduleStatus');
         END;
 
         SET @currId = @currId + 1;
@@ -886,7 +886,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_PROCESSING_GROUP', 'rskCategory');
+            VALUES('RSK', @currId, 37, 'RSK_PROCESSING_GROUP', 'rskCategory');
         END;
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'RSK' and q_field_id = @currId;
@@ -894,11 +894,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'rskCategory', NULL, NULL);
+            VALUES('RSK', @currId, 9, 'rskCategory', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -914,7 +914,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_PROCESSING_GROUP', 'textfind', NULL, 'loginIdFindForm');
+            VALUES('RSK', @currId, 38, 'RSK_PROCESSING_GROUP', 'textfind', NULL, 'loginIdFindForm');
         END;
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'RSK' and q_field_id = @currId;
@@ -922,11 +922,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'textfind', NULL, NULL);
+            VALUES('RSK', @currId, 10, 'textfind', NULL, NULL);
         END;
 
-                SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+        SET @currId = @currId + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -941,11 +941,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 39, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -960,11 +960,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'date', NULL, NULL);
+            VALUES('RSK', @currId, 40, 'RSK_TASK_GROUP', 'date', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --     SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -979,11 +979,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'textfind', NULL, 'approvalFindForm');
+            VALUES('RSK', @currId, 41, 'RSK_TASK_GROUP', 'textfind', NULL, 'approvalFindForm');
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --     SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -998,11 +998,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'textfind', NULL, 'approvalFindForm');
+            VALUES('RSK', @currId, 42, 'RSK_TASK_GROUP', 'textfind', NULL, 'approvalFindForm');
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+--       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1017,11 +1017,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 43, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1036,11 +1036,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'tfOnly', NULL, NULL);
+            VALUES('RSK', @currId, 44, 'RSK_TASK_GROUP', 'tfOnly', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --     SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1055,11 +1055,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 45, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1074,11 +1074,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'aToD', NULL, NULL);
+            VALUES('RSK', @currId, 46, 'RSK_TASK_GROUP', 'aToD', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1093,11 +1093,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'date', NULL, NULL);
+            VALUES('RSK', @currId, 47, 'RSK_TASK_GROUP', 'date', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1112,11 +1112,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'date', NULL, NULL);
+            VALUES('RSK', @currId, 48, 'RSK_TASK_GROUP', 'date', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1131,12 +1131,12 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'date', NULL, NULL);
+            VALUES('RSK', @currId, 49, 'RSK_TASK_GROUP', 'date', NULL, NULL);
         END;
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1151,11 +1151,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
+            VALUES('RSK', @currId, 50, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1170,11 +1170,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 51, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1189,11 +1189,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 52, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+--        SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1208,11 +1208,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 53, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1227,11 +1227,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 54, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1246,11 +1246,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 55, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+--        SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1265,11 +1265,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'date', NULL, NULL);
+            VALUES('RSK', @currId, 56, 'RSK_TASK_GROUP', 'date', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1284,11 +1284,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'number', NULL, NULL);
+            VALUES('RSK', @currId, 57, 'RSK_TASK_GROUP', 'number', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+--       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1303,11 +1303,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
+            VALUES('RSK', @currId, 58, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1322,11 +1322,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'number', NULL, NULL);
+            VALUES('RSK', @currId, 59, 'RSK_TASK_GROUP', 'number', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1341,11 +1341,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 60, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1360,11 +1360,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
+            VALUES('RSK', @currId, 61, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1379,11 +1379,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
+            VALUES('RSK', @currId, 62, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --     SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1398,11 +1398,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'number', NULL, NULL);
+            VALUES('RSK', @currId, 63, 'RSK_TASK_GROUP', 'number', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1417,11 +1417,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
+            VALUES('RSK', @currId, 64, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1436,11 +1436,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 65, 'RSK_TASK_GROUP', 'text', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+ --       SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1455,7 +1455,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
+            VALUES('RSK', @currId, 66, 'RSK_TASK_GROUP', 'oneToTen', NULL, NULL);
         END;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -1472,13 +1472,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_APPR_GROUP', 'docApprStat', NULL, NULL);
+            VALUES('RSK', @currId, 67, 'RSK_APPR_GROUP', 'docApprStat', NULL, NULL);
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+   --     SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -1495,13 +1495,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_APPR_GROUP', 'text', NULL, NULL);
+            VALUES('RSK', @currId, 68, 'RSK_APPR_GROUP', 'text', NULL, NULL);
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --     SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -1513,7 +1513,7 @@ Begin
         END;
 
                 SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -1530,13 +1530,13 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_CLOSURE_GROUP', 'tfOnly', NULL, NULL);
+            VALUES('RSK', @currId, 69, 'RSK_CLOSURE_GROUP', 'tfOnly', NULL, NULL);
         END;
 
 
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 
 	  	select @cnt = count(1) from q_field where id = @currId;
@@ -1553,11 +1553,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'RSK_CLOSURE_GROUP', 'date', NULL, NULL);
+            VALUES('RSK', @currId, 70, 'RSK_CLOSURE_GROUP', 'date', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+  --      SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1572,11 +1572,11 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'date', NULL, NULL);
+            VALUES('RSK', @currId, 11, 'date', NULL, NULL);
         END;
 
         SET @currId = @currId + 1;
-        SET @qbOrder = @qbOrder + 1;
+--        SET @qbOrder = @qbOrder + 1;
 
 	  	select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -1591,7 +1591,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('RSK', @currId, @qbOrder, 'text', NULL, NULL);
+            VALUES('RSK', @currId, 12, 'text', NULL, NULL);
         END;
 
         -- Enter row in Q_JOIN for joining RSK_APPR

@@ -1,4 +1,4 @@
-// LINT_TAG 8B708993642C531CD60F50D60EF2C353F3A5E0C6575AF9701E038E1F689BA12F
+// LINT_TAG E2D0FF0B75C4B2C007BA3F7776480286EB16A0EF9D2D8E61CAABBD265223149A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1413,10 +1413,14 @@ public class QueryService {
     }
     
     public String queryNOP(String relation) {
-        if ( "AND".equals(relation) ) {
-            return " (1 = 1) "; // don't cause AND to fail
-        } else if( "OR".equals(relation)) {
-            return " (1 <> 1) "; // don't cause OR to succeed
+        // Previously this function was succeding for AND relation and preventing success for OR relation
+        // This created discrepancy when querying on the same field with different relation.
+        // Querying on a table that does not have intended query field brought in all records with AND relation
+        // Querying on a table that does not have intended query field brought no records with OR relation
+        // Currently bringing in all the records and then post processing the result.
+
+        if ( "AND".equals(relation) || "OR".equals(relation)) {
+            return " (1 = 1) ";
         }
         return " NULL "; // this will blow up the query, but you shouldn't get here
     }

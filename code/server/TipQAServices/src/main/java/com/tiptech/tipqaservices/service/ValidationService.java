@@ -1,4 +1,4 @@
-// LINT_TAG E8213166F42749DCEED2D61E41C8F39FC8E08277F4DA2A7469CB48304066E16D
+// LINT_TAG E8D494B05E1EE726B738CFD0ED73B3D9E55622AE565380A82B22D22F6D49EFB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1499,16 +1499,18 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultAndMessage validatePoNumberSupplierCombination(String poNumber, Long poLineNumber, String supplier, String businessUnit, ValidationType aValidationType) {
+    public ResultAndMessage validatePoNumberSupplierCombination(String poNumber, Long poLineNumber, Long poReleaseNum, String supplier, String businessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
-        }
-        else if(poLineNumber == null){
+        } else if(poLineNumber == null) {
             resultPair.isSuccessful = false;
-            resultPair.message = constructFailMessage(aValidationType, "Po Number", poNumber);
-        }else {
-            RiPoLineItem aRecord = riPoLineItemDAO.getSiRecordsForPOWithSupplier(businessUnit, poNumber, poLineNumber.longValue(), supplier);
+            resultPair.message = constructFailMessage(aValidationType, "Po Line Number", poLineNumber.toString());
+        } else if(poReleaseNum == null) {
+            resultPair.isSuccessful = false;
+            resultPair.message = constructFailMessage(aValidationType, "Po Release Number", poReleaseNum.toString());
+        } else {
+            RiPoLineItem aRecord = riPoLineItemDAO.getSiRecordsForPOWithSupplier(businessUnit, poNumber, poLineNumber.longValue(), poReleaseNum.longValue(), supplier);
             resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Po Number", poNumber);

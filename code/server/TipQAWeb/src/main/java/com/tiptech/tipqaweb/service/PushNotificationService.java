@@ -1,4 +1,4 @@
-// LINT_TAG FDF08C19DEB44397B1318A3B7735673DAD62282C3546DC11BAB496BF911DD33
+// LINT_TAG 26C331A07D51F351530D3D6F89A21B6A4177DEB1CB4B6CD5B3468FC3A67A571B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaweb.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.MessageJobDAO;
 import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
@@ -19,6 +18,7 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.messaging.simp.broker.BrokerAvailabilityEvent;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -45,7 +45,7 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
         this.brokerAvailable.set(event.isBrokerAvailable());
     }
 
-    public void publish(String topic, String message) {
+    public void publish(String topic, String message) throws SQLException {
         List<ServiceRegistry> nodes;
 
         messagingTemplate.convertAndSend(String.format("/topics/%s", topic), message);
@@ -63,7 +63,7 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
         this.messagingTemplate.convertAndSend(String.format("/topics/%s", job.getTopic()), job.getMessage());
     }
 
-    public void publish(String topic, Object message) throws JsonProcessingException {
+    public void publish(String topic, Object message) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         publish(topic, mapper.writeValueAsString(message));
     }

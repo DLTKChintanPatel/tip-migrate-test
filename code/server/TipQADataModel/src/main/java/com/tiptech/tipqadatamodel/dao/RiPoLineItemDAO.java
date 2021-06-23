@@ -1,4 +1,4 @@
-// LINT_TAG F59FF6B7812F8D1E6E75A7E5A5F4D4D7A47E3943317F848C9B779B55911F52B9
+// LINT_TAG AB126DA34C920DE08BA1AD68340DE19738E4D4AF6F846861ED165596C143ABA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,13 +40,14 @@ public class RiPoLineItemDAO {
     }
     
     @Transactional
-    public RiPoLineItem getSiRecordsForPOWithSupplier(String businessUnit, String poNumber, long poLine, String supplier) {
+    public RiPoLineItem getSiRecordsForPOWithSupplier(String businessUnit, String poNumber, long poLine, long releaseNum, String supplier) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiPoLineItem.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("supplier", supplier));
         cr.add(Restrictions.eq("poLine", poLine));
+        cr.add(Restrictions.eq("releaseNum", releaseNum));
         cr.add(Restrictions.eq("RStatus", "A"));
         RiPoLineItem siRecords = (RiPoLineItem)cr.uniqueResult();
         return siRecords;
