@@ -1,4 +1,4 @@
-// LINT_TAG A742A4AF0FFF8011AE2C5B173B81610273908A6A3A6047EF52977C4019DAFCF7
+// LINT_TAG 3F3308CA1108086E006667F4BD6510001803D7E3A26C762A67B77BDE5C36F044
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -69,6 +69,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
     clearFields() {
         this.record = {};
         this.siteCodeList = [];
+        this.record.auditType = this.auditTypes;
         this.record.waitingAudit = true;
         this.record.startedAudit = false;
         this.record.completedAudit = false;

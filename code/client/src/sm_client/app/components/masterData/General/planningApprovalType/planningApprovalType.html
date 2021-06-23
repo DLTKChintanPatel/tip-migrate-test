@@ -17,19 +17,19 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.domain.disableBtn.Last" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" title="New" ng-disabled="vm.domain.disableBtn.New || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.newRecord()">
+                <button class="btn" title="New" ng-disabled="vm.domain.disableBtn.New || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.newRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.disableBtn.Delete || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.deleteOrReactiveRecord('Delete')">
+                <button class="btn" title="Delete" ng-disabled="vm.domain.disableBtn.Delete || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.deleteOrReactiveRecord('Delete')">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.disableBtn.Accept || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.acceptChange()">
+                <button class="btn" title="Save" ng-disabled="vm.domain.disableBtn.Accept || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.acceptChange()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.disableBtn.Cancel || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="vm.cancelChange()">
+                <button class="btn" title="Cancel" ng-disabled="vm.domain.disableBtn.Cancel || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-mousedown="vm.cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button>     
-                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="vm.domain.disableBtn.Reactive || vm.domain.screenIsViewOnly" ng-hide="!vm.domain.currentSelectedRecord.rstatus || vm.domain.currentSelectedRecord.rstatus != 'I'" ng-click="vm.deleteOrReactiveRecord('Reactive')">
+                </button>
+                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="vm.domain.disableBtn.Reactive || vm.domain.screenIsViewOnly" ng-hide="!vm.domain.currentSelectedRecord.rStatus || vm.domain.currentSelectedRecord.rStatus != 'I'" ng-click="vm.deleteOrReactiveRecord('Reactive')">
                     {{ vm.vari[0].REACTIVATE }}
                 </button>
             </div>

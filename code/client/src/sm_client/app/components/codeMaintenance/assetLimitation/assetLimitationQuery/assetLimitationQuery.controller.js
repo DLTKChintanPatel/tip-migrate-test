@@ -1,4 +1,4 @@
-// LINT_TAG 2869E52C113D5A433021719E0C12221EE57426E16D68EBF0A1FBC4635939C7CE
+// LINT_TAG C4D0817D03E716129ACE5F7520D99C509967611DA0686DDFF022900744F3441
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -18,15 +18,6 @@ class AssetLimitationQueryController extends AssetLimitationController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-        if (this.domain.deleteOrReactivateDataFinished == true) {
-            this.showRecordsNotFoundWarning();
-        }
-    }
-
-    showRecordsNotFoundWarning() {
-        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        this.domain.deleteOrReactivateDataFinished = false;
     }
 
     clearQuery () {

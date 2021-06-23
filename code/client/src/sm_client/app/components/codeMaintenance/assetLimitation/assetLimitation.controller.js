@@ -1,4 +1,4 @@
-// LINT_TAG D7E3601D265B2B5A2783159AE16C48945F80F9A926B232A6959A4B37FCB52A25
+// LINT_TAG F64BB114BDD374277500D23F3769309FEEFDF4D1AF7EFEC4E022ACCEE9C1D971
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -134,7 +134,7 @@ class AssetLimitationController extends CodeMaintenanceController {
                     if (this.domain.currentGridResults.length > 0) {
                         this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                         if (this.domain.currentGridResults.length == 0) {
-                            this.domain.deleteOrReactivateDataFinished = true;
+                            this.domain.currentSelectedRecord = null;
                             this.navToQueryTab();
                         }
                         if (this.domain.currentRecordIndex == 0) {

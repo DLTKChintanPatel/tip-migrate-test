@@ -1,4 +1,4 @@
-// LINT_TAG A50C0F2B0A68850B89F0BF7322E1904FFA626CEBD948F2EC76CB955C10ED2E44
+// LINT_TAG 313E2F621062E2E4DFA76FCEBB1F4B9C6E9955E613D8A6BFD9CDEBBDB8E73C91
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -342,6 +342,7 @@ class ChListController extends ComplaintHandlingController {
                     e.component.selectRowsByIndexes(0);
                     self.chRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.chRowData);
+                    this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
                     if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
                         $('#chDisposition').hide();
                     } else {
@@ -349,6 +350,7 @@ class ChListController extends ComplaintHandlingController {
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
+                    this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
                 }
 
                 if (self.mapSource) {
@@ -515,6 +517,7 @@ class ChListController extends ComplaintHandlingController {
                         self.firstLoad = true;
                         self.domain.setSelectedListRow(null);
                         self.repaintGrid = true;
+
                         if (data.data.chList && data.data.chList.length == 1 && params.previewQuery != true) {
                             self.listGridSelect(data.data.chList[0], true);
                         }

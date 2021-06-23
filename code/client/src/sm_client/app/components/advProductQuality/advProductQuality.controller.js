@@ -1,4 +1,4 @@
-// LINT_TAG 4D25EF4CA440A585980A33BA86175424F05A846F99E32D1C03F5A31767475C8F
+// LINT_TAG E11EC17CFAE3202F1854D52E573B022305AFA1B7ECFE4EE74CA385B08BE55C1
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -539,8 +539,7 @@ class AdvProductQualityController extends ComponentController {
         let params = {
             "apqsn":                  this.domain.getApqRecord().apqsn,
             "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin,
-            "userHasEditAccess":      this.domain.userHasEditAccess
+            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openApqSubscriptionPrompt(params);

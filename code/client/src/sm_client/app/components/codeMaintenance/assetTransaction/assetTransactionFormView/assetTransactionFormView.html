@@ -207,9 +207,16 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.record.lineNumber" capitalize="true" id="lineNumber" ng-change="vm.domain.recordIsEdited()"
+                            <input type="number" class="form-control" ng-model="vm.record.lineNumber" id="lineNumber" ng-change="vm.domain.recordIsEdited()"
                             name="lineNumber" autocomplete="off" ng-disabled="vm.isScreenReadOnly || vm.record.gtStatusCode != 'OS'"
                             ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:22')" >
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_RELEASE_NUMBER}}">{{vm.vari[0].PO_RELEASE_NUMBER}}</label>
+                            <input type="number" class="form-control" ng-model="vm.record.releaseNum" id="releaseNum" ng-change="vm.domain.recordIsEdited()"
+                            name="releaseNum" autocomplete="off" ng-disabled="vm.isScreenReadOnly || vm.record.gtStatusCode != 'OS'">
                         </div>
                     </div>
                 </fieldset>

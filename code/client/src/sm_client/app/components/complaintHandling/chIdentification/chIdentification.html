@@ -2,7 +2,7 @@
     <div id="CHIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-4">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!vm.canViewSerial()" ng-if="vm.domain.userHasEditAccess" ng-click="vm.getSerialCreate()">{{vm.vari[0].ADD_SERIAL_NUMBERS}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!vm.canViewSerial() || !vm.domain.relatedChTypeAllowsEdit" ng-if="vm.domain.userHasEditAccess" ng-click="vm.getSerialCreate()">{{vm.vari[0].ADD_SERIAL_NUMBERS}}</button>
                 <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].TRACEABILITY}}</button> -->
             </div>
             <div class="col-sm-8">
@@ -473,9 +473,9 @@
                         </button>
                     </div>
                     <div class="col-sm-4 pull-right">
-                        <button class="btn" title="New" ng-disabled="false" ng-click="vm.lotTraceAdd()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
+                        <button class="btn" title="New" ng-disabled="!vm.domain.relatedChTypeAllowsEdit" ng-click="vm.lotTraceAdd()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" ng-disabled="false" ng-click="vm.lotTraceDelete()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
+                        <button class="btn" title="Delete" ng-disabled="!vm.domain.relatedChTypeAllowsEdit" ng-click="vm.lotTraceDelete()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
                                 class="glyphicon glyphicon-minus noMargin"></i></button>
                         <!-- <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button> -->
                         <!-- <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-mousedown="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->

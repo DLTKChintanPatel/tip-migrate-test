@@ -1,4 +1,4 @@
-// LINT_TAG 68BB556DAD9EC738DE3D6377DC4141BF8C1A003B4E292EE2A3168283FA2D872D
+// LINT_TAG 2CB3F7FD4D50918DF784BD4234EF7B1997604CCD8B66B001624EC24170485236
 'use strict';
 
 import ProjectToPlanApprovalRelationController from '../projectToPlanApprovalRelation.controller';
@@ -56,7 +56,7 @@ class ProjectToPlanApprovalRelationListController extends ProjectToPlanApprovalR
             "mode": 'row'
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
