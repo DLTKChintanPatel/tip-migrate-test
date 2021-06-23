@@ -1,4 +1,4 @@
-// LINT_TAG 44430917A87C830FAB2DB224FF6AEC28B341F8021585CAF8FEBFEAC61B3446DD
+// LINT_TAG EA20383F7B864B7BE22F66FE29C97DB88FE3A506EE86124F00764AB658C78079
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -116,7 +116,8 @@ class RIResultController extends ReceivingInspectionController {
 
     setAccess() {
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
-        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.isFromRiUIConfig;
+        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
+                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord;
     }
 
     loadData() {
@@ -231,7 +232,7 @@ class RIResultController extends ReceivingInspectionController {
             });
         } else {
             return this.$q((resolve, reject) => {
-                this.loadCustomElements().then(() => {
+                this.loadCustomElements(this.fieldReadOnly).then(() => {
                     let params = {
                         "loginId":      this.userData.loginId,
                         "screenName":   this.name,

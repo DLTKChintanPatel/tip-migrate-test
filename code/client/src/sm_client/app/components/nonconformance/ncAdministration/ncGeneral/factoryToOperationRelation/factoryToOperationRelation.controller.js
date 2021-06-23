@@ -1,4 +1,4 @@
-// LINT_TAG 3B4DCC0CDB4573E524DAA6C8115B9C36571FA724656D828D543F812396DE0D0B
+// LINT_TAG B8C5AEFE3E395F0B4D24071F15711C800258EB02F1779F0CE9D5906E4A88FD89
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -59,73 +59,36 @@ class FactoryToOperationRelationController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.factoryList && this.domain.factoryList.length > 1 && this.domain.selectedFactoryIndex > 0) {
-            this.domain.selectedFactoryIndex--;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
-        }
+        this.domain.selectedFactoryIndex--;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     nextRecord() {
-        if (this.domain.factoryList && this.domain.factoryList.length > 1 && this.domain.selectedFactoryIndex < this.domain.factoryList.length - 1) {
-            this.domain.selectedFactoryIndex++;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
-        }
+        this.domain.selectedFactoryIndex++;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     firstRecord() {
-        if (this.domain.factoryList && this.domain.factoryList.length > 1) {
-            this.domain.selectedFactoryIndex = 0;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
-        }
+        this.domain.selectedFactoryIndex = 0;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
     lastRecord() {
-        if (this.domain.factoryList && this.domain.factoryList.length > 1) {
-            this.domain.selectedFactoryIndex = this.domain.factoryList.length - 1;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
-            this.getFactoryData(this.domain.selectedFactory);
-        }
+        this.domain.selectedFactoryIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedFactoryIndex]);
     }
 
-    allowFirst() {
-        let result = (this.domain.selectedFactoryIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    setRecord(record) {
+        this.domain.selectedFactory = record;
+        this.getFactoryData(this.domain.selectedFactory);
     }
 
-    allowPrev() {
-        let result = (this.domain.selectedFactoryIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    allowPrev () {
+        return this.domain.gridDataResults && !this.domain.recordEdited && this.domain.selectedFactoryIndex > 0;
     }
 
-    allowNext() {
-        let result = false;
-        if (this.domain.factoryList) {
-            result = (this.domain.selectedFactoryIndex < (this.domain.factoryList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if (this.domain.factoryList) {
-            result = (this.domain.selectedFactoryIndex < (this.domain.factoryList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+    allowNext () {
+        return this.domain.gridDataResults && !this.domain.recordEdited && this.domain.selectedFactoryIndex < this.domain.gridDataResults.length - 1;
     }
 }
 export default FactoryToOperationRelationController;
