@@ -1,4 +1,4 @@
-// LINT_TAG 27ADB24813C8FC9620DD7A417BD8DC857D8A8764016708C79548CDD459FF8EB4
+// LINT_TAG B762B08CA4ED4E21C0FF12BD653AD681286373DA5BF92AA1EA2B7B0C7194C7F7
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3683,8 +3683,8 @@ class TcDetailController extends TraceableConfigurationController {
     openReceiverFindFormModal(forModifyKeyData = false) {
         this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.receiver = true;
-        angular.element("#receiverQuery").modal("show");
         this.$timeout(() => {
+            angular.element("#receiverQuery").modal("show");
             openReceiverFindForm(this);
         }, 0);
     }
@@ -3695,8 +3695,8 @@ class TcDetailController extends TraceableConfigurationController {
         let row = getGridInstance(this.tcLowerLevelGridContainer).getVisibleRows()[rowIndex];
         if (row) {
             this.currentLowerRecord = row.data;
-            angular.element("#receiverQuery").modal("show");
             this.$timeout(() => {
+                angular.element("#receiverQuery").modal("show");
                 openReceiverFindForm(this);
             }, 0);
         }
