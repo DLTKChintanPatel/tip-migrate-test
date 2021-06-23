@@ -1,4 +1,4 @@
-// LINT_TAG 92EDFE3B23E3D4BA624ED4B1B06FE87013AB5F65EC1A628BA05C4646CEC67FE
+// LINT_TAG 22AF48EE05406E0BF649AFDE02C0DEEA677A42EFC78CE592BF55704A7BEA91B5
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -127,6 +127,13 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         this.setupAttachBars(self.visibleAttachmentSettings);
         this.setupAttachBars(self.commentsHistAttachSettings);
         this.setupAttachBars(self.overrideAttachSettings);
+        this.domain.allAttachmentBarSettings = [
+            this.commentsAttachSettings,
+            // this.snSpecInstAttachSettings,
+            // this.visibleAttachmentSettings,
+            // this.commentsHistAttachSettings,
+            // this.overrideAttachSettings
+        ];
 
         $scope.checkBoxToggled = function (e) {
             $log.info(e);

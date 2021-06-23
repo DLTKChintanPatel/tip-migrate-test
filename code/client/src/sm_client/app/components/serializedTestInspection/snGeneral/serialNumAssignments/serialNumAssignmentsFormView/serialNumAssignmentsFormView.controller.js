@@ -1,4 +1,4 @@
-// LINT_TAG 82A9DC61C4716EB15E3C6C53A45D9084612F29AC87415F409AF6BEB6114829BA
+// LINT_TAG 14463793457B4F3E10334A0A463BD1C38F6F25A0AEE1A3298322C7D315A381A
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -78,9 +78,11 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.snAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.snAttachmentSettings ];
     }
 
     loadCommentData() {
