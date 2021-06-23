@@ -1,4 +1,4 @@
-// LINT_TAG 61B23929F5BFAF27C5F9A9753FEA855988799B70E98BB2F2821B02B801F4A666
+// LINT_TAG A12EB699438C1A5AD0386EA84F4964D92CC7164984D741AEF87493DCDC1B3A64
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -319,37 +319,37 @@ class TraceableElementTransactionsController extends ComponentController {
                         this.domain.transDataGridResults.push(data.data.snTransHistRecord);
                         this.domain.currentRecordIndex = this.domain.transDataGridResults.length - 1;
                     } else if ( params.isUpdating && !params.isReactivating) {
-                        let rowIndex = this.domain.traceElementTransactionsListFromDb.indexOf( this.domain.selectedGridRow );
+                        let rowIndex = this.domain.traceElementTransactionsListFromDb.findIndex(row => row.snTransHistPk == this.domain.selectedGridRow.snTransHistPk);
                         if ( rowIndex > -1 ) {
-                            this.domain.traceElementTransactionsListFromDb[rowIndex] = data.data.snTransCurr;
+                            this.domain.traceElementTransactionsListFromDb[rowIndex] = data.data.snTransHistRecord;
                         }
                         this.domain.transDataGridResults[this.domain.currentRecordIndex] = data.data.snTransHistRecord;
                     } else if (params.isDeleting || params.isReactivating) {
                         if ( this.domain.traceElementTransactionsListFromDb && this.domain.traceElementTransactionsListFromDb.length > 0 ) {
-                            let rowIndex = this.domain.traceElementTransactionsListFromDb.indexOf( this.domain.selectedListRow );
+                            let rowIndex = this.domain.traceElementTransactionsListFromDb.findIndex(row => row.snTransHistPk == this.domain.selectedGridRow.snTransHistPk);
                             if ( rowIndex > -1 ) {
                                 this.domain.traceElementTransactionsListFromDb.splice( rowIndex, 1 );
                             }
                         }
                         if ( this.domain.transDataGridResults && this.domain.transDataGridResults.length > 0 ) {
-                            let rowIndex = this.domain.transDataGridResults.indexOf( this.domain.selectedListRow );
-                            if ( rowIndex > -1 ) {
-                                this.domain.transDataGridResults.splice( rowIndex, 1 );
-                            }
+                            this.domain.transDataGridResults.splice( this.currentRecordIndex, 1 );
                             if (this.domain.transDataGridResults.length > 0) {
-                                if (rowIndex > 0) {
+                                if (this.currentRecordIndex > 0) {
                                     this.domain.currentRecordIndex--;
                                 }
-                                this.setRecord(this.domain.transDataGridResults[this.currentRecordIndex]);
+                                this.domain.selectedGridRow = this.domain.transDataGridResults[this.currentRecordIndex];
+                                this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
                             } else {
-                                this.domain.selectedListRow = null;
+                                this.domain.selectedGridRow = null;
                                 this.domain.originalRecord = null;
                             }
                         }
-                        this.$state.go( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
+                        if (!this.domain.traceElementTransactionsListFromDb || this.domain.traceElementTransactionsListFromDb.length == 0 ) {
+                            this.$state.go( 'app.traceableelementtransactions.traceableelementtransactionsquery' );
+                        }
+                        this.Scope.$broadcast('DELETE_RECORD');
                         return;
                     }
-
                     this.setRecord( data.data.snTransHistRecord);
                 }
             });

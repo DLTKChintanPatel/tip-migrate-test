@@ -1,4 +1,4 @@
-// LINT_TAG 3E1A30A85BC02A6E6342C8116C7A88ACC2FB3C9346279E67C06B57A796E8BF4E
+// LINT_TAG 67B6D6ADF3A9465AE8A456FBDCB13171B41D98A725AF623D6AA650F23167255
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,6 +14,7 @@ class SnParamsHistListController extends SnParamsController {
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.timeout = $timeout;
         this.snParamsHistListService = snParamsHistListService;
         this.parentScope = $scope.$parent.$parent.vm;
 
@@ -23,7 +24,6 @@ class SnParamsHistListController extends SnParamsController {
 
         this.snParamsHistListGridContainer = this.enums.SN_SETUP_LIST_GRID_CONTAINER;
         this.snParamsHistListGenericName = this.enums.SN_SETUP_LIST_GRID_GENERIC_NAME;
-        this.snParamsHistList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -75,7 +75,9 @@ class SnParamsHistListController extends SnParamsController {
 
     loadListData() {
         if (this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 ) {
-            this.snParamsHistList = this.domain.snParamsGridData ? this.domain.snParamsGridData : [];
+            if (!this.domain.snParamsGridData) {
+                this.domain.snParamsGridData = [];
+            }
             this.resetGridSettings();
         } else {
             this.snParamsHistListService.getSnParamsHistList().then(data =>{
@@ -84,7 +86,6 @@ class SnParamsHistListController extends SnParamsController {
                     angular.element("#snParamsHistListWarningModal").modal("show");
                 } else {
                     this.domain.snParamsGridData = data.snSetupList || [];
-                    this.snParamsHistList = this.domain.snParamsGridData;
                     this.domain.gridConfig = {};
                     this.resetGridSettings();
                 }
@@ -93,10 +94,10 @@ class SnParamsHistListController extends SnParamsController {
     }
 
     resetGridSettings() {
-        this.pivotGridConfig = updatePivotGridConfig( this.snParamsHistList );
+        this.pivotGridConfig = updatePivotGridConfig( this.domain.snParamsGridData );
         let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self.snParamsHistList.slice(),
+            "store":    self.domain.snParamsGridData.slice(),
             "paginate": false
         } );
         this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
@@ -140,6 +141,7 @@ class SnParamsHistListController extends SnParamsController {
                     if (!lodash.isEqual(self.domain.gridSettings, {})) {
                         self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
+                        self.domain.selectedListRow = null;
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.selectedListRow == null) {
@@ -169,7 +171,7 @@ class SnParamsHistListController extends SnParamsController {
                             $log.info('My filtered datasource', items);
                             self.domain.setCurrentGridResults(items);
                             self.setRecordAfterSortOrFilterChanged();
-                            setTimeout(()=> {
+                            self.timeout(()=> {
                                 e.component.repaint();
                             }, 100);
                         });
@@ -198,7 +200,7 @@ class SnParamsHistListController extends SnParamsController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.snParamsHistList );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.snParamsGridData );
         };
         return gridConfig;
     }
@@ -206,7 +208,7 @@ class SnParamsHistListController extends SnParamsController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.snParamsHistListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
-            setTimeout(()=> {
+            this.timeout(()=> {
                 this.scrollToSelectedListRow(dataGrid, this.domain.currentSnParamsRecordIndex);
             }, 100);
         });

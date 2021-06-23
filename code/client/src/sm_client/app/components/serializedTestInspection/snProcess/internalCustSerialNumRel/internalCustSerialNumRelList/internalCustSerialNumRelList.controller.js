@@ -1,4 +1,4 @@
-// LINT_TAG B1BA44A3EE8D0C614996A766202B3CF3422E04382FD6ED72EA3F34E73A23690A
+// LINT_TAG F578456D7987ED5F5A41425096CFCB730E832BD7AFE5384ABF025A6279EABDE4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,7 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
+        this.timeout = $timeout;
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelListService = internalCustSerialNumRelListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -24,7 +25,6 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
 
         this.internalCustSerialNumRelListGridContainer = this.enums.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER;
         this.internalCustSerialNumRelListGenericName = this.enums.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME;
-        this.internalCustSerialNumRelList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -66,11 +66,13 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
     }
 
     loadListData() {
-        this.internalCustSerialNumRelList = this.domain.internalCustSerialNumRelGridData ? this.domain.internalCustSerialNumRelGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.internalCustSerialNumRelList );
+        if (!this.domain.serialNumAssignmentsGridData) {
+            this.domain.serialNumAssignmentsGridData = [];
+        }
+        this.pivotGridConfig = updatePivotGridConfig( this.domain.internalCustSerialNumRelGridData );
         let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self.internalCustSerialNumRelList.slice(),
+            "store":    self.domain.internalCustSerialNumRelGridData.slice(),
             "paginate": false
         } );
         self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
@@ -179,7 +181,7 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
             getToolBarConfig( e, self, self.internalCustSerialNumRelListGridContainer, self.internalCustSerialNumRelListGenericName,
                 self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.internalCustSerialNumRelList );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.internalCustSerialNumRelGridData );
         };
         return gridConfig;
     }
@@ -187,7 +189,7 @@ class InternalCustSerialNumRelListController extends InternalCustSerialNumRelCon
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.internalCustSerialNumRelListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
-            setTimeout(()=> {
+            this.timeout(()=> {
                 this.scrollToSelectedListRow(dataGrid, this.domain.currentInternalCustSerialNumRelRecordIndex);
             }, 300);
         });

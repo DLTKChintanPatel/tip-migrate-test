@@ -1,4 +1,4 @@
-// LINT_TAG EE56A964D94CA35AE5760345A0557C147F28279DD89E2D164A7E085D971E00EF
+// LINT_TAG 2F1B87CE30B0476FE563BFFFE0E39BD6573A644D5DFEB534BBDF2516406EEF5C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -152,7 +152,7 @@ class SnProcReportTypeController extends ComponentController {
                     angular.element( "#snProcReportTypeParentWarningModal" ).modal( "show" );
                 } else {
                     if ( params.isUpdating ) {
-                        let rowIndex = this.domain.snProcReportTypeGridData.indexOf( this.domain.selectedListRow );
+                        let rowIndex = this.domain.snProcReportTypeGridData.findIndex( row => row.snDevHistRptPk == this.domain.selectedListRow.snDevHistRptPk );
                         if ( rowIndex > -1 ) {
                             this.domain.snProcReportTypeGridData[rowIndex] = data.data.snProcRptRec;
                         }
@@ -163,27 +163,24 @@ class SnProcReportTypeController extends ComponentController {
                         this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.length - 1;
                     } else if (params.isDeleting) {
                         if ( this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0 ) {
-                            let rowIndex = this.domain.snProcReportTypeGridData.indexOf( this.domain.selectedListRow );
+                            let rowIndex = this.domain.snProcReportTypeGridData.findIndex( row => row.snDevHistRptPk == this.domain.selectedListRow.snDevHistRptPk );
                             if ( rowIndex > -1 ) {
                                 this.domain.snProcReportTypeGridData.splice( rowIndex, 1 );
                             }
                         }
                         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                            let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                            if ( rowIndex > -1 ) {
-                                this.domain.currentGridResults.splice( rowIndex, 1 );
-                            }
+                            this.domain.currentGridResults.splice( currentSnProcReportTypeRecordIndex, 1 );
                             if (this.domain.currentGridResults.length > 0) {
                                 if (rowIndex > 0) {
                                     this.domain.currentSnProcReportTypeRecordIndex--;
                                 }
-                                this.setRecord(this.domain.currentGridResults[this.currentSnProcReportTypeRecordIndex], this.Scope, isDeleting);
+                                this.setRecord(this.domain.currentGridResults[this.currentSnProcReportTypeRecordIndex], this.Scope, fslse);
                             } else {
                                 this.domain.selectedListRow = null;
                                 this.domain.originalRecord = null;
                             }
                         }
-                        this.$state.go( "app.snprocreporttype.snprocreporttypelist", {},  { "reload": 'app.snprocreporttype.snprocreporttypelist' } );
+                        this.Scope.$broadcast('DELETE_RECORD');
                         return;
                     }
 

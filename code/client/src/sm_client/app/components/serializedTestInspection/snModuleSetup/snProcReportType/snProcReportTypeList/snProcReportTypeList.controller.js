@@ -1,4 +1,4 @@
-// LINT_TAG 93D83D3F340F51E2EC4EA6E54920EFAD23D6E9DF0FBFA983628A4BADEB2009C8
+// LINT_TAG E414D53CF1A52F32785F5D110650407D51222EA94D1F5A12B62B064D16414B46
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,7 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
+        this.timeout = $timeout;
         this.domain = snprocreporttypedomain;
         this.snProcReportTypeListService = snProcReportTypeListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -28,7 +29,6 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
 
         this.snProcReportTypeListGridContainer = this.enums.SN_PROC_REPORT_TYPE_LIST_GRID_CONTAINER;
         this.snProcReportTypeListGenericName = this.enums.SN_PROC_REPORT_TYPE_LIST_GENERIC_NAME;
-        this.snProcReportTypeList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -66,6 +66,11 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
             self.changeSelectedRow();
         });
 
+        $scope.$on('DELETE_RECORD', () => {
+            self.resetGridSettings();
+            self.changeSelectedRow();
+        });
+
         this.domain.setCurrentGridResults(this.domain.snProcReportTypeGridData);
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
@@ -74,7 +79,9 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
 
     loadListData() {
         if (this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0 && this.$state.previousState.name.includes("snprocreporttype")) {
-            this.snProcReportTypeList = this.domain.snProcReportTypeGridData ? this.domain.snProcReportTypeGridData : [];
+            if (!this.domain.domain.snProcReportTypeGridData) {
+                this.domain.domain.snProcReportTypeGridData = [];
+            }
             this.resetGridSettings();
         } else {
             this.snProcReportTypeListService.getSnProcReportTypeList().then(data =>{
@@ -83,7 +90,6 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
                     angular.element("#snParamsHistListWarningModal").modal("show");
                 } else {
                     this.domain.snProcReportTypeGridData = data.reportTypeList || [];
-                    this.snProcReportTypeList = this.domain.snProcReportTypeGridData;
                     this.resetGridSettings();
                 }
             });
@@ -92,10 +98,10 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
     }
 
     resetGridSettings() {
-        this.pivotGridConfig = updatePivotGridConfig( this.snProcReportTypeList );
-        let self_ = this;
+        this.pivotGridConfig = updatePivotGridConfig( this.domain.snProcReportTypeGridData );
+        let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.snProcReportTypeList.slice(),
+            "store":    self.domain.snProcReportTypeGridData.slice(),
             "paginate": false
         } );
         this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
@@ -139,6 +145,7 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
                     if (!lodash.isEqual(self.domain.gridSettings, {})) {
                         self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
+                        self.domain.selectedListRow = null;
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.selectedListRow == null) {
@@ -204,7 +211,7 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
             getToolBarConfig( e, self, self.snProcReportTypeListGridContainer, self.snProcReportTypeListGenericName,
                 self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.snProcReportTypeList );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.snProcReportTypeGridData );
         };
         return gridConfig;
     }
@@ -212,7 +219,7 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.snProcReportTypeListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
-            setTimeout(()=> {
+            this.timeout(()=> {
                 this.scrollToSelectedListRow(dataGrid, this.domain.currentSnProcReportTypeRecordIndex);
             }, 100);
         });

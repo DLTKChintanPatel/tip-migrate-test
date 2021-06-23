@@ -1,4 +1,4 @@
-// LINT_TAG 9B535046C2519AAEBCB67953112ADD7A6CBFE201BD949F443D64C22124A6C0E8
+// LINT_TAG 9A847DC84458E0E9C38FDD314C93913C6416DE1D5671279D12B85DCC18F5D009
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,7 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
+        this.timeout = $timeout;
         this.domain = serialnumassignmentsdomain;
         this.serialNumAssignmentsListService = serialNumAssignmentsListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -24,7 +25,6 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
 
         this.serialNumAssignmentsListGridContainer = this.enums.SN_SERIAL_ASSIGNS_LIST_GRID_CONTAINER;
         this.serialNumAssignmentsListGenericName = this.enums.SN_SERIAL_ASSIGNS_LIST_GENERIC_NAME;
-        this.serialNumAssignmentsList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -62,15 +62,22 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
             self.changeSelectedRow();
         });
 
+        $scope.$on('DELETE_RECORD', () => {
+            self.loadListData();
+            self.changeSelectedRow();
+        });
+
         this.loadListData();
     }
 
     loadListData() {
-        this.serialNumAssignmentsList = this.domain.serialNumAssignmentsGridData ? this.domain.serialNumAssignmentsGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.serialNumAssignmentsList );
+        if (!this.domain.serialNumAssignmentsGridData) {
+            this.domain.serialNumAssignmentsGridData = [];
+        }
+        this.pivotGridConfig = updatePivotGridConfig( this.domain.serialNumAssignmentsGridData );
         let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self.serialNumAssignmentsList.slice(),
+            "store":    self.domain.serialNumAssignmentsGridData.slice(),
             "paginate": false
         } );
         this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
@@ -179,7 +186,7 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
             getToolBarConfig( e, self, self.serialNumAssignmentsListGridContainer, self.serialNumAssignmentsListGenericName,
                 self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.serialNumAssignmentsList );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.serialNumAssignmentsGridData );
         };
         return gridConfig;
     }
@@ -187,7 +194,7 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.serialNumAssignmentsListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(() => {
-            setTimeout(()=> {
+            this.timeout(()=> {
                 this.scrollToSelectedListRow(dataGrid, this.domain.currentSerialNumAssignmentsRecordIndex);
             }, 100);
         });

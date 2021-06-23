@@ -1,4 +1,4 @@
-// LINT_TAG 8159DE33E2FA57E70FE7CE554C3684A5DB5E0BDC536D9082BDEF5640DBDBC754
+// LINT_TAG 1BB4ADDE6CA651A178E22F9CB083C178937AC5B166AD1F40F58429FCE84C9FF2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,21 +16,26 @@ class traceableElementTransactionsListController extends traceableElementTransac
         this.$scope = $scope;
         this.$compile = $compile;
         this.$state = $state;
+        this.timeout = $timeout;
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsListService = traceableElementTransactionsListService;
         this.userData = this.dataService.getUser().getUserData();
 
         this.transGridContainer = 'transGridContainer';
         this.transGenericName = this.enums.SFE_TRANSACTIONS_GENERIC_NAME;
-        this.transGridData = [];
 
         var self = this;
 
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
+        $scope.$on( 'RECORD_CHANGED', () => {
             self.changeSelectedRow();
         } );
 
-        $scope.$on( 'OPERATION_CHANGED', function ( ) {
+        $scope.$on( 'DELETE_RECORD', () => {
+            self.loadMapSource();
+            self.changeSelectedRow();
+        } );
+
+        $scope.$on( 'OPERATION_CHANGED', () => {
             self.activateList();
         } );
 
@@ -66,14 +71,16 @@ class traceableElementTransactionsListController extends traceableElementTransac
             }
         } else {
             //TODO for Standalone.
-            this.transGridData = this.domain.traceElementTransactionsListFromDb || [];
+            if (!this.domain.traceElementTransactionsListFromDb) {
+                this.domain.traceElementTransactionsListFromDb = [];
+            }
             this.loadMapSource();
         }
     }
 
     loadMapSource() {
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.transGridData.slice(),
+            "store":    this.domain.traceElementTransactionsListFromDb.slice(),
             "paginate": false
         } );
         this.domain.transDataGridResults = this.mapSource.store()._array.slice();
@@ -97,7 +104,6 @@ class traceableElementTransactionsListController extends traceableElementTransac
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.traceElementTransactionsListFromDb = data.snTransHist;
-                    this.transGridData = data.snTransHist;
                     this.loadMapSource();
                     this.clearDomainSelectedRow();
                 }
@@ -174,7 +180,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
                             $log.info('My filtered datasource', items);
                             self.domain.transDataGridResults = items;
                             self.setRecordAfterSortOrFilterChanged();
-                            setTimeout(()=> {
+                            this.timeout(()=> {
                                 e.component.repaint();
                             }, 100);
                         });
@@ -216,7 +222,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.transGridContainer );
         dataGrid.selectRows( this.domain.selectedGridRow, false ).then(()=>{
-            setTimeout(()=> {
+            this.timeout(()=> {
                 this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
             }, 100);
         });

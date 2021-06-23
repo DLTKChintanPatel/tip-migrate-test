@@ -1,4 +1,4 @@
-// LINT_TAG C9024598DE95A6C044ED941E4705D263DFE7D26C3E98ED41222674C093B7B4EE
+// LINT_TAG 6AECE7D465098BF2F1814AB3D3D29D266B8E4207E9A131F277024D2B4384FD71
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -192,7 +192,7 @@ class InternalCustSerialNumRelController extends ComponentController {
                     angular.element( "#internalCustSerialNumRelParentWarningModal" ).modal( "show" );
                 } else {
                     if ( params.isUpdating) {
-                        let rowIndex = this.domain.internalCustSerialNumRelGridData.indexOf( this.domain.selectedListRow );
+                        let rowIndex = this.domain.internalCustSerialNumRelGridData.findIndex(row => row.GSerialAssignPk == this.domain.selectedListRow.GSerialAssignPk );
                         if ( rowIndex > -1 ) {
                             this.domain.internalCustSerialNumRelGridData[rowIndex] = data.data.gSerialAssignRecord;
                         }

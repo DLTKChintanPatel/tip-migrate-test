@@ -1,4 +1,4 @@
-// LINT_TAG EDC5532FF4CF976FC81E498F476864F4F75B6620B96A10BA0525898CEC612482
+// LINT_TAG 3542F1DC676108C0ACFA1BDF5CC54DBCF9F33DCB0DBC744685B98E7536AEA85E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -304,7 +304,6 @@ class SnParamsController extends ComponentController {
                         }
                         data.data.snSetupRecord.isActive = "T";
                         this.domain.currentSnParamsRecordIndex = 0;
-                        this.domain.selectedListRow = {};
                         this.domain.selectedListRow = data.data.snSetupRecord;
                         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
                         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);

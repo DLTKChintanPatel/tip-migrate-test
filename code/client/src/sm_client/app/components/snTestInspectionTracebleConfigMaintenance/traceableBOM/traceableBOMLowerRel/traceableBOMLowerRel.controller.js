@@ -1,4 +1,4 @@
-// LINT_TAG 6E1CD2719C8C162C76CE1454CC7C38AC430C567DFC881B8FD9D5E06A8D69255C
+// LINT_TAG 3CF8F42CD0F8697559E3AEEFE4F1CD39FDFFCAD7E03B7A7CDC1B61F7646C6FBD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -20,6 +20,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.scope = $scope;
         this.$compile = $compile;
         this.parentScope = $scope.$parent.$parent;
+        this.timeout = $timeout;
         this.domain = traceablebomdomain;
         this.stateName = $state.current.name;
         this.dataService = dataService;
@@ -352,7 +353,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.traceableBOMLowerRelGridContainer);
         dataGrid.selectRows( this.domain.currentSelectedLowerRecord, false ).then(()=>{
-            setTimeout(()=> {
+            this.timeout(()=> {
                 this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordLowerIndex);
             }, 100);
         });
@@ -541,7 +542,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         if (this.domain.currentSelectedLowerRecord && this.domain.currentSelectedLowerRecord.snBomLowerPk === 0) {
             this.domain.traceableBOMLowerRelGridData.splice(this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord),
                 1);
-            this.domain.traceableBOMLowerGridResults.splice( currentRecordLowerIndex, 1 );  
+            this.domain.traceableBOMLowerGridResults.splice( currentRecordLowerIndex, 1 );
         } else {
             let copiedRow = angular.copy(this.orgSelectRowStatus);
             this.domain.traceableBOMLowerRelGridData[this.domain.traceableBOMLowerRelGridData.findIndex(item => item.llsn == this.domain.currentSelectedLowerRecord.llsn)] = copiedRow;
