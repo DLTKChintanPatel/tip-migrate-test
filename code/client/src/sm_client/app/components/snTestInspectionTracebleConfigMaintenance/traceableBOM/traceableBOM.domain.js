@@ -1,4 +1,4 @@
-// LINT_TAG 1383E589F1B76FB30BF11E013AE5F59C3F4AC84D93CEA0738F66E960FC2B6E5B
+// LINT_TAG 86E194573DB3597F3020695F0E8087C939A4D91D1DA944841EDADDAF353DC6ED
 'use strict';
 import $log from 'hlog';
 
@@ -27,6 +27,7 @@ class TraceableBOMDomain {
         };
         this.itemConfigRequired = null;
         this.modKeyMemo = '';
+        this.lowerLevelGridSettings = {};
     }
 
     clearFlags() {

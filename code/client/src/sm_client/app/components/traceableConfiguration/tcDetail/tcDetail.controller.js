@@ -3683,6 +3683,7 @@ class TcDetailController extends TraceableConfigurationController {
     openReceiverFindFormModal(forModifyKeyData = false) {
         this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.receiver = true;
+        angular.element("#receiverQuery").modal("show");
         this.$timeout(() => {
             angular.element("#receiverQuery").modal("show");
             openReceiverFindForm(this);
@@ -4245,8 +4246,9 @@ class TcDetailController extends TraceableConfigurationController {
                     if (index != -1) {
                         this.domain.currentGridResults.splice(index, 1);
                     }
+                    this.domain.allSelectedListRows = [];
                     this.domain.tcSelectedRow = null;
-                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentRecordIndex = -1;
                     this.$state.go( "app.traceableconfiguration.tclist");
                 }
             });
