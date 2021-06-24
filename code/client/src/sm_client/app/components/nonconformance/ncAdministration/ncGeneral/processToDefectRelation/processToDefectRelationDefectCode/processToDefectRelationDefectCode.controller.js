@@ -1,4 +1,4 @@
-// LINT_TAG ABAE1CBDB88BEC15A314189D9377E080929BE287C5D1D4F447BDAA6260956103
+// LINT_TAG 34E294DEF1BC1F6E7BAC37D1D09FB8457C465FFD2F99AE5FF822C61F09B1B332
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -30,6 +30,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         }
 
         this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
         this.multiSelectDefectFindForm = false;
@@ -50,6 +51,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                 dataGrid.selectRows(self.selectedRelation, false);
             }
             self.relationDataEdited = false;
+            self.domain.recordEdited = false;
         });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
@@ -102,6 +104,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
     addDefectCodeRelation() {
         var self = this;
         this.relationDataEdited = true;
+        this.domain.recordEdited = true;
         this.relationNewRecord = true;
         let params = {
             "origBusinessUnit":      this.userData.businessUnit,
@@ -186,6 +189,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         }
 
         this.relationDataEdited = false;
+        this.domain.recordEdited = true;
         this.relationNewRecord = false;
     }
 
@@ -284,6 +288,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
+                                    self.domain.recordEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
@@ -355,12 +360,14 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             this.LocationGridkey.businessUnit = data[0].businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
+            this.domain.recordEdited = true;
             this.relationNewRecord = true;
         }
     }
     //Find Form End
 
     saveProcessToDefectRel(data) {
+        this.relationDataEdited = false;
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
@@ -434,6 +441,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                 } else {
                     if (this.multiSelectDefectFindForm) {
                         this.relationDataEdited = false;
+                        this.relationDataEdited = false;
                         this.relationNewRecord = false;
                         this.multiSelectDefectFindForm = false;
                     }
@@ -445,6 +453,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
     }
 
     setParamOnError() {
+        this.relationDataEdited = true;
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

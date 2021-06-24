@@ -1,9 +1,9 @@
-// LINT_TAG E8CE881EB1C7A159DE5B6A9174B5E5E0089FC5252C25363CAA4C50CBF0D0531A
+// LINT_TAG BEB79C5D4BDC02F1D9EF7D40BE3B2F070D80B62A60F95F66833E513FC62A782A
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
 
 class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     constructor ( amSpecificCriteriaService, dataService, amspecificcriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
@@ -71,7 +71,6 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
 
     loadListData () {
         this.amSpecificCriteriaList = this.domain.criteriaGridData ? this.domain.criteriaGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.amSpecificCriteriaList );
 
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    this.amSpecificCriteriaList,
@@ -193,8 +192,6 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( this, this.amSpecificCriteriaListGridContainer, this.amSpecificCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.amSpecificCriteriaListGridContainer, this.amSpecificCriteriaListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.amSpecificCriteriaList );
         };
         return gridConfig;
     }

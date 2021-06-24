@@ -1,4 +1,4 @@
-// LINT_TAG 784B3821878E8F76FDB71D7D4AB123769A92D7DD72E66E66A1B0578CE689E9E1
+// LINT_TAG 14463793457B4F3E10334A0A463BD1C38F6F25A0AEE1A3298322C7D315A381A
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -78,9 +78,11 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.snAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.snAttachmentSettings ];
     }
 
     loadCommentData() {
@@ -262,8 +264,6 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.historyListGridContainer, this.historyListGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.historyList );
         };
         return gridConfig;
     }

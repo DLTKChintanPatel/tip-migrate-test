@@ -1,4 +1,4 @@
-// LINT_TAG 9A458D5F3431EB7F04995B257F845F5F4BDF1A8EB039BC0EC873746902E5BE51
+// LINT_TAG C5EF04466F0497A72E116743C5100FB800A46252DE6BD3C82E6A606915619026
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -206,6 +206,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
                 angular.element("#warningMessTraceEleTransactQueryModal").modal("show");
             } else {
                 this.domain.clear();
+                this.domain.gridSettings = {};
                 this.domain.traceElementTransactionsListFromDb = data.traceElementTransactionsList || [];
                 this.domain.selectedGridRow = null;
                 this.domain.transDataGridResults = null;

@@ -1,4 +1,4 @@
-// LINT_TAG DEE21B742648EAB1C1013A09567BC462F89E5F90ECF756766A74220D3421013E
+// LINT_TAG 87A7A10AF15603A2EC0A47E4078D19328E0B4601198922D26A8392462E4D6E8F
 'use strict';
 
 class Enums {
@@ -66,6 +66,8 @@ class Enums {
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
+        this.DM_LIST_PIVOT_CONTAINER = 'dmListPivotContainer';
+        this.DM_LIST_PIVOT_GENERIC_NAME = 'dmListPivotGenericName';
 
         //CH Grids
         this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
@@ -642,6 +644,12 @@ class Enums {
         this.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME = "wareHousePartNumberRelationGenericName";
         this.FACTORY_CODE_LIST_GRID_CONTAINER = "factoryCodeListGridContainer";
         this.FACTORY_CODE_LIST_GENERIC_NAME = "factoryCodeListGenericName";
+        this.FACTORY_TO_DEFECT_REL_LIST_GRID_CONTAINER = "factoryToDefectRelListGridContainer";
+        this.FACTORY_TO_DEFECT_REL_LIST_GRID_GENERIC_NAME = "factoryToDefectRelListGridGenericName";
+        this.FACTORY_TO_OPERATION_REL_LIST_GRID_CONTAINER = "factoryToOperationRelListGridContainer";
+        this.FACTORY_TO_OPERATION_REL_LIST_GRID_GENERIC_NAME = "factoryToOperationRelListGridGenericName";
+        this.DEFECT_TO_FACTORY_REL_LIST_GRID_CONTAINER = "defectToFactoryRelListGridContainer";
+        this.DEFECT_TO_FACTORY_REL_LIST_GRID_GENERIC_NAME = "defectToFactoryRelListGridGenericName";
         this.COMMODITY_CODE_LIST_GRID_CONTAINER = "commodityCodeListGridContainer";
         this.COMMODITY_CODE_LIST_GENERIC_NAME = "commodityCodeListGenericName";
         this.PART_GROUP_LIST_GRID_CONTAINER = "partGroupListGridContainer";
@@ -663,8 +671,10 @@ class Enums {
         this.SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer";
         this.SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName";
 
+        this.WORK_CENTER_LIST_GRID_CONTAINER = "workCenteredGridContainer";
         this.WORK_CENTER_LIST_GENERIC_NAME = "workCenterdGenericName";
         this.CUSTOMER_MASTER_LIST_GENERIC_NAME = "customerMasterListGenericName";
+        this.CUSTOMER_MASTER_LIST_GRID_CONTAINER = "customerMasterListConteiner";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
@@ -1671,6 +1681,66 @@ class Enums {
         // RSK Type List
         this.RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer";
         this.RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName";
+
+	    // MD Cause Code
+        this.MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer";
+        this.MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName";
+
+        // MD Complaint Code
+        this.MD_COMPLAINT_CODE_LIST_GRID_CONTAINER = "mdComplaintCodeGridContainer";
+        this.MD_COMPLAINT_CODE_LIST_GENERIC_NAME = "mdComplaintCodeGridGenericName";
+
+        // MD Corrective Action
+        this.MD_CORRECTIVE_ACTION_LIST_GRID_CONTAINER = "mdCorrectiveActionGridContainer";
+        this.MD_CORRECTIVE_ACTION_LIST_GENERIC_NAME = "mdCorrectiveActionGridGenericName";
+
+        // MD Defect Code
+        this.MD_DEFECT_CODE_LIST_GRID_CONTAINER = "mdDefectCodeGridContainer";
+        this.MD_DEFECT_CODE_LIST_GENERIC_NAME = "mdDefectCodeGridGenericName";
+
+        // MD Design Authority
+        this.MD_DESIGN_AUTHORITY_LIST_GRID_CONTAINER = "mdDesignAuthorityGridContainer";
+        this.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME = "mdDesignAuthorityGridGenericName";
+
+        // MD Defect Location
+        this.MD_DEFECT_LOCATION_LIST_GRID_CONTAINER = "mdDefectLocationGridContainer";
+        this.MD_DEFECT_LOCATION_LIST_GENERIC_NAME = "mdDefectLocationGridGenericName";
+
+        // MD Fracas
+        this.MD_FRACAS_LIST_GRID_CONTAINER = "mdFracasGridContainer";
+        this.MD_FRACAS_LIST_GENERIC_NAME = "mdFracasGridGenericName";
+
+        // MD Location Code
+        this.MD_LOCATION_CODE_GRID_CONTAINER = "mdLocationCodeGridContainer";
+        this.MD_LOCATION_CODE_GENERIC_NAME = "mdLocationCodeGridGenericName";
+
+        // MD Process Code
+        this.MD_PROCESS_CODE_GRID_CONTAINER = "mdProcessCodeGridContainer";
+        this.MD_PROCESS_CODE_GENERIC_NAME = "mdProcessCodeGridGenericName";
+
+        // MD Product Group
+        this.MD_PRODUCT_GROUP_GRID_CONTAINER = "mdProductGroupGridContainer";
+        this.MD_PRODUCT_GROUP_GENERIC_NAME = "mdProductGroupGridGenericName";
+
+        // MD Product Subgroup
+        this.MD_PRODUCT_SUBGROUP_GRID_CONTAINER = "mdProductSubgroupGridContainer";
+        this.MD_PRODUCT_SUBGROUP_GENERIC_NAME = "mdProductSubgroupGridGenericName";
+
+        // MD Program Code
+        this.MD_PROGRAM_CODE_GRID_CONTAINER = "mdProgramCodeGridContainer";
+        this.MD_PROGRAM_CODE_GENERIC_NAME = "mdProgramCodeGridGenericName";
+
+        //MD Process to defect relation
+        this.PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER = "mdProcessToDefectRelationGridContainer";
+        this.PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME = "mdProcessToDefectRelationGridGenericName";
+
+        //MD Program to project relation
+        this.PROGRAM_TO_PROJECT_LIST_GRID_CONTAINER = "mdProgramToProjectRelationGridContainer";
+        this.PROGRAM_TO_PROJECT_LIST_GRID_GENERIC_NAME = "mdProgramToProjectRelationGridGenericName";
+
+        //MD Program to project relation
+        this.PROJECT_TO_PROGRAM_LIST_GRID_CONTAINER = "mdProjectToProgramRelationGridContainer";
+        this.PROJECT_TO_PROGRAM_LIST_GRID_GENERIC_NAME = "mdProjectToProgramRelationGridGenericName";
     }
 }
 

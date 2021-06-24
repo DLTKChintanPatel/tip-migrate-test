@@ -1,9 +1,10 @@
-// LINT_TAG B8E39B04DADD2EECE7529A9E3D0FAD8C990590DA10B83D4E2437353C7D20E502
+// LINT_TAG 110E10BB2415ED7D42B2AA1717ED878392EBC945C8A59CDA3BD97FDCF65FA9AB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class InternalCustSerialNumRelController extends ComponentController {
     constructor ( name, dataService, internalcustserialnumreldomain, internalcustserialnumrelservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -15,6 +16,7 @@ class InternalCustSerialNumRelController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.internalcustserialnumrelservice = internalcustserialnumrelservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -174,42 +176,49 @@ class InternalCustSerialNumRelController extends ComponentController {
     }
 
     saveDataToDb () {
-        $log.info( "saveDataToDb" );
-        if (this.domain.selectedListRow) {
-            this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
-            let params = {
-                "gSerialAssignRecord": this.domain.selectedListRow,
-                "businessUnit":        this.domain.selectedListRow.businessUnit,
-                "isUpdating":          this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
-                "isCreating":          false,
-                "isDeleting":          false,
-                "fromScreen":          "INTERNAL_CUST_SN_REL"
-            };
-            this.dataService.updateInternalCustSerialNumRel( params ).then( data =>{
-                $log.info( "saveDataToDb result: ", data );
-                if ( data.data.message ) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element( "#internalCustSerialNumRelParentWarningModal" ).modal( "show" );
-                } else {
-                    if ( params.isUpdating) {
-                        this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex] = data.data.gSerialAssignRecord;
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            $log.info( "saveDataToDb" );
+            if (this.domain.selectedListRow) {
+                this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
+                let params = {
+                    "gSerialAssignRecord": this.domain.selectedListRow,
+                    "businessUnit":        this.domain.selectedListRow.businessUnit,
+                    "isUpdating":          this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
+                    "isCreating":          false,
+                    "isDeleting":          false,
+                    "fromScreen":          "INTERNAL_CUST_SN_REL"
+                };
+                this.dataService.updateInternalCustSerialNumRel( params ).then( data =>{
+                    $log.info( "saveDataToDb result: ", data );
+                    if ( data.data.message ) {
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element( "#internalCustSerialNumRelParentWarningModal" ).modal( "show" );
+                    } else {
+                        if ( params.isUpdating) {
+                            let rowIndex = this.domain.internalCustSerialNumRelGridData.findIndex(row => row.GSerialAssignPk == this.domain.selectedListRow.GSerialAssignPk );
+                            if ( rowIndex > -1 ) {
+                                this.domain.internalCustSerialNumRelGridData[rowIndex] = data.data.gSerialAssignRecord;
+                            }
+                            this.domain.currentGridResults[this.domain.currentInternalCustSerialNumRelRecordIndex] = data.data.gSerialAssignRecord;
+                        }
+                        this.setRecord( data.data.gSerialAssignRecord, this.Scope );
                     }
-
-                    this.setRecord( data.data.gSerialAssignRecord, this.Scope );
-                }
-            });
-        }
+                });
+            }
+        });
     }
 
     cancelEdit () {
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.dataChanged = false;
-        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.domain.selectedListRow.isCustSnAttachmentRevised = "F";
-        this.domain.selectedListRow.isCustSnTextRevised = "F";
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.dataChanged = false;
+            this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            this.domain.selectedListRow.isCustSnAttachmentRevised = "F";
+            this.domain.selectedListRow.isCustSnTextRevised = "F";
+            this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     dataModified() {

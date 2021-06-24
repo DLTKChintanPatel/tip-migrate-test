@@ -1,7 +1,8 @@
-// LINT_TAG D8A14836A4CBA08811D9F3A6783E70E11A88A911F060D29DF0B196B91D90B5B5
+// LINT_TAG 4B2423B6C6B4CE3BC48BCE3FE05CE14F3C8ABE415E761F7037AFF64D82947CA8
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class SnParamsCommentsController extends SnParamsController {
     constructor(snParamsCommentsService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -15,6 +16,7 @@ class SnParamsCommentsController extends SnParamsController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
+        this.hasSavedAttachmentBars = false;
 
         var self = this;
 
@@ -62,6 +64,7 @@ class SnParamsCommentsController extends SnParamsController {
         };
 
         this.setupAttachBars( this.snParamsAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.snParamsAttachmentSettings ];
     }
 
     loadSnSetupCommentsData() {
@@ -122,6 +125,14 @@ class SnParamsCommentsController extends SnParamsController {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snParamsCommentsWarningModal' ).modal( 'show' );
+                    } else {
+                        if (!this.hasSavedAttachmentBars) {
+                            event.preventDefault();
+                            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                this.hasSavedAttachmentBars = true;
+                                this.$state.go(super.getGoingToState());
+                            });
+                        }
                     }
                 }
                 doLogout = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 68B9BA1858CED7277F48B90F5D7D03E28E9265B6522FB9226905D2DBD96280E1
+// LINT_TAG 9BCEFA732F6F5833119F25EBFF90328BE93B3208C38DE0B58FAE5F68BD4BDFFF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -405,6 +405,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                         self.changeSelectedRow();
                         self.initializeRiIdentificationFields();
                     }
+                    self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
                 }
 
                 let newFilter = e.component.getCombinedFilter();
@@ -481,6 +482,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 self.domain.allSelectedListRows = e.selectedRowsData;
                 self.domain.currentSelectedRI = e.selectedRowsData[0];
                 self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
             } else {
                 self.clearGridSelection();
             }
@@ -553,7 +555,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 }
             });
         }
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord;
     }
 
     formatDate(riRecord) {
@@ -580,11 +582,13 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     canReProcessForAutomation() {
-        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && this.domain.riPwAdmin && this.domain.riPwAdmin.allowReprocessAutomation == 'T' && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
+        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && this.domain.riPwAdmin && this.domain.riPwAdmin.allowReprocessAutomation == 'T'
+                    && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T'
+                            || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T') && !this.domain.readOnlyRiRecord);
     }
 
     canMassReassign() {
-        return (this.domain.riPwAdmin && this.domain.riPwAdmin.allowMassUpdateRi == 'T' && !this.domain.isScreenReadOnly);
+        return (this.domain.riPwAdmin && this.domain.riPwAdmin.allowMassUpdateRi == 'T' && !this.domain.isScreenReadOnly && !this.domain.readOnlyRiRecord);
     }
 
     reprocessForAutomation() {

@@ -3290,7 +3290,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngBlurEventName":         "positiveValue",
             "helpdoc_key":             "LOT_QUANTITY",
             "integerLen":              10,
-            "floatLen":                0
+            "floatLen":                4
         },
         {
             "id":                      "ncQtyInsp",
@@ -3309,7 +3309,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "INSPECTION_QUANTITY"
+            "helpdoc_key":             "INSPECTION_QUANTITY",
+            "integerLen":              10,
+            "floatLen":                4
         },
         {
             "id":                      "ncQtyNc",
@@ -3328,7 +3330,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "QUANTITY_NONCONFORMING"
+            "helpdoc_key":             "QUANTITY_NONCONFORMING",
+            "integerLen":              10,
+            "floatLen":                4
         },
         {
             "id":                      "ncPnCost",

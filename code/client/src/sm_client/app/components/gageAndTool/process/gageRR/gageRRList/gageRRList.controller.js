@@ -1,4 +1,4 @@
-// LINT_TAG 40475BC3B53D57535F1BAD82848B394400A4427E80806D1DBAEB4733EE0D2B3B
+// LINT_TAG 7D4B846F29CDAB1498F67703031ADC657BFED06E24AF8FA74B1690212ED6D6B5
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -61,7 +61,6 @@ class GageRRListController extends GageRRController {
 
     loadListData() {
         this.gageRRList = this.domain.gageRRGridData ? this.domain.gageRRGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.gageRRList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.gageRRList,
@@ -182,8 +181,6 @@ class GageRRListController extends GageRRController {
         gridConfig.stateStoring = initGridStateStoring( self, self.gageRRListGridContainer, self.gageRRListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.gageRRListGridContainer, self.gageRRListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.gageRRList );
         };
         return gridConfig;
     }

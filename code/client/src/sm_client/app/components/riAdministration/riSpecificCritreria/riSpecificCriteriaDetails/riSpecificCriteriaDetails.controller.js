@@ -1,4 +1,4 @@
-// LINT_TAG 32A623DCE2EBA8C4447A837B60E7BC7E570904A2408A701A89857E52667761CA
+// LINT_TAG ABE05DA7F5DB08C3713978FABA92B6AF33BDABB4A810B1C4AAA6D47D78322EAC
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -80,6 +80,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             self.requiredToolChanged = false;
             self.domain.customDataEdited = false;
             // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
+            self.initializeCustomDataVariables();
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
@@ -1145,8 +1146,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.riSpecificCriteriaHistoryListGridContainer, self.riSpecificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riSpecificCriteriaHistoryListGridContainer, self.riSpecificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riSpecificCriteriaHistoryList );
         };
         return gridConfig;
     }
@@ -1491,7 +1490,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.editCustomDataRow = false;
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         this.numOfCurrentCustomRows = this.customDataCalcGridData.length;
-        this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+        this.currentCustomGrid = null;
+        this.domain.segmentRecord = {};
         this.domain.customDataEdited = false;
     }
 
@@ -1732,7 +1732,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     loadCustomElements() {
-        this.domain.segmentRecord = {};
         this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
         let params = {
@@ -1743,37 +1742,44 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.customDataCaptureView = {};
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.dataService.getAllCustomElements(params).then(data => {
-                angular.element("#customDataCalcModal").modal("show");
-                let message = data.data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                } else {
-                    if (data.data.elements && data.data.elements.length > 0) {
-                        this.customDataCaptureView = data.data.elements[0];
-                        this.customDataCaptureView.id = this.customDataCaptureView.elementId;
-                        //Convert String to JSON object
-                        if (this.customDataCaptureView.attributes) {
-                            let lData = JSON.parse(this.customDataCaptureView.attributes);
-                            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                            lData.tempNumMinValue = angular.copy(lData.numMinValue);
-                            lData.numMaxValue = null;
-                            lData.numMinValue = null;
-                            for (let key in lData) {
-                                this.customDataCaptureView[key] = lData[key];
-                            }
-                        }
-                        if (this.customDataCaptureView.elementType === 'customDataCalculation') {
-                            this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : [];
-                            this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
-                            this.domain.segmentRecord = this.customDataCaptureView;
-                        }
+            if (!this.currentCustomGrid) {
+                this.currentCustomGrid = [];
+                return this.dataService.getAllCustomElements(params).then(data => {
+                    angular.element("#customDataCalcModal").modal("show");
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     } else {
-                        this.createNewCustomElement();
+                        if (data.data.elements && data.data.elements.length > 0) {
+                            this.customDataCaptureView = data.data.elements[0];
+                            this.customDataCaptureView.id = this.customDataCaptureView.elementId;
+                            //Convert String to JSON object
+                            if (this.customDataCaptureView.attributes) {
+                                let lData = JSON.parse(this.customDataCaptureView.attributes);
+                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                                lData.numMaxValue = null;
+                                lData.numMinValue = null;
+                                for (let key in lData) {
+                                    this.customDataCaptureView[key] = lData[key];
+                                }
+                            }
+                            if (this.customDataCaptureView.elementType === 'customDataCalculation') {
+                                this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : [];
+                                this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+                                this.domain.segmentRecord = this.customDataCaptureView;
+                            }
+                        } else {
+                            this.createNewCustomElement();
+                        }
                     }
-                }
-            });
+                });
+            } else {
+                this.customDataCalcGridData = angular.copy(this.currentCustomGrid);
+                angular.element("#customDataCalcModal").modal("show");
+            }
         }
+        return Promise.resolve();
     }
 
     createNewCustomElement() {

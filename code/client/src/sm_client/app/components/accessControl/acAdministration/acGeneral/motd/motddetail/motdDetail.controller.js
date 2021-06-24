@@ -1,4 +1,4 @@
-// LINT_TAG 90551C48DEB8EFBD662603DEE48E944C61F129D6C117B53238C1AB1FF1AB158A
+// LINT_TAG 4F51E94E548C891655FCF7C714978D0302131AF8790E54F3002ED7704479592D
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -178,7 +178,8 @@ class MotdDetailController extends MotdController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       this.record.attachmentGrp,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
         this.setupAttachBars(this.motdAttachmentSettings);
         this.domain.allAttachmentBarSettings = [ this.motdAttachmentSettings ];

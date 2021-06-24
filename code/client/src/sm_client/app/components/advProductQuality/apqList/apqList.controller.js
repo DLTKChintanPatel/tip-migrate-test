@@ -1,9 +1,9 @@
-// LINT_TAG DFFEF21552399F205077F9C528275E074E801E2B8AC06F92AA8FFC7CBFB3D90
+// LINT_TAG 7E450BAE89A1880E745B3243FB8AB2FE85E79C4F939F3EDCD5E32EE14710B1E7
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class ApqListController extends AdvProductQualityController {
     constructor ( apqListService, advProductQualityService, dataService, advProductQualityDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
