@@ -1,4 +1,4 @@
-// LINT_TAG 7C82B0034A4FFBEF1DE9468B677BCC71F2C4E6210ACE73A19A644E92147F15C2
+// LINT_TAG F633F0307CA3552141971F7CCA0F51DF18D45C14B72D074D79F343A077246426
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1572,7 +1572,7 @@ public class ReceivingInspectionService {
                     Set<String> clauses = new HashSet<>();
                     List<String> poClauses = null;
                     if(StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
-                        poClauses = purchasingDetailDAO.getClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+                        poClauses = purchasingDetailDAO.getClauseCodesWithHeader(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
                     }
                     if(poClauses != null) {
                         clauses.addAll(poClauses);
@@ -2727,7 +2727,7 @@ public class ReceivingInspectionService {
             List<PoLineClauseCodeRelationDTO> poClauses = null;
             List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
             if (StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
-                poClauses = receivingDAO.getPoLineClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+                poClauses = receivingDAO.getPoLineClauseCodesForRiInitiation(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
             }
             if (StringUtils.isNotEmpty(riRecord.getPartGroup())) {
                 pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(session, riRecord.getPartGroup(), buList);

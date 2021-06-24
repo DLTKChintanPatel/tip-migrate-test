@@ -234,6 +234,32 @@ public class RskType extends DomainBase {
     private String calcWflDueWithDefFlwDays;
     private String subtierSupplierValidate;
     private String statusForTaskEmail;
+    private Long riskPriorityMedThres;
+    private Long riskPriorityHighThres;
+    private Long riskPriorityExtrThres;
+    private String riskPriorityLowColor;
+    private String riskPriorityMedColor;
+    private String riskPriorityHighColor;
+    private String riskPriorityExtrColor;
+    private String riskPriorityLowCaReq;
+    private String riskPriorityMedCaReq;
+    private String riskPriorityHighCaReq;
+    private String riskPriorityExtrCaReq;
+    private String limitTaskPlanComplete;
+    private Long specifiedRpn;
+    private String riskEvaluationAcceptable;
+    private String riskEvaluationTolerable;
+    private String riskEvaluationUndesirable;
+    private String riskEvaluationIntolerable;
+    private String riskEvaluationRare;
+    private String riskEvaluationImprobable;
+    private String riskEvaluationPossible;
+    private String riskEvaluationProbable;
+    private String reqAllLinkedCaCls;
+    private String alwTaskPlanCompleteWoCa;
+    private String reqClsCaForTaskPlanComp;
+    private String transferTextForCa;
+    private String useRskTypeToCaTypeRel;
 
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
@@ -2018,5 +2044,211 @@ public class RskType extends DomainBase {
         this.appliesToSr = appliesToSr;
     }
 
+    public Long getRiskPriorityMedThres() {
+        return riskPriorityMedThres;
+    }
 
+    public void setRiskPriorityMedThres(Long riskPriorityMedThres) {
+        this.riskPriorityMedThres = riskPriorityMedThres;
+    }
+
+    public Long getRiskPriorityHighThres() {
+        return riskPriorityHighThres;
+    }
+
+    public void setRiskPriorityHighThres(Long riskPriorityHighThres) {
+        this.riskPriorityHighThres = riskPriorityHighThres;
+    }
+
+    public Long getRiskPriorityExtrThres() {
+        return riskPriorityExtrThres;
+    }
+
+    public void setRiskPriorityExtrThres(Long riskPriorityExtrThres) {
+        this.riskPriorityExtrThres = riskPriorityExtrThres;
+    }
+
+    public String getRiskPriorityLowColor() {
+        return riskPriorityLowColor;
+    }
+
+    public void setRiskPriorityLowColor(String riskPriorityLowColor) {
+        this.riskPriorityLowColor = riskPriorityLowColor;
+    }
+
+    public String getRiskPriorityMedColor() {
+        return riskPriorityMedColor;
+    }
+
+    public void setRiskPriorityMedColor(String riskPriorityMedColor) {
+        this.riskPriorityMedColor = riskPriorityMedColor;
+    }
+
+    public String getRiskPriorityHighColor() {
+        return riskPriorityHighColor;
+    }
+
+    public void setRiskPriorityHighColor(String riskPriorityHighColor) {
+        this.riskPriorityHighColor = riskPriorityHighColor;
+    }
+
+    public String getRiskPriorityExtrColor() {
+        return riskPriorityExtrColor;
+    }
+
+    public void setRiskPriorityExtrColor(String riskPriorityExtrColor) {
+        this.riskPriorityExtrColor = riskPriorityExtrColor;
+    }
+
+    public String getRiskPriorityLowCaReq() {
+        return riskPriorityLowCaReq;
+    }
+
+    public void setRiskPriorityLowCaReq(String riskPriorityLowCaReq) {
+        this.riskPriorityLowCaReq = riskPriorityLowCaReq;
+    }
+
+    public String getRiskPriorityMedCaReq() {
+        return riskPriorityMedCaReq;
+    }
+
+    public void setRiskPriorityMedCaReq(String riskPriorityMedCaReq) {
+        this.riskPriorityMedCaReq = riskPriorityMedCaReq;
+    }
+
+    public String getRiskPriorityHighCaReq() {
+        return riskPriorityHighCaReq;
+    }
+
+    public void setRiskPriorityHighCaReq(String riskPriorityHighCaReq) {
+        this.riskPriorityHighCaReq = riskPriorityHighCaReq;
+    }
+
+    public String getRiskPriorityExtrCaReq() {
+        return riskPriorityExtrCaReq;
+    }
+
+    public void setRiskPriorityExtrCaReq(String riskPriorityExtrCaReq) {
+        this.riskPriorityExtrCaReq = riskPriorityExtrCaReq;
+    }
+
+    public String getLimitTaskPlanComplete() {
+        return limitTaskPlanComplete;
+    }
+
+    public void setLimitTaskPlanComplete(String limitTaskPlanComplete) {
+        this.limitTaskPlanComplete = limitTaskPlanComplete;
+    }
+
+    public Long getSpecifiedRpn() {
+        return specifiedRpn;
+    }
+
+    public void setSpecifiedRpn(Long specifiedRpn) {
+        this.specifiedRpn = specifiedRpn;
+    }
+
+    public String getRiskEvaluationAcceptable() {
+        return riskEvaluationAcceptable;
+    }
+
+    public void setRiskEvaluationAcceptable(String riskEvaluationAcceptable) {
+        this.riskEvaluationAcceptable = riskEvaluationAcceptable;
+    }
+
+    public String getRiskEvaluationTolerable() {
+        return riskEvaluationTolerable;
+    }
+
+    public void setRiskEvaluationTolerable(String riskEvaluationTolerable) {
+        this.riskEvaluationTolerable = riskEvaluationTolerable;
+    }
+
+    public String getRiskEvaluationUndesirable() {
+        return riskEvaluationUndesirable;
+    }
+
+    public void setRiskEvaluationUndesirable(String riskEvaluationUndesirable) {
+        this.riskEvaluationUndesirable = riskEvaluationUndesirable;
+    }
+
+    public String getRiskEvaluationIntolerable() {
+        return riskEvaluationIntolerable;
+    }
+
+    public void setRiskEvaluationIntolerable(String riskEvaluationIntolerable) {
+        this.riskEvaluationIntolerable = riskEvaluationIntolerable;
+    }
+
+    public String getRiskEvaluationRare() {
+        return riskEvaluationRare;
+    }
+
+    public void setRiskEvaluationRare(String riskEvaluationRare) {
+        this.riskEvaluationRare = riskEvaluationRare;
+    }
+
+    public String getRiskEvaluationImprobable() {
+        return riskEvaluationImprobable;
+    }
+
+    public void setRiskEvaluationImprobable(String riskEvaluationImprobable) {
+        this.riskEvaluationImprobable = riskEvaluationImprobable;
+    }
+
+    public String getRiskEvaluationPossible() {
+        return riskEvaluationPossible;
+    }
+
+    public void setRiskEvaluationPossible(String riskEvaluationPossible) {
+        this.riskEvaluationPossible = riskEvaluationPossible;
+    }
+
+    public String getRiskEvaluationProbable() {
+        return riskEvaluationProbable;
+    }
+
+    public void setRiskEvaluationProbable(String riskEvaluationProbable) {
+        this.riskEvaluationProbable = riskEvaluationProbable;
+    }
+
+    public String getReqAllLinkedCaCls() {
+        return reqAllLinkedCaCls;
+    }
+
+    public void setReqAllLinkedCaCls(String reqAllLinkedCaCls) {
+        this.reqAllLinkedCaCls = reqAllLinkedCaCls;
+    }
+
+    public String getAlwTaskPlanCompleteWoCa() {
+        return alwTaskPlanCompleteWoCa;
+    }
+
+    public void setAlwTaskPlanCompleteWoCa(String alwTaskPlanCompleteWoCa) {
+        this.alwTaskPlanCompleteWoCa = alwTaskPlanCompleteWoCa;
+    }
+
+    public String getReqClsCaForTaskPlanComp() {
+        return reqClsCaForTaskPlanComp;
+    }
+
+    public void setReqClsCaForTaskPlanComp(String reqClsCaForTaskPlanComp) {
+        this.reqClsCaForTaskPlanComp = reqClsCaForTaskPlanComp;
+    }
+
+    public String getTransferTextForCa() {
+        return transferTextForCa;
+    }
+
+    public void setTransferTextForCa(String transferTextForCa) {
+        this.transferTextForCa = transferTextForCa;
+    }
+
+    public String getUseRskTypeToCaTypeRel() {
+        return useRskTypeToCaTypeRel;
+    }
+
+    public void setUseRskTypeToCaTypeRel(String useRskTypeToCaTypeRel) {
+        this.useRskTypeToCaTypeRel = useRskTypeToCaTypeRel;
+    }
 }

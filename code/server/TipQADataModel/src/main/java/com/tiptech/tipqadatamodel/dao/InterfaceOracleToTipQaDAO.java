@@ -1,4 +1,4 @@
-// LINT_TAG 10E4792ED5A17753D9C9F0F955757DC403595DFA7E9292D063DD42394F11873B
+// LINT_TAG 221CC0F5A087526689A58E5EEBDF66F75334638BB905E3DC182E145854BC8D55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3488,31 +3488,31 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     private List<Object[]> getHostPoLines(Session session, String viewName, Date lastRan, List<String> organizationIds) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("select LAST_UPDATE_DATE, " +
+        sql.append("select LAST_UPDATE_DATE, " + //0
                 "ORG_ID, " +
                 "PO_TYPE, " +
                 "PO_NUMBER, " +
-                "RELEASE_NUM, " +
+                "RELEASE_NUM, " + //4
                 "PO_LINE, " +
                 "SHIPMENT_NUM, " +
                 "SHIPMENT_QTY, " +
                 "SCHEDULE_DATE, " +
-                "DATE_MRP_NEEDED, " +
+                "DATE_MRP_NEEDED, " + // 9
                 "DATE_ORG_PROMISED, " +
                 "PART_NUMBER, " +
                 "PART_REVISION, " +
                 "VENDOR_ID, " +
-                "SUPPLIER, " +
+                "SUPPLIER, " + // 14
                 "SITE_CODE, " +
                 "SUPPLIER_PART_NUMBER, " +
                 "SHIP_TO_ORGANIZATION_ID, " +
                 "PO_LINE_STATUS, " +
-                "INSP_REQUIRED, " +
+                "INSP_REQUIRED, " + //19
                 "PROCESS_DATE, " +
                 "PURCHASE_TYPE, " +
                 "PURCH_NOTES, " +
                 "PO_HEADER_ID, " +
-                "PO_LINE_ID, " +
+                "PO_LINE_ID, " + // 24
                 "LINE_LOCATION_ID from  ").append(viewName).append(" ");
 
         sql.append("where upper(SHIP_TO_ORGANIZATION_ID) in ( :orgIds ) ");
@@ -3617,7 +3617,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                             List<Object[]> queries = subQuery.list();
                             StringBuilder headerText = new StringBuilder(1024);
-                            StringBuilder purchaseText = new StringBuilder(1024);
+                            StringBuilder purchaseText = new StringBuilder();
+                            String viewPurchNotes = StringHelper.getStringValueFromQueryResult(queryResult[22]);
+                            if(!StringHelper.isNullorEmpty(viewPurchNotes)) {
+                                purchaseText.append(viewPurchNotes)
+                                        .append("<br/><br/>");
+                            }
+
+                            purchaseText.append("Purchase Order Line Notes:<br/>");
+                            
                             for (Object[] QR : queries) {
                                 String poLevel = (String) QR[5];
                                 if ("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
@@ -3642,7 +3650,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 }
                             }
                             stgPoLineItem.setPurchaseHeaderText(headerText.toString());
-                            stgPoLineItem.setPurchaseText(purchaseText.toString());
+                            stgPoLineItem.setPurchaseText(purchaseText.toString().replaceAll("\\R", "<br/>"));
 
                         }
 
