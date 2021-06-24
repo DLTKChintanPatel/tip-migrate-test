@@ -1,4 +1,4 @@
-// LINT_TAG 6FE735A8DA25254537CB25371D71FF2F06839E807FA0803A0402123F357E7EF8
+// LINT_TAG 5909DAEA5055DC33AA04C29F5816A423DC8515A7B8357DE343FE220B74BB7621
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -55,9 +55,9 @@ class SmAddressController extends SupplierMasterController {
         let self = this;
         $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode) {
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != "N/A") {
                 self.getSiteDetails();
-            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
+            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T' && self.domain.currentSiteCode != "N/A") {
                 self.getSiteDetailsList();
             }
             //self.getSiteDetailsList();
@@ -79,7 +79,7 @@ class SmAddressController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode) {
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != "N/A") {
                 self.getSiteDetails();
             } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 self.getSiteDetailsList();
