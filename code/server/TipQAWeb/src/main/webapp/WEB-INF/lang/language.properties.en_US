@@ -10697,3 +10697,6 @@ RSK = RSK
 RSK_TASKS = RSK Tasks
 DUPLICATE_APQ_TYPE_USE_HISTORY = The APQ type already exists in the history record. Do you want to use the history data?
 SAP_ALLOWABLE_PERSONNEL_TYPE = Allowable Personnel Type
+DATE_CANNOT_BE_BEFORE = Date cannot be before %1%
+DATE_CANNOT_BE_AFTER = Date cannot be after %1%
+DATE_NEEDS_TO_BE_WITHIN = Date needs to be within %1% and %2%
