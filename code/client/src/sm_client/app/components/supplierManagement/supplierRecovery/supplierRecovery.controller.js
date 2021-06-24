@@ -1,4 +1,4 @@
-// LINT_TAG 919575E43B23F86AE8676B404A7E3D4E92A086D5293B2F2CB6CB1B946CFB13E3
+// LINT_TAG B955999B992D6A9593BBCADC6BF8C38EAD2CC6569B74D4CD27D8CA0B4C2441AD
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -129,8 +129,6 @@ class SupplierRecoveryController extends SupplierManagementController {
             "paginate": false
         });
         this.mapSourceGridData = this.mapSource.store()._array.slice();
-        this.sortOptions = null;
-        this.filter = null;
     }
 
     updateGridRow() {
