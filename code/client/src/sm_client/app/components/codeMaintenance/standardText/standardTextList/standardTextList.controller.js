@@ -1,4 +1,4 @@
-// LINT_TAG 4BCAA8A81818A5E817C14062B7609C7CFEC8AC0CD8A2F702B9E8292564A669BA
+// LINT_TAG 420BAB44318A2DD551671B0E010E568F1FD44324207BCD2AAC132962972BBCB9
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller';
@@ -43,9 +43,6 @@ class StandardTextListController extends StandardTextController {
         gridConfig.columns = self.standardTextListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'standard'
         };
