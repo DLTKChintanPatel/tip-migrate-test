@@ -1,4 +1,4 @@
-// LINT_TAG 7D2FC7E0971C09D1585DBD89C590A06D494FADE5A6290E5E2B68355316793047
+// LINT_TAG 8F9675E56C8664419E7939321603BB6EEB2D7EA7AE18B7BA78A3C8C94E592B5C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -613,6 +613,7 @@ class NcListController extends NonconformanceController {
                         if (!data.message || data.messageType === 'INFO') {
                             self.domain.setNcData(data.data);
                             super.setHeaderInfo(data.data.ncRecord, self.parentScope);
+                            self.domain.relatedNcTypeAllowsEdit = self.getNcTypeAllowEdit(self);
                             self.clearSelectedLetterAndLine();
                             if (data.data.ncRecord) {
                                 self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
