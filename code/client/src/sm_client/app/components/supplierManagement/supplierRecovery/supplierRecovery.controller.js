@@ -1,4 +1,4 @@
-// LINT_TAG B955999B992D6A9593BBCADC6BF8C38EAD2CC6569B74D4CD27D8CA0B4C2441AD
+// LINT_TAG 510EA1B4A83F4C0D36971B0D054E83E224C75997FB453F43C68BDFD667234401
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -104,7 +104,8 @@ class SupplierRecoveryController extends SupplierManagementController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         super.setupAttachBars(this.specificRemarksAttachSettings);
