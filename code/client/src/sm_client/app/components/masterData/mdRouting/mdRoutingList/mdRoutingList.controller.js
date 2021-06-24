@@ -1,4 +1,4 @@
-// LINT_TAG 592483DE90F0D9A819D0DEE54996F704630339F39E923736703CD3CD4EFA5E4C
+// LINT_TAG DF755C26B73D80FD6A39254462FEED0742DCE40A5A33ACE0837D45651958380A
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -71,7 +71,6 @@ class mdRoutingListController extends mdRoutingController {
         };
         const defaultContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            e.component.beginUpdate();
             $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             defaultContentReady(e);
