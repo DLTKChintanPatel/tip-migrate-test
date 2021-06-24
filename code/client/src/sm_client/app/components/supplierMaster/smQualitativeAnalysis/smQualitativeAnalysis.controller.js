@@ -1,4 +1,4 @@
-// LINT_TAG 83A99BF093BC95311DAA451076FD416EC8C5030C916942DBE3E56AEB8A043E3D
+// LINT_TAG 8321788CAFA128A63D6A6007BF9716104F7140EE3FC6288BD98702ECF1F0576E
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -17,7 +17,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.smQAContainer = 'smQAContainer';
         this.smQAAuditContainer = 'smQAAuditContainer';
         this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
-        this.messageDialogBoxService = messageDialogBoxService;s;
+        this.messageDialogBoxService = messageDialogBoxService;
         if (this.vari) {
             this.smQAGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -29,6 +29,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         }
         this.smPwadmin = this.domain.getSmPwadmin();
         this.suppliermasterSelectedRow = this.domain.getSmRecord();
+        this.targetRow = null;
         if (!this.domain.accessMap.qic) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -249,8 +250,15 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             this.dataModified();
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-            this.getMemoAndAttachment();
+            this.targetRow = e.currentDeselectedRowKeys[0];
+            if (this.targetRow) {
+                saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    this.targetRow = null;
+                    this.getMemoAndAttachment();
+                });
+            } else {
+                this.getMemoAndAttachment();
+            }
         };
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smQAContainer, this.smQAGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smQAContainer, this.smQAGenericName, this.gridConfigList, this.vari[0]);
@@ -328,6 +336,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
 
     saveCommentAttachments(attachmentGrp) {
         let row = this.getSelectedRow();
+        if (this.targetRow) {
+            row = this.targetRow;
+        }
         if (row != null) {
             row.attachmentGrp = attachmentGrp;
         }
