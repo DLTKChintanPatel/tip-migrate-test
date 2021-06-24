@@ -7113,6 +7113,14 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
+    private String getLoginIdForSAP(long id) {
+        String loginId = String.valueOf(id);
+        while(loginId.length() < 4) {
+            loginId = "0" + loginId;
+        }
+        return loginId;
+    }
+
     public Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -7144,7 +7152,7 @@ public class InterfaceToTipQaDataService {
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord, new HashMap<>(),
                             defaultAuditPropToSkip);
                     if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
-                        tmPersonnel.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                        tmPersonnel.setLoginid(getLoginIdForSAP(stgPersonnel.getStgPersonnelId()));
                     } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
                         tmPersonnel.setLoginid(stgPersonnel.getLoginid());
                     }
@@ -7245,7 +7253,7 @@ public class InterfaceToTipQaDataService {
                         applyOverwriteSettings(logId, agentInfo, stgPersonnel, acIds, newRecord, new HashMap<>(),
                                 defaultAuditPropToSkip);
                         if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
-                            acIds.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                            acIds.setLoginid(getLoginIdForSAP(stgPersonnel.getStgPersonnelId()));
                         } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
                             acIds.setLoginid(stgPersonnel.getLoginid());
                         }
