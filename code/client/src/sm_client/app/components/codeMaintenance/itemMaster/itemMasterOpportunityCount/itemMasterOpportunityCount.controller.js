@@ -1,4 +1,4 @@
-// LINT_TAG 81C7354E33F9D8753EF0B04965472A7D6622EF7EE4550A778897623AD28DAFF8
+// LINT_TAG 1222387322DF06B06D3D1A924762FFFFC2A6505821EBF379FF634A528B92BFF3
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -452,8 +452,6 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         gridConfig.stateStoring = initGridStateStoring( self, self.opportunityCountListGridContainer, self.opportunityCountListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.opportunityCountListGridContainer, self.opportunityCountListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.opportunityCountList );
         };
         return gridConfig;
     }

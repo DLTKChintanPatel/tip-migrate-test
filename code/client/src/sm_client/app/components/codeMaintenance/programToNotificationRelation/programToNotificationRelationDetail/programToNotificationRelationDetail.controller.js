@@ -1,4 +1,4 @@
-// LINT_TAG D9C84302E7D03373C20BE81A2C3F9014E3D843718A580AD5F93B4928B7623065
+// LINT_TAG 5E0916A2467091D6157E205D3C66259783116920A9738999215C5FC3587D1A8E
 'use strict';
 import $log from 'hlog';
 import ProgramToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -940,8 +940,6 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
         gridConfig.stateStoring = initGridStateStoring( self, self.programToNotificationRelationListGridContainer, self.programToNotificationRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.programToNotificationRelationListGridContainer, self.programToNotificationRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
     }

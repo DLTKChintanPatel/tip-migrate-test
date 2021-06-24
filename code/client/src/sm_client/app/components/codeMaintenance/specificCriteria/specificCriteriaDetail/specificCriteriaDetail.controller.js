@@ -1,4 +1,4 @@
-// LINT_TAG 4ABA3CF5BDA8ED761BF8715ACA143E23D7C690130FD60D59BA5F524A1D154682
+// LINT_TAG 8A56D4FEAB55AAB93204CFDCFC2D5AF501BB4045AFDDC451F7AAC65F58934CA9
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1252,8 +1252,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.specificCriteriaHistoryList );
         };
         return gridConfig;
     }

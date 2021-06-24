@@ -1360,7 +1360,7 @@ class RiskManagementController extends ComponentController {
     }
 
     isViewOnlyUIConfig() {
-        return lodash.get(this, 'userData.menuAccessMap.RSKfrmRskType1080.accessType', null) != 'E';
+        return lodash.get(this, 'userData.menuAccessMap.RSKfrmRskType1124.accessType', null) != 'E';
     }
 
     validateRequiredCustomFields(viewList = []) {

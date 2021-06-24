@@ -68,6 +68,8 @@ class Enums {
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
+        this.DM_LIST_PIVOT_CONTAINER = 'dmListPivotContainer';
+        this.DM_LIST_PIVOT_GENERIC_NAME = 'dmListPivotGenericName';
 
         //CH Grids
         this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';

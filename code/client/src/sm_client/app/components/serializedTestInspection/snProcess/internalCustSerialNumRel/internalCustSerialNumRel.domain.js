@@ -1,4 +1,4 @@
-// LINT_TAG 5B68F47E7EA8C10BE7326D0AAAB842298C0E8E2F414990E60A12E7B4FC2CBBF2
+// LINT_TAG 44FB335680F38CDE1DDFD2B6D1503FE5D1F52CB61009051C2130D895ACD92F0A
 'use strict';
 import $log from 'hlog';
 
@@ -28,6 +28,7 @@ class InternalCustSerialNumRelDomain {
         this.skillLevelHistoryList = [];
         this.snPwadmin = null;
         this.gridSettings = {};
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
@@ -39,6 +40,7 @@ class InternalCustSerialNumRelDomain {
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.gridSettings = {};
+        this.allAttachmentBarSettings = [];
     }
 
     headerFlagsReset() {

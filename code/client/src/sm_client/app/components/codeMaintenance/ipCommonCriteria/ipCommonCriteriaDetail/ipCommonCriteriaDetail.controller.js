@@ -1,4 +1,4 @@
-// LINT_TAG 7232236F76F99D16717D46E8DF7DFD46113B9589430A382F775D1CBF9CA0F033
+// LINT_TAG 8489BD240B4F392498F49BDBE5385708C4ABBABB7D490877A4158DA438A656CC
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -1309,8 +1309,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ipCommonCriteriaHistoryList );
         };
         return gridConfig;
     }

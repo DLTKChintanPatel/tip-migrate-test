@@ -1,8 +1,9 @@
-// LINT_TAG 3542F1DC676108C0ACFA1BDF5CC54DBCF9F33DCB0DBC744685B98E7536AEA85E
+// LINT_TAG D8D56DFAA5A8405E41989091FD6F634E1AD359DB0E5776BD58B979732565A3C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class SnParamsController extends ComponentController {
     constructor(name, dataService, snparamsdomain, snparamsservice, $state, $stateParams, $q, $scope) {
@@ -14,6 +15,7 @@ class SnParamsController extends ComponentController {
         this.snParamsScope = $scope;
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
         var self = this;
         super.activate();
     }
@@ -77,9 +79,11 @@ class SnParamsController extends ComponentController {
     }
 
     cancelEdit() {
-        this.resetFlags();
-        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.snParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.resetFlags();
+            this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            this.snParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     resetFlags() {
@@ -281,26 +285,36 @@ class SnParamsController extends ComponentController {
     }
 
     saveDataToDb() {
-        if (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit) {
-            this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
-            let params = {
-                "snSetupRecord": this.domain.selectedListRow,
-                "businessUnit":  this.domain.selectedListRow.businessUnit
-            };
-            this.dataService.updateSnSetup(params).then(data =>{
-                if (data.data.message) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#snParamsParentWarningModal").modal("show");
-                } else {
-                    if (data.data.snSetupRecord) {
-                        this.resetFlags();
-                        this.domain.selectedListRow.isActive = "F";
-                        if (this.domain.snParamsGridData.length > 0) {
-                            let snList = this.domain.snParamsGridData.map(ele => ele.snsetupSn);
-                            let index = snList.indexOf(Math.max(...snList));
-                            if (index > -1) {
-                                this.domain.snParamsGridData[index].isActive = "F";
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit) {
+                this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
+                let params = {
+                    "snSetupRecord": this.domain.selectedListRow,
+                    "businessUnit":  this.domain.selectedListRow.businessUnit
+                };
+                this.dataService.updateSnSetup(params).then(data =>{
+                    if (data.data.message) {
+                        this.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element("#snParamsParentWarningModal").modal("show");
+                    } else {
+                        if (data.data.snSetupRecord) {
+                            this.resetFlags();
+                            this.domain.selectedListRow.isActive = "F";
+                            if (this.domain.snParamsGridData.length > 0) {
+                                let snList = this.domain.snParamsGridData.map(ele => ele.snsetupSn);
+                                let index = snList.indexOf(Math.max(...snList));
+                                if (index > -1) {
+                                    this.domain.snParamsGridData[index].isActive = "F";
+                                }
                             }
+                            // data.data.snSetupRecord.isActive = "T";
+                            // this.domain.currentSnParamsRecordIndex = 0;
+                            // this.domain.selectedListRow = {};
+                            // this.domain.selectedListRow = data.data.snSetupRecord;
+                            // this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
+                            // this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                            // this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
+                            // this.$state.go( this.$state.current.name, {},  { "reload": this.$state.current.name } );
                         }
                         data.data.snSetupRecord.isActive = "T";
                         this.domain.currentSnParamsRecordIndex = 0;
@@ -310,9 +324,9 @@ class SnParamsController extends ComponentController {
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.$state.go( this.$state.current.name, {},  { "reload": this.$state.current.name } );
                     }
-                }
-            });
-        }
+                });
+            }
+        });
     }
 }
 export default SnParamsController;

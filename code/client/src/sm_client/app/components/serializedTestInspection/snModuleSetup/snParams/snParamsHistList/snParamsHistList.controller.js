@@ -1,4 +1,4 @@
-// LINT_TAG 67B6D6ADF3A9465AE8A456FBDCB13171B41D98A725AF623D6AA650F23167255
+// LINT_TAG B288459892B828902830DD0E358C5E3EB971822AAE7945740B9D7113475D3038
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -94,7 +94,6 @@ class SnParamsHistListController extends SnParamsController {
     }
 
     resetGridSettings() {
-        this.pivotGridConfig = updatePivotGridConfig( this.domain.snParamsGridData );
         let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self.domain.snParamsGridData.slice(),
@@ -199,8 +198,6 @@ class SnParamsHistListController extends SnParamsController {
         gridConfig.stateStoring = initGridStateStoring( self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.snParamsGridData );
         };
         return gridConfig;
     }
@@ -209,7 +206,7 @@ class SnParamsHistListController extends SnParamsController {
         let dataGrid = getGridInstance( this.snParamsHistListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
             this.timeout(()=> {
-                this.scrollToSelectedListRow(dataGrid, this.domain.currentSnParamsRecordIndex);
+                this.scrollToSelectedListRow( dataGrid, this.domain.currentSnParamsRecordIndex );
             }, 100);
         });
         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
