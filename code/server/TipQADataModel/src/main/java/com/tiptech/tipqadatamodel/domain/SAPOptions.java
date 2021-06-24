@@ -1,4 +1,4 @@
-// LINT_TAG F8CD86C427006983471D15ED89366A871D4D278695F2451862E95AF90F19C5D7
+// LINT_TAG 5A1D1D9A243B36D82F17829364EFAA861D6189E3B725F3C0BA6FF46B781882C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,16 +112,18 @@ public class SAPOptions {
     @JsonProperty("repairOrderOrderTypes")
     public String repairOrderOrderTypes;
 
-    @JsonProperty("activateWorkOrderPickList")
+    @JsonProperty("ActivateWorkOrderPickList")
     public Boolean activateWorkOrderPickList;
 
-    @JsonProperty("activateWOBOM")
+    @JsonProperty("ActivateWOBOM")
     public Boolean activateWOBOM;
 
-    @JsonProperty("activateWORouting")
+    @JsonProperty("ActivateWORouting")
     public Boolean activateWORouting;
 
-    @JsonProperty("activateWOCustomer")
+    @JsonProperty("ActivateWOCustomer")
     public Boolean activateWOCustomer;
 
+    @JsonProperty("allowablePersonnelType")
+    public String allowablePersonnelType;
 }

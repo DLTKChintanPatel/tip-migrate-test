@@ -1,4 +1,4 @@
-// LINT_TAG 6D7FD132A66E3A3CFF1CA9A3C0846029E1E0E386CB95D590D9FB9B16E7CF04A2
+// LINT_TAG 43C86F8F93AA7EFBD2D2A94A8C657F8351ACFD6F19271ED6897A4036A0F7C881
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -305,13 +305,14 @@ public class SupplierMasterDAO {
             sql.append("and vr.site_code = G_VENDOR_SITES.SITE_CODE \n");
         }
         sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
+        sql.append(" and vrqm.RATING_TYPE = 'S' \n");
 
         sql.append(" LEFT JOIN G_VENDOR_SURVEY G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
 
-        sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.SR_STAT_CHANGE_PK in (SELECT ss1.SR_STAT_CHANGE_PK FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = G_VENDOR.V_NUMBER AND ss1.BUSINESS_UNIT IN ( :buList ) ");
+        sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.SR_STAT_CHANGE_PK in (SELECT max(ss1.SR_STAT_CHANGE_PK) FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = G_VENDOR.V_NUMBER AND ss1.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(" AND ss1.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
@@ -319,7 +320,7 @@ public class SupplierMasterDAO {
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(" AND ss2.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
-        sql.append(" AND ss2.BUSINESS_UNIT IN ( :buList )))  \n");
+        sql.append(" AND ss2.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ))  \n");
 
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {

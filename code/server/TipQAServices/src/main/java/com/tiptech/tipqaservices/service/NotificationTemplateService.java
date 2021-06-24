@@ -4407,8 +4407,8 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(rskRecord.getWhoModified()));
         text = text.replace(generateKeyForFields("RSK Who Resp"), sanitizeString(rskRecord.getRskWhoResp()));
         text = text.replace(generateKeyForFields("RSK Who Resp Details"), getLoginIdDetailsString(rskRecord.getRskWhoResp()));
-        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
-        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskDesc() : null));
+       // text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
+      //  text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskDesc() : null));
         text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
         text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(rskRecord.getBusinessUnit()));
         text = text.replace(generateKeyForFields("RSK Summary"), sanitizeString(rskRecord.getRskSummary()));

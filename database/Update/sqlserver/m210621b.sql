@@ -36,7 +36,7 @@ Begin
       ITEM nvarchar(255),
       FUNCTIONS nvarchar(255),
       REQUIREMENTS nvarchar(255),
-      RISK_MANAGEMENT nvarchar(255),
+      FAILURE_MODE nvarchar(255),
       EFFECTS nvarchar(255),
       SEVERITY numeric(10, 0),
       CLASS nvarchar(1),
@@ -45,8 +45,8 @@ Begin
       OCCURRENCE numeric(10, 0),
       DETECTION_CONTROL nvarchar(255),
       DETECTION numeric(10, 0),
-      RSK_REQUIRED nvarchar(1) NOT NULL DEFAULT 'F',
-      RSKNUMBER nvarchar(10),
+      CA_REQUIRED nvarchar(1) NOT NULL DEFAULT 'F',
+      CANUMBER nvarchar(10),
       RPN numeric(10, 0),
       ACTION nvarchar(255),
       RE_EVAL_SEVERITY numeric(10, 0),
@@ -68,6 +68,7 @@ Begin
       LAST_ESC_LOGINID nvarchar(8),
       TASK_SEQUENCE numeric(10, 0),
       ESCSN numeric(10, 0),
+      RSK_TASK_PLAN_PK numeric(10,0) NOT NULL,
 			RSK_TASK_PLAN_HIST_PK numeric(10,0) NOT NULL IDENTITY(1,1),
 			CONSTRAINT RSK_TASK_PLAN_HIST_PK PRIMARY KEY (RSK_TASK_PLAN_HIST_PK)
 		);

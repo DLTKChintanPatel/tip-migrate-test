@@ -1,4 +1,4 @@
-// LINT_TAG 551330DEC0C441E429BDF49DA3A2FA50550C291502957A27A1D45E3121A6F859
+// LINT_TAG 4C51F4E9340766C2294AD31BCE0459F0BEF418482B11EA431F81EBD773E14533
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -461,24 +461,25 @@ public class CorrectiveActionReportService {
                             pdfOutStream.write(responsePdf.getAttachment());
                         }
                         pdfOutStream.close();
-                        //for (Map.Entry attach : attachmentsList.entrySet()) {
-                        for (int i = 0; i < attachMgr.size(); i++) {
-                            OutputStream attachOutStream = null;
-                            try {
-                                attachOutStream = new FileOutputStream(
-                                        actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
-                                                i));
-                                AttachmentResponseDTO attach = attachMgr.getAttachment(i);
-                                if (attach != null && attach.getAttachment() != null) {
-                                    attachOutStream.write(attach.getAttachment());
-                                }
-                                attachOutStream.close();
-                            } catch (FileNotFoundException fnfe) {
-                                fnfe.printStackTrace(); //File does not exist
-                                if (attachOutStream != null) {
+                        if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
+                            for (int i = 0; i < attachMgr.size(); i++) {
+                                OutputStream attachOutStream = null;
+                                try {
+                                    attachOutStream = new FileOutputStream(
+                                            actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
+                                                    i));
+                                    AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                                    if (attach != null && attach.getAttachment() != null) {
+                                        attachOutStream.write(attach.getAttachment());
+                                    }
                                     attachOutStream.close();
+                                } catch (FileNotFoundException fnfe) {
+                                    fnfe.printStackTrace(); //File does not exist
+                                    if (attachOutStream != null) {
+                                        attachOutStream.close();
+                                    }
+                                    attachOutStream = null;
                                 }
-                                attachOutStream = null;
                             }
                         }
                     } else {
