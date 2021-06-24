@@ -1,4 +1,4 @@
-// LINT_TAG DE24BA0EFECB62AB33860E4C77963CDDE722E13C8F5F2D2431A017796BD93F75
+// LINT_TAG 4BDCC553B2690D4B681457F8D9D55846238C5E168800F66B82FC09A0D7031512
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -361,6 +361,8 @@ class DataSegmentFindFormController {
         this.appliesToRSK = self.isFromRSK ? true : undefined;
         if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK) {
             this.appliesToOperation = undefined;
+        } else if (self.isFromIM) {
+            this.appliesToOperation = false;
         }
     }
 
@@ -400,6 +402,7 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         self.isFromSR = params && params.appliesTo == 'SR';
         self.isFromAPQ = params && params.appliesTo == 'APQ';
         self.isFromRSK = params && params.appliesTo == 'RSK';
+        self.isFromIM = params && params.appliesTo == 'IM';
         self.setup();
     }
     parentScope = pageScope;

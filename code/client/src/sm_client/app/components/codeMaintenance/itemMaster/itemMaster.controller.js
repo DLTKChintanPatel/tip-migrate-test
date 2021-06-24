@@ -1,4 +1,4 @@
-// LINT_TAG C91EEBBCB141565FD59D65ED55849017339F4373F7B9AB506C5C35FBB58DC358
+// LINT_TAG 7FCD031A4B64B78BCB5AF0615A302F324A8BD0D0805DB87650199EEF8C717F2A
 
 'use strict';
 import $log from 'hlog';
@@ -316,6 +316,7 @@ class ItemMasterController extends ComponentController {
                     //     this.domain.criteriaGridData.push(data.data.critRecord);
                     // }
                     // data.data.gItemMaster.gItemMasterExt = data.data.gItemMasterExt;
+                    this.itemMasterScope.$broadcast( 'SAVE_CUSTOM_ELEMENT_DATA', data.data.gItemMaster );
                     this.setRecord( data.data.gItemMaster, this.Scope );
                 }
                 this.itemMasterScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
