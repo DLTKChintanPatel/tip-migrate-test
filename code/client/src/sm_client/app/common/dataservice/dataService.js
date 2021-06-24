@@ -9578,6 +9578,11 @@ class DataService {
         return this.doPut("securityGroup/apqTypeRel/update", params);
     }
 
+    updateSecGrpToRskTypeRel(params) {
+        return this.doPut("securityGroup/rskTypeRel/update", params);
+    }
+
+
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
