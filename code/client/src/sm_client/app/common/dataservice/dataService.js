@@ -2578,10 +2578,6 @@ class DataService {
         return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
     }
 
-    getRskTypeProcessCdRelList(params) {
-        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
-    }
-
     getCaTypeProcessCdRelList(params) {
         return this.doPut('ca/getCaTypeProcessCdRelList', params);
     }
@@ -2592,6 +2588,18 @@ class DataService {
 
     deleteCaTypeProcessCdRelRecord(params) {
         return this.doPut('ca/deleteCaTypeProcessCdRelRecord', params);
+    }
+
+    getRskTypeProcessCdRelList(params) {
+        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
+    }
+
+    updateSaveRskTypeProcessCdRelRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypeProcessCdRelRecord', params);
+    }
+
+    deleteRskTypeProcessCdRelRecord(params) {
+        return this.doPut('rsk/deleteRskTypeProcessCdRelRecord', params);
     }
 
     getCaTypeStdLnRelList(params) {
