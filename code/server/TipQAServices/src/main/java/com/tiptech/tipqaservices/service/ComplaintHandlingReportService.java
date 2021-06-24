@@ -1,4 +1,4 @@
-// LINT_TAG 1088B2D40459D2C5201B7F5A8C9F585ED5C898BDA2509A5D4956B7B71711882A
+// LINT_TAG A9AF1421969EFA6F833EC3D0C693C8C1A082F0914C0F0A6F5BA03D59D6FE0BDA
 package com.tiptech.tipqaservices.service;
 
 
@@ -498,6 +498,14 @@ public class ComplaintHandlingReportService {
             String serialMemo = String.join(", ", serNums);
             detail.setSerialNumbers(serialMemo);
 
+            detailList.add(detail);
+        }
+
+        if (detailList.size() == 0) {
+            ChLetterReportDetailDTO detail = new ChLetterReportDetailDTO();
+            // Setting Empty String so that "null" will not be printed
+            detail.setChLetter("");
+            detail.setPartNumber("");
             detailList.add(detail);
         }
 
