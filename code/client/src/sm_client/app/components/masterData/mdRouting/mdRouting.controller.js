@@ -1,4 +1,4 @@
-// LINT_TAG 929487CF9693FFC37160641940B1FAD058D2B11E8856C92479F8E9019B070370
+// LINT_TAG E346CA4D119A5DB4B1D304DE4E296F653360BE7B7B2B04CF959BA589D387D956
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -278,7 +278,7 @@ class mdRoutingController extends masterDataController {
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
                     angular.element('#copyRouteCodeModal').modal('hide');
-                    this.Scope.$broadcast('ROUTING_CHANGED');
+                    this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
                 }
             } );
     }
@@ -346,18 +346,7 @@ class mdRoutingController extends masterDataController {
                     this.warningMessage = data.data.message;
                     angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
-                    this.domain.routingList.splice(this.domain.selectedRoutingIndex, 1);
-                    if (this.domain.selectedRoutingIndex == this.domain.routingList.length) {
-                        this.domain.selectedRoutingIndex = this.domain.selectedRoutingIndex - 1;
-                    }
-                    if (this.domain.selectedRoutingIndex > -1) {
-                        this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
-                    } else {
-                        this.domain.selectedRouting = null;
-                        this.domain.selectedRoutingIndex = null;
-                    }
-                    this.domain.routingData = [];
-                    this.navigateToListTab();
+                    this.removeFromGrid();
                 }
             });
     }
@@ -400,7 +389,7 @@ class mdRoutingController extends masterDataController {
             this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         }
         if (this.$state && this.$state.current && this.$state.current.name.includes("app.masterdata.mdrouting.mdroutinglist")) {
-            this.Scope.$broadcast('ROUTING_CHANGED');
+            this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
         } else {
             this.navigateToListTab();
         }

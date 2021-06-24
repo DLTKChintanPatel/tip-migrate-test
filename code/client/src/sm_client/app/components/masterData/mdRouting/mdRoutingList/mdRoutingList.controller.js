@@ -1,4 +1,4 @@
-// LINT_TAG DF755C26B73D80FD6A39254462FEED0742DCE40A5A33ACE0837D45651958380A
+// LINT_TAG 3E45256C9C4A03C3B93E2907415FA1907DC6D07C64DB22E9B13DE87AABA3E252
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -34,6 +34,11 @@ class mdRoutingListController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
+            self.updateGridRow();
+        });
+
+        $scope.$on('ROUTING_CHANGED_AND_GRID_UPDATED', function(event, arg) {
+            self.createMapSource();
             self.updateGridRow();
         });
 
@@ -107,10 +112,8 @@ class mdRoutingListController extends mdRoutingController {
             e.component.endUpdate();
         };
 
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            superOnRowScroll(e);
             if (e.selectedRowsData.length > 0) {
                 self.domain.selectedRouting = e.selectedRowsData[0];
                 self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
