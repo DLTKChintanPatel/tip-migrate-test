@@ -1,4 +1,4 @@
-// LINT_TAG 3416310ACCC464D73C3AE94BEE2CDBD627742D669870BEE1FF89957ADCEC1E50
+// LINT_TAG 26E2D15198184F35A7424D6060A72BD5216795F54FFC5C1937139FA9770A54F6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -131,6 +131,8 @@ class TcListController extends TraceableConfigurationController {
             this.domain.gridSettings = {};
         }
         this.firstLoad = true;
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     loadMapSource() {
@@ -215,7 +217,9 @@ class TcListController extends TraceableConfigurationController {
     changeSelectedRow () {
         let dataGrid = getGridInstance(this.tcListGridContainer);
         dataGrid.selectRows(this.domain.tcSelectedRow, false).then(()=>{
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+            this.$timeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 100);
         });
     }
 
@@ -241,8 +245,6 @@ class TcListController extends TraceableConfigurationController {
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady( e, true );
-            let filter = e.component.getCombinedFilter();
-            let sortOptions = getAllSortOptions(e.component);
 
             if (self.domain.tcList && self.domain.tcList.length > 0 && self.firstLoad) {
                 self.firstLoad = false;
@@ -275,31 +277,28 @@ class TcListController extends TraceableConfigurationController {
 
             self.domain.allSelectedListRows = e.component.getSelectedRowsData();
 
-            if (self.mapSource) {
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+            self.mapSource.filter(self.filter ? self.filter : null);
+            self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+            let newFilter = e.component.getCombinedFilter();
+            let newSortOptions = getAllSortOptions(e.component);
 
+            let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+            if (isFilterOrSortChanged) {
+                self.filter = newFilter;
+                self.sortOptions = newSortOptions;
+                self.mapSource.filter(self.filter ? self.filter : null);
+                self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
                 self.domain.currentGridResults = self.mapSource.store()._array.slice();
 
-                if (filter || sortOptions || self.isFilteredOrSorted) {
-                    self.isFilteredOrSorted = filter || sortOptions;
-                    self.mapSource.load().done( (items) => {
+                if (self.filter || self.sortOptions) {
+                    self.mapSource.load().done((items) => {
                         $log.info('My filtered datasource', items);
                         self.domain.currentGridResults = items;
-                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.tcSelectedRow);
-                        if (self.domain.currentRecordIndex == -1) {
-                            if (self.domain.currentGridResults.length > 0) {
-                                self.domain.currentRecordIndex = 0;
-                                self.loadChangedTcRecord();
-                            } else {
-                                let keys = e.component.getSelectedRowKeys();
-                                e.component.deselectRows(keys);
-                                self.domain.tcSelectedRow = null;
-                            }
-                        } else {
-                            self.changeSelectedRow();
-                        }
+                        self.setRecordAfterSortOrFilterChanged();
                     });
+                } else {
+                    self.setRecordAfterSortOrFilterChanged();
                 }
             }
             self.domain.gridSettings = e.component.state();
@@ -345,6 +344,19 @@ class TcListController extends TraceableConfigurationController {
         return gridConfig;
     }
 
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.tcSelectedRow);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.loadChangedTcRecord();
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
+    }
+
     getTcList(params, qsource) {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
@@ -370,6 +382,10 @@ class TcListController extends TraceableConfigurationController {
                         this.loadMapSource();
                     } else {
                         this.domain.tcList = data.tcList;
+                        this.domain.tcSelectedRow = null;
+                        this.domain.allSelectedListRows = [];
+                        this.domain.currentRecordIndex = -1;
+                        this.firstLoad = true;
                         this.loadMapSource();
                     }
                 });
@@ -383,10 +399,11 @@ class TcListController extends TraceableConfigurationController {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element('#warningMessageTcList').modal('show');
                     } else {
+                        this.domain.tcList = data.tcList;
                         this.domain.tcSelectedRow = null;
                         this.domain.allSelectedListRows = [];
                         this.domain.currentRecordIndex = -1;
-                        this.domain.tcList = data.tcList;
+                        this.firstLoad = true;
                         this.loadMapSource();
                     }
                 });
