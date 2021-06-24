@@ -1,4 +1,4 @@
-// LINT_TAG 43566E8617D2AC1A932C4B930580B08C5FD1CD11BA485DA38B3CD425C693F0C5
+// LINT_TAG 6D19E695A2271B4D8EF774DE73925DE5EEEEE5F22949C6E4254EEE1839603E8D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -276,28 +276,38 @@ class SmListController extends SupplierMasterController {
         };
 
         gridConfig['onSelectionChanged'] = (e) => {
-            let promise = this.$q.resolve([]);
+            let doSave = false;
             if (e.selectedRowsData.length > 0) {
                 let currentRow = gridGetRowIndexByKey(this.smPartCertificationGridContainer, e.selectedRowsData[0]);
                 if ((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
                     let dataGrid = getGridInstance(this.smPartCertificationGridContainer);
                     let hasEditData = dataGrid.hasEditData();
-                    promise = gridSaveEditData(this.smPartCertificationGridContainer).done(() => {
+                    doSave = true;
+                    gridSaveEditData(this.smPartCertificationGridContainer).then(() => {
                         self.targetRow = e.currentDeselectedRowKeys[0];
-                        return saveAttachmentBars(self.domain.allAttachmentBarSettings).then(() => {
+                        let promise = self.$q.resolve([]);
+                        if (self.targetRow) {
+                            promise = saveAttachmentBars(self.domain.allAttachmentBarSettings);
+                        }
+                        promise.then(() => {
                             self.targetRow = null;
                             self.selectedRowIndex = currentRow;
-                            return self.savePartCertification(true);
+                            self.savePartCertification(true).then(() => {
+                                if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+                                    e.component.selectRowsByIndexes(this.selectedRowIndex);
+                                }
+                                this.updateViews();
+                            });
                         });
                     });
                 }
             }
-            promise.then(() => {
+            if (!doSave) {
                 if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                     e.component.selectRowsByIndexes(this.selectedRowIndex);
                 }
                 this.updateViews();
-            });
+            }
         };
 
         gridConfig['onInitNewRow'] = (e) => {
@@ -472,8 +482,8 @@ class SmListController extends SupplierMasterController {
                 } else {
                     if (data.refreshGrid) {
                         this.smPartCertificationGridData = data.pnCertifications;
-                        this.domain.dataEdited = false;
                     }
+                    this.domain.dataEdited = false;
                 }
             });
     }

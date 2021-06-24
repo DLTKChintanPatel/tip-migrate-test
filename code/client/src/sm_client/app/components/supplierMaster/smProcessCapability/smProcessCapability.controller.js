@@ -1,4 +1,4 @@
-// LINT_TAG 8AFACBB5CC24958423EFEA976609B8EE9914580DED8032B1EB6ED8438416701A
+// LINT_TAG 49BC73D964BAECE4DB7239E5F412407BEE2FF980961BDE0389928FEE5EFEA0FA
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDeleteRow,  gridGetRowInde
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmProcessCapabilityController extends SupplierMasterController {
-    constructor(smProcessCapabilityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, s) {
+    constructor(smProcessCapabilityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('smProcessCapability', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         this.messageDialogBoxService = messageDialogBoxService;
         this.location = $location;
@@ -201,28 +201,38 @@ class SmProcessCapabilityController extends SupplierMasterController {
             }
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            let promise = this.$q.resolve([]);
+            let doSave = false;
             if (e.selectedRowsData.length > 0) {
                 let currentRow = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, e.selectedRowsData[0]);
                 if ((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
                     let dataGrid = getGridInstance(this.smProcessCapabilityGridContainer);
                     let hasEditData = dataGrid.hasEditData();
-                    promise = gridSaveEditData(this.smProcessCapabilityGridContainer).done(() =>  {
+                    doSave = true;
+                    gridSaveEditData(this.smProcessCapabilityGridContainer).then(() =>  {
                         self.targetRow = e.currentDeselectedRowKeys[0];
-                        return saveAttachmentBars(self.domain.allAttachmentBarSettings).then(() => {
+                        let promise = self.$q.resolve([]);
+                        if (self.targetRow) {
+                            promise = saveAttachmentBars(self.domain.allAttachmentBarSettings);
+                        }
+                        promise.then(() => {
                             self.targetRow = null;
                             self.selectedRowIndex = currentRow;
-                            return self.saveProcessCapability(true);
+                            self.saveProcessCapability(true).then(() => {
+                                if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+                                    e.component.selectRowsByIndexes(this.selectedRowIndex);
+                                }
+                                this.updateViews();
+                            });
                         });
                     });
                 }
             }
-            promise.then(() => {
+            if (!doSave) {
                 if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                     e.component.selectRowsByIndexes(this.selectedRowIndex);
                 }
                 this.updateViews();
-            });
+            }
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -311,15 +321,17 @@ class SmProcessCapabilityController extends SupplierMasterController {
                         this.warningMessage = this.vari[0][message];
                     }
                     angular.element('#warningMess').modal('show');
-                    if (data.messageType == 'INFO' && data.success) { // Refresh grid datasource only if some thing changed
-                        this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                    if (data.messageType == 'INFO') {
+                        if (data.success) { // Refresh grid datasource only if some thing changed
+                            this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                        }
                         this.domain.dataEdited = false;
                     }
                 } else {
                     if (data.success) { // Refresh grid datasource only if some thing changed
                         this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
-                        this.domain.dataEdited = false;
                     }
+                    this.domain.dataEdited = false;
                 }
             });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 2B3A5510FA94A3B3A8AD8B4F402D8C6A93492C5098EBC1D6FEDB6E040ECE7A1B
+// LINT_TAG A0E00F8E4BB2FF97B9DCF648D7CDEDDDF6820C89CFAA71D03267D2BDDDA9EB0C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1375,6 +1375,10 @@ class CaFollowUpController extends CorrectiveActionController {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      'A'
         };
+        if (this.domain.caData && this.domain.caData.caTypes && this.domain.caData.caTypes.useCaToStdText === 'T') {
+            params1.module = 'CA';
+            params1.type = this.domain.caData.caTypes.type;
+        }
         this.caFollowUpService.getStandardTextList(params1).then(data1 => {
             if ( data1.message ) {
                 this.$state.go( 'error', { "data": data1.message } );
