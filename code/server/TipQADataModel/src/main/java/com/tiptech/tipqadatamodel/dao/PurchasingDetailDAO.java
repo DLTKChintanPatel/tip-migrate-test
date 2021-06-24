@@ -1,4 +1,4 @@
-// LINT_TAG E53143048A59A54D75EAF07B9CBB121F13840A0D6FF61AB50BB7A8B46DDAD332
+// LINT_TAG 9D01436D711103BB6ED36E9EB64E75B1B32B86CB03CCB3E8F2FAF2B71A548D2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1294,12 +1294,23 @@ public class PurchasingDetailDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
+    public List<String> getClauseCodesWithHeader(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
         Session session = sessionFactory.getCurrentSession();
-        return getClauseCodes(session, businessUnits, poNumber, poLine, releaseNum);
+        return getClauseCodesWithHeader(session, businessUnits, poNumber, poLine, releaseNum);
     }
     
-    public List<String> getClauseCodes(Session session, List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
+    public List<String> getClauseCodesWithHeader(Session session, List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
+        List<String> clauses = getHeaderClauseCodes(session, businessUnits, poNumber);
+        clauses.addAll(getClauseCodes(session, businessUnits, poNumber, poLine, releaseNum));
+        return clauses;
+    }
+
+    public List<String> getHeaderClauseCodes(Session session, List<String> businessUnits, String poNumber) {
+        return getClauseCodes(session, businessUnits, poNumber, 0, null);
+
+    }
+
+    private List<String> getClauseCodes(Session session, List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT CLAUSE_CODE ");

@@ -4,7 +4,7 @@
 <!-- Generated Sept 14, 2020 6:13:00 PM -->
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.RskRecordHist" optimistic-lock="version" table="RSK_RECORD_HIST">
-        <comment>Advance Product quality planning master Table</comment>
+        <comment>Risk Management planning master Table</comment>
         <id name="rskRecordHistPk" type="long">
             <column name="RSK_RECORD_HIST_PK" precision="10" scale="0"/>
             <generator class="native">
