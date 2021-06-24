@@ -29,13 +29,13 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-	  Execute Immediate 'ALTER TABLE RI_CRIT_REQ_TOOLS MODIFY ASSET_NAME VARCHAR2(80)';
+	  Execute Immediate 'ALTER TABLE RI_CRIT_REQ_TOOLS MODIFY ASSET_NAME VARCHAR2(80 char)';
 	  
-    Execute Immediate 'ALTER TABLE GT_CRIT_REQ_TOOLS MODIFY ASSET_NAME VARCHAR2(80)';
+    Execute Immediate 'ALTER TABLE GT_CRIT_REQ_TOOLS MODIFY ASSET_NAME VARCHAR2(80 char)';
 	  
-    Execute Immediate 'ALTER TABLE IP_CRIT_REQ_TOOLS MODIFY ASSET_NAME VARCHAR2(80)';
+    Execute Immediate 'ALTER TABLE IP_CRIT_REQ_TOOLS MODIFY ASSET_NAME VARCHAR2(80 char)';
 	  
-    Execute Immediate 'ALTER TABLE OP_CRIT_REQ_TOOLS MODIFY ASSET_NAME VARCHAR2(80)';
+    Execute Immediate 'ALTER TABLE OP_CRIT_REQ_TOOLS MODIFY ASSET_NAME VARCHAR2(80 char)';
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

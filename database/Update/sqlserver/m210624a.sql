@@ -29,25 +29,25 @@ Else
 		set @ex = dbo.columnExists('RI_CRIT_REQ_TOOLS', 'ASSET_NAME');
     if @ex > 0
 		begin
-	        ALTER TABLE dbo.RI_CRIT_REQ_TOOLS ALTER COLUMN ASSET_NAME nvarchar(80) NOT NULL;
+	        ALTER TABLE RI_CRIT_REQ_TOOLS ALTER COLUMN ASSET_NAME nvarchar(80) NOT NULL;
 		end;
 		
     set @ex = dbo.columnExists('GT_CRIT_REQ_TOOLS', 'ASSET_NAME');
     if @ex > 0
 		begin
-	        ALTER TABLE dbo.GT_CRIT_REQ_TOOLS ALTER COLUMN ASSET_NAME nvarchar(80) NOT NULL;
+	        ALTER TABLE GT_CRIT_REQ_TOOLS ALTER COLUMN ASSET_NAME nvarchar(80) NOT NULL;
 		end;
 		
     set @ex = dbo.columnExists('IP_CRIT_REQ_TOOLS', 'ASSET_NAME');
     if @ex > 0
 		begin
-	        ALTER TABLE dbo.IP_CRIT_REQ_TOOLS ALTER COLUMN ASSET_NAME nvarchar(80) NOT NULL;
+	        ALTER TABLE IP_CRIT_REQ_TOOLS ALTER COLUMN ASSET_NAME nvarchar(80) NOT NULL;
 		end;
 		
     set @ex = dbo.columnExists('OP_CRIT_REQ_TOOLS', 'ASSET_NAME');
     if @ex > 0
 		begin
-	        ALTER TABLE dbo.OP_CRIT_REQ_TOOLS ALTER COLUMN ASSET_NAME nvarchar(80) NOT NULL;
+	        ALTER TABLE OP_CRIT_REQ_TOOLS ALTER COLUMN ASSET_NAME nvarchar(80) NOT NULL;
 		end;
 
         -- ----------------------------------------------------------------------
