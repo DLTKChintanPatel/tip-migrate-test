@@ -1,4 +1,4 @@
-// LINT_TAG DAAC5148CBAC6FD8EE8B248B602ED7C102C6234A2EAA62757EEF2DCA7181E44E
+// LINT_TAG C2F9691E0861D30F19211FC14509D97941F3A805C18782B3BFD851E8732B3C39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7143,8 +7143,10 @@ public class InterfaceToTipQaDataService {
                     String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord, new HashMap<>(),
                             defaultAuditPropToSkip);
-                    if (newRecord || !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
                         tmPersonnel.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                    } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
+                        tmPersonnel.setLoginid(stgPersonnel.getLoginid());
                     }
                     tmPersonnel.setRStatus("A");
                     if ("D".equals(stgPersonnel.getTransType())) {
@@ -7242,8 +7244,10 @@ public class InterfaceToTipQaDataService {
                         String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus", "loginid"};
                         applyOverwriteSettings(logId, agentInfo, stgPersonnel, acIds, newRecord, new HashMap<>(),
                                 defaultAuditPropToSkip);
-                        if(newRecord || !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
                             acIds.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                        } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
+                            acIds.setLoginid(stgPersonnel.getLoginid());
                         }
                         acIds.setFirstInitial(stgPersonnel.getMiddleInitial());
                         acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
