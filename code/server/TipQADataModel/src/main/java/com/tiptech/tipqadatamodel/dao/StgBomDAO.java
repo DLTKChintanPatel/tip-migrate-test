@@ -1,4 +1,4 @@
-// LINT_TAG 8F270AA7281A377B89CA4D3D0CBC93AE0AD5DD88F3473A4DEDF947B6091D28A6
+// LINT_TAG 3D4CFD41997EBC5A33DE0C00D108FD741B6F8D33580186AF60C6E00B84E76331
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -374,6 +374,9 @@ public class StgBomDAO {
     }
 
     public String getMakeBuyValue(GItemMaster itemMaster) {
+        if("T".equals(itemMaster.getItemMake()) && "T".equals(itemMaster.getItemBuy())) {
+            return "X";
+        }
         if("T".equals(itemMaster.getItemMake())) {
             return "M";
         }

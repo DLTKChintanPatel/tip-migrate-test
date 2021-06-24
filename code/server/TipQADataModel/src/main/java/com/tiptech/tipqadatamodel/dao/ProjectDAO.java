@@ -1,4 +1,4 @@
-// LINT_TAG F2B913EBA146B7D8E33D01EBF9B51452AE592502ABCA7F84269F57ED105D9BDE
+// LINT_TAG 95C4EA11C64E9ED12A6DF594EDE5417822F0AFB47ADB0DBF37DDC3C16157DFC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -280,38 +281,71 @@ public class ProjectDAO extends BaseDAO {
         return contractCodes;
     }
     
-    public List<GProject> getContractList(String project, String contract, String priorityRating, String rStatus, List<String> businessUnitList){
-        return getContractList(null, project, contract, priorityRating, rStatus, businessUnitList);
+    public List<GProject> getContractList(String project, String contract, String priorityRating, String rStatus, List<String> businessUnitList, String loginId){
+        return getContractList(null, project, contract, priorityRating, rStatus, businessUnitList, loginId);
     }
     
-    public List<GProject> getContractList(Session session, String project, String contract, String priorityRating, String rStatus, List<String> businessUnitList){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+    public List<GProject> getContractList(Session session, String project, String contract, String priorityRating, String rStatus, List<String> businessUnitList, String loginId){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT GP.G_PROJECT_PK, \n");
+        sql.append("GP.BUSINESS_UNIT, \n");
+        sql.append("GP.PROJECT, \n");
+        sql.append("GP.CONTRACT, \n");
+        sql.append("GP.HOST_PROJECT_ID, \n");
+        sql.append("GP.PRIORITY_RATING, \n");
+        sql.append("GP.USE_PROJ_MRB_APPR, \n");
+        sql.append("GP.APPLIES_TO_FRACAS, \n");
+        sql.append("GP.PROJECT_DESC, \n");
+        sql.append("GP.CONTRACT_TYPE, \n");
+        sql.append("GP.R_STATUS, \n");
+        sql.append("GP.HOST_MRP_TYPE, \n");
+        sql.append("GP.HOST_LAST_IMPORT_DATE, \n");
+        sql.append("GP.HOST_ORGANIZATION, \n");
+        sql.append("GP.WHO_MODIFIED, \n");
+        sql.append("GP.DATE_MODIFIED \n");
+        sql.append("FROM G_PROJECT GP \n");
         
-        if(!isNullorEmpty(project)){
-            conditions.add(new QueryCondition((ConditionType.LIKE), "project", project));
+        if(!isNullorEmpty(loginId)) {
+            sql.append("LEFT JOIN GD_PROJECT_TO_LOGIN GPTL ON GP.PROJECT = GPTL.PROJECT AND GP.BUSINESS_UNIT = GPTL.BUSINESS_UNIT \n");
         }
-        
-        if(!isNullorEmpty(contract)){
-            conditions.add(new QueryCondition((ConditionType.LIKE), "contract", contract));
+        sql.append("WHERE GP.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+        if(!isNullorEmpty(project)) {
+            sql.append("AND GP.PROJECT LIKE :project \n");
         }
-        
-        if(!isNullorEmpty(priorityRating)){
-            conditions.add(new QueryCondition((ConditionType.LIKE), "priorityRating", priorityRating));
+        if(!isNullorEmpty(contract)) {
+            sql.append("AND GP.CONTRACT LIKE :contract \n");
         }
+        if(!isNullorEmpty(priorityRating)) {
+            sql.append("AND GP.PRIORITY_RATING LIKE :priorityRating \n");
+        }
+        if(!isNullorEmpty(loginId)) {
+            sql.append("AND GPTL.LOGINID LIKE :loginId \n");
+        }
+        sql.append("AND GP.R_STATUS = :rStatus");
         
         if(isNullorEmpty(rStatus)){
             rStatus = "A";
         }
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
-        
-        List<GProject> response;
-        if(session == null) {
-            response = queryList(GProject.class, conditions);
-        } else {
-            response = queryList(GProject.class, conditions, session);
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
         }
-        return response;
+        NativeQuery query = session.createNativeQuery(sql.toString(), GProject.class);
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(project)) {
+            query.setParameter("project", project);
+        }
+        if(!isNullorEmpty(contract)) {
+            query.setParameter("contract", contract);
+        }
+        if(!isNullorEmpty(priorityRating)) {
+            query.setParameter("priorityRating", priorityRating);
+        }
+        if(!isNullorEmpty(loginId)) {
+            query.setParameter("loginId", loginId);
+        }
+        query.setParameter("rStatus", rStatus);
+        
+        return query.list();
     }
     
 }

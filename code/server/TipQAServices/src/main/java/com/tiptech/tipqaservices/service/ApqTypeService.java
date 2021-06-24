@@ -1,4 +1,4 @@
-// LINT_TAG 9D4085F9F9D3F7517B6984BBB60FCF8A567125ECAB2B1F35CC87A9441F6E0BA8
+// LINT_TAG 14A315944D772983B42E51C4F2F61343DA90366389B82FEEDF7E1CD6D02E0DAC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -106,19 +106,40 @@ public class ApqTypeService {
         ApqTypeSaveOrUpdateResponseDTO response = new ApqTypeSaveOrUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getApqType().getBusinessUnit());
         ApqType existingRecord = apqTypeDAO.getApqType(request.getApqType().getType(), businessUnitList);
+        if(!isNull(existingRecord) && request.isIsNew()) {
+            response.setMessage("DUPLICATE_APQ_TYPE");
+            return response;
+        }
         ApqType apqType = new ApqType();
         if (request.isIsNew()) {
-            if (!isNull(existingRecord)) {
-                response.setMessage("DUPLICATE_APQ_TYPE");
-                return response;
+            ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHistMaxTypeRev(request.getApqType().getType(), businessUnitList);
+            if (request.getUseHistory() == null) {
+                if (!isNull(apqTypeHist) && isNull(existingRecord)) {
+                    response.setMessage("DUPLICATE_APQ_TYPE_USE_HISTORY");
+                    return response;
+                }
+                BeanUtils.copyProperties(request.getApqType(), apqType);
+            }
+            else {
+                if(!isNull(apqTypeHist) && isNull(existingRecord)){
+                    String[] excluded = {"apqTypePk"};
+                    existingRecord = new ApqType();
+                    BeanUtils.copyProperties(apqTypeHist, existingRecord, excluded);
+                }
+                if (!request.getUseHistory()) {
+                    BeanUtils.copyProperties(request.getApqType(), apqType);
+                    apqType.setTypeRev(existingRecord.getTypeRev());
+                } else {
+                    BeanUtils.copyProperties(existingRecord, apqType);
+                }
             }
         } else if (!isNull(existingRecord)) {
             BeanUtils.copyProperties(existingRecord, apqType);
+            BeanUtils.copyProperties(request.getApqType(), apqType);
         } else {
             response.setMessage("APQ_TYPE_NOT_FOUND");
             return response;
         }
-        BeanUtils.copyProperties(request.getApqType(), apqType);
         Date now = dateUtils.getCurrentDBDate();
         apqType.setDateModified(now);
         apqType.setWhoModified(userInfo.getLoginId());

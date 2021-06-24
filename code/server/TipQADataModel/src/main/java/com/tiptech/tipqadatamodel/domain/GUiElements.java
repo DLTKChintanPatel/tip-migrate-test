@@ -51,6 +51,7 @@ public class GUiElements  extends DomainBase {
      private String appliesToGT;
      private String appliesToSR;
      private String appliesToAPQ;
+    private String appliesToRSK;
      private String appliesToFME;
      private String dataCaptureLevel;
      private String carryForwardData;
@@ -65,7 +66,7 @@ public class GUiElements  extends DomainBase {
         this.carryForwardData = "F";
     }
 
-    public GUiElements(String label, String elementType, long revision, String RStatus, String mruCapable, String groupName, String whoModified, Date dateModified, String businessUnit, String appliesToOperation, String appliesToNC, String appliesToCH, String appliesToRI, String appliesToIP, String appliesToCA, String appliesToAM, String appliesToDM, String appliesToGT, String appliesToSR, String appliesToAPQ, String appliesToFME, String dataCaptureLevel, String carryForwardData) {
+    public GUiElements(String label, String elementType, long revision, String RStatus, String mruCapable, String groupName, String whoModified, Date dateModified, String businessUnit, String appliesToOperation, String appliesToNC, String appliesToCH, String appliesToRI, String appliesToIP, String appliesToCA, String appliesToAM, String appliesToDM, String appliesToGT, String appliesToSR, String appliesToAPQ, String appliesToRSK, String appliesToFME, String dataCaptureLevel, String carryForwardData) {
         this.label = label;
         this.elementType = elementType;
         this.revision = revision;
@@ -86,6 +87,7 @@ public class GUiElements  extends DomainBase {
         this.appliesToGT = appliesToGT;
         this.appliesToSR = appliesToSR;
         this.appliesToAPQ = appliesToAPQ;
+        this.appliesToRSK = appliesToRSK;
         this.appliesToFME = appliesToFME;
         this.dataCaptureLevel = dataCaptureLevel;
         this.carryForwardData = carryForwardData;
@@ -326,6 +328,14 @@ public class GUiElements  extends DomainBase {
 
     public void setAppliesToAPQ(String appliesToAPQ) {
         this.appliesToAPQ = appliesToAPQ;
+    }
+
+    public String getAppliesToRSK() {
+        return appliesToRSK;
+    }
+
+    public void setAppliesToRSK(String appliesToRSK) {
+        this.appliesToRSK = appliesToRSK;
     }
 
     public String getAppliesToFME() {

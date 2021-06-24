@@ -1,4 +1,4 @@
-// LINT_TAG 6E7F6A8E893EEEE1546A28D87FBBACEDC1C15B7C1843091967EA7A863D929836
+// LINT_TAG 4C51F4E9340766C2294AD31BCE0459F0BEF418482B11EA431F81EBD773E14533
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
@@ -88,6 +89,7 @@ import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
@@ -201,6 +203,9 @@ public class CorrectiveActionReportService {
 
     @Autowired
     private UiLayoutService uiLayoutService;
+
+    @Autowired
+    private UtilService utilService;
 
     private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session,
                                                                      List<Triple<Long, ReportResponseDTO, T>> reports,
@@ -456,24 +461,25 @@ public class CorrectiveActionReportService {
                             pdfOutStream.write(responsePdf.getAttachment());
                         }
                         pdfOutStream.close();
-                        //for (Map.Entry attach : attachmentsList.entrySet()) {
-                        for (int i = 0; i < attachMgr.size(); i++) {
-                            OutputStream attachOutStream = null;
-                            try {
-                                attachOutStream = new FileOutputStream(
-                                        actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
-                                                i));
-                                AttachmentResponseDTO attach = attachMgr.getAttachment(i);
-                                if (attach != null && attach.getAttachment() != null) {
-                                    attachOutStream.write(attach.getAttachment());
-                                }
-                                attachOutStream.close();
-                            } catch (FileNotFoundException fnfe) {
-                                fnfe.printStackTrace(); //File does not exist
-                                if (attachOutStream != null) {
+                        if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
+                            for (int i = 0; i < attachMgr.size(); i++) {
+                                OutputStream attachOutStream = null;
+                                try {
+                                    attachOutStream = new FileOutputStream(
+                                            actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
+                                                    i));
+                                    AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                                    if (attach != null && attach.getAttachment() != null) {
+                                        attachOutStream.write(attach.getAttachment());
+                                    }
                                     attachOutStream.close();
+                                } catch (FileNotFoundException fnfe) {
+                                    fnfe.printStackTrace(); //File does not exist
+                                    if (attachOutStream != null) {
+                                        attachOutStream.close();
+                                    }
+                                    attachOutStream = null;
                                 }
-                                attachOutStream = null;
                             }
                         }
                     } else {
@@ -1918,17 +1924,13 @@ public class CorrectiveActionReportService {
         parameters.put("attention", caLetter.getAttention());
         parameters.put("subjectLine", caLetter.getSubjectLine());
         parameters.put("salutation", caLetter.getSalutation());
-        parameters.put("intro", (StringHelper.filterMemoTextForPdf(memoService.getMemoText(
-                new MemoRequestDTO("CA", "A", isNull(caLetter.getIntroMtsn()) ? 0 : caLetter.getIntroMtsn()),
-                caLetter.getBusinessUnit()).getText())));
+        parameters.put("introMemoText", fillMemoTextForCaLateLetterReport(getCaLetterMemo(caLetter.getIntroMtsn(), caLetter.getBusinessUnit())));
         parameters.put("columnHeader1", "CA Number");
         parameters.put("columnHeader2", "CA Summary");
         parameters.put("columnHeader3", "Date Created");
         parameters.put("columnHeader4", "Due Date");
         parameters.put("columnHeader5", "NC Number");
-        parameters.put("close", (StringHelper.filterMemoTextForPdf(memoService.getMemoText(
-                new MemoRequestDTO("CA", "A", isNull(caLetter.getCloseMtsn()) ? 0 : caLetter.getCloseMtsn()),
-                caLetter.getBusinessUnit()).getText())));
+        parameters.put("closeMemoText", fillMemoTextForCaLateLetterReport(getCaLetterMemo(caLetter.getCloseMtsn(), caLetter.getBusinessUnit())));
         parameters.put("compClose", caLetter.getCompClose());
         parameters.put("author", caLetter.getAuthor());
         parameters.put("authTitle", caLetter.getAuthTitle());
@@ -2433,5 +2435,20 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
 
     private String getCurrentLocalDateTimeStamp() throws SQLException {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+    }
+
+    private MemoResponseDTO getCaLetterMemo(Long mtsn, String businessUnit) {
+        return memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(mtsn) ? 0 : mtsn), businessUnit);
+    }
+
+    private JRBeanCollectionDataSource fillMemoTextForCaLateLetterReport(MemoResponseDTO memo) {
+        JRBeanCollectionDataSource response = null;
+        String memoHtml = StringHelper.filterMemoTextForPdf(memo.getMemoHtml());
+        memo.setMemoHtml(memoHtml);
+        List<MemoTextForReportDTO> memoTextForReportDtoData = utilService.getMemoTextForReportDTO(memo.getMemoHtml());
+        if(!memoTextForReportDtoData.isEmpty()){
+            response = new JRBeanCollectionDataSource(memoTextForReportDtoData);
+        }
+        return response;
     }
 }

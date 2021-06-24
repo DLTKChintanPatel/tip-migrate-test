@@ -1138,6 +1138,39 @@ public class SecurityDAO extends BaseDAO {
         return userAPQTypesCloseList;
     }
 
+    public List getUserRSKTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userRSKTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_VIEW", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_VIEW", "ALLOW_DENY_RSK_TYPE", true);
+        temp.removeAll(userRSKTypesViewList);
+        userRSKTypesViewList.addAll(temp);
+        return userRSKTypesViewList;
+    }
+
+    public List getUserRSKTypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userRSKTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_CREATE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_CREATE", "ALLOW_DENY_RSK_TYPE", true);
+        temp.removeAll(userRSKTypesCreateList);
+        userRSKTypesCreateList.addAll(temp);
+        return userRSKTypesCreateList;
+    }
+
+    public List getUserRSKTypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userRSKTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_EDIT", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_EDIT", "ALLOW_DENY_RSK_TYPE", true);
+        temp.removeAll(userRSKTypesEditList);
+        userRSKTypesEditList.addAll(temp);
+        return userRSKTypesEditList;
+    }
+
+    public List getUserRSKTypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userRSKTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_CLOSE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_RSK_TYPE", true);
+        temp.removeAll(userRSKTypesCloseList);
+        userRSKTypesCloseList.addAll(temp);
+        return userRSKTypesCloseList;
+    }
+
+
     public List getUserFMETypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userFMETypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_VIEW", true);
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_VIEW", "ALLOW_DENY_FME_TYPE", true);

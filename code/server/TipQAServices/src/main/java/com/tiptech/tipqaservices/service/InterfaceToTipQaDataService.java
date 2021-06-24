@@ -1,4 +1,4 @@
-// LINT_TAG E3D1EF43F98E37AA22DA5DA8BD953C6ED187E795FB18FCF7E61E31E9878EE7F3
+// LINT_TAG DAAC5148CBAC6FD8EE8B248B602ED7C102C6234A2EAA62757EEF2DCA7181E44E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -185,6 +185,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.SAPOptions;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -2683,30 +2684,32 @@ public class InterfaceToTipQaDataService {
     }
 
     private boolean shouldRunPickList(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                      DeltekToQAOptions deltekToQAOptions, HostToQAOptions hostToQaOptions) {
-        return (agentInfo.getMrpType().equals(
-                EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWorkOrderPickList != null && oracleAgentOptions.activateWorkOrderPickList) || (agentInfo.getMrpType().equals(
-                EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderPickList != null && deltekToQAOptions.activateWorkOrderPickList) || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(
-                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOPickList != null && hostToQaOptions.activateWOPickList);
+                                      DeltekToQAOptions deltekToQAOptions, HostToQAOptions hostToQaOptions, SAPOptions sapOptions) {
+        return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWorkOrderPickList != null && oracleAgentOptions.activateWorkOrderPickList)
+                || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderPickList != null && deltekToQAOptions.activateWorkOrderPickList)
+                || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOPickList != null && hostToQaOptions.activateWOPickList)
+                || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && sapOptions != null && sapOptions.activateWorkOrderPickList != null && sapOptions.activateWorkOrderPickList);
     }
 
-    private boolean shouldRunWoCustomer(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions) {
-        return agentInfo.getMrpType().equals(
-                EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWOCustomer != null && oracleAgentOptions.activateWOCustomer;
+    private boolean shouldRunWoCustomer(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions, SAPOptions sapOptions) {
+        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWOCustomer != null && oracleAgentOptions.activateWOCustomer
+                || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && sapOptions != null && sapOptions.activateWOCustomer != null && sapOptions.activateWOCustomer;
     }
 
     private boolean shouldRunWoRouting(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                       HostToQAOptions hostToQaOptions) {
-        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || (agentInfo.getMrpType().equals(
-                EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(
-                agentInfo.getMrpType()) && hostToQaOptions != null &&  hostToQaOptions.activateWORouting != null && hostToQaOptions.activateWORouting == true);
+                                       HostToQAOptions hostToQaOptions, SAPOptions sapOptions) {
+        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
+                (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting) ||
+                (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null &&  hostToQaOptions.activateWORouting != null && hostToQaOptions.activateWORouting) ||
+                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null &&  sapOptions.activateWORouting != null && sapOptions.activateWORouting );
     }
 
     private boolean shouldRunWoBom(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                   HostToQAOptions hostToQaOptions) {
-        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || (agentInfo.getMrpType().equals(
-                EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true) || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(
-                agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM != null && hostToQaOptions.activateWOBOM == true);
+                                   HostToQAOptions hostToQaOptions, SAPOptions sapOptions) {
+        return agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
+                (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM) ||
+                (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM != null && hostToQaOptions.activateWOBOM) ||
+                (EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()) && sapOptions != null && sapOptions.activateWOBOM != null && sapOptions.activateWOBOM );
     }
 
     private boolean shouldRunWoOperations(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
@@ -2737,6 +2740,10 @@ public class InterfaceToTipQaDataService {
             workOrder.setWorkOrderNoteMtsn(stgWorkOrderCopy.getWorkOrderNoteMtsn());
         }
 
+        if (workOrder.getRouteRev() == null) {
+            workOrder.setRouteRev(1L);
+        }
+
         applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), null);
         workOrder.setJobdate(stgWorkOrder.getJobDate());
         workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
@@ -2757,6 +2764,7 @@ public class InterfaceToTipQaDataService {
             OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
+            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
 
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
@@ -2855,18 +2863,18 @@ public class InterfaceToTipQaDataService {
                     agentRecordProcessCount + " Records have been processed by the Work Orders Agent", logs);
 
             // WO Customer
-            boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions);
+            boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions, sapOptions);
             if (shouldProcessWoCustomer) {
                 response = processWorkOrderCustomerAgent(businessUnit, agentInfo, logId, logs);
             }
 
             // WO Routing
-            boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions);
+            boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions);
             if (shouldProcessWoRouting) {
                 response = processSubAgentWoOrderRouting(businessUnit, agentInfo, logId, logs);
             }
 
-            boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions);
+            boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions);
             /*Work Order BOM*/
             if (shouldProcessWoBom) {
 //                response = processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
@@ -2896,8 +2904,7 @@ public class InterfaceToTipQaDataService {
             }
 
             // WO Pick List
-            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions,
-                    hostToQaOptions);
+            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions, hostToQaOptions, sapOptions);
             if (shouldProcessPickList) {
                 response = processSubAgentWOPickList(businessUnitObject, agentInfo, logId, logs);
             }
@@ -2965,9 +2972,11 @@ public class InterfaceToTipQaDataService {
                 GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
 
                 if (gItemMaster == null) {
+                    errorMessage = String.format("Work Order Routing Error: Item Master record (%s) is null", gWorkOrder.getPartNumber());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "Work Order Routing Error: Item Master record is null", logs);
-                    return false;
+                            errorMessage, logs);
+                    saveSetAgentProcessedRecordStatus(stgWorkOrderRouteHeader, false, errorMessage);
+                    continue;
                 }
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -6945,34 +6954,34 @@ public class InterfaceToTipQaDataService {
         for (StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
             RiPoDistributions riPoDistributionsbyPoDistId = riPoDistributionsDAO.getRiPodistributionsByPoDistId(
                     businessUnit, stgPoDistributions.getPoDistributionId());
-                RiPoDistributions riPoDistributions = new RiPoDistributions();
-                riPoDistributions.setrStatus("A");
-                riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
-                riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
-                riPoDistributions.setHostOrganization(receiver.getHostOrganization());
-                riPoDistributions.setPoNumber(receiver.getPoNumber());
-                riPoDistributions.setPoLine(receiver.getLineNumber());
-                riPoDistributions.setQuantityOrdered(stgPoDistributions.getQuantityOrdered());
-                riPoDistributions.setProject(stgPoDistributions.getProject());
-                if (!isNull(riPoDistributionsbyPoDistId)) {
-                    riPoDistributions.setQtyOpen(riPoDistributionsbyPoDistId.getQtyOpen());
-                }
-                copyProperties(stgPoDistributions, riPoDistributions, getNullPropertyNames(stgPoDistributions));
-                riPoDistributions.setTransactionType("RECEIVE");
-                riPoDistributions.setBusinessUnit(businessUnit);
-                Boolean saveResult = true;
-                String errorMessage = null;
-                try {
-                        riPoDistributionsDAO.savePoDistribution(riPoDistributions);
+            RiPoDistributions riPoDistributions = new RiPoDistributions();
+            riPoDistributions.setrStatus("A");
+            riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
+            riPoDistributions.setHostOrderNumber(receiver.getHostOrderNumber());
+            riPoDistributions.setHostOrganization(receiver.getHostOrganization());
+            riPoDistributions.setPoNumber(receiver.getPoNumber());
+            riPoDistributions.setPoLine(receiver.getLineNumber());
+            riPoDistributions.setQuantityOrdered(stgPoDistributions.getQuantityOrdered());
+            riPoDistributions.setProject(stgPoDistributions.getProject());
+            if (!isNull(riPoDistributionsbyPoDistId)) {
+                riPoDistributions.setQtyOpen(riPoDistributionsbyPoDistId.getQtyOpen());
+            }
+            copyProperties(stgPoDistributions, riPoDistributions, getNullPropertyNames(stgPoDistributions));
+            riPoDistributions.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue());
+            riPoDistributions.setBusinessUnit(businessUnit);
+            Boolean saveResult = true;
+            String errorMessage = null;
+            try {
+                riPoDistributionsDAO.savePoDistribution(riPoDistributions);
 
-                } catch (Exception e) {
-                    saveResult = false;
-                    errorMessage = e.getMessage();
-                    logger.error(e);
-                }
-                stgPoDistributions.setrStatus(saveResult ? "C" : "E");
-                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoDistributions);
-                stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, false, logId, agentInfo, logs);
+            } catch (Exception e) {
+                saveResult = false;
+                errorMessage = e.getMessage();
+                logger.error(e);
+            }
+            stgPoDistributions.setrStatus(saveResult ? "C" : "E");
+            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoDistributions);
+            stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, false, logId, agentInfo, logs);
         }
     }
 
@@ -7131,9 +7140,12 @@ public class InterfaceToTipQaDataService {
                             stgPersonnel.getPersonnelId());
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
-                    String[] defaultAuditPropToSkip = {"commentsTextString"};
+                    String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord, new HashMap<>(),
                             defaultAuditPropToSkip);
+                    if (newRecord || !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                        tmPersonnel.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                    }
                     tmPersonnel.setRStatus("A");
                     if ("D".equals(stgPersonnel.getTransType())) {
                         tmPersonnel.setRStatus("I");
@@ -7163,7 +7175,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         for (StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                    "Updating TM Personnel BU record: " + stgPersonnel.getPersonnelId(), logs);
+                                    "Updating TM Personnel BUM record: " + stgPersonnel.getPersonnelId(), logs);
                             TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(agentInfo,
                                     tmPersonnel.getPisn(), stgPersonnelBum.getBusinessUnit(), logId, logs);
                             Boolean bumNewRecord = !(tmPersonnelBum.getTmPersonnelBumPk() > 0);
@@ -7227,9 +7239,12 @@ public class InterfaceToTipQaDataService {
                             acIds.setRStatus("A");
                             newRecord = Boolean.TRUE;
                         }
-                        String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus"};
+                        String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus", "loginid"};
                         applyOverwriteSettings(logId, agentInfo, stgPersonnel, acIds, newRecord, new HashMap<>(),
                                 defaultAuditPropToSkip);
+                        if(newRecord || !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                            acIds.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                        }
                         acIds.setFirstInitial(stgPersonnel.getMiddleInitial());
                         acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         acIds.setDateModified(dateUtils.getCurrentDBDate());
@@ -7263,8 +7278,8 @@ public class InterfaceToTipQaDataService {
                                 //ACIDS BUM UPDATE BEGINS
                                 businessUnit = stgPersonnelBum.getBusinessUnit();
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                        "Updating Login BU Record : " + stgPersonnel.getLoginid(), logs);
-                                AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(stgPersonnel.getLoginid(),
+                                        "Updating Login BU Record : " + acIds.getLoginid(), logs);
+                                AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(acIds.getLoginid(),
                                         businessUnit, agentInfo, logId, logs);
                                 newRecord = Boolean.FALSE;
                                 if (acIdsBum == null) {
@@ -7272,12 +7287,13 @@ public class InterfaceToTipQaDataService {
                                     acIdsBum.setAllowBuAccess("T");
                                     newRecord = Boolean.TRUE;
                                 }
-                                String[] properties = {"revision"};
+                                String[] properties = {"revision", "loginid"};
                                 String[] defaultAcIdsBumProperties = Stream.concat(
                                         Arrays.stream(getNullPropertyNames(stgPersonnelBum)),
                                         Arrays.stream(properties)).toArray(String[]::new);
 
                                 copyProperties(stgPersonnelBum, acIdsBum, defaultAcIdsBumProperties);
+                                acIdsBum.setLoginid(acIds.getLoginid());
                                 acIdsBum.setSupervisor(stgPersonnelBum.getAcSupervisor());
                                 acIdsBum.setAllowBuAccess(stgPersonnelBum.getAcAllowBuAccess());
                                 if ("D".equals(stgPersonnelBum.getTransType()) || stgPersonnelBum.getrStatus().equals(

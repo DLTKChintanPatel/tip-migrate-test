@@ -44,6 +44,9 @@ import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RskCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.RskCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.RskCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
@@ -732,6 +735,37 @@ public class CustomDataCaptureController {
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.saveApqCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody
+    RskCustomDataGetResponseDTO getSavedCustomElementDataForRsk(@RequestBody RskCustomDataGetRequestDTO request) {
+        RskCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getRskCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new RskCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForRsk(@RequestBody RskCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveRskCustomData(request);
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();

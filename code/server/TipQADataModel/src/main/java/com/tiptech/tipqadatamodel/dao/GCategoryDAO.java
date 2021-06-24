@@ -28,6 +28,9 @@ public class GCategoryDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getAppliesToApq())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToApq", request.getAppliesToApq()));
         }
+        if (!StringHelper.isNullorEmpty(request.getAppliesToRsk())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRsk", request.getAppliesToRsk()));
+        }
         if (!StringHelper.isNullorEmpty(request.getAppliesToFme())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToFme", request.getAppliesToFme()));
         }

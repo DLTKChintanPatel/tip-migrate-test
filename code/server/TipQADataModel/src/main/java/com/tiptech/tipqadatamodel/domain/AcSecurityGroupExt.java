@@ -16,6 +16,7 @@ public class AcSecurityGroupExt {
     private String allowAcLabelPrint;
     private String allowFreeformToUser;
     private String allowDenyApqType;
+    private String allowDenyRskType;
     private String denyAppAccess;
     private String viewOnlySecurityGroup;
 
@@ -31,6 +32,7 @@ public class AcSecurityGroupExt {
         this.allowAcLabelPrint = "F";
         this.allowFreeformToUser = "F";
         this.allowDenyApqType = "D";
+        this.allowDenyRskType = "D";
         this.denyAppAccess = "F";
         this.viewOnlySecurityGroup="F";
         this.allowShowSqlForReport = "F";
@@ -107,6 +109,14 @@ public class AcSecurityGroupExt {
 
     public void setAllowDenyApqType(String allowDenyApqType) {
         this.allowDenyApqType = allowDenyApqType;
+    }
+
+    public String getAllowDenyRskType() {
+        return allowDenyRskType;
+    }
+
+    public void setAllowDenyRskType(String allowDenyRskType) {
+        this.allowDenyRskType = allowDenyRskType;
     }
 
     public String getDenyAppAccess() {

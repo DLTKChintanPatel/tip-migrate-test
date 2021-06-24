@@ -35,6 +35,11 @@
                 <comment>One Character field, values A or D, used to (A)llow or (D)eny the user access to a list of Document Types as the Security Group Level. The default value is (D)eny.</comment>
             </column>
         </property>
+        <property name="allowDenyRskType" type="string">
+            <column length="1" name="ALLOW_DENY_RSK_TYPE" not-null="true" default="'D'">
+                <comment>One Character field, values A or D, used to (A)llow or (D)eny the user access to a list of Document Types as the Security Group Level. The default value is (D)eny.</comment>
+            </column>
+        </property>
         <property name="denyAppAccess" type="string">
             <column length="1" name="DENY_APP_ACCESS" not-null="true" default="'F'">
                 <comment>Deny user to access the application</comment>
