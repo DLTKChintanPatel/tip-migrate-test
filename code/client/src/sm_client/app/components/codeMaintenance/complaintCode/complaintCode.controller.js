@@ -1,4 +1,4 @@
-// LINT_TAG CC338FE0857F598B38BBEE64BB00339BBFD289B8D53EA01A10024246A20D2FED
+// LINT_TAG 8E54B186B441505330135A4D3CFFC381CEB27905E8F302461932E256ABB54FCC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -70,13 +70,19 @@ class ComplaintCodeController extends CodeMaintenanceController {
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
-                    this.domain.currentSelectedRecord = data.data.complaintRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.data.complaintRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    let complaintRecord = data.data.complaintRecord;
+                    if (this.domain.newRecord) {
+                        this.domain.originalGridData.push(complaintRecord);
+                        this.domain.gridDataResults.push(complaintRecord);
+                        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.complaintRecord;
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, complaintRecord);
+                        }
+                        this.domain.gridDataResults[this.domain.currentRecordIndex] = complaintRecord;
                     }
+                    this.domain.currentSelectedRecord = complaintRecord;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -124,21 +130,7 @@ class ComplaintCodeController extends CodeMaintenanceController {
                     this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeFromGrid();
                 }
             } );
     }
@@ -163,53 +155,52 @@ class ComplaintCodeController extends CodeMaintenanceController {
                                 this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                                 angular.element('#warningMess').modal('show');
                             } else {
-                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                                if (this.domain.originalGridData.length > 0) {
-                                    if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                                    } else {
-                                        this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                                    }
-                                    this.domain.saveCancel();
-                                    this.segmentScope.$broadcast('DELETE_DATA');
-                                } else {
-                                    this.domain.currentSelectedRecord = null;
-                                    this.domain.saveCancel();
-                                    this.navToQueryTab();
-                                }
+                                this.removeFromGrid();
                             }
                         } );
                 }
             });
     }
 
-    prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+    removeFromGrid() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
         }
+        if (this.domain.gridDataResults.length > 0) {
+            this.domain.gridDataResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
+    }
+
+    prevRecord() {
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     setRecord(record) {
@@ -218,11 +209,11 @@ class ComplaintCodeController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
     navToListTab() {

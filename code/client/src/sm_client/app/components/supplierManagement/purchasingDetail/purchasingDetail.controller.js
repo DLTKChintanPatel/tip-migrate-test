@@ -1,4 +1,4 @@
-// LINT_TAG 29D63663CB188371F0055A79B174CAE7FD0A938204336F4C8BC57CA5191280F0
+// LINT_TAG FC6D0891006F1A5B6F1205A96FB2B427760C46DF66112D1DE83DF1C88E0E0A96
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -316,6 +316,16 @@ class PurchasingDetailController extends SupplierManagementController {
         angular.element("#warnPoInspRequired").modal("hide");
     }
 
+    openDeleteConfirmModal() {
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deletePO();
+                }
+            });
+    }
+
     deletePO(action) {
         let params = {
             "poNumber":      this.pdService.currentPOLine.poNumber,
@@ -343,6 +353,17 @@ class PurchasingDetailController extends SupplierManagementController {
             canReactivate = true;
         }
         return canReactivate;
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PURCHASING_DETAIL);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivatePO();
+                }
+            });
     }
 
     reactivatePO(action) {

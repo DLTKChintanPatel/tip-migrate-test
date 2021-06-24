@@ -51,8 +51,9 @@ class DefectLocationQueryController extends DefectLocationController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.defectRecordList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

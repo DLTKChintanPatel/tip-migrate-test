@@ -1,4 +1,4 @@
-// LINT_TAG C2CB7C30AA30108571AA277081995132B0C409868469D0CD3926085062815ED2
+// LINT_TAG 3EC069D747CF41FB7F56F49903574B4F3B01A9AD7FDA8B1513802E084D21D5CD
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -30,6 +30,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         }
 
         this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
         this.multiSelectLocationFindForm = false;
@@ -50,6 +51,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                 dataGrid.selectRows(self.selectedRelation, false);
             }
             self.relationDataEdited = false;
+            self.domain.recordEdited = false;
         });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
@@ -101,6 +103,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
     addProjectCodeRelation() {
         var self = this;
         this.relationDataEdited = true;
+        this.domain.recordEdited = true;
         this.relationNewRecord = true;
         let params = {
             "origBusinessUnit":     this.userData.businessUnit,
@@ -185,6 +188,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         }
 
         this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
     }
 
@@ -287,6 +291,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
+                                    self.domain.recordEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
@@ -357,6 +362,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             this.LocationGridkey.businessUnit = data[0].businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
+            this.domain.recordEdited = true;
             this.relationNewRecord = true;
         }
     }
@@ -364,6 +370,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
 
     saveProgramToProjectRel(data) {
         this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
@@ -436,6 +443,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                 } else {
                     if (this.multiSelectLocationFindForm) {
                         this.relationDataEdited = false;
+                        this.domain.recordEdited = false;
                         this.relationNewRecord = false;
                         this.multiSelectLocationFindForm = false;
                     }
@@ -448,6 +456,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
 
     setParamOnError() {
         this.relationDataEdited = true;
+        this.domain.recordEdited = true;
         this.relationNewRecord = true;
     }
 

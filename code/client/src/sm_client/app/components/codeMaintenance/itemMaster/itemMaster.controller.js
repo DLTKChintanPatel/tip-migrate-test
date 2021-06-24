@@ -1,4 +1,4 @@
-// LINT_TAG E11D8DFDACA68FD8B30FE44F5725885BC92334F8D29B8574F23BDAE8C47FF543
+// LINT_TAG C91EEBBCB141565FD59D65ED55849017339F4373F7B9AB506C5C35FBB58DC358
 
 'use strict';
 import $log from 'hlog';
@@ -85,42 +85,34 @@ class ItemMasterController extends ComponentController {
     // Navigation
     prevRecord () {
         $log.info( 'prevRecord' );
-        // if ( !this.checkIfUnsavedDataAvailable() ) {
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentItemMasterRecordIndex > 0 ) {
-            this.domain.currentItemMasterRecordIndex--;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
-        }
-        // }
+        this.domain.currentItemMasterRecordIndex--;
+        this.setRecord( this.domain.itemMasterList[this.domain.currentItemMasterRecordIndex], this.Scope );
     }
 
     nextRecord () {
         $log.info( 'nextRecord' );
-        // if ( !this.checkIfUnsavedDataAvailable() ) {
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentItemMasterRecordIndex < this.domain.currentGridResults.length - 1 ) {
-            this.domain.currentItemMasterRecordIndex++;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
-        }
-        // }
+        this.domain.currentItemMasterRecordIndex++;
+        this.setRecord( this.domain.itemMasterList[this.domain.currentItemMasterRecordIndex], this.Scope );
     }
 
     firstRecord () {
         $log.info( 'firstRecord' );
-        // if ( !this.checkIfUnsavedDataAvailable() ) {
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-            this.domain.currentItemMasterRecordIndex = 0;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
-        }
-        // }
+        this.domain.currentItemMasterRecordIndex = 0;
+        this.setRecord( this.domain.itemMasterList[this.domain.currentItemMasterRecordIndex], this.Scope );
     }
 
     lastRecord () {
         $log.info( 'lastRecord' );
-        // if ( !this.checkIfUnsavedDataAvailable() ) {
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-            this.domain.currentItemMasterRecordIndex = this.domain.currentGridResults.length - 1;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
-        }
-        // }
+        this.domain.currentItemMasterRecordIndex = this.domain.itemMasterList.length - 1;
+        this.setRecord( this.domain.itemMasterList[this.domain.currentItemMasterRecordIndex], this.Scope );
+    }
+
+    allowPrev() {
+        return this.domain.itemMasterList && this.domain.saveDataDisable && this.domain.currentItemMasterRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.itemMasterList && this.domain.saveDataDisable && this.domain.currentItemMasterRecordIndex < this.domain.itemMasterList.length - 1;
     }
 
     setRecord ( record ) {
@@ -198,19 +190,31 @@ class ItemMasterController extends ComponentController {
                     //         this.domain.itemMasterGridData.splice( rowIndex, 1 );
                     //     }
                     // }
-                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.currentGridResults.splice( rowIndex, 1 );
-                        }
-                    }
-                    this.domain.selectedListRow = null;
-                    this.domain.modifiedItemMasterRecord = null;
-                    this.updateHeaderInfo();
-                    this.$state.go( 'app.itemmaster.itemmasterlist', {}, { "reload": 'app.itemmaster.itemmasterlist' } );
+                    this.removeFromGrid();
                 }
             } );
         }
+    }
+
+    removeFromGrid() {
+        let index = this.domain.itemMasterGridData.findIndex(record => record.gitemMasterPk == this.domain.selectedListRow.gitemMasterPk);
+        if (index != -1) {
+            this.domain.itemMasterGridData.splice(index, 1);
+        }
+        if (this.domain.itemMasterList.length > 0) {
+            this.domain.itemMasterList.splice(this.domain.currentItemMasterRecordIndex, 1);
+            if (this.domain.currentItemMasterRecordIndex > 0) {
+                this.domain.currentItemMasterRecordIndex--;
+            }
+            this.domain.selectedListRow = this.domain.itemMasterList[this.domain.currentItemMasterRecordIndex];
+        }
+        if (this.domain.itemMasterGridData.length == 0) {
+            this.domain.selectedListRow = null;
+            this.domain.currentItemMasterRecordIndex = -1;
+        }
+        this.domain.modifiedItemMasterRecord = null;
+        this.updateHeaderInfo();
+        this.$state.go( 'app.itemmaster.itemmasterlist', {}, { "reload": 'app.itemmaster.itemmasterlist' } );
     }
 
     saveRecord () {
@@ -286,7 +290,11 @@ class ItemMasterController extends ComponentController {
                     // this.domain.modifiedItemMasterRecord = null;
                     data.data.gItemMaster.dateModified = data.data.gItemMaster.dateModified ? this.frmtDateToDate(data.data.gItemMaster.dateModified) : null;
                     if ( params.isUpdating ) {
-                        this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
+                        let index = this.domain.itemMasterGridData.findIndex(record => record.gitemMasterPk == this.domain.selectedListRow.gitemMasterPk);
+                        if (index != -1) {
+                            this.domain.itemMasterGridData.splice(index, 1, data.data.gItemMaster);
+                        }
+                        this.domain.itemMasterList[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
                         if (this.traceByRecordChanged() && this.domain.snSetupObj && this.domain.snSetupObj.updateBomFromItemMaster == "T") {
                             this.domain.isTraceByRecordChanged = false;
                             this.showUpdTcBomModal();
@@ -294,8 +302,9 @@ class ItemMasterController extends ComponentController {
                             this.domain.isTraceByRecordChanged = false;
                         }
                     } else {
-                        this.domain.currentGridResults.push( data.data.gItemMaster );
-                        this.domain.currentItemMasterRecordIndex = this.domain.currentGridResults.length - 1;
+                        this.domain.itemMasterGridData.push(data.data.gItemMaster);
+                        this.domain.itemMasterList.push(data.data.gItemMaster);
+                        this.domain.currentItemMasterRecordIndex = this.domain.itemMasterList.length - 1;
                         // this.domain.criteriaGridData.push( data.data.critRecord );
                         // this.domain.headerDisable = false
                     }

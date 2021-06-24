@@ -1,4 +1,4 @@
-// LINT_TAG 245567834B20F137C6C67A03C385D979BD108E750F005FF2D1FDD77D8A7866DC
+// LINT_TAG F425B5548D070FA62C987527E118C41CB69048767EDC00BAFAB1B1F1B8F32389
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -94,7 +94,6 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
     }
 
     resetGridSettings() {
-        this.pivotGridConfig = updatePivotGridConfig( this.ipGlobalParamsHistory );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.ipGlobalParamsHistory,
@@ -219,8 +218,6 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ipGlobalParamsHistoryGridContainer, self.ipGlobalParamsHistoryGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ipGlobalParamsHistoryGridContainer, self.ipGlobalParamsHistoryGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
     }

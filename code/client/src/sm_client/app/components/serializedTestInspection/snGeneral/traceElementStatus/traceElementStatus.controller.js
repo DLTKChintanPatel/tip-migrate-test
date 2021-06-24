@@ -1,4 +1,4 @@
-// LINT_TAG EA872DBAA86145E19E53AE07255440B60FCC21CE8D8D8DF6B7A73AD051DA7551
+// LINT_TAG 364EAFF4F82B575AFB84AC8101260812EE1269DEA6CB67E4B15B78BCB4035676
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -145,26 +145,36 @@ class TraceElementStatusController extends ComponentController {
                     angular.element( "#traceElementStatusParentWarningModal" ).modal( "show" );
                 } else {
                     if ( params.isUpdating) {
+                        let rowIndex = this.domain.traceElementStatusGridData.findIndex( row => row.snTransCurrPk == this.domain.selectedListRow.snTransCurrPk );
+                        if ( rowIndex > -1 ) {
+                            this.domain.traceElementStatusGridData[rowIndex] = data.data.snTransCurr;
+                        }
                         this.domain.currentGridResults[this.domain.currentTraceElementStatusRecordIndex] = data.data.snTransCurr;
                     } else if (params.isDeleting) {
                         if ( this.domain.traceElementStatusGridData && this.domain.traceElementStatusGridData.length > 0 ) {
-                            let rowIndex = this.domain.traceElementStatusGridData.indexOf( this.domain.selectedListRow );
+                            let rowIndex = this.domain.traceElementStatusGridData.findIndex( row => row.snTransCurrPk == this.domain.selectedListRow.snTransCurrPk );
                             if ( rowIndex > -1 ) {
                                 this.domain.traceElementStatusGridData.splice( rowIndex, 1 );
                             }
                         }
                         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                            let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                            if ( rowIndex > -1 ) {
-                                this.domain.currentGridResults.splice( rowIndex, 1 );
+                            this.domain.currentGridResults.splice( currentTraceElementStatusRecordIndex, 1 );
+                            if (this.domain.currentGridResults.length > 0) {
+                                if (rowIndex > 0) {
+                                    this.domain.currentTraceElementStatusRecordIndex--;
+                                }
+                                this.setRecord(this.domain.currentGridResults[this.currentTraceElementStatusRecordIndex], this, false);
+                            } else {
+                                this.domain.selectedListRow = null;
+                                this.domain.originalRecord = null;
                             }
                         }
-                        this.domain.selectedListRow = null;
-                        this.domain.originalRecord = null;
-                        // this.$state.go( "app.snprocreporttype.snprocreporttypelist", {},  { "reload": 'app.snprocreporttype.snprocreporttypelist' } );
+                        if (!this.domain.traceElementStatusGridData || this.domain.traceElementStatusGridData.length == 0 ) {
+                            this.$state.go( 'app.traceelementstatus.traceelementstatusquery' );
+                        }
+                        this.Scope.$broadcast('DELETE_RECORD');
                         return;
                     }
-
                     this.setRecord( data.data.snTransCurr, this.Scope );
                 }
             });

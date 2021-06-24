@@ -63,8 +63,9 @@ class LocationCodeQueryController extends LocationCodeController {
                     angular.element('#warningMessLocationCodeQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.locCodeList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

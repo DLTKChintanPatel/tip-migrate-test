@@ -1,4 +1,4 @@
-// LINT_TAG B1B2D4A0C9837FA06158F9BD2FBBEC2C28C05CC6D446782A24D4C13B13181289
+// LINT_TAG FF94DFFF170A2B90BACA41C2CA4187B27D253582382FE1FC14AC38B8F48E7E87
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -90,7 +90,6 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
 
     loadListData() {
         this.tmPersonnelToSkillRelationList = this.domain.tmPersonnelToSkillRelGridData ? this.domain.tmPersonnelToSkillRelGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.tmPersonnelToSkillRelationList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.tmPersonnelToSkillRelationList,
@@ -229,8 +228,6 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         gridConfig.stateStoring = initGridStateStoring( self, self.tmPersonnelToSkillRelationListGridContainer, self.tmPersonnelToSkillRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.tmPersonnelToSkillRelationListGridContainer, self.tmPersonnelToSkillRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.tmPersonnelToSkillRelationList );
         };
         return gridConfig;
     }
