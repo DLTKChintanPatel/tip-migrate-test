@@ -1,4 +1,4 @@
-// LINT_TAG C6FD740FF1DF4E1A173B2B6615DE49C38C0C799B904671A92A2258B616DAD0A4
+// LINT_TAG E098E0BE3BDDD78372BB83C5B7498D6201B0F44AE37136725C97164F16E7E3D5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1115,6 +1115,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             case 'IP': return false;
             case 'AC': return false;
             case 'SN': return false;
+            case 'SR': return false;
             default:   return !thisScope.settings.isNotLegacy;
         }
     };

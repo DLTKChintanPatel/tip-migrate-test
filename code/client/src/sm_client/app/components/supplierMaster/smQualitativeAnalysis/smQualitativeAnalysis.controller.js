@@ -1,12 +1,13 @@
-// LINT_TAG CD700C5F5DAE20D2F7EA3E9A3ED309853F73D27259F775D1888FA3DB60B6BA3C
+// LINT_TAG 83A99BF093BC95311DAA451076FD416EC8C5030C916942DBE3E56AEB8A043E3D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmQualitativeAnalysisController extends SupplierMasterController {
-    constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('smQualitativeAnalysis', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.stateParams = $stateParams;
@@ -16,6 +17,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.smQAContainer = 'smQAContainer';
         this.smQAAuditContainer = 'smQAAuditContainer';
         this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
+        this.messageDialogBoxService = messageDialogBoxService;s;
         if (this.vari) {
             this.smQAGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -104,6 +106,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             "viewingDoc":          false
         };
         super.setupAttachBars(this.commentAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentAttachSettings ];
     }
 
     loadQAData() {
@@ -404,6 +407,54 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 angular.element( '#auditModal' ).modal( 'show' );
             }
         });
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (this.domain.dataEdited) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.dataEdited = false;
+                                            this.domain.isCreating = false;
+                                            // this.cancelClick();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

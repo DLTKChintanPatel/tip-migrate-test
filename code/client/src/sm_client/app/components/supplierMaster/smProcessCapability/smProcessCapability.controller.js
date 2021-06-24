@@ -1,12 +1,13 @@
-// LINT_TAG 220D10847F78D1CA7714B53C1B383AF680CD828B7FD8759C386549B53799F245
+// LINT_TAG 8AFACBB5CC24958423EFEA976609B8EE9914580DED8032B1EB6ED8438416701A
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDeleteRow,  gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmProcessCapabilityController extends SupplierMasterController {
-    constructor(smProcessCapabilityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+    constructor(smProcessCapabilityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, s) {
         super('smProcessCapability', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         this.messageDialogBoxService = messageDialogBoxService;
         this.location = $location;
@@ -20,6 +21,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         this.processCodesSelectGridGenericName = this.enums.PROCESS_CODES_SELECT_GRID_GENERIC_NAME;
         this.smProcessCapabilityGridData = [];
         this.capabilityCodes = [];
+        this.targetRow = null;
 
         let self = this;
         if (this.vari) {
@@ -133,6 +135,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
             "viewingDoc":          false
         };
         super.setupAttachBars(this.commentAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentAttachSettings ];
     }
 
     getListGridConfig() {
@@ -198,25 +201,28 @@ class SmProcessCapabilityController extends SupplierMasterController {
             }
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-
+            let promise = this.$q.resolve([]);
             if (e.selectedRowsData.length > 0) {
                 let currentRow = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, e.selectedRowsData[0]);
                 if ((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
                     let dataGrid = getGridInstance(this.smProcessCapabilityGridContainer);
                     let hasEditData = dataGrid.hasEditData();
-                    console.log('hasEditData ', dataGrid.hasEditData());
-                    let deferred = gridSaveEditData(this.smProcessCapabilityGridContainer);
-                    deferred.done(function (result) {
-                        self.saveProcessCapability(true);
-                        self.selectedRowIndex = currentRow;
+                    promise = gridSaveEditData(this.smProcessCapabilityGridContainer).done(() =>  {
+                        self.targetRow = e.currentDeselectedRowKeys[0];
+                        return saveAttachmentBars(self.domain.allAttachmentBarSettings).then(() => {
+                            self.targetRow = null;
+                            self.selectedRowIndex = currentRow;
+                            return self.saveProcessCapability(true);
+                        });
                     });
                 }
+            }
+            promise.then(() => {
+                if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+                    e.component.selectRowsByIndexes(this.selectedRowIndex);
+                }
                 this.updateViews();
-            }
-            if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
-                e.component.selectRowsByIndexes(this.selectedRowIndex);
-            }
+            });
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -374,6 +380,9 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
     saveCommentAttachments(attachmentGrp) {
         let row = this.getSelectedRow();
+        if (this.targetRow) {
+            row = this.targetRow;
+        }
         if (row != null) {
             row.attachmentGrp = attachmentGrp;
             this.dataModified();
@@ -575,10 +584,12 @@ class SmProcessCapabilityController extends SupplierMasterController {
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        this.domain.dataEdited = false;
-                                        this.domain.isCreating = false;
-                                        this.cancelClick();
-                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.dataEdited = false;
+                                            this.domain.isCreating = false;
+                                            this.cancelProcessCapability();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
                                     }
                                 }
                             });
