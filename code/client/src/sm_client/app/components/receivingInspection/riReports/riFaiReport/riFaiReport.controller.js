@@ -47,7 +47,9 @@ class RiFaiReportController extends ComponentController {
                 .then(() => {
                     $('#firstDateFrom').trigger('focus');
                 });
+            return false;
         }
+        return true;
     }
 
     runReport() {
