@@ -1,8 +1,8 @@
-// LINT_TAG 35ED5B3D29A99425D062A7578FD88C93A8A1998489CE07BAA1ABADDF4E123FC1
+// LINT_TAG 592483DE90F0D9A819D0DEE54996F704630339F39E923736703CD3CD4EFA5E4C
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, getAllSortOptions, initGridStateStoring } from '../../../grid/grid.controller';
 import $log from 'hlog';
 
 class mdRoutingListController extends mdRoutingController {
@@ -34,7 +34,7 @@ class mdRoutingListController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
-            self.changeSelectedRow();
+            self.updateGridRow();
         });
 
         this.doubleClicked = false;
@@ -43,15 +43,22 @@ class mdRoutingListController extends mdRoutingController {
     }
 
     activate() {
-        if (this.domain.routingList) {
-            this.routingListGridData = this.domain.routingList;
+        this.firstLoad = true;
+        if (!this.domain.routingList) {
+            this.domain.routingList = [];
         }
+        this.createMapSource();
     }
 
-    // updateGridRow(){
-    //     let dataGrid = getGridInstance( this.gridListContainer );
-    //     dataGrid.selectRows(this.domain.selectedRouting, false );
-    // }
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.routingList.slice(),
+            "paginate": false
+        });
+        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
+    }
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -66,16 +73,38 @@ class mdRoutingListController extends mdRoutingController {
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             defaultContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 &&  self.domain.selectedRouting == null) {
-                e.component.selectRowsByIndexes( 0 );
-                self.domain.selectedRoutingIndex = 0;
-                self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0] : {};
-                self.getRouteCodeData(self.domain.selectedRouting, false);
-            } else if (self.domain.selectedRouting) {
-                this.changeSelectedRow();
+            if (self.domain.routingList.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedRouting == null) {
+                        self.domain.selectedRouting = self.domain.gridDataResults[0];
+                    }
+                    self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(self.domain.selectedRouting);
+                    if (self.domain.selectedRoutingIndex >= 0) {
+                        self.updateGridRow();
+                    }
+                }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.gridDataResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                }
             }
+            self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
 
@@ -83,21 +112,22 @@ class mdRoutingListController extends mdRoutingController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             superOnRowScroll(e);
-            self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];
-            self.domain.isRouteReadOnly = self.domain.selectedRouting.planNumber > 0;
-            self.getRouteCodeDataIfNotDoubleClicked();
+            if (e.selectedRowsData.length > 0) {
+                self.domain.selectedRouting = e.selectedRowsData[0];
+                self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
+                self.domain.isRouteReadOnly = self.domain.selectedRouting.planNumber > 0;
+                self.getRouteCodeDataIfNotDoubleClicked();
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.data);
-                self.domain.selectedRouting = e.data;
-
                 if (gridDoubleClick(e)) {
                     self.doubleClicked = true;
                     self.getRouteCodeData(self.domain.selectedRouting, true);
                 } else {
+                    self.domain.selectedRouting = e.data;
+                    self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(e.data);
                     self.getRouteCodeDataIfNotDoubleClicked();
                 }
             }
@@ -117,7 +147,30 @@ class mdRoutingListController extends mdRoutingController {
         }, 310); // since double click counts if user clicks twice within 300ms
     }
 
-    changeSelectedRow () {
+    clearGridSelection() {
+        this.domain.selectedRoutingIndex = -1;
+        this.domain.selectedRouting = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.selectedRoutingIndex = this.domain.gridDataResults.indexOf(this.domain.selectedRouting);
+        if (this.domain.selectedRoutingIndex == -1) {
+            if (this.domain.gridDataResults.length > 0) {
+                this.domain.selectedRoutingIndex = 0;
+                this.domain.selectedRouting = this.domain.gridDataResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
+    }
+
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.selectedRouting, false).then(() => {
             this.scrollToSelectedListRow(dataGrid, this.domain.selectedRoutingIndex);

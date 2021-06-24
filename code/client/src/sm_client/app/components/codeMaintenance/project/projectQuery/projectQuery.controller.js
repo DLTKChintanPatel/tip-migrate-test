@@ -57,6 +57,7 @@ class ProjectQueryController extends ProjectController {
                     this.domain.gridSettings = {};
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.$state.go('app.codemaintenance.project.projectlist');
                 }
             });

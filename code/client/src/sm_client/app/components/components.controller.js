@@ -1,4 +1,4 @@
-// LINT_TAG A9319477BBCBAC75263E48E10B245CB73604666002BE882F16261D558D70C96C
+// LINT_TAG CF92938B69BC129E304347938C0F8623CA3B247A07A2587B861BB098C8BA76EE
 /**
  * Base controller class
  */
@@ -16,6 +16,7 @@ import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
 var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
+const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 class ComponentController {
     constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
@@ -2656,6 +2657,26 @@ class ComponentController {
             }
         }
         return gridColumns;
+    }
+
+    getJasperSupportedToolbarItems(toolbar) {
+        let supportedItems = [];
+        if (!this.isNullOrUndefined(toolbar)) {
+            let allItems = toolbar.items;
+            supportedItems = allItems.filter(item => this.isSupportedItem(item));
+            supportedItems = this.removeConsecutiveDuplicateItems(supportedItems);
+        }
+        return supportedItems;
+    }
+
+    isSupportedItem(item) {
+        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.formatName != "header";
+    }
+
+    removeConsecutiveDuplicateItems(supportedItems) {
+        return supportedItems.filter((item, index, arr) => {
+            return index === 0 || item !== arr[index - 1];
+        });
     }
 }
 

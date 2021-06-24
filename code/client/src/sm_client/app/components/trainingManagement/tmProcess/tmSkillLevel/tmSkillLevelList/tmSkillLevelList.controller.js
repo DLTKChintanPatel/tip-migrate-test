@@ -1,4 +1,4 @@
-// LINT_TAG 54780BAE5969E59246B3E68423A3A680F7EB9DEC49F2FA71D4F3767BC557B2FC
+// LINT_TAG AC31FCF342F93B4ED914D79B8389B4FCAB3528BC4ADA17CF51F9793D85F3F814
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -64,7 +64,6 @@ class TmSkillLevelListController extends TmSkillLevelController {
 
     loadListData() {
         this.tmSkillLevelList = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.tmSkillLevelList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.tmSkillLevelList,
@@ -179,8 +178,6 @@ class TmSkillLevelListController extends TmSkillLevelController {
         gridConfig.stateStoring = initGridStateStoring( self, self.tmSkillLevelListGridContainer, self.tmSkillLevelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.tmSkillLevelListGridContainer, self.tmSkillLevelListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.tmSkillLevelList );
         };
         return gridConfig;
     }

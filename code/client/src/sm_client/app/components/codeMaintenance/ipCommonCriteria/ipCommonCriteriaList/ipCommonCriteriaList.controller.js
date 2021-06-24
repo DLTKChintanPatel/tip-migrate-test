@@ -1,4 +1,4 @@
-// LINT_TAG B018B8326E2F101EDF6D9E38A1A34CB1A4F5B37641337A61BEA3FF8AA1F8DD78
+// LINT_TAG 7B00348225B52B97FAC6FD377922D84767FDE3AC1B0163A550946E65D59AC73E
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -72,7 +72,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
     loadListData () {
         this.ipCommonCriteriaList = this.ipcommoncriteriadomain.criteriaGridData ? this.ipcommoncriteriadomain.criteriaGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.ipCommonCriteriaList );
 
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    this.ipCommonCriteriaList,
@@ -197,8 +196,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( this, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.ipCommonCriteriaList );
         };
         return gridConfig;
     }

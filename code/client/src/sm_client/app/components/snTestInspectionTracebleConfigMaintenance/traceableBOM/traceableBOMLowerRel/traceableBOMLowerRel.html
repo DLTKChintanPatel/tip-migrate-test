@@ -27,42 +27,42 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn" title="Beginning" 
-                    ng-disabled="vm.domain.currentRecordLowerIndex === 0 || !vm.saveDeleteEnabled" 
+                    ng-disabled="vm.domain.currentRecordLowerIndex === 0 || !vm.domain.lowerRelSaveDeleteEnabled" 
                     ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Back" 
-                    ng-disabled="vm.domain.currentRecordLowerIndex === 0 || !vm.saveDeleteEnabled" 
+                    ng-disabled="vm.domain.currentRecordLowerIndex === 0 || !vm.domain.lowerRelSaveDeleteEnabled" 
                     ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Forward" 
-                    ng-disabled="vm.domain.currentRecordLowerIndex === vm.domain.traceableBOMLowerRelGridData.length - 1 || !vm.saveDeleteEnabled" 
+                    ng-disabled="vm.domain.currentRecordLowerIndex === vm.domain.traceableBOMLowerRelGridData.length - 1 || !vm.domain.lowerRelSaveDeleteEnabled" 
                     ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
                 <button class="btn" title="End" 
-                    ng-disabled="vm.domain.currentRecordLowerIndex === vm.domain.traceableBOMLowerRelGridData.length - 1 || !vm.saveDeleteEnabled" 
+                    ng-disabled="vm.domain.currentRecordLowerIndex === vm.domain.traceableBOMLowerRelGridData.length - 1 || !vm.domain.lowerRelSaveDeleteEnabled" 
                     ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
 
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" 
-                    ng-disabled="(!vm.domain.currentSelectedRecord || vm.domain.isScreenReadOnly || !vm.saveDeleteEnabled || vm.traceableOnly)"
+                    ng-disabled="(!vm.domain.currentSelectedRecord || vm.domain.isScreenReadOnly || !vm.domain.lowerRelSaveDeleteEnabled || vm.traceableOnly)"
                     ng-click="vm.newRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" 
-                    ng-disabled="(!vm.domain.currentSelectedLowerRecord || vm.domain.isScreenReadOnly || !vm.saveDeleteEnabled || vm.traceableOnly)"
+                    ng-disabled="(!vm.domain.currentSelectedLowerRecord || vm.domain.isScreenReadOnly || !vm.domain.lowerRelSaveDeleteEnabled || vm.traceableOnly)"
                     ng-click="vm.deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" 
-                    ng-disabled="vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly || vm.traceableOnly || vm.saveDeleteEnabled"
+                    ng-disabled="vm.domain.isScreenReadOnly || vm.traceableOnly || vm.domain.lowerRelSaveDeleteEnabled"
                     ng-click="vm.saveCurrentChange(true)">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" 
-                    ng-disabled="vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly || vm.traceableOnly || vm.saveDeleteEnabled"
+                    ng-disabled="vm.domain.isScreenReadOnly || vm.traceableOnly || vm.domain.lowerRelSaveDeleteEnabled"
                     ng-mousedown="vm.cancelCurrentChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

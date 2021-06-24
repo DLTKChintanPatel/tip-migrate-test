@@ -1,4 +1,4 @@
-// LINT_TAG 18C5161A132C9227F8025BB8FF528A16C059F5E554A666DEC6C93049A1AAB367
+// LINT_TAG 9CDDF17CC229A8BED2203EC5D29BD81225BCA9AC8054CADD7987540DF47FFDB6
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -109,6 +109,9 @@ class mdRoutingQueryController extends mdRoutingController {
                 } else {
                     this.domain.routingList = data.data.routeList;
                     this.domain.active = this.active;
+                    this.domain.selectedRoutingIndex = -1;
+                    this.domain.selectedRouting = null;
+                    this.domain.gridSettings = {};
                     this.navigateToListTab();
                 }
             });

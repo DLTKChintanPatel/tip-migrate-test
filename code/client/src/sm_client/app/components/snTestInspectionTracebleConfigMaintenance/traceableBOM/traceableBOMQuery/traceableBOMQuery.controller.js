@@ -1,4 +1,4 @@
-// LINT_TAG E395603EB20AC5C3D92A9EE3674E2E9EE9A607BDDA00DDF2AB3FCA78F965E772
+// LINT_TAG F9868C8BD2BBA5AF94BE4423B29F5D2D055765FE13E4A60E07A0628FF3A933C1
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -74,6 +74,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
                     this.domain.currentSelectedRecord = {};
                     this.domain.currentSelectedRecordOriginalData = {};
                 }
+                this.domain.lowerLevelGridSettings = {};
                 this.$state.go('app.traceablebom.traceablebomupperlist');
                 this.loadTraceableConfiguration();
             }
@@ -197,6 +198,31 @@ class TraceableBOMQueryController extends TraceableBOMController {
         this.domain.query.active = true;
         this.softwareTypes = {};
         this.itemTypes = {};
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                if (!super.getGoingToState().includes('app.traceablebom') && this.domain.recordEdited) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "tip:download":
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

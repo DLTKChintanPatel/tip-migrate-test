@@ -1,4 +1,4 @@
-// LINT_TAG 6ED2AFED1BD1D3BC3FAE6E16219BFF59D5F4A5B2330850AD6135A2555B71C3C5
+// LINT_TAG 44D01A454C2CBECEDA478357130BA2E7E6678DB70EF0C84FEEC5E52D98D2F06F
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -897,8 +897,6 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring(this, this.specCritWizListGridContainer, this.specCritWizListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.specCritWizListGridContainer, this.specCritWizListGenericName, this.gridConfigList, this.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.specCritWizList);
         };
         return gridConfig;
     }
@@ -910,8 +908,6 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring(this, this.newSpecCritGridContainer, this.newSpecCritGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.newSpecCritGridConfig);
         };
         return gridConfig;
     }
@@ -923,8 +919,6 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.height = 350;
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.prevSpecCritGridConfig);
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 48C6FE2B2AF2B3DBC56532A8E89437404F50489A0113FAD538CAF92DE2ED4EAD
+// LINT_TAG 8E4C428FBF189EBCE1BB30E4088DE8B709AF7F81CA9C6AECF3E71CC8CB02ACEF
 'use strict';
 import $log from 'hlog';
 import IpMasterRelationController from '../ipMasterRelation.controller';
@@ -62,7 +62,6 @@ class IpMasterRelationListController extends IpMasterRelationController {
 
     loadListData() {
         this.ipMasterRelationList = this.domain.ipMasterRelGridData ? this.domain.ipMasterRelGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.ipMasterRelationList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.ipMasterRelationList,
@@ -168,7 +167,6 @@ class IpMasterRelationListController extends IpMasterRelationController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ipMasterRelationListGridContainer, self.ipMasterRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ipMasterRelationListGridContainer, self.ipMasterRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ipMasterRelationList );
         };
         return gridConfig;
     }

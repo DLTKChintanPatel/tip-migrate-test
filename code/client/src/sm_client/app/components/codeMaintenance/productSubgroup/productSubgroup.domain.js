@@ -1,4 +1,4 @@
-// LINT_TAG EBC952C30324EA8DC762B570E7371AC09964337484AD5033867FB6AB69B22AEF
+// LINT_TAG 193D6B950C49724C82F690D0DD690B2F119CD7A7ECC92C1B56CDCEC236D82414
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,10 @@ class ProductSubgroupDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
     createRecord() {

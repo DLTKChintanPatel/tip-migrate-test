@@ -13,45 +13,44 @@ class WorkCenterQueryController extends WorkCenterController {
         this.workCenterQueryService = workCenterQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.workCenterService = workcenterservice;
-        this.domain = workcenterdomain;     
+        this.domain = workcenterdomain;
 
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } );
+    }
 
-    } 
-
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
         this.domain.active = true;
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
-        let params ={
-            workCenter: this.domain.queryData.workCenter,
-            description: this.domain.queryData.wcDesc,
-            businessUnit: this.userData.businessUnit,
-            rStatus: this.domain.active == true ? "A" : "I",
-        }
+        let params = {
+            "workCenter":   this.domain.queryData.workCenter,
+            "description":  this.domain.queryData.wcDesc,
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      this.domain.active == true ? "A" : "I",
+        };
         this.dataService.findWorkCenterList( params )
             .then( data => {
                 $log.info( 'getWorkCenterList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.workCenterList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );
     }
-  
 }
 
 export default WorkCenterQueryController;

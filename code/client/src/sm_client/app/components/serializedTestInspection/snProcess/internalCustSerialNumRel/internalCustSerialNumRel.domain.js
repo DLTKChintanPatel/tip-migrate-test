@@ -1,4 +1,4 @@
-// LINT_TAG 3C5E848927208B3CA33A3504907903957508271D7519AF4FCE54031EE77C906F
+// LINT_TAG 44FB335680F38CDE1DDFD2B6D1503FE5D1F52CB61009051C2130D895ACD92F0A
 'use strict';
 import $log from 'hlog';
 
@@ -18,49 +18,53 @@ class InternalCustSerialNumRelDomain {
         // this.isAqlListDataLoaded = false
         // this.showIpTypeHistory = false;
         this.queryObject = {};
-        this.mapSource = [];  
+        this.mapSource = [];
         this.internalCustSerialNumRelGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
         this.currentInternalCustSerialNumRelRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
-        this.skillLevelHistoryList = []
+        this.skillLevelHistoryList = [];
         this.snPwadmin = null;
+        this.gridSettings = {};
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
-        this.mapSource = [];  
-        this.internalCustSerialNumRelGridData = []
+        this.mapSource = [];
+        this.internalCustSerialNumRelGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentInternalCustSerialNumRelRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
+        this.currentInternalCustSerialNumRelRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        this.gridSettings = {};
+        this.allAttachmentBarSettings = [];
     }
 
-    headerFlagsReset(){
+    headerFlagsReset() {
         this.partNumberDisabled = false;
         this.supplierSiteCodeDisabled = false;
         this.partFamilyDisabled = false;
         this.manufacturerDisabled = false;
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow(selectedListRow) {
         this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow
+        this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {

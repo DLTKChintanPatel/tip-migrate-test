@@ -14,6 +14,7 @@ class ImSetupController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.$timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
+        this.validateUnAuthorizedAccess("TCMfrmIMSetup1010", "NOT_AUTHORIZED");
         this.domain.screenReadOnly = this.getUserAccessTypeValue('TCMfrmIMSetup1010') == 'V';
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -301,8 +302,10 @@ class ImSetupController extends ComponentController {
     }
 
     openStockRoomFind() {
-        angular.element('#stockRoomFindFormQuery').modal('show');
-        openStockRoomFindForm(this);
+        if (!this.domain.screenReadOnly) {
+            angular.element('#stockRoomFindFormQuery').modal('show');
+            openStockRoomFindForm(this);
+        }
     }
 
     stockRoomFindFormGridClickOK(rows) {
@@ -313,8 +316,10 @@ class ImSetupController extends ComponentController {
     }
 
     openAssetTypeFindForm() {
-        angular.element( '#toolTypeFindFormQuery' ).modal( 'show' );
-        openToolTypeFindForm(this);
+        if (!this.domain.screenReadOnly) {
+            angular.element( '#toolTypeFindFormQuery' ).modal( 'show' );
+            openToolTypeFindForm(this);
+        }
     }
 
     toolTypeFindFormGridClickOK(row) {

@@ -1,4 +1,4 @@
-// LINT_TAG 25FC513B8E87B9B9A808D0B5F06B5D19363ED6C59ABB0EC56E2E4F2415E54AE
+// LINT_TAG 7124D172B118D74B8922BF0E050348F9A2F966FED02E523304FA3C2448935A9E
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,10 @@ class locationCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
     createRecord() {

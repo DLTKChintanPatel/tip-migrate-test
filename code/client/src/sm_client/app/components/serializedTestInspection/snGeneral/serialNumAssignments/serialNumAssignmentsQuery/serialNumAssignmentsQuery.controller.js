@@ -1,4 +1,4 @@
-// LINT_TAG B43C53011EB7853ECF3B57A330C051916E5EBD53D839E7938F3733E09ED65B70
+// LINT_TAG 88F42B0E500D3FFE2489AE494C35C348DD834C4110F4773155DDBBCEBDE61FBA
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -115,6 +115,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
             } else {
                 this.domain.clear();
                 this.domain.serialNumAssignmentsGridData = data.serialNumberAssignmentList || [];
+                this.domain.currentSerialNumAssignmentsRecordIndex = -1;
                 for (let serialAssign of this.domain.serialNumAssignmentsGridData) {
                     serialAssign.opdatetime = this.frmtDateToDate(serialAssign.opdatetime);
                 }
