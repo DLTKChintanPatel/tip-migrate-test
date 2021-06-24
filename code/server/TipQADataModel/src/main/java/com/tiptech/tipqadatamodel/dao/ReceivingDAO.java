@@ -1,4 +1,4 @@
-// LINT_TAG A03348FC7EFBF4E552ED734ACE594FB1888665DE894BFD03CBFCD75BBC0CFA02
+// LINT_TAG 2E36D7CC9CFE2A6FC47069AF03C8B7664FE3FC391915884BB6C9F085C0746FAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,7 +101,6 @@ import static java.util.Objects.isNull;
 public class ReceivingDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(ReceivingDAO.class);
-    final long PO_LINE_FOR_HEADER = 0;
 
     @Autowired
     private SessionFactory sessionFactory;
