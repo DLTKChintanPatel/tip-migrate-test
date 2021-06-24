@@ -1,4 +1,4 @@
-// LINT_TAG 90B3314FB48AB708453B5DC39E7959E78CC890B3CC886D937D70909957DC7E5D
+// LINT_TAG B47830C52B164280273E0F86CDAC7808B62E6D43CB4AD0BA82AA49B9E026D147
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -652,11 +652,15 @@ class TetsInspectionCreateController extends TestInspectController {
                         this.dataObject.selectedSerials = data.data.gSerialSelectedList;
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
                         let reinspect = false;
-                        if (data.data.gSerialUnassigned && data.data.gSerialUnassigned.length > 0) {
-                            for (var i = 0; i < data.data.gSerialSelectedList.length; i++) {
-                                if (!data.data.gSerialUnassigned.includes(data.data.gSerialSelectedList[i])) {
-                                    reinspect = true;
-                                }
+                        if (!data.data.gSerialUnassigned) {
+                            data.data.gSerialUnassigned = [];
+                        }
+                        if (!this.dataObject.selectedSerials) {
+                            this.dataObject.selectedSerials = [];
+                        }
+                        for (let i = 0; i < data.data.gSerialSelectedList.length; i++) {
+                            if (!data.data.gSerialUnassigned.includes(data.data.gSerialSelectedList[i])) {
+                                reinspect = true;
                             }
                         }
                         if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
