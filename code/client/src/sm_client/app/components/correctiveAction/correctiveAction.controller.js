@@ -1,4 +1,4 @@
-// LINT_TAG 421C8EE49FDE09454DDECA369925949D189167E338F98CB7A0024193F19F677
+// LINT_TAG 862AFF3E36C130B6A70B63B8B7467932EFC4AED209FEA122E83E7F77AB38B439
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2630,6 +2630,7 @@ class CorrectiveActionController extends ComponentController {
                     }
                     this.domain.caProcessTypeList = tempCaProcessTypeList;
                     if (this.domain.caTypeToCaProcessReportList == null || this.domain.caTypeToCaProcessReportList.length < 1) {
+                        params.type = this.domain.caData.caTypes.type;
                         this.dataService.getCaTypeReportTypeRelList(params).then(data => {
                             console.log(data);
                             if (data.data.message) {

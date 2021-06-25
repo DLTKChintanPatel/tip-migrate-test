@@ -1,4 +1,4 @@
-// LINT_TAG 87A7A10AF15603A2EC0A47E4078D19328E0B4601198922D26A8392462E4D6E8F
+// LINT_TAG D00669F242420FDAA812E43B2711EA4B7E16D10018D686656BA5F4E831695C8D
 'use strict';
 
 class Enums {
@@ -63,6 +63,8 @@ class Enums {
         this.SUPPLIER_TYPE_LIST_GRID_GENERIC_NAME = 'supplierTypeList';
         this.CAPABILITY_CODE_LIST_GRID_CONTAINER = 'capabilityCodeListGridContainer';
         this.CAPABILITY_CODE_LIST_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName';
+        this.SUPPLIER_STATUS_LIST_GENERIC_NAME = 'supplierStatusListGridGenericName';
+        this.SUPPLIER_STATUS_LIST_GRID_CONTAINER = 'supplierStatusListGridContainer';
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
@@ -1682,7 +1684,7 @@ class Enums {
         this.RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer";
         this.RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName";
 
-	    // MD Cause Code
+        // MD Cause Code
         this.MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer";
         this.MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName";
 
