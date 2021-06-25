@@ -493,7 +493,7 @@ public class RskTypeController {
 //        return response;
 //    }
 //
-    @RequestMapping(value = "rsk/getCaTypeProcessCdRelList", method = RequestMethod.PUT)
+    @RequestMapping(value = "rsk/getRskTypeProcessCdRelList", method = RequestMethod.PUT)
     public @ResponseBody
     RskTypeProcessCdRelListResponseDTO getRskTypeProcessCdRelList(@RequestBody RskTypeRequestDTO aRequest) {
         RskTypeProcessCdRelListResponseDTO response = null;
@@ -525,5 +525,35 @@ public class RskTypeController {
         }
         return response;
     }
+
+//    @RequestMapping(value = "ca/updateSaveCaTypeProcessCdRelRecord", method = RequestMethod.PUT)
+//    public @ResponseBody CaTypeProcessCdRelUpdateSaveResponseDTO updateSaveCaTypeProcessCdRelRecord(@RequestBody CaTypeProcessCdRelUpdateSaveRequestDTO request){
+//        CaTypeProcessCdRelUpdateSaveResponseDTO response = null;
+//        try {
+//            response = caTypeService.updateSaveCaTypeProcessCdRelRecord(request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new CaTypeProcessCdRelUpdateSaveResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//
+//        return response;
+//    }
+//
+//    @RequestMapping(value = "rsk/deleteRskTypeProcessCdRelRecord", method = RequestMethod.PUT)
+//    public @ResponseBody BaseDTO deleteCaTypeProcessCdRelRecord(@RequestBody CaTypeProcessCdRelRequestDTO request){
+//        BaseDTO response = null;
+//        try {
+//            response = caTypeService.deleteCaTypeProcessCdRelRecord(request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new BaseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//
+//        return response;
+//    }
 
 }

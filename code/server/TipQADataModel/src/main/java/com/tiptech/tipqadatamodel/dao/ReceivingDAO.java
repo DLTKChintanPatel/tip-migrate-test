@@ -1,4 +1,4 @@
-// LINT_TAG D451090C5DC9CDABF652DF42EE5A927C375202EA86A4B278FC2CB57CB9EB419D
+// LINT_TAG 2E36D7CC9CFE2A6FC47069AF03C8B7664FE3FC391915884BB6C9F085C0746FAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1822,6 +1822,16 @@ public class ReceivingDAO extends BaseDAO {
     public List<PoLineClauseCodeRelationDTO> getPoLineClauseCodes(List<String> buList, String poNumber, Long poLine, Long releaseNum) {
         Session session = sessionFactory.getCurrentSession();
         return getPoLineClauseCodes(session, buList, poNumber, poLine, releaseNum);
+    }
+
+    public List<PoLineClauseCodeRelationDTO> getPoLineClauseCodesForRiInitiation(Session session, List<String> buList, String poNumber, Long poLine, Long releaseNum) {
+        List<PoLineClauseCodeRelationDTO> list = getHeaderPoLineClauseCodes(session, buList, poNumber);
+        list.addAll(getPoLineClauseCodes(session, buList, poNumber, poLine, releaseNum));
+        return list;
+    }
+
+    public List<PoLineClauseCodeRelationDTO> getHeaderPoLineClauseCodes(Session session, List<String> buList, String poNumber) {
+        return getPoLineClauseCodes(session, buList, poNumber, 0L, null);
     }
 
     public List<PoLineClauseCodeRelationDTO> getPoLineClauseCodes(Session session, List<String> buList, String poNumber, Long poLine, Long releaseNum) {
