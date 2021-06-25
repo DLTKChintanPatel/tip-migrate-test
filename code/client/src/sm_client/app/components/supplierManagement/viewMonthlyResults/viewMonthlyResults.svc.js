@@ -1,4 +1,4 @@
-// LINT_TAG 65D908D98DB5E0CADAE2BE989D85AD3BFFCF849EEC290E86719D0B2B129374BE
+// LINT_TAG 23029EB44F6CD1E8B44E73D5388B5568B3805EAB937ACBAF5EF16E6788E9F2A2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -76,8 +76,8 @@ class ViewMonthlyResultsService {
             params.supplierType = this.supplierType.vendorType;
         }
 
-        if (this.srCategory && this.srCategory.srCategory.length > 0) {
-            params.supplierCategory = this.srCategory.srCategory;
+        if (this.supplierCategory && this.supplierCategory.srCategory.length > 0) {
+            params.supplierCategory = this.supplierCategory.srCategory;
         }
 
         if (this.parentSupplierId.length > 0) {
@@ -131,6 +131,7 @@ class ViewMonthlyResultsService {
         // Search Parameters
         this.supplier = "";
         this.supplierType = "";
+        this.supplierCategory = "";
         this.parentSupplierId = "";
         this.surveyApprovalClass = "";
         this.resultsFilters.supplierName = "";

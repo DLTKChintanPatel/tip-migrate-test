@@ -32,15 +32,23 @@
                                 <label for="vendorType" >{{vm.vari[0].SUPPLIER_TYPE}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <select type="text" class="form-control input-sm" id="vendorType" ng-options="item as item.vendorType for item in vm.supplierTypeList" ng-model="vm.vmrQueryBuildService.supplierType" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:2')"></select>
+                                <select type="text" class="form-control input-sm" id="vendorType" 
+                                    ng-options="item as item.vendorType for item in vm.supplierTypeList  track by item.vendorType" 
+                                    ng-model="vm.vmrQueryBuildService.supplierType" 
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:2')">
+                                </select>
                             </div>    
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="srCatagory" >{{vm.vari[0].SR_CATEGORY}}</label>
+                                <label for="srCategory" >{{vm.vari[0].SR_CATEGORY}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <select type="text" class="form-control input-sm" id="srCatagory" ng-options="item as item.srCategory for item in vm.supplierCategoryList" ng-model="vm.vmrQueryBuildService.supplierCatagory" ng-focus="vm.helpModalListener(vm.vari[0].SR_CATEGORY, 'SR_Category', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:3')"></select>
+                                <select type="text" class="form-control input-sm" id="srCategory" 
+                                    ng-options="item as item.srCategory for item in vm.supplierCategoryList track by item.srCategory" 
+                                    ng-model="vm.vmrQueryBuildService.supplierCategory" 
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SR_CATEGORY, 'SR_Category', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:3')">
+                                </select>
                             </div>  
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
