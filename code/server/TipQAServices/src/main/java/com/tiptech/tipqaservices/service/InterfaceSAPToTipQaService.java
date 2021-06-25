@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
 import com.tiptech.tipqadatamodel.dao.StgInventoryTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
+import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
 import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -190,6 +192,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     @Autowired
     private StgRepairOrderDAO stgRepairOrderDAO;
+
+    @Autowired
+    private StgLocationCodesDAO stgLocationCodesDAO;
 
 
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
@@ -1117,11 +1122,30 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private Boolean processReceiverSubAgents(JsonNode hostReceiver, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
+        if(!isNullorEmpty(stgReceiver.getLocation())) {
+            processSubAgentShipmentLocation(stgReceiver, logDTO);
+        }
+
         ArrayNode serialNumbers = (ArrayNode) hostReceiver.get("NavReceiverTrace").get("results");
         processSubAgentSerialNumbers(serialNumbers, stgReceiver, logDTO);
+
         processSubAgentReceiverDates(hostReceiver, stgReceiver, logDTO);
+
         processSubAgentPoDistribution(hostReceiver, stgReceiver, logDTO);
         return  true;
+    }
+
+    private void  processSubAgentShipmentLocation(StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception{
+        try {
+            StgLocationCodes stgLocationCodes = new StgLocationCodes();
+            BeanUtils.copyProperties(stgReceiver, stgLocationCodes);
+            stgLocationCodes.setLocationCode(stgReceiver.getLocation());
+            stgLocationCodes.setAppliesToRi("T");
+            stgLocationCodesDAO.saveLocationCodes(stgLocationCodes, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentShipmentLocation", logDTO);
+            throw ex;
+        }
     }
 
     private StgPoDistributions populatePoDistributionFromJSON(JsonNode poDistributionObject, StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
