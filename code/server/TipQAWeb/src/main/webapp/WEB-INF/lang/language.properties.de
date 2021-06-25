@@ -4861,7 +4861,6 @@ THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED=Das Dokument Sie zu sehen
 GT_TST_STATION=Gt Tst-Station
 APPROVAL_GROUP=Zulassung Gruppe
 OBTAIN=Erhalten
-CSV_CREATED=A.csv Etikettendatei wurde in Downloads-Ordner erstellt.
 CH_TO_CA_RELATION_REPORT=CH CA Relation Bericht
 LOW_ALERT_EMAIL=Low Alarm-E
 DUPLICATE_RECORD=Ein doppelter Datensatz vorhanden ist. Bitte erneut eingeben.
