@@ -1,4 +1,4 @@
-// LINT_TAG FB1FEAA76584473D47F2F4331730D90894EA4FF37309F92A609A27696E4A2EAB
+// LINT_TAG 8E86B77A02E97473CF1691E6EED11B605035C031ED61CCF9A22DF1F517212B85
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -2044,6 +2044,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      'A'
         };
+        if (this.domain.caData && this.domain.caData.caTypes && this.domain.caData.caTypes.useCaToStdText === 'T') {
+            params1.module = 'CA';
+            params1.type = this.domain.caData.caTypes.type;
+        }
         this.caCauseCorrectiveActionService.getStandardTextList(params1).then(data1 => {
             if ( data1.message ) {
                 this.$state.go( 'error', { "data": data1.message } );

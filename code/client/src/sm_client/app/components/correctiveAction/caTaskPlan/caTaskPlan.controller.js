@@ -1,4 +1,4 @@
-// LINT_TAG C580CDAABDAB9E201258C5C694DE45501D0B77B2053E6AC3909FA8AF9A5C28EC
+// LINT_TAG 529F7C59AE9FD3EDAC2BDAF343396A193719DE27512957451CBCBC3DE8E97F69
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -225,9 +225,11 @@ class CaTaskPlanController extends CorrectiveActionController {
                         let promise = this.$q.resolve([]);
                         if (e.currentDeselectedRowKeys[0]) {
                             this.targetRow = e.currentDeselectedRowKeys[0];
-                            promise = saveAttachmentBars(this.taskPlanAttachmentBarSettings).then(() => {
-                                this.targetRow = null;
-                            });
+                            if (this.targetRow) {
+                                promise = saveAttachmentBars(this.taskPlanAttachmentBarSettings).then(() => {
+                                    this.targetRow = null;
+                                });
+                            }
                         }
                         promise.then(() => {
                             if ( this.isModified ) {

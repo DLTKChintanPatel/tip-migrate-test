@@ -1,4 +1,4 @@
-// LINT_TAG 948763C94484192AE895206A87EA4F18CFD15CBCD8992D8BA5A52F816099CB5C
+// LINT_TAG 56E6E53E1201B272589939BD4146E8B17BFBF6808BA6F4BB6690A4638F6FF55C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,6 +7,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openSurveyApprovalFindForm } from '../../common/surveyApprovalFindForm/surveyApprovalFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmSurveyResultsController extends SupplierMasterController {
     constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, suppliercategorydomain) {
@@ -665,8 +666,16 @@ class SmSurveyResultsController extends SupplierMasterController {
                 }
                 this.loadCustomElementsData(this.smRecord);
                 this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.auditResultsView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     getSrSetupAndSaveConfiguration(categoryInfo) {
@@ -861,10 +870,12 @@ class SmSurveyResultsController extends SupplierMasterController {
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        this.domain.dataEdited = false;
-                                        this.domain.isCreating = false;
-                                        this.cancelClick();
-                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.dataEdited = false;
+                                            this.domain.isCreating = false;
+                                            // this.cancelClick();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
                                     }
                                 }
                             });

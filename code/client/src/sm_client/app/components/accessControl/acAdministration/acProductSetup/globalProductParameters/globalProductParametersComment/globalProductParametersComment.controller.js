@@ -1,4 +1,4 @@
-// LINT_TAG 36C8FA32E39217B146C89591C295F100AAC335382EB99D6FBD6D6443472EFB31
+// LINT_TAG DD29373DE4FA1858D5D2AC51338F841F09ECB7EDDDF2EFE848B713171FD62874
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -41,7 +41,15 @@ class globalProductParametersCommentController extends globalProductParametersCo
             self.populateComment(self);
         });
 
+        $scope.$on('RESET_COMMENT_ATTACHMENT', () => {
+            this.resetCommentAttachment();
+        });
+
         this.populateComment(this);
+    }
+
+    resetCommentAttachment() {
+        this.globalParamsAttachmentSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
     }
 
     populateComment(self) {
@@ -77,6 +85,7 @@ class globalProductParametersCommentController extends globalProductParametersCo
                 if (source == 'user') {
                     self.domain.currentSelectedRecord.isCommentsUpdating = true;
                     self.domain.recordIsEdited();
+                    self.scope.$apply();
                 }
             });
         };
