@@ -63,7 +63,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
-            <input type="text" validate-number maxlength="10" ng-model="vm.critRecord.displayOrder" ng-disabled="vm.isScreenReadOnly" class="form-control"
+            <input type="number" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" ng-model="vm.critRecord.displayOrder" ng-disabled="vm.isScreenReadOnly" class="form-control"
             ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:4')"/>
         </div>
@@ -234,7 +234,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                        <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.critRecord.percentQty"
+                        <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="number" validate-number ng-model="vm.critRecord.percentQty"
                         ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
                         ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')"/>                
                     </div>
@@ -318,7 +318,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label><input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T' || vm.isScreenReadOnly" ng-model="vm.critRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:28')">
+                                maxlength="40" ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:28')">
                                 {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
                         </div>
                         <div class="col-sm-6">
@@ -354,7 +354,7 @@
                     <div>
                         <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
                         <input type="text" ng-model="vm.critRecord.machineDataDeviceId" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" class="form-control"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:33')"/>
+                        maxlength="40" ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:33')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -539,7 +539,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label ng-attr-title="{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input max="6" min="0" step="1" onkeypress="if(this.value.length == 1) return false;" type="text" validate-number ng-change="vm.precisionChanged()" id="minDecimalPrecision"
+                        <input max="6" min="0" step="1" onkeypress="if(this.value.length == 1) return false;" type="number" validate-number ng-change="vm.precisionChanged()" id="minDecimalPrecision"
                         ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control"
                         ng-class="{'required-field': vm.drawRedBorder}" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:50')"/>                      
                     </div>
@@ -624,7 +624,7 @@
                             <div class="col-sm-6">
                                 <label ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
                                 <input type="text" ng-model="vm.critRecord.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;"
-                                ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none"
+                                maxlength="30" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none"
                                 autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:58')" /> 
                             </div>
                         </div>
@@ -632,7 +632,7 @@
                             <div class="col-sm-6">
                                 <label ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
                                 <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2"
-                                class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
+                                maxlength="2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:59')"/> 
                             </div>
                         </div>
