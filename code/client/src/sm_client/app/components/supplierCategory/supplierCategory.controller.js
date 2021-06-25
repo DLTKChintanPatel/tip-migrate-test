@@ -1,4 +1,4 @@
-// LINT_TAG 24DC1AD4B43E02654A26C877E458F9BCADEE10DB7180E9EF74B328912256630A
+// LINT_TAG 477E56C37107646CE13831EC0900A5925C4C474B4A2EF32F3220528962394FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -400,6 +400,8 @@ class SupplierCategoryController extends ComponentController {
                         this.$timeout(()=> {
                             angular.element('#genTab').trigger('click');
                         }, 30);
+                    } else {
+                        this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
                     }
                 }
             }
