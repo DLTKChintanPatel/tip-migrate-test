@@ -672,7 +672,7 @@
                             <ul class="list-unstyled" ng-repeat="ul in menu.ul" ng-if="menu.ul">
                                 <label ng-if="ul.name">{{ul.name}}</label>
                                 <li ng-repeat="li in ul.li" ng-if="li.isVisible">
-                                    <a ui-sref="{{li.url}}({ accessType: li.accessType, module: li.module })" ui-sref-opts="{reload: true}" ng-click="vm.updateDocumentTitle(li);vm.updateOpenItems(li);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                    <a ui-sref="{{li.url}}({ accessType: li.accessType, module: li.module })" ng-click="vm.updateDocumentTitle(li);vm.updateOpenItems(li);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
                                 </li>
                             </ul>
                         </div>
