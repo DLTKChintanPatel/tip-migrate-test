@@ -1,4 +1,4 @@
-// LINT_TAG 5909DAEA5055DC33AA04C29F5816A423DC8515A7B8357DE343FE220B74BB7621
+// LINT_TAG E05A6775E519C7474A61CD73696C634072B4CBAD8F98C61AF7F940DD54027729
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -57,7 +57,7 @@ class SmAddressController extends SupplierMasterController {
             //self variable is a workaround to access scope variable in events
             if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != "N/A") {
                 self.getSiteDetails();
-            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T' && self.domain.currentSiteCode != "N/A") {
+            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 self.getSiteDetailsList();
             }
             //self.getSiteDetailsList();
