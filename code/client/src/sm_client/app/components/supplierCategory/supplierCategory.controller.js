@@ -1,4 +1,4 @@
-// LINT_TAG 477E56C37107646CE13831EC0900A5925C4C474B4A2EF32F3220528962394FE
+// LINT_TAG C66A4BB81DB35B4A3173434D030F1883A56B800700A727992BD87741DD38C6CA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1241,12 +1241,12 @@ class SupplierCategoryController extends ComponentController {
                 } else if (this.goingToState && !this.goingToUiConfigStates()) { //to reload the list while saving from ui config state.
                     this.setUpdatingFlagsToFalse();
                     this.domain.isCategoryCreating = false;
-                    this.domain.resetDataModifiedFlages();
+                    this.domain.resetDataModifiedFlags();
                     this.$state.go(this.goingToState);
                 } else {
                     this.setUpdatingFlagsToFalse();
                     this.domain.isCategoryCreating = false;
-                    this.domain.resetDataModifiedFlages();
+                    this.domain.resetDataModifiedFlags();
                     let categoryInfo = {};
                     categoryInfo.srCategory = params.srCategory;
                     categoryInfo.businessUnit = params.businessUnit;
