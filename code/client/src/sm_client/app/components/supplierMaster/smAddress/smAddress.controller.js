@@ -56,7 +56,7 @@ class SmAddressController extends SupplierMasterController {
         let self = this;
         $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode) {
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != "N/A") {
                 self.getSiteDetails();
             } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 self.getSiteDetailsList();
@@ -80,7 +80,7 @@ class SmAddressController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode) {
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != "N/A") {
                 self.getSiteDetails();
             } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 self.getSiteDetailsList();
