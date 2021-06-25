@@ -1,4 +1,4 @@
-// LINT_TAG F788AEFF69EF6390353314CE0BFC83AF5E25C0C1D47C7EC0115F5DFC832D0E
+// LINT_TAG 943C3F7A8345325E5DA6AEA5EAC72502FC660D436503E71E8C4788BA11BB7C9D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,6 +28,7 @@ import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData 
 import { openNcWorkflowHoldStatusPrompt } from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -4911,19 +4912,7 @@ class IpInspectController extends ComponentController {
                 'ipsnList':              ipsnList
             };
 
-            this.dataService.printIpInspectionReport(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-                this.domain.downloadReportScope = undefined;
-                angular.element('#downloadCommentsModel').modal('hide');
-            });
+            downloadFileFromServer('PUT', 'ip/generateReport', params);
         }
     }
 
