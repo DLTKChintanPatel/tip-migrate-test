@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
@@ -856,6 +857,33 @@ public class SecurityGroupService {
             }
         }
         response.setSecurityGrpToRskTypeRelList(res);
+        return response;
+    }
+
+    public SecGrpToRskTypeRelResponseDTO saveUpdateSecToRskTypeRel(SecGrpToRskTypeRelSaveRequestDTO request) {
+        Date now = dateUtils.getCurrentDBDate();
+        SecGrpToRskTypeRelResponseDTO response = new SecGrpToRskTypeRelResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        for (GSecToRskType gSecToRskType : request.getSecGrpToRskTypeRelList()) {
+            if (!request.isIsDeleting()) {
+                RskType rskType = rskTypeDAO.getRskType(gSecToRskType.getRskType(), businessUnitList);
+                if (!isNull(rskType)) {
+                    gSecToRskType.setDateModified(now);
+                    gSecToRskType.setWhoModified(this.userInfo.getLoginId());
+                    securityDao.saveOrUpdate(gSecToRskType);
+                } else {
+                    response.setMessage("ENTER_VALID_RSK_TYPE");
+                }
+            } else {
+                securityDao.deleteObject(gSecToRskType);
+            }
+        }
+        if (StringHelper.isNullorEmpty(response.getMessage())) {
+            SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
+            listRequest.setSecurityGroup(request.getSecurityGroup());
+            listRequest.setBusinessUnit(request.getBusinessUnit());
+            response = this.getSecToRskTypeRelList(listRequest);
+        }
         return response;
     }
 }
