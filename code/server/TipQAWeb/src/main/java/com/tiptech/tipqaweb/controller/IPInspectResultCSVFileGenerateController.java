@@ -1,4 +1,4 @@
-// LINT_TAG 7B561D6A519413982F4D896A715CF32A7CE7764B2BCF9BC87E935D5504262D43
+// LINT_TAG FEDDE1DF639344E6DCC31532E72C2DE9BA84E573DBC4BBCAF833F1AC50369F0
 package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -44,6 +44,7 @@ public class IPInspectResultCSVFileGenerateController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 
