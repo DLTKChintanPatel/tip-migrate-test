@@ -1,4 +1,4 @@
-// LINT_TAG 6EF9A894E7650C93440FBEB34DB77B207EFFE9ECA8D8236D5062087F8EEC88E
+// LINT_TAG 42BB19541B822BD1461BF6DBD4563D0C6F84A35EC7491287A9BF6098BFFC46AF
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller';
@@ -44,9 +44,6 @@ class CriteriaStatusListController extends CriteriaStatusController {
         gridConfig.columns = self.criteriaStatusService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'standard'
         };

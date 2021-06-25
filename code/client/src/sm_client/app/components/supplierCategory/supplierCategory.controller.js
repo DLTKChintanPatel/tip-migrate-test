@@ -1,4 +1,4 @@
-// LINT_TAG DBFDC71CFD9BBA7EA231116CC25CAA8B19840E43AD6445E120BAF23610E1B04D
+// LINT_TAG BF8212D5696102479BE13B3333264BD2AFD64993E47B5B76170E8F172976AE96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,6 +8,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoub
     initGridStateStoring } from '../grid/grid.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
@@ -29,6 +30,7 @@ class SupplierCategoryController extends ComponentController {
         this.domain = suppliercategorydomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiConfigTabActive = false;
+        this.domain.allAttachmentBarSettings = [];
         /*Based on menu item access set following flag*/
         if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
@@ -297,6 +299,7 @@ class SupplierCategoryController extends ComponentController {
     setAttachmentBars() {
         this.setupAttachBars(this.historyAttachSettings);
         this.setupAttachBars(this.commentAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentAttachSettings ];
     }
 
     ncGetGridConfig(scope) {
@@ -834,6 +837,7 @@ class SupplierCategoryController extends ComponentController {
     saveCommentAttachments(attachmentGrp) {
         this.commentAttachSettings.attachmentGrp = attachmentGrp;
         this.isAttachmentUpdating = true;
+        this.domain.dataModified();
     }
 
     getHistoryComments(histInfo) {
@@ -1035,7 +1039,9 @@ class SupplierCategoryController extends ComponentController {
     }
 
     saveData() {
-        this.validateAndSaveSrCategory();
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.validateAndSaveSrCategory();
+        });
     }
 
     deleteRecord() {
@@ -1050,14 +1056,16 @@ class SupplierCategoryController extends ComponentController {
     }
 
     cancelData() {
-        this.setUpdatingFlagsToFalse();
-        this.domain.resetDataModifiedFlages();
-        this.domain.isCategoryCreating = false;
-        this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
-        this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
-        this.domain.clearOriginalSrCategorySpecificData();
-        this.updateCategoryInfo();
-        this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.setUpdatingFlagsToFalse();
+            this.domain.resetDataModifiedFlages();
+            this.domain.isCategoryCreating = false;
+            this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
+            this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
+            this.domain.clearOriginalSrCategorySpecificData();
+            this.updateCategoryInfo();
+            this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
+        });
     }
 
     validateAndSaveSrCategory() {
