@@ -1,4 +1,4 @@
-// LINT_TAG C53B17005EDCE69144837E59F6D1DA09892D473A1F5366AE2E3034B51ECF4850
+// LINT_TAG 514B53DAFA778A1FD43A2051DECC5311C987243A8B1FB235EF2C8504B3F5B08B
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -10,6 +10,7 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openDmDocumentFindForm } from '../../common/dmDocumentFindForm/dmDocumentFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
     constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService, $http, messageDialogBoxService, $timeout) {
@@ -59,6 +60,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.submitGridCanEdit = true;
         this.$http = $http;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.hasSavedAttachmentBars = false;
 
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -701,6 +703,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         };
         //this.setupAttachBars(this.commentsAttachSettings);
         //this.setupAttachBars(this.standardTextAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentsAttachSettings ];
     }
 
     applyMenuItemAccess () {
@@ -1084,6 +1087,44 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
     disableDeleteButton() {
         return !(this.smAssociatedDocumentsGridData && this.smAssociatedDocumentsGridData.length > 0);
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (!this.hasSavedAttachmentBars) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(this.goingToStateWithoutSaving, {});
+                        });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

@@ -40,6 +40,11 @@ class MDCategoryCodeListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'appliesToRsk',
+                "caption":   lang.APPLIES_TO_RSK
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang.REVISED_BY
             },

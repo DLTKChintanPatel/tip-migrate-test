@@ -1,4 +1,4 @@
-// LINT_TAG ACD247474A33555895129C2139F051E80160032B31B16FE60F5A20CF40243EFC
+// LINT_TAG 1B5815EDA3B4BC3FF06AEDB7EB99B7DAAE75FF6D1EE3D5D2E03B99AD3D78B7FC
 
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class SupplierCategoryDomain {
         this.categoryListGridData = [];
         this.currentSelectedCategoryRecord = null;
         this.isCategoryCreating = false;
+        this.allAttachmentBarSettings = [];
     }
 
     dataModified() {

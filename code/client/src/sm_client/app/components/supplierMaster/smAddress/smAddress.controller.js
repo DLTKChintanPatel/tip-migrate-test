@@ -1,9 +1,10 @@
-// LINT_TAG 6FE735A8DA25254537CB25371D71FF2F06839E807FA0803A0402123F357E7EF8
+// LINT_TAG F42DBB93D354DA436DCA8885E35598FF367BD4CCB70A14FE3C160B3DD101BE4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import SupplierMasterController from '../supplierMaster.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmAddressController extends SupplierMasterController {
     constructor(smAddressService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, suppliercategorydomain) {
@@ -991,8 +992,15 @@ class SmAddressController extends SupplierMasterController {
                     customDataParam.supplier = customDataParam.vnumber;
                     this.loadCustomElementsData(customDataParam);
                 }
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     /** Disable and enable field based on SM type */
@@ -1388,6 +1396,54 @@ class SmAddressController extends SupplierMasterController {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown( this.smRecord.defaultInternalContact2, this.vari[0].INTERNAL_CONTACT2, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
         }, 0);
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (this.domain.dataEdited) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.dataEdited = false;
+                                            this.domain.isCreating = false;
+                                            this.cancelAddress();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

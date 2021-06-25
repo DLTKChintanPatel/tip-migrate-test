@@ -2,19 +2,19 @@
     <div class="row">
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedProjectCodeRecord.project"
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.project"
                 ng-disabled="vm.domain.isScreenReadOnly" readonly
                 ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:0')" >
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedProjectCodeRecord.contract"
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.contract"
                 ng-disabled="vm.domain.isScreenReadOnly" readonly
                 ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:1')" >
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedProjectCodeRecord.businessUnit"
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.businessUnit"
                 ng-disabled="vm.domain.isScreenReadOnly" readonly
                 ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:2')" >
         </div>
@@ -25,7 +25,7 @@
             <div class="row">
                 <div class="col-md-3">
                     <button class="btn btn-primary btn-md"
-                        ng-disabled="vm.domain.isScreenReadOnly || vm.domain.relationDataEdited || vm.objectIsEmpty(vm.domain.currentSelectedProjectCodeRecord) || (vm.domain.currentSelectedProjectCodeRecord.businessUnit != vm.userData.businessUnit)"
+                        ng-disabled="vm.domain.isScreenReadOnly || vm.domain.relationDataEdited || vm.objectIsEmpty(vm.domain.currentSelectedRecord) || (vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)"
                         ng-click="vm.openLoginIdFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
                 </div>
             </div>
@@ -37,7 +37,7 @@
         </div>
         <div class="col-md-2">
             <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}"
-                ng-disabled="(vm.domain.relationDataEdited == true || vm.domain.isScreenReadOnly || vm.objectIsEmpty(vm.domain.currentSelectedProjectCodeRecord) || (vm.domain.currentSelectedProjectCodeRecord.businessUnit != vm.userData.businessUnit))"
+                ng-disabled="(vm.domain.relationDataEdited == true || vm.domain.isScreenReadOnly || vm.objectIsEmpty(vm.domain.currentSelectedRecord) || (vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit))"
                 ng-click="vm.addRelation()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
