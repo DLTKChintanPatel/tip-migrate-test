@@ -1,4 +1,4 @@
-// LINT_TAG 1B5815EDA3B4BC3FF06AEDB7EB99B7DAAE75FF6D1EE3D5D2E03B99AD3D78B7FC
+// LINT_TAG 950738C0E05D76BDC79DFA58509858EC28705040B46B1DDABF8CB68814C9A7E9
 
 import $log from 'hlog';
 
@@ -29,6 +29,7 @@ class SupplierCategoryDomain {
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.dataEdited = false;
+        this.shouldUpdateCategoryList = false;
     }
 
     setOriginalSrCategorySpecificData(record) {

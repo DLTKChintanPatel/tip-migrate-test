@@ -1,4 +1,4 @@
-// LINT_TAG BF8212D5696102479BE13B3333264BD2AFD64993E47B5B76170E8F172976AE96
+// LINT_TAG 24DC1AD4B43E02654A26C877E458F9BCADEE10DB7180E9EF74B328912256630A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -447,6 +447,10 @@ class SupplierCategoryController extends ComponentController {
                 this.domain.srCategorySpecificData = this.srCategorySpecificData;
                 this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
                 this.updateCategoryInfo();
+                if (this.domain.shouldUpdateCategoryList) {
+                    this.updateCategoryList();
+                    this.domain.shouldUpdateCategoryList = false;
+                }
             }
         });
     }
@@ -574,6 +578,22 @@ class SupplierCategoryController extends ComponentController {
 
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
         this.qualitativeTotal(this.qicWeightsData);
+    }
+
+    updateCategoryList() {
+        let supplierCategory =  this.domain.srCategorySpecificData.supplierCategory;
+        let supplierCategoryInfo = {};
+        supplierCategoryInfo.srSetupPk = supplierCategory.srSetupPk;
+        supplierCategoryInfo.srCategory = supplierCategory.srCategory;
+        supplierCategoryInfo.srCategoryDesc = supplierCategory.srCategoryDesc;
+        supplierCategoryInfo.revisionDate = supplierCategory.revisionDate;
+        supplierCategoryInfo.revisedBy = supplierCategory.revisedBy;
+        supplierCategoryInfo.srCategoryRev = supplierCategory.srCategoryRev;
+        supplierCategoryInfo.businessUnit = supplierCategory.businessUnit;
+
+        this.domain.categoryListGridData[this.domain.currentRecordIndex] = supplierCategoryInfo;
+        let rowIndex = this.categoryListGridData.findIndex(row => row.srSetupPk == supplierCategoryInfo.srSetupPk);
+        this.categoryListGridData[rowIndex] = supplierCategoryInfo;
     }
 
     emptyCategoryInfo() {
@@ -1228,8 +1248,8 @@ class SupplierCategoryController extends ComponentController {
                     let categoryInfo = {};
                     categoryInfo.srCategory = params.srCategory;
                     categoryInfo.businessUnit = params.businessUnit;
-                    this.$scope.$broadcast('SR_CATEGORY_UI_CONFIG_LOADED', categoryInfo);
-                    this.$state.go('app.suppliercategory', {}, { "reload": 'app.suppliercategory' });
+                    this.domain.shouldUpdateCategoryList = true;
+                    this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
                 }
             });
         }
