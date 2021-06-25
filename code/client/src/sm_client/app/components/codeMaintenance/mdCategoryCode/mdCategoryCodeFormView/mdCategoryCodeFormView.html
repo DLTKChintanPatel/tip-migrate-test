@@ -60,6 +60,12 @@
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO_FAILURE_MODE_EFFECTS}}">{{vm.vari[0].APPLIES_TO_FME}}</label>
                     </div>
                 </div>
+                <div class="col-md-4">
+                    <div class="equal-margin form-group-checkbox pl128 active-box">
+                        <div id="appliesToRskViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly'}}" ng-model="vm.segmentRecord.appliesToRsk" ng-change="vm.dataModified()"></div>&nbsp;
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_RISK_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_RSK}}</label>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
