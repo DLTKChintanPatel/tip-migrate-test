@@ -10701,3 +10701,7 @@ DATE_CANNOT_BE_AFTER = Date cannot be after %1%
 DATE_NEEDS_TO_BE_WITHIN = Date needs to be within %1% and %2%
 PARENT_DM_REVISION=Parent DM Revision
 PLEASE_ENTER_VALID_NON_NULL_VALUES_IN_GRID=Please enter valid values into grids
+ENTER_A_VALID_DATE_REVISED = Please enter a valid Date Revised before continuing.
+ENTER_A_VALID_DATE_LAST_INSPECTED = Please enter a valid Date Last Inspected before continuing.
+ENTER_A_VALID_DATE_LAST_SKIPPED = Please enter a valid Date Last Skipped before continuing.
+ENTER_A_VALID_DATE_OF_FIRST_RECEIPT = Please enter a valid Date of First Receipt before continuing.
