@@ -453,6 +453,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "d2ProblemDefined",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
