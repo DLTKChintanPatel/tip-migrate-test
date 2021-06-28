@@ -1,4 +1,4 @@
-// LINT_TAG A655FE5432E3EF3F29E57C64D7959647527F076B34A3C57E058A8AB683119363
+// LINT_TAG FDAB437BA00990801EF838FA67452C29A6243F127B96190A696E23A7FBEBB7CA
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller';
@@ -33,6 +33,7 @@ class StandardDispositionQueryController extends StandardDispositionController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

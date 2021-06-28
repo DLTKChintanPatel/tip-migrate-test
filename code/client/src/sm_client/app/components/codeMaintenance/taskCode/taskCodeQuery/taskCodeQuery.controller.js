@@ -1,4 +1,4 @@
-// LINT_TAG D87A9FBDE725443CD7B409E1527A2471D6BC257921D6CF49AD43697168B8441A
+// LINT_TAG 549399B5BE4CEFB8D7FBD8E52EF03265BFFC057F95CB3A67EF7413187E5DE728
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -24,6 +24,7 @@ class TaskCodeQueryController extends TaskCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
