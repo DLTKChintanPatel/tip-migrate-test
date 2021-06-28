@@ -3499,9 +3499,9 @@ public class NotificationTemplateService {
                 toEmails.add(acIds.getEmail());
 
                 Date today = dateUtils.getCurrentDBDate();
-                String emailContent = populateFieldsForIntWoRoute(notificationTemplate.getContentText(), trendName, value,
+                String emailContent = populateFieldsForDashboard(notificationTemplate.getContentText(), trendName, value,
                         trendLimit);
-                String subject = populateFieldsForIntWoRoute(notificationTemplate.getSubject(), trendName, value,
+                String subject = populateFieldsForDashboard(notificationTemplate.getSubject(), trendName, value,
                         trendLimit);
                 notificationTemplate.setContentText(emailContent);
                 notificationTemplate.setSubject(subject);
@@ -3520,10 +3520,13 @@ public class NotificationTemplateService {
         }
     }
 
-    private String populateFieldsForIntWoRoute(String text, String trendName, Long value, Long trendLimit) {
+    private String populateFieldsForDashboard(String text, String trendName, Long value, Long trendLimit) {
         text = text.replace("<Trend Name>", trendName);
         text = text.replace("<Limit>", trendLimit.toString());
         text = text.replace("<Value>", value.toString());
+        text = text.replace(generateKeyForFields("Trend Name"), trendName);
+        text = text.replace(generateKeyForFields("Limit"), trendLimit.toString());
+        text = text.replace(generateKeyForFields("Value"), value.toString());
         return text;
     }
 
