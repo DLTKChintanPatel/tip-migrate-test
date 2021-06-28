@@ -1,4 +1,4 @@
-// LINT_TAG A9AF1421969EFA6F833EC3D0C693C8C1A082F0914C0F0A6F5BA03D59D6FE0BDA
+// LINT_TAG 3472A0A102DA9CC264ADD77F5D5BE902A61126880FA20AF6552C9FFF46CD4339
 package com.tiptech.tipqaservices.service;
 
 
@@ -503,9 +503,6 @@ public class ComplaintHandlingReportService {
 
         if (detailList.size() == 0) {
             ChLetterReportDetailDTO detail = new ChLetterReportDetailDTO();
-            // Setting Empty String so that "null" will not be printed
-            detail.setChLetter("");
-            detail.setPartNumber("");
             detailList.add(detail);
         }
 
