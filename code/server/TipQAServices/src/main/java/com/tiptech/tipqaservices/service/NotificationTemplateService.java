@@ -1,4 +1,4 @@
-// LINT_TAG 15C63D81256CE24743CFB2D2EB96F1AFCFF514552E703B6018BE01AF4114938E
+// LINT_TAG E722A081FF1287B63E24976E526D823C24CA578DF881DA1550879FDFC46AA70C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3982,7 +3982,7 @@ public class NotificationTemplateService {
         String toId = "";
         String lastEscLoginid = (isTaskAssignee) ? taskPlanRecord.getLastEscLoginid() : fmeRecord.getLastEscLoginid();
 
-        if (!StringHelper.isNullorEmpty(lastEscLoginid)) {
+        if (!isNullorEmpty(lastEscLoginid)) {
             AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(lastEscLoginid, fmeRecord.getBusinessUnit());
             if (acIdsBums != null) {
                 toId = acIdsBums.getSupervisor();
@@ -3992,14 +3992,14 @@ public class NotificationTemplateService {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        if (!StringHelper.isNullorEmpty(toId)) {
+        if (!isNullorEmpty(toId)) {
             isEmailSent = writeEmailRecordForFme(session, fmeRecord, templateDescription, comments,
                     toId, null, true,
                     isTaskAssignee, taskPlanRecord, false).getLeft();
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
-        if(!StringHelper.isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
+        if(!isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
             acIds = businessUnitDAO.getAcIds(session, toId);
         }
         if (isEmailSent) {
@@ -4325,7 +4325,7 @@ public class NotificationTemplateService {
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
-            if (StringHelper.isNullorEmpty(comments)) {
+            if (isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
