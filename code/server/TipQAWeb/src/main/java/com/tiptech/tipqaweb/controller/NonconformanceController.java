@@ -1,4 +1,4 @@
-// LINT_TAG 55526996CCF23FCE5E5F0FEF653948F0A67427639E9C6D38657A925BB0A304A0
+// LINT_TAG 22534692178BBCAF5468B286574F380C372684AE51B78E262CCDE5B7658FEF15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1499,6 +1499,7 @@ public class NonconformanceController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1530,6 +1531,7 @@ public class NonconformanceController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1646,6 +1648,7 @@ public class NonconformanceController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1918,6 +1921,7 @@ public class NonconformanceController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -2285,6 +2289,7 @@ public class NonconformanceController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 

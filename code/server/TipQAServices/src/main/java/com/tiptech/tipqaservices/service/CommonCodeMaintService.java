@@ -1,4 +1,4 @@
-// LINT_TAG 4F2D0BB0B0A82AB1C77C2575C21D6852E723D829ADED822F16F7C2F6E417C376
+// LINT_TAG A55992163F5C0C8703D633DD5CF4DFCA42A18A5BA640DA95A0CAF05671965554
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
@@ -262,6 +263,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
@@ -684,6 +686,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -1058,6 +1061,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private FmeFailureModeDAO fmeFailureModeDAO;
+
+    @Autowired
+    private CaTypeDAO caTypeDao;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -5310,7 +5316,27 @@ public class CommonCodeMaintService {
     public StandardTextListResponseDTO getStandardTextList(StandardTextListRequestDTO request) throws Exception {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setStandardTextList(gStandardTextDAO.getCriteriaStatusList(request.getStandardText(), request.getrStatus(), businessUnits));
+        List<GStandardText> stdTextList = gStandardTextDAO.getCriteriaStatusList(request.getStandardText(), request.getrStatus(), businessUnits);
+        if(!isNullorEmpty(request.getModule())) {
+            switch(request.getModule()) {
+                case "CA":
+                    List<CaTypeStdLnRelDTO> relList = caTypeDao.getCaTypeStdLnRelList(request.getType(), businessUnits);
+                    List<String> relString = relList.stream()
+                            .map(object -> object.getMessagenum())
+                            .collect(Collectors.toList());
+                    Iterator<GStandardText> it = stdTextList.iterator();
+                    while (it.hasNext()) {
+                        GStandardText ls = it.next();
+                        if(!relString.contains(ls.getShortDesc())) {
+                            it.remove();
+                        }
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        response.setStandardTextList(stdTextList);
         return response;
     }
 

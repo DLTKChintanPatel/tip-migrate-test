@@ -4861,7 +4861,6 @@ THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED=El documento que está a 
 GT_TST_STATION=Estación Tst gt
 APPROVAL_GROUP=aprobación Grupo
 OBTAIN=Obtener
-CSV_CREATED=A.csv archivo de etiqueta se ha creado en la carpeta Descargas.
 CH_TO_CA_RELATION_REPORT=CH para CA Relación Informe
 LOW_ALERT_EMAIL=Alerta por correo electrónico de baja
 DUPLICATE_RECORD=Existe un registro duplicado. Por favor, vuelva a entrar.
