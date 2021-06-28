@@ -10707,3 +10707,4 @@ ENTER_A_VALID_DATE_LAST_SKIPPED = Please enter a valid Date Last Skipped before 
 ENTER_A_VALID_DATE_OF_FIRST_RECEIPT = Please enter a valid Date of First Receipt before continuing.
 CSV_CREATED=A .csv label file will be downloaded.
 PREFERRED_CHECK_OUT_DIRECTORY=Preferred Check Out Directory
+FILE_NOT_FOUND = File not found
