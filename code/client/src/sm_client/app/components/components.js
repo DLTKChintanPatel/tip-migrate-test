@@ -1,4 +1,4 @@
-// LINT_TAG A47F4A8F8268A2BFAD3C808797DA312F947479BCD355F3803AFFC47051B3670E
+// LINT_TAG C453ECC29AD62576F2DAABF9BB8755BD109B8691134334816AED80E842862FAF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -208,6 +208,7 @@ import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSe
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
+import './charManagement/charManagement';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -412,5 +413,6 @@ export default angular.module('app.components', [
     "app.datasegmentexport",
     lotCertificationLetter.name,
     'bubble',
+    'app.charmanagement'
 ])
     .controller('ComponentController', ComponentController);

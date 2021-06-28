@@ -1,0 +1,35 @@
+<div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DRAWING}}">{{vm.vari[0].DRAWING}}</label>
+                    <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.drawing" name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DRAWING_NUMBER}}">{{vm.vari[0].DRAWING_NUMBER}}</label>
+                    <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.drawingNumber" name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                    <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" name="none" autocomplete="off"/>
+                    <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.querySkipLotList()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

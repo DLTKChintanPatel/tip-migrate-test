@@ -1,4 +1,4 @@
-// LINT_TAG D00669F242420FDAA812E43B2711EA4B7E16D10018D686656BA5F4E831695C8D
+// LINT_TAG 6304E42557DF6494AF624B21A215B3A32CCAA6FE08E4731B5034582B289102C
 'use strict';
 
 class Enums {
@@ -1743,6 +1743,10 @@ class Enums {
         //MD Program to project relation
         this.PROJECT_TO_PROGRAM_LIST_GRID_CONTAINER = "mdProjectToProgramRelationGridContainer";
         this.PROJECT_TO_PROGRAM_LIST_GRID_GENERIC_NAME = "mdProjectToProgramRelationGridGenericName";
+
+        //IP/RI Charecteristic Management
+        this.CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer";
+        this.CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName";
     }
 }
 
