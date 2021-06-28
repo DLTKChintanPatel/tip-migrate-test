@@ -1,4 +1,4 @@
-// LINT_TAG C62E544CFEC20A7C77AEDADFB71134D883E8D99B3C763F404EAF2706553F8846
+// LINT_TAG E85502998E8D7C0A5353D87CDC0999F69AB10ACF07555A003C870CA53E9CCD0B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -10,6 +10,7 @@ import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkO
 import GridController, { gridDoubleClick } from '../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../grid/grid.controller';
 import { openStepOrderFindForm } from "../common/stepOrderFindForm/stepOrderFindForm.controller";
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import lodash from 'lodash';
 class WorkInstructionController extends ComponentController {
     constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
@@ -840,9 +841,7 @@ class WorkInstructionController extends ComponentController {
         let dataGrid = getGridInstance(this.opGridContainer);
         let rows = dataGrid.getSelectedRowsData();
         if (rows && rows.length > 0) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild( form );
+            downloadFileFromServer('POST', 'workInstructionChangeEventReport', this.prepParamsForReport());
         } else {
             this.messageDialogBoxService.show("MUST_SELECT_A_ROW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -853,34 +852,34 @@ class WorkInstructionController extends ComponentController {
         angular.element('#travelerReportModal').modal('hide');
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "workInstructionChangeEventReport";
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + "workInstructionChangeEventReport";
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
+    //     document.body.appendChild( form );
 
-        return form;
-    }
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    //     return form;
+    // }
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForReport () {
         let params = {};

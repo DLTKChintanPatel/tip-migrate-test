@@ -1,4 +1,4 @@
-// LINT_TAG F756877D2928A5CCA97AE4F8527C77E922F79B2A01BA33E4CDA822FE1EE5324A
+// LINT_TAG 5E204FC456731A69E1C4A4A9AD2394728982E9FAD880AADA120AF64B5D91392A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,6 +47,8 @@ class GlobalProductParametersController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginal);
             this.domain.saveCancel();
+            this.Scope.$broadcast('RESET_COMMENT_ATTACHMENT');
+            this.Scope.$apply();
         });
     }
 
