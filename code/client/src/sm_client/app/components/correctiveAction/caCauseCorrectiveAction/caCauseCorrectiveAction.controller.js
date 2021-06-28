@@ -1381,12 +1381,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         let today = new Date();
         this.caLineItem.rcaDefined === 'T' ? this.caLineItem.dateRcaDefined = this.dateToFrmtDate( today ) : this.caLineItem.dateRcaDefined = null;
         this.caLineItem.rcaDefined === 'T' ? this.caLineItem.rcaPerformedBy = this.userData.loginId : this.caLineItem.rcaPerformedBy = null;
+        this.dataModified();
     }
 
     setResetPcaDefined () {
         let today = new Date();
         this.caLineItem.pcaDefined === 'T' ? this.caLineItem.datePcaDefined = this.dateToFrmtDate( today ) : this.caLineItem.datePcaDefined = null;
         this.caLineItem.pcaDefined === 'T' ? this.caLineItem.pcaPerformedBy = this.userData.loginId : this.caLineItem.pcaPerformedBy = null;
+        this.dataModified();
     }
 
     updateCauseDescription () {

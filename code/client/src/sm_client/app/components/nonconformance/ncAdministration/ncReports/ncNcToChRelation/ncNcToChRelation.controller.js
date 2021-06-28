@@ -1,8 +1,9 @@
-// LINT_TAG 64187F495C29A00C958ED2CCCD5FB3A2D1819775054D37DDABB96D498DC8B88F
+// LINT_TAG 937841C64CF8B6AC9BBA3B11CF1906CC7FD8F36C47711C4417D35888998171CD
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class ncNcToChRelationController extends ncReportsController {
     constructor(ncNcToChRelationService, dataService, $state, ncreportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -41,24 +42,8 @@ class ncNcToChRelationController extends ncReportsController {
     }
 
     downloadReport() {
-        // let form = this.constructDownloadForm();
-        // form.submit();
-        // document.body.removeChild( form );
-        // return;
-        var params = this.prepParamsForReport();
-        this.dataService.printNcToCh(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            this.domain.downloadReportScope = undefined;
-            angular.element('#downloadCommentsModel').modal('hide');
-        });
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'nc/ncToChRelation', this.prepParamsForReport());
     }
 
     constructDownloadForm () {

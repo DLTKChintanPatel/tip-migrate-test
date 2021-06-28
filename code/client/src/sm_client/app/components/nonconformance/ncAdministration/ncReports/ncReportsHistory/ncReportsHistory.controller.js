@@ -1,4 +1,4 @@
-// LINT_TAG 4FCC27FB045CF46162D5C98253210711D6227DD5F4E60DD428A5DD34B5CB955F
+// LINT_TAG FDF1007C65512BA58734D3FAEEE20B21E52F37051B20B95D83961D7DAF90993A
 
 'use strict';
 import $log from 'hlog';
@@ -19,6 +19,7 @@ import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/work
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openDefectLocationFindForm } from '../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class ncReportsHistoryController extends ncReportsController {
     constructor(ncReportsHistoryService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
@@ -98,21 +99,8 @@ class ncReportsHistoryController extends ncReportsController {
     }
 
     downloadReport() {
-        var params = this.prepParamsForReport();
-        if (params) {
-            this.dataService.printNcHistory(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-                angular.element('#downloadCommentsModel').modal('hide');
-            });
-        }
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'nc/report/history', this.prepParamsForReport());
     }
 
     prepParamsForReport () {

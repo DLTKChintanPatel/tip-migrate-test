@@ -1,4 +1,4 @@
-// LINT_TAG 770A0DFEF3EA2B8BC02140D8AA44ECFC186D6CBAFF6FC2E82C0C3E04A8002312
+// LINT_TAG BA5BAEB79B29B84910553E6106A5214133EAAE798F00D71CEB3C23DE4F19E254
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -14,6 +14,7 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class caReportsActionPendingController extends caReportsController {
     constructor(caReportsActionPendingService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -83,59 +84,45 @@ class caReportsActionPendingController extends caReportsController {
     }
 
     downloadReport () {
-        var params = this.prepParamsForReport();
-        if (params) {
-            this.dataService.printCaReportsActionPending(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-                this.domain.downloadReportScope = undefined;
-                angular.element('#downloadCommentsModel').modal('hide');
-            });
-        }
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'ca/report/actionPending', this.prepParamsForReport());
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/actionPending';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ca/actionPending';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        if (this.addFieldsToDownloadForm( form )) {
-            document.body.appendChild( form );
+    //     if (this.addFieldsToDownloadForm( form )) {
+    //         document.body.appendChild( form );
 
-            return form;
-        } else {
-            return null;
-        }
-    }
+    //         return form;
+    //     } else {
+    //         return null;
+    //     }
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-        if (!params) {
-            return false;
-        }
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
+    //     if (!params) {
+    //         return false;
+    //     }
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-        return true;
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    //     return true;
+    // }
 
     warningClickOk() {
         angular.element("#warningMessCaActionPending").modal("hide");
