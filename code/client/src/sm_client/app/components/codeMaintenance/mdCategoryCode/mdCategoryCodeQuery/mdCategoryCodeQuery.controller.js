@@ -43,7 +43,8 @@ class MDCategoryCodeQueryController extends MDCategoryCodeController {
             "RStatus":      this.domain.active ? "A" : "I",
             "appliesToCa":  this.domain.queryData.appliesToCa != null ? (this.domain.queryData.appliesToCa ? "T" : "F") : null,
             "appliesToApq": this.domain.queryData.appliesToApq != null ? (this.domain.queryData.appliesToApq ? "T" : "F") : null,
-            "appliesToFme": this.domain.queryData.appliesToFme != null ? (this.domain.queryData.appliesToFme ? "T" : "F") : null
+            "appliesToFme": this.domain.queryData.appliesToFme != null ? (this.domain.queryData.appliesToFme ? "T" : "F") : null,
+            "appliesToRsk": this.domain.queryData.appliesToRsk != null ? (this.domain.queryData.appliesToRsk ? "T" : "F") : null
         };
         this.mdCategoryCodeQueryService.getGCategoryList(params).then(data =>{
             if (data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG 41B3B59E33992B40EFB1B7922B3EB6C8487307F54A9A7CE40E2BB40BAC354FDE
+// LINT_TAG 8B4D3DB4288CB98F3F3647304C217C1962BC4369BEBB4BCEF6901E7F37B81F56
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -16,6 +16,7 @@ import { openEmailReport } from './../common/emailReport/emailReport.controller'
 import * as dx from 'DevExpress/dist/js/dx.all';
 import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -566,40 +567,39 @@ class NonconformanceController extends ComponentController {
     }
 
     createCsv () {
-        let form = this.constructCsvDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            downloadFileFromServer('POST', 'nc/downloadCSV', { 'data': JSON.stringify(this.prepParamsForCsv()) });
+        });
     }
 
-    constructCsvDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'nc/downloadCSV';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructCsvDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'nc/downloadCSV';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToCsvDownloadForm( form );
+    //     this.addFieldsToCsvDownloadForm( form );
 
-        document.body.appendChild( form );
-        this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
-        return form;
-    }
+    //     document.body.appendChild( form );
+    //     this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //     return form;
+    // }
 
-    addFieldsToCsvDownloadForm ( form ) {
-        let data = JSON.stringify( this.prepParamsForCsv() );
-        let hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "data" );
-        hiddenField.setAttribute( "value", data );
-        form.appendChild( hiddenField );
-    }
+    // addFieldsToCsvDownloadForm ( form ) {
+    //     let data = JSON.stringify( this.prepParamsForCsv() );
+    //     let hiddenField = document.createElement( "input" );
+    //     hiddenField.setAttribute( "type", "hidden" );
+    //     hiddenField.setAttribute( "name", "data" );
+    //     hiddenField.setAttribute( "value", data );
+    //     form.appendChild( hiddenField );
+    // }
 
     downloadReport(reportType) {
         if (this.validateRequestData()) {
-            let form = this.constructDownloadForm(reportType);
-            form.submit();
-            document.body.removeChild(form);
+            let fields = this.prepParamsForReport();
+            downloadFileFromServer('POST', 'nc/get' + reportType, fields);
         }
         return;
     }
@@ -616,39 +616,39 @@ class NonconformanceController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm(reportType) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "nc/get" + reportType;
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm(reportType) {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + "nc/get" + reportType;
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm(form);
+    //     this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return form;
-    }
+    //     return form;
+    // }
 
     emailReport() {
         openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO');
     }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {

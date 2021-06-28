@@ -1,4 +1,4 @@
-// LINT_TAG 90B3314FB48AB708453B5DC39E7959E78CC890B3CC886D937D70909957DC7E5D
+// LINT_TAG 519FA41251C0EB2A43A942007EE945188F592B6BA75EFAEA1D051BB288571EB5
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -13,6 +13,7 @@ import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/ass
 import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -652,11 +653,15 @@ class TetsInspectionCreateController extends TestInspectController {
                         this.dataObject.selectedSerials = data.data.gSerialSelectedList;
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
                         let reinspect = false;
-                        if (data.data.gSerialUnassigned && data.data.gSerialUnassigned.length > 0) {
-                            for (var i = 0; i < data.data.gSerialSelectedList.length; i++) {
-                                if (!data.data.gSerialUnassigned.includes(data.data.gSerialSelectedList[i])) {
-                                    reinspect = true;
-                                }
+                        if (!data.data.gSerialUnassigned) {
+                            data.data.gSerialUnassigned = [];
+                        }
+                        if (!this.dataObject.selectedSerials) {
+                            this.dataObject.selectedSerials = [];
+                        }
+                        for (let i = 0; i < data.data.gSerialSelectedList.length; i++) {
+                            if (!data.data.gSerialUnassigned.includes(data.data.gSerialSelectedList[i])) {
+                                reinspect = true;
                             }
                         }
                         if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
@@ -876,42 +881,42 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     printLabel() {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild(form);
-    }
-
-    constructDownloadForm() {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/sn/downloadCSV';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm(form);
-
-        document.body.appendChild(form);
-        this.warningMessage = this.vari[0].CSV_CREATED;
-        angular.element('#warningMess').modal('show');
-
-        return form;
-    }
-
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            downloadFileFromServer('POST', 'sn/downloadCSV', this.prepParamsForReport());
         });
     }
+
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.restService.getUrl();
+    //     var url = this.API_BASE_URL + '/sn/downloadCSV';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+
+    //     this.addFieldsToDownloadForm(form);
+
+    //     document.body.appendChild(form);
+    //     this.warningMessage = this.vari[0].CSV_CREATED;
+    //     angular.element('#warningMess').modal('show');
+
+    //     return form;
+    // }
+
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
+
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
+
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
+
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};

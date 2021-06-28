@@ -1,4 +1,4 @@
-// LINT_TAG C6FD740FF1DF4E1A173B2B6615DE49C38C0C799B904671A92A2258B616DAD0A4
+// LINT_TAG F198C38512F1D201FF53C5C9C7DB2EB363A42DACFCD50038ED115A93FE19F789
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -992,6 +992,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         data = data + `&docRev=${aFile.docRev}`;
         data = data + `&dmsnBusinessUnit=${aFile.dmsnBusinessUnit}`;
 
+        dataService.updateRequests(false);
+
         return $http({
             "method":  'POST',
             "url":     API_BASE_URL + "downloadAttachment",
@@ -1115,6 +1117,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             case 'IP': return false;
             case 'AC': return false;
             case 'SN': return false;
+            case 'SR': return false;
             default:   return !thisScope.settings.isNotLegacy;
         }
     };

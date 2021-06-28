@@ -44,6 +44,7 @@ import {
     showModelNumberInfoForm
 } from '../../common/modelNumberInfoForm/modelNumberInfoForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 
 import { openRISerialNumberModal } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceability/RITraceability.controller';
@@ -1285,7 +1286,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id":                      "partGroup",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "PART_GROUP",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
@@ -1300,6 +1301,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "ngClickEventName":        "openPartGroupFindForm",
                 "helpdoc_key":             "PART_GROUP"
             },
             {
@@ -1981,6 +1983,22 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.domain.modifiedRiIdentRec.riRecord.location = rowData[0].locateCode;
         this.valueChanged();
         angular.element('#locationQuery').modal('hide');
+    }
+
+    openPartGroupFindForm() {
+        this.findFormLoaded.partgroup = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#partGroupQuery').modal('show');
+            openPartGroupFindForm(this);
+        }, 0);
+    }
+
+    partGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#partGroupQuery').modal('hide');
+        if (selectedRow && selectedRow[0] && selectedRow[0].partGroup) {
+            this.domain.modifiedRiIdentRec.riRecord.partGroup = selectedRow[0].partGroup;
+            this.valueChanged();
+        }
     }
 
     openZoomMemoForm ( element ) {

@@ -1,4 +1,4 @@
-// LINT_TAG FE5B66D759BBDD0291B3C02494D76ACA41910E6D178D01101D99CC1D36D32A8D
+// LINT_TAG DF36D078F262D4E3CEFDD04F98AB0E21D06E4EEABC86D16D70D64E8BE51E8962
 
 'use strict';
 import $log from 'hlog';
@@ -453,6 +453,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "d2ProblemDefined",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2149,6 +2150,10 @@ class caDiscrepancyController extends CorrectiveActionController {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      'A'
         };
+        if (this.domain.caData && this.domain.caData.caTypes && this.domain.caData.caTypes.useCaToStdText === 'T') {
+            params1.module = 'CA';
+            params1.type = this.domain.caData.caTypes.type;
+        }
         this.caDiscrepancyService.getStandardTextList(params1).then(data1 => {
             if ( data1.message ) {
                 this.$state.go( 'error', { "data": data1.message } );
