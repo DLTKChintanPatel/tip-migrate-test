@@ -1,4 +1,4 @@
-// LINT_TAG 94537708A55CA3E0B51FB2C61AAAF6518D93583C8C3FFF5329B961C7D5B48619
+// LINT_TAG B0503C3D2F7BE043823146388BDE137000DFA9202BA62FED1C7B8355FD1A1988
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -119,6 +119,7 @@ public class DmDocumentHist extends DomainBase {
     private Long releaseNum;
     private String detailTaskPlanReq;
     private String taskPlanReadyToExecute;
+    private String checkedoutDocPath;
 
     public DmDocumentHist () {
     }
@@ -962,4 +963,11 @@ public class DmDocumentHist extends DomainBase {
         this.detailTaskPlanReq = detailTaskPlanReq;
     }
 
+    public String getCheckedoutDocPath() {
+        return checkedoutDocPath;
+    }
+
+    public void setCheckedoutDocPath(String checkedoutDocPath) {
+        this.checkedoutDocPath = checkedoutDocPath;
+    }
 }
