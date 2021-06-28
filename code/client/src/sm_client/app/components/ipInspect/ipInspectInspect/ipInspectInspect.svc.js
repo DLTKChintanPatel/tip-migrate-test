@@ -1,4 +1,4 @@
-// LINT_TAG 92FF7FBBE82C2BE95B61271D281E9841CA1CCFA5E1887AF4F45B929517AC0A85
+// LINT_TAG 6E5DA5688505CAB7A70222D4055271CE3A6B703A6F0DD040FABFB3EB17ADD8BC
 'use strict';
 import $log from 'hlog';
 
@@ -512,16 +512,16 @@ class ipInspectInspectService {
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'operationStatus',
-                "caption":      lang.CRITERIA_STATUS,
-                "cellTemplate": function (container, options) {
-                    if (options.data && (options.data.attribute || options.data.dataCollection || options.data.dateCapture || (options.data.measure !== null && options.data.measure !== undefined))) {
-                        container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                    } else {
-                        container[0].innerText = '';
-                    }
-                }
+                "alignment": "center",
+                "dataField": 'operationStatus',
+                "caption":   lang.CRITERIA_STATUS,
+                // "cellTemplate": function (container, options) {
+                //     if (options.data && (options.data.attribute || options.data.dataCollection || options.data.dateCapture || (options.data.measure !== null && options.data.measure !== undefined))) {
+                //         container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                //     } else {
+                //         container[0].innerText = '';
+                //     }
+                // }
             },
             {
                 "id":           'defectCode',
@@ -529,6 +529,7 @@ class ipInspectInspectService {
                 "dataField":    'defectCode',
                 "caption":      lang.DEFECT_CODE,
                 "visible":      (ipType.allowDefectCode == 'T') ? true : false,
+                "allowEditing": (ipType.allowDefectCode == "T") ? true : false,
                 "cellTemplate": (container, options) => {
                     if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
                         container[0].innerText = options.data.defectCode ? thisScope.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";

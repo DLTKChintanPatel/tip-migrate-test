@@ -1,4 +1,4 @@
-// LINT_TAG 2229C4465555A6E71B29D911A84086B3BB94D98D537D935F45E54A7CDF3BDC3
+// LINT_TAG F2FDA923F16B0D06B99BB009AABDE71BEAFA6BCE784AE00013C28FF1BF337A3A
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -108,6 +108,7 @@ class RiClauseFormViewController extends RiClauseController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.clauseAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.clauseAttachmentSettings ];
     }
 
     validationCheck() {

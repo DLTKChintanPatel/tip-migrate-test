@@ -1,4 +1,4 @@
-// LINT_TAG A742A4AF0FFF8011AE2C5B173B81610273908A6A3A6047EF52977C4019DAFCF7
+// LINT_TAG 3F947926D63A63DA4055411216F5861660BC1E099B866C2EBAFB6A3E851A975
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -10,6 +10,7 @@ import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindFor
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class auditScheduleCalendarReportController extends auditAdministrationController {
     constructor(auditScheduleCalendarReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
@@ -69,6 +70,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
     clearFields() {
         this.record = {};
         this.siteCodeList = [];
+        this.record.auditType = this.auditTypes;
         this.record.waitingAudit = true;
         this.record.startedAudit = false;
         this.record.completedAudit = false;
@@ -103,41 +105,38 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+        downloadFileFromServer('POST', 'audit/auditScheduleCalendarReport', this.prepParamsForReport());
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'audit/auditScheduleCalendarReport';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'audit/auditScheduleCalendarReport';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
+    //     document.body.appendChild( form );
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForReport () {
         let status = [];

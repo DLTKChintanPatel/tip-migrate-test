@@ -1,4 +1,4 @@
-// LINT_TAG CE671E6C8DC99E97C34CB31A77B2DFB6D6C4A028C28C97C8498EEA91859B4672
+// LINT_TAG 4F51E94E548C891655FCF7C714978D0302131AF8790E54F3002ED7704479592D
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -50,7 +50,8 @@ class MotdDetailController extends MotdController {
             "SPC",
             "SR",
             "TM",
-            "APQ" ];
+            "APQ",
+            "RSK" ];
     }
 
     getAppliesToModuleProperties() {
@@ -115,6 +116,10 @@ class MotdDetailController extends MotdController {
                 "propertyName": "gMotdExt.appliesToApq",
                 "enabled":      true,
             },
+            "RSK": {
+                "propertyName": "gMotdExt.appliesToRsk",
+                "enabled":      true,
+            },
         };
     }
 
@@ -173,9 +178,11 @@ class MotdDetailController extends MotdController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       this.record.attachmentGrp,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
         this.setupAttachBars(this.motdAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.motdAttachmentSettings ];
     }
 
     saveMotdAttachment(attachmentGrp) {

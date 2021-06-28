@@ -1,4 +1,4 @@
-// LINT_TAG 6ACC05A6C7E027D2B396F4AA653D155CA34FE47EFDEEE670532EBD52CBCE5ECD
+// LINT_TAG 4090484EF580EE021037D0CDB40B3622C47B13614EF8E8B67F7DB4CF3B5A56EE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,6 +12,7 @@ import {
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 // import { S_IFREG } from 'constants';
 
 class TraceableBOMController extends ComponentController {
@@ -35,6 +36,7 @@ class TraceableBOMController extends ComponentController {
         this.traceableBOMLowerHistoryGenericName = this.enums.TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.domain.lowerAttachmentBarSettings = [];
 
         this.domain.copyUlsn = false;
 
@@ -75,7 +77,9 @@ class TraceableBOMController extends ComponentController {
             this.saveUpperLevelRecord();
         });
         $scope.$on('LOAD_TRACEABLE_CONFIG', event => {
-            this.loadTraceableConfiguration();
+            if (name == 'traceableBOM') {
+                this.loadTraceableConfiguration();
+            }
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -98,9 +102,17 @@ class TraceableBOMController extends ComponentController {
         }
         this.domain.isScreenReadOnly = this.domain.accessType != 'E';
 
-        this.initAttachmentBars();
+        if (name == 'traceableBOM') {
+            this.initAttachmentBars();
+        }
 
         super.activate();
+    }
+
+    getAllAttachmentBarSettings() {
+        let allAttachmentBarSettings = this.domain.upperAttachmentBarSettings.slice();
+        allAttachmentBarSettings.splice(allAttachmentBarSettings.length, 0, ...this.domain.lowerAttachmentBarSettings);
+        return allAttachmentBarSettings;
     }
 
     setRecord(record) {
@@ -138,7 +150,7 @@ class TraceableBOMController extends ComponentController {
     }
 
     initAttachmentBars () {
-        this.commentsAttachSettings = {
+        this.domain.ulCommentsAttachSettings = {
             "isViewOnly":          this.domain.isScreenReadOnly,
             "moduleType":          "SN",
             "canInsertAttachment": false,
@@ -149,8 +161,33 @@ class TraceableBOMController extends ComponentController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.ulHistoryCommentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "SN",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.llHistoryCommentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "SN",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
 
-        this.setupAttachBars( this.commentsAttachSettings );
+        this.setupAttachBars( this.domain.ulCommentsAttachSettings );
+        this.setupAttachBars( this.ulHistoryCommentsAttachSettings );
+        this.setupAttachBars( this.llHistoryCommentsAttachSettings );
+        this.domain.upperAttachmentBarSettings = [ this.domain.ulCommentsAttachSettings ];
     }
 
     /**
@@ -233,12 +270,14 @@ class TraceableBOMController extends ComponentController {
     }
 
     openCopyBOMModal() {
-        const newUpperLevelRecord = angular.copy(this.domain.currentSelectedRecord);
+        let newUpperLevelRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.currentSelectedRecordOriginalData = angular.copy(newUpperLevelRecord);
         this.domain.recordCopiedFrom = angular.copy(newUpperLevelRecord);
         this.domain.copyUlsn = this.domain.currentSelectedRecord.ulsn;
+        this.domain.currentSelectedRecord = newUpperLevelRecord;
+        newUpperLevelRecord.snBomUpperPk = 0;
         this.domain.traceableBOMUpperListGridData.push(newUpperLevelRecord);
         this.domain.traceableBOMUpperGridResults.push(newUpperLevelRecord);
-        this.domain.currentSelectedRecord = newUpperLevelRecord;
         this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.length - 1;
         this.domain.newRecord = true;
         this.dataChanged();
@@ -302,6 +341,7 @@ class TraceableBOMController extends ComponentController {
             $log.info('onSelectionChanged', e);
             this.currentSelectedUpperHistoryRecord = e.selectedRowsData[0];
             if (this.currentSelectedUpperHistoryRecord) {
+                this.ulHistorycommentsAttachSettings.attachmentGrp = this.currentSelectedUpperHistoryRecord.attachmentGrp;
                 this.loadUlHistoryMemoText();
                 this.loadLowerHistoryData();
             }
@@ -328,6 +368,7 @@ class TraceableBOMController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.currentSelectedLowerHistoryRecord = e.selectedRowsData[0];
+            this.llHistorycommentsAttachSettings.attachmentGrp = this.currentSelectedLowerHistoryRecord.attachmentGrp;
             this.loadLlHistoryMemoText('#llHistoryCommentsMemo');
         };
 
@@ -414,86 +455,92 @@ class TraceableBOMController extends ComponentController {
     }
 
     saveUpperLevelRecord() {
-        if (this.domain.currentSelectedRecord.ulPartNumber) {
-            if (this.domain.traceableBOMLowerRelGridData) {
-                this.domain.traceableBOMLowerRelGridData.forEach(bmlower => {
-                    bmlower.traceByInventoryItemNumber = bmlower.traceByInventoryItemNumber == true ? 'T' : 'F';
-                });
-            }
+        saveAttachmentBars(this.getAllAttachmentBarSettings()).then(() => {
+            if (this.domain.currentSelectedRecord.ulPartNumber) {
+                if (this.domain.traceableBOMLowerRelGridData) {
+                    this.domain.traceableBOMLowerRelGridData.forEach(bmlower => {
+                        bmlower.traceByInventoryItemNumber = bmlower.traceByInventoryItemNumber == true ? 'T' : 'F';
+                    });
+                }
 
-            let params = {
-                "upper":            this.domain.currentSelectedRecord,
-                "isNew":            this.domain.newRecord,
-                "modKeyData":       this.domain.modKeyData,
-                "lowerList":        this.domain.traceableBOMLowerRelGridData || [],
-                "ulMemoText":       this.domain.memoText,
-                "ulMemoTextEdited": this.domain.memoTextEdited,
-                "businessUnit":     this.userData.businessUnit,
-                "copyUlsn":         this.domain.copyUlsn || null,
-                "orignalRecord":    this.domain.recordCopiedFrom || null
-            };
+                let params = {
+                    "upper":            this.domain.currentSelectedRecord,
+                    "isNew":            this.domain.newRecord,
+                    "modKeyData":       this.domain.modKeyData,
+                    "lowerList":        this.domain.traceableBOMLowerRelGridData || [],
+                    "ulMemoText":       this.domain.memoText,
+                    "ulMemoTextEdited": this.domain.memoTextEdited,
+                    "businessUnit":     this.userData.businessUnit,
+                    "copyUlsn":         this.domain.copyUlsn || null,
+                    "orignalRecord":    this.domain.recordCopiedFrom || null
+                };
 
-            if (this.domain.itemConfigRequired) {
-                params.itemConfigRequired = this.domain.itemConfigRequired;
-            }
+                if (this.domain.itemConfigRequired) {
+                    params.itemConfigRequired = this.domain.itemConfigRequired;
+                }
 
-            return this.traceableBOMService.updateTraceableBOM(params).then(data => {
-                if (data.message) {
-                    if (data.message === 'UPDATE_ITEM_MASTER_CONFIG_REQUIRED') {
-                        const message = this.vari[0][data.message].replace('%1%', this.domain.currentSelectedRecord.ulPartNumber);
-                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    this.domain.itemConfigRequired = 'T';
-                                    return this.saveUpperLevelRecord();
-                                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                                    this.domain.itemConfigRequired = 'F';
-                                    return this.saveUpperLevelRecord();
-                                }
-                            });
+                return this.traceableBOMService.updateTraceableBOM(params).then(data => {
+                    if (data.message) {
+                        if (data.message === 'UPDATE_ITEM_MASTER_CONFIG_REQUIRED') {
+                            const message = this.vari[0][data.message].replace('%1%', this.domain.currentSelectedRecord.ulPartNumber);
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.domain.itemConfigRequired = 'T';
+                                        return this.saveUpperLevelRecord();
+                                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                        this.domain.itemConfigRequired = 'F';
+                                        return this.saveUpperLevelRecord();
+                                    }
+                                });
+                        } else {
+                            const message = this.vari[0][data.message] || data.message;
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                     } else {
-                        const message = this.vari[0][data.message] || data.message;
-                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                } else {
-                    this.domain.currentSelectedRecord = data.upperLevel;
-                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                    if (this.domain.newRecord) {
-                        let index = this.domain.traceableBOMUpperListGridData.findIndex(item => item.snBomUpperPk == 0);
-                        this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
-                    } else {
-                        let index = this.domain.traceableBOMUpperListGridData.findIndex(item => {
-                            return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
-                        });
-                        if (this.domain.currentRecordIndex != -1) {
+                        this.domain.currentSelectedRecord = data.upperLevel;
+                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                        if (this.domain.newRecord) {
+                            let index = this.domain.traceableBOMUpperListGridData.findIndex(item => item.snBomUpperPk == 0);
                             this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
                         } else {
-                            this.domain.traceableBOMUpperListGridData.push(this.domain.currentSelectedRecord);
+                            let index = this.domain.traceableBOMUpperListGridData.findIndex(item => {
+                                return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+                            });
+                            if (index != -1) {
+                                this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
+                            } else {
+                                this.domain.traceableBOMUpperListGridData.push(this.domain.currentSelectedRecord);
+                            }
                         }
+                        this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => {
+                            return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+                        });
+                        if (this.domain.currentRecordIndex != -1) {
+                            this.domain.traceableBOMUpperGridResults.splice(this.domain.currentRecordIndex, 1, this.domain.currentSelectedRecord);
+                        } else {
+                            this.domain.traceableBOMUpperGridResults.push(this.domain.currentSelectedRecord);
+                            this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.length - 1;
+                        }
+                        this.domain.traceableBOMUpperListOriginalGridData = this.domain.traceableBOMUpperListGridData.slice();
+                        if (data.lowerLevels) {
+                            this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
+                            this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
+                            this.domain.currentSelectedLowerRecord = null;
+                        }
+                        this.domain.clearFlags();
+                        this.domain.lowerRelDataEdited = false;
+                        this.loadBomUpperMapSource();
+                        this.Scope.$broadcast('TRACEABLE_BOM_RECORD_CHANGED');
+                        this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                     }
-                    this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => {
-                        return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
-                    });
-                    if (this.domain.currentRecordIndex != -1) {
-                        this.domain.traceableBOMUpperGridResults.splice(this.domain.currentRecordIndex, 1, this.domain.currentSelectedRecord);
-                    } else {
-                        this.domain.traceableBOMUpperGridResults.push(this.domain.currentSelectedRecord);
-                    }
-                    if (data.lowerLevels) {
-                        this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
-                        this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
-                        this.domain.currentSelectedLowerRecord = null;
-                    }
-                    this.domain.clearFlags();
-                    this.domain.lowerRelDataEdited = false;
-                    this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
-                }
-            });
-        } else {
-            const message = this.vari[0]['INVALID_PART_NUMBER'];
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return this.$q.resolve([]);
-        }
+                });
+            } else {
+                const message = this.vari[0]['INVALID_PART_NUMBER'];
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return this.$q.resolve([]);
+            }
+        });
     }
 
     toggleUpperLevelRecordStatus(status) {
@@ -544,11 +591,14 @@ class TraceableBOMController extends ComponentController {
     }
 
     cancelChanges() {
-        this.domain.clearFlags();
-        this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData;
-        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-        this.domain.currentRecordIndex = this.domain.currentSelectedRecord ? this.domain.traceableBOMUpperGridResults.indexOf(this.domain.currentSelectedRecord) : 0;
-        this.loadTraceableConfiguration();
+        cancelAttachmentBars(this.getAllAttachmentBarSettings()).then(() => {
+            this.domain.clearFlags();
+            this.domain.traceableBOMUpperListGridData = this.domain.traceableBOMUpperListOriginalGridData.slice();
+            this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+            this.domain.currentRecordIndex = this.domain.currentSelectedRecord ? this.domain.traceableBOMUpperGridResults.findIndex(row => row.ulsn == this.domain.currentSelectedRecord.ulsn) : 0;
+            this.loadTraceableConfiguration();
+            this.Scope.$broadcast('TRACEABLE_BOM_RECORD_CHANGED');
+        });
     }
 
     updateMemoText() {
@@ -672,6 +722,7 @@ class TraceableBOMController extends ComponentController {
                     this.domain.modKeyMemo = '';
                     this.domain.lowerRelDataEdited = false;
                     this.loadUlMemoText('#ulCommentsMemo');
+                    this.domain.ulCommentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
                     this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
@@ -761,6 +812,13 @@ class TraceableBOMController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    loadBomUpperMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.traceableBOMUpperListGridData.slice(),
+            "paginate": false
+        });
     }
 }
 

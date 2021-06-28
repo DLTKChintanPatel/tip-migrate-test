@@ -1,10 +1,11 @@
-// LINT_TAG 8F61DF994468116F6938ACBB6CF3A1778C7AFDE028191569B6B08501945A084D
+// LINT_TAG AD6187319CFAA9176B433C6768E966EE8E010AE35AB74313810EEF042C254F0C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class CaApprovalsController extends CorrectiveActionController {
@@ -74,6 +75,9 @@ class CaApprovalsController extends CorrectiveActionController {
 
         this.setupAttachBars( this.commentsAttachSettings );
         this.setupAttachBars( this.updatecommentsAttachSettings );
+
+        this.domain.allAttachmentBarSettings = [ this.updatecommentsAttachSettings ];
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "caApprovals tip:logout" );
             this.removeOrAddListeners( false );
@@ -248,7 +252,7 @@ class CaApprovalsController extends CorrectiveActionController {
                         this.apprRejectReasonConfirmed = false;
                         this.apprRejectCommentConfirmed = false;
                         this.timeout(() => {
-                            $('apprRejectCommentField').focus();
+                            $('#apprRejectCommentField').focus();
                         }, 100);
                         this.unlockRecord();
                     }
@@ -633,23 +637,28 @@ class CaApprovalsController extends CorrectiveActionController {
                             this.ApprUserName = this.userData.loginId;
                             $log.info( 'ApprUserName: ', this.ApprUserName );
                             angular.element( '#markAsApproval' ).modal( 'show' );
-                        } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
-                            window.localStorage.setItem('moduleSn', this.caRecord.casn);
-                            window.localStorage.setItem('caType', this.caType.type);
-                            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                            window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                            window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
-                            window.localStorage.setItem('approvalStatus', "ACC");
-                            window.localStorage.setItem('caApprPk', this.selectedRowData.caApprPk);
-                            window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
-                            window.localStorage.setItem('revision', this.selectedRowData.revision);
-                            window.localStorage.setItem('isInsert', false);
-                            window.localStorage.setItem('moduleName', 'CA');
-                            window.localStorage.setItem('userChanged', true);
+                        } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                            if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                                window.localStorage.setItem('moduleSn', this.caRecord.casn);
+                                window.localStorage.setItem('caType', this.caType.type);
+                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
+                                window.localStorage.setItem('approvalStatus', "ACC");
+                                window.localStorage.setItem('caApprPk', this.selectedRowData.caApprPk);
+                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                                window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                window.localStorage.setItem('isInsert', false);
+                                window.localStorage.setItem('moduleName', 'CA');
+                                window.localStorage.setItem('userChanged', true);
 
-                            super.unlockCa( this.caRecord.casn );
-                            window.open("../saml/login", '_blank');
-                            $('#newuserDetectMessage').modal('show');
+                                super.unlockCa( this.caRecord.casn );
+                                window.open("../saml/login", '_blank');
+                                $('#newuserDetectMessage').modal('show');
+                            } else {
+                                this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                                angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                            }
                         } else {
                             this.changeApprovalType = "APR";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
@@ -682,22 +691,27 @@ class CaApprovalsController extends CorrectiveActionController {
                             this.markAsApprovalMsg = this.vari[0].MARK_LINE_AS_REJECT;
                             this.markAsApprovalMsg = this.markAsApprovalMsg.replace("%1%", this.selectedRowData.presp);
                             angular.element( '#markAsReject' ).modal( 'show' );
-                        } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
-                            window.localStorage.setItem('moduleSn', this.caRecord.casn);
-                            window.localStorage.setItem('caType', this.caType.type);
-                            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                            window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                            window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
-                            window.localStorage.setItem('approvalStatus', "REJ");
-                            window.localStorage.setItem('caApprPk', this.selectedRowData.caApprPk);
-                            window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
-                            window.localStorage.setItem('revision', this.selectedRowData.revision);
-                            window.localStorage.setItem('isInsert', false);
-                            window.localStorage.setItem('moduleName', 'CA');
-                            window.localStorage.setItem('userChanged', true);
+                        } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                            if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                                window.localStorage.setItem('moduleSn', this.caRecord.casn);
+                                window.localStorage.setItem('caType', this.caType.type);
+                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
+                                window.localStorage.setItem('approvalStatus', "REJ");
+                                window.localStorage.setItem('caApprPk', this.selectedRowData.caApprPk);
+                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                                window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                window.localStorage.setItem('isInsert', false);
+                                window.localStorage.setItem('moduleName', 'CA');
+                                window.localStorage.setItem('userChanged', true);
 
-                            window.open("../saml/login", '_blank');
-                            $('#newuserDetectMessage').modal('show');
+                                window.open("../saml/login", '_blank');
+                                $('#newuserDetectMessage').modal('show');
+                            } else {
+                                this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                                angular.element('#warningMessCaAppr').modal('show');
+                            }
                         } else {
                             this.changeApprovalType = "REJ";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
@@ -968,31 +982,35 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     addMemoText () {
+        this.previousComments = this.caData.descriptionText;
+        this.previousMemoAttachemnt = this.caRecord.attachGrpAppr;
         this.updatecommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
         super.lockCa( this.caRecord.casn );
         angular.element( '#approvalCommentsModel' ).modal( 'show' );
     }
 
     saveComments () {
-        let coRecordParams = angular.copy( this.caRecord );
-        super.formatDatesDB ( coRecordParams );
-        // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;
-        // coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate( coRecordParams.dateResponseReceived ) : null;
-        // coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate( coRecordParams.caExtension ) : null;
-        let descriptionMemoReqDto = {
-            "casn":                this.caRecord.casn,
-            "approvalDescription": this.caData.descriptionText,
-            "approvalMtsn":        this.caRecord.approvalMtsn,
-            "businessUnit":        this.userData.businessUnit,
-            "caRecord":            coRecordParams
-        };
-        this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto )
-            .then( data => {
-                this.domain.setCaRecord( data.caRecord );
-                super.unlockCa( this.caRecord.casn );
-                angular.element( '#approvalCommentsModel' ).modal( 'hide' );
-                this.caData.currentDescriptionText = this.caData.descriptionText;
-            } );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let coRecordParams = angular.copy( this.caRecord );
+            super.formatDatesDB ( coRecordParams );
+            // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;
+            // coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate( coRecordParams.dateResponseReceived ) : null;
+            // coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate( coRecordParams.caExtension ) : null;
+            let descriptionMemoReqDto = {
+                "casn":                this.caRecord.casn,
+                "approvalDescription": this.caData.descriptionText,
+                "approvalMtsn":        this.caRecord.approvalMtsn,
+                "businessUnit":        this.userData.businessUnit,
+                "caRecord":            coRecordParams
+            };
+            this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto )
+                .then( data => {
+                    this.domain.setCaRecord( data.caRecord );
+                    super.unlockCa( this.caRecord.casn );
+                    angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                    this.caData.currentDescriptionText = this.caData.descriptionText;
+                } );
+        });
     }
 
     process (reassignTo, canAutoProcess) {
@@ -1210,6 +1228,13 @@ class CaApprovalsController extends CorrectiveActionController {
             "disabled": 'vm.commentsReadOnly'
         };
         return editorConfig;
+    }
+
+    clearComments() {
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.ncData.descriptionText = this.previousComments;
+            this.ncRecord.attachGrpAppr = this.previousMemoAttachemnt;
+        });
     }
 }
 

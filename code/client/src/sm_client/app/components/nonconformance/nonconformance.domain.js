@@ -1,4 +1,4 @@
-// LINT_TAG 5D1B12ADCE3ACBA9155DF48943ED365BA69406055E7060F931C44E43B4C580E7
+// LINT_TAG 731342CB5B52929786F54DA58FD07D738E4BAF85BA8745FA6C54BBD74E636900
 'use strict';
 import $log from 'hlog';
 
@@ -76,6 +76,7 @@ class NonconformanceDomain {
         this.failedLinkedRecMessage = "";
         this.hasCanumber = false;
         this.childNcNotSaved = false;
+        this.allAttachmentBarSettings = [];
         this.clearMemoText();
     }
 

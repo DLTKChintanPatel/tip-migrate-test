@@ -1,4 +1,4 @@
-// LINT_TAG 1B249955F92100EA3E1D997DB6462487B6FDC94093BFD0BAB671F232BAC17B8E
+// LINT_TAG A47F4A8F8268A2BFAD3C808797DA312F947479BCD355F3803AFFC47051B3670E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -180,7 +180,6 @@ import './ipInspect/ipReport/ipFai/ipFai';
 import './ipInspect/ipReport/firstPassYield/firstPassYield';
 import './receivingInspection/riReports/riFaiReport/riFaiReport';
 import lotCertificationLetter from './receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter';
-
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
@@ -191,6 +190,7 @@ import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 import './advProductQuality/advProductQuality';
+import './riskManagement/riskManagement';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import apqVoid from './codeMaintenance/apqVoid/apqVoid';
@@ -198,7 +198,16 @@ import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
+import './sfedashboard/sfedashboard';
+import './riskManagement/riskManagement';
+import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
+import rskReports from './riskManagement/rskReports/rskReports';
+import rskVoid from './codeMaintenance/rskVoid/rskVoid';
+import rskEscalation from './riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation';
+import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
+
 import './dataSegmentExport/dataSegmentExport';
+import './bubble/bubble';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -241,6 +250,7 @@ export default angular.module('app.components', [
     'dataManager',
     'chartWizard',
     'app.shopfloorexecution',
+    'app.sfedashboard',
     'app.ipinspect',
     'app.fai',
     serialAssign.name,
@@ -267,6 +277,7 @@ export default angular.module('app.components', [
     'app.accessControl',
     'acworkday',
     'app.receivinginspection',
+    'app.riskmanagement',
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
@@ -391,7 +402,15 @@ export default angular.module('app.components', [
     apqProcessReportType.name,
     apqEscalation.name,
     ipSkipLot.name,
+    'app.riskmanagement',
+    rskType.name,
+    rskEscalation.name,
+    rskVoid.name,
+    rskReports.name,
+    rskProcessReportType.name,
+    ipSkipLot.name,
     "app.datasegmentexport",
-    lotCertificationLetter.name
+    lotCertificationLetter.name,
+    'bubble',
 ])
     .controller('ComponentController', ComponentController);

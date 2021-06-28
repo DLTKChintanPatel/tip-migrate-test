@@ -1,7 +1,7 @@
-// LINT_TAG 83D9496B15495AB8149CB082D64A0D6333C237DB3AA067C00202DFF976528D2B
+// LINT_TAG 2EAB4A39862A11E1EBD0BC46AF984EB9BAAECAC6F78C604050E877026F194B48
 'use strict';
 import $log from 'hlog';
-import StockRoomController from '../stockRoom.controller'
+import StockRoomController from '../stockRoom.controller';
 
 class StockRoomQueryController extends StockRoomController {
     constructor(stockRoomQueryService, dataService, $state, stockroomdomain, $stateParams, $q, $scope, $location, $timeout, stockroomservice) {
@@ -17,18 +17,18 @@ class StockRoomQueryController extends StockRoomController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            stockRoom: this.domain.queryData.stockRoom,
-            stockRoomDesc: this.domain.queryData.stockRoomDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "stockRoom":     this.domain.queryData.stockRoom,
+            "stockRoomDesc": this.domain.queryData.stockRoomDesc,
+            "status":        this.domain.active == true ? "A" : "I",
+            "businessUnit":  this.userData.businessUnit,
         };
         this.listStockRoom( params )
             .then( data => {
@@ -38,7 +38,8 @@ class StockRoomQueryController extends StockRoomController {
                     angular.element('#warningMessStockRoomQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtStockRoomList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.gridSettings = {};
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }

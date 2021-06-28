@@ -1,4 +1,4 @@
-// LINT_TAG 157322C667248E7BF9E346A048D65C52B94A4C283DEB38AE1AFA96C7536D6C9F
+// LINT_TAG 752586C5C29C818F3C8145417BADF355231579059A910289F02CD62BFF65DBA6
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -18,6 +18,7 @@ import { openOperationFindForm } from '../../../../common/operationFindForm/oper
 import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class ncReportsListingController extends ncReportsController {
     constructor(ncReportsListingService, dataService, $state, ncreportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -53,20 +54,8 @@ class ncReportsListingController extends ncReportsController {
     }
 
     downloadReport () {
-        var params = this.prepParamsForReport();
-        this.dataService.printNcListing(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            this.domain.downloadReportScope = undefined;
-            angular.element('#downloadCommentsModel').modal('hide');
-        });
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'nc/report/listing', this.prepParamsForReport());
     }
 
     constructDownloadForm () {

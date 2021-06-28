@@ -1,4 +1,4 @@
-// LINT_TAG AE76C46C2BFE809364EB792BDE6E626CE8BB2524B0225A04A13ACBF5618FA4C0
+// LINT_TAG CF92938B69BC129E304347938C0F8623CA3B247A07A2587B861BB098C8BA76EE
 /**
  * Base controller class
  */
@@ -16,6 +16,7 @@ import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
 var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
+const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 class ComponentController {
     constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
@@ -194,13 +195,13 @@ class ComponentController {
                         this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
                         this.dataService.getUser().getUserData().hasLangObj = true;
                         this.setLanguage();
+                        this.waitForLanguage($timeout, 1);
                     });
                     //this.dataService.setMRUToDataService(tempLData);
                 });
             } else {
                 this.setLanguage();
             }
-            this.waitForLanguage($timeout, 1);
         }
     }
 
@@ -1080,7 +1081,7 @@ class ComponentController {
         return out;
     }
 
-    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
+    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope, pivot) {
         angular.element('#' + gridContainer + 'Config').modal('hide');
         angular.element('#' + gridContainer + 'SavePrompt').modal('hide');
         let self = pageScope;
@@ -1099,8 +1100,12 @@ class ComponentController {
                 }
             }
         }
-
-        let gridSetting = getGridInstance(gridContainer).state();
+        let gridSetting = {};
+        if (pivot) {
+            gridSetting = pivot.pivotgridfieldchooser.dataSource.state();
+        } else {
+            gridSetting = getGridInstance(gridContainer).state();
+        }
         //Create list of security group in which grid config is set as public
         let securityGroups = [];
         for (var element in self.securityGroups[gridContainer]) {
@@ -1167,11 +1172,6 @@ class ComponentController {
             if (x.value !== newConfig.configPk) {
                 return x;
             }
-        });
-
-        self.gridConfigList[gridContainer].push({
-            "value": self.selectedGridLayoutConfig[gridContainer].configPk,
-            "text":  self.selectedGridLayoutConfig[gridContainer].configName
         });
         //Update the selectbox datasource
         self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
@@ -1549,6 +1549,24 @@ class ComponentController {
             }
             angular.element('#auditTrailGrid').modal('show');
             this.allAuditTrails = response.auditTrailRecords;
+
+            if (this.allAuditTrails && moduleName === 'CA') {
+                for (let tableIndex = 0; tableIndex < this.allAuditTrails.length; ++tableIndex) {
+                    if (this.allAuditTrails[tableIndex].tableName === 'CorrectHist') {
+                        for (let columnIndex = 0; columnIndex < this.allAuditTrails[tableIndex].columnNames.length; ++columnIndex) {
+                            if (this.allAuditTrails[tableIndex].columnNames[columnIndex].dataField === 'canumber') {
+                                this.allAuditTrails[tableIndex].columnNames[columnIndex].dataField = 'caNumber';
+                                break;
+                            }
+                        }
+                        this.allAuditTrails[tableIndex].rowData.forEach((row, rowIndex) => {
+                            this.allAuditTrails[tableIndex].rowData[rowIndex].caNumber = row.canumber;
+                        });
+                        break;
+                    }
+                }
+            }
+
             //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
             $('#auditTrailGrid').on('shown.bs.collapse', '.panel', (e) => {
                 this.refreshGrids();
@@ -2355,6 +2373,19 @@ class ComponentController {
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 
+    getMenuAccess (match) {
+        if (this.userData && this.userData.menuAccessMap) {
+            let key = Object.keys(this.userData.menuAccessMap).find(name => name.includes(match));
+            if (key) {
+                return this.userData.menuAccessMap[key];
+            } else {
+                return { "accessType": 'N' };
+            }
+        } else {
+            return { "accessType": 'N' };
+        }
+    }
+
     // If value is of floating type then rounds it to certain number of decimal places
     getToFixedOrIntegerValue(value, place) {
         if (!this.isNullOrEmpty(value) && value.toString().includes('.')) {
@@ -2561,6 +2592,91 @@ class ComponentController {
         let isFilterChanged = !lodash.isEqual(previousFilter, newFilter);
         let isSortChanged = !lodash.isEqual(previousSortOption, newSortOption);
         return isFilterChanged || isSortChanged;
+    }
+
+    doFocus(focusId) {
+        if (focusId) {
+            $('#' + focusId).focus();
+        }
+    }
+
+    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore) {
+        if (!fieldsToIgnore) {
+            fieldsToIgnore = [];
+        }
+
+        let addon;
+        if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
+            addon = gridDataList[0].additionalFields;
+        }
+
+        if (!addon) {
+            return [];
+        }
+
+        let state = dataGrid.state();
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            gridColumns.push(column);
+        }
+
+        dataGrid.option("columns", gridColumns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        return gridColumns;
+    }
+
+    getJasperSupportedToolbarItems(toolbar) {
+        let supportedItems = [];
+        if (!this.isNullOrUndefined(toolbar)) {
+            let allItems = toolbar.items;
+            supportedItems = allItems.filter(item => this.isSupportedItem(item));
+            supportedItems = this.removeConsecutiveDuplicateItems(supportedItems);
+        }
+        return supportedItems;
+    }
+
+    isSupportedItem(item) {
+        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.formatName != "header";
+    }
+
+    removeConsecutiveDuplicateItems(supportedItems) {
+        return supportedItems.filter((item, index, arr) => {
+            return index === 0 || item !== arr[index - 1];
+        });
     }
 }
 

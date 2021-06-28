@@ -1,4 +1,4 @@
-// LINT_TAG 25AEACCCE1151BD267C4991B791C29EC7304552117CB6537F70D20A9EEE9870F
+// LINT_TAG 13294C4092A924AB00A81AC67C3E9E6B507EBC5A0182B7D2EFE71AF48885A772
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -7,6 +7,7 @@ import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
     constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
@@ -479,9 +480,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
+        // else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
+        //     this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+        // }
         // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
         //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         // }
@@ -1099,7 +1101,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.screenPerm);
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus
+                                        && !this.ncData.recordAlreadyLocked && this.screenPerm && this.domain.relatedNcTypeAllowsEdit);
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if ( userCanEdit ) {
@@ -1154,8 +1157,16 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     this.loadCustomElementsData( this.ncLineItem.ncLetter );
                 }
                 // this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
@@ -1334,19 +1345,21 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.domain.isNcUpdating = false;
-            this.domain.isNcCreating = false;
-            this.domain.isNcCreateInit = false;
-            this.ncLineItem = this.ncDomainData.nclinesCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
-            if (this.ncRecord.ncsn) {
-                super.unlockNc(this.ncRecord.ncsn, true);
-                if (this.ncRecord) {
-                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.domain.isNcUpdating = false;
+                this.domain.isNcCreating = false;
+                this.domain.isNcCreateInit = false;
+                this.ncLineItem = this.ncDomainData.nclinesCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+                if (this.ncRecord.ncsn) {
+                    super.unlockNc(this.ncRecord.ncsn, true);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                 }
-            }
-            this.timeout(() => {
-                this.$state.go(this.goingToStateWithoutSaving, {});
-            }, 100);
+                this.timeout(() => {
+                    this.$state.go(this.goingToStateWithoutSaving, {});
+                }, 100);
+            });
         }
     }
 

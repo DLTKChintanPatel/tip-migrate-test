@@ -1,7 +1,8 @@
-// LINT_TAG 2907FB8E10CC5BD8076F96C6FDDACA620AC3BCFE5E3BF1C5736D38E50F31C8FE
+// LINT_TAG 4B2423B6C6B4CE3BC48BCE3FE05CE14F3C8ABE415E761F7037AFF64D82947CA8
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class SnParamsCommentsController extends SnParamsController {
     constructor(snParamsCommentsService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -15,6 +16,7 @@ class SnParamsCommentsController extends SnParamsController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
+        this.hasSavedAttachmentBars = false;
 
         var self = this;
 
@@ -62,6 +64,7 @@ class SnParamsCommentsController extends SnParamsController {
         };
 
         this.setupAttachBars( this.snParamsAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.snParamsAttachmentSettings ];
     }
 
     loadSnSetupCommentsData() {
@@ -69,13 +72,18 @@ class SnParamsCommentsController extends SnParamsController {
         if (this.domain.selectedListRow) {
             this.snParamsAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.snParamsAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
+
+            if (this.domain.selectedListRow.isCommentRevised == 'T' && this.domain.dataChanged == true) {
+                this.snComments = this.domain.selectedListRow.commentsText;
+                return ;
+            }
+
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.domain.selectedListRow.commentsMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
-
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 return this.snParamsCommentsService.getMemoText(memoTextReqDto)
                     .then(data => {
@@ -117,6 +125,14 @@ class SnParamsCommentsController extends SnParamsController {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snParamsCommentsWarningModal' ).modal( 'show' );
+                    } else {
+                        if (!this.hasSavedAttachmentBars) {
+                            event.preventDefault();
+                            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                this.hasSavedAttachmentBars = true;
+                                this.$state.go(super.getGoingToState());
+                            });
+                        }
                     }
                 }
                 doLogout = false;

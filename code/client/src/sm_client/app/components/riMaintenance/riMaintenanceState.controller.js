@@ -1,4 +1,4 @@
-// LINT_TAG 6416825EC841C45D569CDB17B9F7419D79EA69657090D8EE9BE84487FD306EC1
+// LINT_TAG C41000FD587FBEF316CB73347D0DD2B584D45C2E759C71002FB8B37CAD06A5B2
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -30,6 +30,7 @@ import GridController from '../grid/grid.controller';
 import {
     getGridInstance
 } from '../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class RiMaintenanceStateController extends RiMaintenanceController {
     constructor(dataService, riMaintenanceDomain, riMaintenanceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
@@ -132,105 +133,109 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     }
 
     cancelChanges() {
-        this.domain.cancelChanges();
-        this.segmentScope.$broadcast('CANCEL_RI_MAINTENANCE_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.cancelChanges();
+            this.segmentScope.$broadcast('CANCEL_RI_MAINTENANCE_CHANGES');
+        });
     }
 
     saveChanges() {
-        let Promises = [];
-        if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
-            let params = angular.copy(this.domain.modifiedRiIdentRec);
-            if (params.deliveryDateDetail) {
-                for (let deliveryDateDetail of params.deliveryDateDetail) {
-                    deliveryDateDetail.scheduleDate = deliveryDateDetail.scheduleDate ? this.dateToFrmtDate(deliveryDateDetail.scheduleDate) : null;
-                    deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? this.dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let Promises = [];
+            if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
+                let params = angular.copy(this.domain.modifiedRiIdentRec);
+                if (params.deliveryDateDetail) {
+                    for (let deliveryDateDetail of params.deliveryDateDetail) {
+                        deliveryDateDetail.scheduleDate = deliveryDateDetail.scheduleDate ? this.dateToFrmtDate(deliveryDateDetail.scheduleDate) : null;
+                        deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? this.dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
+                    }
                 }
+                if (this.domain.riSetup.forceRiMaintCmnts == "T" && !params.riRecord.riComment) {
+                    this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
+                            $("#riComment").focus();
+                        }, 100);
+                    });
+                    return;
+                }
+                if (params.riRecord.riComment !== this.domain.riCommentOld) {
+                    console.log(`params.riRecord.riComment: ${params.riRecord.riComment}`);
+                    params.riRecord.isTextRevised = 'T';
+                    params.auditCommentsText = params.riRecord.riComment;
+                } else {
+                    params.riRecord.isTextRevised = 'F';
+                    params.auditCommentsText = null;
+                }
+                params.riRecord.traceFromHost = null;
+                if (params.trace.serialFromHost) {
+                    params.riRecord.traceFromHost = 'SERIAL';
+                }
+                if (params.trace.lotFromHost) {
+                    params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',LOT' : 'LOT';
+                }
+                if (params.trace.dateFromHost) {
+                    params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',DATE' : 'DATE';
+                }
+                if (params.trace.heatFromHost) {
+                    params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',HEAT' : 'HEAT';
+                }
+                if (params.trace.traceFromHost) {
+                    params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',TRACE' : 'TRACE';
+                }
+                if (params.trace.systemLotFromHost) {
+                    params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',SYSTEM' : 'SYSTEM';
+                }
+                delete params.riRecord.riComment;
+                delete params.trace;
+                this.domain.suffixFocusId = '';
+                this.saveFunction = this.saveChanges;
+                params.riRecord.dateRec = params.riRecord.dateRec ? this.dateToFrmtDate(new Date(params.riRecord.dateRec)) : null;
+                params.riRecord.dateInsp = params.riRecord.dateInsp ? this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp)) : null;
+                params.riRecord.dateCompleted = params.riRecord.dateCompleted ? this.dateToFrmtDate(new Date(params.riRecord.dateCompleted)) : null;
+                params.riRecord.dueDate = params.riRecord.dueDate ? this.dateToFrmtDate(new Date(params.riRecord.dueDate)) : null;
+                params.riRecord.srcDateInserted = params.riRecord.srcDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.srcDateInserted)) : null;
+                params.riRecord.dateSourceInspDue = params.riRecord.srdateSourceInspDueDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue)) : null;
+                params.riRecord.dateCreated = params.riRecord.dateCreated ? this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated)) : null;
+                params.calculatedShelfLifeExpirationDate = params.calculatedShelfLifeExpirationDate ? this.dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate)) : null;
+                let promise;
+                if (params.riRecord.risn) {
+                    promise = this.riMaintenanceService.updateRiIdentificationRecord(params).then(data => {
+                        if (data.message) {
+                            this.handleSaveError(data);
+                        } else {
+                            // this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                            this.domain.recordNew = false;
+                            this.domain.clearTabs();
+                            this.initializeRiRecordWithData( data );
+                            // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
+                        }
+                    });
+                } else {
+                    params.riRecord.dateRec = !params.riRecord.dateRec ? this.dateToFrmtDate(new Date()) : params.riRecord.dateRec;
+                    params.riRecord.dueDate = !params.riRecord.dueDate ? this.dateToFrmtDate(new Date()) : params.riRecord.dueDate;
+                    promise = this.riMaintenanceService.createRiIdentificationRecord(params).then(data => {
+                        if (data.message) {
+                            this.handleSaveError(data);
+                        } else {
+                            // this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                            this.domain.recordNew = false;
+                            this.domain.clearTabs();
+                            this.initializeRiRecordWithData( data );
+                            // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
+                        }
+                    });
+                }
+                // Promises.push(promise);
             }
-            if (this.domain.riSetup.forceRiMaintCmnts == "T" && !params.riRecord.riComment) {
-                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    setTimeout(() => {
-                        $("riComment").focus();
-                    }, 100);
-                });
-                return;
-            }
-            if (params.riRecord.riComment !== this.domain.riCommentOld) {
-                console.log(`params.riRecord.riComment: ${params.riRecord.riComment}`);
-                params.riRecord.isTextRevised = 'T';
-                params.auditCommentsText = params.riRecord.riComment;
-            } else {
-                params.riRecord.isTextRevised = 'F';
-                params.auditCommentsText = null;
-            }
-            params.riRecord.traceFromHost = null;
-            if (params.trace.serialFromHost) {
-                params.riRecord.traceFromHost = 'SERIAL';
-            }
-            if (params.trace.lotFromHost) {
-                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',LOT' : 'LOT';
-            }
-            if (params.trace.dateFromHost) {
-                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',DATE' : 'DATE';
-            }
-            if (params.trace.heatFromHost) {
-                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',HEAT' : 'HEAT';
-            }
-            if (params.trace.traceFromHost) {
-                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',TRACE' : 'TRACE';
-            }
-            if (params.trace.systemLotFromHost) {
-                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',SYSTEM' : 'SYSTEM';
-            }
-            delete params.riRecord.riComment;
-            delete params.trace;
-            this.domain.suffixFocusId = '';
-            this.saveFunction = this.saveChanges;
-            params.riRecord.dateRec = params.riRecord.dateRec ? this.dateToFrmtDate(new Date(params.riRecord.dateRec)) : null;
-            params.riRecord.dateInsp = params.riRecord.dateInsp ? this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp)) : null;
-            params.riRecord.dateCompleted = params.riRecord.dateCompleted ? this.dateToFrmtDate(new Date(params.riRecord.dateCompleted)) : null;
-            params.riRecord.dueDate = params.riRecord.dueDate ? this.dateToFrmtDate(new Date(params.riRecord.dueDate)) : null;
-            params.riRecord.srcDateInserted = params.riRecord.srcDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.srcDateInserted)) : null;
-            params.riRecord.dateSourceInspDue = params.riRecord.srdateSourceInspDueDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue)) : null;
-            params.riRecord.dateCreated = params.riRecord.dateCreated ? this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated)) : null;
-            params.calculatedShelfLifeExpirationDate = params.calculatedShelfLifeExpirationDate ? this.dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate)) : null;
-            let promise;
-            if (params.riRecord.risn) {
-                promise = this.riMaintenanceService.updateRiIdentificationRecord(params).then(data => {
-                    if (data.message) {
-                        this.handleSaveError(data);
-                    } else {
-                        // this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
-                        this.domain.recordNew = false;
-                        this.domain.clearTabs();
-                        this.initializeRiRecordWithData( data );
-                        // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
-                    }
-                });
-            } else {
-                params.riRecord.dateRec = !params.riRecord.dateRec ? this.dateToFrmtDate(new Date()) : params.riRecord.dateRec;
-                params.riRecord.dueDate = !params.riRecord.dueDate ? this.dateToFrmtDate(new Date()) : params.riRecord.dueDate;
-                promise = this.riMaintenanceService.createRiIdentificationRecord(params).then(data => {
-                    if (data.message) {
-                        this.handleSaveError(data);
-                    } else {
-                        // this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
-                        this.domain.recordNew = false;
-                        this.domain.clearTabs();
-                        this.initializeRiRecordWithData( data );
-                        // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
-                    }
-                });
-            }
-            // Promises.push(promise);
-        }
-        // Promise.all(Promises).then(results => {
-        //     if (!this.domain.checkEditStatusForAllTab()) {
-        //         this.timeout(()=>{
-        //             this.domain.cancelChanges();
-        //         },0);
-        //     }
-        // });
-        // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
+            // Promise.all(Promises).then(results => {
+            //     if (!this.domain.checkEditStatusForAllTab()) {
+            //         this.timeout(()=>{
+            //             this.domain.cancelChanges();
+            //         },0);
+            //     }
+            // });
+            // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
+        });
     }
 
     deleteRecord () {

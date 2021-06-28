@@ -18,7 +18,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.ulPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:1')">
+                            <input type="text" maxlength="50" class="form-control" capitalize = "true" ng-model="vm.domain.query.ulPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:1')">
                             <span ng-click="vm.openUlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="partNumberMRUList">
@@ -54,7 +54,7 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ALTERNATE}}" >{{vm.vari[0].ALTERNATE}}</label>
-                            <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulAlternate" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:6')">
+                            <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.query.ulAlternate" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:6')">
                         </div>
                     </div>
                     <div class="row">
@@ -121,7 +121,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.llPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:13')">
+                            <input type="text" maxlength="50" class="form-control" capitalize = "true" ng-model="vm.domain.query.llPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:13')">
                             <span ng-click="vm.openLlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="partNumberMRUList">

@@ -1,4 +1,4 @@
-// LINT_TAG BA732D126AFD7E16765CB3A614CBC5A71357159C37CCC42D78D03F1C418B561F
+// LINT_TAG 91CB0141FB7BD58205579877C0E11F34866E3712CFAB81B0E570401CA5DF847
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -291,6 +291,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.stopStampClickEventName = 'stopStampEvent';
                 element.ngChangeEventName = 'customeElementDataInstUpdated';
                 element.dataSourceName = 'customElementInstData';
+                if (element.elementType == 'timeControlled') {
+                    element.startDateFieldChangeEventName = 'stampClickEvent';
+                    element.stopDateFieldChangeEventName = 'stopStampEvent';
+                }
                 if (element.elementType === 'datetime') {
                     element.showStampUnStampButton = true;
                 }
@@ -1056,6 +1060,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             return;
         }
 
+        failed = failed || !this.doBatchValidation();
         if (!failed) {
             this.validateAllRecordAssetNumberElementData(this.customDataCaptureInstView).done(() => {
                 this.saveCustomInstElementsData(dataToSave);

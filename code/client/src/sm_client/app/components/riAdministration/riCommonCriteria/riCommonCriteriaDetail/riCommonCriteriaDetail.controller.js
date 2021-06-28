@@ -1,4 +1,4 @@
-// LINT_TAG 9A2F044C982A072E207E5DD416849C99A90E10F202280E561C22E924AA49898A
+// LINT_TAG C0CD7A9217A0890A66DDE97064CA7218D4A96E6B572428DDF62FB581A788AB97
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -195,6 +195,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings,
+            this.auditTextAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
@@ -992,8 +998,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riCommonCriteriaHistoryList );
         };
         return gridConfig;
     }

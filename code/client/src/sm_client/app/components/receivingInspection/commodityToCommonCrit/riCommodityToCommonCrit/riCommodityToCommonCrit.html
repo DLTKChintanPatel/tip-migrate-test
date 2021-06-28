@@ -10,7 +10,7 @@
                         ng-click="vm.addCommodityCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.getCurrentCommodityCodeData() || vm.relationDataEdited  || vm.isScreenReadOnly)"
+                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.getCurrentCommodityCodeData() || vm.relationDataEdited  || vm.isScreenReadOnly || vm.domain.commodityCritList.length == 0)"
                         ng-click="vm.openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>

@@ -1,4 +1,4 @@
-// LINT_TAG 6311A82F0D74675490B3EA897385C18AE85611DE7D81CCFAB23B8096F1D42454
+// LINT_TAG 204FB47FDE7AE2295686AADB0183DCEFE31C72B83B2F33250C9CE319E251889C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -16,6 +16,8 @@ class RiParametersController extends ComponentController {
         this.riParametersService = riParametersService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
+        this.hasSavedAttachmentBars = false;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -211,7 +213,8 @@ class RiParametersController extends ComponentController {
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                if (((super.getGoingToState() == 'app.riparameters.revisionhistory' || !super.getGoingToState().includes('app.riparameters')) && this.checkNavigationValidity()) || this.domain.identificationUILayoutChanged) {
+                if (((super.getGoingToState() == 'app.riparameters.revisionhistory' || !super.getGoingToState().includes('app.riparameters')) && this.checkNavigationValidity())
+                        || this.domain.identificationUILayoutChanged || this.domain.traceableResultUILayoutChanged || this.domain.nontraceableResultUILayoutChanged) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();

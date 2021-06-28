@@ -1,4 +1,4 @@
-// LINT_TAG B15BC9B40D03DB767B6ECAB7E1E8ED0334C7DB41C19F9E72547414F3713BBB
+// LINT_TAG 337E0263DB2D99BD8BB54ADA6BAD316BBB31F9D71DAF654B0F0928A18059868F
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller';
@@ -14,6 +14,7 @@ class CauseCodeQueryController extends CauseCodeController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.causeCodeService = causecodeservice;
         this.domain = causecodedomain;
+        this.domain.queryData.preventClosureIfUsed = "";
 
         let self = this;
 
@@ -25,6 +26,8 @@ class CauseCodeQueryController extends CauseCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.queryData.preventClosureIfUsed = "";
+        this.domain.active = true;
     }
 
     queryData() {
@@ -60,8 +63,9 @@ class CauseCodeQueryController extends CauseCodeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.causeRecordList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

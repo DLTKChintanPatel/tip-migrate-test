@@ -261,7 +261,7 @@
         <!-- for witness, remove operationStatus== 'S' if not needed-->
         <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.selectedWorkOrderData || vm.domain.readonlyOpSteps || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-hide="vm.userData.businessUnitObj.activateOpWitness != 'T'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement() || vm.domain.readonlyOpSteps"  ng-click="vm.groupManagementClicked()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
-	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.reverseOperationStatusFromStarted()"> {{ vm.vari[0].REVERSE }}</button>
+	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.performReversedOperationStatusFromStarted()"> {{ vm.vari[0].REVERSE }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || vm.domain.readonlyOpSteps" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
             <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()" ng-disabled="!vm.domain.userHasSkill"> <span class="glyphicon glyphicon-time"></button>
@@ -1555,7 +1555,26 @@
     <div class="modal-lg;tab-pane" role="document" style="margin-top: 31px;margin-left: 160px; margin-right: 160px; margin-bottom: 300px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5>{{vm.vari[0].TRAVELER_REPORT}}</h5>
+                <h5 class="col-md-2">{{vm.vari[0].TRAVELER_REPORT}}</h5>
+                <div class="col-md-4">
+                    <label style="margin-right: 8px;" class="switch">
+                        <input id="includeBatchData" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeBatchData" ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
+                    <br/>
+                    <label style="margin-right: 8px;" class="switch">
+                        <input id="includeInstructions" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeInstructions" ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}">{{vm.vari[0].INCLUDE_INSTRUCTIONS}}</label>
+                    <br/>
+                    <label style="margin-right: 8px;" class="switch" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">
+                        <input id="includeTimeCharges" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeTimeCharges" ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">{{vm.vari[0].INCLUDE_TIME_CHARGES}}</label>
+                </div>
                 <div class="pull-right">
                     <label>
                         <div dx-check-box='{value: false, text: vm.vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}' ng-model="vm.printOneReportForEachSerial" class="dx-check-box-font-fix"></div>

@@ -1,9 +1,10 @@
-// LINT_TAG ABD36B55F4EF9EFDF70A4007E872DDD160A5F0752C0DB5C9861F3C36A15F492C
+// LINT_TAG 6D19E695A2271B4D8EF774DE73925DE5EEEEE5F22949C6E4254EEE1839603E8D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmListController extends SupplierMasterController {
     constructor(smPartCertificationService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -18,6 +19,7 @@ class SmListController extends SupplierMasterController {
         this.smPartCertificationGenericName = this.enums.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME;
         this.messageDialogBoxService = messageDialogBoxService;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.targetRow = null;
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         if (!this.domain.accessMap.tsPnCertifications7) {
@@ -124,9 +126,11 @@ class SmListController extends SupplierMasterController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
         super.setupAttachBars(this.commentAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentAttachSettings ];
     }
 
     getPartCertGridConfig() {
@@ -272,27 +276,38 @@ class SmListController extends SupplierMasterController {
         };
 
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-            // let rows = gridGetSelectedRowsDataAll(this.smPartCertificationGridContainer);
-            // this.selectedRowIndex = gridGetRowIndexByKey(this.smPartCertificationGridContainer, rows[0]);
+            let doSave = false;
             if (e.selectedRowsData.length > 0) {
                 let currentRow = gridGetRowIndexByKey(this.smPartCertificationGridContainer, e.selectedRowsData[0]);
                 if ((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
                     let dataGrid = getGridInstance(this.smPartCertificationGridContainer);
                     let hasEditData = dataGrid.hasEditData();
-                    console.log('hasEditData', dataGrid.hasEditData());
-                    let deferred = gridSaveEditData(this.smPartCertificationGridContainer);
-                    // self.selectedRowIndex = currentRow;
-                    deferred.done(function (result) {
-                        self.savePartCertification(true);
-                        self.selectedRowIndex = currentRow;
+                    doSave = true;
+                    gridSaveEditData(this.smPartCertificationGridContainer).then(() => {
+                        self.targetRow = e.currentDeselectedRowKeys[0];
+                        let promise = self.$q.resolve([]);
+                        if (self.targetRow) {
+                            promise = saveAttachmentBars(self.domain.allAttachmentBarSettings);
+                        }
+                        promise.then(() => {
+                            self.targetRow = null;
+                            self.selectedRowIndex = currentRow;
+                            self.savePartCertification(true).then(() => {
+                                if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+                                    e.component.selectRowsByIndexes(this.selectedRowIndex);
+                                }
+                                this.updateViews();
+                            });
+                        });
                     });
                 }
             }
-            if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
-                e.component.selectRowsByIndexes(this.selectedRowIndex);
+            if (!doSave) {
+                if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+                    e.component.selectRowsByIndexes(this.selectedRowIndex);
+                }
+                this.updateViews();
             }
-            this.updateViews();
         };
 
         gridConfig['onInitNewRow'] = (e) => {
@@ -467,8 +482,8 @@ class SmListController extends SupplierMasterController {
                 } else {
                     if (data.refreshGrid) {
                         this.smPartCertificationGridData = data.pnCertifications;
-                        this.domain.dataEdited = false;
                     }
+                    this.domain.dataEdited = false;
                 }
             });
     }
@@ -529,10 +544,17 @@ class SmListController extends SupplierMasterController {
 
     saveCommentAttachments(attachmentGrp) {
         let row = this.getSelectedRow();
+        if (this.targetRow) {
+            row = this.targetRow;
+        }
         if (row != null) {
             row.pnCertAttachmentGrp = attachmentGrp;
             this.dataModified();
         }
+    }
+
+    dataModified() {
+        this.domain.dataEdited = true;
     }
 
     getPnCertParams(suppliermasterSelectedRow) {
@@ -837,6 +859,54 @@ class SmListController extends SupplierMasterController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (this.domain.dataEdited) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.dataEdited = false;
+                                            this.domain.isCreating = false;
+                                            // this.cancelClick();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

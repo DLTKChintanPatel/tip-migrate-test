@@ -1,4 +1,4 @@
-// LINT_TAG 51A761AD60F695A65C3751FCD542939F8A6996627407F45B1AB06B26BCE44B4
+// LINT_TAG 8B4D3DB4288CB98F3F3647304C217C1962BC4369BEBB4BCEF6901E7F37B81F56
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -15,6 +15,8 @@ import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFi
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -75,6 +77,7 @@ class NonconformanceController extends ComponentController {
         this.ncSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -89,6 +92,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isCustomDataLoading = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
+        this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
 
         // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
@@ -122,6 +126,11 @@ class NonconformanceController extends ComponentController {
     getUserHasEditAccess(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
             && !thisScope.isShopFloorNcViewOnly();
+    }
+
+    getNcTypeAllowEdit(thisScope) {
+        return (!thisScope.domain.getNcData() || !thisScope.domain.getNcData().ncRecord
+                    || thisScope.userData.allowDenyMap.NCTypesEdit.includes(thisScope.domain.getNcData().ncRecord.ncType));
     }
 
     getUserHasViewAccess(thisScope) {
@@ -177,7 +186,8 @@ class NonconformanceController extends ComponentController {
             this.domain.getNcData() &&
             this.domain.getNcData().ncRecord &&
             this.domain.getNcData().ncRecord.ncStatus != 'VD' &&
-            this.domain.getNcData().ncRecord.ncStatus != 'CLS');
+            this.domain.getNcData().ncRecord.ncStatus != 'CLS') &&
+            this.domain.relatedNcTypeAllowsEdit;
         // this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
         //     this.Scope.name.indexOf('nclist') == -1 &&
         //     this.domain.getSelectedListRow() &&
@@ -279,7 +289,8 @@ class NonconformanceController extends ComponentController {
             if (!row.isNcViewOnly) {
                 row.isNcViewOnly = (
                     !this.domain.userHasEditAccess ||
-                    !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC)) ? true : false;
+                    !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC)) ? true : false ||
+                    !this.domain.relatedNcTypeAllowsEdit;
                 // ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
@@ -556,40 +567,39 @@ class NonconformanceController extends ComponentController {
     }
 
     createCsv () {
-        let form = this.constructCsvDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            downloadFileFromServer('POST', 'nc/downloadCSV', { 'data': JSON.stringify(this.prepParamsForCsv()) });
+        });
     }
 
-    constructCsvDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'nc/downloadCSV';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructCsvDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'nc/downloadCSV';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToCsvDownloadForm( form );
+    //     this.addFieldsToCsvDownloadForm( form );
 
-        document.body.appendChild( form );
-        this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
-        return form;
-    }
+    //     document.body.appendChild( form );
+    //     this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //     return form;
+    // }
 
-    addFieldsToCsvDownloadForm ( form ) {
-        let data = JSON.stringify( this.prepParamsForCsv() );
-        let hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "data" );
-        hiddenField.setAttribute( "value", data );
-        form.appendChild( hiddenField );
-    }
+    // addFieldsToCsvDownloadForm ( form ) {
+    //     let data = JSON.stringify( this.prepParamsForCsv() );
+    //     let hiddenField = document.createElement( "input" );
+    //     hiddenField.setAttribute( "type", "hidden" );
+    //     hiddenField.setAttribute( "name", "data" );
+    //     hiddenField.setAttribute( "value", data );
+    //     form.appendChild( hiddenField );
+    // }
 
     downloadReport(reportType) {
         if (this.validateRequestData()) {
-            let form = this.constructDownloadForm(reportType);
-            form.submit();
-            document.body.removeChild(form);
+            let fields = this.prepParamsForReport();
+            downloadFileFromServer('POST', 'nc/get' + reportType, fields);
         }
         return;
     }
@@ -606,39 +616,39 @@ class NonconformanceController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm(reportType) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "nc/get" + reportType;
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm(reportType) {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + "nc/get" + reportType;
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm(form);
+    //     this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return form;
-    }
+    //     return form;
+    // }
 
     emailReport() {
         openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO');
     }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {
@@ -768,7 +778,8 @@ class NonconformanceController extends ComponentController {
         } else {
             allowNcCreation = true;
         }
-        return (this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag && allowNcCreation);
+        return (this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord()
+                    && this.domain.externalCreateFlag && allowNcCreation);
     }
 
     saveOrCancelData() {
@@ -782,20 +793,22 @@ class NonconformanceController extends ComponentController {
     }
 
     cancelChanges() {
-        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
-            this.domain.isNcUpdating = false;
-            this.domain.isNcCreating = false;
-            this.domain.isNcCreateInit = false;
-            this.domain.dispositionManagerDispostionChanged = false;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
-            if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
-                this.unlockNc(this.domain.ncData.ncsn);
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
+                this.domain.isNcUpdating = false;
+                this.domain.isNcCreating = false;
+                this.domain.isNcCreateInit = false;
+                this.domain.dispositionManagerDispostionChanged = false;
+                this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+                if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
+                    this.unlockNc(this.domain.ncData.ncsn);
+                }
+                this.clearSelectedLetterAndLine();
+                // this.ncscope.$broadcast('NC_RECORD_CHANGED');
+            } else {
+                this.navigateToPage('nclist');
             }
-            this.clearSelectedLetterAndLine();
-            // this.ncscope.$broadcast('NC_RECORD_CHANGED');
-        } else {
-            this.navigateToPage('nclist');
-        }
+        });
     }
 
     prevRecord() {
@@ -836,11 +849,15 @@ class NonconformanceController extends ComponentController {
     }
 
     saveData() {
-        this.ncscope.$broadcast('NC_RECORD_SAVE');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.ncscope.$broadcast('NC_RECORD_SAVE');
+        });
     }
 
     process() {
-        this.ncscope.$broadcast('NC_RECORD_PROCESS');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.ncscope.$broadcast('NC_RECORD_PROCESS');
+        });
     }
 
     childNcCreationDone() {
@@ -852,6 +869,7 @@ class NonconformanceController extends ComponentController {
         if (record) {
             this.domain.setSelectedListRow(record);
             // this.setReassignButton();
+            this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
 
             let request = {
                 "loginId":        this.userData.loginId,
@@ -863,6 +881,7 @@ class NonconformanceController extends ComponentController {
                 "supplierNumber": this.userData.restrictSupplier,
                 "isNcViewOnly":   record.isNcViewOnly
             };
+
             this.dataService.getNcRecord(request)
                 .then(data => {
                     if (!data.data.message || data.data.messageType === 'INFO') {
@@ -1329,6 +1348,8 @@ class NonconformanceController extends ComponentController {
                 this.domain.selectedListRow && this.domain.selectedListRow.ncStatus ) {
             switch (this.domain.selectedListRow.ncStatus) {
                 case 'WD':
+                case 'WA':
+                case 'WCA':
                     result = (pwa.allowSplitNcFromDisp == 'T' ? true : false);
                     break;
                 case 'NEW':
@@ -1354,15 +1375,15 @@ class NonconformanceController extends ComponentController {
                     if (result && nc.receiverList && nc.receiverList.length > 1) {
                         result = false;
                     }
-                    //Mod linked NC
-                    if (result && nc.modLinkSn) {
-                        result = false;
-                    }
                     if (result) {
                         this.splitByChoices();
                         if ( !this.canSplitBySerial && !this.canSplitByLot && !this.canSplitByLetter) {
                             result = false;
                         }
+                    }
+                    //Mod linked NC
+                    if (result && !this.canSplitByLetter && nc.modLinkSn) {
+                        result = false;
                     }
                 } else {
                     result = false;
@@ -1378,7 +1399,8 @@ class NonconformanceController extends ComponentController {
         this.canSplitByLot = false;
         this.canSplitByLetter = false;
         let nc = this.domain.getNcData();
-        if (nc && nc.nclines && nc.nclines.length > 1 && (!nc.serialMaster || nc.serialMaster.length <= 1) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
+        if (nc && nc.nclines && (nc.nclines.length > 1 || (nc.nclinesD && nc.nclinesD.length > 1))
+            && (!nc.serialMaster || nc.serialMaster.length <= 1) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
             this.canSplitByLetter = true;
         }
         if (nc && nc.serialMaster && nc.serialMaster.length > 1) {
@@ -1439,21 +1461,37 @@ class NonconformanceController extends ComponentController {
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_SERIAL_TO_SPLIT;
             this.splitGridData = angular.copy(this.domain.getNcData().serialMaster);
-            this.splitGridConfig = this.getTraceableSplitGridConfig();
+            if (!this.splitGridConfig) {
+                this.splitGridConfig = this.getTraceableSplitGridConfig();
+            } else {
+                let datagrid = getGridInstance(this.splitGridContainer);
+                datagrid.clearSelection();
+            }
             angular.element("#splitTraceChoose").modal('show');
         } else if (this.splitByLot) {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_TRACEABLE_TO_SPLIT;
             this.splitGridData = angular.copy(this.domain.getNcData().serialMaster);
-            this.splitGridConfig = this.getTraceableSplitGridConfig();
+            if (!this.splitGridConfig) {
+                this.splitGridConfig = this.getTraceableSplitGridConfig();
+            } else {
+                let datagrid = getGridInstance(this.splitGridContainer);
+                datagrid.clearSelection();
+            }
             angular.element("#splitTraceChoose").modal('show');
         } else if (this.splitByLetter) {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_LETTERS_TO_SPLIT;
-            this.splitLetterData = this.domain.getNcData().nclines;
-            this.splitLetterConfig = this.getLetterSplitGridConfig();
+            // this.splitLetterData = this.domain.getNcData().nclines;
+            this.splitLetterData = this.prepareSplitLetterList();
+            if (!this.splitLetterConfig) {
+                this.splitLetterConfig = this.getLetterSplitGridConfig();
+            } else {
+                let datagrid = getGridInstance(this.splitLetterContainer);
+                datagrid.clearSelection();
+            }
             this.letterValues = [];
             for (let i = 0; i < this.splitLetterData.length; i++) {
                 let line = this.splitLetterData[i];
@@ -1466,16 +1504,18 @@ class NonconformanceController extends ComponentController {
 
     updateDisabled(letter, selecting) {
         let idx = this.letterValues.indexOf(letter);
-        if (selecting) {
-            idx--;
+        if (idx > 1) {
+            if (selecting) {
+                idx--;
+            }
+            if (idx < 1) {
+                idx = 1;
+            }
+            if (idx > this.letterValues.length - 1) {
+                idx = this.letterValues.length - 1;
+            }
+            this.disabledValues = this.letterValues.slice(0, idx);
         }
-        if (idx < 1) {
-            idx = 1;
-        }
-        if (idx > this.letterValues.length - 1) {
-            idx = this.letterValues.length - 1;
-        }
-        this.disabledValues = this.letterValues.slice(0, idx);
     }
 
     ncTraceSplitClickOK() {
@@ -1577,34 +1617,38 @@ class NonconformanceController extends ComponentController {
         let selected = grid.getSelectedRowsData();
         $log.info("ncLetterSplitClickOK: ", selected);
 
-        angular.element("#splitLetterChoose").modal('hide');
-        // show NEW message
-        let warningMessage = this.vari[0].SPLIT_NC_REVERSED_TO_NEW;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        // params
-        let params = {};
-        params.ncsn = this.domain.selectedListRow.ncsn;
-        params.businessUnit = this.userData.businessUnit;
-        if (this.domain.selectedListRow.ncStatus === 'WD') {
-            params.splitFromDisposition = true;
-        } else {
-            params.splitFromDisposition = false;
-        }
-        params.splitList = selected;
-        let self = this;
-        this.splitNcLetter(params).then(data => {
-            $log.info("splitNcLetter result: ", data);
-            if (data.message) {
-                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.domain.setNcData(data.nonconformanceDTO);
-                self.setHeaderInfo(data.nonconformanceDTO.ncRecord, self.Scope);
-                self.clearSelectedLetterAndLine();
-                self.ncscope.$broadcast('NC_RECORD_CHANGED');
-                self.splitByChoices();
-                self.letterLists = null;
-            }
-            this.unlockNc(this.domain.ncData.ncsn, false);
+        this.validateSplitByLetter(selected).then(newNcQty => {
+            angular.element("#splitLetterChoose").modal('hide');
+            // show NEW message
+            let warningMessage = this.getVariMessage("SPLIT_NC_REVERSED_TO_NEW");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                let params = {};
+                params.ncsn = this.domain.selectedListRow.ncsn;
+                params.businessUnit = this.userData.businessUnit;
+                if (this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
+                    params.splitFromDisposition = true;
+                } else {
+                    params.splitFromDisposition = false;
+                }
+                params.splitList = selected;
+                params.newNcQuantity = newNcQty;
+                let self = this;
+                this.splitNcLetter(params).then(data => {
+                    $log.info("splitNcLetter result: ", data);
+                    if (data.message) {
+                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        self.domain.setNcData(data.nonconformanceDTO);
+                        self.setHeaderInfo(data.nonconformanceDTO.ncRecord, self.Scope);
+                        self.clearSelectedLetterAndLine();
+                        self.ncscope.$broadcast('NC_RECORD_CHANGED');
+                        self.navigateToIdentification(null, true);
+                        self.splitByChoices();
+                        self.letterLists = null;
+                    }
+                    this.unlockNc(this.domain.ncData.ncsn, false);
+                });
+            });
         });
     }
 
@@ -3546,11 +3590,14 @@ class NonconformanceController extends ComponentController {
             this.splitSelectCount = e.selectedRowsData.length;
             if (e.currentSelectedRowKeys && e.currentSelectedRowKeys.length > 0) {
                 self.updateDisabled(e.currentSelectedRowKeys[0].ncLetter, true);
-            } else {
+            } else if (!self.deselecting) {
                 self.updateDisabled(e.currentDeselectedRowKeys[0].ncLetter, false);
+            } else {
+                self.deselecting = false;
             }
             let disabledKeys = e.selectedRowKeys.filter(i => self.disabledValues.indexOf(i.ncLetter) > -1);
             if (disabledKeys.length > 0) {
+                self.deselecting = true;
                 e.component.deselectRows(disabledKeys);
             }
             e.component.repaint();
@@ -3570,6 +3617,11 @@ class NonconformanceController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
                 "caption":   lang.LETTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'disposition',
+                "caption":   lang.DISPOSITION_CODE
             },
             {
                 "alignment": 'center',
@@ -3819,7 +3871,7 @@ class NonconformanceController extends ComponentController {
             this.isWorkflowEnabled = false;
         }
         if (this.domain.ncData && this.domain.ncData.ncStatus) {
-            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.domain.ncData.ncStatus == "WD" && this.domain.userHasEditAccess)
+            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.domain.ncData.ncStatus == "WD" && this.domain.userHasEditAccess && this.domain.relatedNcTypeAllowsEdit)
                 || ( !pwadminExt ||  pwadminExt.allowModifyNcWorkflow === "F");
         } else {
             this.isWorkflowReadOnly = true;
@@ -4294,7 +4346,7 @@ class NonconformanceController extends ComponentController {
         console.log('NC Process Setup Changed');
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
         this.ncProcessReport = processReportSetup ? processReportSetup : {};
-        this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+        //this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
         this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
     }
 
@@ -4601,6 +4653,153 @@ class NonconformanceController extends ComponentController {
 
     isShopFloorNcViewOnly() {
         return this.domain.isShopFloorNc && lodash.get(this, 'userData.menuAccessMap.SFEfrmSfeProcess822.accessType', 'V') !== 'E';
+    }
+
+    ncWorkFlowHoldStatusPromptOkClicked() {
+        this.timeout(() => {
+            this.domain.findFormLoaded.ncWorkflow = false;
+        }, 0);
+    }
+
+    openPopup67() {
+        this.getNcPopup67Data();
+        angular.element("#popUp67Modal").modal("show");
+    }
+
+    updateDecimalPlace(popupObjectField) {
+        if (this.popup67Obj[popupObjectField]) {
+            this.popup67Obj[popupObjectField] = this.popup67Obj[popupObjectField].toFixed(1).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj[popupObjectField] = Number(this.popup67Obj[popupObjectField]);
+        }
+    }
+
+    updateDecimalPlace2(popupObjectField) {
+        if (this.popup67Obj[popupObjectField]) {
+            this.popup67Obj[popupObjectField] = this.popup67Obj[popupObjectField].toFixed(2).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj[popupObjectField] = Number(this.popup67Obj[popupObjectField]);
+        }
+    }
+
+    costOfUnitChanged() {
+        if (this.popup67Obj.scrapRejectUnitCost) {
+            this.popup67Obj.scrapRejectUnitCost = this.popup67Obj.scrapRejectUnitCost.toFixed(2).replace(/(\.0+|0+)$/, '');
+            this.popup67Obj.scrapRejectUnitCost = Number(this.popup67Obj.scrapRejectUnitCost);
+        }
+        if (this.popup67Obj.scrapRejectUnitCost && this.popup67Obj.scrapRejectTotalUnits) {
+            this.popup67Obj.scrapRejectTotalCost = this.popup67Obj.scrapRejectUnitCost * this.popup67Obj.scrapRejectTotalUnits;
+            if (this.popup67Obj.scrapRejectTotalCost) {
+                this.popup67Obj.scrapRejectTotalCost = Number(this.popup67Obj.scrapRejectTotalCost);
+            }
+        } else if (this.popup67Obj.scrapRejectTotalCost) {
+            this.popup67Obj.scrapRejectTotalCost = null;
+        }
+    }
+
+    getNcPopup67Data() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "ncsn":         this.ncRecord.ncsn,
+            "ncLetter":     this.ncLineItem.ncLetter,
+            "lineNumber":   this.ncLineItem.lineNumber
+        };
+        this.dataService.getNcPopup67Data(params)
+            .then(data => {
+                $log.info('NcPopup67Data: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gDllFormsRec = data.data.gDllFormsRec;
+                    this.popup67Obj = data.data.ncCostPopup;
+                }
+            });
+    }
+
+    updateNcCostPopupData() {
+        if (this.ncLineItem.popupComplete == 'F') {
+            this.ncLineItem.popupComplete = 'T';
+            this.dataModified();
+        }
+        let params = { ...this.popup67Obj };
+        this.dataService.updateNcCostPopupData(params)
+            .then(data => {
+                $log.info('popUp75PnList: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+    }
+
+    prepareSplitLetterList() {
+        let response = [];
+        if (this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
+            response = this.domain.getNcData().nclinesD.map(line => {
+                let ncline = this.domain.getNcData().nclines.find(letter => letter.ncLetter == line.ncLetter);
+                return {
+                    "lineQty":        line.lineQty,
+                    "ncLetter":       line.letterAndLine,
+                    "disposition":    line.disposition,
+                    "causeCode":      line.causeCode,
+                    "defectCode":     ncline.defectCode,
+                    "defectLocation": ncline.defectLocation,
+                    "onlyLetter":     ncline.ncLetter
+                };
+            });
+        } else {
+            response = this.domain.getNcData().nclines.map(letter => {
+                return {
+                    "lineQty":        letter.lineQty,
+                    "ncLetter":       letter.ncLetter + "1",
+                    "disposition":    "",
+                    "causeCode":      letter.causeCode,
+                    "defectCode":     letter.defectCode,
+                    "defectLocation": letter.defectLocation,
+                    "onlyLetter":     letter.ncLetter
+                };
+            });
+        }
+        return response;
+    }
+
+    validateSplitByLetter(selectedLetters) {
+        var deferred = this.$q.defer();
+        let splitQty = selectedLetters.map(o=>o.lineQty).reduce((a, b)=>a + b);
+        let origNcQty = this.domain.ncData.ncRecord.ncQtyNc;
+        let newNcQty = origNcQty - splitQty;
+        let failed = newNcQty < 1;
+
+        if (!failed) {
+            for (let i in this.domain.getNcData().nclines) {
+                let letter = this.domain.getNcData().nclines[i];
+                let index = selectedLetters.findIndex(l => l.onlyLetter == letter.ncLetter);
+                if ( (index == -1 && letter.lineQty > newNcQty && letter.lineQty != origNcQty)
+                    || (index > -1 && letter.lineQty - splitQty > newNcQty)) {
+                    failed = true;
+                    break;
+                }
+            }
+        }
+
+        if (!failed && this.domain.getNcData().nclinesD && this.domain.getNcData().nclinesD.length > 0) {
+            for (let i in this.domain.getNcData().nclinesD) {
+                let line = this.domain.getNcData().nclinesD[i];
+                let index = selectedLetters.findIndex(l => l.ncLetter == line.letterAndLine);
+                if (index == -1 && line.lineQty > newNcQty && line.lineQty != origNcQty) {
+                    failed = true;
+                    break;
+                }
+            }
+        }
+
+        if (failed) {
+            let message = this.getVariMessage("CANNOT_SPLIT_NC_LETTER_WILL_LEAVE_PARTIAL_QTY");
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            deferred.reject();
+        } else {
+            deferred.resolve(newNcQty);
+        }
+        return deferred.promise;
     }
 }
 

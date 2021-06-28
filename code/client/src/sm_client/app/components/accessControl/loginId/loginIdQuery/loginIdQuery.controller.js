@@ -1,4 +1,4 @@
-// LINT_TAG 51858F9335BFC203B3F9BF9B9AE33655C89D4AA0C019BC720DA9D657E33169D1
+// LINT_TAG B6D309CA4C90D62CD759E607D37CECB4E1196D9E858D6C66E0D4C38BFE4A75CB
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -11,8 +11,8 @@ import { openProjectFindForm } from './../../../common/projectFindForm/projectFi
 import { openCustomerFindForm } from './../../../common/customerFindForm/customerFindForm.controller';
 
 class LoginIdQueryController extends LoginIdController {
-    constructor(loginIdQueryService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('loginIdQuery', dataService, loginIdDomain, loginIdQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(loginIdService, loginIdQueryService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginIdQuery', dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -40,7 +40,7 @@ class LoginIdQueryController extends LoginIdController {
     }
 
     initializeVariables() {
-        this.domain.clear();
+        this.domain.clearNonSetupAttributes();
         this.domain.loginIdQuery = {
             "activeRecords":       true,
             "accesToBusinessUnit": this.userData.businessUnit
@@ -51,7 +51,7 @@ class LoginIdQueryController extends LoginIdController {
         this.initializeVariables();
     }
 
-    performQuery() {
+    handleQuery() {
         let lastLoggedInDateTo = angular.copy(this.domain.loginIdQuery.lastLoggedInDateTo);
         let lastLoggedInDateFrom = angular.copy(this.domain.loginIdQuery.lastLoggedInDateFrom);
 
@@ -87,26 +87,9 @@ class LoginIdQueryController extends LoginIdController {
             "rStatus":                  this.domain.loginIdQuery.activeRecords == true ? "A" : (this.domain.loginIdQuery.activeRecords == false ? "I" : this.domain.loginIdQuery.activeRecords)
         };
 
-        let self = this;
-        this.loginIdQueryService.getLoginIdQueryResult(params).then(data => {
-            if (data.message) {
-                let warningMessage = data.message;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.loginIdList) {
-                    self.domain.loginIdGridData = data.loginIdList;
-                } else {
-                    self.domain.loginIdGridData = [];
-                }
-
-                self.domain.showingInactiveRecords = !self.domain.loginIdQuery.activeRecords;
-                self.domain.currentSelectedLoginIdRecord = {};
-                self.domain.currentSelectedLoginIdDetail = {};
-                self.clearPreserveRecords.call(self);
-                self.domain.currentRecordIndex = 0;
-                self.$state.go("app.accesscontrol.loginid.loginidlist");
-            }
-        });
+        this.domain.savedQuery = angular.copy(params);
+        this.domain.gridRefreshClicked = false;
+        this.performQuery(params);
     }
 
     dateChanged(dateField) {

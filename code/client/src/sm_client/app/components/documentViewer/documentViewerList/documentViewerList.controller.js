@@ -1,4 +1,4 @@
-// LINT_TAG 2FE920B1DAF90BBB7BF8EC5F42132027C4733E2FE7B67D9477A64DC52EBEBCBE
+// LINT_TAG 30C527B1E2F365986920DC0169E069DDDA0D1F8FFDC799E9C580946F56311714
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class DocumentViewerListController extends DocumentViewerController {
     constructor(documentViewerListService, dataService, $state, documentviewerdomain, $stateParams, $q, $scope, $location, $timeout, restService, $http) {
@@ -193,19 +194,9 @@ class DocumentViewerListController extends DocumentViewerController {
                 "pageHeader":   rptHeader,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.dmPrintReportHeader(params)
-                .then(result => {
-                    var contentDispositionHeader = result.headers('Content-Disposition');
-                    var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                    var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                    let dllink = document.createElement('a');
-                    dllink.href = window.URL.createObjectURL(file);
-                    dllink.setAttribute("download", fileName);
-                    document.body.appendChild(dllink);
-                    dllink.click();
-                    document.body.removeChild(dllink);
-                    this.downloadFile(data);
-                });
+            downloadFileFromServer('PUT', 'dm/printReportHeader', params).then(() => {
+                this.downloadFile(data);
+            });
         }
     }
 
@@ -255,9 +246,9 @@ class DocumentViewerListController extends DocumentViewerController {
     // }
 
     downloadFile(data) {
-        let self = this;
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'downloadDMDocument';
+        // let self = this;
+        // this.API_BASE_URL = this.dataService.API_BASE_URL;
+        // var url = this.API_BASE_URL + 'downloadDMDocument';
         let downloadFileParams = {};
         downloadFileParams.dmsn = data.dmsn;
         downloadFileParams.docRev = data.docRev;
@@ -265,49 +256,50 @@ class DocumentViewerListController extends DocumentViewerController {
         downloadFileParams.businessUnit = data.businessUnit;
         downloadFileParams.useDmDocument = true;
         downloadFileParams._csrf = this.xsrf;
-        this.dataService.updateRequests(false); //Show load panel
-        return this.$http({
-            "method":  'POST',
-            "url":     url,
-            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
-            "headers": {
-                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-                'Accept':       'text/html, */*'
-            },
-            "responseType": 'arraybuffer'
-        }).then(function (resp, status) {
-            self.dataService.updateReponses(false); //Hide load panel
-            let respData = resp.data;
-            console.log('success');
-            let headers = new Headers();
+        return downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams);
+        // this.dataService.updateRequests(false); //Show load panel
+        // return this.$http({
+        //     "method":  'POST',
+        //     "url":     url,
+        //     "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+        //     "headers": {
+        //         'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        //         'Accept':       'text/html, */*'
+        //     },
+        //     "responseType": 'arraybuffer'
+        // }).then(function (resp, status) {
+        //     self.dataService.updateReponses(false); //Hide load panel
+        //     let respData = resp.data;
+        //     console.log('success');
+        //     let headers = new Headers();
 
-            var filename = headers['x-filename'];
-            var contentType = headers['content-type'];
+        //     var filename = headers['x-filename'];
+        //     var contentType = headers['content-type'];
 
-            var linkElement = document.createElement('a');
-            try {
-                var blob = new Blob([ respData ], { "type": contentType });
-                var downloadUrl = window.URL.createObjectURL(blob);
+        //     var linkElement = document.createElement('a');
+        //     try {
+        //         var blob = new Blob([ respData ], { "type": contentType });
+        //         var downloadUrl = window.URL.createObjectURL(blob);
 
-                linkElement.setAttribute('href', downloadUrl);
-                linkElement.setAttribute("download", data.fileName);
+        //         linkElement.setAttribute('href', downloadUrl);
+        //         linkElement.setAttribute("download", data.fileName);
 
-                var clickEvent = new MouseEvent("click", {
-                    "view":       window,
-                    "bubbles":    true,
-                    "cancelable": false
-                });
-                linkElement.dispatchEvent(clickEvent);
-            } catch (ex) {
-                console.log(ex);
-            }
-            return true;
-        },
-        function (response) {
-            self.dataService.updateReponses(false);
-            console.log('error');
-            return false;
-        });
+        //         var clickEvent = new MouseEvent("click", {
+        //             "view":       window,
+        //             "bubbles":    true,
+        //             "cancelable": false
+        //         });
+        //         linkElement.dispatchEvent(clickEvent);
+        //     } catch (ex) {
+        //         console.log(ex);
+        //     }
+        //     return true;
+        // },
+        // function (response) {
+        //     self.dataService.updateReponses(false);
+        //     console.log('error');
+        //     return false;
+        // });
     }
 
     modalContinue() {
@@ -330,7 +322,7 @@ class DocumentViewerListController extends DocumentViewerController {
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
                     let nodeView = new NodeViewController();
-                    nodeView.nodeViewConfig(this.dmNodeView, this.state);
+                    nodeView.nodeViewConfig(this.dmNodeView, this.state, true, this);
 
                     angular.element('#viewDocumentFamily').modal('show');
                 }

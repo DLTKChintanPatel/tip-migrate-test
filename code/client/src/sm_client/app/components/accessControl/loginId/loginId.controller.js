@@ -1,8 +1,9 @@
-// LINT_TAG FED3B4239ECC848453D0681CD1532A13CBC4567BEF04DC6248F13267B10F16AB
+// LINT_TAG 7F207CDB036F6992B928775789E487D7BF70EF0F6711A0F65AFA256BE2CE3401
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
 import { openPersonnelIdFindForm } from '../../common/personnelIdFindForm/personnelIdFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class LoginIdController extends ComponentController {
     constructor ( name, dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -17,8 +18,9 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
+        this.domain.allAttachmentBarSettings = [];
         this.domain.cantAddNewLoginId = !(this.userCanEditPage('ACfrmLoginIdSetup318') && this.userCanEditPage('ACtsFormView319') && this.userCanEditPage('ACtsAccessControlPrivileges319') && this.userCanEditPage('ACtsSecurityGroups319'));
-
+        this.hasSavedAttachmentBars = false;
         let self = this;
 
         if ( !this.vari ) {
@@ -269,7 +271,9 @@ class LoginIdController extends ComponentController {
             "mdAccessValue":         false,
             "tcmAccessValue":        false,
             "apqAccessValue":        false,
+            "fmeAccessValue":        false,
             "dmViewerOnlyValue":     false,
+            "rskAccessValue":        false
         };
     }
 
@@ -299,11 +303,15 @@ class LoginIdController extends ComponentController {
     proceedSavingData() {
         if ((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified || this.domain.associationDataModified)) {
             this.validateAssociationData().done(() => {
-                this.saveLoginIdData();
+                saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    this.saveLoginIdData();
+                });
             });
         }
         if (!this.domain.isCreatingNew) {
-            this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
+            });
         }
     }
 
@@ -369,6 +377,8 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.mdAccess = this.domain.currentBusinessUnitDetail.mdAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.tcmAccess = this.domain.currentBusinessUnitDetail.tcmAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.apqAccess = this.domain.currentBusinessUnitDetail.apqAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.rskAccess = this.domain.currentBusinessUnitDetail.rskAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.fmeAccess = this.domain.currentBusinessUnitDetail.fmeAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
         }
@@ -465,7 +475,7 @@ class LoginIdController extends ComponentController {
                         self.insertNewLoginIdIntoList(self);
                     }
                     if (self.domain.isCreatingNew) {
-                        if(!self.userData.samlUser || self.userData.samlUser != true) {
+                        if (!self.userData.samlUser || self.userData.samlUser != true) {
                             self.modifyPasswordOpen();
                         }
                         self.domain.isCreatingNew = false;
@@ -681,18 +691,20 @@ class LoginIdController extends ComponentController {
     }
 
     cancelData() {
-        if (this.domain.isCreatingNew) {
-            this.domain.securityGroupGridData = [];
-        }
-        this.resetEditStatus();
-        this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
-        this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
-        this.domain.loginIdAssociationGridData = angular.copy( this.domain.preserveLoginIdAssociationGridData );
-        this.domain.addedAssociationList = [];
-        this.domain.deletedAssociationList = [];
-        this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
-        this.triggerDisablePersonnelId();
-        this.Scope.$broadcast('CANCEL_EDIT_MODE');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.isCreatingNew) {
+                this.domain.securityGroupGridData = [];
+            }
+            this.resetEditStatus();
+            this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
+            this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
+            this.domain.loginIdAssociationGridData = angular.copy( this.domain.preserveLoginIdAssociationGridData );
+            this.domain.addedAssociationList = [];
+            this.domain.deletedAssociationList = [];
+            this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
+            this.triggerDisablePersonnelId();
+            this.Scope.$broadcast('CANCEL_EDIT_MODE');
+        });
     }
 
     setRecord(record) {
@@ -768,6 +780,8 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.tcmAccessValue = self.domain.currentBusinessUnitDetail.tcmAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.apqAccessValue = self.domain.currentBusinessUnitDetail.apqAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.rskAccessValue = self.domain.currentBusinessUnitDetail.rskAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.fmeAccessValue = self.domain.currentBusinessUnitDetail.fmeAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.dmViewerOnlyValue = self.domain.currentBusinessUnitDetail.dmViewerOnly == 'T' ? true : false;
         }
     }
@@ -921,6 +935,16 @@ class LoginIdController extends ComponentController {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element('#loginIdModal').modal( 'show' );
+                } else if (this.$state.current.name == 'app.accesscontrol.loginid.loginiddetails') {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(super.getGoingToState());
+                        });
+                    } else {
+                        // this.hasSavedAttachmentBars = false;
+                    }
                 }
                 doLogout = false;
                 break; }
@@ -984,6 +1008,33 @@ class LoginIdController extends ComponentController {
                 }
             });
         }
+    }
+
+    performQuery(params) {
+        let self = this;
+        this.loginIdService.getLoginIdQueryResult(params).then(data => {
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.loginIdList) {
+                    self.domain.loginIdGridData = data.loginIdList;
+                } else {
+                    self.domain.loginIdGridData = [];
+                }
+
+                self.domain.showingInactiveRecords = !self.domain.loginIdQuery.activeRecords;
+                self.domain.currentSelectedLoginIdRecord = {};
+                self.domain.currentSelectedLoginIdDetail = {};
+                self.clearPreserveRecords.call(self);
+                self.domain.currentRecordIndex = 0;
+                if (self.domain.gridRefreshClicked) {
+                    self.$state.go('app.accesscontrol.loginid.loginidlist', {}, { "reload": 'app.accesscontrol.loginid.loginidlist' });
+                } else {
+                    self.$state.go("app.accesscontrol.loginid.loginidlist");
+                }
+            }
+        });
     }
 }
 

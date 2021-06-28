@@ -1,4 +1,4 @@
-// LINT_TAG ACB4F7DDC4FA6997ACAF026266E8AF249411F5D4368FB2CF6A57EB12CAF11278
+// LINT_TAG F51A4ACDDF504CA943BE4D8E8C84DC1A22A37A10262C4DE3A6BFFB21BB4F3D5F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -175,6 +175,7 @@ class NcApprovalsController extends NonconformanceController {
 
         this.setupAttachBars( this.commentsAttachSettings );
         this.setupAttachBars( this.updatecommentsAttachSettings );
+        this.domain.allAttachmentBars = [ this.updatecommentsAttachSettings ];
     }
 
     allowAccess() {
@@ -338,25 +339,27 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     saveComments () {
-        let coRecordParams = angular.copy( this.ncRecord );
-        coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDateDetailed( coRecordParams.ncDateCreat ) : null;
-        // coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
-        let descriptionMemoReqDto = {
-            "ncsn":                this.ncRecord.ncsn,
-            "approvalDescription": this.ncData.descriptionText,
-            "approvalMtsn":        this.ncRecord.approvalMtsn,
-            "businessUnit":        this.userData.businessUnit,
-            "ncRecord":            coRecordParams
-        };
-        this.ncApprovalsService.updateApprovalComment( descriptionMemoReqDto )
-            .then( data => {
-                this.ncRecord = data.ncRecord;
-                this.domain.ncData.ncRecord = this.ncRecord;
-                super.unlockNc(this.ncRecord.ncsn);
-                this.previousComments = this.ncData.descriptionText;
-                this.previousMemoAttachemnt = this.ncRecord.attachGrpAppr;
-                angular.element( '#approvalCommentsModel' ).modal( 'hide' );
-            } );
+        saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
+            let coRecordParams = angular.copy( this.ncRecord );
+            coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDateDetailed( coRecordParams.ncDateCreat ) : null;
+            // coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
+            let descriptionMemoReqDto = {
+                "ncsn":                this.ncRecord.ncsn,
+                "approvalDescription": this.ncData.descriptionText,
+                "approvalMtsn":        this.ncRecord.approvalMtsn,
+                "businessUnit":        this.userData.businessUnit,
+                "ncRecord":            coRecordParams
+            };
+            this.ncApprovalsService.updateApprovalComment( descriptionMemoReqDto )
+                .then( data => {
+                    this.ncRecord = data.ncRecord;
+                    this.domain.ncData.ncRecord = this.ncRecord;
+                    super.unlockNc(this.ncRecord.ncsn);
+                    this.previousComments = this.ncData.descriptionText;
+                    this.previousMemoAttachemnt = this.ncRecord.attachGrpAppr;
+                    angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                } );
+        });
     }
     addRequirement () {
         super.lockNc(this.ncRecord.ncsn);
@@ -785,24 +788,29 @@ class NcApprovalsController extends NonconformanceController {
                                 //alert('Admin as approver');
                                 this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
                                 angular.element( '#markAsApproval' ).modal( 'show' );
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
-                                window.localStorage.setItem('ncType', this.ncType.typeCode);
-                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                                window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
-                                window.localStorage.setItem('approvalStatus', 'ACC');
-                                window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk);
-                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
-                                window.localStorage.setItem('revision', this.selectedRowData.revision);
-                                window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
-                                window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
-                                window.localStorage.setItem('userChanged', true);
-                                window.localStorage.setItem('moduleName', 'NC');
-                                window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                                if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T' ) {
+                                    window.localStorage.setItem('ncType', this.ncType.typeCode);
+                                    window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                    window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                    window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
+                                    window.localStorage.setItem('approvalStatus', 'ACC');
+                                    window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk);
+                                    window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                                    window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                    window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
+                                    window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
+                                    window.localStorage.setItem('userChanged', true);
+                                    window.localStorage.setItem('moduleName', 'NC');
+                                    window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
+                                    window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
 
-                                window.open("../saml/login", '_blank');
-                                $('#newuserDetectMessage').modal('show');
+                                    window.open("../saml/login", '_blank');
+                                    $('#newuserDetectMessage').modal('show');
+                                } else {
+                                    this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                                    angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                                }
                             } else {
                                 //alert('Tip Authentication Approval');
                                 angular.element( '#changeApprovalModel' ).modal( 'show' );
@@ -996,23 +1004,28 @@ class NcApprovalsController extends NonconformanceController {
                             if ( data.isValid == true ) {
                                 this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
                                 angular.element( '#markAsReject' ).modal( 'show' );
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
-                                window.localStorage.setItem('ncType', this.ncType.typeCode);
-                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                                window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
-                                window.localStorage.setItem('approvalStatus', 'REJ');
-                                window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk);
-                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
-                                window.localStorage.setItem('revision', this.selectedRowData.revision);
-                                window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
-                                window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
-                                window.localStorage.setItem('userChanged', true);
-                                window.localStorage.setItem('moduleName', 'NC');
-                                window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
-                                window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
-                                window.open("../saml/login", '_blank');
-                                $('#newuserDetectMessage').modal('show');
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                                if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T' ) {
+                                    window.localStorage.setItem('ncType', this.ncType.typeCode);
+                                    window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                    window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                    window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
+                                    window.localStorage.setItem('approvalStatus', 'REJ');
+                                    window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk);
+                                    window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                                    window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                    window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
+                                    window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
+                                    window.localStorage.setItem('userChanged', true);
+                                    window.localStorage.setItem('moduleName', 'NC');
+                                    window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
+                                    window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
+                                    window.open("../saml/login", '_blank');
+                                    $('#newuserDetectMessage').modal('show');
+                                } else {
+                                    this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                                    angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                                }
                             } else {
                                 angular.element( '#changeRejectModel' ).modal( 'show' );
                             }
@@ -1279,8 +1292,10 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     clearComments() {
-        this.ncData.descriptionText = this.previousComments;
-        this.ncRecord.attachGrpAppr = this.previousMemoAttachemnt;
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.ncData.descriptionText = this.previousComments;
+            this.ncRecord.attachGrpAppr = this.previousMemoAttachemnt;
+        });
     }
 }
 export default NcApprovalsController;

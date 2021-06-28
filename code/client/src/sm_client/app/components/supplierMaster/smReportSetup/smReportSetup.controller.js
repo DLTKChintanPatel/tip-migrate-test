@@ -1,4 +1,4 @@
-// LINT_TAG 2B7B2D2CDD3125F21368C7FCC5B302FD148070D350EEA83447509E96F1AB6067
+// LINT_TAG 724777A0FE27C0D380B57A13884777DEC026FA82F907B4D494CA3E656576B03F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,6 +6,7 @@ import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmReportSetupController extends SupplierMasterController {
     constructor(smReportSetupService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, suppliercategorydomain) {
@@ -15,6 +16,7 @@ class SmReportSetupController extends SupplierMasterController {
         this.stateName = $state.current.name;
         this.location = $location;
         this.smReportSetupService = smReportSetupService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
@@ -528,6 +530,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
+                "maxlength":         10,
                 "dataSourceName":    "smRecord",
                 "bindValue":         "dlvrPrfmTrgt",
                 "ngChangeEventName": "dataModified",
@@ -541,6 +544,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
+                "maxlength":         10,
                 "dataSourceName":    "smRecord",
                 "bindValue":         "qltyPrfmTrgt",
                 "ngChangeEventName": "dataModified",
@@ -638,6 +642,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
+                "maxlength":         10,
                 "dataSourceName":    "smRecord",
                 "bindValue":         "alertRatingPercnt",
                 "ngChangeEventName": "dataModified",
@@ -907,8 +912,20 @@ class SmReportSetupController extends SupplierMasterController {
                     this.loadCustomElementsData(this.smRecord);
                 }
                 this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.targetView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.printView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.destinationView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.ratingAlertView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     getSrSetupAndSaveConfiguration(categoryInfo) {
@@ -1071,6 +1088,54 @@ class SmReportSetupController extends SupplierMasterController {
         } else {
             angular.element("#warningMess").modal('hide');
         }
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (this.domain.dataEdited) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.dataEdited = false;
+                                            this.domain.isCreating = false;
+                                            // this.cancelClick();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
     // onNotificationRatingChange(bindValue, id) {

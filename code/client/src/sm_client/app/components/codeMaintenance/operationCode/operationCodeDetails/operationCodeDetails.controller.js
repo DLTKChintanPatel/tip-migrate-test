@@ -1,4 +1,4 @@
-// LINT_TAG 3FFDC9173A364891DF45F4799EF7594BD3B22D7496308C390EF2D1CFEF00AFC7
+// LINT_TAG A9A55D13038387017C1693F933464823E30E362647594CA872C7AFA453786381
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -126,7 +126,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                         }
                     }
                     this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E';
-                    this.screenIsViewOnly = this.screenIsViewOnly || !this.mdManufacturingPlanDomain.ifMfgPlanLatest();
+                    this.screenIsViewOnly = this.screenIsViewOnly || !this.mdManufacturingPlanDomain.ifMfgPlanLatest() || this.viewOnlyCheckForMfgPlan();
                 }
             } else if (this.domain.currentSelectedOperationRecord.planNumber) {
                 this.screenIsViewOnly = true;
@@ -520,6 +520,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                 this.operationRecord.opControlInspection = "T";
             }
             this.operationRecord.allowGroupOpCompletion = "F";
+            this.operationRecord.opControlManufacturing = "F";
         } else {
             this.operationRecord.opControlManufacturing = "T";
             this.operationRecord.opControlInspection = "F";
@@ -539,6 +540,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     cancelChanges () {
         this.operationRecord = angular.copy(this.originalOperationRecord);
         this.domain.currentSelectedOperationRecord = this.operationRecord;
+        this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex] = this.operationRecord;
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
         this.domain.deleteDisable = false;

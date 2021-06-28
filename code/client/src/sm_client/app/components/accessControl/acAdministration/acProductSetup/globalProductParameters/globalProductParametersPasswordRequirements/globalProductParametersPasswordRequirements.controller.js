@@ -54,13 +54,13 @@ class globalProductParametersPasswordRequirementsController extends globalProduc
             });
     }
 
-    hideSsoAuth() {
-        let val = true;
-        if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
-            val = false;
-        }
-        return val;
-    }
+    // hideSsoAuth() {
+    //     let val = true;
+    //     if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+    //         val = false;
+    //     }
+    //     return val;
+    // }
 }
 
 export default globalProductParametersPasswordRequirementsController;

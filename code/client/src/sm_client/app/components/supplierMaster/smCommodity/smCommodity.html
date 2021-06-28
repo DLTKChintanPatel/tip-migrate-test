@@ -8,7 +8,7 @@
                 <button class="btn btn-default" ng-disabled="vm.isSmCommodityViewOnly || vm.disableDeleteButton()" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmCommodityViewOnly">
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmCommodityViewOnly || vm.gridCancelDisable">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>

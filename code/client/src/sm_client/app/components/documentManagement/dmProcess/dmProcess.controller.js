@@ -1,4 +1,4 @@
-// LINT_TAG 4C5BB0767D81511B6337D8C27310162375C62588017D1B9948DEA57ECBBBEAC3
+// LINT_TAG 9EB6650B9F00EC4C2F2E2FC7E02E96A9573295FB76DDDE2F8C5F6BBE8A776B58
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -50,7 +50,7 @@ class dmProcessController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
         this.domain.setScreenViewOnly( this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
-        if ( !this.domain.getPwadmin() ) {
+        if (!this.domain.getPwadmin() || !this.$state.previousState.name.includes("app.documentmanagement.dmprocess")) {
             this.getPwadmin();
         } else {
             this.pwAdmin = this.domain.getPwadmin();
@@ -207,6 +207,13 @@ class dmProcessController extends ComponentController {
                 this.domain.saveDataDisable = true;
                 this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == 'OBS' ? true : false;
                 this.documentObsoletedClickRestore();
+                if (this.domain.getPwadmin().alwObsoleteDocPrint != "T") {
+                    this.firstRecord();
+                    let data = {
+                        "params": this.domain.lastQuery
+                    };
+                    this.$state.go('app.documentmanagement.dmprocess.dmlist', { "data": data });
+                }
             }
             this.isObsoleteFlag = false;
             this.unlockDm();

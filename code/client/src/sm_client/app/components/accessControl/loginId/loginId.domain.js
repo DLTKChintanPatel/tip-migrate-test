@@ -1,4 +1,4 @@
-// LINT_TAG A9E745119642414A51D977A7BDEE7353276480F4D32534730F02E4F6D347724C
+// LINT_TAG 7CAF23B2739B9352B1C41C4F09A9CA24BC1E224B0CC1FD1D3142EC5334CAFEBC
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,12 @@ class LoginIdDomain {
     clear () {
         AP.set( this, {} );
         this.acPwAdmin = null;
+        this.savedQuery = null;
+        this.gridRefreshClicked = false;
+        this.clearNonSetupAttributes();
+    }
+
+    clearNonSetupAttributes() {
         this.loginIdGridData = [];
         this.currentLoginIdGridResults = [];
         this.loginIdCountryCodeGridData = [];
@@ -41,6 +47,7 @@ class LoginIdDomain {
         this.deletedAssociationList = [];
         this.associationDataModified = false;
         this.personnelIdLocked = true;
+        this.allAttachmentBarSettings = [];
     }
 
     validateAssociationRowData() {

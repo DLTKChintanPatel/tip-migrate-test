@@ -1,4 +1,4 @@
-// LINT_TAG E338ECF95FEFFC61BA6502DF0A3DDF58C95BEF408123553199E9E0453A12CFA8
+// LINT_TAG 519FA41251C0EB2A43A942007EE945188F592B6BA75EFAEA1D051BB288571EB5
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -12,6 +12,8 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -38,14 +40,15 @@ class TetsInspectionCreateController extends TestInspectController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.initProperties();
         this.initMiscObjects();
-        this.initAttachSettingsObjects();
         this.loadData();
         this.testAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
+        this.hasCanceledAttachmentBars = false;
         if (this.testAccess.accessType === "V") {
             this.inspectionViewOnly = true;
         } else {
             this.inspectionViewOnly = false;
         }
+        this.initAttachSettingsObjects();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "testInspectCreate tip:logout" );
@@ -124,10 +127,15 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     initAttachSettingsObjects() {
-        let attachSettings = this.testInspectService.getAttachSettings();
+        let attachSettings = this.testInspectService.getAttachSettings(this.inspectionViewOnly);
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
+        this.domain.allAttachmentBarSettings = [
+            this.instructionAttachSettings,
+            this.resultAttachSettings,
+            this.standardRemarkAttachSettings
+        ];
     }
 
     resultToggle(selected) {
@@ -455,17 +463,19 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     pre2DoTestInspectComplete() {
-        if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
-            if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
-                this.warningMessage = this.validRtn.data.message;
-                this.warningMessOkEvent = this.doCreateNC;
-                angular.element('#warningMess').modal('show');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
+                if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
+                    this.warningMessage = this.validRtn.data.message;
+                    this.warningMessOkEvent = this.doCreateNC;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.doCreateNC();
+                }
             } else {
-                this.doCreateNC();
+                this.doTestInspectComplete();
             }
-        } else {
-            this.doTestInspectComplete();
-        }
+        });
     }
 
     doTestInspectComplete() {
@@ -643,11 +653,15 @@ class TetsInspectionCreateController extends TestInspectController {
                         this.dataObject.selectedSerials = data.data.gSerialSelectedList;
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
                         let reinspect = false;
-                        if (data.data.gSerialUnassigned && data.data.gSerialUnassigned.length > 0) {
-                            for (var i = 0; i < data.data.gSerialSelectedList.length; i++) {
-                                if (!data.data.gSerialUnassigned.includes(data.data.gSerialSelectedList[i])) {
-                                    reinspect = true;
-                                }
+                        if (!data.data.gSerialUnassigned) {
+                            data.data.gSerialUnassigned = [];
+                        }
+                        if (!this.dataObject.selectedSerials) {
+                            this.dataObject.selectedSerials = [];
+                        }
+                        for (let i = 0; i < data.data.gSerialSelectedList.length; i++) {
+                            if (!data.data.gSerialUnassigned.includes(data.data.gSerialSelectedList[i])) {
+                                reinspect = true;
                             }
                         }
                         if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
@@ -788,6 +802,10 @@ class TetsInspectionCreateController extends TestInspectController {
         this.clearPartial();
         this.dataObject.loginId = this.userData.loginId;//set to current user
         this.dataObject.password = "";
+        this.dataObject.operationCode = null;
+        this.dataObject.stepOrderSub = null;
+        this.dataObject.stepOrder = null;
+        this.clearComponents();
     }
 
     clearComponents() {
@@ -863,42 +881,42 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     printLabel() {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild(form);
-    }
-
-    constructDownloadForm() {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/sn/downloadCSV';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm(form);
-
-        document.body.appendChild(form);
-        this.warningMessage = this.vari[0].CSV_CREATED;
-        angular.element('#warningMess').modal('show');
-
-        return form;
-    }
-
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            downloadFileFromServer('POST', 'sn/downloadCSV', this.prepParamsForReport());
         });
     }
+
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.restService.getUrl();
+    //     var url = this.API_BASE_URL + '/sn/downloadCSV';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+
+    //     this.addFieldsToDownloadForm(form);
+
+    //     document.body.appendChild(form);
+    //     this.warningMessage = this.vari[0].CSV_CREATED;
+    //     angular.element('#warningMess').modal('show');
+
+    //     return form;
+    // }
+
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
+
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
+
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
+
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};
@@ -2324,6 +2342,43 @@ class TetsInspectionCreateController extends TestInspectController {
             openNcWorkflowHoldStatusPrompt(this, params, deferred);
         }, 0);
         return deferred.promise;
+    }
+
+    ncWorkFlowHoldStatusPromptOkClicked() {
+        this.timeout(() => {
+            this.findFormLoaded.ncWorkflowHoldStatusPrompt = false;
+        }, 0);
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (!this.hasCanceledAttachmentBars) {
+                    event.preventDefault();
+                    cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        this.hasCanceledAttachmentBars = true;
+                        this.$state.go(super.getGoingToState());
+                    });
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

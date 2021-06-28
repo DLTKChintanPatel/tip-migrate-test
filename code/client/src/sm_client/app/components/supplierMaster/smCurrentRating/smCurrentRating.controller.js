@@ -1,10 +1,11 @@
-// LINT_TAG A908BA0926FABF0F841ACD498787BC1E0CD2CD6C2B5DAAFFB2BA8556D01234CE
+// LINT_TAG ECF6E5966AA896FCC9FF698F78058C8A23377B238F11578C7E3490FCE7AE68B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmCurrentRatingController extends SupplierMasterController {
     constructor(smCurrentRatingService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $element, $timeout, messageDialogBoxService, suppliercategorydomain) {
@@ -494,6 +495,8 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "id":                "VNumberGoal",
                 "elementType":       "number",
                 "displayLabelID":    "NUMERIC",
+                "integerLen":        10,
+                "floatLen":          2,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
@@ -507,6 +510,8 @@ class SmCurrentRatingController extends SupplierMasterController {
                 "id":                "VPercentGoal",
                 "elementType":       "number",
                 "displayLabelID":    "PCT_IMPROVEMENT",
+                "integerLen":        10,
+                "floatLen":          2,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
@@ -597,8 +602,17 @@ class SmCurrentRatingController extends SupplierMasterController {
                     this.loadCustomElementsData(params1);
                 }
                 // this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.ratingSummary.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.ratingGoals.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     getSrSetupAndSaveConfiguration(categoryInfo) {
@@ -843,10 +857,12 @@ class SmCurrentRatingController extends SupplierMasterController {
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        this.domain.dataEdited = false;
-                                        this.domain.isCreating = false;
-                                        this.cancelClick();
-                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.dataEdited = false;
+                                            this.domain.isCreating = false;
+                                            this.cancelClick();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
                                     }
                                 }
                             });

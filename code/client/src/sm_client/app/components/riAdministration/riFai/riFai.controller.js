@@ -1,10 +1,11 @@
-// LINT_TAG 45F5164A537C82AB3FB1E45CC5326913C59F0ECA4A8954A57C5F012AB56DDACD
+// LINT_TAG FC82D7DAD076667D704B3D03F0F727395F50F9A8F428A89887E52C30C6654014
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class RiFaiController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -28,6 +29,8 @@ class RiFaiController extends ComponentController {
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         } );
+
+        this.domain.allAttachmentBarSettings = [];
 
         this.activate();
     }
@@ -188,13 +191,15 @@ class RiFaiController extends ComponentController {
 
     cancelFaiChanges () {
         $log.info( "cancelFaiChanges" );
-        if ( !this.domain.selectedRow ) {
-            this.domain.currentModified = false;
-            this.domain.isNewRecord = false;
-            this.$state.go( 'app.rifai.rifaiquery' );
-        } else {
-            this.scope.$broadcast( 'FAI_RECORD_CHANGED' );
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if ( !this.domain.selectedRow ) {
+                this.domain.currentModified = false;
+                this.domain.isNewRecord = false;
+                this.$state.go( 'app.rifai.rifaiquery' );
+            } else {
+                this.scope.$broadcast( 'FAI_RECORD_CHANGED' );
+            }
+        });
     }
 
     createFaiButton () {
@@ -224,49 +229,53 @@ class RiFaiController extends ComponentController {
 
     deleteRecord () {
         $log.info( "deleteRecord" );
-        var self = this;
-        self.domain.selectedRow.dateCompleted = self.dateToFrmtDate( self.domain.selectedRow.dateCompleted );
-        self.domain.selectedRow.dateModified = self.dateToFrmtDate( self.domain.selectedRow.dateModified );
-        self.domain.selectedRow.firstDate = self.dateToFrmtDate( self.domain.selectedRow.firstDate );
-        self.domain.selectedRow.reviewDate = self.dateToFrmtDate( self.domain.selectedRow.reviewDate );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            var self = this;
+            self.domain.selectedRow.dateCompleted = self.dateToFrmtDate( self.domain.selectedRow.dateCompleted );
+            self.domain.selectedRow.dateModified = self.dateToFrmtDate( self.domain.selectedRow.dateModified );
+            self.domain.selectedRow.firstDate = self.dateToFrmtDate( self.domain.selectedRow.firstDate );
+            self.domain.selectedRow.reviewDate = self.dateToFrmtDate( self.domain.selectedRow.reviewDate );
 
-        self.dataService.deleteRiFAI( self.domain.selectedRow ).then( result => {
-            $log.info( "deleteRecord", result );
-            if ( result.data.message ) {
-                if ( self.vari[0][result.data.message] ) {
-                    self.faiWarningMessage = self.vari[0][result.data.message];
-                } else {
-                    self.faiWarningMessage = result.data.message;
-                }
-                angular.element( '#warningFaiMess' ).modal( 'show' );
-            } else {
-                let fai = result.data;
-                if ( fai.riFirstArticlePk ) {
-                    //delete row from list, update idx if needed
-                    let idx = self.domain.riFaiListData.findIndex( function ( element ) {
-                        return element.riFirstArticlePk == fai.riFirstArticlePk;
-                    } );
-                    if ( idx > -1 ) {
-                        self.domain.riFaiListData.splice( idx, 1 );
-                        self.domain.riFaiListIdx = -1;
-                        self.domain.selectedRow = null;
-                        if ( self.domain.riFaiListData.length > 0 ) {
-                            self.$state.go( 'app.rifai.rifailist' );
-                        } else {
-                            self.$state.go( 'app.rifai.rifaiquery' );
-                        }
+            self.dataService.deleteRiFAI( self.domain.selectedRow ).then( result => {
+                $log.info( "deleteRecord", result );
+                if ( result.data.message ) {
+                    if ( self.vari[0][result.data.message] ) {
+                        self.faiWarningMessage = self.vari[0][result.data.message];
+                    } else {
+                        self.faiWarningMessage = result.data.message;
                     }
-                } else {
-                    // we failed to delete for some reason...
-                    self.faiWarningMessage = self.vari[0].DELETE_FAILED;
                     angular.element( '#warningFaiMess' ).modal( 'show' );
+                } else {
+                    let fai = result.data;
+                    if ( fai.riFirstArticlePk ) {
+                        //delete row from list, update idx if needed
+                        let idx = self.domain.riFaiListData.findIndex( function ( element ) {
+                            return element.riFirstArticlePk == fai.riFirstArticlePk;
+                        } );
+                        if ( idx > -1 ) {
+                            self.domain.riFaiListData.splice( idx, 1 );
+                            self.domain.riFaiListIdx = -1;
+                            self.domain.selectedRow = null;
+                            if ( self.domain.riFaiListData.length > 0 ) {
+                                self.$state.go( 'app.rifai.rifailist' );
+                            } else {
+                                self.$state.go( 'app.rifai.rifaiquery' );
+                            }
+                        }
+                    } else {
+                        // we failed to delete for some reason...
+                        self.faiWarningMessage = self.vari[0].DELETE_FAILED;
+                        angular.element( '#warningFaiMess' ).modal( 'show' );
+                    }
                 }
-            }
-        } );
+            } );
+        });
     }
 
     saveFaiChanges () {
-        this.scope.$broadcast( 'FAI_SAVE_RECORD' );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( 'FAI_SAVE_RECORD' );
+        });
     }
 
     downloadReport () {

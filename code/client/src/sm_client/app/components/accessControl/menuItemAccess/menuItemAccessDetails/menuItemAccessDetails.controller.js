@@ -1,4 +1,4 @@
-// LINT_TAG 3B13EE70A2A49D79FE0154060F0C9EC482E0CC70282E7706B41151B37A6CD213
+// LINT_TAG A03500166AEE4CFA2F0041A801994E0730CAFCF4CE04FA79D811A4A1FB3E8EEA
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -30,6 +30,8 @@ import { openShopFloorExecutionModule } from '../../../common/moduleSetup/shopFl
 import { openTemperatureControlledInventoryModule } from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule.controller';
 import { openMasterDataModule } from '../../../common/moduleSetup/masterDataModule/masterDataModule.controller';
 import { openAdvProductQualityModule } from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule.controller';
+import { openRiskManagementModule } from '../../../common/moduleSetup/riskManagementModule/riskManagementModule.controller';
+import { openFailureModeEffectsModule } from '../../../common/moduleSetup/failureModeEffectsModule/failureModeEffectsModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -87,6 +89,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         $scope.$on('SECURITY_GROUP_RECORD_CHANGED', function (event, arg) {
             //TODO - Selva check and define the array - accessTypeOptions
             self.initializeGrid();
+        });
+
+        $scope.$on('DOWNLOAD_REPORT_CLICKED', function (event, arg) {
+            self.downloadReportClicked();
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -568,9 +574,48 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "APQ":
                 openAdvProductQualityModule(this);
                 break;
+            case "RSK":
+                openRiskManagementModule(this);
+                break;
+            case "FME":
+                openFailureModeEffectsModule(this);
+                break;
             default:
                 break;
         }
+    }
+
+    downloadReportClicked() {
+        this.showSqlQueryOnReport = false;
+        angular.element('#MenuItemAccessReportModal').modal('show');
+    }
+
+    downloadMenuItemAccessReport () {
+        let menuItemAccessListForReport = angular.copy(this.menuItemAccessGridData);
+        menuItemAccessListForReport.forEach(row => {
+            row.menuType = this.menuTypeDefinition[row.menuType];
+        });
+        let params = {
+            "menuItemAccessList": menuItemAccessListForReport,
+            "showSqlQuery":       this.showSqlQueryOnReport,
+            "businessUnit":       this.userData.businessUnit,
+            "securityGroup":      this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "moduleType":         this.domain.currentSelectedModule,
+            "acGtsn":             this.domain.gtTool.menuGtAccessRecord.acGtsn ?
+                this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
+        };
+        this.dataService.downloadMenuItemAccessReport(params).then(result => {
+            let contentDispositionHeader = result.headers('Content-Disposition');
+            let fileName =  this.extractReportFileNameFromHeader(contentDispositionHeader);
+            let file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#MenuItemAccessReportModal').modal('hide');
+        });
     }
 }
 

@@ -9,13 +9,13 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input id="actionCodeDesc" type="text" class="form-control" maxlength="40" ng-model="vm.record.actionCodeDesc" ng-disabled='vm.domain.isScreenReadOnly'
+            <input id="actionCodeDesc" type="text" class="form-control" maxlength="40" ng-model="vm.record.actionCodeDesc" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.query.active'
             ng-change="vm.dataModified()" autocomplete="off"  name="none" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '6e8cf308d6d39e6633eec7bc4c063814ec2e85ebbc06e29c99bf711f8ccfcc6a:1')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <div dx-check-box="{value: true, text: vm.vari[0].REPLACEMENT_ACTION, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.isReplacementAction" ng-change="vm.dataModified()" class="dx-check-box-font-fix"  ng-focus="vm.helpModalListener(vm.vari[0].REPLACEMENT_ACTION, 'Replacement_Action')" ></div>
+            <div dx-check-box="{value: true, text: vm.vari[0].REPLACEMENT_ACTION, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.query.active'}}" ng-model="vm.record.isReplacementAction" ng-change="vm.dataModified()" class="dx-check-box-font-fix"  ng-focus="vm.helpModalListener(vm.vari[0].REPLACEMENT_ACTION, 'Replacement_Action')" ></div>
         </div>
     </div>
     <div class="row equal-margin">

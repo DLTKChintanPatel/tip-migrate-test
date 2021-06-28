@@ -1,0 +1,439 @@
+// LINT_TAG F8A0DC637FE448C20AB75EAF7BF1D9C36ED9D4AA38860BD2E684867E0271ECE2
+'use strict';
+import $log from 'hlog';
+import RiskManagementController from '../riskManagement.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+
+class RskClosureController extends RiskManagementController {
+    constructor (rskClosureService, dataService, $state, riskManagementDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, rskTypeDomain, riskManagementService, notificationService) {
+        super('rskClosure', dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        this.stateName = $state.current.name;
+        this.rskClosureService = rskClosureService;
+        this.isFromUIConfig = false;
+        this.defaultContacts = [];
+        let self = this;
+        if (this.stateName.includes('rsktypeuiconfig')) {
+            this.isFromUIConfig = true;
+            this.domain.clear();
+            this.rskRecord = {};
+            this.rskTypeDomain = rskTypeDomain;
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+        }
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "rskList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
+        $scope.$on(this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
+            this.subscribeForRecordLockNotification();
+            this.initializeRskClosureFields();
+        });
+
+        $scope.$on('RSK_TYPE_RECORD_CHANGED', (event, recordSaved) => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            if (recordSaved) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
+        });
+
+        $scope.$on('CANCEL_RSK_TYPE_CHANGES', () => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY, () => {
+            this.setScreenViewOnly();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.SAVE_RSK, () => {
+            this.saveData();
+        });
+
+        this.initializeRskClosureFields();
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("RSKClosureParentId", displayAdminPane);
+        this.domain.currentTab = this.name;
+    }
+
+    initializeUILayout() {
+        this.loadUILayout().then(()=> {
+            this.initAttachmentBars();
+            this.initUISortingOptions();
+            this.assingViewDataSources( this.adminDrawerView, this.generalView );
+            this.lookUpUIElementById = this.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+            if (this.isFromUIConfig) {
+                this.rskRecord = {};
+            } else {
+                this.loadCustomElementsData(this.rskRecord);
+                this.loadMemoTextOfClosureTab();
+                this.getAllAttachments();
+            }
+            if (this.isClosureViewOnly()) {
+                this.setScreenViewOnly();
+            }
+        });
+    }
+
+    isClosureViewOnly() {
+        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isRskStatusWCL();
+    }
+
+    isRskStatusWCL() {
+        return (this.domain.getRskRecord() && this.domain.getRskRecord().rskStatus == 'WCL');
+    }
+
+    getRskRecordForClosure() {
+        this.rskRecord = angular.copy(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
+    }
+
+    getCombinedArrayOfAllSection() {
+        return [ this.adminDrawerView, this.generalView ];
+    }
+
+    processUILayoutString(uiLayoutObj) {
+        let allSavedElements = this.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
+        let allDefaultElements = this.createAndLoadLookUpMap([ this.adminDrawerView, this.generalView ]);
+        let viewList = [ 'adminDrawerView', 'generalView' ];
+        viewList.forEach(item => {
+            this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
+        });
+    }
+
+    mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {
+        if (uiLayoutObj[viewName]) {
+            this[viewName] = super.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
+        }
+    }
+
+    getSortableOptionsProperties(viewName) {
+        return {
+            "connectWith": '#RSKClosureParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this[viewName].map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateRskType(this);
+                }
+                this.updating = false;
+            }
+        };
+    }
+
+    disableSortableOptions() {
+        this.sortableOptionsAdminDrawer = {
+            "disabled": true
+        };
+        this.sortableOptionsGeneralView = {
+            "disabled": true
+        };
+    }
+
+    initUISortingOptions () {
+        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
+        this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+            this.disableSortableOptions();
+        }
+    }
+
+    initAttachmentBars () {
+        let isViewOnly = this.isClosureViewOnly();
+        this.closureAttachSettings = {
+            "isViewOnly":          isViewOnly,
+            "moduleType":          "RSK",
+            "canInsertAttachment": !isViewOnly,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.closureAttachSettings );
+    }
+
+    assingViewDataSources ( adminDrawerView, generalView ) {
+        this.assignUILayoutDataSources( adminDrawerView );
+        this.assignUILayoutDataSources( generalView );
+    }
+
+    setScreenViewOnly () {
+        super.setScreenViewOnly( this.getCombinedArrayOfAllSection() );
+    }
+
+    loadUILayout() {
+        this.defaultUiFields();
+        if (!this.objectIsEmpty(this.domain.getRskType()) && this.domain.getRskType().typeRev) {
+            return this.loadCustomElements().then(() => {
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     this.domain.getRskType().type,
+                    "typeRev":      this.domain.getRskType().typeRev,
+                    "businessUnit": this.userData.businessUnit
+                };
+                return super.loadUILayout(params).then(result => {
+                    if (result && angular.isString(result.layoutObject)) {
+                        let uiLayoutObj = angular.fromJson(result.layoutObject);
+                        if (uiLayoutObj) {
+                            this.processUILayoutString(uiLayoutObj);
+                        }
+                    } else {
+                        if (result && result.message) {
+                            $log.warn("Error from server on uiLoad: ", result.message);
+                        }
+                    }
+                });
+            });
+        }
+        return Promise.resolve();
+    }
+
+    updateRskType(scope) {
+        let self = scope;
+        self.updateCustomElementsValidations(self);
+        self.removeFieldsFromAdminDrawerView();
+        self.rskTypeDomain.recordEdited = true;
+        self.rskTypeDomain.saveDataDisable = false;
+    }
+
+    saveConfiguration () {
+        this.updateRecordsToElementsRelation();
+
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let uiLayout = { "generalView": generalView, "adminDrawerView": adminDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout);
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.domain.getRskType().type,
+            "typeRev":      this.domain.getRskType().typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    initializeRskClosureFields() {
+        this.getRskRecordForClosure();
+        this.initializeUILayout();
+    }
+
+    loadMemoTextOfClosureTab() {
+        this.rskRecord.closureComment = null;
+        this.getMemoTextByMtsn(this.rskRecord.closureMtsn).then(data => {
+            this.rskRecord.closureComment = data.text;
+        });
+    }
+
+    getAllAttachments() {
+        this.closureAttachSettings.attachmentGrp = this.rskRecord.closureAttachmentGrp;
+    }
+
+    saveClosureAttachments ( attachmentGrp ) {
+        this.rskRecord.closureAttachmentGrp = attachmentGrp;
+        this.rskRecord.isClosureAttachmentRevised = 'T';
+        this.dataModified();
+    }
+
+    updateClosureComment () {
+        this.rskRecord.isClosureTextRevised = 'T';
+        this.dataModified();
+    }
+
+    saveData(userAcceptedAllWarnings) {
+        if (!this.validateRequiredCustomFields()) {
+            return;
+        }
+
+        let rskRecordParams = {
+            "rskRecord":               this.getReadOnlyRskRecordOnThisScreen(),
+            "isCreating":              this.domain.isRskCreating,
+            "isUpdating":              this.domain.isRskUpdating,
+            "isDeleting":              false,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
+            "businessUnit":            this.userData.businessUnit,
+            "conditions":              this.getListQueryConditions(),
+            "closureCommentText":      this.rskRecord.closureComment
+        };
+        this.formatDatesToString(rskRecordParams.rskRecord);
+
+        this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).then(data => {
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                if (data.validationFailed) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.showWarningMessage(message);
+                }
+            } else {
+                this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
+                this.subscribeForRecordLockNotification();
+                this.rskRecord = angular.copy(this.domain.getRskRecord());
+                this.saveCustomElementsData(this.domain.getRskRecord())
+                    .then( () => this.initializeRskClosureFields() );
+            }
+        });
+    }
+
+    getReadOnlyRskRecordOnThisScreen() {
+        return angular.copy(this.rskRecord);
+    }
+
+    validateRequiredCustomFields() {
+        let viewList = [ 'generalView' ];
+        return super.validateRequiredCustomFields(viewList);
+    }
+
+    handleValidationErrors(message) {
+        let errorAndWarningMessageObj = super.handleValidationErrors(message);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
+            }
+        });
+    }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
+
+    removeFieldsFromAdminDrawerView() {
+        let removeableFields = this.getRemoveableFieldsFromAdminDrawer();
+        let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id));
+        let index = this.adminDrawerView.indexOf(removeElement);
+        if (!this.isNullOrEmpty(removeElement) && index > -1) {
+            this.adminDrawerView.splice(index, 1);
+            this[removeableFields[removeElement.id]].push(removeElement);
+        }
+    }
+
+    getRemoveableFieldsFromAdminDrawer() {
+        return {
+            'rskDocumentCompleted': 'generalView'
+        };
+    }
+
+    defaultUiFields () {
+        this.adminDrawerView = [];
+        this.generalView = [
+            {
+                "id":                      "whoModified",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "rskRecord",
+                "bindValue":               "whoModified",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+            },
+            {
+                "id":                      "dateModified",
+                "elementType":             "datetime",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "rskRecord",
+                "bindValue":               "dateModified",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+            },
+            {
+                "id":                      "rskDocumentCompleted",
+                "elementType":             "checkbox",
+                "displayLabelID":          "RSK_DOCUMENT_COMPLETE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "rskRecord",
+                "bindValue":               "rskDocumentCompleted",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "RSKP_DOCUMENT_COMPLETE"
+            },
+            {
+                "id":                      "closureComment",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "CLOSURE_COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              this.isClosureViewOnly(),
+                "attachmentSettingsName":  "closureAttachSettings",
+                "attachmentSaveEventName": "saveClosureAttachments",
+                "dataSourceName":          "rskRecord",
+                "bindValue":               "closureComment",
+                "width":                   "col-md-12",
+                "ngChangeEventName":       "updateClosureComment",
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isClosureViewOnly(),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CLOSURE_COMMENTS"
+            }
+        ];
+        if (this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.generalView);
+        }
+    }
+}
+
+export default RskClosureController;

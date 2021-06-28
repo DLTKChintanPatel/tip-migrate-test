@@ -21,6 +21,11 @@ class workOrderTravellerController extends ComponentController {
         this.record.printOneReportForEachSerial = false;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        
+        this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
+        this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
+        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
+
         this.messageDialogBoxService = messageDialogBoxService;
         this.activate();
         this.scope = $scope;
@@ -159,6 +164,9 @@ class workOrderTravellerController extends ComponentController {
         params.workCenter = this.record.workCenter ? this.record.workCenter : "";
         params.serialNmber = this.record.serialNmber ? this.record.serialNmber : "";
         params.templateRouteCodeUsed = this.record.templateRouteCodeUsed ? this.record.templateRouteCodeUsed : "";
+        params.includeBatchData = this.includeBatchData;
+        params.includeInstructions = this.includeInstructions;
+        params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
         return params;
     }
 
@@ -166,6 +174,13 @@ class workOrderTravellerController extends ComponentController {
         return !(this.record.serialNmber || this.record.partNumber || this.record.partRevision
              || this.record.workOrder || this.record.workCenter || this.record.project || this.record.templateRouteCodeUsed);
     }
+
+    updateLocalStorage() {
+        window.localStorage.setItem('includeBatchData', this.includeBatchData);
+        window.localStorage.setItem('includeInstructions', this.includeInstructions);
+        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges);
+    }
+    
 }
 
 export default workOrderTravellerController;

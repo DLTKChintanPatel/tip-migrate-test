@@ -1,4 +1,4 @@
-// LINT_TAG 78241E8AFDB175F40AD9C6F07D99C46F0C5C068DB959A0388F39E2D53B11F631
+// LINT_TAG C5B567938559815EEF5E708BEE45DF7BCDB8F2DF7A9FFFDE6938B68875421486
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -31,6 +31,9 @@ class AuditListController extends AuditProcessController {
         this.firstLoad = true;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.loadPivotGrid = true;
+        this.pivotGridContainer = this.enums.AM_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.AM_LIST_PIVOT_GENERIC_NAME;
 
         let loadAmPWAdmin = self.setPwadmin(self);
         Promise.all([ loadAmPWAdmin ]).then(() => {
@@ -62,17 +65,13 @@ class AuditListController extends AuditProcessController {
             this.passedQuery = null;
         } else if (this.domain.getAuditList().length > 0) {
             this.auditListGridData = this.domain.getAuditList();
-            if (this.auditListGridData && this.auditListGridData.length > 0) {
-                this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData);
-            }
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.auditListGridData,
                 "paginate": false
             });
-            setTimeout(() => {
-                //add data segments in the grid columns
-                self.buildAdditionalGridColumns(self);
-            }, 0);
+            this.timeout(() => {
+                this.setPivotGridConfig();
+            }, 100);
         } else {
             this.refreshData();
         }
@@ -223,13 +222,13 @@ class AuditListController extends AuditProcessController {
             $log.info('onRowClick');
 
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-            self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
-            self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
-            this.setHeaderInfo(e.data, this.parentScope);
-            if (gridDoubleClick(e)) {
-                this.navigateBasedOnStatus(e.data, this.fromState);
-            }
+                self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+                self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+                this.setHeaderInfo(e.data, this.parentScope);
+                if (gridDoubleClick(e)) {
+                    this.navigateBasedOnStatus(e.data, this.fromState);
+                }
             }
         };
         /*this.gridConfig['onInitialized'] = (e) =>{
@@ -255,11 +254,18 @@ class AuditListController extends AuditProcessController {
             //     this.domain.setSelectedListRow(null);
             // }
 
+            if (this.mapSource) {
+                this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
+                this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
+            }
+
             var lastSelectedRow = this.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && lastSelectedRow == null) {
                 e.component.selectRowsByIndexes(0);
                 if (e.component.getSelectedRowsData(0)[0]) {
+                    self.domain.currentAuditRecordIndex = 0;
                     self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
                     self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
                     self.domain.setSelectedListRow(e.component.getSelectedRowsData(0)[0]);
@@ -267,14 +273,10 @@ class AuditListController extends AuditProcessController {
             } else if (lastSelectedRow) {
                 e.component.selectRowsByIndexes(e.component.getRowIndexByKey(lastSelectedRow));
                 self.setHeaderInfo(lastSelectedRow, this.parentScope);
+                self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(lastSelectedRow);
+                self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+                self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
             }
-
-            if (this.mapSource) {
-                this.mapSource.filter(filter ? filter : null);
-                this.mapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
-            }
-
             let self_ = this;
             if (self_.mapSource && (filter || sortOptions)) {
                 self_.mapSource.load()
@@ -305,7 +307,7 @@ class AuditListController extends AuditProcessController {
         /*this.gridConfig['onDisposing'] = (e) =>{
             self.domain.setAuditListState(e.component.state());
         }*/
-        this.gridConfig.stateStoring = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);
+        this.gridConfig.stateStoring = this.ourInitGridStateStoring(this.gridContainer, this.auditListGenericName);
         this.gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
             //Add refresh button
@@ -322,12 +324,36 @@ class AuditListController extends AuditProcessController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.auditListGridData);
+            //activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.auditListGridData);
+            this.findFormLoaded = {};
+            activatePivotGrid(e, this.vari[0], this.findFormLoaded, 'amListPivot');
         };
 
         // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
 
         // var dataGrid = getGridInstance(this.gridContainer);
+    }
+
+    ourInitGridStateStoring(gridContainer, genericConfigName) {
+        let config = {
+            "enabled":       true,
+            "savingTimeout": 5000,
+            "type":          'custom',
+            "customLoad":    () => {
+                return this.dataService.getGridLayout(this.getUser(), genericConfigName, null);
+            },
+            "customSave": (e) => {
+                // remove custom fields from save.
+                let f = angular.copy(e);
+                for (let i = f.columns.length - 1; i >= 0; i--) {
+                    if ( f.columns[i].name && f.columns[i].name.startsWith("AD-")) {
+                        f.columns.splice(i, 1);
+                    }
+                }
+                return this.dataService.setGridLayout(this.getUser(), genericConfigName, null, f);
+            }
+        };
+        return config;
     }
 
     loadAuditList(params, qsource) {
@@ -347,11 +373,11 @@ class AuditListController extends AuditProcessController {
                     if (data.message) {
                         self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                     }
+                    self.pivotGridConfig = {};
+                    self.loadPivotGrid = false;
                     self.domain.clearAndInitiate();
                     self.domain.setQuery(params);
                     self.auditListGridData = data.auditResponseDTO;
-                    self.buildAdditionalGridColumns(self);
-                    self.pivotGridConfig = updatePivotGridConfig(self.auditListGridData);
                     self.mapSource = new DevExpress.data.DataSource({
                         "store":    self.auditListGridData,
                         "paginate": false
@@ -372,63 +398,14 @@ class AuditListController extends AuditProcessController {
                             this.navigateBasedOnStatus(record, self.fromState);
                         }
                     }
+                    self.timeout(() => {
+                        self.loadPivotGrid = true;
+                        self.setPivotGridConfig();
+                    }, 100);
                     $log.info('RESULTS: ', self.auditListGridData);
                 }
             });
         }
-    }
-
-    buildAdditionalGridColumns(self) {
-        let dataGrid = getGridInstance(self.gridContainer);
-
-        let addon;
-        if (self.auditListGridData && self.auditListGridData[0] && self.auditListGridData[0].additionalFields) {
-            addon = self.auditListGridData[0].additionalFields;
-        }
-        if (!addon) {
-            addon = [];
-        }
-
-        let columns = self.auditListService.getAuditListGridColumns(this.vari[0], this.$scope, this.$compile);
-        let state = dataGrid.state();
-
-        dataGrid.beginUpdate();
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            columns.push(column);
-        }
-
-        dataGrid.option("columns", columns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        dataGrid.endUpdate();
     }
 
     refreshData() {
@@ -446,6 +423,22 @@ class AuditListController extends AuditProcessController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
+    }
+
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        let columns = this.auditListService.getAuditListGridColumns(this.vari[0], this.$scope, this.$compile);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.auditListGridData, columns, []);
+        return additionalColumns;
     }
 
     // drilldownCompletedBy(index) {

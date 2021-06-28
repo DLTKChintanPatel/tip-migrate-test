@@ -1,4 +1,4 @@
-// LINT_TAG 4A054B385CF08C6E1DCD1A803E19DAE127359772C64F3AA4D407ACA5F63744AD
+// LINT_TAG 518E9F8F8E02B0E2D02E19C1F681A8556A070ABC13873AF887E5FC3FBE279F92
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -303,6 +303,8 @@ class RiMasterRelationController extends ComponentController {
         this.domain.selectedListRow.allowSkipLotTmpl = "T";
         this.domain.selectedListRow.qualLotsReq = 1;
 
+        this.riMasterRelationScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+
         if (this.$state.current.name == "app.rimasterrelation.rimasterrelationsampling" || this.$state.current.name == "app.rimasterrelation.rimasterrelationlist") {
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup.autoSampKeyRel);
             this.$state.go( "app.rimasterrelation.rimasterrelationsampling", {},  { "reload": 'app.rimasterrelation.rimasterrelationsampling' } );
@@ -462,7 +464,7 @@ class RiMasterRelationController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.domain.dataChanged) {
+                if ( ((this.domain.dataChanged || this.domain.recordCreationInProcess) && (!super.getGoingToState().includes('rimasterrelation') || super.getGoingToState().includes('rimasterrelationlist') || super.getGoingToState().includes('rimasterrelationquery')))) {
                     event.preventDefault();
                     this.parentScope.riMasterRelationScope.vm.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#riMasterRelationParentWarningModal' ).modal( 'show' );

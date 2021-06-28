@@ -1,4 +1,4 @@
-// LINT_TAG 20EC5383BC5CD9E62154B13A377360AE586C712ED4FC887A840D189E6D2309EB
+// LINT_TAG E41214DC91641EC0CB33C9EC274C47E46D749C2F6EB342511386C1916AD4778
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -83,8 +83,13 @@ class PlanningApprovalTypeController extends ComponentController {
     }
 
     deleteOrReactiveRecord(btnName) {
-        let warningMessage = btnName == 'Delete' ?
-            this.vari[0].DELETE_RECORD_CONFIRM : this.vari[0].REACTIVATE_CONFIRM;
+        let warningMessage;
+        if (btnName == 'Delete') {
+            warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        } else {
+            warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+            warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_APPROVAL_TYPE);
+        }
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

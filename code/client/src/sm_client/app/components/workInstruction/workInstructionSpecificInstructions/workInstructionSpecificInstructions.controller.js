@@ -1,4 +1,4 @@
-// LINT_TAG 93D2E4C958F4D79F8381C85CA06D1E6CFF2D0D3EB57B39A00EEB461C1A37DB82
+// LINT_TAG B97BAE3E30BABD01045039717A1488631C664961F4801F4CC7438BD160EDA455
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -7,6 +7,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import lodash from 'lodash';
 class WorkInstructionSpecificInstructionsController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
         super( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService );
@@ -176,7 +177,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             "planRevision":          this.domain.workInstructions.header.planRevision ? this.domain.workInstructions.header.planRevision : null,
             "changeEventNum":        this.domain.workInstructions.selectedWo ? this.domain.workInstructions.selectedWo.changeEventNum : 0,
         };
-        this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText ? this.domain.workInstructions.specificInstructionsHeaderText : "";
+        this.domain.workInstructions.specificInstructionsHeaderText = "";
         if (this.domain.workInstructions.queryType == 'routing') {
             params = {
                 ...params,
@@ -185,6 +186,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             };
             this.concatenateAllSpecificInstructions();
         }
+        this.domain.customDataCaptureView = [];
         this.domain.workInstructions.specificInstructionsHeader = params;
         this.domain.workInstructions.recordEdited = true;
         this.domain.workInstructions.textEdited = true;
@@ -194,10 +196,11 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     loadElement () {
+        this.domain.customDataCaptureView = [];
         let params = {
             "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
-            "moduleName": "SN",
+            "moduleName": "SNS",
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -374,7 +377,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     updateHtml5ToSave() {
         let saveHtml = "";
         saveHtml = $('#summernote').summernote('code');
-        if (saveHtml == null || saveHtml == "") {
+        if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
             saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
         }
         var elements = document.getElementsByClassName("customElement");

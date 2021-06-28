@@ -14,10 +14,10 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus"  ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
+                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit"  ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.cannotDelete || !vm.canEditThisStatus"  ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
+                <button class="btn btn-default" ng-disabled="vm.cannotDelete || !vm.canEditThisStatus || !vm.domain.relatedNcTypeAllowsEdit"  ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency || vm.cancleDisable()"  ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
@@ -30,10 +30,14 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-disabled = "vm.nctypesetupdomain.screenIsViewOnly" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" ng-hide="vm.isFromNcUIConfig" ng-disabled="vm.disableTraceHist()" type="button" name="button" ng-click="vm.traceableHistoryClick()">{{vm.vari[0].TRACEABLE_HISTORY}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
-                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-disabled="!vm.isPrefillComment" ng-if="((!vm.isStatusViewOnly && vm.ncRecord.ncStatus =='WD') || (vm.domain.userHasEditAccess && vm.ncRecord.ncStatus =='WA') || (vm.domain.userHasEditAccess && vm.isMoveWcaToCls() && vm.ncRecord.ncStatus =='WCA')) && vm.ncPwAdmin.allowEarlyEditWclComments == 'T'">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openPopup67()"
+                            ng-class="{'required-button': vm.ncType.frcCmpltDisPop == 'T'}"
+                            ng-hide="vm.ncType.typeDisPopup != 67"
+                            ng-disabled="vm.isFromNcUIConfig || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].POP_UP_DETAILS}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-disabled="!vm.isPrefillComment || !vm.domain.relatedNcTypeAllowsEdit" ng-if="((!vm.isStatusViewOnly && vm.ncRecord.ncStatus =='WD') || (vm.domain.userHasEditAccess && vm.ncRecord.ncStatus =='WA') || (vm.domain.userHasEditAccess && vm.isMoveWcaToCls() && vm.ncRecord.ncStatus =='WCA')) && vm.ncPwAdmin.allowEarlyEditWclComments == 'T'">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                     </div>
                 </div>
             </div>
@@ -109,8 +113,8 @@
                     ng-attr-title="{{vm.validations.dispositionCode.tooltip}}">
                     <option ng-repeat="option in vm.dispositionCodes" value="{{option.disCode}}">{{option.disCode}}</option>
                 </select>
-                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" ng-click="vm.addLetterButtonClick()" ng-disabled="vm.ncRecord.ncStatus !== 'WD' || !vm.domain.userHasEditAccess">{{vm.vari[0].ADD_LETTER}}</button>
-                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" ng-click="vm.addDispositionButtonClick()" ng-disabled="vm.ncRecord.ncStatus !== 'WD' || !vm.domain.userHasEditAccess">{{vm.vari[0].ADD_DISPOSITION}}</button>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" ng-click="vm.addLetterButtonClick()" ng-disabled="vm.ncRecord.ncStatus !== 'WD' || !vm.domain.userHasEditAccess || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ADD_LETTER}}</button>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" ng-click="vm.addDispositionButtonClick()" ng-disabled="vm.ncRecord.ncStatus !== 'WD' || !vm.domain.userHasEditAccess || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ADD_DISPOSITION}}</button>
             </div>
         </div>
         <br/>
@@ -750,6 +754,8 @@
         </div>
     </div>
 </div>
+
+<div ng-include="'./app/common/html/nc/ncCostPopup.html'"></div>
 
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.partNumber"></tippartnumberfindform>
 

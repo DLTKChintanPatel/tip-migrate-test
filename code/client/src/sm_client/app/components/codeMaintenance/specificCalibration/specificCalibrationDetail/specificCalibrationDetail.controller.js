@@ -1,4 +1,4 @@
-// LINT_TAG 420CDBD720F24B97AF16E3E99FF8F98BB531B1376EAFDEB5261BC33231724151
+// LINT_TAG 1729FC0EF04E626D99D11C05CC2FB34D543F5F12600189477AB624150CFDCE46
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -198,8 +198,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                     "gtype":         this.userData.gtData.gtype,
                     "stockRoom":     this.userData.gtData.stockRoom,
                     "stockRoomList": this.userData.gtData.stockRoomList,
-                    "calStandard":   true,
-                    "readOnly":      true
+                    "readOnly":      true,
+                    "screenName":    "specificCalibrationDetail"
                 };
                 openAssetNumberFindForm(this, false, gtData, null);
             } else {
@@ -983,8 +983,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         gridConfig.stateStoring = initGridStateStoring( self, self.specificCalibrationListGridContainer, self.specificCalibrationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.specificCalibrationListGridContainer, self.specificCalibrationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
     }

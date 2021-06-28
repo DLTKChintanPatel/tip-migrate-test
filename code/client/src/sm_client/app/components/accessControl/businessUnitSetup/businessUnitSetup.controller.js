@@ -1,9 +1,10 @@
-// LINT_TAG 1711E26DC748ED870780E627B8DC5D80CFFE8C39CA26ECE97047787C3953E2AD
+// LINT_TAG 57CCD3D86A60348FFA8F4D10A290A8AC623D3EB4404E564917676D19C3756189
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class BusinessUnitSetupController extends ComponentController {
     constructor(name, dataService, businessUnitSetupDomain, businessUnitSetupService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -17,6 +18,7 @@ class BusinessUnitSetupController extends ComponentController {
         this.state = $state;
         this.buscope = $scope;
         this.timeout = $timeout;
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -155,8 +157,10 @@ class BusinessUnitSetupController extends ComponentController {
     }
 
     cancelData() {
-        this.domain.resetBuObj();
-        this.buscope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.resetBuObj();
+            this.buscope.$broadcast('CANCEL_DATA');
+        });
     }
 
     deleteBuConfirm() {
@@ -206,71 +210,73 @@ class BusinessUnitSetupController extends ComponentController {
             return;
         }
 
-        let buObjReq = angular.copy(this.domain.currentBuRecord);
-        if (!buObjReq.gbusinessUnitPk) {
-            buObjReq.gbusinessUnitPk = 0;
-        }
-        this.setCommentTextInReqObj(buObjReq);
-
-        let tempReportHeaderImage;
-        if (buObjReq.reportHeaderImage) {
-            tempReportHeaderImage = angular.copy(buObjReq.reportHeaderImage);
-            delete buObjReq.reportHeaderImage;
-        }
-
-        let params = {
-            "businessUnitObj":      buObjReq,
-            "isCreating":           buObjReq.gbusinessUnitPk ? false : true,
-            "isUpdating":           buObjReq.gbusinessUnitPk ? true : false,
-            "isDeleting":           false,
-            "strReportHeaderImage": tempReportHeaderImage ? tempReportHeaderImage : null,
-            "gtType":               this.domain.newGtType,
-            "gtTypeBusUnit":        this.domain.newGtTypeBusUnit
-            // useHistory:         this.useHistory
-        };
-
-        let self = this;
-        this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
-            if (data.data.message) {
-                self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.data.businessUnitObj) {
-                    // this.useHistory = false
-                    this.domain.currentBuRecord = data.data.businessUnitObj;
-                    this.domain.currentBuRecord.reportHeaderImage = data.data.businessUnitResponseObj.reportHeaderImage;
-                    this.domain.currentBuRecord.isCommentRevised = "F";
-                    this.domain.originalRecord = angular.copy(this.domain.currentBuRecord);
-                    this.domain.currentBuRecord.commentText = "";
-                    this.domain.originalNcType = angular.copy(this.domain.currentBuRecord);
-                    if ( !params.isCreating ) {
-                        this.domain.businessUnitList[this.domain.currentRecordIndex] = data.data.businessUnitObj;
-                        if (this.domain.isARootBU(data.data.businessUnitObj)) {
-                            this.domain.updateNavigateListRecord(data.data.businessUnitObj);
-                        }
-                    } else {
-                        this.domain.businessUnitList.push( data.data.businessUnitObj );
-                        this.domain.currentRecordIndex = this.domain.businessUnitList.length - 1;
-                        if (this.domain.isARootBU(data.data.businessUnitObj)) {
-                            this.domain.navigateList.push( data.data.businessUnitObj);
-                            this.domain.currentGridPointer = this.domain.navigateList.length - 1;
-                        }
-                    }
-                    if (this.domain.isControlInspectionsAtMbuModified && this.domain.currentBuRecord.buIsMasterBu == "T") {
-                        let childBuList = this.domain.businessUnitList.filter(bu => bu.parentBu == this.domain.currentBuRecord.businessUnit);
-                        childBuList.forEach(bu => {
-                            bu.controlInspectionsAtMbu = this.domain.currentBuRecord.controlInspectionsAtMbu;
-                        });
-                        this.domain.isControlInspectionsAtMbuModified = false;
-                    }
-                    this.domain.createNewDisable = false;
-                    this.domain.deleteDisable = false;
-                    this.domain.saveDataDisable = true;
-                    this.domain.newGtType = null;
-                    this.domain.newGtTypeBusUnit = null;
-                    this.alreadyEnabledWarehouseItemRel = this.domain.currentBuRecord.enableWarehouseItemRel === 'T';
-                    this.buscope.$broadcast('RECORD_SAVED');
-                }
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let buObjReq = angular.copy(this.domain.currentBuRecord);
+            if (!buObjReq.gbusinessUnitPk) {
+                buObjReq.gbusinessUnitPk = 0;
             }
+            this.setCommentTextInReqObj(buObjReq);
+
+            let tempReportHeaderImage;
+            if (buObjReq.reportHeaderImage) {
+                tempReportHeaderImage = angular.copy(buObjReq.reportHeaderImage);
+                delete buObjReq.reportHeaderImage;
+            }
+
+            let params = {
+                "businessUnitObj":      buObjReq,
+                "isCreating":           buObjReq.gbusinessUnitPk ? false : true,
+                "isUpdating":           buObjReq.gbusinessUnitPk ? true : false,
+                "isDeleting":           false,
+                "strReportHeaderImage": tempReportHeaderImage ? tempReportHeaderImage : null,
+                "gtType":               this.domain.newGtType,
+                "gtTypeBusUnit":        this.domain.newGtTypeBusUnit
+                // useHistory:         this.useHistory
+            };
+
+            let self = this;
+            this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
+                if (data.data.message) {
+                    self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.businessUnitObj) {
+                        // this.useHistory = false
+                        this.domain.currentBuRecord = data.data.businessUnitObj;
+                        this.domain.currentBuRecord.reportHeaderImage = data.data.businessUnitResponseObj.reportHeaderImage;
+                        this.domain.currentBuRecord.isCommentRevised = "F";
+                        this.domain.originalRecord = angular.copy(this.domain.currentBuRecord);
+                        this.domain.currentBuRecord.commentText = "";
+                        this.domain.originalNcType = angular.copy(this.domain.currentBuRecord);
+                        if ( !params.isCreating ) {
+                            this.domain.businessUnitList[this.domain.currentRecordIndex] = data.data.businessUnitObj;
+                            if (this.domain.isARootBU(data.data.businessUnitObj)) {
+                                this.domain.updateNavigateListRecord(data.data.businessUnitObj);
+                            }
+                        } else {
+                            this.domain.businessUnitList.push( data.data.businessUnitObj );
+                            this.domain.currentRecordIndex = this.domain.businessUnitList.length - 1;
+                            if (this.domain.isARootBU(data.data.businessUnitObj)) {
+                                this.domain.navigateList.push( data.data.businessUnitObj);
+                                this.domain.currentGridPointer = this.domain.navigateList.length - 1;
+                            }
+                        }
+                        if (this.domain.isControlInspectionsAtMbuModified && this.domain.currentBuRecord.buIsMasterBu == "T") {
+                            let childBuList = this.domain.businessUnitList.filter(bu => bu.parentBu == this.domain.currentBuRecord.businessUnit);
+                            childBuList.forEach(bu => {
+                                bu.controlInspectionsAtMbu = this.domain.currentBuRecord.controlInspectionsAtMbu;
+                            });
+                            this.domain.isControlInspectionsAtMbuModified = false;
+                        }
+                        this.domain.createNewDisable = false;
+                        this.domain.deleteDisable = false;
+                        this.domain.saveDataDisable = true;
+                        this.domain.newGtType = null;
+                        this.domain.newGtTypeBusUnit = null;
+                        this.alreadyEnabledWarehouseItemRel = this.domain.currentBuRecord.enableWarehouseItemRel === 'T';
+                        this.buscope.$broadcast('RECORD_SAVED');
+                    }
+                }
+            });
         });
     }
 
@@ -560,6 +566,13 @@ class BusinessUnitSetupController extends ComponentController {
                 this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
             }
         });
+    }
+
+    changeState(event) {
+        if (!this.domain.saveDataDisable) {
+            event.preventDefault();
+            this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 }
 

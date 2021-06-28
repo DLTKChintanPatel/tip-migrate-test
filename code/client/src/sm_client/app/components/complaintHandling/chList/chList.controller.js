@@ -1,4 +1,4 @@
-// LINT_TAG EB288C1024B8895AE5C115035874120E8C71F03A1DFC1A134430060FB59FBBC5
+// LINT_TAG 313E2F621062E2E4DFA76FCEBB1F4B9C6E9955E613D8A6BFD9CDEBBDB8E73C91
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -111,14 +111,17 @@ class ChListController extends ComplaintHandlingController {
             this.passedQuery = null;
         } else if (this.domain.getChList().length > 0) {
             this.chListGridData = this.domain.getChList();
-            this.pivotGridConfig = updatePivotGridConfig(this.chListGridData);
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.chListGridData,
                 "paginate": false
             });
             setTimeout(() => {
                 //add data segments in the grid columns
-                self.buildAdditionalGridColumns(self);
+                var columns = self.buildAdditionalGridColumns(self);
+                self.pivotGridConfig = updatePivotGridConfig(self.chListGridData, 'chListPivot', self, self.gridConfigList, 'chListPivotGeneric', columns);
+                self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'chListPivot', 'chListPivotGeneric');
+                self.pivotGridConfig.pivotgridcontainer = "chListPivot";
+                self.pivotGridConfig.stategenericname = 'chListPivotGeneric';
             }, 0);
         } else {
             if (this.domain.query) {
@@ -287,6 +290,7 @@ class ChListController extends ComplaintHandlingController {
             }
         }
         dataGrid.endUpdate();
+        return columns;
     }
 
     listGetGridConfig(self) {
@@ -305,7 +309,7 @@ class ChListController extends ComplaintHandlingController {
             "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        //gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -338,6 +342,7 @@ class ChListController extends ComplaintHandlingController {
                     e.component.selectRowsByIndexes(0);
                     self.chRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.chRowData);
+                    this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
                     if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
                         $('#chDisposition').hide();
                     } else {
@@ -345,6 +350,7 @@ class ChListController extends ComplaintHandlingController {
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
+                    this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
                 }
 
                 if (self.mapSource) {
@@ -397,6 +403,7 @@ class ChListController extends ComplaintHandlingController {
             self.setPhysAcctButtons(e);
             self.domain.selectedRows = e.selectedRowsData;
             self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
+            self.setRecord((self.domain.getCurrentGridResults()[self.domain.currentChRecordIndex]), self.parentScope);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -441,7 +448,8 @@ class ChListController extends ComplaintHandlingController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.chListGridData);
+            self.findFormLoaded = {};
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded, 'chListPivot');
             e.component.endUpdate();
             $log.info(`onToolbarPreparing end: ${new Date().getTime() - this.domain.startMs}`);
         };
@@ -492,9 +500,11 @@ class ChListController extends ComplaintHandlingController {
                             self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         self.chListGridData = data.data.chList ? data.data.chList : [];
-                        self.domain.currentGridResults = self.chListGridData ? [ ...self.chListGridData ] : [];
-                        self.buildAdditionalGridColumns(self);
-                        self.pivotGridConfig = updatePivotGridConfig(self.chListGridData);
+                        var columns = self.buildAdditionalGridColumns(self);
+                        self.pivotGridConfig = updatePivotGridConfig(self.chListGridData, 'chListPivot', self, self.gridConfigList, 'chListPivotGeneric', columns);
+                        self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'chListPivot', 'chListPivotGeneric');
+                        self.pivotGridConfig.pivotgridcontainer = "chListPivot";
+                        self.pivotGridConfig.stategenericname = 'chListPivotGeneric';
                         self.mapSource = new DevExpress.data.DataSource({
                             "store":    self.chListGridData,
                             "paginate": false
@@ -507,6 +517,7 @@ class ChListController extends ComplaintHandlingController {
                         self.firstLoad = true;
                         self.domain.setSelectedListRow(null);
                         self.repaintGrid = true;
+
                         if (data.data.chList && data.data.chList.length == 1 && params.previewQuery != true) {
                             self.listGridSelect(data.data.chList[0], true);
                         }

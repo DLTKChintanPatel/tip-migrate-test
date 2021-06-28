@@ -1,9 +1,10 @@
-// LINT_TAG E43DAF12D182BC5AAB43713F9D93242DAC2FFD077908B1A89E6C82D9F2C498A6
+// LINT_TAG B98A5D030B0ADAFA60F2FC8CEEAB88E5527E3FF4416D46B3BB4A26054D64197E
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
 import GridController from '../../../grid/grid.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class LetterDistributionFormViewController extends LetterDistributionController {
     constructor(letterDistributionFormViewService, dataService, $state, letterDistributionDomain, $stateParams, $q, $scope, $timeout, restService, letterDistributionService, messageDialogBoxService) {
@@ -159,9 +160,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         this.dataService.getSupplierAddressForReport( params ).then( result =>{
             if (result && result.data && result.data.supplierAddressList) {
                 if (this.validateRequestData()) {
-                    let form = this.constructDownloadForm();
-                    form.submit();
-                    document.body.removeChild(form);
+                    downloadFileFromServer('POST', 'SupplierPerformance/getLetterDistribution', this.prepParamsForReport());
                 }
                 return;
             } else {
@@ -172,35 +171,35 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         });
     }
 
-    constructDownloadForm() {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + 'SupplierPerformance/getLetterDistribution';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.restService.getUrl();
+    //     var url = this.API_BASE_URL + 'SupplierPerformance/getLetterDistribution';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm(form);
+    //     this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
-            if (params[key] != null) {
-                let value = params[key];
-                let hiddenField = document.createElement("input");
-                hiddenField.setAttribute("type", "hidden");
-                hiddenField.setAttribute("name", key);
-                hiddenField.setAttribute("value", value);
-                form.appendChild(hiddenField);
-            }
-        });
-    }
+    //     Object.keys(params).forEach(function (key) {
+    //         if (params[key] != null) {
+    //             let value = params[key];
+    //             let hiddenField = document.createElement("input");
+    //             hiddenField.setAttribute("type", "hidden");
+    //             hiddenField.setAttribute("name", key);
+    //             hiddenField.setAttribute("value", value);
+    //             form.appendChild(hiddenField);
+    //         }
+    //     });
+    // }
 
     defaultNewRecord() {
         this.siteCodeList = [ '<ALL>' ];
@@ -215,7 +214,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         this.record.year = new Date().getFullYear();
         this.record.limitRating = "F";
         this.record.includeMonth = "F";
-        this.record.useSupplier = "T";
+        this.record.useSupplier = "F";
         this.record.setupType = this.domain && this.domain.letterSetupTypeList && this.domain.letterSetupTypeList.length > 0
             ? this.domain.letterSetupTypeList[0]
             : "";

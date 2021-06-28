@@ -1,4 +1,4 @@
-// LINT_TAG 6F0F4859E0B3705B2657A83F3FF94936644DC2D1D4A6CFBB8787612EE677AF28
+// LINT_TAG 45991C9ED9FB054B1AE696D14B1B9C142E2A509821964F719D064B9FA7DF4A9F
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -62,8 +62,11 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
-        this.getDispCodeList();
-        this.getNcTypeToDispCodeTypeListData();
+
+        this.getDispCodeList().then(() =>{
+            this.getNcTypeToDispCodeTypeListData();
+        });
+
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
@@ -222,8 +225,6 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ncTypeDispCodeRelationListGridContainer, self.ncTypeDispCodeRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ncTypeDispCodeRelationListGridContainer, self.ncTypeDispCodeRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncTypeDispCodeRelationList );
         };
         return gridConfig;
     }
@@ -429,6 +430,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
     }
 
     getDispCodeList() {
+        var deferred = this.$q.defer();
         if (this.domain.disCodeList && this.domain.disCodeList.length == 0) {
             let params = {
                 "disCode":      "",
@@ -442,8 +444,12 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
                 } else {
                     this.domain.disCodeList = data.data.dispositionCodeList;
                 }
+                deferred.resolve( [] );
             });
+        } else {
+            deferred.resolve( [] );
         }
+        return deferred.promise;
     }
 
     cleanup ( eventType, event ) {

@@ -401,6 +401,10 @@ class TransferController extends ComponentController {
             this.$state.go('app.inventorymaster.inventorymasterlist');
             return;
         }
+        if ( this.userData.licenseInfo.rsk && this.userData.moduleId != this.enums.MODULE_NAME.RSK && (this.userData.menuAccessMap.RSKfrmRskProcess2500) ) {
+            this.$state.go('app.riskmanagement.rsklist');
+            return;
+        }
         if (workFlowTab == this.enums.MODULE_NAME.SFE) {
             this.getSFELoadURL();
             if (!this.isNullOrEmpty(this.SFELoadURL)) {
@@ -612,7 +616,7 @@ class TransferController extends ComponentController {
                     }
                 }
             } );
-    }
+        }
 
     dmUpdateAppr() {
         let params = {

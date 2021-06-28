@@ -6,7 +6,7 @@
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.hidePhysicalAccountability || vm.ncPwAdmin.allowPhysicalAccountProcess != 'T'" ng-disabled="vm.checkInDisabled()" ng-click="vm.checkInSelected()">{{vm.vari[0].CHECK_IN}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.hidePhysicalAccountability || vm.ncPwAdmin.allowPhysicalAccountProcess != 'T'" ng-disabled="vm.checkInDisabled()" ng-click="vm.releaseSelected()">{{vm.vari[0].RELEASE}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.hidePhysicalAccountability || vm.ncPwAdmin.allowPhysicalAccountProcess != 'T'" ng-disabled="vm.unReleaseDisabled()" ng-click="vm.unReleaseSelected()">{{vm.vari[0].UNRELEASE}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.createNcRecCopyAllowed()" ng-click="vm.createNcRecCopy()" ng-disabled="!vm.domain.userHasEditAccess" >{{vm.vari[0].COPY_NC}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.createNcRecCopyAllowed()" ng-click="vm.createNcRecCopy()" ng-disabled="!vm.domain.userHasEditAccess|| !vm.domain.relatedNcTypeAllowsEdit" >{{vm.vari[0].COPY_NC}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.massCommentsReassignEnable()" ng-click="vm.openMassCommentReass()" >{{vm.vari[0].MASS_COMMENTS_REASSIGN}}</button>
             </div>
         </div>
@@ -76,12 +76,22 @@
 
 <!-- Pivot Grid Modal -->
 <tippivotgrid
-    pivotgridcontainer="vm.pivotGridContainer"
+    pivotgridcontainer="vm.pivotGridConfig.pivotgridcontainer"
+    stategenericname="vm.pivotGridConfig.stategenericname"
     pivotgridconfig="vm.pivotGridConfig.gridConfig"
     pivotchartconfig="vm.pivotGridConfig.chartConfig"
+    pivotgridfieldchooser="vm.pivotGridConfig.fieldChooserOptions"
+    securitygroups= "vm.securityGroups"
+    savestate="vm.saveGridConfigOkClick"
+    savepivotconfig="vm.pivotGridConfig.savePivConfig"
+    deletestate="vm.onGridConfigDeleteClick"
+    deletepivotconfig="vm.pivotGridConfig.deletePivConfig"
+    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.pivotGridConfig.pivotgridcontainer]"
+    gridlayoutselect="vm.pivotGridConfig.gridLayoutSelectConfig"
     lang= "vm.vari[0]"
     pagescope= "vm"
-    ng-if= "vm.domain.findFormLoaded.pivotGrid">
+    gridcanedit="vm.ncListgridCanEdit"
+    ng-if= "vm.domain.findFormLoaded.pivotGrid && vm.loadPivotGrid">
 </tippivotgrid>
 
 <!-- Physical Accountablility Check in -->

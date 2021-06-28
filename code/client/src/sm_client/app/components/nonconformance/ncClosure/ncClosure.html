@@ -22,9 +22,13 @@
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-disabled = "vm.nctypesetupdomain.screenIsViewOnly" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || vm.isStatusViewOnly">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardClosure()" ng-disabled="vm.isStatusViewOnly">{{vm.vari[0].STANDARD_CLOSURE}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.ncLineItem.isTaskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || vm.isStatusViewOnly || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardClosure()" ng-disabled="vm.isStatusViewOnly || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].STANDARD_CLOSURE}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.ncLineItem.isTaskPlanEnable || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openPopup67()"
+                            ng-class="{'required-button': vm.ncType.frcCmpltClsPop == 'T'}"
+                            ng-hide="vm.ncType.typeClsPopup != 67"
+                            ng-disabled="vm.isFromNcUIConfig || vm.ncRecord.ncStatus == 'VD' || || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>
@@ -304,6 +308,8 @@
         </div>
     </div>
 </div>
+
+<div ng-include="'./app/common/html/nc/ncCostPopup.html'"></div>
 
 <tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
 

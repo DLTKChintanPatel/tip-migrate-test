@@ -1,13 +1,14 @@
-// LINT_TAG 480C231F99CAAC514DCE287A24E85F3091C0E532825B87A15F0ED0C4DA252DEE
+// LINT_TAG 3611D5990977359843E1D3C0C953A43F3B78778A1A9BC508E437C3C2085DF99
 'use strict';
 import $log from 'hlog';
-import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller'
+import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
 
 class IndustrialSecurityClassificationQueryController extends IndustrialSecurityClassificationController {
-    constructor(industrialSecurityClassificationQueryService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, $location, $timeout, industrialsecurityclassificationservice) {
-        super(industrialSecurityClassificationQueryService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope);
+    constructor(industrialSecurityClassificationQueryService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, industrialsecurityclassificationservice) {
+        super(industrialSecurityClassificationQueryService, dataService, $state, industrialsecurityclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.industrialSecurityClassificationQueryService = industrialSecurityClassificationQueryService;
@@ -17,20 +18,22 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
-        $log.info( 'clearQuery' );
-        this.domain.queryData = [];
     }
 
-    queryData(){
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = [];
+        this.domain.active = true;
+    }
+
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            industrialSecClass: this.domain.queryData.industrialSecClass,
-            industrialSecClassDesc: this.domain.queryData.industrialSecClassDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-           
+            "industrialSecClass":     this.domain.queryData.industrialSecClass,
+            "industrialSecClassDesc": this.domain.queryData.industrialSecClassDesc,
+            "status":                 this.domain.active == true ? "A" : "I",
+            "businessUnit":           this.userData.businessUnit,
+
         };
         this.listIndustrialSecurityClassification( params )
             .then( data => {
@@ -42,6 +45,8 @@ class IndustrialSecurityClassificationQueryController extends IndustrialSecurity
                     this.domain.originalGridData = data.gtIndustrialSecClassList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.domain.createMapSource();
                     this.navToListTab();
                 }
             } );

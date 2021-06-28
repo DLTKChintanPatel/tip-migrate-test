@@ -25,16 +25,16 @@
         </div>
     </div>
     <p></p>
-    <tipgrid 
-        gridcontainer="vm.menuItemAccessListGridContainer" 
-        gridconfig="vm.menuItemAccessListGridConfig" 
+    <tipgrid
+        gridcontainer="vm.menuItemAccessListGridContainer"
+        gridconfig="vm.menuItemAccessListGridConfig"
         results="vm.menuItemAccessGridData"
-        gridcanedit="vm.menuItemAccessListGridCanEdit" 
+        gridcanedit="vm.menuItemAccessListGridCanEdit"
         stategenericname="vm.menuItemAccessListGenericName"
-        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.menuItemAccessListGridContainer]" 
+        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.menuItemAccessListGridContainer]"
         lang="vm.vari[0]"
-        securitygroups="vm.securityGroups" 
-        savestate="vm.saveGridConfigOkClick" 
+        securitygroups="vm.securityGroups"
+        savestate="vm.saveGridConfigOkClick"
         deletestate="vm.onGridConfigDeleteClick"
         pagescope="vm">
     </tipgrid>
@@ -48,6 +48,41 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Memu Item Access Report Print -->
+<div class="modal" id="MenuItemAccessReportModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].MENU_ITEM_ACCESS_REPORT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                        <input type="checkbox"
+                                            ng-model="vm.showSqlQueryOnReport"/>
+                                        </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.downloadMenuItemAccessReport()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -70,3 +105,5 @@
 <temperaturecontrolledinventorymodulesetup lang="vm.vari[0]" pagescope="vm"></temperaturecontrolledinventorymodulesetup>
 <masterdatamodule lang="vm.vari[0]" pagescope="vm"></masterdatamodule>
 <advproductqualitymodule lang="vm.vari[0]" pagescope="vm"></advproductqualitymodule>
+<riskmanagementmodule lang="vm.vari[0]" pagescope="vm"></riskmanagementmodule>
+<failuremodeeffectsmodule lang="vm.vari[0]" pagescope="vm"></failuremodeeffectsmodule>

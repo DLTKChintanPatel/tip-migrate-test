@@ -1,19 +1,21 @@
-// LINT_TAG 3F0C35E5F0C912FC1AE1DC4F4C17D3A98B3882C09D0A409D82E83C8854CB6401
+// LINT_TAG 3038FC988B017C90613A3385DD94E61425EDBD92F63B6D99949D5B443CEE7126
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class projectToProgramRelationDomain{
-    constructor(){
+class projectToProgramRelationDomain {
+    constructor() {
         AP.set( this, {} );
-        this.projectList = {};
+        this.projectList = [];
+        this.projectListGridData = [];
+        this.selectedProject = null;
+        this.selectedProjectIndex = -1;
+        this.gridSettings = {};
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

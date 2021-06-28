@@ -1,4 +1,4 @@
-// LINT_TAG 8BF5E6A78FA4A5BBAAAC47A7904F2BB3981A917844E3A7F85B90FB3A4F19D718
+// LINT_TAG 73E58E6D916B16F9C258AF666521F376CD03030DAA1E60158C6F1B6ED74A33
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -54,7 +54,6 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
         this.loadData();
     }
 
-
     initAttachmentBars () {
         this.commentAttachmentSetting = {
             "isViewOnly":          this.isTmSkillLevelViewOnly(),
@@ -74,23 +73,27 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
     loadCommentData () {
         if (this.domain && this.domain.selectedListRow) {
             this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
-            if (this.domain.selectedListRow && this.domain.selectedListRow.skillLevelMtsn > 0) {
-                let memoRequestDto = {
-                    "moduleType":   "G",
-                    "rStatus":      "A",
-                    "mtsn":         this.domain.selectedListRow.skillLevelMtsn,
-                    "businessUnit": this.domain.selectedListRow.businessUnit
-                };
-                if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                    this.dataService.getMemo( memoRequestDto )
-                        .then( data => {
-                            this.commentsText = data.data.memoHtml;
-                        } );
+            if (this.domain.selectedListRow.isCommentTextRevised != "T") {
+                if (this.domain.selectedListRow && this.domain.selectedListRow.skillLevelMtsn > 0) {
+                    let memoRequestDto = {
+                        "moduleType":   "G",
+                        "rStatus":      "A",
+                        "mtsn":         this.domain.selectedListRow.skillLevelMtsn,
+                        "businessUnit": this.domain.selectedListRow.businessUnit
+                    };
+                    if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                        this.dataService.getMemo( memoRequestDto )
+                            .then( data => {
+                                this.commentsText = data.data.memoHtml;
+                            } );
+                    } else {
+                        this.commentsText = "";
+                    }
                 } else {
                     this.commentsText = "";
                 }
             } else {
-                this.commentsText = "";
+                this.commentsText = this.domain.selectedListRow.commentText;
             }
         }
     }

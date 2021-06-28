@@ -32,7 +32,7 @@
         <button class="btn btn-primary" type="button" ng-click="vm.openPurchasingDetail()" ng-attr-title="{{vm.vari[0].PURCHASING_DETAIL}}" ng-disabled="!vm.canViewPurchasingDetails()">{{vm.vari[0].PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
-        <button class="btn btn-primary" type="button" ng-click="vm.showModifyKeyData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordIsEdited || !vm.domain.currentSelectedRI.risn || vm.domain.riPwAdmin.allowEditKeyData != 'T' || vm.domain.lockedByOther" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
+        <button class="btn btn-primary" type="button" ng-click="vm.showModifyKeyData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordIsEdited || !vm.domain.currentSelectedRI.risn || vm.domain.riPwAdmin.allowEditKeyData != 'T' || vm.domain.lockedByOther || vm.domain.readOnlyRiRecord" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
     </div>
     <div id="reverseButton">
         <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canReverse() || vm.domain.lockedByOther">{{vm.vari[0].REVERSE}}</button>
@@ -43,7 +43,7 @@
 
     <div class="pull-right">
         <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
-            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.getInspStatus() != 'W' || vm.domain.lockedByOther || vm.state.current.name == 'app.receivinginspection.receivinginspectionlist'"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.readOnlyRiRecord || vm.getInspStatus() != 'W' || vm.domain.lockedByOther || vm.state.current.name == 'app.receivinginspection.receivinginspectionlist'"
             ng-click="vm.openInitiationModal()">
             <div class="fixed-length" style="width: 70px;">{{vm.vari[0].INITIATE }}</div>
         </button>

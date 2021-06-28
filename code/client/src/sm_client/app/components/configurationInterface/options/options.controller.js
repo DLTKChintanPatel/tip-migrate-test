@@ -1,4 +1,4 @@
-// LINT_TAG 87A2EDAD62BE72534FD8622D479F2D69BFA22F06003FB366DA7083B68BBB3F18
+// LINT_TAG 622FB9EF68811699CA2BB43974C15B048F3BBFA4C6B481D0B7231C44EFC173F7
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -57,6 +57,11 @@ class optionsController extends configurationInterface {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
                 if (this.queryData.mrpType == 'ORACLE') {
                     this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
+                }
+                if (this.queryData.mrpType == 'SAP') {
+                    this.interfaceAgentOptionsData.commodityLanguage = this.interfaceAgentOptionsData.commodityLanguage || "E";
+                    this.interfaceAgentOptionsData.itemMasterLanguage = this.interfaceAgentOptionsData.itemMasterLanguage || "E";
+                    this.interfaceAgentOptionsData.allowablePersonnelType = this.interfaceAgentOptionsData.allowablePersonnelType || "P";
                 }
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
@@ -174,10 +179,6 @@ class optionsController extends configurationInterface {
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
 
-        if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'SAP' && this.interfaceAgentOptionsData.vendorOrganizationList) { //// ............
-            this.interfaceAgentOptionsData.vendorOrganizationList = this.mapToAllowedColumns(this.interfaceAgentOptionsData.vendorOrganizationList, allowedSAPVendorColumns);
-            agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
-        }
         if (!this.objectIsEmpty(this.interfaceAgentOptionsData)) {
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
@@ -323,7 +324,7 @@ class optionsController extends configurationInterface {
     getSAPVendorGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.optionsService.getSAPVendorGridColumns(this.vari[0]);
+        gridConfig.columns = this.optionsService.getSAPVendorGridColumns(this.vari[0], this);
         gridConfig.height = 200;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -335,17 +336,72 @@ class optionsController extends configurationInterface {
             "allowDeleting": !this.screenIsViewOnly
         };
 
-        //@TODO add validation to save both po and company code
         gridConfig.onRowInserted = (e) => {
             self.domain.recordEdited = true;
+            self.clearSAPVendorOptionFlags(self);
         };
         gridConfig.onRowRemoved = (e) => {
             self.domain.recordEdited = true;
         };
         gridConfig.onRowUpdated = (e) => {
             self.domain.recordEdited = true;
+            self.clearSAPVendorOptionFlags(self);
+        };
+        gridConfig.onEditCanceled = (e) => {
+            self.clearSAPVendorOptionFlags(self);
+        };
+        gridConfig.onInitNewRow = (e) => {
+            self.sapVendorOptionAdd = true;
+        };
+        gridConfig.onEditingStart = (e) => {
+            self.sapVendorOptionEdit = true;
+            self.sapVendorOptionEditIndex = e.component.getRowIndexByKey(e.data);
         };
         return gridConfig;
+    }
+
+    validateSAPVendorOptionPurchasingOrg(params) {
+        let self = params.rule.context;
+        if (self.isNullOrEmptyString(params.data.purchasingOrganization)) {
+            params.rule.message = self.vari[0].BLANK_PURCHASING_ORGANIZATION;
+            return false;
+        }
+        return self.validateSAPVendorOptionRow(params, self);
+    }
+
+    validateSAPVendorOptionCompanyCode(params) {
+        let self = params.rule.context;
+        if (self.isNullOrEmptyString(params.data.companyCode)) {
+            params.rule.message = self.vari[0].BLANK_COMPANY_CODE;
+            return false;
+        }
+        return self.validateSAPVendorOptionRow(params, self);
+    }
+
+    validateSAPVendorOptionRow(params, self) {
+        let dupIndex = -1;
+        let currentGridList = self.interfaceAgentOptionsData.vendorOrganizationList;
+        let hasVal = currentGridList.some((element) => {
+            return element.purchasingOrganization == params.data.purchasingOrganization
+                    && element.companyCode == params.data.companyCode;
+        });
+        if (self.sapVendorOptionEdit) {
+            dupIndex = currentGridList.findIndex((element) => {
+                return element.purchasingOrganization == params.data.purchasingOrganization
+                    && element.companyCode == params.data.companyCode;
+            });
+        }
+        if (hasVal && (self.sapVendorOptionAdd
+            || (self.sapVendorOptionEdit && dupIndex != -1 && dupIndex != self.sapVendorOptionEditIndex))) {
+            params.rule.message = self.vari[0].DUPLICATE_SAP_VENDOR_OPTION;
+            return false;
+        }
+        return true;
+    }
+
+    clearSAPVendorOptionFlags(self) {
+        self.sapVendorOptionAdd = false;
+        self.sapVendorOptionEdit = false;
     }
 }
 

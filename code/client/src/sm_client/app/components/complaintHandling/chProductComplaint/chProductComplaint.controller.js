@@ -1,4 +1,4 @@
-// LINT_TAG 78C98186EB9D1255E1713B5A570F0DCB91CB5F1E2EE3C4FABD8C2F010CED3C8E
+// LINT_TAG 9D74DB094D9B0BE2DB4C280D386FED6BFB0C185EE28626E966850C6AC45B83A4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2164,7 +2164,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.chProductComplaint = this.getChProductComplaint( index );
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // this.checkModifyChProductComplaint();    ////TODO - Need to implement
-            this.getAllocatedBasedOnLetterForProduct();
+            this.updateHeaderComplaintDate(this.chProductComplaint);
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateChProductComplaintData( () => {
@@ -2173,6 +2173,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
                 // this.checkModifyChProductComplaint();    //TODO - Need to implement
                 this.getAllocatedBasedOnLetterForProduct();
+                this.updateHeaderComplaintDate(this.chProductComplaint);
             } );
             //}, () => {
             //} );
@@ -2699,7 +2700,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked );
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked && this.domain.relatedChTypeAllowsEdit);
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if ( userCanEdit ) {
@@ -3704,6 +3705,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.chProductComplaint.product.priorityRating = this.projectList[index].priorityRating;
         } else {
             this.chProductComplaint.product.priorityRating = null;
+        }
+    }
+
+    updateHeaderComplaintDate(chProductComplaint) {
+        if (chProductComplaint && chProductComplaint.complaint) {
+            this.parentScope.dateComplaint = this.dateToFrmtDate(chProductComplaint.complaint.dateOfIncident);
         }
     }
 }

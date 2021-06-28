@@ -1,9 +1,9 @@
-// LINT_TAG FD386009F51F90FD717746B51C7DB04E3D500FCB091C4C896607791EBE2ED7A
+// LINT_TAG B5ED4AB068878A1396F07B79866ED60CADA53C359978D819069688950B4B81DD
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../grid/grid.controller';
 
 class ApprovalGroupFormViewController extends ApprovalGroupController {
     constructor(approvalGroupFormViewService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $location, $timeout, approvalgroupservice) {
@@ -77,14 +77,15 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         } else {
             this.segmentRecord = {};
         }
+        this.currentSelectedRecordBackup = angular.copy(this.domain.currentSelectedRecord);
         this.domain.saveDataDisable = true;
         this.dataChanged = false;
+        this.domain.recordEdited = false;
     }
 
     initNew () {
         $log.info("initNew");
         this.currentSelectedRecordBackup = angular.copy(this.domain.currentSelectedRecord);
-        this.domain.currentSelectedRecord.approvalGroup = "";
         this.segmentRecord = {};
         this.segmentRecord.approvalGroup = "";
         this.segmentRecord.groupName = "";
@@ -118,17 +119,19 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
     dataModified() {
         this.dataChanged = true;
         this.domain.saveDataDisable = false;
+        this.domain.recordEdited = true;
     }
 
     cancelChanges () {
-        if (this.isNew) {
-            this.isNew = false;
-        }
         this.domain.currentSelectedRecord = angular.copy(this.currentSelectedRecordBackup);
         this.loadData();
         this.setUserAccess();
         this.dataChanged = false;
         this.domain.saveDataDisable = true;
+        if (this.isNew) {
+            this.isNew = false;
+            this.$state.go( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
+        }
     }
 
     cleanup ( eventType, event ) {

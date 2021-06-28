@@ -1,0 +1,114 @@
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-8">
+            <div class="col-md-8 col-sm-8">
+                <div class="row" style="margin-bottom: 10px !important;">
+                    <div class="col-sm-2">
+                        <label>{{vm.vari[0].RSK_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.type" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RSK_TYPE, 'RSK_Type')" />
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RSK_TYPE, 'RSK_Type')" />
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit')" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label>{{vm.vari[0].REVISION}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision')" />
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{vm.vari[0].REVISED_BY}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_Or_Reviewed_By')" />
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{vm.vari[0].DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed')" />
+                    </div>
+                    <div class="col-sm-2">
+                        <button class="btn btn-default" ng-hide="vm.domain.showHistory" ng-disabled="vm.domain.relationDataEdited || vm.domain.recordEdited" title="{{vm.vari[0].HISTORY}}" ng-click="vm.toggleHistory()">{{vm.vari[0].HISTORY}}</button>
+                        <button class="btn btn-primary" ng-hide="!vm.domain.showHistory || vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vm.vari[0].CURRENT}}" ng-click="vm.toggleHistory()">{{vm.vari[0].CURRENT}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enablePrevRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enablePrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enableNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enableNextRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.createNewRskType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory || vm.domain.rskTypeGridResults.length == 0" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_rsk_type_list" ng-attr-title="{{vm.domain.showHistory ? vm.vari[0].HISTORY : vm.vari[0].RSK_TYPE_LIST}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypelist" aria-controls="tab_disposition" role="tab">
+                    {{vm.domain.showHistory ? vm.vari[0].HISTORY : vm.vari[0].RSK_TYPE_LIST}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_activation" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypeactivation" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].ACTIVATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_integration" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypeintegration" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].INTEGRATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_void_revision_reassignment" ng-attr-title="{{vm.vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypevoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].VOID_REVISION_REASSIGNMENT}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_rsk_type_relations" ng-attr-title="{{vm.vari[0].RSK_TYPE_RELATIONS}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktyperelations.rsktyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].RSK_TYPE_RELATIONS}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_rsk_notifications" ng-attr-title="{{vm.vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypenotifications.rsknotification" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].NOTIFICATIONS}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_rsk_type_comments" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-label" ui-sref="app.rsktype.rsktypecomments" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].COMMENTS}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_rsk_type_uiConfiguration" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-label"
+                    ui-sref="app.rsktype.rsktypeuiconfig.rskidentification" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].UI_CONFIG}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

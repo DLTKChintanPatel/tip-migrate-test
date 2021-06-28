@@ -1,4 +1,4 @@
-// LINT_TAG B3FF54E41783553795D76B09836524E0DA52F35F808DDEAA95AC371932582864
+// LINT_TAG 8F9675E56C8664419E7939321603BB6EEB2D7EA7AE18B7BA78A3C8C94E592B5C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -40,6 +40,9 @@ class NcListController extends NonconformanceController {
         this.win = $window;
         this.formattingConditions = [];
         this.domain.findFormLoaded = {};
+        this.loadPivotGrid = true;
+        this.pivotGridContainer = this.enums.NC_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.NC_LIST_PIVOT_GENERIC_NAME;
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
@@ -129,16 +132,14 @@ class NcListController extends NonconformanceController {
             this.passedQuery = null;
         } else if (this.domain.getNcList().length > 0) {
             this.ncListGridData = this.domain.getNcList();
-            this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.ncListGridData,
                 "paginate": false,
                 "pageSize": 8
             });
-            setTimeout(() => {
-                //add data segments in the grid columns
-                self.buildAdditionalGridColumns(self);
-            }, 0);
+            this.timeout(() => {
+                this.setPivotGridConfig();
+            }, 100);
         } else {
             var params;
             if (this.domain.query) {
@@ -275,61 +276,6 @@ class NcListController extends NonconformanceController {
         return s1[1];
     }
 
-    buildAdditionalGridColumns(self) {
-        let dataGrid = getGridInstance(self.ncListGridContainer);
-
-        let addon;
-        if (self.ncListGridData && self.ncListGridData[0] && self.ncListGridData[0].additionalFields) {
-            addon = self.ncListGridData[0].additionalFields;
-        }
-
-        if (!addon) {
-            return;
-            // addon = [];
-        }
-
-        let columns = self.ncListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
-        let state = dataGrid.state();
-
-        // dataGrid.beginUpdate();
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            columns.push(column);
-        }
-
-        dataGrid.option("columns", columns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        // dataGrid.endUpdate();
-    }
-
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
@@ -382,8 +328,10 @@ class NcListController extends NonconformanceController {
                     } else {
                         $('#ncDisposition').show();
                     }
+                    this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow();
+                    this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
                 }
 
                 if (self.mapSource) {
@@ -530,7 +478,7 @@ class NcListController extends NonconformanceController {
             e.toolbarOptions.items.unshift(settings);
 
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded);
+            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded, 'ncListPivot');
         };
         gridConfig.customizeExportData = (columns, rows) => {
             // this is a deprecated method, but continuing with this as system does not have ExcelJS package
@@ -594,14 +542,12 @@ class NcListController extends NonconformanceController {
                     if (data.message) {
                         self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                     }
+                    self.pivotGridConfig = {};
+                    self.loadPivotGrid = false;
                     let datagrid = getGridInstance(this.ncListGridContainer);
                     datagrid.beginUpdate();
                     self.ncListGridData = data.ncList ? data.ncList : [];
-
-                    self.buildAdditionalGridColumns(self);
                     self.updateDateGridColumnsToMapSource(self);
-
-                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
                     self.mapSource = new DevExpress.data.DataSource({
                         "store":    self.ncListGridData,
                         "paginate": false,
@@ -622,6 +568,11 @@ class NcListController extends NonconformanceController {
                         // self.listGridSelect(self.ncListGridData[0], true);
                     }
                     datagrid.endUpdate();
+
+                    self.timeout(() => {
+                        self.loadPivotGrid = true;
+                        self.setPivotGridConfig();
+                    }, 100);
                 }
                 self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
                 // var dataGrid = getGridInstance(self.ncListGridContainer);
@@ -662,6 +613,7 @@ class NcListController extends NonconformanceController {
                         if (!data.message || data.messageType === 'INFO') {
                             self.domain.setNcData(data.data);
                             super.setHeaderInfo(data.data.ncRecord, self.parentScope);
+                            self.domain.relatedNcTypeAllowsEdit = self.getNcTypeAllowEdit(self);
                             self.clearSelectedLetterAndLine();
                             if (data.data.ncRecord) {
                                 self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
@@ -1354,6 +1306,22 @@ class NcListController extends NonconformanceController {
             default:
                 return false;
         }
+    }
+
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.ncListGridContainer);
+        let columns = this.ncListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.ncListGridData, columns, []);
+        return additionalColumns;
     }
 }
 

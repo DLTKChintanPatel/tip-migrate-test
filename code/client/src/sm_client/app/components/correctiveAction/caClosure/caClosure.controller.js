@@ -1,9 +1,10 @@
-// LINT_TAG D72B28EC00C3739788FC8325DAC0C95E45BDDEAB4568A57938D11E4346746864
+// LINT_TAG DD1E6D64471557B93F28D75F0D76275789E5115A4E994CC83B7F53A00993168A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class CaClosureController extends CorrectiveActionController {
     constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -526,6 +527,14 @@ class CaClosureController extends CorrectiveActionController {
         this.assignUILayoutDataSources( d7EffectivenessView);
     }
 
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.teamRecognitionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.d7EffectivenessView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
+    }
+
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen () {
         this.caData = this.domain.getCaData();
@@ -608,6 +617,9 @@ class CaClosureController extends CorrectiveActionController {
 
     saveCAData() {
         return new Promise( (resolve, reject) => {
+            //if auto processing flags are not resetting properly. setting default to false as closure does not have follow  up editability.
+            this.caRecord.isFollowupTextRevised = "F";
+            this.caRecord.isFollowupAttachmentRevised = "F";
             let coRecordParams = angular.copy( this.caRecord );
             coRecordParams.correct = angular.copy(this.caRecord);
             this.formatDatesDB ( coRecordParams );
@@ -756,6 +768,7 @@ class CaClosureController extends CorrectiveActionController {
             }, 100);
         }
         this.assingViewDataSources( this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView);
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     updateMemosTextForLetter () {
@@ -1062,7 +1075,7 @@ class CaClosureController extends CorrectiveActionController {
                 "screenName":   this.name,
                 "typeCode":     this.caType ? this.caType.type : null,
                 "typeRev":      this.caType ? this.caType.typeRev : null,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.caType ? this.caType.businessUnit : null
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
@@ -1266,7 +1279,7 @@ class CaClosureController extends CorrectiveActionController {
             "screenName":   this.name,
             "typeCode":     this.caType.type,
             "typeRev":      this.caType.typeRev,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.caType.businessUnit,
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
@@ -1360,12 +1373,14 @@ class CaClosureController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+                }
+            });
         }
     }
 

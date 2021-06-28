@@ -1,4 +1,4 @@
-// LINT_TAG 1DE3A40B477636C3ACBB007A3A05A3F582AB60FF73B444FCBB905830EBBB830E
+// LINT_TAG 220D9305ED7E39B94144A90D0672969AC0B988990A606FB98B8F8C7F3988462D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -583,7 +583,7 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
         this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
         this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
-        this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+        //this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
         this.workOrderData.planNumber = routeCodeRowData.planNumber;
         this.workOrderData.planRevision = routeCodeRowData.planRevision;
         this.workOrderData.woRoutingTemplate = "";

@@ -1,14 +1,15 @@
-// LINT_TAG 39E7811525D2722526371E91B10BD600EA59C1C43D513EA054C769728FB14AE8
+// LINT_TAG C02E549B5C85799E72F91AD548777ACF2F9CDAB579F515C3EDA71B29AAD52704
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
 
 class IntervalTypeQueryController extends IntervalTypeController {
-    constructor(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, $location, $timeout, intervaltypeservice) {
-        super(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope);
+    constructor(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, intervaltypeservice) {
+        super(intervalTypeQueryService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.fromState = $stateParams.fromState;
         this.intervalTypeQueryService = intervalTypeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -18,9 +19,11 @@ class IntervalTypeQueryController extends IntervalTypeController {
             $log.info( 'recordChanged' );
         } );
     }
+
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
@@ -43,6 +46,8 @@ class IntervalTypeQueryController extends IntervalTypeController {
                     this.domain.originalGridData = data.gtIntervalList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.domain.createMapSource();
                     this.navToListTab();
                 }
             } );

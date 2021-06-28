@@ -1,4 +1,4 @@
-// LINT_TAG 8AB63764D1B30BF45DB1687592AD80234E1BF68430B92BB65C37F9DDFFA37F5B
+// LINT_TAG F425B5548D070FA62C987527E118C41CB69048767EDC00BAFAB1B1F1B8F32389
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -71,7 +71,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
 
     loadListData() {
         if (this.domain.globalParamsGridData && this.domain.globalParamsGridData.length > 0 && this.$state.previousState.name.includes("ipglobalparams")) {
-            this.ipGlobalParamsHistory = this.domain.globalParamsGridData ? this.domain.globalParamsGridData : [];
+            this.ipGlobalParamsHistory = this.domain.globalParamsGridData ? angular.copy(this.domain.globalParamsGridData) : [];
             this.resetGridSettings();
         } else {
             let params = {
@@ -86,7 +86,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                         item.aqlDflt = `${item.aqlDflt}`;
                     }
                     this.domain.globalParamsGridData = data.ipSetupList;
-                    this.ipGlobalParamsHistory = this.domain.globalParamsGridData;
+                    this.ipGlobalParamsHistory = angular.copy(this.domain.globalParamsGridData);
                     this.resetGridSettings();
                 }
             });
@@ -94,7 +94,6 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
     }
 
     resetGridSettings() {
-        this.pivotGridConfig = updatePivotGridConfig( this.ipGlobalParamsHistory );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.ipGlobalParamsHistory,
@@ -219,8 +218,6 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ipGlobalParamsHistoryGridContainer, self.ipGlobalParamsHistoryGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ipGlobalParamsHistoryGridContainer, self.ipGlobalParamsHistoryGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
     }

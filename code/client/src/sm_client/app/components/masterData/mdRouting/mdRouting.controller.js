@@ -1,4 +1,4 @@
-// LINT_TAG CF6EB46182970EE256E15072A14AEE94F0CE505260009201E035F4039EB66282
+// LINT_TAG 248E426FF46E269EBE3E1F25F49DF48E3328BDC318CF053E850022D443ED6BA4
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -94,35 +94,27 @@ class mdRoutingController extends masterDataController {
 
     //navigation
     prevRecord() {
-        if (this.domain.routingList && this.domain.routingList.length > 1 && this.domain.selectedRoutingIndex > 0) {
-            this.domain.selectedRoutingIndex--;
-            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
-            this.getRouteCodeData(this.domain.selectedRouting);
-        }
+        this.domain.selectedRoutingIndex--;
+        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
+        this.getRouteCodeData(this.domain.selectedRouting);
     }
 
     nextRecord() {
-        if (this.domain.routingList && this.domain.routingList.length > 1 && this.domain.selectedRoutingIndex < this.domain.routingList.length - 1) {
-            this.domain.selectedRoutingIndex++;
-            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
-            this.getRouteCodeData(this.domain.selectedRouting);
-        }
+        this.domain.selectedRoutingIndex++;
+        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
+        this.getRouteCodeData(this.domain.selectedRouting);
     }
 
     firstRecord() {
-        if (this.domain.routingList && this.domain.routingList.length > 1) {
-            this.domain.selectedRoutingIndex = 0;
-            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
-            this.getRouteCodeData(this.domain.selectedRouting);
-        }
+        this.domain.selectedRoutingIndex = 0;
+        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
+        this.getRouteCodeData(this.domain.selectedRouting);
     }
 
     lastRecord() {
-        if (this.domain.routingList && this.domain.routingList.length > 1) {
-            this.domain.selectedRoutingIndex = this.domain.routingList.length - 1;
-            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
-            this.getRouteCodeData(this.domain.selectedRouting);
-        }
+        this.domain.selectedRoutingIndex = this.domain.gridDataResults.length - 1;
+        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
+        this.getRouteCodeData(this.domain.selectedRouting);
     }
 
     allowFirst() {
@@ -143,8 +135,8 @@ class mdRoutingController extends masterDataController {
 
     allowNext() {
         let result = false;
-        if ( this.domain.routingList ) {
-            result = (this.domain.selectedRoutingIndex < (this.domain.routingList.length - 1) ? true : false);
+        if ( this.domain.gridDataResults ) {
+            result = (this.domain.selectedRoutingIndex < (this.domain.gridDataResults.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
@@ -154,8 +146,8 @@ class mdRoutingController extends masterDataController {
 
     allowLast() {
         let result = false;
-        if ( this.domain.routingList ) {
-            result = (this.domain.selectedRoutingIndex < (this.domain.routingList.length - 1) ? true : false);
+        if ( this.domain.gridDataResults ) {
+            result = (this.domain.selectedRoutingIndex < (this.domain.gridDataResults.length - 1) ? true : false);
             if (this.domain.recordEdited == true) {
                 result = false;
             }
@@ -184,7 +176,8 @@ class mdRoutingController extends masterDataController {
 
     allowCopy() {
         let result = false;
-        if (this.domain.recordEdited != true && this.domain.routingData && this.domain.routingData.routeCode && this.domain.active != false) {
+        if (this.domain.recordEdited != true && this.domain.routingData && this.domain.routingData.routeCode
+                && this.domain.routingData.routeCode.planApprovalStatus == 'APPROVED' && this.domain.active != false) {
             result = true;
         }
         return result;
@@ -269,15 +262,19 @@ class mdRoutingController extends masterDataController {
                         angular.element( '#generalRoutingWarningModal' ).modal( 'show' );
                     }
                 } else {
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.routingList.push( data.data.routeCode );
-                        this.domain.selectedRouting = data.data.routeCode;
-                        this.domain.selectedRoutingIndex =  this.domain.routingList.length - 1 ;
+                    let routeCode = data.data.routeCode;
+                    if (this.domain.newRecord) {
+                        this.domain.routingList.push(routeCode);
+                        this.domain.gridDataResults.push(routeCode);
+                        this.domain.selectedRoutingIndex = this.domain.gridDataResults.length - 1;
                     } else {
-                        this.domain.routingList[this.domain.selectedRoutingIndex] = data.data.routeCode;
-                        this.domain.selectedRouting = data.data.routeCode;
+                        let index = this.domain.routingList.indexOf(this.domain.selectedRouting);
+                        if (index != -1) {
+                            this.domain.routingList.splice(index, 1, routeCode);
+                        }
+                        this.domain.gridDataResults[this.domain.selectedRoutingIndex] = routeCode;
                     }
-                    this.domain.routingData = data.data;
+                    this.domain.selectedRouting = routeCode;
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
                     angular.element('#copyRouteCodeModal').modal('hide');
@@ -338,6 +335,9 @@ class mdRoutingController extends masterDataController {
             "routeRev":          this.domain.selectedRouting.routeRev,
             "alternate":         this.domain.selectedRouting.alternate,
             "routingSequenceId": this.domain.selectedRouting.routingSequenceId,
+            "planNumber":        this.domain.selectedRouting.planNumber,
+            "planRevision":      this.domain.selectedRouting.planRevision,
+            "mrpRouteRev":       this.domain.selectedRouting.mrpRouteRev
         };
         this.dataService.deleteRoutingData(params)
             .then(data => {
@@ -346,11 +346,7 @@ class mdRoutingController extends masterDataController {
                     this.warningMessage = data.data.message;
                     angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
-                    this.domain.routingList.splice(this.domain.selectedRoutingIndex, 1);
-                    this.domain.selectedRouting = null;
-                    this.domain.selectedRoutingIndex = null;
-                    this.domain.routingData = [];
-                    this.navigateToListTab();
+                    this.removeFromGrid();
                 }
             });
     }
@@ -373,19 +369,36 @@ class mdRoutingController extends masterDataController {
                     this.warningMessage = data.data.message;
                     angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
-                    this.domain.routingList.splice(this.domain.selectedRoutingIndex, 1);
-                    this.domain.selectedRouting = null;
-                    this.domain.selectedRoutingIndex = null;
-                    this.domain.routingData = [];
-                    this.navigateToListTab();
+                    this.removeFromGrid();
                 }
             });
+    }
+
+    removeFromGrid() {
+        let index = this.domain.routingList.indexOf(this.domain.selectedRouting);
+        if (index != -1) {
+            this.domain.routingList.splice(index, 1);
+        }
+        if (this.domain.gridDataResults.length > 0) {
+            this.domain.gridDataResults.splice(this.domain.selectedRoutingIndex, 1);
+            if (this.domain.selectedRoutingIndex > 0) {
+                this.domain.selectedRoutingIndex--;
+            } else {
+                this.domain.routingData = [];
+            }
+            this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
+        }
+        if (this.$state && this.$state.current && this.$state.current.name.includes("app.masterdata.mdrouting.mdroutinglist")) {
+            this.Scope.$broadcast('ROUTING_CHANGED');
+        } else {
+            this.navigateToListTab();
+        }
     }
 
     cancelRouting() {
         this.domain.recordEdited = false;
         this.domain.newRecord = false;
-        this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
+        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         this.getRouteCodeData(this.domain.selectedRouting);
     }
 

@@ -38,7 +38,7 @@
     <div class = "row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-sm btn-primary noMargin" type="button" name="button" ng-click="vm.reassignChPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseCh()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
+            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse() || !vm.domain.relatedChTypeAllowsEdit" ng-click="vm.reverseCh()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
             <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showChSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vm.vari[0].CREATE_NC}}" ng-disabled="!vm.allowNcCreate()" ng-click="vm.ncCreateClick()">{{vm.vari[0].CREATE_NC}}</button>
             <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vm.vari[0].CREATE_CA}}" ng-disabled="!vm.allowCaCreate()" ng-click="vm.caCreateClick()">{{vm.vari[0].CREATE_CA}}</button>
@@ -157,7 +157,7 @@
                             {{vm.vari[0].DATE_CREATED}}: <span class="blue-text">{{vm.chDateCreat}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vm.vari[0].DATE_COMPLAINT}}: <span class="blue-text">{{vm.businessUnit}}</span>
+                            {{vm.vari[0].DATE_COMPLAINT}}: <span class="blue-text">{{vm.dateComplaint}}</span>
                         </div>
                     </div>
                     <div class="row">
@@ -204,7 +204,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.chTypeSelectCancelClick()">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-hide="vm.chPwAdmin.allowDocumentCreation =='F'" ng-click="vm.chTypeSelectOkClick()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disabled="vm.disableChTypeModalOk()" ng-hide="vm.chPwAdmin.allowDocumentCreation =='F'" ng-click="vm.chTypeSelectOkClick()">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>

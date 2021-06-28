@@ -1,4 +1,4 @@
-// LINT_TAG CA8731E1747EE6DA7957A8D01D45D98EE809E603CCF14A6825B30300F0FA43B8
+// LINT_TAG 1A5CD8CD7A5A16FB057DD234873B9D24320FD86453367999DD637F4E8EC82D0E
 
 'use strict';
 import angular from 'angular';
@@ -23,6 +23,8 @@ import shopFloorExecutionModule from '../../../common/moduleSetup/shopFloorExecu
 import temperatureControlledInventoryModule from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule';
 import masterDataModule from '../../../common/moduleSetup/masterDataModule/masterDataModule';
 import advProductQualityModule from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule';
+import riskManagementModule from '../../../common/moduleSetup/riskManagementModule/riskManagementModule';
+import failureModeEffectsModule from '../../../common/moduleSetup/failureModeEffectsModule/failureModeEffectsModule';
 
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
@@ -50,7 +52,9 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
     shopFloorExecutionModule.name,
     temperatureControlledInventoryModule.name,
     masterDataModule.name,
-    advProductQualityModule.name
+    advProductQualityModule.name,
+    riskManagementModule.name,
+    failureModeEffectsModule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

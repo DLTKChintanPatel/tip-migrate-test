@@ -1,9 +1,9 @@
-// LINT_TAG BEB8D703C6334F7CB839057930954B6A04242B28D6079677A8FDB211B37A5C7
+// LINT_TAG 5F802D20C4FDBA8CD8E6DE19A375DD260829BAB150007BAA54BEF789EB1CB3CB
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../../grid/grid.controller';
 
 class ApprovalGroupListController extends ApprovalGroupController {
     constructor(approvalGroupListService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $location, $timeout, approvalgroupservice) {

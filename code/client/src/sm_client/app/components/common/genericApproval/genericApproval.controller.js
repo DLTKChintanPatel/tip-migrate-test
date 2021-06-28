@@ -1,8 +1,8 @@
-// LINT_TAG F9F4966812E5E8B0A7BACC0E01605CCADCB1C733289F4A4570EE500968F47AC5
+// LINT_TAG 83F6B6FE87957DEB3C9CD607D25413E37056CDD8BA131FB829A591439DEC1A61
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
-import { getGridInstance } from '../../../components/grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../components/grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import ComponentController from '../../../components/components.controller';
 
@@ -18,7 +18,8 @@ class GaApprovalsController extends ComponentController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.gaApprovalsService = gaApprovalsService;
-        this.gaApprovalsGridContainer = 'gaApprovalsGridContainer';
+        this.gaApprovalsGridContainer = this.enums.GENERIC_APPROVALS_GRID_CONTAINER;
+        this.gaApprovalsGridGenericName = this.enums.GENERIC_APPROVALS_GRID_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
         this.gaApprovalsgridCanEdit = false;
         this.moduleInfo = this.parentVm.moduleInfo;
@@ -159,6 +160,7 @@ class GaApprovalsController extends ComponentController {
             this.memoText = "";
             this.setupAttachBars(this.commentsAttachSettings);
             this.setupAttachBars(this.updatecommentsAttachSettings);
+            this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
         }
 
         this.dateCompleted = null;
@@ -249,6 +251,10 @@ class GaApprovalsController extends ComponentController {
             }
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
         };
+        gridConfig.stateStoring = initGridStateStoring(this, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName, this.gridConfigList, this.vari[0]);
+        };
         return gridConfig;
     }
 
@@ -317,15 +323,7 @@ class GaApprovalsController extends ComponentController {
 
     reload (data) {
         this.loadGAApprovalsGrid();
-        if (this.parentVm.refreshWorkOrder) {
-            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
-        }
-        if (this.parentVm.refreshParentData) {
-            this.parentVm.refreshParentData();
-        }
-        if (this.parentVm.refreshSpecInstData) {
-            this.parentVm.refreshSpecInstData(data.snSpecInstructionsResponse);
-        }
+        this.notifyParentToUpdateData(data);
         if (data.gWorkOrderResponse) {
             if (data.gWorkOrderResponse.dateModifiedRouting && !this.fromMdWorkOrder) {
                 this.dateCompleted = this.dateToFrmtDateDetailedWithoutAmPm(data.gWorkOrderResponse.dateModifiedRouting);
@@ -333,6 +331,18 @@ class GaApprovalsController extends ComponentController {
             if (data.gWorkOrderResponse.whoModifiedRouting && !this.fromMdWorkOrder) {
                 this.whoCompleted = data.gWorkOrderResponse.whoModifiedRouting;
             }
+        }
+    }
+
+    notifyParentToUpdateData(data) {
+        if (this.parentVm.refreshWorkOrder) {
+            this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
+        }
+        if (this.parentVm.refreshParentData) {
+            this.parentVm.refreshParentData();
+        }
+        if (this.parentVm.refreshSpecInstData && data.snSpecInstructionsResponse) {
+            this.parentVm.refreshSpecInstData(data.snSpecInstructionsResponse);
         }
     }
 
@@ -434,8 +444,13 @@ class GaApprovalsController extends ComponentController {
                     if (data.isValid == true) {
                         this.markApprovalAs(status);
                     } else {
-                        this.nextStatus = status;
-                        angular.element('#changeApprovalModel').modal('show');
+                        if ( this.userData.samlUser != true || (this.userData.samlUser == true && this.userData.setupObj.suppressSsoApproval != 'T')) {
+                            this.nextStatus = status;
+                            angular.element('#changeApprovalModel').modal('show');
+                        } else {
+                            let message = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;;
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        }
                     }
                 }
             });
@@ -515,12 +530,7 @@ class GaApprovalsController extends ComponentController {
                             }
                         });
                         if (approved) {
-                            if (this.parentVm.refreshWorkOrder) {
-                                this.parentVm.refreshWorkOrder(data.gWorkOrderResponse, data.updatedChildWorkOrders);
-                            }
-                            if (this.parentVm.refreshParentData) {
-                                this.parentVm.refreshParentData();
-                            }
+                            this.notifyParentToUpdateData(data);
                         }
                     }
                     this.loadGAApprovalsGrid();

@@ -1,4 +1,4 @@
-// LINT_TAG 61061A97DC40FADD7D65AFBC4FE4A53B5F4317B3EBD375D0A9579520A160DF30
+// LINT_TAG EA20383F7B864B7BE22F66FE29C97DB88FE3A506EE86124F00764AB658C78079
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,14 +82,14 @@ class RIResultController extends ReceivingInspectionController {
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
-            this.getAttachmentSettings();
+            this.getRIResultAttachmentSettings();
             this.clearQuantities();
             this.domain.setFlagChange(false);
         });
 
         this.setAccess();
-        this.getAttachmentSettings();
-        this.loadUILayout();
+        this.getRIResultAttachmentSettings();
+        //this.loadUILayout();
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
             if (this.objectIsEmpty(this.domain.riPwAdmin)) {
@@ -100,9 +100,9 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadData();
             }
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
-            this.loadUILayout();
+            //this.loadUILayout();
             this.loadResultRemarks();
-            this.getAttachmentSettings();
+            this.getRIResultAttachmentSettings();
             $timeout(() => {
                 this.clearQuantities();
             }, 300);
@@ -116,7 +116,8 @@ class RIResultController extends ReceivingInspectionController {
 
     setAccess() {
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
-        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
+        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
+                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord;
     }
 
     loadData() {
@@ -150,7 +151,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
-                this.getAttachmentSettings();
+                this.getRIResultAttachmentSettings();
                 this.clearQuantities();
                 this.loadRiCritRequiredToolsValidationData();
             }
@@ -185,8 +186,11 @@ class RIResultController extends ReceivingInspectionController {
             this.domain.modifiedRiIdentRec.riRecord.countryOfMelt = this.domain.riSetup.countryOfMelt;
         }
         this.defaultUiFields();
-        let uiView = this.getUILayoutView();
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+        this.loadUiExisting().then(()=>{
+            let uiView = this.getUILayoutView();
+            this.domain.lookUpUIElementById = super.createAndLoadLookUpMap(uiView);
+            this.initUISortingOptions();
+            this.loadCustomElementsData();
             uiView.forEach(view => {
                 this.assignUILayoutDataSources(view);
                 if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
@@ -209,10 +213,77 @@ class RIResultController extends ReceivingInspectionController {
                     });
                 }
             });
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+        });
+    }
+
+    loadUiExisting() {
+        if (this.isFromRiUIConfig && (this.riParametersDomain.nontraceableResultUILayoutChanged && this.name == 'nonTraceableResultRI')) {
+            let uiView = angular.fromJson(this.riParametersDomain.nontraceableResultUILayout);
+            this.processUILayoutString(uiView);
+            return new Promise((resolve) => {
+                resolve();
+            });
+        } else if (this.isFromRiUIConfig && (this.riParametersDomain.traceableResultUILayoutChanged && this.name == 'traceableResultRI')) {
+            let uiView = angular.fromJson(this.riParametersDomain.traceableResultUILayout);
+            this.processUILayoutString(uiView);
+            return new Promise((resolve) => {
+                resolve();
+            });
+        } else {
+            return this.$q((resolve, reject) => {
+                this.loadCustomElements(this.fieldReadOnly).then(() => {
+                    let params = {
+                        "loginId":      this.userData.loginId,
+                        "screenName":   this.name,
+                        "typeCode":     'RI',
+                        "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    super.loadUILayout(params).then(result => {
+                        if (result && angular.isString(result.layoutObject)) {
+                            let uiView = angular.fromJson(result.layoutObject);
+                            if (result.layoutObject) {
+                                $log.info("Loading custom layout from server");
+                                this.processUILayoutString(uiView);
+                            }
+                        } else {
+                            if (result && result.message) {
+                                $log.warn("Error from server on uiLoad: ", result.message);
+                            }
+                        }
+                        resolve([]);
+                    });
+                });
+            });
+        }
+    }
+    processUILayoutString(uiLayoutObj) {
+        let allSavedElements = [];
+        let allDefaultElements = [];
+        if (this.name == "nonTraceableResultRI") {
+            allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.RIDrawerView, uiLayoutObj.inspectedQuantityView, uiLayoutObj.quantityView, uiLayoutObj.criticalView ]);
+            allDefaultElements = super.createAndLoadLookUpMap([ this.RIDrawerView, this.inspectedQuantityView, this.quantityView, this.criticalView ]);
+            if (uiLayoutObj.inspectedQuantityView) {
+                this.inspectedQuantityView = this.mergeUiLayout(uiLayoutObj.inspectedQuantityView, this.inspectedQuantityView, allSavedElements, allDefaultElements);
+            }
+        } else {
+            allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.RIDrawerView, uiLayoutObj.quantityView, uiLayoutObj.criticalView ]);
+            allDefaultElements = super.createAndLoadLookUpMap([ this.RIDrawerView, this.quantityView, this.criticalView ]);
+        }
+        if (uiLayoutObj.RIDrawerView) {
+            this.RIDrawerView = this.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView, allSavedElements, allDefaultElements);
+        }
+
+        if (uiLayoutObj.quantityView) {
+            this.quantityView = this.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
+        }
+        if (uiLayoutObj.criticalView) {
+            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
         }
     }
 
-    getAttachmentSettings() {
+    getRIResultAttachmentSettings() {
         this.inspectorsRemarksSettings = {
             "isViewOnly":          this.fieldReadOnly,
             "moduleType":          "RI",
@@ -237,6 +308,7 @@ class RIResultController extends ReceivingInspectionController {
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.setupAttachBars(this.faiScopeSettings);
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     loadResultRemarks() {
@@ -283,7 +355,9 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     inspectorsRemarksSaveEvent(attachmentGrp) {
-        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        }
         this.valueChanged();
     }
 
@@ -303,7 +377,9 @@ class RIResultController extends ReceivingInspectionController {
 
     // Fai Completion
     faiScopeAttachSaveEvent(attachmentGrp) {
-        this.riFirstArticle.faiScopeAttachGrp = attachmentGrp;
+        if (this.riFirstArticle) {
+            this.riFirstArticle.faiScopeAttachGrp = attachmentGrp;
+        }
     }
 
     defaultFaiRecord () {
@@ -428,6 +504,38 @@ class RIResultController extends ReceivingInspectionController {
             }
             isValid = false;
         }
+        //check for criterias which require tools but do not specify which ones.
+        if (this.riCriteriaRecordList.length > 0) {
+            let critCodes = [];
+            this.riCriteriaRecordList.forEach(item => {
+                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
+                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
+                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
+                    });
+                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
+                        critCodes.push(item.critCode);
+                    }
+                }
+            });
+            if (critCodes.length > 0) {
+                if (this.domain.riSetup.toolNumbersEntered == 'P') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                    warningMessage = warningMessage.replace("%1%", critCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
+                    warningMessage = warningMessage.replace("%1%", critCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.inspectionComplete(true);
+                            }
+                        });
+                }
+                isValid = false;
+            }
+        }
+
         return isValid;
     }
 
@@ -1636,6 +1744,7 @@ class RIResultController extends ReceivingInspectionController {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
             super.lockRecord(this.domain.currentSelectedRI.risn);
         }
+        this.domain.isResultsTabEdited = true;
         super.valueChanged();
     }
 
@@ -1709,6 +1818,34 @@ class RIResultController extends ReceivingInspectionController {
 
     markRiApproved() {
         this.saveRiResult(false, true);
+    }
+
+    saveConfiguration() {
+        this.updateRecordsToElementsRelation();
+
+        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
+        let inspectedQuantityView = this.getViewWithoutDataSources(this.inspectedQuantityView);
+        let quantityView = this.getViewWithoutDataSources(this.quantityView);
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+
+        let uiLayout = { "RIDrawerView": RIDrawerView, "inspectedQuantityView": inspectedQuantityView, "quantityView": quantityView, "criticalView": criticalView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     'RI',
+            "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessRiIdent').modal('show');
+            }
+        });
     }
 }
 

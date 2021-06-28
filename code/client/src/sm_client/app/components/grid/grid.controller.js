@@ -1,8 +1,9 @@
-// LINT_TAG 29DEB041CF00FEA63C61603A15AA899D13B0D4C46CAA984BDEA954B74594A456
+// LINT_TAG 87EFB59EF44566A0B8B62089D34C07704E5B96512BC34A47B270BFC2AAE16A05
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
+import { setPivotGridConfigs } from '../pivotGrid/pivotGrid.controller';
 
 function getColumnIndex ( columns, dataIndex ) {
     for ( let i = 0; i < columns.length; i++ ) {
@@ -17,7 +18,7 @@ export function getGridInstance ( containerName ) {
     return $( '#' + containerName ).dxDataGrid( 'instance' );
 }
 
-export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
+export function activatePivotGrid ( thisGrid, lang, findFormLoaded, pivotGridContainer ) {
     let pivotbutton = {
         "location": "after",
         "widget":   "dxButton",
@@ -30,15 +31,10 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
                 }
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#pivotGrid' ).modal( 'show' );
-                    var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
-                    if (pivotGridInstance) {
-                        let dataSource = pivotGridInstance.getDataSource();
-                        //Hold execution until pivot grid popup open completely
-                        setTimeout( function () {
-                            if ( dataSource._data.rows.length == 0 ) {
-                                pivotGridInstance.getFieldChooserPopup().show();
-                            }
-                        }, 250 );
+                    //var pivotGridInstance = $( "#" + pivotGridContainer ).dxPivotGrid( "instance" );
+                    var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
+                    if (chartInstance) {
+                        chartInstance.render();
                     }
                 }, 0);
             }
@@ -47,12 +43,21 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
     thisGrid.toolbarOptions.items.unshift( pivotbutton );
 }
 
-export function updatePivotGridConfig ( listGridData ) {
-    pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig();
-    pivotGridConfig.gridConfig.dataSource = {
-        "store": listGridData
-    };
-    return pivotGridConfig;
+export function updatePivotGridConfig ( listGridData, pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric, columns ) {
+    if (listGridData && pivotGridContainer && pageScope && globalConfigList && pivotGridContainerGeneric ) {
+        pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig(pivotGridContainer, pageScope, globalConfigList, pivotGridContainerGeneric);
+        var pivotGridDataSource = new DevExpress.data.PivotGridDataSource({
+            "store":  listGridData,
+            "fields": columns
+        });
+        pivotGridConfig.gridConfig.dataSource = pivotGridDataSource;
+        pivotGridConfig.fieldChooserOptions.dataSource = pivotGridDataSource;
+        var fieldchooser = $("#pivotgridfieldchoosercontainer").dxPivotGridFieldChooser("instance");
+        if (fieldchooser) {
+            fieldchooser.option("dataSource", pivotGridDataSource);
+        }
+        return pivotGridConfig;
+    }
 }
 
 export function getQueryConfig ( thisGrid, pageScope, lang ) {

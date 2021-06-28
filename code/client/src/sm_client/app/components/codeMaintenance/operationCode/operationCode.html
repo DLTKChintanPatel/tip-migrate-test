@@ -19,7 +19,7 @@
             <button class="btn btn-md" ng-if="vm.isFromMfgPlan" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">{{vm.vari[0].HEADER}}</button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.disableAddToPlan()" ng-click="vm.addPlanToOperationCode()" ng-hide="vm.hideManufactureElements()">{{vm.vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.disabledCopyOperation()" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
-            <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="vm.domain.accessType != 'E' || !vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="vm.domain.accessType != 'E' || !vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I' || vm.viewOnlyCheckForMfgPlan()">{{vm.vari[0].REACTIVATE}}</button>
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Refresh" ng-hide="vm.hideManufactureElements()" ng-disabled="vm.disabledRefreshBtn()" ng-click="vm.refreshList()"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
@@ -27,12 +27,8 @@
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowNext()"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="(vm.domain.currentSelectedOperationRecord && vm.domain.currentSelectedOperationRecord.rstatus == 'I') || vm.domain.accessType != 'E' || vm.domain.createNewDisable || (vm.isFromMfgPlan 
-            && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
-            || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.createNewOperationCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.accessType != 'E'  || (vm.isFromMfgPlan &&
-            (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-            || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="(vm.domain.currentSelectedOperationRecord && vm.domain.currentSelectedOperationRecord.rstatus == 'I') || vm.domain.accessType != 'E' || vm.domain.createNewDisable || vm.viewOnlyCheckForMfgPlan()" ng-click="vm.createNewOperationCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.accessType != 'E' || vm.viewOnlyCheckForMfgPlan()" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>  
             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="vm.disableAuditTrail()" ng-click="vm.openAuditTrailModal()">

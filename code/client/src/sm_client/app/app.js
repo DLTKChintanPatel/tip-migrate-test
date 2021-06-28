@@ -1,4 +1,4 @@
-// LINT_TAG EB171056824987A41B4F7B54A552E1ABDAF4AA6F583D3EADB8100D45300EB4B7
+// LINT_TAG 213C6F63529EA475CDDCEF9CED1C60D2D25997D69E89DBCF0C3F68E2FED32329
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -10,6 +10,7 @@ import tipSplitter from './components/splitter/splitter';
 import assetTypeStockRoomSelect from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect';
 import domain from './components/transfer/transfer.domain';
 import helpForm from './components/common/modalHelpDoc/helpForm';
+import downloadFile from './components/common/downloadFile/downloadFile';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -29,7 +30,8 @@ let appModule = angular.module( 'app', [
     tipSplitter.name,
     Common.name,
     Components.name,
-    helpForm.name
+    helpForm.name,
+    downloadFile.name
 ] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
 //     // when there is an empty route, redirect to /app/dashboard
@@ -69,6 +71,7 @@ let appModule = angular.module( 'app', [
                             $log.info("isSamlUser :", data.data.samlUser);
                             if (data.data.samlUser === true) {
                                 window.localStorage.setItem('ssoapproverlogin', true);
+                                dataService.loginSuccess(data.data.loginId, data.data.businessUnit);
                             } else {
                                 window.localStorage.removeItem('ssoapproverlogin');
                                 window.localStorage.removeItem('moduleSn');
@@ -105,8 +108,8 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('loginIdModify');
                                 window.localStorage.removeItem('ncNumber');
                                 window.localStorage.removeItem('siteCode');
-                                window.localStorage.removeItem('supplierNumber');        
-                                window.localStorage.removeItem('securityGroups');  
+                                window.localStorage.removeItem('supplierNumber');
+                                window.localStorage.removeItem('securityGroups');
                             }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );

@@ -1,14 +1,15 @@
-// LINT_TAG 683C2546DF27C25ADAB9E8609453EBB06123194D4C61AD789F879429D9839BED
+// LINT_TAG C4D0817D03E716129ACE5F7520D99C509967611DA0686DDFF022900744F3441
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
 
 class AssetLimitationQueryController extends AssetLimitationController {
-    constructor(assetLimitationQueryService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, $location, $timeout, assetlimitationservice) {
-        super(assetLimitationQueryService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope);
+    constructor(assetLimitationQueryService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, messageDialogBoxService, $location, $timeout, assetlimitationservice) {
+        super(assetLimitationQueryService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.fromState = $stateParams.fromState;
         this.assetLimitationQueryService = assetLimitationQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -18,6 +19,7 @@ class AssetLimitationQueryController extends AssetLimitationController {
             $log.info( 'recordChanged' );
         } );
     }
+
     clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

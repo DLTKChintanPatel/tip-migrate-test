@@ -1,4 +1,4 @@
-// LINT_TAG BFB7BAF95E8AF98DF72F4E6264B62F6AE4EC8E95F9EA9B3E24F7F294061A798D
+// LINT_TAG 8489BD240B4F392498F49BDBE5385708C4ABBABB7D490877A4158DA438A656CC
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -119,8 +119,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         // } );
 
         $( '#minimumDecimalPrecision' ).on( 'input', function () {
-            var value = $( this ).val();
-            if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
+            let value = $( this ).val();
+            if (!isNaN(value) && ( value !== '' ) && ( value.indexOf( '.' ) === -1 )) {
                 $( this ).val( Math.max( Math.min( value, 6 ), 1 ) );
                 self.dataChanged();
             }
@@ -193,6 +193,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
@@ -1304,8 +1309,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ipCommonCriteriaHistoryList );
         };
         return gridConfig;
     }

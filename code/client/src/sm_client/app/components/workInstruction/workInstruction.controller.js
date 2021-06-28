@@ -1,4 +1,4 @@
-// LINT_TAG 9339E0205DDD719AF43725F844B791211B797C56ACCAC84B1BE5E0C7D9C2A916
+// LINT_TAG E85502998E8D7C0A5353D87CDC0999F69AB10ACF07555A003C870CA53E9CCD0B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -10,6 +10,7 @@ import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkO
 import GridController, { gridDoubleClick } from '../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../grid/grid.controller';
 import { openStepOrderFindForm } from "../common/stepOrderFindForm/stepOrderFindForm.controller";
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import lodash from 'lodash';
 class WorkInstructionController extends ComponentController {
     constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
@@ -162,7 +163,11 @@ class WorkInstructionController extends ComponentController {
         } else if (this.$state.current.name.includes("app.workinstruction.workordersteprelation")) {
             this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
         } else if (this.$state.current.name.includes("app.workinstruction.workinstructionlist")) {
-            this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+            if (this.domain.workInstructions.queryType == "routing") {
+                this.$state.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
+            } else {
+                this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+            }
         }
     }
 
@@ -836,9 +841,7 @@ class WorkInstructionController extends ComponentController {
         let dataGrid = getGridInstance(this.opGridContainer);
         let rows = dataGrid.getSelectedRowsData();
         if (rows && rows.length > 0) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild( form );
+            downloadFileFromServer('POST', 'workInstructionChangeEventReport', this.prepParamsForReport());
         } else {
             this.messageDialogBoxService.show("MUST_SELECT_A_ROW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -849,34 +852,34 @@ class WorkInstructionController extends ComponentController {
         angular.element('#travelerReportModal').modal('hide');
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "workInstructionChangeEventReport";
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + "workInstructionChangeEventReport";
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
+    //     document.body.appendChild( form );
 
-        return form;
-    }
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    //     return form;
+    // }
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForReport () {
         let params = {};
@@ -1058,6 +1061,20 @@ class WorkInstructionController extends ComponentController {
             (operationStep.stepOrder < holdStepOrder ||
                 (operationStep.stepOrder == holdStepOrder && operationStep.stepOrderSub < holdStepOrderSub)
             );
+    }
+
+    headerPartNumberChanged() {
+        let params = {
+            "partNumber":   this.domain.workInstructions.header.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.workInstructionService.getPartNumberList(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.gItemMasterList && data.gItemMasterList.length > 0) {
+                this.domain.workInstructions.header.partRevision = data.gItemMasterList[0].partRevision;
+            }
+        });
     }
 }
 
