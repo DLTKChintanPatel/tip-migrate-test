@@ -1,4 +1,4 @@
-// LINT_TAG D5842AC08895AABB76AD518D8C87E39F37A57D46B228FBC47D2BF62F239B875B
+// LINT_TAG 627D9D05FD5B67BB5A47EC0BF6D7ED766A665B39A897376A0723E9C1FA40F23
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -280,8 +280,6 @@ class dmCategoryController extends dmTypeController {
         gridConfig.stateStoring = initGridStateStoring( self, self.dmcategoryTypeListGridContainer, self.dmcategoryTypeListGridGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.dmcategoryTypeListGridContainer, self.dmcategoryTypeListGridGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.categoryDmTypeList );
         };
         return gridConfig;
     }

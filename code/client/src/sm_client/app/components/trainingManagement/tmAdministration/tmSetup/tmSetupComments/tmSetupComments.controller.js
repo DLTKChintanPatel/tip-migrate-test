@@ -1,10 +1,11 @@
-// LINT_TAG 3CF0785FDF8D739460F3C8CC20AA612912DA7F2C580A2D34441EDDA78EF100A8
+// LINT_TAG 930927DCC40EB2DC5FF1505EF404481B9BF9F2BDD6612E59032FF03E0AB98F91
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import TmSetupController from '../tmSetup.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class TmSetupCommentsController extends TmSetupController {
     constructor(tmSetupCommentsService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmsetupservice) {
@@ -18,6 +19,7 @@ class TmSetupCommentsController extends TmSetupController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.tmSetupService = tmsetupservice;
         this.domain = tmsetupdomain;
+        this.hasSavedAttachmentBars = false;
 
         var self = this;
 
@@ -69,16 +71,18 @@ class TmSetupCommentsController extends TmSetupController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.setupAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.setupAttachSettings ];
     }
 
     loadTmSetupCommentsData() {
         this.setupAttachSettings.attachmentGrp = 0;
         if (this.domain.currentSelectedRecord) {
             this.setupAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            this.setupAttachSettings.isViewOnly = !this.domain.setScreenAccess();
+            this.setupAttachSettings.isViewOnly = this.domain.accessType != 'E';
             let memoTextReqDto = {
                 "moduleType":   "TM",
                 "rStatus":      "A",
@@ -100,6 +104,8 @@ class TmSetupCommentsController extends TmSetupController {
                 this.tmComments = "";
             }
         } else {
+            this.setupAttachSettings.attachmentGrp = 0;
+            this.setupAttachSettings.isViewOnly = true;
             this.tmComments = "";
         }
     }
@@ -127,6 +133,16 @@ class TmSetupCommentsController extends TmSetupController {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#tmParamsCommentsWarningModal' ).modal( 'show' );
+                    } else {
+                        if (!this.hasSavedAttachmentBars) {
+                            event.preventDefault();
+                            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                this.hasSavedAttachmentBars = true;
+                                this.$state.go(super.getGoingToState());
+                            });
+                        } else {
+                            // this.hasSavedAttachmentBars = false;
+                        }
                     }
                 }
                 doLogout = false;

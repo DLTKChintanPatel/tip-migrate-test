@@ -1,4 +1,4 @@
-// LINT_TAG 3C016647CE2FB517519328420DFAAF82AB45DAA18164493ECC17B865F5B357F8
+// LINT_TAG 44D01A454C2CBECEDA478357130BA2E7E6678DB70EF0C84FEEC5E52D98D2F06F
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -8,6 +8,7 @@ import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLev
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import ComponentController from '../../components.controller';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 var inputElem = null;
 
@@ -25,6 +26,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.clickedHeaderValuesYes = false;
+        this.attachmentBarsToSave = [];
 
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
@@ -45,6 +47,12 @@ class RiSpecificCriteriaController extends ComponentController {
             getGridInstance(self.newSpecCritGridContainer).option('columns', self.getListGridColumns(self.vari[0], self.showError));
             getGridInstance(self.prevSpecCritGridContainer).option('columns', self.getListGridColumns(self.vari[0]));
         });
+
+        $scope.$on('SET_ATTACHMENT_BARS_TO_SAVE', (event, arg) => {
+            self.attachmentBarsToSave = arg;
+        });
+
+        $scope.$emit('SET_ATTACHMENT_BARS_TO_SAVE', []);
 
         this.lookupObj = {
             "partNumber":    "PART_NUMBER",
@@ -378,6 +386,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
         this.domain.headerData = {};
+        cancelAttachmentBars(this.attachmentBarsToSave);
         this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
@@ -504,54 +513,55 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     saveDataToDb() {
-        $log.info("saveDataToDb");
-        this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
-        let params = {
-            "critRecord":           this.domain.modifiedCritRecord,
-            "requiredToolsList":    this.domain.requiredToolsList,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           (this.domain.modifiedCritRecord.riCriteriaPk != 0 && this.domain.modifiedCritRecord.riCriteriaPk > 0) ? false : true,
-            "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings,
-            "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
-        };
+        saveAttachmentBars(this.attachmentBarsToSave).then(() => {
+            this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
+            let params = {
+                "critRecord":           this.domain.modifiedCritRecord,
+                "requiredToolsList":    this.domain.requiredToolsList,
+                "businessUnit":         this.userData.businessUnit,
+                "isCreating":           (this.domain.modifiedCritRecord.riCriteriaPk != 0 && this.domain.modifiedCritRecord.riCriteriaPk > 0) ? false : true,
+                "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
+                "userAcceptedWarnings": this.domain.userAcceptedWarnings,
+                "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
+            };
 
-        return this.dataService.saveRiCriteriaRecord( params ).then( data =>{
-            $log.info( "saveDataToDb result: ", data );
-            let isSuccess = false;
-            if ( data.data.message ) {
-                if ( data.data.message == "RI_CRIT_EXIST" ) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element("#specCriteriaParentWarningModal").modal("show");
-                } else if (data.data.message == "RI_CRIT_NOT_FOUND") {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element("#specCriteriaParentWarningModal").modal("show");
+            return this.dataService.saveRiCriteriaRecord( params ).then( data =>{
+                $log.info( "saveDataToDb result: ", data );
+                let isSuccess = false;
+                if ( data.data.message ) {
+                    if ( data.data.message == "RI_CRIT_EXIST" ) {
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element("#specCriteriaParentWarningModal").modal("show");
+                    } else if (data.data.message == "RI_CRIT_NOT_FOUND") {
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element("#specCriteriaParentWarningModal").modal("show");
+                    } else {
+                        this.saveFunc = this.saveDataToDb;
+                        this.handleValidationErrors(data.data.message);
+                    }
                 } else {
-                    this.saveFunc = this.saveDataToDb;
-                    this.handleValidationErrors(data.data.message);
+                    isSuccess = true;
+                    // this.domain.modifiedCritRecord = null;
+                    if (params.isUpdating) {
+                        this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                    } else {
+                        this.domain.currentGridResults.push(data.data.critRecord);
+                        this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                        // this.domain.criteriaGridData.push( data.data.critRecord );
+                        // this.domain.headerDisable = false
+                    }
+                    // if ( params.isUpdating ) {
+                    //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                    // } else {
+                    //     this.domain.criteriaGridData.push( data.data.critRecord );
+                    //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
+                    //     this.domain.criteriaGridData.push(data.data.critRecord);
+                    // }
+                    this.setRecord(data.data.critRecord, this.Scope);
                 }
-            } else {
-                isSuccess = true;
-                // this.domain.modifiedCritRecord = null;
-                if (params.isUpdating) {
-                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
-                } else {
-                    this.domain.currentGridResults.push(data.data.critRecord);
-                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                    // this.domain.criteriaGridData.push( data.data.critRecord );
-                    // this.domain.headerDisable = false
-                }
-                // if ( params.isUpdating ) {
-                //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
-                // } else {
-                //     this.domain.criteriaGridData.push( data.data.critRecord );
-                //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
-                //     this.domain.criteriaGridData.push(data.data.critRecord);
-                // }
-                this.setRecord(data.data.critRecord, this.Scope);
-            }
-            return isSuccess;
-        } );
+                return isSuccess;
+            });
+        });
     }
 
     getRequiredToolsGridList(record) {
@@ -887,8 +897,6 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring(this, this.specCritWizListGridContainer, this.specCritWizListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.specCritWizListGridContainer, this.specCritWizListGenericName, this.gridConfigList, this.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.specCritWizList);
         };
         return gridConfig;
     }
@@ -900,8 +908,6 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring(this, this.newSpecCritGridContainer, this.newSpecCritGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.newSpecCritGridConfig);
         };
         return gridConfig;
     }
@@ -913,8 +919,6 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.height = 350;
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.prevSpecCritGridConfig);
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG F2AFD8356C303B3E81FE2D1BEFB02CB922F523A947B343A0951FE8DFB4F1675B
+// LINT_TAG 8489BD240B4F392498F49BDBE5385708C4ABBABB7D490877A4158DA438A656CC
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -193,6 +193,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
@@ -1304,8 +1309,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ipCommonCriteriaHistoryList );
         };
         return gridConfig;
     }

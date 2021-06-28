@@ -1,4 +1,4 @@
-// LINT_TAG BD123FBAEABE1A11565108A4707BBDB9B4E4D7B38CAB99F40EF49A84A2A1CDC1
+// LINT_TAG 481F6440EBB3F30FD9DAECB954CC96C0A7B696466A1B768D9F7A573E51A011A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -85,6 +85,7 @@ class ComplaintHandlingController extends ComponentController {
         this.domain.isChCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType(this);
+        this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
 
         let menuMap = this.userData.menuAccessMap;
         this.domain.userCanViewProduct = menuMap.CHtsProduct503 && (menuMap.CHtsProduct503.accessType == 'E' || menuMap.CHtsProduct503.accessType == 'V');
@@ -116,6 +117,11 @@ class ComplaintHandlingController extends ComponentController {
 
     getUserHasEditAccess(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CHfrmChProcess502) && thisScope.userData.menuAccessMap.CHfrmChProcess502.accessType == 'E');
+    }
+
+    getChTypeAllowEdit(thisScope) {
+        return (!thisScope.domain.chData || !thisScope.domain.chData.chRecord
+                    || thisScope.userData.allowDenyMap.CHTypesEdit.includes(thisScope.domain.chData.chRecord.chType));
     }
 
     //Set the header information
@@ -161,7 +167,7 @@ class ComplaintHandlingController extends ComponentController {
 
     setReassignButton() {
         this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS'
-        && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T");
+        && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit);
     }
 
     getPwadmin() {
@@ -240,7 +246,8 @@ class ComplaintHandlingController extends ComponentController {
     getCh(row) {
         if (row) {
             if (!row.isChViewOnly) {
-                row.isChViewOnly = (!this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.CH)) ? true : false;
+                row.isChViewOnly = (!this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.CH)) ? true : false
+                                        || !this.domain.relatedChTypeAllowsEdit;
                 // ((this.userData.menuAccessMap.CHfrmChProcess502 && this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
@@ -658,11 +665,8 @@ class ComplaintHandlingController extends ComponentController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild(form);
+            downloadFileFromServer('POST', 'ch/getReport', this.prepParamsForReport());
         }
-        return;
     }
 
     validateRequestData() {
@@ -677,35 +681,35 @@ class ComplaintHandlingController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm() {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ch/getReport';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ch/getReport';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm(form);
+    //     this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};
@@ -811,7 +815,8 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     allowSubscription() {
-        return  this.domain.userHasEditAccess && this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+        return  this.domain.userHasEditAccess && this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T')
+                    && this.domain.relatedChTypeAllowsEdit;
     }
 
     allowNcCreate() {
@@ -823,7 +828,8 @@ class ComplaintHandlingController extends ComponentController {
                 !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
-                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint')) {
+                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
+                this.domain.relatedChTypeAllowsEdit) {
             result = true;
         }
         return result;
@@ -838,7 +844,8 @@ class ComplaintHandlingController extends ComponentController {
                 !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
-                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false);
+                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false &&
+                this.domain.relatedChTypeAllowsEdit);
     }
 
     allowModifyKeyData() {
@@ -939,6 +946,7 @@ class ComplaintHandlingController extends ComponentController {
 
     setRecord(record, scope) {
         if (record) {
+            this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
             this.domain.setSelectedListRow(record);
             this.setReassignButton();
 
@@ -957,6 +965,7 @@ class ComplaintHandlingController extends ComponentController {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setChData(data.data);
                         this.setHeaderInfo(data.data.chRecord, scope);
+                        this.domain.setChType(data.data.chRecord.chType);
                         this.chscope.$broadcast('CH_RECORD_CHANGED');
                     }
                 });

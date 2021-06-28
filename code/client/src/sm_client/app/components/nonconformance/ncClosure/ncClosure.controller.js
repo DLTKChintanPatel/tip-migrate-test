@@ -1,10 +1,11 @@
-// LINT_TAG 20C88600DDF9398113A0282DAC27959C8DCE42AAB8F1F2EF5A6C147A18886034
+// LINT_TAG 733FA3C6D95EB069F500490A5C79CCBAE53EF7B599F9662F6A3AA4B26F408C83
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ncClosureController extends NonconformanceController {
     constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
@@ -378,6 +379,7 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "ngBlurEventName":   "isPhysicalQtyPositive",
                 "helpdoc_key":       "PHYSICAL_QUANTITY"
             }
         ];
@@ -603,6 +605,7 @@ class ncClosureController extends NonconformanceController {
             if (this.isPhysicalQtyGreaterThanNcQty()) {
                 let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.doFocus("physicalQty");
                 return;
             }
             this.ncClosureService.saveNcClosure( params ).then( data => {
@@ -1037,7 +1040,8 @@ class ncClosureController extends NonconformanceController {
                     this.setIsStatusViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
-                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ) {
+                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' ||
+                                this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1045,7 +1049,8 @@ class ncClosureController extends NonconformanceController {
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
-                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) {
+                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
+                                || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC || !this.domain.relatedNcTypeAllowsEdit) ) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1088,8 +1093,17 @@ class ncClosureController extends NonconformanceController {
                 }
                 // this.updateViews();
                 this.drawAsterisks();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     openTaskPlanning () {
@@ -1628,19 +1642,21 @@ class ncClosureController extends NonconformanceController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.domain.isNcUpdating = false;
-            this.domain.isNcCreating = false;
-            this.domain.isNcCreateInit = false;
-            this.ncLineItem = this.ncData.nclinesCls[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
-            if (this.ncRecord.ncsn) {
-                super.unlockNc(this.ncRecord.ncsn, true);
-                if (this.ncRecord) {
-                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.domain.isNcUpdating = false;
+                this.domain.isNcCreating = false;
+                this.domain.isNcCreateInit = false;
+                this.ncLineItem = this.ncData.nclinesCls[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+                if (this.ncRecord.ncsn) {
+                    super.unlockNc(this.ncRecord.ncsn, true);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                 }
-            }
-            this.timeout(() => {
-                this.$state.go(this.goingToStateWithoutSaving, {});
-            }, 100);
+                this.timeout(() => {
+                    this.$state.go(this.goingToStateWithoutSaving, {});
+                }, 100);
+            });
         }
     }
 
@@ -1835,6 +1851,14 @@ class ncClosureController extends NonconformanceController {
                     this.showNextWarningMessage();
                 }
             }
+        }
+    }
+
+    isPhysicalQtyPositive() {
+        if (this.ncData.nclinesCls[this.scope.currentNumber].physicalQty < 0) {
+            let warningMessage = this.getVariMessage("ONLY_POSITIVE_VALUES_ARE_ALLOWED");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.doFocus("physicalQty");
         }
     }
 }

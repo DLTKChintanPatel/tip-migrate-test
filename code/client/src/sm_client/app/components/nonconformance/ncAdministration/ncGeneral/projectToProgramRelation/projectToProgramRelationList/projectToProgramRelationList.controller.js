@@ -1,9 +1,9 @@
-// LINT_TAG 911875AD7A2218E94E3EA9FA4F86C5F395E7CE409C774C726CAFE28B49E095DA
+// LINT_TAG 798741A27322363A6CEF9F797E3A21670536D4E318C5B0CE45AB7126495319D9
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions, initGridStateStoring, getToolBarConfig } from '../../../../../grid/grid.controller';
 
 class projectToProgramRelationListController extends projectToProgramRelationController {
     constructor(projectToProgramRelationListService, dataService, $state, projecttoprogramrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -16,7 +16,8 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
         this.userData = this.dataService.getUser().getUserData();
 
         this.projectListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.PROJECT_TO_PROGRAM_LIST_GRID_CONTAINER;
+        this.projectListGenericName = this.enums.PROJECT_TO_PROGRAM_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         var self = this;
@@ -42,14 +43,23 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
     }
 
     activate() {
-        if (this.domain.projectList) {
-            this.projectListGridData = this.domain.projectList;
-        }
+        this.firstLoad = true;
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.projectList.slice(),
+            "paginate": false
+        });
+        this.domain.projectListGridData = this.domain.mapSource.store()._array.slice();
     }
 
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.selectedProject, false);
+        dataGrid.selectRows(this.domain.selectedProject, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.selectedProjectIndex);
+        });
     }
 
     getListGridConfigs(self) {
@@ -60,28 +70,57 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            e.component.beginUpdate();
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedProject == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedProjectIndex = 0;
-                self.domain.selectedProject = (self.domain.projectList && self.domain.projectList.length > 0) ? self.domain.projectList[0] : {};
-                self.getProjectData(self.domain.selectedProject, false);
-            } else {
-                // if (self.domain.projectList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.projectList.indexOf(self.domain.selectedProject));
-                self.domain.selectedProjectIndex = self.domain.projectList.indexOf(self.domain.selectedProject);
-                self.domain.selectedProject = self.domain.projectList[self.domain.projectList.indexOf(self.domain.selectedProject)];
-                //}
+            if (self.domain.projectList.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedProject == null) {
+                        self.domain.selectedProject = self.domain.projectListGridData[0];
+                    }
+                    self.domain.selectedProjectIndex = self.domain.projectListGridData.indexOf(self.domain.selectedProject);
+                    if (self.domain.selectedProjectIndex >= 0) {
+                        self.updateGridRow();
+                        self.getProjectData(self.domain.selectedProject);
+                    }
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.projectListGridData = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedProject = self.domain.projectList[self.domain.projectList.indexOf(e.selectedRowsData[0])];
+            if (e.selectedRowsData.length > 0) {
+                self.domain.selectedProject = e.selectedRowsData[0];
+                self.domain.selectedProjectIndex = self.domain.projectListGridData.indexOf(e.selectedRowsData[0]);
+            }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -89,11 +128,17 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
                 if (gridDoubleClick(e)) {
                     self.getProjectData(self.domain.selectedProject, true);
                 } else {
-                    self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
+                    self.domain.selectedProjectIndex = self.domain.projectListGridData.indexOf(e.data);
                     self.domain.selectedProject = e.data;
                 }
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.projectListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.projectListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
         return gridConfig;
     }
 
@@ -116,6 +161,29 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
             }
         ];
         return columns;
+    }
+
+    clearGridSelection() {
+        this.domain.selectedProjectIndex = -1;
+        this.domain.selectedProject = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.selectedProjectIndex = this.domain.projectListGridData.indexOf(this.domain.selectedProject);
+        if (this.domain.selectedProjectIndex == -1) {
+            if (this.domain.projectListGridData.length > 0) {
+                this.domain.selectedProjectIndex = 0;
+                this.domain.selectedProject = this.domain.projectListGridData[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
     }
 }
 

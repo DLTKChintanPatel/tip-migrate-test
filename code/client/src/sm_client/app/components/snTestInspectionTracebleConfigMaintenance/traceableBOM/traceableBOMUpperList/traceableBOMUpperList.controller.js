@@ -1,4 +1,4 @@
-// LINT_TAG 497106D9FCD610100698A4B12B76C4E874D0FAEC5E81D4CD677D18D734D81FF1
+// LINT_TAG 796217C904CF3C42AA6ACB2B31B19B80DFF0B7239EF0EF53CFDACDD9C425B4CB
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -136,14 +136,24 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             getToolBarConfig(e, self, self.traceableBOMUpperListGridContainer, self.traceableBOMUpperListGenericName, self.traceableBOMUpperListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.traceablebom.traceablebomlowerrel');
+            let prevIndex = this.domain.currentRecordIndex;
+            let newIndex =  this.domain.traceableBOMUpperGridResults.indexOf(e.data);
+            if (prevIndex != newIndex) {
+                this.domain.currentSelectedLowerRecord = null;
+            }
+            if (!this.domain.recordEdited) {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.traceablebom.traceablebomlowerrel');
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.indexOf(e.data);
+                    setTimeout(this.loadTraceableConfiguration.bind(this), 350);
+                }
             } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.indexOf(e.data);
-                this.changeSelectedRow();
-                setTimeout(this.loadTraceableConfiguration.bind(this), 350);
+                e.component.selectRows(this.domain.currentSelectedRecord, false);
+                e.event.preventDefault();
+                e.event.stopImmediatePropagation();
             }
         };
 
@@ -152,8 +162,10 @@ class TraceableBOMUpperListController extends TraceableBOMController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.traceableBOMUpperListGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(()=>{
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+            this.scope.$emit('LOAD_TRACEABLE_CONFIG');
+        });
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
@@ -165,6 +177,31 @@ class TraceableBOMUpperListController extends TraceableBOMController {
                 dataGrid.pageIndex(pageIndex);
             }
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                if (!super.getGoingToState().includes('app.traceablebom') && this.domain.recordEdited) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "tip:download":
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

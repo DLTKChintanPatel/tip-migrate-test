@@ -1,4 +1,4 @@
-// LINT_TAG 9ABC9E46497E172C68B13142B4FDA99391C892F90DFBF256E9A0F65A05276B8E
+// LINT_TAG 376B71C30342C8C022AB3CC2958C2DCD345FCF40F150557E49596D11244AB6A0
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -405,6 +405,7 @@ class AuditIdentificationController extends AuditProcessController {
                     this.enableDisableTypeFields();
                 }
                 this.loadCustomElementsData();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 //Updating datasource may fire on change event
                 self = this;
                 setTimeout(function () {
@@ -421,6 +422,13 @@ class AuditIdentificationController extends AuditProcessController {
         this.populateSiteCodes();
         this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
         this.updateIsAmSchedulingDisabled();
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     updateIsAmSchedulingDisabled () {
@@ -2257,6 +2265,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     saveObjectiveAttachments(attachmentGrp) {
         this.auditIdentificationData.amRecord.attachmentGrp2 = attachmentGrp;
+        this.dataUpdated();
     }
 
     getDefaultContacts() {

@@ -1,4 +1,4 @@
-// LINT_TAG 9B82F20B69E8912977744FA47586A9EE6A5508EC8D780F00C0CD582276163626
+// LINT_TAG 8A56D4FEAB55AAB93204CFDCFC2D5AF501BB4045AFDDC451F7AAC65F58934CA9
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -288,6 +288,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings,
+            this.auditTextAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
@@ -804,6 +810,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
+                if (this.critRecord.toolNumbersRequired == "T"  && this.critRecord.minimumNumberToolsRequired == 0) {
+                    this.critRecord.minimumNumberToolsRequired = 1;
+                }
+                if (this.critRecord.toolNumbersRequired == "T" && this.domain.requiredToolsList.length > this.critRecord.minimumNumberToolsRequired) {
+                    this.critRecord.minimumNumberToolsRequired = this.domain.requiredToolsList.length;
+                }
                 // this.assignBooleanFieldToStringProperty();
                 this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 // this.critRecord.requiredToolsList = this.domain.requiredToolsList;
@@ -1240,8 +1252,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.specificCriteriaHistoryList );
         };
         return gridConfig;
     }

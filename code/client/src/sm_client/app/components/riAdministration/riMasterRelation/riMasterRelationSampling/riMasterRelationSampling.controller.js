@@ -1,4 +1,4 @@
-// LINT_TAG 2883C73408C77A851E6958977F23CADB71B6AACCE7DF909BB62A7C170AC93EEF
+// LINT_TAG A2E25D61E1F7ACA26796FB6725EF96BA2CD99EF4EBEEC727B9AC9DC35C9C0355
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -302,8 +302,6 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         gridConfig.stateStoring = initGridStateStoring( self, self.riMasterRelationSamplingListGridContainer, self.riMasterRelationSamplingListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riMasterRelationSamplingListGridContainer, self.riMasterRelationSamplingListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riMasterRelationSamplingList );
         };
         return gridConfig;
     }
@@ -544,8 +542,6 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         gridConfig.stateStoring = initGridStateStoring( self, self.samplingHistoryListGridContainer, self.samplingHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.samplingHistoryListGridContainer, self.samplingHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.samplingHistoryList );
         };
         return gridConfig;
     }

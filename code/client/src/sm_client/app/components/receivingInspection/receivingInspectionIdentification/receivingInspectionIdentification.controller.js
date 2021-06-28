@@ -1,4 +1,4 @@
-// LINT_TAG F8974BFB977FBCC5DDE5C6F8934A9E821465D1A80AB4D59EC2290A413A00F339
+// LINT_TAG B66E297F5BCB9BE5A6EB461DE4EE236B8B2F3A6CAFEC2B5689439C763E391475
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -44,6 +44,7 @@ import {
     showModelNumberInfoForm
 } from '../../common/modelNumberInfoForm/modelNumberInfoForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 
 import { openRISerialNumberModal } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceability/RITraceability.controller';
@@ -70,8 +71,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup;
-
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord;
         let self = this;
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
@@ -138,7 +138,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.initializeUILayout();
             }
         });
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord;
     }
 
     formatDate(riRecord) {
@@ -191,6 +191,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             if (this.isFromRiUIConfig) {
                 this.uiConfigSetup(); //Only for Ri Setup
             }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
 
@@ -311,7 +312,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             });
         }
         return this.$q((resolve, reject) => {
-            this.loadCustomElements().then(() => {
+            this.loadCustomElements(this.isFieldsReadOnly).then(() => {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
@@ -1285,7 +1286,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id":                      "partGroup",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "PART_GROUP",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
@@ -1300,6 +1301,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "ngClickEventName":        "openPartGroupFindForm",
                 "helpdoc_key":             "PART_GROUP"
             },
             {
@@ -1983,6 +1985,22 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         angular.element('#locationQuery').modal('hide');
     }
 
+    openPartGroupFindForm() {
+        this.findFormLoaded.partgroup = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#partGroupQuery').modal('show');
+            openPartGroupFindForm(this);
+        }, 0);
+    }
+
+    partGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#partGroupQuery').modal('hide');
+        if (selectedRow && selectedRow[0] && selectedRow[0].partGroup) {
+            this.domain.modifiedRiIdentRec.riRecord.partGroup = selectedRow[0].partGroup;
+            this.valueChanged();
+        }
+    }
+
     openZoomMemoForm ( element ) {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
@@ -2200,6 +2218,13 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.isFieldsReadOnly = true;
         let combinedArrayOfAllSection = [ this.RIDrawerView, this.criticalView, this.revisionView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.revisionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CBBEC0DE7AF2764D43FE0E21E44FD2E0463701E585DDA5F7B325CE8DF0507F8C
+// LINT_TAG 1B631CE0B98F44FBC416F74A4968092C6475096E06EF0FCCB6DD07B2533BF4D6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -611,6 +611,8 @@ class AppController extends ComponentController {
 
                         if (isSamlUser) {
                             window.localStorage.setItem('ssoapproverlogin', true);
+                            //update last login date for sso user
+                            this.dataService.loginSuccess(this.userData.loginId, this.userData.businessUnit);
                         } else {
                             window.localStorage.removeItem('ssoapproverlogin');
                             window.localStorage.removeItem('moduleSn');
@@ -1138,7 +1140,7 @@ class AppController extends ComponentController {
         //     this.isSFS = false;
         //     this.setURL('app.dashboard');
         // }
-        this.logout = () => {
+        this.logout = (deleteFiles = true) => {
             $log.info("app.controller logout");
             if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
                 // check if we are clocked in
@@ -1156,14 +1158,23 @@ class AppController extends ComponentController {
                                 self.warnClock = self.warnClock + ". " + self.vari[0].WISH_TO_CLOCK_OFF;
                                 angular.element('#warnClock').modal('show');
                             } else {
-                                self.$scope.$parent.$broadcast("tip:logout", "logout");
-                                console.log("app.controller logout invoked");
+                                this.actuallyLogout(deleteFiles);
                             }
                         } else {
-                            self.$scope.$parent.$broadcast("tip:logout", "logout");
-                            console.log("app.controller logout invoked");
+                            this.actuallyLogout(deleteFiles);
                         }
                     }
+                });
+            } else {
+                this.actuallyLogout(deleteFiles);
+            }
+        };
+
+        this.actuallyLogout = (deleteFiles) => {
+            if (deleteFiles) {
+                dataService.deleteFilesFromDirectory().then(() => {
+                    this.$scope.$parent.$broadcast("tip:logout", "logout");
+                    console.log("app.controller logout invoked");
                 });
             } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
@@ -1428,8 +1439,7 @@ class AppController extends ComponentController {
 
     clockOffNo() {
         angular.element('#warnClock').modal('hide');
-        this.$scope.$parent.$broadcast("tip:logout", "logout");
-        console.log("app.controller logout invoked");
+        this.actuallyLogout(true);
     }
 
     clockOffYes() {
@@ -1459,8 +1469,7 @@ class AppController extends ComponentController {
                 this.warningMessage = data.data.message;
                 angular.element("#warningMess").modal("show");
             } else {
-                this.$scope.$parent.$broadcast("tip:logout", "logout");
-                console.log("app.controller logout invoked");
+                this.actuallyLogout(true);
             }
         });
     }
@@ -4096,11 +4105,11 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPageMatch('RSKfrmRskProcess1098'),
+                                        "isVisible":  this.userCanViewPageMatch('RSKfrmRskProcess1114'),
                                         "name":       lang.RISK_MANAGEMENT,
                                         "url":        "app.riskmanagement.rsklist",
                                         "parentName": "app.riskmanagement",
-                                        "accessType": this.userData.menuAccessMap.RSKfrmRskProcess1098
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcess1114 ? this.userData.menuAccessMap.RSKfrmRskProcess1114.accessType : "N"
                                     }
                                 ]
                             }
@@ -4112,11 +4121,11 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('RSKfrmRiskTracking2000'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRiskTracking1116'),
                                         "name":       lang.RISK_TRACKING,
                                         "url":        "app.rskreports.rsktrackingreport",
                                         "parentName": "app.rskreports",
-                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRiskTracking2000 ? this.userData.menuAccessMap.RSKfrmRiskTracking2000.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRiskTracking1116 ? this.userData.menuAccessMap.RSKfrmRiskTracking1116.accessType : "N"
                                     }
                                 ]
                             }
@@ -4129,11 +4138,11 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('RSKfrmRskPotentialAreasOfImpact2003'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskPotentialAreasOfImpact1119'),
                                         "name":       lang.POTENTIAL_AREAS_OF_IMPACT,
-                                        "url":        "app.operationcode.operationcodequery",
-                                        "parentName": "app.operationcode",
-                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact2003 ? this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact2003.accessType : "N"
+                                        "url":        "app.codemaintenance.potentialareasofimpact.potentialareasofimpactquery",
+                                        "parentName": "app.codemaintenance.potentialareasofimpact",
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact1119 ? this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact1119.accessType : "N"
                                     }
                                 ]
                             },
@@ -4141,18 +4150,18 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('RSKfrmRskEscalation2005'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskEscalation1121'),
                                         "name":       lang.ESCALATION,
-                                        "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
-                                        "parentName": "app.ipcommoditytocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskEscalation2005 ? this.userData.menuAccessMap.RSKfrmRskEscalation2005.accessType : "N"
+                                        "url":        "app.rskescalation.rskescalationquery",
+                                        "parentName": "app.rskescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskEscalation1121 ? this.userData.menuAccessMap.RSKfrmRskEscalation1121.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('RSKfrmRskVoid2005'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskVoid1121'),
                                         "name":       lang.VOID_RSK,
-                                        "url":        "app.rskvoid.voidrsk",
+                                        "url":        "app.rskvoid.rskvoidquery",
                                         "parentName": "app.rskvoid",
-                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskVoid2005 ? this.userData.menuAccessMap.RSKfrmRskVoid2005.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskVoid1121 ? this.userData.menuAccessMap.RSKfrmRskVoid1121.accessType : "N"
                                     }
                                 ]
                             },
@@ -4160,18 +4169,18 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('RSKfrmRskProcessReportType2008'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskProcessReportType1124'),
                                         "name":       lang.RSK_PROCESS_REPORT_TYPE,
-                                        "url":        "app.rskprocessreporttype.rskprocessreporttype",
+                                        "url":        "app.rskprocessreporttype.rskprocessreporttypelist",
                                         "parentName": "app.rskprocessreporttype",
-                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcessReportType2008 ? this.userData.menuAccessMap.RSKfrmRskProcessReportType2008.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124 ? this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('RSKfrmRskType2008'),
+                                        "isVisible":  this.userCanViewPage('RSKfrmRskType1124'),
                                         "name":       lang.RSK_TYPE,
                                         "url":        "app.rsktype.rsktypelist",
                                         "parentName": "app.rsktype",
-                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskType2008 ? this.userData.menuAccessMap.RSKfrmRskType2008.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskType1124 ? this.userData.menuAccessMap.RSKfrmRskType1124.accessType : "N"
                                     }
                                 ]
                             }
@@ -6202,7 +6211,7 @@ class AppController extends ComponentController {
                 self.sessionTimoutCountdown(self);
             }, 1000);
         } else if (self.sessionTimoutCounter == 0) {
-            self.logout();
+            self.logout(false);
         }
     }
 }

@@ -58,18 +58,18 @@
     </div>
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="!vm.domain.isCreateCAEnabled() || vm.ncStatus == 'VD' || vm.domain.hasCanumber" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="!vm.domain.isCreateCAEnabled() || vm.ncStatus == 'VD' || vm.domain.hasCanumber || !vm.domain.relatedNcTypeAllowsEdit" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" ng-disabled="!vm.allowPrintLabel() || vm.ncStatus == 'VD'" ng-click="vm.handlePrintLabelOption()">{{vm.vari[0].PRINT_LABEL}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled() " ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.splitNcPrompt()" ng-disabled="!vm.isSplitEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].SPLIT_NC}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PURCH_DETAIL}}" ng-click="vm.getPurchasingDetailInfo() || vm.ncStatus == 'VD'" ng-disabled="!vm.isPurchasingDetailEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PURCH_DETAIL}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription() || vm.ncStatus == 'VD'" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled() || !vm.domain.relatedNcTypeAllowsEdit" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.splitNcPrompt()" ng-disabled="!vm.isSplitEnabled() || !vm.domain.relatedNcTypeAllowsEdit" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].SPLIT_NC}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PURCH_DETAIL}}" ng-click="vm.getPurchasingDetailInfo() || vm.ncStatus == 'VD'" ng-disabled="!vm.isPurchasingDetailEnabled() || !vm.domain.relatedNcTypeAllowsEdit" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PURCH_DETAIL}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse() || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription() || vm.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData() || !vm.domain.relatedNcTypeAllowsEdit" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.workFlowActive()" ng-click="vm.openWorkflowModal() || vm.ncStatus == 'VD'">{{vm.vari[0].WORKFLOW}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openNcLetterModal()" >{{vm.vari[0].LINE_LETTER_DETAILS}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isNcUpdating" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled() || !vm.domain.relatedNcTypeAllowsEdit" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isNcUpdating || !vm.domain.relatedNcTypeAllowsEdit" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
         </div>
     </div>
 
@@ -602,7 +602,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-disabled="!(vm.splitBySerial || vm.splitByLot || vm.splitByLetter)" ng-click="vm.ncSplitTypeClickOK()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" ng-disabled="!(vm.splitBySerial || vm.splitByLot || vm.splitByLetter)" ng-click="vm.ncSplitTypeClickOK()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.ncSplitTypeCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
@@ -621,7 +621,7 @@
                     <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}} : &nbsp;</div>
                     <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
                     <div class="pull-right">
-                        <button type="button" class="btn btn-default" ng-disabled="!vm.splitSelectCount" ng-click="vm.ncTraceSplitClickOK()">{{vm.vari[0].OK}}</button>
+                        <button type="button" class="btn btn-primary" ng-disabled="!vm.splitSelectCount" ng-click="vm.ncTraceSplitClickOK()">{{vm.vari[0].OK}}</button>
                         <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.ncSplitTypeCancel()">{{vm.vari[0].CANCEL}}</button>
                     </div>
                 </div>
@@ -639,17 +639,23 @@
 
 <!-- Letter Split Modal -->
 <div class="modal" id="splitLetterChoose" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog" role="document" style="width: 800px">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.splitLabel}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row margin-btn-rows">
-                    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}} : &nbsp;</div>
-                    <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
-                    <div class="pull-right">
-                        <button type="button" class="btn btn-default" ng-disabled="!vm.splitSelectCount" ng-click="vm.ncLetterSplitClickOK()">{{vm.vari[0].OK}}</button>
+                    <div class="col-md-4">
+                        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}} : &nbsp;</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].NC_QUANTITY}}">{{vm.vari[0].NC_QUANTITY}} : &nbsp;</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.domain.ncData.ncRecord.ncQtyNc}}">{{vm.domain.ncData.ncRecord.ncQtyNc}}</div>
+                    </div>
+                    <div class="col-md-4 pull-right">
+                        <button type="button" class="btn btn-primary" ng-disabled="!vm.splitSelectCount" ng-click="vm.ncLetterSplitClickOK()">{{vm.vari[0].OK}}</button>
                         <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.ncSplitTypeCancel()">{{vm.vari[0].CANCEL}}</button>
                     </div>
                 </div>

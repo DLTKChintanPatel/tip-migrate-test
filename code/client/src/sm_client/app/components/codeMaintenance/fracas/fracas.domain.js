@@ -1,3 +1,4 @@
+// LINT_TAG 98EFDA8806031B2E1C08A144A0CEC13F09A18CB57D0BFDCA1633C35B728BDA2C
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +13,10 @@ class FracasDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
     createRecord() {

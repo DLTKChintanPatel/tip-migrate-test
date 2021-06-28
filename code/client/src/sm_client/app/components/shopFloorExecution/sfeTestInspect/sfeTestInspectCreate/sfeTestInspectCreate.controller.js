@@ -1,4 +1,4 @@
-// LINT_TAG 201D6C2EDD885DD5B3BDA24511DE972C305C7669893B4F6D9E307D9989C02236
+// LINT_TAG 1D7585A4CA9A9C68C6FA9CF1DC49CDA039B039C557428804A312810C4697F1DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,6 +8,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import { runClockOff } from '../../../common/sfeClock/sfeClock.controller';
 import SfeTestInspectController from '../sfetestinspect.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -342,9 +343,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //     'ui-floating': true,
         //     'disabled': true
         // };
-        if (this.$state.previousState.name.includes("app.shopfloorexecution.sfenonconformance")) {
+        if (this.$state.previousState.name.includes("app.shopfloorexecution.sfenonconformance") && this.entryStateParams.ncsn) {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
+            this.dataObject.ncsn = this.entryStateParams.ncsn;
             this.ncCreationDone = true;
         }
     }
@@ -1299,8 +1301,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view.
                         this.checkClockOff();
                     }
-                    // this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                    this.updateOperationStepRow();
+                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
                 }
             });
             // this.$scope.$emit('UPDATE_OP_STATUS');
@@ -1502,7 +1503,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         this.serialNumbers.splice(0);
                     }
                     if (this.dataObject.isTraceBySerialNumber) {
-                        if (this.assignedSerialNumbers && this.assignedSerialNumbers.length > 0) {
+                        if (this.dataObject.ncsn) {
+                            this.assignedSerialNumbers = this.dataObject.selectedSerials;
+                            this.serialNumbers = this.serialNumbers.filter(x => {
+                                return !this.assignedSerialNumbers.includes(x);
+                            });
+                        } else if (this.assignedSerialNumbers && this.assignedSerialNumbers.length > 0) {
                             this.dataObject.inspQty = this.assignedSerialNumbers.length;
                             if (this.dataObject.selectedSerials == undefined) {
                                 this.dataObject.selectedSerials = [];
@@ -2296,43 +2302,43 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
     }
 
-    printLabel(newWindow) {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild(form);
-    }
-
-    constructDownloadForm() {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/sn/downloadCSV';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm(form);
-
-        document.body.appendChild(form);
-        this.warningMessage = this.vari[0].CSV_CREATED;
-        angular.element('#warningMess').modal('show');
-
-        return form;
-    }
-
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
+    printLabel() {
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            downloadFileFromServer('POST', 'sn/downloadCSV', this.prepParamsForReport());
         });
     }
+
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.restService.getUrl();
+    //     var url = this.API_BASE_URL + '/sn/downloadCSV';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+
+    //     this.addFieldsToDownloadForm(form);
+
+    //     document.body.appendChild(form);
+    //     this.warningMessage = this.vari[0].CSV_CREATED;
+    //     angular.element('#warningMess').modal('show');
+
+    //     return form;
+    // }
+
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
+
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
+
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
+
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};

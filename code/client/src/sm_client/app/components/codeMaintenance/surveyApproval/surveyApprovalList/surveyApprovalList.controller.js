@@ -1,4 +1,4 @@
-// LINT_TAG 5FE6DD84FB7A20501343A52D393B037C7D840DC91A2CABD896A803CD5880A77B
+// LINT_TAG DAF0C1643D617036C1C32AA371E12B97D2E5BB124FA744B9F8759C9EB3F16F93
 'use strict';
 import $log from 'hlog';
 import SurveyApprovalController from '../surveyApproval.controller';
@@ -32,6 +32,7 @@ class SurveyApprovalListController extends SurveyApprovalController {
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.routingListGridData = self.domain.originalGridData;
             self.updateGridRow();
         } );
     }

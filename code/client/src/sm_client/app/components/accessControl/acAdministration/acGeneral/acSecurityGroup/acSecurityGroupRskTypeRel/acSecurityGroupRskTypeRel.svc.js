@@ -22,12 +22,12 @@ class acSecurityGroupRskTypeRelService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'fmeType',
+                "dataField": 'rskType',
                 "caption":   lang.RSK_TYPE
             },
             {
                 "alignment":    'center',
-                "dataField":    'fmeTypeDesc',
+                "dataField":    'rskTypeDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'

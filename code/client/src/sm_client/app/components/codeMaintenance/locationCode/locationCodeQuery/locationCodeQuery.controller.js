@@ -1,4 +1,4 @@
-// LINT_TAG EAABCA53EEDFB6D20A133C1BF1D26529B684754CC72415D4D041C4CEEA7CC12C
+// LINT_TAG EC88848B4C972E9381B6A5336CF7CDFCE4BDFE9F9D6C228F9B0947F230635F41
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -24,6 +24,7 @@ class LocationCodeQueryController extends LocationCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     convertToTF(flag) {
@@ -62,8 +63,9 @@ class LocationCodeQueryController extends LocationCodeController {
                     angular.element('#warningMessLocationCodeQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.locCodeList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

@@ -1,4 +1,4 @@
-// LINT_TAG D09DD4C3FB58993FDA9DD36FD7FD05B9F53E60199D641DE2AB1D8F9A32E32CA4
+// LINT_TAG B649A56944510AA888D97BE5298046200B35F586E2A0DEC3D8E2EA9DC8EF4AD3
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -7,6 +7,8 @@ import ComponentController from '../components.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridDoubleClick, initGridStateStoring } from '../grid/grid.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService) {
@@ -36,6 +38,7 @@ class CorrectiveActionController extends ComponentController {
         this.caSubscriptionModifiedRow = null;
         this.caSubscriptionSavedRow = null;
         this.caTypeListGridData = [];
+        this.allAttachmentBarSettings = [];
         this.okAction = () => {
             angular.element('#warningMessCa').modal('hide');
         };
@@ -855,30 +858,36 @@ class CorrectiveActionController extends ComponentController {
     }
 
     cancelChanges () {
-        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
-            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
-                this.unlockCa(this.domain.getCaRecord().casn);
-            }
-            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-        } else {
-            this.domain.clear();
-            // this.domain.setCAList( {} );
-            this.domain.setCaData( {} );
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
+                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                    this.unlockCa(this.domain.getCaRecord().casn);
+                }
+                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+            } else {
+                this.domain.clear();
+                // this.domain.setCAList( {} );
+                this.domain.setCaData( {} );
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
 
-            this.$state.go( 'app.correctiveaction.calist' );
-        }
+                this.$state.go( 'app.correctiveaction.calist' );
+            }
+        });
     }
 
     saveChanges () {
-        this.scope.$broadcast( 'CA_RECORD_SAVE' );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( 'CA_RECORD_SAVE' );
+        });
     }
 
     process () {
-        this.scope.$broadcast( 'CA_RECORD_PROCESS' );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( 'CA_RECORD_PROCESS' );
+        });
     }
 
     createCorrectiveAction () {
@@ -1026,11 +1035,8 @@ class CorrectiveActionController extends ComponentController {
 
     downloadReport () {
         if ( this.validateRequestData() ) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild( form );
+            downloadFileFromServer('POST', 'ca/getReport', this.prepParamsForReport());
         }
-        return;
     }
 
     emailReport() {
@@ -1126,35 +1132,35 @@ class CorrectiveActionController extends ComponentController {
         this.setHeaderInfo( caRecord, this.Scope);
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/getReport';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ca/getReport';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
-        //this.processReport.reportOption = "selectedCurCa";
-        return form;
-    }
+    //     document.body.appendChild( form );
+    //     //this.processReport.reportOption = "selectedCurCa";
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForReport () {
         let params = {};
@@ -2622,6 +2628,7 @@ class CorrectiveActionController extends ComponentController {
                     }
                     this.domain.caProcessTypeList = tempCaProcessTypeList;
                     if (this.domain.caTypeToCaProcessReportList == null || this.domain.caTypeToCaProcessReportList.length < 1) {
+                        params.type = this.domain.caData.caTypes.type;
                         this.dataService.getCaTypeReportTypeRelList(params).then(data => {
                             console.log(data);
                             if (data.data.message) {

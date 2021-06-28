@@ -1,4 +1,4 @@
-// LINT_TAG E2BDBFEDDB8C07A13401D27F18E0E2EDB2096E9CF46D3C55C8A6238D662A7780
+// LINT_TAG F56D2FA6515D7869A685C8F1CA00D6DC6284011B8447FD69AD50A927D4DB7A65
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -43,7 +43,7 @@ class NonTraceableResultController extends RIResultController {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
         }
 
-        this.getAttachmentSettings();
+        this.getRIResultAttachmentSettings();
         // this.quantities = {};
         // this.previousQuantity = {};
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
@@ -250,6 +250,20 @@ class NonTraceableResultController extends RIResultController {
 
     getUILayoutView() {
         return [ this.RIDrawerView, this.inspectedQuantityView, this.quantityView, this.criticalView ];
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
+        if (this.inspectedQuantityView) {
+            this.inspectedQuantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        if (this.quantityView) {
+            this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        if (this.criticalView) {
+            this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     clearQuantities() {
@@ -750,8 +764,7 @@ class NonTraceableResultController extends RIResultController {
                 };
                 this.nonTraceableResultService.saveRiSubTierAssociation(params).then(data => {
                     if (data.message) {
-                        this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
             }

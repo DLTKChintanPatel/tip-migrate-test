@@ -1,4 +1,4 @@
-// LINT_TAG 3957A583EAE86DF91C143E1CC885381FC9FA789FE8B99CEB729C610534A25748
+// LINT_TAG EB7A3582320E43255B5F5E0E218A629099127FD97F067F922A78AF4BBB6B8D5A
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -287,8 +287,6 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         gridConfig.stateStoring = initGridStateStoring( self, self.taskPlanTemplateNcTypeListGridContainer, self.taskPlanTemplateNcTypeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.taskPlanTemplateNcTypeListGridContainer, self.taskPlanTemplateNcTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.taskPlanTemplateNcTypeList );
         };
         return gridConfig;
     }

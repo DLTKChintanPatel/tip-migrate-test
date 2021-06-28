@@ -1,4 +1,4 @@
-// LINT_TAG 7631753EFDDA70D4FF5BC14A31293BB8D6665EAD36F25A37A0BD1422E17512B2
+// LINT_TAG 818A9B6082A5C2A5D8B5BAD217BFA78B3769CA86BA5132F4AF3477D9192ED00D
 'use strict';
 
 class RskTypeService {
@@ -14,8 +14,8 @@ class RskTypeService {
         return this.dataService.deleteRskTypeRecord(params).then(result => result.data);
     }
 
-    updateSaveRskTypeRecord(params) {
-        return this.dataService.updateSaveRskTypeRecord(params).then(result => result.data);
+    saveOrUpdateRskType(params) {
+        return this.dataService.saveOrUpdateRskType(params).then(result => result.data);
     }
 
     static factory(dataService) {
@@ -23,5 +23,5 @@ class RskTypeService {
     }
 }
 
-RskTypeService.factory.$inject = ['dataService'];
+RskTypeService.factory.$inject = [ 'dataService' ];
 export default RskTypeService;

@@ -1,4 +1,4 @@
-// LINT_TAG 232B31EA196CF02582F9483E5089EE73AF83562378853D8427B2D42BAD5F6CD8
+// LINT_TAG 296C8BA2D38EAE7E655A2FDEC394C3CCE9D1C113D337BB4CCDC12B1F83DBE071
 'use strict';
 
 import angular from 'angular';
@@ -21,13 +21,13 @@ let rskTypeNotifications = angular.module('rskTypeNotififications', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.rsktype.rsktypenotififications', {
-                "url":      '/rsktypenotififications',
+            .state('app.rsktype.rsktypenotifications', {
+                "url":      '/rsktypenotifications',
                 "abstract": true,
-                "template": '<rsktypenotififications></rsktypenotififications>'
+                "template": '<rsktypenotifications></rsktypenotifications>'
             });
     })
-    .directive('rsktypenotififications', rskTypeNotificationsComponent)
+    .directive('rsktypenotifications', rskTypeNotificationsComponent)
     .factory('rskTypeNotificationsService', rskTypeNotificationsService.factory);
 
 export default rskTypeNotifications;

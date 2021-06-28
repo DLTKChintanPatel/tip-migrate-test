@@ -1,11 +1,11 @@
-// LINT_TAG 4844CDF51D1AEBE671BFFDB6CF07D5857C6A8755AFB7F06B341559816DD248A7
+// LINT_TAG CC390ECECB3AF78E619FE33AD0EBF36303156B0D3788C1340A066216D01B401D
 'use strict';
 import $log from 'hlog';
-import ManufacturerController from '../manufacturer.controller'
+import ManufacturerController from '../manufacturer.controller';
 import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
 class ManufacturerQueryController extends ManufacturerController {
     constructor(manufacturerQueryService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $location, $timeout, manufacturerService) {
-        super("manufacturerQuery", manufacturerService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout)
+        super("manufacturerQuery", manufacturerService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -18,6 +18,7 @@ class ManufacturerQueryController extends ManufacturerController {
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {};
+        this.domain.active = true;
     }
 
     queryData() {

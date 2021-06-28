@@ -1,14 +1,14 @@
-// LINT_TAG 5DEC570BCB8F78ABF23936973D3D2E611D2AC120BFF0DF00E6C0867E32DA6AEE
+// LINT_TAG 61BC34B31013EDBCBC333992E71EAD928EC5E08C91F5F143E3A46787EC827F9B
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
-    constructor ( amSpecificCriteriaDetailService, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'amSpecificCriteriaDetail', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( amSpecificCriteriaDetailService, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'amSpecificCriteriaDetail', dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -113,6 +113,11 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.instructionAttachSettings,
+            this.auditTextAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
@@ -258,6 +263,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
 
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {
@@ -393,8 +399,6 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         gridConfig.stateStoring = initGridStateStoring(self, self.amSpecificCriteriaHistoryListGridContainer, self.amSpecificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.amSpecificCriteriaHistoryListGridContainer, self.amSpecificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG FE6311D0B056273AE0FCBC4F05AB596EB57D29B68CA0EF635F20813879B2BDCB
+// LINT_TAG 622FB9EF68811699CA2BB43974C15B048F3BBFA4C6B481D0B7231C44EFC173F7
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -57,8 +57,11 @@ class optionsController extends configurationInterface {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
                 if (this.queryData.mrpType == 'ORACLE') {
                     this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
-                } else if (this.queryData.mrpType == 'SAP') {
-                    this.interfaceAgentOptionsData.vendorOrganizationList = this.interfaceAgentOptionsData.vendorOrganizationList || [];
+                }
+                if (this.queryData.mrpType == 'SAP') {
+                    this.interfaceAgentOptionsData.commodityLanguage = this.interfaceAgentOptionsData.commodityLanguage || "E";
+                    this.interfaceAgentOptionsData.itemMasterLanguage = this.interfaceAgentOptionsData.itemMasterLanguage || "E";
+                    this.interfaceAgentOptionsData.allowablePersonnelType = this.interfaceAgentOptionsData.allowablePersonnelType || "P";
                 }
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
@@ -176,10 +179,6 @@ class optionsController extends configurationInterface {
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
 
-        if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'SAP' && this.interfaceAgentOptionsData.vendorOrganizationList) { //// ............
-            this.interfaceAgentOptionsData.vendorOrganizationList = this.mapToAllowedColumns(this.interfaceAgentOptionsData.vendorOrganizationList, allowedSAPVendorColumns);
-            agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
-        }
         if (!this.objectIsEmpty(this.interfaceAgentOptionsData)) {
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }

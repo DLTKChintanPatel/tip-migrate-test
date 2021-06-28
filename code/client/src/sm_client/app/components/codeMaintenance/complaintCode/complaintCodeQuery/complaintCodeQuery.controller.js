@@ -1,4 +1,4 @@
-// LINT_TAG 7621C75BD13186EAAE115A78F27A4C09965175630BDA22069062240432ADB00B
+// LINT_TAG 82CFA6386C8DC66EDB0120B00D23665D07CEDE721F86001A519F5C5989960F65
 'use strict';
 import $log from 'hlog';
 import ComplaintCodeController from '../complaintCode.controller';
@@ -25,6 +25,7 @@ class ComplaintCodeQueryController extends ComplaintCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
@@ -43,8 +44,9 @@ class ComplaintCodeQueryController extends ComplaintCodeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.complaintRecordList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

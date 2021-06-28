@@ -1,9 +1,9 @@
-// LINT_TAG 3692A30F5E916E0C32AFE26F296D0BEE2AF8B759A97AAFD2E0291C60E8919C28
+// LINT_TAG 20C0C21BC3DA4E8BCF07C653C871CD66FA84AB42861B9F91394BA5A788C618C3
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
 import GridController from './../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
@@ -349,7 +349,7 @@ class ChLoginIdRelationController extends ApprovalGroupController {
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
+                        $('<div class="col-sm-8">')
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.loginid,
@@ -376,9 +376,9 @@ class ChLoginIdRelationController extends ApprovalGroupController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
-                            template += `</i>`;
+                            template += `</i></div>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };

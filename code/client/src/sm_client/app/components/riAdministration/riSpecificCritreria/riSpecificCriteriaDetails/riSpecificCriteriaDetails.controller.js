@@ -1,4 +1,4 @@
-// LINT_TAG C6E346D5C51023AFC63AB912D1D607E60FFDA5CC14EB57E151DE59C38D5EC3AE
+// LINT_TAG ABE05DA7F5DB08C3713978FABA92B6AF33BDABB4A810B1C4AAA6D47D78322EAC
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -80,6 +80,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             self.requiredToolChanged = false;
             self.domain.customDataEdited = false;
             // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
+            self.initializeCustomDataVariables();
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
@@ -216,6 +217,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+
+        this.scope.$emit('SET_ATTACHMENT_BARS_TO_SAVE', [ this.dmTemplateAttachmentSettings, this.visibleAttachmentSettings, this.instructionAttachSettings ]);
     }
 
     loadDataOnScreen () {
@@ -266,7 +269,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             // if (this.rispecificcriteriadomain.requiredToolsListNeedsLoading) {
             this.getRequiredToolsGridList(this.critRecord);
             // }
-            this.handleRequiredToolChanged ();
+            this.handleRequiredToolChanged (true);
         }
         if (!this.rispecificcriteriadomain.recordCreationInProcess) {
             this.manageScreenAccess();
@@ -645,16 +648,20 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
     }
 
-    handleRequiredToolChanged () {
+    handleRequiredToolChanged (load) {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
-            this.critRecord.minimumNumberToolsRequired = 1;
+            if (!load) {
+                this.critRecord.minimumNumberToolsRequired = 1;
+            }
             this.isToolNumberDisable = this.isScreenReadOnly;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
             this.toolNumberBtnDisable.save = true;
             this.toolNumberBtnDisable.cancel = true;
         } else {
-            this.critRecord.minimumNumberToolsRequired = 0;
+            if (!load) {
+                this.critRecord.minimumNumberToolsRequired = 0;
+            }
             this.isToolNumberDisable = true;
             this.toolNumberBtnDisable.add = true;
             this.toolNumberBtnDisable.delete = true;
@@ -798,7 +805,15 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
+            //update minimum number assets required
+
             if ( this.isDataModified && !this.isScreenReadOnly ) {
+                if (this.critRecord.toolNumbersRequired == "T"  && this.critRecord.minimumNumberToolsRequired == 0) {
+                    this.critRecord.minimumNumberToolsRequired = 1;
+                }
+                if (this.critRecord.toolNumbersRequired == "T" && this.domain.requiredToolsList.length > this.critRecord.minimumNumberToolsRequired) {
+                    this.critRecord.minimumNumberToolsRequired = this.domain.requiredToolsList.length;
+                }
                 // this.assignBooleanFieldToStringProperty();
                 this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 // this.rispecificcriteriadomain.requiredToolsList = this.rispecificcriteriadomain.requiredToolsList;
@@ -1131,8 +1146,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.riSpecificCriteriaHistoryListGridContainer, self.riSpecificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riSpecificCriteriaHistoryListGridContainer, self.riSpecificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riSpecificCriteriaHistoryList );
         };
         return gridConfig;
     }
@@ -1477,7 +1490,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.editCustomDataRow = false;
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         this.numOfCurrentCustomRows = this.customDataCalcGridData.length;
-        this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+        this.currentCustomGrid = null;
+        this.domain.segmentRecord = {};
         this.domain.customDataEdited = false;
     }
 
@@ -1718,7 +1732,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     loadCustomElements() {
-        this.domain.segmentRecord = {};
         this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
         let params = {
@@ -1729,37 +1742,44 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.customDataCaptureView = {};
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.dataService.getAllCustomElements(params).then(data => {
-                angular.element("#customDataCalcModal").modal("show");
-                let message = data.data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                } else {
-                    if (data.data.elements && data.data.elements.length > 0) {
-                        this.customDataCaptureView = data.data.elements[0];
-                        this.customDataCaptureView.id = this.customDataCaptureView.elementId;
-                        //Convert String to JSON object
-                        if (this.customDataCaptureView.attributes) {
-                            let lData = JSON.parse(this.customDataCaptureView.attributes);
-                            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                            lData.tempNumMinValue = angular.copy(lData.numMinValue);
-                            lData.numMaxValue = null;
-                            lData.numMinValue = null;
-                            for (let key in lData) {
-                                this.customDataCaptureView[key] = lData[key];
-                            }
-                        }
-                        if (this.customDataCaptureView.elementType === 'customDataCalculation') {
-                            this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : [];
-                            this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
-                            this.domain.segmentRecord = this.customDataCaptureView;
-                        }
+            if (!this.currentCustomGrid) {
+                this.currentCustomGrid = [];
+                return this.dataService.getAllCustomElements(params).then(data => {
+                    angular.element("#customDataCalcModal").modal("show");
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     } else {
-                        this.createNewCustomElement();
+                        if (data.data.elements && data.data.elements.length > 0) {
+                            this.customDataCaptureView = data.data.elements[0];
+                            this.customDataCaptureView.id = this.customDataCaptureView.elementId;
+                            //Convert String to JSON object
+                            if (this.customDataCaptureView.attributes) {
+                                let lData = JSON.parse(this.customDataCaptureView.attributes);
+                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                                lData.numMaxValue = null;
+                                lData.numMinValue = null;
+                                for (let key in lData) {
+                                    this.customDataCaptureView[key] = lData[key];
+                                }
+                            }
+                            if (this.customDataCaptureView.elementType === 'customDataCalculation') {
+                                this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : [];
+                                this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+                                this.domain.segmentRecord = this.customDataCaptureView;
+                            }
+                        } else {
+                            this.createNewCustomElement();
+                        }
                     }
-                }
-            });
+                });
+            } else {
+                this.customDataCalcGridData = angular.copy(this.currentCustomGrid);
+                angular.element("#customDataCalcModal").modal("show");
+            }
         }
+        return Promise.resolve();
     }
 
     createNewCustomElement() {

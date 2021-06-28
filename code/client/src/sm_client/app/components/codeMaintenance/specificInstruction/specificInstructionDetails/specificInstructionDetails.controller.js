@@ -1,4 +1,4 @@
-// LINT_TAG D7FF6196DCBE2E86B66F19B0A191969C66E4B30003436E982A881D16FF619233
+// LINT_TAG 120A7A937756AA91111F5DE736A11CD09F516023F2209FC124344285DC5AC89B
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -713,6 +713,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.setupAttachBars( this.specificInstructionAttachmentSettings );
         this.setupAttachBars( this.auditTrailVisibleAttachmentSettings );
         this.setupAttachBars( this.specificInstructionAuditTrailAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.visibleAttachmentSettings,
+            this.specificInstructionAttachmentSettings
+        ];
     }
 
     saveVisibleAttachment ( attachmentGrp ) {
@@ -823,11 +827,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             this.specificInstructionRecord.goperationPk = this.currentInstOpPk;
                         }
                         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
+                        this.saveUpdateElementsRelation(elementSpecs);
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
                         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
                         //this.loadSpecificInstrucion();
-                        this.saveUpdateElementsRelation(elementSpecs);
                         this.checkForEditable();
                         this.domain.isSpecficInstructionAddToPlan = false;
                         this.domain.cancelDataModified();

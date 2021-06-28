@@ -1,4 +1,4 @@
-// LINT_TAG 1DACD6312405694C697E5A84280272F13D3E93EC8047F51F32EED252327206CD
+// LINT_TAG 51A4978917D8CEC25EB02FEF185231844028CAC94DB610F6D15D1D7EA933AEE6
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -15,6 +15,10 @@ class dmListController extends dmProcessController {
         this.qyeryButton = false;
         this.disObsoleteBtn(true);
         this.scope = $scope;
+        this.pivotGridContainer = this.enums.DM_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.DM_LIST_PIVOT_GENERIC_NAME;
+        this.domain.findFormLoaded = {};
+        this.loadPivotGrid = true;
         this.domain.sName = $state.current.name;
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
@@ -232,7 +236,7 @@ class dmListController extends dmProcessController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.dmListGridData);
+            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded, 'dmListPivot');
             e.component.endUpdate();
             $log.info(`onToolbarPreparing end: ${new Date().getTime() - this.domain.startMs}`);
         };
@@ -283,6 +287,7 @@ class dmListController extends dmProcessController {
                     $log.info(`queryDmDocument received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadDmListGrid Received: ', data);
                     getGridInstance(this.dmListGridContainer).beginUpdate();
+                    this.loadPivotGrid = false;
                     if (data.data.message && data.data.messageType != "INFO") {
                         this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -290,7 +295,6 @@ class dmListController extends dmProcessController {
                             self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         self.dmListGridData = data.data.resultList ? data.data.resultList : [];
-                        self.pivotGridConfig = updatePivotGridConfig(self.dmListGridData);
                         self.mapSource = new DevExpress.data.DataSource({
                             "store":    self.dmListGridData,
                             "paginate": false
@@ -302,11 +306,31 @@ class dmListController extends dmProcessController {
                         if (data.data.resultList && data.data.resultList.length == 1) {
                             //this.listGridSelect(data.data.resultList[0]);
                         }
+                        this.timeout(() => {
+                            this.loadPivotGrid = true;
+                            this.setPivotGridConfig();
+                        }, 100);
                     }
                     getGridInstance(this.dmListGridContainer).endUpdate();
                     $log.info('RESULTS: ', data);
                 });
         }
+    }
+
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.dmListGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.dmListGridContainer);
+        let columns = this.dmListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.dmListGridData, columns, []);
+        return additionalColumns;
     }
 
     changeSelectedRow() {

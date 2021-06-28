@@ -1,4 +1,4 @@
-// LINT_TAG 16AC6D173ED073DA03185025D8C8EB53C5611CA4EFF743F3C2B61163B3BF8D78
+// LINT_TAG C1E7B6DB8441D8D8E50DADBABF8F2138144853F33B6878DBD0B50E2F10046DF9
 'use strict';
 
 class documentViewerListService {
@@ -97,7 +97,7 @@ class documentViewerListService {
             // },
             {
                 "alignment": "center",
-                "dataField": '', // NEED TO FIND
+                "dataField": 'ownedByParent', // NEED TO FIND
                 "caption":   lang.OWNED_BY_PARENT
             },
             {
@@ -107,12 +107,12 @@ class documentViewerListService {
             },
             {
                 "alignment": "center",
-                "dataField": '', // NEED TO FIND
+                "dataField": 'parentDmsn', // NEED TO FIND
                 "caption":   lang.PARENT_DM_NUMBER
             },
             {
                 "alignment": "center",
-                "dataField": '', // NEED TO FIND
+                "dataField": 'parentDocRev', // NEED TO FIND
                 "caption":   lang.PARENT_DM_REVISION
             },
             {
@@ -205,7 +205,7 @@ class documentViewerListService {
             },
             {
                 "alignment": "center",
-                "dataField": '', // NEED TO FIND
+                "dataField": 'alwViewExpReviewDateDoc', // NEED TO FIND
                 "caption":   lang.DISPLAY_DOC_PAST_DUE_DATE,
                 "width":     200
             },
@@ -221,7 +221,7 @@ class documentViewerListService {
             },
             {
                 "alignment": "center",
-                "dataField": '', // NEED TO FIND
+                "dataField": 'releaseNum', // NEED TO FIND
                 "caption":   lang.RELEASE_NUMBER
             },
             {

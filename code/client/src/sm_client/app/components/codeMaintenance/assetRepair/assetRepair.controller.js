@@ -1,4 +1,4 @@
-// LINT_TAG 219043293FE1B0344AF9CECF7771FA7C582D3C52D2F4B64EC35F88C92156430E
+// LINT_TAG 575491BD0092DF09B6D3B66C9369EB6D839A94876869A9966DE0D34F4CEB6E91
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -103,6 +103,7 @@ class AssetRepairController extends CodeMaintenanceController {
             "ncRequired":       this.domain.currentSelectedRecord.ncRequired,
             "replaceAction":    this.domain.currentSelectedRecord.replaceAction,
             "RStatus":          "I",
+            "warningAccepted":  []
         };
 
         this.deleteAssetRepair( params )
@@ -112,25 +113,7 @@ class AssetRepairController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessassetRepairFormView').modal('show');
                 } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    if (this.domain.currentGridResults.length > 0) {
-                        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
     }
@@ -158,6 +141,7 @@ class AssetRepairController extends CodeMaintenanceController {
             "ncRequired":       this.domain.currentSelectedRecord.ncRequired,
             "replaceAction":    this.domain.currentSelectedRecord.replaceAction,
             "RStatus":          "A",
+            "warningAccepted":  []
         };
 
         this.deleteAssetRepair( params )
@@ -167,27 +151,32 @@ class AssetRepairController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessassetRepairFormView').modal('show');
                 } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    if (this.domain.currentGridResults.length > 0) {
-                        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.removeRecordFromGridList();
                 }
             } );
+    }
+
+    removeRecordFromGridList() {
+        let index = this.domain.originalGridData.findIndex(row => row.repairSn == this.domain.currentSelectedRecord.repairSn && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.currentGridResults.length > 0) {
+            this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex == 0) {
+                this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+            } else {
+                this.domain.currentRecordIndex--;
+                this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+            }
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
     }
 
     prevRecord() {

@@ -1,4 +1,4 @@
-// LINT_TAG 887CC2D34DC64D497C2F17B7BA378356630FE047A5BAA4434A049769F0EBF90E
+// LINT_TAG 7C02E992E51021A38A178524F893083E9D1F347671EE4912FB1DE34E38F264EA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -117,90 +117,6 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment() {
-        let params = {
-            "isNew":               false,
-            "businessUnit":        this.userData.businessUnit,
-            "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode,
-            "toolCriticalityDesc": this.domain.currentSelectedRecord.toolCriticalityDesc,
-            "status":              "I",
-            "isDefault":           this.domain.currentSelectedRecord.isDefault,
-            "priority":            this.domain.currentSelectedRecord.priority,
-
-        };
-
-        this.deleteAssetCriticality(params)
-            .then(data => {
-                $log.info('deleteAssetCriticality: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCriticalityFormView').modal('show');
-                } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    if (this.domain.currentGridResults.length > 0) {
-                        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            });
-    }
-
-    reactivateSegment() {
-        let params = {
-            "isNew":               false,
-            "businessUnit":        this.userData.businessUnit,
-            "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode,
-            "toolCriticalityDesc": this.domain.currentSelectedRecord.toolCriticalityDesc,
-            "status":              "A",
-            "isDefault":           "F",
-            "priority":            this.domain.currentSelectedRecord.priority,
-        };
-
-        this.deleteAssetCriticality(params)
-            .then(data => {
-                $log.info('deleteCriticalitycode: ', data);
-                // if ( data.data.message )
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCriticality').modal('show');
-                } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    if (this.domain.currentGridResults.length > 0) {
-                        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            });
-    }
-
     prevRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
@@ -278,7 +194,7 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reactivateSegment();
+                    this.deleteOrReactiveSegment("A");
                 }
             });
     }
@@ -311,6 +227,52 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                 }
             }
         });
+    }
+
+    deleteOrReactiveSegment(status) {
+        let params = {
+            "isNew":               false,
+            "businessUnit":        this.userData.businessUnit,
+            "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode,
+            "toolCriticalityDesc": this.domain.currentSelectedRecord.toolCriticalityDesc,
+            "status":              status,
+            "isDefault":           this.domain.currentSelectedRecord.isDefault,
+            "priority":            this.domain.currentSelectedRecord.priority,
+
+        };
+
+        this.deleteAssetCriticality(params)
+            .then(data => {
+                $log.info('deleteAssetCriticality: ', data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessAssetCriticalityFormView').modal('show');
+                } else {
+                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                    if (index != -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    if (this.domain.currentGridResults.length > 0) {
+                        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                        if (this.domain.currentGridResults.length == 0) {
+                            this.domain.currentSelectedRecord = null;
+                            this.navToQueryTab();
+                        }
+                        if (this.domain.currentRecordIndex == 0) {
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                        } else {
+                            this.domain.currentRecordIndex--;
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                        }
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('DELETE_DATA');
+                    } else {
+                        this.domain.currentSelectedRecord = null;
+                        this.domain.saveCancel();
+                        this.navToQueryTab();
+                    }
+                }
+            });
     }
 }
 

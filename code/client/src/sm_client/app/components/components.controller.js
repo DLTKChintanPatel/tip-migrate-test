@@ -1,4 +1,4 @@
-// LINT_TAG 1D8C0C9B0443A580CF6BA8907F95FAEC4D790B91497D5BE2270F4DF51BE21A6A
+// LINT_TAG CF92938B69BC129E304347938C0F8623CA3B247A07A2587B861BB098C8BA76EE
 /**
  * Base controller class
  */
@@ -16,6 +16,7 @@ import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
 var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
+const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 class ComponentController {
     constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
@@ -2372,7 +2373,7 @@ class ComponentController {
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 
-	getMenuAccess (match) {
+    getMenuAccess (match) {
         if (this.userData && this.userData.menuAccessMap) {
             let key = Object.keys(this.userData.menuAccessMap).find(name => name.includes(match));
             if (key) {
@@ -2591,6 +2592,91 @@ class ComponentController {
         let isFilterChanged = !lodash.isEqual(previousFilter, newFilter);
         let isSortChanged = !lodash.isEqual(previousSortOption, newSortOption);
         return isFilterChanged || isSortChanged;
+    }
+
+    doFocus(focusId) {
+        if (focusId) {
+            $('#' + focusId).focus();
+        }
+    }
+
+    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore) {
+        if (!fieldsToIgnore) {
+            fieldsToIgnore = [];
+        }
+
+        let addon;
+        if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
+            addon = gridDataList[0].additionalFields;
+        }
+
+        if (!addon) {
+            return [];
+        }
+
+        let state = dataGrid.state();
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            gridColumns.push(column);
+        }
+
+        dataGrid.option("columns", gridColumns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        return gridColumns;
+    }
+
+    getJasperSupportedToolbarItems(toolbar) {
+        let supportedItems = [];
+        if (!this.isNullOrUndefined(toolbar)) {
+            let allItems = toolbar.items;
+            supportedItems = allItems.filter(item => this.isSupportedItem(item));
+            supportedItems = this.removeConsecutiveDuplicateItems(supportedItems);
+        }
+        return supportedItems;
+    }
+
+    isSupportedItem(item) {
+        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.formatName != "header";
+    }
+
+    removeConsecutiveDuplicateItems(supportedItems) {
+        return supportedItems.filter((item, index, arr) => {
+            return index === 0 || item !== arr[index - 1];
+        });
     }
 }
 

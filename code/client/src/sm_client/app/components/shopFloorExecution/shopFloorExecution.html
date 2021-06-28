@@ -1555,7 +1555,26 @@
     <div class="modal-lg;tab-pane" role="document" style="margin-top: 31px;margin-left: 160px; margin-right: 160px; margin-bottom: 300px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5>{{vm.vari[0].TRAVELER_REPORT}}</h5>
+                <h5 class="col-md-2">{{vm.vari[0].TRAVELER_REPORT}}</h5>
+                <div class="col-md-4">
+                    <label style="margin-right: 8px;" class="switch">
+                        <input id="includeBatchData" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeBatchData" ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
+                    <br/>
+                    <label style="margin-right: 8px;" class="switch">
+                        <input id="includeInstructions" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeInstructions" ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}">{{vm.vari[0].INCLUDE_INSTRUCTIONS}}</label>
+                    <br/>
+                    <label style="margin-right: 8px;" class="switch" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">
+                        <input id="includeTimeCharges" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeTimeCharges" ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">{{vm.vari[0].INCLUDE_TIME_CHARGES}}</label>
+                </div>
                 <div class="pull-right">
                     <label>
                         <div dx-check-box='{value: false, text: vm.vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}' ng-model="vm.printOneReportForEachSerial" class="dx-check-box-font-fix"></div>

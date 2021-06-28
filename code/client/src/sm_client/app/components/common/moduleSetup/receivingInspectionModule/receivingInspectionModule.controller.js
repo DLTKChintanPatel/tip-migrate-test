@@ -1,4 +1,4 @@
-// LINT_TAG 1CE5929E861659735D9FB9E23FBFA226D599E548953F3161A994B2BF744AA815
+// LINT_TAG 34E14BCB878B80812DB51CA4ED988ECDBD075E77E479C8C8CA7EF062CA4A0A4B
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -56,7 +56,7 @@ class ReceivingInspectionModuleController {
         data.riPwadmin.allowMassUpdateRi = data.riPwadmin.allowMassUpdateRi == 'T' ? true : false;
         data.riPwadmin.alwApproveInsp = data.riPwadmin.alwApproveInsp == 'T' ? true : false;
         data.riPwadmin.alwUnapproveInsp = data.riPwadmin.alwUnapproveInsp == 'T' ? true : false;
-
+        data.riPwadmin.allowUserToEditSrcInsp = data.riPwadmin.allowUserToEditSrcInsp === 'T' ? true : false;
         return data;
     }
 
@@ -90,6 +90,7 @@ class ReceivingInspectionModuleController {
         receivingInspection.alwUnapproveInsp = receivingInspection.alwUnapproveInsp == true ? 'T' : 'F';
         if (!receivingInspection.securityGroup) receivingInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!receivingInspection.businessUnit) receivingInspection.businessUnit = this.userData.businessUnit;
+        receivingInspection.allowUserToEditSrcInsp = receivingInspection.allowUserToEditSrcInsp == true ? 'T' : 'F';
         return receivingInspection;
     }
 

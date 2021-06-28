@@ -1,4 +1,4 @@
-// LINT_TAG BD8363336FF5AE16B10829C2FCF64728FF25F50076BEA2759B4E55AF4A9ACCAD
+// LINT_TAG 92232F816A718FF48A8AF7C16CD952778DFD0A11597220CB15CEB3DF7FEFEDD0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -22,6 +22,7 @@ import { getGridInstance } from '../grid/grid.controller';
 
 import { openRIInventoryMasterModal } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.controller';
 import { openRiSelectSIModal } from './receivingInspectionModals/riSelectSI/riSelectSI.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 import moment from 'moment';
 import _ from 'lodash';
 
@@ -98,6 +99,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     setRecord(record) {
         this.domain.currentSelectedRI = record;
+        this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
         this.segmentScope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
     }
 
@@ -118,11 +120,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     canSave() {
-        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited && !this.domain.readOnlyRiRecord;
     }
 
     canCancel() {
-        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited && !this.domain.readOnlyRiRecord;
     }
 
     canDownload() {
@@ -134,52 +136,61 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     cancelChanges() {
-        this.domain.cancelChanges();
-        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-            this.unlockRecord(this.domain.currentSelectedRI.risn);
-        }
-        this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.cancelChanges();
+            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                this.unlockRecord(this.domain.currentSelectedRI.risn);
+            }
+            this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
+        });
     }
 
     saveChanges() {
-        let Promises = [];
-        let preventCancelChanges = false;
-        if (this.domain.isIdentificationTabEdited) {
-            let params = angular.copy(this.domain.modifiedRiIdentRec);
-            this.domain.suffixFocusId = '';
-            this.saveFunction = this.saveChanges;
-            params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-            params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-            params.calculatedShelfLifeExpirationDate = this.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
-            let promise = this.$q((resolve, reject) => {
-                this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
-                    if (data.message) {
-                        this.performNextStep = this.saveChanges;
-                        this.handleValidationErrors(data.message, true);
-                        preventCancelChanges = true;
-                        resolve([]);
-                    } else {
-                        this.saveCustomElementsData().then(() => {
-                            this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
-                            this.domain.recordIsEdited = false;
-                            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                                this.unlockRecord(this.domain.currentSelectedRI.risn);
-                            }
-                            this.domain.clearIdentificationTab();
-                            resolve([]);
-                        });
-                    }
-                });
-            });
-            Promises.push(promise);
+        let promise = this.$q.resolve([]);
+        if (!this.$state.current.name.includes('receivinginspectioncriteria')) {
+            promise = saveAttachmentBars(this.domain.allAttachmentBarSettings);
         }
-        Promise.all(Promises).then(results => {
-            if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
-                this.timeout(()=>{
-                    this.domain.cancelChanges();
-                }, 0);
+        promise.then(() => {
+            let Promises = [];
+            let preventCancelChanges = false;
+            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
+                let params = angular.copy(this.domain.modifiedRiIdentRec);
+                this.domain.suffixFocusId = '';
+                this.saveFunction = this.saveChanges;
+                params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+                params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+                params.calculatedShelfLifeExpirationDate = this.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+                let promise = this.$q((resolve, reject) => {
+                    this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+                        if (data.message) {
+                            this.performNextStep = this.saveChanges;
+                            this.handleValidationErrors(data.message, true);
+                            preventCancelChanges = true;
+                            resolve([]);
+                        } else {
+                            this.saveCustomElementsData().then(() => {
+                                this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                                this.domain.recordIsEdited = false;
+                                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                                }
+                                this.domain.clearIdentificationTab();
+                                this.domain.clearResultsTab();
+                                resolve([]);
+                            });
+                        }
+                    });
+                });
+                Promises.push(promise);
             }
-            this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+            Promise.all(Promises).then(results => {
+                if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
+                    this.timeout(()=>{
+                        this.domain.cancelChanges();
+                    }, 0);
+                }
+                this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+            });
         });
     }
 
@@ -1471,7 +1482,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // Reverse Function
 
     canReverse() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.getInspStatus() != 'W';
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI
+                    && this.domain.currentSelectedRI.risn && this.getInspStatus() != 'W' && !this.domain.readOnlyRiRecord;
     }
 
     clickReverseButton() {

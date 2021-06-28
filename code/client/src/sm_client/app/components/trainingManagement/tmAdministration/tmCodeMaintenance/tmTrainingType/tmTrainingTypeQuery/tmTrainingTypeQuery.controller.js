@@ -1,4 +1,4 @@
-// LINT_TAG 2606B2A06BD5CA90FD925EC0A5A8F889F4A4950A13E25C40D899F7F757A15510
+// LINT_TAG 9E3CB40C0EF72CE0CA955FEA749FC8858B60E8757AA85CB939FA016293A540CA
 'use strict';
 import $log from 'hlog';
 import TmTrainingTypeController from '../tmTrainingType.controller';
@@ -44,6 +44,7 @@ class TmTrainingTypeQueryController extends TmTrainingTypeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.trainingTypeList;
+                    this.domain.currentGridResults = data.data.trainingTypeList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

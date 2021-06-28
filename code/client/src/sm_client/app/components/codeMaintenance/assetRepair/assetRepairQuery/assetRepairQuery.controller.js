@@ -1,4 +1,4 @@
-// LINT_TAG 4BDB8F866C0910DAD886DA432B86F93EDE4B6FED4F4ACDFD62BA6AA62064F4E7
+// LINT_TAG 9E7597AA329EC28FCEE7030EF4ADFB0D8D66F2B3DC54528D1847D1BF5E4EFA1B
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -180,7 +180,8 @@ class AssetRepairQueryController extends AssetRepairController {
                     angular.element('#warningMesslistAssetRepairQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.gtRepairList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.gridSettings = {};
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }

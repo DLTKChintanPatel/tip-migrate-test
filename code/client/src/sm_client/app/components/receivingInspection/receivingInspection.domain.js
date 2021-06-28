@@ -1,4 +1,4 @@
-// LINT_TAG 25CADF07968B82406AB5BC102CE5D2C100D631710548525D4A5E8250267E189
+// LINT_TAG 3027394DE76CA40D2EE8A38BB70D6E2566DC9F4A5CE752EF648AB8B87A877465
 'use strict';
 import $log from 'hlog';
 
@@ -38,9 +38,11 @@ class ReceivingInspectionDomain {
         this.riIdentRec = {};
         this.modifiedRiIdentRec = {};
         this.isIdentificationTabEdited = false;
+        this.isResultsTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.customElementData = {};
         this.lookUpUIElementById = {};
+        this.allAttachmentBarSettings = [];
         this.displayLabelID = {
             "supplier":           'SUPPLIER',
             "siteCode":           'SITE_CODE',
@@ -115,14 +117,19 @@ class ReceivingInspectionDomain {
         this.RICriteriaListData = angular.copy(this.actualCriteriaGridData);
     }
 
+    clearResultsTab () {
+        this.isResultsTabEdited = false;
+    }
+
     cancelChanges() {
         this.recordIsEdited = false;
         this.clearIdentificationTab();
         this.clearCriteriaTab();
+        this.clearResultsTab();
     }
 
     checkEditStatusForAllTab() {
-        return this.isIdentificationTabEdited;
+        return this.isIdentificationTabEdited || this.isResultsTabEdited;
     }
 
     setRiSetup(riSetup) {

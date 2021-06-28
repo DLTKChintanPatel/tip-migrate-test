@@ -1,4 +1,4 @@
-// LINT_TAG 3A970E40736D4240FD5BC84A5A334E889C6392B2B55DEF2E8F41F57EF8705805
+// LINT_TAG EA20383F7B864B7BE22F66FE29C97DB88FE3A506EE86124F00764AB658C78079
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,13 +82,13 @@ class RIResultController extends ReceivingInspectionController {
             this.loadUILayout();
             this.loadGridData();
             this.loadResultRemarks();
-            this.getAttachmentSettings();
+            this.getRIResultAttachmentSettings();
             this.clearQuantities();
             this.domain.setFlagChange(false);
         });
 
         this.setAccess();
-        this.getAttachmentSettings();
+        this.getRIResultAttachmentSettings();
         //this.loadUILayout();
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
@@ -102,7 +102,7 @@ class RIResultController extends ReceivingInspectionController {
         } else if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             //this.loadUILayout();
             this.loadResultRemarks();
-            this.getAttachmentSettings();
+            this.getRIResultAttachmentSettings();
             $timeout(() => {
                 this.clearQuantities();
             }, 300);
@@ -116,7 +116,8 @@ class RIResultController extends ReceivingInspectionController {
 
     setAccess() {
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
-        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.isFromRiUIConfig;
+        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
+                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord;
     }
 
     loadData() {
@@ -150,7 +151,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
-                this.getAttachmentSettings();
+                this.getRIResultAttachmentSettings();
                 this.clearQuantities();
                 this.loadRiCritRequiredToolsValidationData();
             }
@@ -187,6 +188,7 @@ class RIResultController extends ReceivingInspectionController {
         this.defaultUiFields();
         this.loadUiExisting().then(()=>{
             let uiView = this.getUILayoutView();
+            this.domain.lookUpUIElementById = super.createAndLoadLookUpMap(uiView);
             this.initUISortingOptions();
             this.loadCustomElementsData();
             uiView.forEach(view => {
@@ -211,7 +213,7 @@ class RIResultController extends ReceivingInspectionController {
                     });
                 }
             });
-            this.domain.lookUpUIElementById = super.createAndLoadLookUpMap(uiView);
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
 
@@ -230,7 +232,7 @@ class RIResultController extends ReceivingInspectionController {
             });
         } else {
             return this.$q((resolve, reject) => {
-                this.loadCustomElements().then(() => {
+                this.loadCustomElements(this.fieldReadOnly).then(() => {
                     let params = {
                         "loginId":      this.userData.loginId,
                         "screenName":   this.name,
@@ -281,7 +283,7 @@ class RIResultController extends ReceivingInspectionController {
         }
     }
 
-    getAttachmentSettings() {
+    getRIResultAttachmentSettings() {
         this.inspectorsRemarksSettings = {
             "isViewOnly":          this.fieldReadOnly,
             "moduleType":          "RI",
@@ -306,6 +308,7 @@ class RIResultController extends ReceivingInspectionController {
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.setupAttachBars(this.faiScopeSettings);
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     loadResultRemarks() {
@@ -352,7 +355,9 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     inspectorsRemarksSaveEvent(attachmentGrp) {
-        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        }
         this.valueChanged();
     }
 
@@ -372,7 +377,9 @@ class RIResultController extends ReceivingInspectionController {
 
     // Fai Completion
     faiScopeAttachSaveEvent(attachmentGrp) {
-        this.riFirstArticle.faiScopeAttachGrp = attachmentGrp;
+        if (this.riFirstArticle) {
+            this.riFirstArticle.faiScopeAttachGrp = attachmentGrp;
+        }
     }
 
     defaultFaiRecord () {
@@ -497,6 +504,38 @@ class RIResultController extends ReceivingInspectionController {
             }
             isValid = false;
         }
+        //check for criterias which require tools but do not specify which ones.
+        if (this.riCriteriaRecordList.length > 0) {
+            let critCodes = [];
+            this.riCriteriaRecordList.forEach(item => {
+                if (item.toolNumbersRequired == "T" && item.minimumNumberToolsRequired) {
+                    let filteredToolUsageData = this.riToolUsageList.filter(item2 => {
+                        return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
+                    });
+                    if (filteredToolUsageData && filteredToolUsageData.length < item.minimumNumberToolsRequired) {
+                        critCodes.push(item.critCode);
+                    }
+                }
+            });
+            if (critCodes.length > 0) {
+                if (this.domain.riSetup.toolNumbersEntered == 'P') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                    warningMessage = warningMessage.replace("%1%", critCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
+                    warningMessage = warningMessage.replace("%1%", critCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.inspectionComplete(true);
+                            }
+                        });
+                }
+                isValid = false;
+            }
+        }
+
         return isValid;
     }
 
@@ -1705,6 +1744,7 @@ class RIResultController extends ReceivingInspectionController {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
             super.lockRecord(this.domain.currentSelectedRI.risn);
         }
+        this.domain.isResultsTabEdited = true;
         super.valueChanged();
     }
 

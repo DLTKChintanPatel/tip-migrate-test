@@ -252,7 +252,7 @@
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PM_TYPE}}">{{vm.vari[0].PM_TYPE}}</legend>
                                 <div class="col-sm-6" ng-repeat="option in vm.pmTypeList">
-                                    <input type="checkbox" ng-model="option.selected" ng-disabled="!option.available"/>{{option.name}}
+                                    <input type="checkbox" ng-model="option.selected" ng-change="vm.changeSelectionForInitGird()" ng-disabled="!option.available"/>{{option.name}}
                                     <span ng-show="!option.available && !option.alreadyStarted" class="required">{{vm.vari[0].UNAVAILABLE_LOWERCASE}}</span>
                                     <span ng-show="option.alreadyStarted" class="required">{{vm.vari[0].ALREADY_STARTED_LOWERCASE}}</span>
                                 </div>
@@ -284,7 +284,7 @@
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.initOkClick()">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.initOkClick()" ng-disabled="!vm.enableInitOk">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
             </div>

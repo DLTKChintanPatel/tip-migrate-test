@@ -1,5 +1,5 @@
 <div class=" white-bk" style="padding:20px">
-    <div class="row">   
+    <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="pull-right flex-box">
                 <div class="active-box">
@@ -43,7 +43,13 @@
         <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="appliesToFmeViewer" dx-check-box='{value: undefined}' ng-model="vm.domain.queryData.appliesToFme"></div>&nbsp;
-                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_FAILURE_MODE_EFFECTS}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_FAILURE_MODE_EFFECTS}}">{{vm.vari[0].APPLIES_TO_FME}}</label>
+            </div>
+        </div>
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="appliesToRskViewer" dx-check-box='{value: undefined}' ng-model="vm.domain.queryData.appliesToRsk"></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_RISK_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_RSK}}</label>
             </div>
         </div>
     </div>

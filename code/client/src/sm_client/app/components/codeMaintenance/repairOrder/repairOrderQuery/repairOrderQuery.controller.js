@@ -1,4 +1,4 @@
-// LINT_TAG 113D90CDD9AA06AC3F250FEE23A776AED35F365C571F4E15C1D3B9F6E32EAA6E
+// LINT_TAG 18BD269BC3C78D534957224A72048AC226E3712B0DCE17E7F47C5243C53CA6A1
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -37,6 +37,7 @@ class RepairOrderQueryController extends RepairOrderController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
         if (this.userData.restrictCustomer) {
             this.domain.queryData.customerNumber = this.userData.restrictCustomer;
         }
@@ -75,8 +76,9 @@ class RepairOrderQueryController extends RepairOrderController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.repairOrderList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

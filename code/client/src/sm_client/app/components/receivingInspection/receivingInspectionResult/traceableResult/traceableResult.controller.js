@@ -1,4 +1,4 @@
-// LINT_TAG 3E9A5911BEF84F521D117F143EA3A8EC69AFC40A155AD4E2E904F9547D30564D
+// LINT_TAG ED42C4F28FF2707BC489AE2556C49253CD975216B34DAC08535CE5DA09BC84C3
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -57,7 +57,7 @@ class TraceableResultController extends RIResultController {
         }
 
         let self = this;
-        this.getAttachmentSettings();
+        this.getRIResultAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             // if (!this.isTraceControlled()) {
             //     this.$state.go('app.receivinginspection.nontraceableresult');
@@ -426,7 +426,18 @@ class TraceableResultController extends RIResultController {
     }
 
     getUILayoutView() {
-        return [ this.criticalView, this.quantityView ];
+        return [ this.RIDrawerView, this.criticalView, this.quantityView ];
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
+        if (this.criticalView) {
+            this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        if (this.quantityView) {
+            this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        }
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     defaultUiFields() {
@@ -887,8 +898,8 @@ class TraceableResultController extends RIResultController {
             .then( data => {
                 $log.info( 'getSnPwAdmin: ', data.data );
                 if ( data.data.message ) {
-                    self.warningMessage = data.data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    self.warningMessage = self.getVariMessage(data.data.message);
+                    self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.snPwadmin = data.data.snPwadmin;
                 }
@@ -1103,8 +1114,7 @@ class TraceableResultController extends RIResultController {
                     }
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                 } else {
-                    this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.createTCConfig();
@@ -1257,12 +1267,8 @@ class TraceableResultController extends RIResultController {
                         self.validationWarningMessage = self.validationWarningMessage.replace( "%2%", serial );
                         angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
                     }
-                } else if ( self.vari[0][data.message] ) {
-                    self.warningMessage = self.vari[0][data.message];
-                    angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    self.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
@@ -1353,8 +1359,7 @@ class TraceableResultController extends RIResultController {
             $log.info( 'getSnSetup: ', data );
             let message = data.data.message;
             if ( message ) {
-                self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                self.messageDialogBoxService.show(self.getVariMessage(message), self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.snSetup = data.data.snSetup;
             }
