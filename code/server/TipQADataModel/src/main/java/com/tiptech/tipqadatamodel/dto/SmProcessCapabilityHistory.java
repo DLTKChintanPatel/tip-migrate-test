@@ -1,4 +1,4 @@
-// LINT_TAG D84499F5BAD72B96DBB70E2A836BF8431694D2841FDA762AE313B50FC2153B23
+// LINT_TAG C36CD50EB71F212E281C6A78A1233043391EBA479E530F8567865B6E6AB8B887
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -169,7 +169,7 @@ public class SmProcessCapabilityHistory implements SupplierHistoryResponseInt {
 
     @Override
     public long getMtsnForHistory() {
-        return processMtsn;
+        return processMtsn == null ? 0L: processMtsn;
     }
 
     @Override

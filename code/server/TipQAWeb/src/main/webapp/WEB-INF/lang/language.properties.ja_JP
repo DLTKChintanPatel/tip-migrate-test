@@ -4861,7 +4861,6 @@ THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED=それでもこの文書�
 GT_TST_STATION=GT Tstを駅
 APPROVAL_GROUP=承認グループ
 OBTAIN=入手します
-CSV_CREATED=A.csvラベルファイルはダウンロードフォルダに作成されています。
 CH_TO_CA_RELATION_REPORT=CAの関係報告書にCH
 LOW_ALERT_EMAIL=低アラートメール
 DUPLICATE_RECORD=重複したレコードが存在します。再入力してください。

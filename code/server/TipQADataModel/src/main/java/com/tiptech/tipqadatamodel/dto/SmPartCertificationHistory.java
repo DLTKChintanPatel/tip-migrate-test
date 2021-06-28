@@ -1,4 +1,4 @@
-// LINT_TAG 78D5528D0830A97DA0C1DB53C8EA4669005C1CC04A444C3438CE92D12EFF966B
+// LINT_TAG 43F647B51B0968E4055C430DF07943525D3232F98D4B242328F1FFA3DDA476C9
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -96,7 +96,7 @@ public class SmPartCertificationHistory implements SupplierHistoryResponseInt {
     }
 
     public Long getPnCertMtsn() {
-        return pnCertMtsn;
+        return pnCertMtsn == null ? 0L: pnCertMtsn;
     }
 
     public void setPnCertMtsn(Long pnCertMtsn) {

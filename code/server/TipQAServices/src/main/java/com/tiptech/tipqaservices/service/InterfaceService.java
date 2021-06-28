@@ -1,4 +1,4 @@
-// LINT_TAG 8054F676AC7A3E7BDB36BC5F5E8304CC175C582E84F7AD66470636C22608C2E3
+// LINT_TAG 58130F72A413194FEBA45212F5D88B324BAB45FD872CB97247C0BC0EED9AA64E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2849,6 +2849,15 @@ public class InterfaceService {
                         "RECEIVE_GT_EMAIL", "RECEIVE_NC_EMAIL", "RECEIVE_RI_EMAIL", "RECEIVE_SPR_EMAIL", "RECEIVE_TM_EMAIL",
                         "TM_AC_RECORD", "VALID_DL", "DEV_PLAN_CREATED" };
                 break;
+            case SAP:
+                missingColumns = new String[]{"DATE_ASSIGNED", "INSP_STAMP_ID",
+                        "DEV_PLAN_CREATED", "SHOW_STATUS", "PART_BUYER", "PART_PLANNER", "DATE_ASSESSED",
+                        "NEXT_ASSESSMENT_DATE", "RECEIVE_AM_EMAIL", "RECEIVE_CA_EMAIL", "RECEIVE_CH_EMAIL", "RECEIVE_DM_EMAIL",
+                        "RECEIVE_GT_EMAIL", "RECEIVE_NC_EMAIL", "RECEIVE_RI_EMAIL", "RECEIVE_SPR_EMAIL", "RECEIVE_TM_EMAIL",
+                        "TM_AC_RECORD", "VALID_DL", "DEV_PLAN_CREATED", "PHONE_EXTENSION", "EMAIL", "PERSONNEL_CLASS", "PERSONNEL_TYPE",
+                        "DATE_HIRED", "DATE_ASSIGNED", "INSP_STAMP_ID", "NEXT_ASSESSMENT_DATE"};
+
+                break;
             default:
                 break;
         }
@@ -2952,6 +2961,11 @@ public class InterfaceService {
             case ORACLE:
                 missingColumns = new String[]{"PART_STD_COST", "CONFIG_EFF_DATE", "BOM_CONFIG_ID", "WORK_SUPERVISOR",
                         "PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER", "ACTUAL_COST", "REPAIR_NUMBER", "TOTAL_INCURRED_COST" };
+                break;
+            case SAP:
+                missingColumns = new String[]{"PROJECT", "SCH_COMPLETE_DATE", "PART_STD_COST", "CONFIG_EFF_DATE", "BOM_CONFIG_ID", "PRODUCT_SUBGROUP", "PRODUCT_GROUP",
+                        "FRACAS_IDENTIFIER", "ACTUAL_COST", "WORK_SUPERVISOR", "MRP_ROUTE_REV", "ACCT_CLASS_CODE", "TOTAL_INCURRED_COST","REPAIR_NUMBER", "WORK_ORDER_STATUS",
+                        "CONTRACT", "WAREHOUSE", "ALTERNATE", "PROJECT_ID", "TASK_ID", "PLANNING_GROUP", "COMPLETION_SUBINVENTORY", "LOT_CODE", "HOST_WORK_ORDER_PRIORITY"};
                 break;
             default:
                 break;

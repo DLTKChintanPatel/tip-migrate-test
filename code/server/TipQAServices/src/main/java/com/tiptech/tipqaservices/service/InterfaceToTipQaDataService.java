@@ -1,4 +1,4 @@
-// LINT_TAG DAAC5148CBAC6FD8EE8B248B602ED7C102C6234A2EAA62757EEF2DCA7181E44E
+// LINT_TAG 5A66CC19D55E5BCA1879F2155D5FAD14AE1B341050C647EA0F71817E8E3BF0E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2890,7 +2890,8 @@ public class InterfaceToTipQaDataService {
             if (stgWorkOrdersPairForSn.size() > 0 && (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.DELTEK.getValue()) || agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
-                    EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))) {
+                    EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))  ||
+                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
                 for (Pair<StgWorkOrder,Boolean> stgWorkOrderBooleanPair : stgWorkOrdersPairForSn) {
                     processSubAgentWoProcessSn(businessUnit, agentInfo, logId,
                             stgWorkOrderBooleanPair.getLeft(), stgWorkOrderBooleanPair.getRight(), logs);
@@ -2898,7 +2899,8 @@ public class InterfaceToTipQaDataService {
             } else if (stgWorkOrdersPairForSn.size() == 0 && (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.DELTEK.getValue()) || agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
-                    EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))) {
+                    EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
+                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "0 Records have been processed by the Work Order SN Agent");
             }
@@ -6952,8 +6954,14 @@ public class InterfaceToTipQaDataService {
             return;
         }
         for (StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
-            RiPoDistributions riPoDistributionsbyPoDistId = riPoDistributionsDAO.getRiPodistributionsByPoDistId(
-                    businessUnit, stgPoDistributions.getPoDistributionId());
+            RiPoDistributions existingRiPoDistribution = null;
+            if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                existingRiPoDistribution = riPoDistributionsDAO.getRiPodistributionsByReceiverNum(
+                        stgPoDistributions.getReceiverNum(), businessUnit);
+            } else {
+                existingRiPoDistribution = riPoDistributionsDAO.getRiPodistributionsByPoDistId(
+                        businessUnit, stgPoDistributions.getPoDistributionId());
+            }
             RiPoDistributions riPoDistributions = new RiPoDistributions();
             riPoDistributions.setrStatus("A");
             riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
@@ -6963,8 +6971,8 @@ public class InterfaceToTipQaDataService {
             riPoDistributions.setPoLine(receiver.getLineNumber());
             riPoDistributions.setQuantityOrdered(stgPoDistributions.getQuantityOrdered());
             riPoDistributions.setProject(stgPoDistributions.getProject());
-            if (!isNull(riPoDistributionsbyPoDistId)) {
-                riPoDistributions.setQtyOpen(riPoDistributionsbyPoDistId.getQtyOpen());
+            if (!isNull(existingRiPoDistribution)) {
+                riPoDistributions.setQtyOpen(existingRiPoDistribution.getQtyOpen());
             }
             copyProperties(stgPoDistributions, riPoDistributions, getNullPropertyNames(stgPoDistributions));
             riPoDistributions.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue());
@@ -6973,7 +6981,6 @@ public class InterfaceToTipQaDataService {
             String errorMessage = null;
             try {
                 riPoDistributionsDAO.savePoDistribution(riPoDistributions);
-
             } catch (Exception e) {
                 saveResult = false;
                 errorMessage = e.getMessage();
@@ -7113,6 +7120,14 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
+    private String getLoginIdForSAP(long id) {
+        String loginId = String.valueOf(id);
+        while(loginId.length() < 4) {
+            loginId = "0" + loginId;
+        }
+        return loginId;
+    }
+
     public Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -7143,8 +7158,10 @@ public class InterfaceToTipQaDataService {
                     String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord, new HashMap<>(),
                             defaultAuditPropToSkip);
-                    if (newRecord || !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
-                        tmPersonnel.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
+                        tmPersonnel.setLoginid(getLoginIdForSAP(stgPersonnel.getStgPersonnelId()));
+                    } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
+                        tmPersonnel.setLoginid(stgPersonnel.getLoginid());
                     }
                     tmPersonnel.setRStatus("A");
                     if ("D".equals(stgPersonnel.getTransType())) {
@@ -7242,8 +7259,10 @@ public class InterfaceToTipQaDataService {
                         String[] defaultAuditPropToSkip = {"revision", "dateModified", "whoModified", "RStatus", "loginid"};
                         applyOverwriteSettings(logId, agentInfo, stgPersonnel, acIds, newRecord, new HashMap<>(),
                                 defaultAuditPropToSkip);
-                        if(newRecord || !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
-                            acIds.setLoginid(String.valueOf(stgPersonnel.getStgPersonnelId()));
+                        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
+                            acIds.setLoginid(getLoginIdForSAP(stgPersonnel.getStgPersonnelId()));
+                        } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
+                            acIds.setLoginid(stgPersonnel.getLoginid());
                         }
                         acIds.setFirstInitial(stgPersonnel.getMiddleInitial());
                         acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());

@@ -1,4 +1,4 @@
-// LINT_TAG EAEAC803D6F2E432FB439D3BFB40565FA7020C2017F347F50DC4102BA4A67518
+// LINT_TAG 8B977E568E08443090A45D4F1F6CB0DCE1066A4AD6BA84D1080CD11243AAFFD7
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -241,7 +241,7 @@ public class SupplierHistory implements SupplierHistoryResponseInt {
 
     @Override
     public long getMtsnForHistory() {
-        return supplierMtsn;
+        return supplierMtsn == null ? 0L: supplierMtsn;
     }
 
     @Override

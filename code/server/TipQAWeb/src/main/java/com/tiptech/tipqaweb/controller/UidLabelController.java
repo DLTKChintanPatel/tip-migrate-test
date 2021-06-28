@@ -1,4 +1,4 @@
-// LINT_TAG 6594919347DE9A538EDC3A78D9788D10B69F34589DC229ADA0B59540B5042F13
+// LINT_TAG 8D76AF64EF9C7F3A1762FC7F7CF8AE63E993168962E01D9997BA95642B2A6325
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ public class UidLabelController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
