@@ -1,4 +1,4 @@
-// LINT_TAG D73DBBB02299094F23C3237620DE1B5C43E4DCD8999F3EF19EBC561137FD0C09
+// LINT_TAG 6F0B072C45433623AFEFBEB30111F9725CB93A94CD00FD5A6B9D25828F257C19
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,6 +7,7 @@ import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSeg
 import { openEmailReport, openReportOption } from './../common/emailReport/emailReport.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class AuditProcessController extends ComponentController {
     constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -840,10 +841,8 @@ class AuditProcessController extends ComponentController {
     }
 
     reportSelectChoice(choice) {
-        let form = this.constructDownloadForm();
         if (choice == 'download') {
-            form.submit();
-            document.body.removeChild(form);
+            downloadFileFromServer('POST', 'am/getReport', this.prepParamsForReport());
         } else if (choice == 'email') {
             openEmailReport(this, this.prepParamsForReport(), 'AmProcessReportDTO');
         }
@@ -861,33 +860,33 @@ class AuditProcessController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm() {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'am/getReport';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-        let params = this.prepParamsForReport();
-        this.addFieldsToDownloadForm(params, form);
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'am/getReport';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+    //     let params = this.prepParamsForReport();
+    //     this.addFieldsToDownloadForm(params, form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm(params, form) {
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    // addFieldsToDownloadForm(params, form) {
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};
