@@ -1,4 +1,4 @@
-// LINT_TAG CF06E35EF17B90DE81E13FEFB5BDC4EB22A03CA0789861B17A88BBBFEF95F132
+// LINT_TAG 5EDB9DEC9B5C35E418ADB35D4BAB5E61C1F82EF28712297EFC1F518FB54A1EB
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -553,6 +553,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             "visible": false,
             "enabled": false
         };
+        let self = this;
 
         gridConfig.stateStoring = initGridStateStoring(self, self.auditLowerPartNumRelListGridContainer, self.auditLowerLevelPartNumberGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
