@@ -10710,3 +10710,5 @@ PREFERRED_CHECK_OUT_DIRECTORY=Preferred Check Out Directory
 FILE_NOT_FOUND = File not found
 UNABLE_TO_DELETE_FILE = Unable to delete File
 DUPLICATE_FILE_EXISTS_IN_THE_SELECTED_DIRECTORY=Duplicate File exists in the selected Directory. Check out will be canceled.
+NOTE_DIRECTORY_PATH=Please note or copy the directory path into the "Checked Out Location" as the DM Document will be checked out to the Directory you select.
+PREFERRED_DIRECTORY_LOCATION=Note: The Preferred Directory Location for this DM Type:
