@@ -1,4 +1,4 @@
-// LINT_TAG 2B99373F50B54A4986B1FFEF8AEA9E57D5BC67E52B9DD567D11D20C70249F6AE
+// LINT_TAG 308D63F5EA5629B43C9419F1868734E3F8AD6C82A33C779435C61F558937CD0E
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -528,16 +528,10 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                             .dxTextBox({
                                 "value":          options.data.warehouse,
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
+                                    let value = e.value ? e.value.toUpperCase() : '';
+                                    value = (value.length > 8) ? value.substring(0, 8) : value;
+                                    options.setValue(value);
                                     self.domain.relationDataEdited = true;
-                                },
-                                "onFocusOut": (e) => {
-                                    let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
-                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
-                                        options.data.warehouse = value;
-                                        self.relationDataEdited = true;
-                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.relationIsScreenReadOnly) {

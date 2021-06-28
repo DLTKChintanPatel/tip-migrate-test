@@ -1,4 +1,4 @@
-// LINT_TAG 514B53DAFA778A1FD43A2051DECC5311C987243A8B1FB235EF2C8504B3F5B08B
+// LINT_TAG 50B47E25C4491E049306259BA23FB73D635805F85FA78AC95F53EA42A28B61A4
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -11,6 +11,7 @@ import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFind
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openDmDocumentFindForm } from '../../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
     constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService, $http, messageDialogBoxService, $timeout) {
@@ -562,60 +563,61 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     // }
 
     downloadFile(data) {
-        let self = this;
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'downloadDMDocument';
+        // let self = this;
+        // this.API_BASE_URL = this.dataService.API_BASE_URL;
+        // var url = this.API_BASE_URL + 'downloadDMDocument';
         let downloadFileParams = {};
         downloadFileParams.dmsn = data.dmsn;
         downloadFileParams.docRev = data.docRev;
-        downloadFileParams.fileName = data.fileName;
-        downloadFileParams.businessUnit = data.businessUnit;
+        downloadFileParams.fileName = data.filename;
+        downloadFileParams.businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
         downloadFileParams.useDmDocument = true;
         downloadFileParams._csrf = this.xsrf;
-        let businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
-        this.dataService.updateRequests(false); //Show load panel
-        return this.$http({
-            "method":  'POST',
-            "url":     url,
-            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
-            "headers": {
-                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-                'Accept':       'text/html, */*'
-            },
-            "responseType": 'arraybuffer'
-        }).then(function (resp, status) {
-            self.dataService.updateReponses(false); //Hide load panel
-            let respData = resp.data;
-            console.log('success');
-            let headers = new Headers();
+        downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams);
+        // let businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
+        // this.dataService.updateRequests(false); //Show load panel
+        // return this.$http({
+        //     "method":  'POST',
+        //     "url":     url,
+        //     "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+        //     "headers": {
+        //         'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        //         'Accept':       'text/html, */*'
+        //     },
+        //     "responseType": 'arraybuffer'
+        // }).then(function (resp, status) {
+        //     self.dataService.updateReponses(false); //Hide load panel
+        //     let respData = resp.data;
+        //     console.log('success');
+        //     let headers = new Headers();
 
-            var filename = headers['x-filename'];
-            var contentType = headers['content-type'];
+        //     var filename = headers['x-filename'];
+        //     var contentType = headers['content-type'];
 
-            var linkElement = document.createElement('a');
-            try {
-                var blob = new Blob([ respData ], { "type": contentType });
-                var downloadUrl = window.URL.createObjectURL(blob);
+        //     var linkElement = document.createElement('a');
+        //     try {
+        //         var blob = new Blob([ respData ], { "type": contentType });
+        //         var downloadUrl = window.URL.createObjectURL(blob);
 
-                linkElement.setAttribute('href', downloadUrl);
-                linkElement.setAttribute("download", data.filename);
+        //         linkElement.setAttribute('href', downloadUrl);
+        //         linkElement.setAttribute("download", data.filename);
 
-                var clickEvent = new MouseEvent("click", {
-                    "view":       window,
-                    "bubbles":    true,
-                    "cancelable": false
-                });
-                linkElement.dispatchEvent(clickEvent);
-            } catch (ex) {
-                console.log(ex);
-            }
-            return true;
-        },
-        function (response) {
-            self.dataService.updateReponses(false);
-            console.log('error');
-            return false;
-        });
+        //         var clickEvent = new MouseEvent("click", {
+        //             "view":       window,
+        //             "bubbles":    true,
+        //             "cancelable": false
+        //         });
+        //         linkElement.dispatchEvent(clickEvent);
+        //     } catch (ex) {
+        //         console.log(ex);
+        //     }
+        //     return true;
+        // },
+        // function (response) {
+        //     self.dataService.updateReponses(false);
+        //     console.log('error');
+        //     return false;
+        // });
     }
 
     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */

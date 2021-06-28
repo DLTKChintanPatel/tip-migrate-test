@@ -1,4 +1,4 @@
-// LINT_TAG 3E6C34DCF3594AB009F518AE3E8B0A74D2045C977447F2D1886C781B6C0DA38E
+// LINT_TAG D10A2DF2C8BE9BD8B16E5407859A33B9F4894DEE7AFA7B6ADEAE99B8AAA8DCC2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -7,6 +7,8 @@ import {
     gridDoubleClick
 } from '../../grid/grid.controller';
 import Enums from '../../common/enums';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
+
 const SupplierMasterAuditTrailInstances = {};
 const DEFAULT_INSTANCE_NAME = "default";
 const TAB_NAME = {
@@ -1453,64 +1455,65 @@ class SupplierMasterAuditTrailController {
 
     downloadFile(data) {
         //code copied from smAssociatedDocuments
-        let self = this;
-        let url = this.dataService.API_BASE_URL + 'downloadDMDocument';
-        if (!data) {
-            return Promise.resolve();
-        }
+        // let self = this;
+        // let url = this.dataService.API_BASE_URL + 'downloadDMDocument';
+        // if (!data) {
+        //     return Promise.resolve();
+        // }
         let downloadFileParams = {};
         downloadFileParams.dmsn = data.dmsn;
         downloadFileParams.docRev = data.docRev;
-        downloadFileParams.fileName = data.fileName;
-        downloadFileParams.businessUnit = data.businessUnit;
+        downloadFileParams.fileName = data.filename;
+        downloadFileParams.businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
         downloadFileParams.useDmDocument = true;
         downloadFileParams._csrf = this.xsrf;
-        let businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
-        this.dataService.updateRequests(false);
-        return this.$http({
-            "method":  'POST',
-            "url":     url,
-            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
-            "headers": {
-                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-                'Accept':       'text/html, */*'
-            },
-            "responseType": 'arraybuffer'
-        }).then(function (resp, status) {
-            self.dataService.updateReponses(false); //Hide load panel
-            let respData = resp.data;
-            console.log('success');
-            let headers = new Headers();
+        downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams);
+        // let businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
+        // this.dataService.updateRequests(false);
+        // return this.$http({
+        //     "method":  'POST',
+        //     "url":     url,
+        //     "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+        //     "headers": {
+        //         'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        //         'Accept':       'text/html, */*'
+        //     },
+        //     "responseType": 'arraybuffer'
+        // }).then(function (resp, status) {
+        //     self.dataService.updateReponses(false); //Hide load panel
+        //     let respData = resp.data;
+        //     console.log('success');
+        //     let headers = new Headers();
 
-            var filename = headers['x-filename'];
-            var contentType = headers['content-type'];
+        //     var filename = headers['x-filename'];
+        //     var contentType = headers['content-type'];
 
-            var linkElement = document.createElement('a');
-            try {
-                var blob = new Blob([ respData ], {
-                    "type": contentType
-                });
-                var downloadUrl = window.URL.createObjectURL(blob);
+        //     var linkElement = document.createElement('a');
+        //     try {
+        //         var blob = new Blob([ respData ], {
+        //             "type": contentType
+        //         });
+        //         var downloadUrl = window.URL.createObjectURL(blob);
 
-                linkElement.setAttribute('href', downloadUrl);
-                linkElement.setAttribute("download", data.filename);
+        //         linkElement.setAttribute('href', downloadUrl);
+        //         linkElement.setAttribute("download", data.filename);
 
-                var clickEvent = new MouseEvent("click", {
-                    "view":       window,
-                    "bubbles":    true,
-                    "cancelable": false
-                });
-                linkElement.dispatchEvent(clickEvent);
-            } catch (ex) {
-                console.log(ex);
-            }
-            return true;
-        },
-        function (err) {
-            self.dataService.updateReponses(false);
-            console.log('error');
-            return false;
-        });
+        //         var clickEvent = new MouseEvent("click", {
+        //             "view":       window,
+        //             "bubbles":    true,
+        //             "cancelable": false
+        //         });
+        //         linkElement.dispatchEvent(clickEvent);
+        //     } catch (ex) {
+        //         console.log(ex);
+        //     }
+        //     return true;
+        // },
+        // function (err) {
+        //     self.dataService.updateReponses(false);
+        //     console.log('error');
+        //     return false;
+        // });
     }
 }
 

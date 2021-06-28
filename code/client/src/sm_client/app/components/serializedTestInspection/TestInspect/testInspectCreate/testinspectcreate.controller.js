@@ -1,4 +1,4 @@
-// LINT_TAG B47830C52B164280273E0F86CDAC7808B62E6D43CB4AD0BA82AA49B9E026D147
+// LINT_TAG 519FA41251C0EB2A43A942007EE945188F592B6BA75EFAEA1D051BB288571EB5
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -13,6 +13,7 @@ import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/ass
 import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -880,42 +881,42 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     printLabel() {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild(form);
-    }
-
-    constructDownloadForm() {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/sn/downloadCSV';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm(form);
-
-        document.body.appendChild(form);
-        this.warningMessage = this.vari[0].CSV_CREATED;
-        angular.element('#warningMess').modal('show');
-
-        return form;
-    }
-
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            downloadFileFromServer('POST', 'sn/downloadCSV', this.prepParamsForReport());
         });
     }
+
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.restService.getUrl();
+    //     var url = this.API_BASE_URL + '/sn/downloadCSV';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+
+    //     this.addFieldsToDownloadForm(form);
+
+    //     document.body.appendChild(form);
+    //     this.warningMessage = this.vari[0].CSV_CREATED;
+    //     angular.element('#warningMess').modal('show');
+
+    //     return form;
+    // }
+
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
+
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
+
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
+
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};
