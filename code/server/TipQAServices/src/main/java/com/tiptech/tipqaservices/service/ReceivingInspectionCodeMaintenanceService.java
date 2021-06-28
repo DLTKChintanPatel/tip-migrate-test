@@ -1371,9 +1371,36 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiMasterQueryResultDTO getRiMasterQueryResult(RiMasterQueryRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         RiMasterQueryResultDTO response = new RiMasterQueryResultDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<RiMasterQueryResultRecordDTO> resultList =  riMasterDAO.getRiMasterQueryResultList(businessUnitList, req.getBusinessUnit(), req.getPartNumber(), req.getPartRev(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPartFamily(), req.getPartCriticalityCode(), req.getDateOfFirstReceipt(), req.getCurrentLevel(), req.getPreviousLevel(), 
-                                                            req.getChangeDirection(), req.getRevisedBy(), req.getChangeSource(), req.getReasonChangedSampling(), req.getCurrentLevelRevision(), req.getDateRevised(), req.getLotsSkipped(), req.getQualificationLots(), req.getSkipLots(), req.getReasonChangedSkipLot(), req.getQualifyingLotsReq(), req.getOverrideNumberOfDays(), req.getDateLastInspected(), req.getDateLastSkipped(), req.getDisContSampl(), req.getRecordUsedInSampling(), req.getRecordUsedInFirstRcptChk(), req.getRecordUsedInSkipLotChk(), req.getrStatus());
-        response.setRiMasterRelationList(resultList);
+        boolean isDateValid = true;
+        if (req.getDateRevised() != null) {
+            isDateValid = dateUtils.isDateLessThanMaxDate(req.getDateRevised());
+            if (!isDateValid) {
+                response.setMessage("ENTER_A_VALID_DATE_REVISED");
+            }
+        }
+        if (isDateValid && (req.getDateLastInspected() != null)) {
+            isDateValid = dateUtils.isDateLessThanMaxDate(req.getDateLastInspected());
+            if (!isDateValid) {
+                response.setMessage("ENTER_A_VALID_DATE_LAST_INSPECTED");
+            }
+        }
+        if (isDateValid && (req.getDateLastSkipped() != null)) {
+            isDateValid = dateUtils.isDateLessThanMaxDate(req.getDateLastSkipped());
+            if (!isDateValid) {
+                response.setMessage("ENTER_A_VALID_DATE_LAST_SKIPPED");
+            }
+        }
+        if (isDateValid && (req.getDateOfFirstReceipt() != null)) {
+            isDateValid = dateUtils.isDateLessThanMaxDate(req.getDateOfFirstReceipt());
+            if (!isDateValid) {
+                response.setMessage("ENTER_A_VALID_DATE_OF_FIRST_RECEIPT");
+            }
+        }
+        if (isDateValid) {
+            List<RiMasterQueryResultRecordDTO> resultList = riMasterDAO.getRiMasterQueryResultList(businessUnitList, req.getBusinessUnit(), req.getPartNumber(), req.getPartRev(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPartFamily(), req.getPartCriticalityCode(), req.getDateOfFirstReceipt(), req.getCurrentLevel(), req.getPreviousLevel(),
+                    req.getChangeDirection(), req.getRevisedBy(), req.getChangeSource(), req.getReasonChangedSampling(), req.getCurrentLevelRevision(), req.getDateRevised(), req.getLotsSkipped(), req.getQualificationLots(), req.getSkipLots(), req.getReasonChangedSkipLot(), req.getQualifyingLotsReq(), req.getOverrideNumberOfDays(), req.getDateLastInspected(), req.getDateLastSkipped(), req.getDisContSampl(), req.getRecordUsedInSampling(), req.getRecordUsedInFirstRcptChk(), req.getRecordUsedInSkipLotChk(), req.getrStatus());
+            response.setRiMasterRelationList(resultList);
+        }
         return response;
     }
     

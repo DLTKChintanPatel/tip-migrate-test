@@ -1,4 +1,4 @@
-// LINT_TAG F86F37CDA17D641193FE8B963DEA8DB571FE6820D9FA807B85B6050993611B3
+// LINT_TAG 722998B82330DF3CB05D9C0F9BC6FE9A5CE463B3FF6EAF931876FF1F861E3923
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1227,6 +1227,7 @@ public class AuditController {
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
                 return response;
@@ -1343,6 +1344,7 @@ public class AuditController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1373,6 +1375,7 @@ public class AuditController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1403,6 +1406,7 @@ public class AuditController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1433,6 +1437,7 @@ public class AuditController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }

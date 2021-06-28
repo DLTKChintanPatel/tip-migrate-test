@@ -1,4 +1,4 @@
-// LINT_TAG 5E47BDDEF9A64E3B84109303EE369EC474293303E47F8E6602D1C074630E26A1
+// LINT_TAG E485415750BE217473B26C4D1C859A8844F8F7EB8EDFFB25759FA4235112A9B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1221,6 +1221,7 @@ public class SupplierMasterController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 
