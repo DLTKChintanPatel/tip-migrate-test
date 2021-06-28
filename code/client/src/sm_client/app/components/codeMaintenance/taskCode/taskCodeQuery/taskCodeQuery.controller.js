@@ -1,12 +1,12 @@
-// LINT_TAG 45ADD5437788A5A12CF6648EC123A6AB170B0629A2369851D079EE52A258D970
+// LINT_TAG D87A9FBDE725443CD7B409E1527A2471D6BC257921D6CF49AD43697168B8441A
 'use strict';
 import $log from 'hlog';
-import TaskCodeController from '../taskCode.controller'
+import TaskCodeController from '../taskCode.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TaskCodeQueryController extends TaskCodeController {
     constructor(taskCodeQueryService, dataService, $state, taskcodedomain, $stateParams, $q, $scope, $location, $timeout, taskcodeservice) {
-        super(taskCodeQueryService, dataService, $state, taskcodedomain, $stateParams, $q, $scope)
+        super(taskCodeQueryService, dataService, $state, taskcodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -14,33 +14,32 @@ class TaskCodeQueryController extends TaskCodeController {
         this.taskCodeQueryService = taskCodeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.taskCodeService = taskcodeservice;
-        this.domain = taskcodedomain;     
+        this.domain = taskcodedomain;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+    }
 
-    } 
-
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            taskCode: this.domain.queryData.taskCode,
-            taskDesc: this.domain.queryData.taskDesc,
-            skillLevel: this.domain.queryData.skillLevel,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "taskCode":     this.domain.queryData.taskCode,
+            "taskDesc":     this.domain.queryData.taskDesc,
+            "skillLevel":   this.domain.queryData.skillLevel,
+            "rStatus":      this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.getTaskCodeList( params )
             .then( data => {
                 $log.info( 'getTaskCodeList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.taskRecordList;
@@ -51,16 +50,15 @@ class TaskCodeQueryController extends TaskCodeController {
             } );
     }
 
-    findSkillLevel(){
-        openSkillLevelFindForm(this)
+    findSkillLevel() {
+        openSkillLevelFindForm(this);
         angular.element("#skillLevelQuery").modal("show");
     }
 
-    skillLevelFindFormGridClickOK(result){
+    skillLevelFindFormGridClickOK(result) {
         this.domain.queryData.skillLevel = result.skillLevel;
         angular.element("#skillLevelQuery").modal("hide");
     }
-  
 }
 
 export default TaskCodeQueryController;
