@@ -10713,3 +10713,4 @@ DUPLICATE_FILE_EXISTS_IN_THE_SELECTED_DIRECTORY=Duplicate File exists in the sel
 NOTE_DIRECTORY_PATH=Please note or copy the directory path into the "Checked Out Location" as the DM Document will be checked out to the Directory you select.
 PREFERRED_DIRECTORY_LOCATION=Note: The Preferred Directory Location for this DM Type:
 UNABLE_TO_WRITE_TO_FILE = Unable to write to File
+CHECK_IN_MESSAGE=Please select the directory path containing the checked out File displayed in "Checked Out Location".
