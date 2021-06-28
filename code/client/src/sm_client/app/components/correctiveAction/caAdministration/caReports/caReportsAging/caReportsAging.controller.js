@@ -1,4 +1,4 @@
-// LINT_TAG 7CD8A27DB27DF355A65EBFBFD99BFD03EDF107ECEBE6D61C67F39963FB573689
+// LINT_TAG E00EC9B91E102DF214C3C720A6749103BAB28D6963F52A4EB5E2529B24081A8A
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -14,6 +14,7 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class caReportsAgingController extends caReportsController {
     constructor(caReportsAgingService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -68,50 +69,46 @@ class caReportsAgingController extends caReportsController {
     }
 
     performDownloadReport () {
-        let form = this.constructDownloadForm();
-        if (form) {
-            form.submit();
-            document.body.removeChild( form );
-        }
-        this.domain.downloadReportScope = undefined;
         angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('POST', 'ca/agingReport', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/agingReport';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ca/agingReport';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        if (this.addFieldsToDownloadForm( form )) {
-            document.body.appendChild( form );
+    //     if (this.addFieldsToDownloadForm( form )) {
+    //         document.body.appendChild( form );
 
-            return form;
-        } else {
-            return null;
-        }
-    }
+    //         return form;
+    //     } else {
+    //         return null;
+    //     }
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-        if (!params) {
-            return false;
-        }
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
+    //     if (!params) {
+    //         return false;
+    //     }
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-        return true;
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    //     return true;
+    // }
 
     warningClickOk() {
         angular.element("#warningMessCaAging").modal("hide");

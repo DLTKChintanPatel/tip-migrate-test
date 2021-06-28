@@ -1,4 +1,4 @@
-// LINT_TAG 7A610B6B12D37A15B226744E8E276CF8F6BD50994E51D6EDEF4AEDA4D4E85E2A
+// LINT_TAG 213C6F63529EA475CDDCEF9CED1C60D2D25997D69E89DBCF0C3F68E2FED32329
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -10,6 +10,7 @@ import tipSplitter from './components/splitter/splitter';
 import assetTypeStockRoomSelect from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect';
 import domain from './components/transfer/transfer.domain';
 import helpForm from './components/common/modalHelpDoc/helpForm';
+import downloadFile from './components/common/downloadFile/downloadFile';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -29,7 +30,8 @@ let appModule = angular.module( 'app', [
     tipSplitter.name,
     Common.name,
     Components.name,
-    helpForm.name
+    helpForm.name,
+    downloadFile.name
 ] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
 //     // when there is an empty route, redirect to /app/dashboard

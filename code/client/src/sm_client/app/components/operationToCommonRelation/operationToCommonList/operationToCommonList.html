@@ -2,7 +2,12 @@
     <tipgrid 
         gridcontainer="vm.operationToCommonListGridContainer" 
         gridconfig="vm.operationToCommonListGridConfig" 
-        results="vm.operationToCommonListGridData" 
+        stategenericname="vm.operationToCommonListGenericName"
+        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.operationToCommonListGridContainer]"
+        results="vm.domain.operationToCommonGridData" 
+        securitygroups= "vm.securityGroups"
+        savestate="vm.saveGridConfigOkClick"
+        deletestate="vm.onGridConfigDeleteClick"
         gridcanedit="vm.operationToCommonListGridCanEdit"
         lang="vm.vari[0]"
         pagescope="vm">

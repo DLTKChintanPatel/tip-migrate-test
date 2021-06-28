@@ -1,9 +1,10 @@
-// LINT_TAG EA9D3B37D6B4637DF777FBF4728A327FCC2F631F3D409310982243CFBB2360DC
+// LINT_TAG FD793CD8C4357936A89D31BE95F2ED65F23CA8DA374F7CC89B66CD6EF2ABB05E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class ReceivingInspectionController extends ComponentController {
     constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, loadRiSetupData = true, notificationService) {
@@ -1099,13 +1100,11 @@ class ReceivingInspectionController extends ComponentController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let { form, allowPrint } = this.constructDownloadForm('RiReport');
-            if (allowPrint) {
-                form.submit();
+            let fields = this.prepParamsForReport();
+            if (fields.risnList && fields.risnList > 0) {
+                downloadFileFromServer('POST', 'ri/getRiReport', fields);
             }
-            document.body.removeChild(form);
         }
-        return;
     }
 
     validateRequestData() {
@@ -1116,43 +1115,43 @@ class ReceivingInspectionController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm(reportType) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "ri/get" + reportType;
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm(reportType) {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + "ri/get" + reportType;
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        let allowPrint = this.addFieldsToDownloadForm(form);
+    //     let allowPrint = this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return {
-            form,
-            allowPrint
-        };
-    }
+    //     return {
+    //         form,
+    //         allowPrint
+    //     };
+    // }
 
     emailReport() {
         openEmailReport(this, this.prepParamsForReport(), 'ReceivingInspectionRecordRequestDTO');
     }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-        return params && params.risnList && params.risnList.length;
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    //     return params && params.risnList && params.risnList.length;
+    // }
 
     prepParamsForReport() {
         let params = {

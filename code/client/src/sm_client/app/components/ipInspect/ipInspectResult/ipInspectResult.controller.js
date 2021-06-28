@@ -1,4 +1,4 @@
-// LINT_TAG BEE4398E04DCD5487AA9590C71730948EECB33E255107107E9E97E69BCB1BFBB
+// LINT_TAG 65719184D15411623E2B297748A5A28713A64D6DAA7679F738B3A9709F7C013A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -12,6 +12,7 @@ import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 import { openUidForm } from '../../common/uidForm/uidForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class IpInspectResultController extends IpInspectController {
     constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService, messageDialogBoxService, notificationService ) {
@@ -1957,26 +1958,16 @@ class IpInspectResultController extends IpInspectController {
     }
 
     doDownload () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            downloadFileFromServer('POST', 'ip/downloadCSV', { 'data': JSON.stringify(this.prepParamsForReport()) });
+        });
+        // let form = this.constructDownloadForm();
+        // form.submit();
+        // document.body.removeChild( form );
     }
 
     doLabelDownload() {
-        var params = this.prepParamsForLabel();
-        if (params) {
-            this.dataService.printIpLabel(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            });
-        }
+        downloadFileFromServer('PUT', 'ip/downloadPDFlabel', this.prepParamsForLabel());
     }
 
     saveLabelData() {
@@ -2009,31 +2000,31 @@ class IpInspectResultController extends IpInspectController {
         return params;
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/ip/downloadCSV';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.restService.getUrl();
+    //     var url = this.API_BASE_URL + 'ip/downloadCSV';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
-        this.warningMessage = this.vari[0].CSV_CREATED;
-        angular.element( '#warningMess' ).modal( 'show' );
+    //     document.body.appendChild( form );
+    //     this.warningMessage = this.vari[0].CSV_CREATED;
+    //     angular.element( '#warningMess' ).modal( 'show' );
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let data = JSON.stringify( this.prepParamsForReport() );
-        let hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "data" );
-        hiddenField.setAttribute( "value", data );
-        form.appendChild( hiddenField );
-    }
+    // addFieldsToDownloadForm ( form ) {
+    //     let data = JSON.stringify( this.prepParamsForReport() );
+    //     let hiddenField = document.createElement( "input" );
+    //     hiddenField.setAttribute( "type", "hidden" );
+    //     hiddenField.setAttribute( "name", "data" );
+    //     hiddenField.setAttribute( "value", data );
+    //     form.appendChild( hiddenField );
+    // }
 
     prepParamsForReport () {
         return {
