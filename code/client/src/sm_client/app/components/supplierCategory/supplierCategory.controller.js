@@ -84,6 +84,7 @@ class SupplierCategoryController extends ComponentController {
         this.findFormLoaded = {};
         this.loginIdFindFromData = '';
         this.selectedTab = '';
+        this.shouldPreventProcessError = false;
 
         //Check for duplicate fields in column when inserting or editing grid.
         this.checkForDupInNcScale = (options) => {
@@ -1080,12 +1081,12 @@ class SupplierCategoryController extends ComponentController {
     cancelData() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.setUpdatingFlagsToFalse();
-            this.domain.resetDataModifiedFlages();
+            this.domain.resetDataModifiedFlags();
             this.domain.isCategoryCreating = false;
             this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
             this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
-            this.domain.clearOriginalSrCategorySpecificData();
             this.updateCategoryInfo();
+            this.domain.clearOriginalSrCategorySpecificData();
             this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
         });
     }
@@ -1220,7 +1221,11 @@ class SupplierCategoryController extends ComponentController {
 
         let isValidSrCategory = this.validateSrcategorySetup();
         if (!isValidSrCategory) {
-            angular.element('#warningMess').modal('show');
+            // No need to reload tab when validation fails.
+            this.shouldPreventProcessError = true;
+            this.$timeout(()=>{
+                angular.element('#warningMess').modal('show');
+            }, 100);
         } else {
             this.supplierCategoryService.saveSrCategory(params).then(data => {
                 $log.info('saveSrCategory: ', data);
@@ -1305,6 +1310,10 @@ class SupplierCategoryController extends ComponentController {
         }
     }
     processError() {
+        if (this.shouldPreventProcessError) {
+            this.shouldPreventProcessError = false;
+            return;
+        }
         var test = this.errorWindowDirector;
         switch (this.errorWindowDirector) {
             case this.vari[0].GENERAL_SET_RADIO_WARNING_MESSAGE:
