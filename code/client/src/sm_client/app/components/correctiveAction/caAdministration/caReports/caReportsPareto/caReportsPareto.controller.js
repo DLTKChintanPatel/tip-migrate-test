@@ -1,4 +1,4 @@
-// LINT_TAG B94DBE8DD7046280F889A2A2FB7B4B6180650829BC624D515FCFA9D1A0963987
+// LINT_TAG 71512BFF0644D50CEFC729A2C4548AE67326159F6A8A330489357F4FE9AC3622
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -16,6 +16,7 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class caReportsParetoController extends caReportsController {
     constructor(caReportsParetoService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -61,49 +62,44 @@ class caReportsParetoController extends caReportsController {
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        if (form) {
-            form.submit();
-            document.body.removeChild( form );
-        }
-        return;
+        downloadFileFromServer('POST', 'ca/pareto', this.prepParamsForReport());
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/pareto';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ca/pareto';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        if (this.addFieldsToDownloadForm( form )) {
-            document.body.appendChild( form );
+    //     if (this.addFieldsToDownloadForm( form )) {
+    //         document.body.appendChild( form );
 
-            return form;
-        } else {
-            return null;
-        }
-    }
+    //         return form;
+    //     } else {
+    //         return null;
+    //     }
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-        if (!params) {
-            return false;
-        }
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
+    //     if (!params) {
+    //         return false;
+    //     }
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-        return true;
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    //     return true;
+    // }
 
     warningClickOk() {
         angular.element("#warningMessCaPareto").modal("hide");

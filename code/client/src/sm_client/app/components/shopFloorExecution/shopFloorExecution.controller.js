@@ -1,4 +1,4 @@
-// LINT_TAG CDCEF47134674D1ECADD60B5AB9D6CACD828F456BBBE56B5B21277CBD1980A9
+// LINT_TAG F9EE67249950026DA0E6B12D706F4038B7FE561885C2855E4842F3545F7AC320
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,7 @@ import { hideFirstPane, showFirstPane, importingSplitterPosition, saveSplitterPo
 import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { openRiTraceSelect } from '../common/riTraceSelect/riTraceSelect.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
@@ -9390,19 +9391,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     processTravelerReport () {
-        var params = this.prepParamsForReport();
-        this.dataService.downloadTravellerReport(params).then(result => {
-            let contentDispositionHeader = result.headers('Content-Disposition');
-            let fileName = this.extractReportFileNameFromHeader(contentDispositionHeader);
-            let file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            angular.element('#travelerReportModal').modal('hide');
-        });
+        angular.element('#travelerReportModal').modal('hide');
+        downloadFileFromServer('PUT', 'workOrderTravelerReport', this.prepParamsForReport()); // This was already buggy before I got to it.
     }
 
     prepParamsForReport () {
@@ -17498,39 +17488,37 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     prepProductIdentReportFunction () {
-        let form = this.downloadProductIdentReport();
-        form.submit();
-        document.body.removeChild(form);
+        downloadFileFromServer('POST', 'sfeProductIdentReport', this.prepParamsForProductIdentReport());
     }
 
-    downloadProductIdentReport () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "sfeProductIdentReport";
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // downloadProductIdentReport () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + "sfeProductIdentReport";
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadProductIndentForm( form );
+    //     this.addFieldsToDownloadProductIndentForm( form );
 
-        document.body.appendChild( form );
+    //     document.body.appendChild( form );
 
-        return form;
-    }
-    addFieldsToDownloadProductIndentForm ( form ) {
-        let params = this.prepParamsForProductIdentReport();
+    //     return form;
+    // }
+    // addFieldsToDownloadProductIndentForm ( form ) {
+    //     let params = this.prepParamsForProductIdentReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForProductIdentReport () {
         let params = {};
