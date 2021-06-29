@@ -1,4 +1,4 @@
-// LINT_TAG 87028D85F2698ED0D094B65084CF3CEB500064FC12C11AA48DE56F486CCCF65B
+// LINT_TAG 23973BCD6AD363B1AA22901014D47A2C071AB2886554C43332217FDC198787E7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,6 +10,7 @@ import charManagementDomain from './charManagement.domain';
 import charManagementQuery from './charManagementQuery/charManagementQuery';
 import charManagementList from './charManagementList/charManagementList';
 import charManagementFormView from './charManagementFormView/charManagementFormView';
+import tipAdminUIDrawer from '../common/adminUiDrawer/adminUIDrawer';
 import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 
 import 'angular-ui-sortable';
@@ -20,6 +21,7 @@ let charManagement = angular.module('app.charmanagement', [
     charManagementQuery.name,
     charManagementList.name,
     charManagementFormView.name,
+    tipAdminUIDrawer.name,
     PartNumberFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

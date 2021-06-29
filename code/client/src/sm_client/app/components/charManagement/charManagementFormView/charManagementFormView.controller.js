@@ -1,8 +1,9 @@
-// LINT_TAG 4117B55CD9C8FE686C8789727ECCF0B92EC1401D0E05E0F5882218E30C33FA82
+// LINT_TAG 689DC7DF013C99F4DCE87DCADC285540F60F549764985361236FDEF5A55CC3EC
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
 import panzoom from 'panzoom';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CharManagementFormViewController extends CharManagementController {
     constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
@@ -14,6 +15,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.dataService = dataService;
         this.initEventListeners();
         this.initBubble();
+        this.initHeaderDrawer();
 
         let self = this;
 
@@ -131,6 +133,13 @@ class CharManagementFormViewController extends CharManagementController {
                 self.panStage.update();
             }
         });
+    }
+
+    initHeaderDrawer() {
+        this.adminDrawerView = [];
+        this.headerUiFields();
+        this.assignUILayoutDataSources(this.adminDrawerView);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.adminDrawerView ]);
     }
 
     prepareEaselCanvas() {
@@ -733,6 +742,223 @@ class CharManagementFormViewController extends CharManagementController {
             }
         }
         this.stage.update();
+    }
+
+    headerUiFields() {
+        this.charManageDrawerView = [
+            {
+                "id":                "drawing",
+                "elementType":       "input",
+                "displayLabelID":    "DRAWING",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "drawing",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         10,
+            },
+            {
+                "id":                "drawingNumber",
+                "elementType":       "input",
+                "displayLabelID":    "DRAWING_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "drawingNumber",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         30,
+            },
+            {
+                "id":                "partNumber",
+                "elementType":       "input",
+                "displayLabelID":    "PART_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "partNumber",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         50,
+            },
+            {
+                "id":                "partRevision",
+                "elementType":       "input",
+                "displayLabelID":    "PART_REVISION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "partRevision",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         20,
+            },
+            {
+                "id":                "supplier",
+                "elementType":       "input",
+                "displayLabelID":    "SUPPLIER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "supplier",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         30,
+            },
+            {
+                "id":                "siteCode",
+                "elementType":       "dropdown",
+                "displayLabelID":    "SITE_CODE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "siteCode",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "dropdownselection": "siteCodeList",
+            },
+            {
+                "id":                "customerNumber",
+                "elementType":       "input",
+                "displayLabelID":    "CUSTOMER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "customerNumber",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         30,
+            },
+            {
+                "id":                "manufacturer",
+                "elementType":       "input",
+                "displayLabelID":    "MANUFACTURER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "manufacturer",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         25,
+            },
+            {
+                "id":                "poNumber",
+                "elementType":       "input",
+                "displayLabelID":    "PO_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "poNumber",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         20,
+            },
+            {
+                "id":                "poLine",
+                "elementType":       "number",
+                "displayLabelID":    "PO_LINE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "poLine",
+                "ngChangeEventName": "dataModified",
+                "integerLen":        10,
+                "floatLen":          0
+            },
+            {
+                "id":                "operationCode",
+                "elementType":       "input",
+                "displayLabelID":    "OPERATION_CODE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "operationCode",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         15,
+            },
+            {
+                "id":                "stepOrder",
+                "elementType":       "number",
+                "displayLabelID":    "STEP_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "stepOrder",
+                "ngChangeEventName": "dataModified",
+                "integerLen":        10,
+                "floatLen":          0
+            },
+            {
+                "id":                "stepOrderSub",
+                "elementType":       "number",
+                "displayLabelID":    "SUB_STEP_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "stepOrderSub",
+                "ngChangeEventName": "dataModified",
+                "integerLen":        10,
+                "floatLen":          0
+            },
+            {
+                "id":                "processCode",
+                "elementType":       "input",
+                "displayLabelID":    "PROCESS_CODE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "processCode",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         20,
+            },
+            {
+                "id":                "critStatus",
+                "elementType":       "input",
+                "displayLabelID":    "CRITERIA_STATUS",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "critStatus",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "maxlength":         1,
+            },
+            {
+                "id":                "critDesc",
+                "elementType":       "textareaForTextSummary",
+                "displayLabelID":    "DESCRIPTION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "critDesc",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "zoomMemoEventName": "openZoomMemoForm",
+                "maxlength":         30,
+            },
+            {
+                "id":                "units2",
+                "elementType":       "dropdown",
+                "displayLabelID":    "UOM_TYPE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "units2",
+                "width":             "col-md-12",
+                "ngChangeEventName": "dataModified",
+                "dropdownselection": "uomTypeList",
+            },
+
+        ];
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show");
+        openZoomMemoForm(this);
     }
 }
 

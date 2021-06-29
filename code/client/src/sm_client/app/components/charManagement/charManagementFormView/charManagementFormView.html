@@ -1,4 +1,4 @@
-<div id="reporting" class="white-bk" style="padding:20px">
+<div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-10 pull-right">
             <div class="row margin-btn-rows">
@@ -28,7 +28,7 @@
             </div>
         </div>   
     </div>
-    <div class="panel">
+    <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
         <div class="fixed-footer-button">
             <canvas id="cornerPan"></canvas>
         </div>
@@ -48,6 +48,9 @@
         
         <div>
             <canvas id="cropped" style="visibility: hidden;"></canvas>
-        </div>
+        </div>    
+        <tipadminuidrawer ng-show="true" elements-array="vm.charManageDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
     </div>
 </div>
+
+<tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
