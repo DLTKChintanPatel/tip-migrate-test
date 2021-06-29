@@ -6,8 +6,28 @@ class PotentialAreasOfImpactService {
         this.dataService = dataService;
     }
 
-    saveUpdateGCategory(params) {
-        return this.dataService.saveUpdateGCategory(params).then(result => result.data);
+    getRskTypePotentialAreasOfImpactList(params) {
+        return this.dataService.getRskTypePotentialAreasOfImpactList(params).then(result => result.data);
+    }
+
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.dataService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(result => result.data);
+    }
+
+    deleteRskTypePotentialAreasOfImpactRecord(params) {
+        return this.dataService.deleteRskTypePotentialAreasOfImpactRecord(params).then(result => result.data);
+    }
+
+    getGridColumns(lang) {
+        let self = this;
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'potentialAreasOfImpactName',
+                caption: lang.POTENTIAL_AREAS_OF_IMPACT_NAME
+            }
+        ];
+        return columns;
     }
 
     static factory(dataService) {

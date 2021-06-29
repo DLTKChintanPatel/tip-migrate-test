@@ -7,7 +7,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import rskTypeRelPotenialAreasOfImpactComponent from './rskTypeRelPotenialAreasOfImpact.component';
-import rskTypeRelPotenialAreasOfImpactService from './rskTypeRelPotenialAreasOfImpact.svc';
+import rskTypeRelPotentialAreasOfImpactService from './rskTypeRelPotenialAreasOfImpact.svc';
 import causeCodeFindFormModule from '../../../../../../common/causeCodeFindForm/causeCodeFindForm';
 
 let rskTypeRelPotenialAreasOfImpact = angular.module('rskTypeRelPotenialAreasOfImpact', [
@@ -24,6 +24,5 @@ let rskTypeRelPotenialAreasOfImpact = angular.module('rskTypeRelPotenialAreasOfI
             });
     })
     .directive('rsktyperelpotentialareasofimpact', rskTypeRelPotenialAreasOfImpactComponent)
-    .factory('rskTypeRelPotenialAreasOfImpactService', rskTypeRelPotenialAreasOfImpactService.factory);
-
+    .factory('rskTypeRelPotentialAreasOfImpactService', rskTypeRelPotentialAreasOfImpactService.factory);
 export default rskTypeRelPotenialAreasOfImpact;

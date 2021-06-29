@@ -1,4 +1,4 @@
-// LINT_TAG 7D85991386B3FA8D9846C9D5696CBEB65DA96402108C3954DC62A601950EAD2B
+// LINT_TAG DB45FC7E3000F1441D1D993963FF2691164A97885672115BC325A974370AA988
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -25,7 +25,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.apqTaskCodeGridContainer = this.enums.APQ_TASK_CODE_GRID_CONTAINER;
         this.taskPlanTemplateUpperGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
         this.taskPlanTemplateLowerGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
-
+        this.taskPlanTemplateUpper = [];
+        this.apqTypeTaskPlanTempRelList = [];
+        this.currentSelectedRecordApqType = null;
         this.activate(false);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
@@ -732,22 +734,50 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
     // Task Plan Template Grid Section
     openTaskPlanTemplateGrid() {
-        this.taskPlanTemplateUpper = [];
-        this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
-        this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
-        let params = {
-            "RStatus":      "A",
-            "appliesToAPQ": "T",
-            "businessUnit": this.userData.businessUnit
-        };
-        this.apqTaskPlanService.getApqTaskPlanTemplateList(params).then(data => {
-            if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.taskPlanTemplateUpper = data.taskPlanTemplates ? data.taskPlanTemplates : [];
-            }
-        });
-        angular.element('#ApqTaskPlanTemplateModal').modal('show');
+        if (this.taskPlanTemplateUpper.length == 0) {
+            this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
+            this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+            let params = {
+                "RStatus":      "A",
+                "appliesToAPQ": "T",
+                "businessUnit": this.userData.businessUnit
+            };
+            this.apqTaskPlanService.getApqTaskPlanTemplateList(params).then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.taskPlanTemplateUpper = data.taskPlanTemplates ? data.taskPlanTemplates : [];
+                }
+            });
+            angular.element('#ApqTaskPlanTemplateModal').modal('show');
+        }
+
+        if (this.currentSelectedRecordApqType != this.domain.getApqType().type) {
+            this.currentSelectedRecordApqType = this.domain.getApqType().type;
+            let params = {
+                "type":         this.currentSelectedRecordApqType,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.apqTaskPlanService.getApqTypeTaskPlanTempRelList(params).then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.apqTypeTaskPlanTempRelList != null) {
+                        this.apqTypeTaskPlanTempRelList = data.apqTypeTaskPlanTempRelList;
+                    } else {
+                        this.apqTypeTaskPlanTempRelList = [];
+                    }
+                }
+                if (this.apqTypeTaskPlanTempRelList.length > 0) {
+                    this.taskPlanTemplateUpper = this.taskPlanTemplateUpper.filter(item => {
+                        return this.apqTypeTaskPlanTempRelList.find(element =>  {
+                            return element.templateName === item.gtaskPlanTemplateUpper.templateName;
+                        });
+                    });
+                }
+            });
+        }
     }
 
     getTaskPlanTemplateUpperGridConfig() {

@@ -1,4 +1,4 @@
-// LINT_TAG CDFD23D379A2B9724DC5C32287290A93057F480EFE30DD4E70945944C9BBFC81
+// LINT_TAG 4EEE6EBD66E6D959EDFC5825D44FA268A5166E892A2F27B9B2A8FA877722F482
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -253,6 +253,11 @@ class QueryBuilderController extends ComponentController {
         }
         if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.active) {
             this.qbContext.addCol.active.val = true;
+        }
+        if (this.qbContext && this.qbContext.clearFunction) {
+            $log.info("clear called");
+            $log.info("clearFunction: " + typeof this.qbContext.clearFunction);
+            this.qbContext.clearFunction.call();
         }
     }
 
