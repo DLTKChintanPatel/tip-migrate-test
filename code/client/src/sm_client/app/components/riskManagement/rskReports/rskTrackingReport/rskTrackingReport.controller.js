@@ -1,4 +1,4 @@
-// LINT_TAG DADDEF4BF149A2899CC06EC700425E12BC3E1418F79D6330678FD696269D4371
+// LINT_TAG E835BD25DB80923973B2D0300C92839DEA7B7810DE4A9D253471627BAED8A186
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { openModelNumberFindForm } from '../../../common/modelNumberFindForm/modelNumberFindForm.controller';
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class RskTrackingReportController extends RskReportsController {
     constructor(dataService, $state, $q, $scope, rskReportsDomain, rskReportsService, rskTrackingReportService, messageDialogBoxService) {
@@ -126,20 +127,7 @@ class RskTrackingReportController extends RskReportsController {
     }
 
     downloadReport() {
-        var params = this.prepareParamsForReport();
-        if (params) {
-            this.dataService.printRskTrackingReport(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            });
-        }
+        downloadFileFromServer('PUT', 'rsk/getRskTrackingReport', this.prepareParamsForReport()); // This does not currently work, and may need to be changed.
     }
 
     prepareParamsForReport() {
