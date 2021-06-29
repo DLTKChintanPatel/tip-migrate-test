@@ -234,7 +234,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                        <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="number" validate-number ng-model="vm.critRecord.percentQty"
+                        <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" validate-number ng-model="vm.critRecord.percentQty"
                         ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
                         ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')"/>                
                     </div>
@@ -415,7 +415,7 @@
                         </div>
                         <div class="col-sm-12" >
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                            <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"
+                            <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" validate-number ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"
                             ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:40')" />                     
                         </div>
                     </div>
@@ -539,7 +539,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label ng-attr-title="{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input max="6" min="0" step="1" onkeypress="if(this.value.length == 1) return false;" type="number" validate-number ng-change="vm.precisionChanged()" id="minDecimalPrecision"
+                        <input  type="number" max="6" min="0" step="1" onkeypress="if(this.value.length == 1) return false;" validate-number ng-change="vm.precisionChanged()" id="minDecimalPrecision"
                         ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control"
                         ng-class="{'required-field': vm.drawRedBorder}" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:50')"/>                      
                     </div>
