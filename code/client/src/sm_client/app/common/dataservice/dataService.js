@@ -9627,6 +9627,11 @@ class DataService {
         return this.doPut('apq/getApqVoidData', params);
     }
 
+
+    getRskVoidList(params) {
+        return this.doPut('rsk/getRskVoidData', params);
+    }
+
     voidApq(params) {
         return this.doPut('apq/voidApqDocument', params);
     }
