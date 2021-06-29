@@ -1,4 +1,4 @@
-// LINT_TAG AD8436974CD0BD925C715803EE8505ECB0D854DE9B136B3A9326FEAFBAE594A
+// LINT_TAG 2EF27D2A68F192CEE2AE0CD387D1BF7A49CDE98EDFD773AA869AF12DFC19AEED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1087,8 +1087,9 @@ class SupplierCategoryController extends ComponentController {
             this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
             this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
             this.updateCategoryInfo();
-            this.domain.clearOriginalSrCategorySpecificData();
-            this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
+            this.$timeout(()=>{
+                this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
+            }, 100);
         });
     }
 
