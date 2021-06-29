@@ -1,4 +1,4 @@
-// LINT_TAG 1B631CE0B98F44FBC416F74A4968092C6475096E06EF0FCCB6DD07B2533BF4D6
+// LINT_TAG 4286542557E28186E38C226C2F78C280FA18646038CD3583B12F9414BF7660D2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1173,8 +1173,10 @@ class AppController extends ComponentController {
         this.actuallyLogout = (deleteFiles) => {
             if (deleteFiles) {
                 dataService.deleteFilesFromDirectory().then(() => {
-                    this.$scope.$parent.$broadcast("tip:logout", "logout");
-                    console.log("app.controller logout invoked");
+                    dataService.deleteCheckedInFiles().then(() => {
+                        this.$scope.$parent.$broadcast("tip:logout", "logout");
+                        console.log("app.controller logout invoked");
+                    });
                 });
             } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
