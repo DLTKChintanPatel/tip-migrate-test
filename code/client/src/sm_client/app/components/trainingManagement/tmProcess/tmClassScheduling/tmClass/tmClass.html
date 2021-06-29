@@ -62,7 +62,7 @@
                     <div class="row">
                         <div class="col-md-4 col-sm-10">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DURATION_ONLY}}" >{{vm.vari[0].DURATION_ONLY}}</label>
-                            <input type="text" maxlength="12" class="form-control" ng-model="vm.record.courseDuration"
+                            <input type="text" validate-number integerLen="10" floatLen="2" oninput="makeValidFloatingPointData(this, this.getAttribute('integerLen'), this.getAttribute('floatLen'))" max="9999999999.99" min="0" class="form-control" ng-model="vm.record.courseDuration"
                                 ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DURATION_ONLY, 'Duration', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:2')">
                         </div>
                         <div class="col-md-8 col-sm-12">
@@ -126,7 +126,7 @@
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MIN_ATTENDEES}}" >{{vm.vari[0].MIN_ATTENDEES}}</label>
-                            <input type="text" maxlength="5" class="form-control" ng-model="vm.record.minAttendees"
+                            <input type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" ng-model="vm.record.minAttendees"
                                 ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MIN_ATTENDEES, 'Min_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:10')"> 
                         </div>
                     </div>
@@ -142,7 +142,7 @@
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MAX_ATTENDEES}}" >{{vm.vari[0].MAX_ATTENDEES}}</label>
-                            <input type="text" maxlength="5" class="form-control" ng-model="vm.record.maxAttendees"
+                            <input type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" ng-model="vm.record.maxAttendees"
                                 ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MAX_ATTENDEES, 'Max_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:13')">
                         </div>
                     </div>
