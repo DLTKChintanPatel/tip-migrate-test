@@ -1,4 +1,4 @@
-// LINT_TAG D9B2687FAEADBFA009B1F3D9DC0581D0E0AEC798E2DE0811B51D063895DA4C9E
+// LINT_TAG ADCC1DE0FCC6B2C5AF4D399A3A0E2D120178FF2C091D5A27A3A71D06C8423FE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.util.AgentUtil;
@@ -180,7 +182,8 @@ public class InterfaceERPService extends BaseBackgroundService {
         restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
         restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
         if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue()) || agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
-            restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '43' and Werks eq '0001' &$expand=NavItemPartNo&"); //todo ASk question about test URL
+            JsonNode erpProperties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
+            restConnectionRequestDTO.setTestUrl("/sap/bc/ping?sap-client=" + erpProperties.get("sapClientId").asLong());
         }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
         if(!"Connection Success!".equals(response.getMessage())) {
