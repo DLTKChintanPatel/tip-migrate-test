@@ -1,4 +1,4 @@
-// LINT_TAG AD8436974CD0BD925C715803EE8505ECB0D854DE9B136B3A9326FEAFBAE594A
+// LINT_TAG 2EF27D2A68F192CEE2AE0CD387D1BF7A49CDE98EDFD773AA869AF12DFC19AEED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -84,6 +84,7 @@ class SupplierCategoryController extends ComponentController {
         this.findFormLoaded = {};
         this.loginIdFindFromData = '';
         this.selectedTab = '';
+        this.shouldPreventProcessError = false;
 
         //Check for duplicate fields in column when inserting or editing grid.
         this.checkForDupInNcScale = (options) => {
@@ -448,7 +449,12 @@ class SupplierCategoryController extends ComponentController {
                 this.srCategorySpecificData = data;
                 $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
                 this.domain.srCategorySpecificData = this.srCategorySpecificData;
+                this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
                 this.updateCategoryInfo();
+                if (this.domain.shouldUpdateCategoryList) {
+                    this.updateCategoryList();
+                    this.domain.shouldUpdateCategoryList = false;
+                }
             }
         });
     }
@@ -576,6 +582,22 @@ class SupplierCategoryController extends ComponentController {
 
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
         this.qualitativeTotal(this.qicWeightsData);
+    }
+
+    updateCategoryList() {
+        let supplierCategory =  this.domain.srCategorySpecificData.supplierCategory;
+        let supplierCategoryInfo = {};
+        supplierCategoryInfo.srSetupPk = supplierCategory.srSetupPk;
+        supplierCategoryInfo.srCategory = supplierCategory.srCategory;
+        supplierCategoryInfo.srCategoryDesc = supplierCategory.srCategoryDesc;
+        supplierCategoryInfo.revisionDate = supplierCategory.revisionDate;
+        supplierCategoryInfo.revisedBy = supplierCategory.revisedBy;
+        supplierCategoryInfo.srCategoryRev = supplierCategory.srCategoryRev;
+        supplierCategoryInfo.businessUnit = supplierCategory.businessUnit;
+
+        this.domain.categoryListGridData[this.domain.currentRecordIndex] = supplierCategoryInfo;
+        let rowIndex = this.categoryListGridData.findIndex(row => row.srSetupPk == supplierCategoryInfo.srSetupPk);
+        this.categoryListGridData[rowIndex] = supplierCategoryInfo;
     }
 
     emptyCategoryInfo() {
@@ -906,6 +928,7 @@ class SupplierCategoryController extends ComponentController {
             //     angular.element('#warningMess').modal('show');
             // }
             this.isQicWeightsUpdating = true;
+            this.domain.saveDataDisable = false;
         };
         qualitativeGridConfig['onRowRemoving'] = (e) => {
             //using direct calculation on removing instead of qualitativeTotal
@@ -950,6 +973,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowInserted', e);
             this.isQicWeightsUpdating = true;
             this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
+            this.domain.saveDataDisable = false;
         };
 
         qualitativeGridConfig.stateStoring = initGridStateStoring(self, self.qicWeightsGridContainer, self.qicWeightsGridGenericName);
@@ -1058,13 +1082,14 @@ class SupplierCategoryController extends ComponentController {
     cancelData() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.setUpdatingFlagsToFalse();
-            this.domain.resetDataModifiedFlages();
+            this.domain.resetDataModifiedFlags();
             this.domain.isCategoryCreating = false;
             this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
             this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
-            this.domain.clearOriginalSrCategorySpecificData();
             this.updateCategoryInfo();
-            this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
+            this.$timeout(()=>{
+                this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
+            }, 100);
         });
     }
 
@@ -1198,7 +1223,11 @@ class SupplierCategoryController extends ComponentController {
 
         let isValidSrCategory = this.validateSrcategorySetup();
         if (!isValidSrCategory) {
-            angular.element('#warningMess').modal('show');
+            // No need to reload tab when validation fails.
+            this.shouldPreventProcessError = true;
+            this.$timeout(()=>{
+                angular.element('#warningMess').modal('show');
+            }, 100);
         } else {
             this.supplierCategoryService.saveSrCategory(params).then(data => {
                 $log.info('saveSrCategory: ', data);
@@ -1219,17 +1248,17 @@ class SupplierCategoryController extends ComponentController {
                 } else if (this.goingToState && !this.goingToUiConfigStates()) { //to reload the list while saving from ui config state.
                     this.setUpdatingFlagsToFalse();
                     this.domain.isCategoryCreating = false;
-                    this.domain.resetDataModifiedFlages();
+                    this.domain.resetDataModifiedFlags();
                     this.$state.go(this.goingToState);
                 } else {
                     this.setUpdatingFlagsToFalse();
                     this.domain.isCategoryCreating = false;
-                    this.domain.resetDataModifiedFlages();
+                    this.domain.resetDataModifiedFlags();
                     let categoryInfo = {};
                     categoryInfo.srCategory = params.srCategory;
                     categoryInfo.businessUnit = params.businessUnit;
-                    this.$scope.$broadcast('SR_CATEGORY_UI_CONFIG_LOADED', categoryInfo);
-                    this.$state.go('app.suppliercategory', {}, { "reload": 'app.suppliercategory' });
+                    this.domain.shouldUpdateCategoryList = true;
+                    this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
                 }
             });
         }
@@ -1283,6 +1312,10 @@ class SupplierCategoryController extends ComponentController {
         }
     }
     processError() {
+        if (this.shouldPreventProcessError) {
+            this.shouldPreventProcessError = false;
+            return;
+        }
         var test = this.errorWindowDirector;
         switch (this.errorWindowDirector) {
             case this.vari[0].GENERAL_SET_RADIO_WARNING_MESSAGE:
