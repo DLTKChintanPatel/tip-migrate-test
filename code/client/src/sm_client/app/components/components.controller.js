@@ -1,4 +1,4 @@
-// LINT_TAG CF92938B69BC129E304347938C0F8623CA3B247A07A2587B861BB098C8BA76EE
+// LINT_TAG A994328CE3EE7F3B14CDB3107578B62626760F251244D158CDE1459FA8742757
 /**
  * Base controller class
  */
@@ -1523,6 +1523,15 @@ class ComponentController {
                 MYSCOPE.get(this).$apply();
             }, 0);
         });
+    }
+
+    closeAuditTrail() {
+        if (this.auditTrailGridContainers) {
+            this.auditTrailGridContainers.forEach(gridContainer => {
+                let gridInstance = getGridInstance(gridContainer);
+                gridInstance.hideColumnChooser();
+            });
+        }
     }
 
     getAllAuditTrails(moduleName, moduleParam, businessUnit) {
