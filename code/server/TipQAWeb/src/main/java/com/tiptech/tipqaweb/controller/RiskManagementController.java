@@ -48,6 +48,8 @@ import com.tiptech.tipqaservices.dto.RskAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RskCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
@@ -55,6 +57,7 @@ import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
 import com.tiptech.tipqaservices.service.ReportService;
+import com.tiptech.tipqaservices.service.RiskManagementReportService;
 import com.tiptech.tipqaservices.service.RiskManagementService;
 import com.tiptech.tipqaservices.service.RskTypeService;
 import org.apache.commons.lang.StringUtils;
@@ -82,8 +85,8 @@ public class RiskManagementController {
     @Autowired
     private RiskManagementService riskManagementService;
 
-//    @Autowired
-//    private AdvProductQualityReportService advProductQualityReportService;
+    @Autowired
+    private RiskManagementReportService riskManagementReportService;
 
     @Autowired
     ServletContext context;
@@ -160,7 +163,7 @@ public class RiskManagementController {
         RskProcessReportListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = riskManagementService.getRskProcessReportList(req);
+                response = riskManagementReportService.getRskProcessReportList(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -181,6 +184,22 @@ public class RiskManagementController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/updateSaveRskProcessReportRecord", method = RequestMethod.PUT)
+    public RskProcessReportUpdateSaveResponseDTO updateSaveApqProcessReportRecord(@RequestBody RskProcessReportUpdateSaveRequestDTO req) {
+        RskProcessReportUpdateSaveResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementReportService.updateSaveRskProcessReportRecord(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskProcessReportUpdateSaveResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
