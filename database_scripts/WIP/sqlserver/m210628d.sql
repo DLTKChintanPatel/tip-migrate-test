@@ -136,6 +136,12 @@ Begin
        ALTER TABLE RSK_TYPE_HIST ADD USE_RSK_TYPE_TO_CA_TYPE_REL NVARCHAR(1) DEFAULT 'F' NOT NULL;
 	end;
 
+	set @ex = dbo.columnExists('RSK_TYPE_HIST', 'ESC_NOTIFY_WCA');
+	if @ex = 1
+	begin
+		EXEC sp_rename 'RSK_TYPE_HIST.ESC_NOTIFY_WCA', 'ESC_NOTIFY_WP', 'COLUMN';
+	end;
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

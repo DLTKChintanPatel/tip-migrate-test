@@ -152,21 +152,21 @@ public class RiskManagementReportService extends BaseDAO {
 
         copyProperties(request.getRskProcessReportRecord(), newRskProcessReportRecord);
         if (request.getRskProcessReportRecord().isIntroTextUpdated()) {
-            newRskProcessReportRecord.setIntroMtsn(memoService.saveMemo("RSL", newRskProcessReportRecord.getBusinessUnit(),
+            newRskProcessReportRecord.setIntroMtsn(memoService.saveMemo("RSK", newRskProcessReportRecord.getBusinessUnit(),
                     request.getRskProcessReportRecord().getIntroText(), newRskProcessReportRecord.getIntroMtsn()));
         }
         if (request.getRskProcessReportRecord().isCloseTextUpdated()) {
-            newRskProcessReportRecord.setCloseMtsn(memoService.saveMemo("RSL", newRskProcessReportRecord.getBusinessUnit(),
+            newRskProcessReportRecord.setCloseMtsn(memoService.saveMemo("RSK", newRskProcessReportRecord.getBusinessUnit(),
                     request.getRskProcessReportRecord().getCloseText(), newRskProcessReportRecord.getCloseMtsn()));
         }
         if (request.getRskProcessReportRecord().isPageHeaderTextUpdated()) {
             newRskProcessReportRecord.setPageHeaderMtsn(
-                    memoService.saveMemo("RSL", newRskProcessReportRecord.getBusinessUnit(),
+                    memoService.saveMemo("RSK", newRskProcessReportRecord.getBusinessUnit(),
                             request.getRskProcessReportRecord().getPageHeaderText(), newRskProcessReportRecord.getPageHeaderMtsn()));
         }
         if (request.getRskProcessReportRecord().isPageFooterTextUpdated()) {
             newRskProcessReportRecord.setPageFooterMtsn(
-                    memoService.saveMemo("RSL", newRskProcessReportRecord.getBusinessUnit(),
+                    memoService.saveMemo("RSK", newRskProcessReportRecord.getBusinessUnit(),
                             request.getRskProcessReportRecord().getPageFooterText(), newRskProcessReportRecord.getPageFooterMtsn()));
         }
         rskProcessReportDAO.saveOrUpdate(newRskProcessReportRecord);
