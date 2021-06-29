@@ -1,4 +1,4 @@
-// LINT_TAG 352D90F9E806709E1D64D2E32756677A7AF00C6468766F01D62C46BB38E2DC5F
+// LINT_TAG 18CD893258734270286953038D0538DA2E5B40DA1E0DFE9D380E629D7336C912
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -642,7 +642,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if(!isNull(req.getRoutingTypeList()) && req.getRoutingTypeList().size() > 0){
-            query.setParameter("routingTypeList", req.getRoutingTypeList());
+            query.setParameterList("routingTypeList", req.getRoutingTypeList());
         }
         
         if(!StringHelper.isNullorEmpty(req.getOperationCode())){
@@ -769,13 +769,13 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("planNumber", planNumber)); 
         cr.add(Restrictions.eq("planRevision", planRevision)); 
-        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
+        if (mrpRouteRev != null) {
             cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
         } else {
             cr.add(Restrictions.isNull("mrpRouteRev"));
         }
         
-        if (!StringHelper.isNullorEmpty(alternate)) {
+        if (alternate != null) {
             cr.add(Restrictions.eq("alternate", alternate));
         } else {
             cr.add(Restrictions.isNull("alternate"));
