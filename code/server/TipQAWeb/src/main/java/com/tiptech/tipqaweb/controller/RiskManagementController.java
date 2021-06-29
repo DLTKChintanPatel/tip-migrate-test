@@ -47,6 +47,7 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.RskAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RskCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RskProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
@@ -150,6 +151,22 @@ public class RiskManagementController {
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskProcessReportList", method = RequestMethod.PUT)
+    public RskProcessReportListResponseDTO getRskProcessReportList(@RequestBody BaseRequestDTO req) {
+        RskProcessReportListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.getRskProcessReportList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskProcessReportListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
