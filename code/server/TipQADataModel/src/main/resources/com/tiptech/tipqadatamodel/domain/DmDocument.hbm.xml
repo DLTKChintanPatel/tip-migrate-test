@@ -322,6 +322,11 @@
         <property name="taskPlanReadyToExecute" type="string">
             <column length="1" name="TASK_PLAN_READY_TO_EXECUTE" not-null="true"/>
         </property>
+        <property name="checkedoutDocPath" type="string">
+            <column length="255" name="CHECKEDOUT_DOC_PATH">
+                <comment>Selected document checkout path.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

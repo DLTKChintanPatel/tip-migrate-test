@@ -6954,8 +6954,14 @@ public class InterfaceToTipQaDataService {
             return;
         }
         for (StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
-            RiPoDistributions riPoDistributionsbyPoDistId = riPoDistributionsDAO.getRiPodistributionsByPoDistId(
-                    businessUnit, stgPoDistributions.getPoDistributionId());
+            RiPoDistributions existingRiPoDistribution = null;
+            if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                existingRiPoDistribution = riPoDistributionsDAO.getRiPodistributionsByReceiverNum(
+                        stgPoDistributions.getReceiverNum(), businessUnit);
+            } else {
+                existingRiPoDistribution = riPoDistributionsDAO.getRiPodistributionsByPoDistId(
+                        businessUnit, stgPoDistributions.getPoDistributionId());
+            }
             RiPoDistributions riPoDistributions = new RiPoDistributions();
             riPoDistributions.setrStatus("A");
             riPoDistributions.setQtyOpen(stgPoDistributions.getQuantityOrdered());
@@ -6965,8 +6971,8 @@ public class InterfaceToTipQaDataService {
             riPoDistributions.setPoLine(receiver.getLineNumber());
             riPoDistributions.setQuantityOrdered(stgPoDistributions.getQuantityOrdered());
             riPoDistributions.setProject(stgPoDistributions.getProject());
-            if (!isNull(riPoDistributionsbyPoDistId)) {
-                riPoDistributions.setQtyOpen(riPoDistributionsbyPoDistId.getQtyOpen());
+            if (!isNull(existingRiPoDistribution)) {
+                riPoDistributions.setQtyOpen(existingRiPoDistribution.getQtyOpen());
             }
             copyProperties(stgPoDistributions, riPoDistributions, getNullPropertyNames(stgPoDistributions));
             riPoDistributions.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue());
@@ -6975,7 +6981,6 @@ public class InterfaceToTipQaDataService {
             String errorMessage = null;
             try {
                 riPoDistributionsDAO.savePoDistribution(riPoDistributions);
-
             } catch (Exception e) {
                 saveResult = false;
                 errorMessage = e.getMessage();

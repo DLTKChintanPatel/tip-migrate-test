@@ -1,4 +1,4 @@
-// LINT_TAG CBE367A60EFE10195792EAEF4D3B07951135506658896A8BA810A07A81E598E8
+// LINT_TAG 5AA9901C5701300EE2D77769CCB75F42023A0A81C7AF73DBF94CCCA9B0D213CA
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -126,6 +126,7 @@ public class DmDocument extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)     
     private Date ncDateCls;
+    private String checkedoutDocPath;
     
     public DmDocument () {
     }
@@ -913,7 +914,15 @@ public class DmDocument extends DomainBase {
     public void setTaskPlanReadyToExecute ( String taskPlanReadyToExecute ) {
         this.taskPlanReadyToExecute = taskPlanReadyToExecute;
     }
-    
+
+    public String getCheckedoutDocPath() {
+        return checkedoutDocPath;
+    }
+
+    public void setCheckedoutDocPath(String checkedoutDocPath) {
+        this.checkedoutDocPath = checkedoutDocPath;
+    }
+
     public void setDefaults () {
         
         this.setParentDocument( "F" );

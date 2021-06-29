@@ -1,4 +1,4 @@
-// LINT_TAG 4261420286AF437A5900394D977A6DBE7DDA7B0CF377FE067B12FADE4F1C6272
+// LINT_TAG 8B88D013AEC36DD5D1831CFF7A2708F9494E03D95B921344D94CF0560F7743B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -815,8 +815,10 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("DM_CHILD_DOCS.DMSN PARENT_DMSN, \n");
         sql.append("DM_CHILD_DOCS.DOC_REV PARENT_DOC_REV, \n");   // 79
 
-        sql.append("DM_RELEASED.DOCUMENT_STORED_AS ");   // 80
-        
+        sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
+
+        sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH "); // 81
+
         for(SelectDTO s : selects) {
             sql.append(", \n");
             sql.append(s.getDbField());
@@ -1049,6 +1051,9 @@ public class DMDocumentDAO extends BaseDAO {
             // from dm_released
             i++;
             dto.setDocumentStoredAs((String)item[i]);
+            // from dm_document
+            i++;
+            dto.setCheckedoutDocPath((String)item[i]);
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
