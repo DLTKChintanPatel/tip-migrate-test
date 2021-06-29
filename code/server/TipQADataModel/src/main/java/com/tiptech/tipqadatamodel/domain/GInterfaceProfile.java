@@ -1,4 +1,4 @@
-// LINT_TAG 1B09992DB933CD7CB85ACA0AB53FB25B95816E0A0F2A738E63EFCF12BDBEC96C
+// LINT_TAG 6FAEA75E1D611AC28F9EEE7091E112F21B3A8D0EA1998EE7F2ED00F29F082190
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.sql.Clob;
 import java.util.Date;
 import java.util.Objects;
 
@@ -31,6 +33,8 @@ public class GInterfaceProfile extends DomainBase {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
+    private Clob erpProperties;
+    private String erpPropertiesString;
 
     public String getProfileName() {
         return profileName;
@@ -102,6 +106,22 @@ public class GInterfaceProfile extends DomainBase {
 
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
+    }
+
+    public Clob getErpProperties() {
+        return erpProperties;
+    }
+
+    public void setErpProperties(Clob erpProperties) {
+        this.erpProperties = erpProperties;
+    }
+
+    public String getErpPropertiesString() {
+        return erpPropertiesString;
+    }
+
+    public void setErpPropertiesString(String erpPropertiesString) {
+        this.erpPropertiesString = erpPropertiesString;
     }
 
     @Override
