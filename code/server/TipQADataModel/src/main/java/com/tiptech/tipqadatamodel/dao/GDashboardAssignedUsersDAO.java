@@ -307,8 +307,8 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
 
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = RSK_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
 
-        sql.append("AND (APQ_STATUS <> 'VD') \n");
-        sql.append("AND (APQ_STATUS <> 'CLS') \n");
+        sql.append("AND (RSK_STATUS <> 'VD') \n");
+        sql.append("AND (RSK_STATUS <> 'CLS') \n");
         sql.append("GROUP BY BUSINESS_UNIT, RSK_WHO_RESP ");
 
         LOGGER.debug("getAssignedRskCounts: " + sql.toString());

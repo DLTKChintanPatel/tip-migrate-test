@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
@@ -431,21 +432,6 @@ public class SecurityGroupController {
         return response;
     }
 
-//    @RequestMapping( value = "securityGroup/apqTypeRel/update", method = RequestMethod.PUT)
-//    public @ResponseBody SecGrpToApqTypeRelResponseDTO saveUpdateSecToCaTypeRel(@RequestBody SecGrpToApqTypeRelSaveRequestDTO request) {
-//        SecGrpToApqTypeRelResponseDTO response = new SecGrpToApqTypeRelResponseDTO();
-//        try {
-//            if (request != null && request.validate()) {
-//                response = securityGroupService.saveUpdateSecToApqTypeRel(request);
-//            }
-//        } catch(Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new SecGrpToApqTypeRelResponseDTO();
-//            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
-//        }
-//        return response;
-//    }
-
     @RequestMapping( value = "securityGroup/rskTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody
     SecGrpToRskTypeRelResponseDTO getSecToRskTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
@@ -462,16 +448,16 @@ public class SecurityGroupController {
         return response;
     }
 
-    @RequestMapping( value = "securityGroup/apqTypeRel/update", method = RequestMethod.PUT)
-    public @ResponseBody SecGrpToApqTypeRelResponseDTO saveUpdateSecToCaTypeRel(@RequestBody SecGrpToApqTypeRelSaveRequestDTO request) {
-        SecGrpToApqTypeRelResponseDTO response = new SecGrpToApqTypeRelResponseDTO();
+    @RequestMapping( value = "securityGroup/rskTypeRel/update", method = RequestMethod.PUT)
+    public @ResponseBody SecGrpToRskTypeRelResponseDTO saveUpdateSecToRskTypeRel(@RequestBody SecGrpToRskTypeRelSaveRequestDTO request) {
+        SecGrpToRskTypeRelResponseDTO response = new SecGrpToRskTypeRelResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = securityGroupService.saveUpdateSecToApqTypeRel(request);
+                response = securityGroupService.saveUpdateSecToRskTypeRel(request);
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
-            response = new SecGrpToApqTypeRelResponseDTO();
+            response = new SecGrpToRskTypeRelResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;

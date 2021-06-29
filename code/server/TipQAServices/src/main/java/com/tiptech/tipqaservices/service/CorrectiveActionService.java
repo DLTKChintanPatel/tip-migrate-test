@@ -2245,7 +2245,11 @@ public class CorrectiveActionService extends BaseDAO {
                     assignedTo = correctObj.getCaWhoResp();
                 }
                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true, ccLoginId, true);
-                notifyTaskAssignee(correctObj);
+                //Send email when assigned and waiting follow up
+                if ("WA".equals(previousStatus) && "WFL".equals(correctObj.getCaStatus())
+                        && "T".equals(caTypeObj.getSendTaskEmailAssigned()) && "W".equals(caTypeObj.getStatusForTaskEmail())) {
+                    notifyTaskAssignee(correctObj);
+                }
                 break;
             case "WCL":
                 //server check to make sure processing from right state

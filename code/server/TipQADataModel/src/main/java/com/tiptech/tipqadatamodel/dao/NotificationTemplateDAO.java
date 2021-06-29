@@ -1,4 +1,4 @@
-// LINT_TAG 8C4FC5D533FF8BBAF063F8093E0C3197ACBCFBF7FE45AC435F198C1748D131D4
+// LINT_TAG A62E84F331BF8D0B7C5172B3DFFB641A08464987DD048CD04869107A7E085A40
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -442,11 +442,11 @@ public class NotificationTemplateDAO extends BaseDAO {
         GNotificationTemplate newTemplate = new GNotificationTemplate();
         newTemplate.setBusinessUnit(businessUnit);
         newTemplate.setDescription("Default " + (isHigh ? "High" : "Low") + " Alert Notification");
-        newTemplate.setModuleType("DashBo");
+        newTemplate.setModuleType("DASHBO");
         newTemplate.setSubject("Trend <Trend Name> Has Reached " + (isHigh ? "or Exceeded the High" : "or Gone Below the Low") + " Alert");
         newTemplate.setFromEmail("SMTP_USERNAME");
-        newTemplate.setContent("The email is being sent to let you know that the Dashboard Trend <Trend Name>, has " +
-                "reached " + (isHigh ? "or exceeded the high" : "or gone below the low") + " limit <Limit> with the Value of <Value>.");
+        newTemplate.setContent("The email is being sent to let you know that the Dashboard Trend &lt;Trend Name&gt;, has " +
+                "reached " + (isHigh ? "or exceeded the high" : "or gone below the low") + " limit &lt;Limit&gt; with the Value of &lt;Value&gt;.");
         return newTemplate;
     }
 
