@@ -5,7 +5,7 @@
        date: 06/28/2021
    versions: 10.0.0.16
       issue: TWJ-860
-       desc: Add RSK_TYPE_CA_TYPE_REL Table
+       desc: Add new columns to RSK_TYPE_CA_TYPE_REL Table
 */
 
 DECLARE @filename varchar(10)

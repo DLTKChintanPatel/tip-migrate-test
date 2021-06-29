@@ -23,8 +23,8 @@
             </column>
         </property>
         <property name="riskImpact" type="string">
-            <column name="RISK_IMPACT" length="10" not-null="true">
-                <comment>The user-defined name of the CA Type in the relation</comment>
+            <column name="RISK_IMPACT" length="20" not-null="true">
+                <comment>Add Risk Impact Column to the RSK_TYPE_CA_TYPE_REL table </comment>
             </column>
         </property>
         <property name="businessUnit" type="string">
@@ -34,12 +34,12 @@
             </column>
         </property>
         <property name="revisedBy" type="string">
-            <column length="8" name="REVISED_BY" not-null="true">
+            <column length="8" name="REVISED_BY" >
                 <comment>Revised By: The Login ID of the person who made the revision.</comment>
             </column>
         </property>
         <property name="dateRevised" type="timestamp">
-            <column length="7" name="DATE_REVISED" not-null="true">
+            <column length="7" name="DATE_REVISED" >
                 <comment>Date/Time the record has been modified by a user or system.</comment>
             </column>
         </property>
