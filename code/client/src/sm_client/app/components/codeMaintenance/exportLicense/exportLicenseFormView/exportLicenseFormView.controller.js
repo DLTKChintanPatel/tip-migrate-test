@@ -1,4 +1,4 @@
-// LINT_TAG 5EDB9DEC9B5C35E418ADB35D4BAB5E61C1F82EF28712297EFC1F518FB54A1EB
+// LINT_TAG 3220E1C5C2194B11C7EA5DA41085A17263F02487E3E0D043CE7C5990E870693D
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -219,7 +219,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.auditUpperPartNumRelList = [];
         this.auditUpperPartNumRelListGridConfig = this.getAuditUpperPartNumRelListGridConfigs();
         this.auditLowerPartNumRelList = [];
-        this.auditLowerPartNumRelListGridConfig = this.getAuditLowerPartNumRelListGridConfigs();
+        this.auditLowerPartNumRelListGridConfig = this.getAuditLowerPartNumRelListGridConfigs(this);
 
         let params = {
             "elsn":         this.domain.currentSelectedRecord.elsn,
@@ -543,7 +543,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     //Audit Trail Upper Part Num Rel
-    getAuditLowerPartNumRelListGridConfigs() {
+    getAuditLowerPartNumRelListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getAuditLowerPartNumRelListColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -553,7 +553,6 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             "visible": false,
             "enabled": false
         };
-        let self = this;
 
         gridConfig.stateStoring = initGridStateStoring(self, self.auditLowerPartNumRelListGridContainer, self.auditLowerLevelPartNumberGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
