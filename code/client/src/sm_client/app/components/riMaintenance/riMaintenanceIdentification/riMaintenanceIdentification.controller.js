@@ -747,7 +747,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false, // this.domain.riSetup.poNumberValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['poNumber'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               20,
                 "bindValue":               "poNumber",
                 "ngClickEventName":        "insertPoNumber",
                 "ngChangeEventName":       "valueChanged",

@@ -1684,6 +1684,10 @@ class Enums {
         this.RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer";
         this.RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName";
 
+        //RSK Type Relation potentialAreasOfImpact
+        this.POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = "potentialAreasOfImpactGridContainer";
+        this.POTENTIAL_AREAS_OF_IMPACT_GENERIC_NAME = "potentialAreasOfImpactGenericName";
+
         // MD Cause Code
         this.MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer";
         this.MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName";
