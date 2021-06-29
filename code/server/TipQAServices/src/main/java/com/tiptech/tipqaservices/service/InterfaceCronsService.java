@@ -1,4 +1,4 @@
-// LINT_TAG 7A04F08EADB7FD701DD417ED14A0A16309FC2D3D1B1110138BF48C45B83D6846
+// LINT_TAG F2121031053B7A36C58A12949D1FCCAB940D403FC3975A7B6B3F936EE9AD1BA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -969,7 +969,6 @@ public class InterfaceCronsService extends InterfaceERPService {
                 "Started Agent EscalationForGt.",
                 logs);
         List<GtMaster> selectedGtCalibrationList = gtMasterDAO.getGtMasterByStatus(gtStatusList, agentInfo.getBusinessUnit());
-        List<GtMaster> selectedGtTransactionList = gtMasterDAO.getGtMasterByStatus(gtStatusListForTrans, agentInfo.getBusinessUnit());
         List<GtPreventMaintenance> selectedGtPmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolStatus(agentInfo.getBusinessUnit(),gtStatusList);
         Date currentDate = dateUtils.getCurrentDBDate();
         if (selectedGtCalibrationList != null && selectedGtCalibrationList.size() > 0) {
@@ -977,7 +976,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 this.processEmailNotificationByType(record, record.getEscCalibDate(), record.getEscCalibLoginid(), agentInfo, logId, logs, EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION, buList, currentDate, null);
             }
         }
-        
+        List<GtMaster> selectedGtTransactionList = gtMasterDAO.getGtMasterByStatus(gtStatusListForTrans, agentInfo.getBusinessUnit());
         if (selectedGtTransactionList != null && selectedGtTransactionList.size() > 0) {
             for (GtMaster record : selectedGtTransactionList) {
                 this.processEmailNotificationByType(record, record.getEscTransDate(), record.getEscTransLoginid(), agentInfo, logId, logs, EnumTypes.GT_NOTIFICATION_TYPE.TRANSACTION, buList, currentDate, null);
