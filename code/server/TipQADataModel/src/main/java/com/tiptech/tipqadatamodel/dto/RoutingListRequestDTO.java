@@ -1,4 +1,4 @@
-// LINT_TAG B9F5177E84DEBFFED0098741D458C201F1D6EBAB009EBFDF77DE51B198667928
+// LINT_TAG EB789468928B1B4B5E6155EC54BF4AED3E0CD1D3F6AE76AA78D5FC5B49C093E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -34,7 +35,7 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevisedTo;
     private String whoModified;
-    private String routingType;
+    private List<String> routingTypeList;
     private String operationCode;
     private String workCenter;
     private String departmentCode;
@@ -166,12 +167,12 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
         this.ncNumber = ncNumber;
     }
 
-    public String getRoutingType() {
-        return routingType;
+    public List<String> getRoutingTypeList() {
+        return routingTypeList;
     }
 
-    public void setRoutingType(String routingType) {
-        this.routingType = routingType;
+    public void setRoutingTypeList(List<String> routingTypeList) {
+        this.routingTypeList = routingTypeList;
     }
 
     public String getOperationCode() {
