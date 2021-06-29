@@ -9651,6 +9651,10 @@ class DataService {
         return this.doPut('apq/updateSaveApqProcessReportRecord', params);
     }
 
+    updateSaveRskProcessReportRecord(params) {
+        return this.doPut('rsk/updateSaveRskProcessReportRecord', params);
+    }
+
     deleteApqProcessReportRecord(params) {
         return this.doPut('apq/deleteApqProcessReportRecord', params);
     }
