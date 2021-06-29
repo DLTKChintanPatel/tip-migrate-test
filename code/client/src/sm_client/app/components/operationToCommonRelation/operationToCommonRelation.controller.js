@@ -1,4 +1,4 @@
-// LINT_TAG A67AEC55EE5ADDEE4F7664C6067CD4A07A28BD6E2825BAF66A952C325BA520B8
+// LINT_TAG 8273BA5E8FEB865FD5F1ED94594E03FD1F72AD4C6EA77898889FA58090653DFE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -66,6 +66,10 @@ class OperationToCommonRelationController extends ComponentController {
             this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.length - 1;
             this.setRecord( this.domain.currentOperationToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
         }
+    }
+
+    navToRelTab() {
+        this.$state.go('app.operationtocommonrelation.operationtocommoncriteria');
     }
 }
 

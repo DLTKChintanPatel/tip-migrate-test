@@ -1,7 +1,8 @@
-// LINT_TAG BBF80F01880D6DBBED5F64F6B7A4648A74B0D0E061B7816B9941BFC2AAC280C2
+// LINT_TAG AFEF6EA79B712213F829A71FB31CF95236E6AE5EF9A7CD456EA5730D283E69A5
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 var childscope;
 
@@ -158,19 +159,7 @@ class riLabelController extends ReceivingInspectionController {
     }
 
     printLabel (qty) {
-        var params = this.prepParamsForLabel(qty);
-        this.riLabelService.downloadRiLabel(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            angular.element('#processReport').modal('hide');
-        });
+        downloadFileFromServer('PUT', 'ri/downloadLabel', this.prepParamsForLabel(qty));
     }
 
     prepParamsForLabel (qty) {
@@ -200,34 +189,34 @@ class riLabelController extends ReceivingInspectionController {
     }
 
     createCsv () {
-        let form = this.constructCsvDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            downloadFileFromServer('POST', 'ri/downloadCSV', { 'data': JSON.stringify(this.prepParamsForCsv()) });
+        });
     }
 
-    constructCsvDownloadForm () {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + 'ri/downloadCSV';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructCsvDownloadForm () {
+    //     this.API_BASE_URL = this.restService.getUrl();
+    //     var url = this.API_BASE_URL + 'ri/downloadCSV';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToCsvDownloadForm( form );
+    //     this.addFieldsToCsvDownloadForm( form );
 
-        document.body.appendChild( form );
-        this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
-        return form;
-    }
+    //     document.body.appendChild( form );
+    //     this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //     return form;
+    // }
 
-    addFieldsToCsvDownloadForm ( form ) {
-        let data = JSON.stringify( this.prepParamsForCsv() );
-        let hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "data" );
-        hiddenField.setAttribute( "value", data );
-        form.appendChild( hiddenField );
-    }
+    // addFieldsToCsvDownloadForm ( form ) {
+    //     let data = JSON.stringify( this.prepParamsForCsv() );
+    //     let hiddenField = document.createElement( "input" );
+    //     hiddenField.setAttribute( "type", "hidden" );
+    //     hiddenField.setAttribute( "name", "data" );
+    //     hiddenField.setAttribute( "value", data );
+    //     form.appendChild( hiddenField );
+    // }
 
     prepParamsForCsv () {
         return {

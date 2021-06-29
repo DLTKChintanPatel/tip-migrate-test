@@ -1,4 +1,4 @@
-// LINT_TAG E098E0BE3BDDD78372BB83C5B7498D6201B0F44AE37136725C97164F16E7E3D5
+// LINT_TAG F198C38512F1D201FF53C5C9C7DB2EB363A42DACFCD50038ED115A93FE19F789
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -991,6 +991,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         data = data + `&dmsn=${aFile.dmsn ? aFile.dmsn : 0}`;
         data = data + `&docRev=${aFile.docRev}`;
         data = data + `&dmsnBusinessUnit=${aFile.dmsnBusinessUnit}`;
+
+        dataService.updateRequests(false);
 
         return $http({
             "method":  'POST',

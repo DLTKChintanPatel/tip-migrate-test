@@ -1,4 +1,4 @@
-// LINT_TAG 8907D3E8BC20C8081CB16A1CF25A8D3E37F0D6010039A55238EF850381973D6A
+// LINT_TAG C7B892D3120A12BBB8A7E4136B3A7248E6FD03BE720AD46D2A9F68E840AA33A8
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ import ComponentController from '../../../components.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 import moment from 'moment';
 
 class RiFaiReportController extends ComponentController {
@@ -72,23 +73,7 @@ class RiFaiReportController extends ComponentController {
     }
 
     getFaiReport() {
-        let self = this;
-        this.dataService.getRiFaiReport(this.params).then( result => {
-            let message = result.headers('Warning');
-            if (message) {
-                self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            }
-        });
+        downloadFileFromServer('PUT', 'ri/getFaiReport', this.params);
     }
 
     clearFields() {
