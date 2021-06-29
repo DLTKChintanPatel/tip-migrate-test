@@ -1,4 +1,4 @@
-// LINT_TAG D00669F242420FDAA812E43B2711EA4B7E16D10018D686656BA5F4E831695C8D
+// LINT_TAG 7BFB348022C2265FBBCCB8734DB9B19D6C2AFECCE8F230EE92F15F0EE0EF4571
 'use strict';
 
 class Enums {
@@ -13,8 +13,8 @@ class Enums {
         this.MODULE_NAME.SFE = 'SFE';
 
         /**auditProcess*/
-        this.AUDIT_RESULT_GRID_CONTAINER = 'gridContainer';
-        this.AUDIT_RESULT_GRID_GENERIC_NAME = 'auditresult';
+        this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
+        this.AUDIT_RESULT_GRID_GENERIC_NAME = 'auditResult';
         this.AUDIT_LIST_GRID_CONTAINER = 'gridContainer';
         this.AUDIT_LIST_GRID_GENERIC_NAME = 'auditlist';
         this.AUDIT_PROCESS_CODE_GRID_CONTAINER = 'gridContainer1';
@@ -1683,6 +1683,10 @@ class Enums {
         // RSK Type List
         this.RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer";
         this.RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName";
+
+        //RSK Type Relation potentialAreasOfImpact
+        this.POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = "potentialAreasOfImpactGridContainer";
+        this.POTENTIAL_AREAS_OF_IMPACT_GENERIC_NAME = "potentialAreasOfImpactGenericName";
 
         // MD Cause Code
         this.MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer";

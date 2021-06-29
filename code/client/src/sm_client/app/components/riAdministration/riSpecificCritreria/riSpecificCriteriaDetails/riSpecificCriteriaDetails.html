@@ -229,7 +229,7 @@
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
                                 <label>
-                                    <input type="checkbox" ng-model="vm.critRecord.toolNumbersRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" ng-true-value="'T'"
+                                    <input type="checkbox" ng-model="vm.critRecord.toolNumbersRequired" ng-disabled="vm.isScreenReadOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:25')" >
                                     {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                             </div>
