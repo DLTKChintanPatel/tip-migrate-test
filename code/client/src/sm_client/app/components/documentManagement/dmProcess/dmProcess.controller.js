@@ -1332,34 +1332,34 @@ class dmProcessController extends ComponentController {
                         self.domain.setDmData(data.data);
                         // defer.resolve();
                         if (nav) {
-                            if (data.data.dmRecord.dmStatus == "WE") {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-                            } else if (data.data.dmRecord.dmStatus == "WA") {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
-                            } else if (data.data.dmRecord.dmStatus == "WR") {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
-                            } else if (data.data.dmRecord.dmStatus == "REL") {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
-                            } else {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-                            }
+                            // if (data.data.dmRecord.dmStatus == "WE") {
+                            this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                            // } else if (data.data.dmRecord.dmStatus == "WA") {
+                            //     this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                            // } else if (data.data.dmRecord.dmStatus == "WR") {
+                            //     this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                            // } else if (data.data.dmRecord.dmStatus == "REL") {
+                            //     this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                            // } else {
+                            //     this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                            // }
                         }
                         this.Scope.$broadcast("SELECTED_ROW_CHANGED");
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
             // defer.resolve();
-            if (this.domain.dmData.dmRecord.dmStatus == "WE") {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-            } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
-            } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
-            } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
-            } else {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-            }
+            // if (this.domain.dmData.dmRecord.dmStatus == "WE") {
+            this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+            // } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
+            //     this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+            // } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
+            //     this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+            // } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
+            //     this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+            // } else {
+            //     this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+            // }
         }
         // return promise;
     }

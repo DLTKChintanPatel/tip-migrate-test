@@ -48,7 +48,7 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BOM_REVISION}}" >{{vm.vari[0].BOM_REVISION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulBomRevision" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_REVISION, 'BOM_Revision', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:5')">
+                            <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.ulBomRevision" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_REVISION, 'BOM_Revision', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:5')">
                         </div>
                     </div>
                     <div class="row">
@@ -78,7 +78,7 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BOM_CONFIGURATION_ID}}" >{{vm.vari[0].BOM_CONFIGURATION_ID}}</label>
-                            <input type="text" maxlength="11" class="form-control" ng-model="vm.domain.query.ulBomConfigId" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:9')">
+                            <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.ulBomConfigId" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:9')">
                         </div>
                     </div>
                     <div class="row">

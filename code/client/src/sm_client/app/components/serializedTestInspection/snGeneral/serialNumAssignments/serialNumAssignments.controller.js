@@ -1,4 +1,4 @@
-// LINT_TAG 1E93160EB5D46E421C8AD35DFEFA14C88DAA9BEEF4391ED9FB42C21EE274958
+// LINT_TAG 389D55BD2B21F0033815817B731E6B720ECACE7EE1823C9A7C594EFA04484B0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -186,18 +186,18 @@ class SerialNumAssignmentsController extends ComponentController {
                             this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.length - 1;
                         } else if (params.isDeleting) {
                             if ( this.domain.serialNumAssignmentsGridData && this.domain.serialNumAssignmentsGridData.length > 0 ) {
-                                let rowIndex = this.domain.serialNumAssignmentsGridData.findIndex( row => row.GSerialAssignPk == this.domain.selectedListRow.GSerialAssignPk );
+                                let rowIndex = this.domain.serialNumAssignmentsGridData.findIndex( row => row.gserialAssignPk == this.domain.selectedListRow.gserialAssignPk );
                                 if ( rowIndex > -1 ) {
                                     this.domain.serialNumAssignmentsGridData.splice( rowIndex, 1 );
                                 }
                             }
                             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                                this.domain.currentGridResults.splice( currentSerialNumAssignmentsRecordIndex, 1 );
+                                this.domain.currentGridResults.splice( this.domain.currentSerialNumAssignmentsRecordIndex, 1 );
                                 if (this.domain.currentGridResults.length > 0) {
-                                    if (rowIndex > 0) {
+                                    if (this.domain.currentSerialNumAssignmentsRecordIndex > 0) {
                                         this.domain.currentSerialNumAssignmentsRecordIndex--;
                                     }
-                                    this.setRecord(this.domain.currentGridResults[this.currentSerialNumAssignmentsRecordIndex], this.Scope, false);
+                                    this.setRecord(this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex], this.Scope, false);
                                 } else {
                                     this.domain.selectedListRow = null;
                                     this.domain.originalRecord = null;

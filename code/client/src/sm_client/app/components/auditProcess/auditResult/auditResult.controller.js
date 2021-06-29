@@ -1,4 +1,4 @@
-// LINT_TAG EDB36DC3B86352B38DC4CD0BF5148D1729BF423C033D022BEA10060021E748FE
+// LINT_TAG 8C9EB4DF7658CA8D844EB9FFD913291542B44C084E3C73222549024F57E5D8F2
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -282,10 +282,6 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig.sorting = {
             "mode": 'none'
         };
-        this.gridConfig.headerFilter = {
-            "visible":     false,
-            "allowSearch": false
-        };
         let superCustomizeColumns = this.gridConfig.customizeColumns;
         this.gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
@@ -406,7 +402,7 @@ class AuditResultController extends AuditProcessController {
         };
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            if (e.data && e.rowType == 'data') {
                 e.component.selectRows(e.key, true);
             }
             /*e.component.editRow(e.rowIndex);
@@ -418,8 +414,10 @@ class AuditResultController extends AuditProcessController {
 
         this.gridConfig.onCellClick = (e) =>{
             $log.info('onCellClick ', e);
-            this.selectedRows = e.key;
-            e.component.selectRows(e.key, false);
+            if ( e.data && e.rowType == 'data') {
+                this.selectedRows = e.key;
+                e.component.selectRows(e.key, false);
+            }
         };
 
         this.gridConfig.onEditingStart = (e) => {
@@ -471,52 +469,54 @@ class AuditResultController extends AuditProcessController {
 
         this.gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            e.editorOptions.onValueChanged = function (args) {
-                self1.recChanged();
-                if ( e.dataField == "amResult.score" ) {
-                    $log.info( 'onValueChanged', args );
-                    if (args.value !== null && args.value !== undefined) {
-                        let cell = e.component.getCellElement(e.row.rowIndex, 'amResult.score');
-                        if (e.row.data.maxScore !== null && e.row.data.maxScore !== undefined && args.value > e.row.data.maxScore) {
-                            self1.messageDialogBoxService.show(self1.getVariMessage('THE_ENTERED_SCORE_IS_TOO_LARGE'), self1.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                e.component.focus(cell);
-                                e.component.editCell(cell);
-                            });
-                        } else if (e.row.data.minScore !== null && e.row.data.minScore !== undefined && args.value < e.row.data.minScore) {
-                            self1.messageDialogBoxService.show(self1.getVariMessage('THE_ENTERED_SCORE_IS_TOO_SMALL'), self1.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                e.component.focus(cell);
-                                e.component.editCell(cell);
-                            });
+            if (e.row && e.row.rowType == 'data') {
+                e.editorOptions.onValueChanged = function (args) {
+                    self1.recChanged();
+                    if ( e.dataField == "amResult.score" ) {
+                        $log.info( 'onValueChanged', args );
+                        if (args.value !== null && args.value !== undefined) {
+                            let cell = e.component.getCellElement(e.row.rowIndex, 'amResult.score');
+                            if (e.row.data.maxScore !== null && e.row.data.maxScore !== undefined && args.value > e.row.data.maxScore) {
+                                self1.messageDialogBoxService.show(self1.getVariMessage('THE_ENTERED_SCORE_IS_TOO_LARGE'), self1.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                    e.component.focus(cell);
+                                    e.component.editCell(cell);
+                                });
+                            } else if (e.row.data.minScore !== null && e.row.data.minScore !== undefined && args.value < e.row.data.minScore) {
+                                self1.messageDialogBoxService.show(self1.getVariMessage('THE_ENTERED_SCORE_IS_TOO_SMALL'), self1.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                    e.component.focus(cell);
+                                    e.component.editCell(cell);
+                                });
+                            } else {
+                                e.row.data.amResult.score = args.value;
+                            }
                         } else {
-                            e.row.data.amResult.score = args.value;
+                            e.row.data.amResult.score = null;
                         }
-                    } else {
-                        e.row.data.amResult.score = null;
                     }
-                }
-                // if ( e.dataField == "weightedScore" ) {
-                //     $log.info( 'onValueChanged', args );
-                //     e.row.data.weightedScore = args.value;
-                // }
-                if ( e.dataField == "amResult.pfCode" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.amResult.pfCode = args.value;
-                }
-                if ( e.dataField == "amResult.caRequired" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.amResult.caRequired = args.value;
-                }
-                if ( e.dataField == "amResult.operationStatus" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.amResult.operationStatus = args.value;
-                }
-                if ( e.dataField == "amResult.operationStatus" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.amResult.operationStatus = args.value;
-                }
-                //this.selectedRows = e.key;
-                e.component.selectRows(e.row.data, false);
-            };
+                    // if ( e.dataField == "weightedScore" ) {
+                    //     $log.info( 'onValueChanged', args );
+                    //     e.row.data.weightedScore = args.value;
+                    // }
+                    if ( e.dataField == "amResult.pfCode" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.amResult.pfCode = args.value;
+                    }
+                    if ( e.dataField == "amResult.caRequired" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.amResult.caRequired = args.value;
+                    }
+                    if ( e.dataField == "amResult.operationStatus" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.amResult.operationStatus = args.value;
+                    }
+                    if ( e.dataField == "amResult.operationStatus" ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.amResult.operationStatus = args.value;
+                    }
+                    //this.selectedRows = e.key;
+                    e.component.selectRows(e.row.data, false);
+                };
+            }
         };
         this.gridConfig.paging = { "pageSize": 8 };
         this.gridConfig.stateStoring = initGridStateStoring(this, this.gridContainer, this.auditResultGenericName);

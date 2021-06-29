@@ -41,7 +41,7 @@
                         ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                         ng-click="vm.showAuditTrail('TCM', vm.domain.currentSelectedIM.tcmInventoryPk, vm.userData.businessUnit)">
                     <i class="fa fa-history"></i></button>
-                <button class="btn btn-primary"
+                <button class="btn btn-primary" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-if="vm.domain.currentSelectedIM.rStatus === 'I'"
                         ng-click="vm.deleteOrReactivateSelectedRecord('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
             </div>

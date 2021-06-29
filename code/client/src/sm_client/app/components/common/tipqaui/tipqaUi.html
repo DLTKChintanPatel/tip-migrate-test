@@ -1290,4 +1290,26 @@
         </div>
     </div>
 </div>
+<div ng-if="vm.element.elementType == 'tipDate' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<tip-date-field 
+			id="{{vm.element.id}}"
+			type="date"
+			max="{{vm.element.max || '2999-12-31'}}"
+			min="{{vm.element.min ||'1753-01-01'}}"
+			ng-model="vm.element.dataSource[vm.element.bindValue]"
+			ng-click="vm.element.ngClickEvent(vm.element)"
+			class-name="form-control" 
+			ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}"
+			ng-change="vm.element.ngChangeEvent()"
+			ng-readonly="vm.element.isReadOnly"
+			ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"
+			ng-blur="vm.element.ngBlurEvent()"
+			ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)"
+			show-message-in-modal="true"></tip-date-field>
+		</div>
+	</div>
+</div>
 <!-- embedded HTML5 editor end -->
