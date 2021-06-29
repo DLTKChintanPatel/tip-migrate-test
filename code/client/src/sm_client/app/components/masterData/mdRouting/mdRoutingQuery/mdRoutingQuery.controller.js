@@ -1,4 +1,4 @@
-// LINT_TAG 9CDDF17CC229A8BED2203EC5D29BD81225BCA9AC8054CADD7987540DF47FFDB6
+// LINT_TAG 481CE132CBBD605A108BCEBBB0FB110662F8988AEC8A49770CEBB1D7CEABB547
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -54,19 +54,19 @@ class mdRoutingQueryController extends mdRoutingController {
         if (!this.queryRouteType) {
             return routingTypeList;
         }
-        if (this.queryRouteType.primary == true) {
+        if (this.queryRouteType.primary) {
             routingTypeList.push("P");
         }
 
-        if (this.queryRouteType.standard == true) {
+        if (this.queryRouteType.standard) {
             routingTypeList.push("S");
         }
 
-        if (this.queryRouteType.rework == true) {
+        if (this.queryRouteType.rework) {
             routingTypeList.push("R");
         }
 
-        if (this.queryRouteType.other == true) {
+        if (this.queryRouteType.other) {
             routingTypeList.push("O");
         }
         return routingTypeList;
