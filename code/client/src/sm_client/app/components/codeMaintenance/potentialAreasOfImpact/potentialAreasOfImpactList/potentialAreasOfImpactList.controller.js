@@ -10,8 +10,8 @@ class PotentialAreasOfImpactListController extends PotentialAreasOfImpactControl
     constructor(potentialAreasOfImpactListService, dataService, $state, potentialAreasOfImpactDomain, $stateParams, $q, $scope, $timeout, potentialAreasOfImpactService, messageDialogBoxService) {
         super('potentialAreasOfImpactList', dataService, potentialAreasOfImpactDomain, potentialAreasOfImpactService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.potentialAreasOfImpactListService = potentialAreasOfImpactListService;
-        this.potentialAreasOfImpactListGridContainer = this.enums.MD_CATEGORY_CODE_LIST_GRID_CONTAINER;
-        this.potentialAreasOfImpactListGenericName = this.enums.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
+        this.potentialAreasOfImpactListGridContainer = this.enums.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER;
+        this.potentialAreasOfImpactListGenericName = this.enums.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME;
         this.potentialAreasOfImpactListGridCanEdit = false;
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;

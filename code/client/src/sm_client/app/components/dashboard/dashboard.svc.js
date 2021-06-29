@@ -1,4 +1,4 @@
-// LINT_TAG 2BA12191D308CFE54DBF2F948FFC46BA2BFC238C34FD7AD10F7FDC9E27CBA0C
+// LINT_TAG 241573F0CB7FB232256270173E84EE771C884EDC347ED96798E7963B9A298B22
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -140,7 +140,7 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'workOrder',
+                "dataField":    'workOrderCount',
                 "caption":      lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.workOrderCount);
@@ -728,7 +728,7 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'workOrder',
+                "dataField":    'workOrderCount',
                 "caption":      lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.workOrderCount);

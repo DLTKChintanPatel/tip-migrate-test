@@ -289,6 +289,22 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].CONNECTION_URL, 'CONNECTION_URL', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:19')"/>
                     </div>
                 </div>
+                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'SAP'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].SAP_CLIENT_ID}}">{{vm.vari[0].SAP_CLIENT_ID}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input type="input" validate-number ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.sapClientId"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-if="vm.queryData.mrpType == 'SAP'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].SAP_NAMESPACE}}">{{vm.vari[0].SAP_NAMESPACE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.erpProperties.sapNamespace"/>
+                    </div>
+                </div>
                 <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.usernameLabel}}">{{vm.usernameLabel}}</label>

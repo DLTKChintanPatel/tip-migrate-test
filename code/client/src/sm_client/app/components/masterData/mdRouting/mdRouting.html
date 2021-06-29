@@ -43,7 +43,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-mousedown="vm.cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-hide="vm.domain.routingData.routeCode.rstatus != 'I' || vm.domain.routingData.routeCode.planNumber != 0" ng-click="vm.reactivateRoutingInit()">
+                <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-disabled = 'vm.domain.screenIsViewOnly' ng-hide="vm.domain.routingData.routeCode.rstatus != 'I' || vm.domain.routingData.routeCode.planNumber != 0" ng-click="vm.reactivateRoutingInit()">
                     {{vm.vari[0].REACTIVATE}}
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-disabled="!vm.domain.selectedRouting" ng-click="vm.openAuditHistory()">
@@ -268,7 +268,7 @@
                         <label>{{ vm.vari[0].NEW_ROUTE_CODE }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control uppercase"   ng-model="vm.newRouteCode" capitalize="true" name="none" autocomplete="off">
+                        <input maxlength="32" type="text" class="form-control uppercase"   ng-model="vm.newRouteCode" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -276,7 +276,7 @@
                         <label>{{ vm.vari[0].NEW_DESCRIPTION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control"  ng-model="vm.newRouteCodeDesc" name="none" autocomplete="off">
+                        <input maxlength="60" type="text" class="form-control"  ng-model="vm.newRouteCodeDesc" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -284,7 +284,7 @@
                         <label>{{ vm.vari[0].NEW_ROUTING_NUMBER }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control"  ng-model="vm.newRouteCodeNumber" name="none" autocomplete="off">
+                        <input type="number" max="9999999999" onKeyPress="if(this.value.length==10) return false;" class="form-control"  ng-model="vm.newRouteCodeNumber" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -292,7 +292,7 @@
                         <label>{{ vm.vari[0].NEW_MRP_REVISION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control"  ng-model="vm.mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
+                        <input type="text" maxlength="6" class="form-control"  ng-model="vm.mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
