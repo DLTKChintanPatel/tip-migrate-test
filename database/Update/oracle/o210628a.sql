@@ -7,7 +7,7 @@
    issue: TWJ-2687
    desc: Update notification template content for dashboard escaping html tag sybmol
 */
-set serveroutput on;
+SET DEFINE OFF;
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -32,7 +32,7 @@ BEGIN
     SET CONTENT = REPLACE(REPLACE(REPLACE(CONTENT, '<Trend Name>', '&lt;Trend Name&gt;'), '<Limit>', '&lt;Limit&gt;'), '<Value>', '&lt;Value&gt;'),
     MODULE_TYPE = 'DASHBO'
     WHERE MODULE_TYPE IN ('DASHBO', 'DashBo') 
-    AND DESCRIPTION IN ('Default High Alert Notification', 'Default Low Alert Notification')
+    AND DESCRIPTION IN ('Default High Alert Notification', 'Default Low Alert Notification');
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
