@@ -1,4 +1,4 @@
-// LINT_TAG D6729EAA946E086775C62A60E75B02B6B0267179E45CBFC367830C9FDE6F454B
+// LINT_TAG 3E45256C9C4A03C3B93E2907415FA1907DC6D07C64DB22E9B13DE87AABA3E252
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -37,6 +37,11 @@ class mdRoutingListController extends mdRoutingController {
             self.updateGridRow();
         });
 
+        $scope.$on('ROUTING_CHANGED_AND_GRID_UPDATED', function(event, arg) {
+            self.createMapSource();
+            self.updateGridRow();
+        });
+
         this.doubleClicked = false;
 
         this.activate();
@@ -63,8 +68,6 @@ class mdRoutingListController extends mdRoutingController {
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0],  self.isBUOracleERPIntegrated);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -109,10 +112,8 @@ class mdRoutingListController extends mdRoutingController {
             e.component.endUpdate();
         };
 
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            superOnRowScroll(e);
             if (e.selectedRowsData.length > 0) {
                 self.domain.selectedRouting = e.selectedRowsData[0];
                 self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
