@@ -1,0 +1,380 @@
+// LINT_TAG 9F24FF079882D0CF8EB3C02E6694673EF74553C993A3E235868FD5D15ECDF87A
+package com.tiptech.tipqadatamodel.domain;
+
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.math.BigDecimal;
+import java.util.Date;
+
+public class GCharManagement  extends DomainBase {
+
+    private long gCharManagementPk;
+    private String drawingNumber;
+    private String drawingRev;
+    private String partNumber;
+    private String partRevision;
+    private String supplier;
+    private String siteCode;
+    private String customerNumber;
+    private String manufacturer;
+    private String poNumber;
+    private Long poLine;
+    private String operationCode;
+    private Long stepOrder;
+    private Long stepOrderSub;
+    private String processCode;
+    private String critStatus;
+    private String critDesc;
+    private String units2;
+    private String firstarticle;
+    private String engineering;
+    private String lotByLot;
+    private String periodicInsp;
+    private String appliesToCertify;
+    private String sourceInsp;
+    private String planCode;
+    private Long percentQty;
+    private BigDecimal aql;
+    private String classification;
+    private String inspectionLevel;
+    private String periodType;
+    private String frequencyType;
+    private Long frequency;
+    private String quantityType;
+    private BigDecimal quantity;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateExpires;
+    private String businessUnit;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
+    private String whoModified;
+    private String RStatus;
+    private long revision;
+
+    public long getgCharManagementPk() {
+        return gCharManagementPk;
+    }
+
+    public void setgCharManagementPk(long gCharManagementPk) {
+        this.gCharManagementPk = gCharManagementPk;
+    }
+
+    public String getDrawingNumber() {
+        return drawingNumber;
+    }
+
+    public void setDrawingNumber(String drawingNumber) {
+        this.drawingNumber = drawingNumber;
+    }
+
+    public String getDrawingRev() {
+        return drawingRev;
+    }
+
+    public void setDrawingRev(String drawingRev) {
+        this.drawingRev = drawingRev;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public Long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(Long poLine) {
+        this.poLine = poLine;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+
+    public String getCritStatus() {
+        return critStatus;
+    }
+
+    public void setCritStatus(String critStatus) {
+        this.critStatus = critStatus;
+    }
+
+    public String getCritDesc() {
+        return critDesc;
+    }
+
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
+    }
+
+    public String getUnits2() {
+        return units2;
+    }
+
+    public void setUnits2(String units2) {
+        this.units2 = units2;
+    }
+
+    public String getFirstarticle() {
+        return firstarticle;
+    }
+
+    public void setFirstarticle(String firstarticle) {
+        this.firstarticle = firstarticle;
+    }
+
+    public String getEngineering() {
+        return engineering;
+    }
+
+    public void setEngineering(String engineering) {
+        this.engineering = engineering;
+    }
+
+    public String getLotByLot() {
+        return lotByLot;
+    }
+
+    public void setLotByLot(String lotByLot) {
+        this.lotByLot = lotByLot;
+    }
+
+    public String getPeriodicInsp() {
+        return periodicInsp;
+    }
+
+    public void setPeriodicInsp(String periodicInsp) {
+        this.periodicInsp = periodicInsp;
+    }
+
+    public String getAppliesToCertify() {
+        return appliesToCertify;
+    }
+
+    public void setAppliesToCertify(String appliesToCertify) {
+        this.appliesToCertify = appliesToCertify;
+    }
+
+    public String getSourceInsp() {
+        return sourceInsp;
+    }
+
+    public void setSourceInsp(String sourceInsp) {
+        this.sourceInsp = sourceInsp;
+    }
+
+    public String getPlanCode() {
+        return planCode;
+    }
+
+    public void setPlanCode(String planCode) {
+        this.planCode = planCode;
+    }
+
+    public Long getPercentQty() {
+        return percentQty;
+    }
+
+    public void setPercentQty(Long percentQty) {
+        this.percentQty = percentQty;
+    }
+
+    public BigDecimal getAql() {
+        return aql;
+    }
+
+    public void setAql(BigDecimal aql) {
+        this.aql = aql;
+    }
+
+    public String getClassification() {
+        return classification;
+    }
+
+    public void setClassification(String classification) {
+        this.classification = classification;
+    }
+
+    public String getInspectionLevel() {
+        return inspectionLevel;
+    }
+
+    public void setInspectionLevel(String inspectionLevel) {
+        this.inspectionLevel = inspectionLevel;
+    }
+
+    public String getPeriodType() {
+        return periodType;
+    }
+
+    public void setPeriodType(String periodType) {
+        this.periodType = periodType;
+    }
+
+    public String getFrequencyType() {
+        return frequencyType;
+    }
+
+    public void setFrequencyType(String frequencyType) {
+        this.frequencyType = frequencyType;
+    }
+
+    public Long getFrequency() {
+        return frequency;
+    }
+
+    public void setFrequency(Long frequency) {
+        this.frequency = frequency;
+    }
+
+    public String getQuantityType() {
+        return quantityType;
+    }
+
+    public void setQuantityType(String quantityType) {
+        this.quantityType = quantityType;
+    }
+
+    public BigDecimal getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(BigDecimal quantity) {
+        this.quantity = quantity;
+    }
+
+    public Date getDateExpires() {
+        return dateExpires;
+    }
+
+    public void setDateExpires(Date dateExpires) {
+        this.dateExpires = dateExpires;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+}
+
+
