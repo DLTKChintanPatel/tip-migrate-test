@@ -407,6 +407,11 @@
     <property name="escNotifyRelViewNoti" type="java.lang.Integer">
       <column name="ESC_NOTIFY_REL_VIEW_NOTI" precision="5" scale="0"/>
     </property>
+    <property name="defaultDocPath" type="string">
+      <column length="255" name="DEFAULT_DOC_PATH">
+        <comment>Default document checkout path.</comment>
+      </column>
+    </property>
     <one-to-one name="dmTypeExt" cascade="all" />
   </class>
 
