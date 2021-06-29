@@ -1,4 +1,4 @@
-// LINT_TAG 3F4B632A3F1E2F1096588E07AF7078CEB1A9F5D669190F7B7E51CF0444D3E8D4
+// LINT_TAG F9868C8BD2BBA5AF94BE4423B29F5D2D055765FE13E4A60E07A0628FF3A933C1
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -198,6 +198,31 @@ class TraceableBOMQueryController extends TraceableBOMController {
         this.domain.query.active = true;
         this.softwareTypes = {};
         this.itemTypes = {};
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                if (!super.getGoingToState().includes('app.traceablebom') && this.domain.recordEdited) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "tip:download":
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

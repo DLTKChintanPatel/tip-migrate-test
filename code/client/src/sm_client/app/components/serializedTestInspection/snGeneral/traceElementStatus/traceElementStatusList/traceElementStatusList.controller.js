@@ -1,4 +1,4 @@
-// LINT_TAG 7AE62C67D549D91DAAA55AC72261B830F6F9BCD916230F148B839FBA77B2B5C8
+// LINT_TAG 68C69447822A46661E56310A8172CE4B9E215AC28215862B45CFE3D787CFFCE9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,7 +75,7 @@ class TraceElementStatusListController extends TraceElementStatusController {
     }
 
     loadListData() {
-        this.pivotGridConfig = updatePivotGridConfig( this.domain.traceElementStatusGridData );
+        this.traceElementStatusList = this.domain.traceElementStatusGridData ? this.domain.traceElementStatusGridData : [];
         let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self.domain.traceElementStatusGridData.slice(),
@@ -186,8 +186,6 @@ class TraceElementStatusListController extends TraceElementStatusController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.traceElementStatusListGridContainer, self.traceElementStatusListGenericName,
                 self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.traceElementStatusGridData );
         };
         return gridConfig;
     }
@@ -196,7 +194,7 @@ class TraceElementStatusListController extends TraceElementStatusController {
         let dataGrid = getGridInstance( this.traceElementStatusListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
             this.timeout(()=> {
-                this.scrollToSelectedListRow(dataGrid, this.domain.currentTraceElementStatusRecordIndex);
+                this.scrollToSelectedListRow( dataGrid, this.domain.currentTraceElementStatusRecordIndex );
             }, 100);
         });
     }

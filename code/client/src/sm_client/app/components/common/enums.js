@@ -1,4 +1,4 @@
-// LINT_TAG DEE21B742648EAB1C1013A09567BC462F89E5F90ECF756766A74220D3421013E
+// LINT_TAG D00669F242420FDAA812E43B2711EA4B7E16D10018D686656BA5F4E831695C8D
 'use strict';
 
 class Enums {
@@ -63,9 +63,13 @@ class Enums {
         this.SUPPLIER_TYPE_LIST_GRID_GENERIC_NAME = 'supplierTypeList';
         this.CAPABILITY_CODE_LIST_GRID_CONTAINER = 'capabilityCodeListGridContainer';
         this.CAPABILITY_CODE_LIST_GRID_GENERIC_NAME = 'capabilityCodeListGridGenericName';
+        this.SUPPLIER_STATUS_LIST_GENERIC_NAME = 'supplierStatusListGridGenericName';
+        this.SUPPLIER_STATUS_LIST_GRID_CONTAINER = 'supplierStatusListGridContainer';
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
+        this.DM_LIST_PIVOT_CONTAINER = 'dmListPivotContainer';
+        this.DM_LIST_PIVOT_GENERIC_NAME = 'dmListPivotGenericName';
 
         //CH Grids
         this.COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist';
@@ -1680,7 +1684,11 @@ class Enums {
         this.RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer";
         this.RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName";
 
-	    // MD Cause Code
+        //RSK Type Relation potentialAreasOfImpact
+        this.POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = "potentialAreasOfImpactGridContainer";
+        this.POTENTIAL_AREAS_OF_IMPACT_GENERIC_NAME = "potentialAreasOfImpactGenericName";
+
+        // MD Cause Code
         this.MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer";
         this.MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName";
 

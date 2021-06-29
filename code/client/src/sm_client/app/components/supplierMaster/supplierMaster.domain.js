@@ -1,4 +1,4 @@
-// LINT_TAG AC6C5E9F568988A3F4B8B76C7B1FAF79288AC9054CDCC3DFBEB9E39F8A49071
+// LINT_TAG AD844767107A633BBFC1AC71367243EA4D99B021802518B138C4A07D1FC1FDF2
 'use strict';
 import $log from 'hlog';
 
@@ -22,6 +22,7 @@ class SupplierMasterDomain {
         this.isCreating = false;
         this.currentGridResults = [];
         this.srSetup = {};
+        this.allAttachmentBarSettings = [];
     }
 
     setSupplierList(supplierList) {

@@ -1,8 +1,9 @@
-// LINT_TAG 64187F495C29A00C958ED2CCCD5FB3A2D1819775054D37DDABB96D498DC8B88F
+// LINT_TAG 9462602A3433FC5070D44B41F126BCAE3EF220A4705412D44916C5E3822B090D
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class ncNcToChRelationController extends ncReportsController {
     constructor(ncNcToChRelationService, dataService, $state, ncreportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -41,55 +42,39 @@ class ncNcToChRelationController extends ncReportsController {
     }
 
     downloadReport() {
-        // let form = this.constructDownloadForm();
-        // form.submit();
-        // document.body.removeChild( form );
-        // return;
-        var params = this.prepParamsForReport();
-        this.dataService.printNcToCh(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            this.domain.downloadReportScope = undefined;
-            angular.element('#downloadCommentsModel').modal('hide');
-        });
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'nc/ncToChRelation', this.prepParamsForReport());
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'nc/ncToChRelation';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'nc/ncToChRelation';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
+    //     document.body.appendChild( form );
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForReport () {
         let params = {};

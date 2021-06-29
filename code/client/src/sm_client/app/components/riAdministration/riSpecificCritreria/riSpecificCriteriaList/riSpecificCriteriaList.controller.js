@@ -1,4 +1,4 @@
-// LINT_TAG C0E621A9BA97AA0EB3BB913353C1CDF3F71D88FE7817D0FAB33E5C8F1533FAEC
+// LINT_TAG CAAFC4959B6D2AF1D022D46C886D4945490E1375FA4E30C2EAD242D47763C948
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -63,7 +63,6 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     loadListData() {
         this.riSpecificCriteriaList = this.rispecificcriteriadomain.criteriaGridData ? this.rispecificcriteriadomain.criteriaGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.riSpecificCriteriaList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.riSpecificCriteriaList,
@@ -182,8 +181,6 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.riSpecificCriteriaListGridContainer, self.riSpecificCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riSpecificCriteriaListGridContainer, self.riSpecificCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
     }

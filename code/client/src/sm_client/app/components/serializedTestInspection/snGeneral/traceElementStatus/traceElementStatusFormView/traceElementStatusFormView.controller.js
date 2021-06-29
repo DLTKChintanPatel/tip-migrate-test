@@ -1,4 +1,4 @@
-// LINT_TAG C55E3BE4DC4E40FC0845F112018656486E87D5A81CB67B500FCE553E0CDC17E9
+// LINT_TAG B54859A7938C026FA67F85A8DB6C0E7125BE3AB50E001081E56243E696C88161
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -196,8 +196,6 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.historyListGridContainer, this.historyListGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.historyList );
         };
         return gridConfig;
     }

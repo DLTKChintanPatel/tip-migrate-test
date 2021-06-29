@@ -1,4 +1,4 @@
-// LINT_TAG 7E3B487A01F47D7B5ADC3808E1185037124D190B6B8E1E55EBFD69C57FF5E50E
+// LINT_TAG 9F57E6A4E5A3713AF41A44B0526E57E4147CD216C0F752D7C33B13C67482EBD7
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -219,6 +219,17 @@ class TmSkillLevelController extends ComponentController {
         }
     }
 
+    validateGridData() {
+        let valid = true;
+        if (!this.domain.applicableProcList.every(item => item.appProcedure && item.appProcedure != undefined && item.appProcedure != "")
+            || !this.domain.preqSkillsReqList.every(item => item.prereqSkill && item.prereqSkill != undefined && item.prereqSkill != "")
+            || !this.domain.courseTempList.every(item => item.courseId && item.courseId != undefined && item.courseId != "") ) {
+            valid = false;
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_NON_NULL_VALUES_IN_GRID, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return valid;
+    }
+
     handleValidationErrors(message) {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -348,6 +359,10 @@ class TmSkillLevelController extends ComponentController {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_CLASSIFICATION;
         }
 
+        if (!this.validateGridData()) {
+            isValid = false;
+        }
+
         if (this.warningMessage) {
             isValid = false;
             angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
@@ -414,8 +429,6 @@ class TmSkillLevelController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring( this, this.skillLevelHistoryListGridContainer, this.skillLevelHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.skillLevelHistoryListGridContainer, this.skillLevelHistoryListGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.domain.skillLevelHistoryList );
         };
         return gridConfig;
     }

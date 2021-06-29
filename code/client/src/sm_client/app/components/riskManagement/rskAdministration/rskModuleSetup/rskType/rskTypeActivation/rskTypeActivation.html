@@ -68,7 +68,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.activateParallelEmails"  ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')" ></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.activateParallelEmails"  ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')"></div>
                      </div>
                 </div>
             </fieldset>
@@ -190,13 +190,13 @@
                                 <label ng-attr-title="{{vm.vari[0].ACCEPTABLE}}">{{vm.vari[0].ACCEPTABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityMedThres">
+                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvaluationAcceptable">
                             </div>
                             <div class="col-sm-3">
                                 <label ng-attr-title="{{vm.vari[0].RARE}}">{{vm.vari[0].RARE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
+                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvaluationRare">
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -204,13 +204,13 @@
                                 <label ng-attr-title="{{vm.vari[0].TOLERABLE}}">{{vm.vari[0].TOLERABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityHighThres">
+                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvaluationTolerable">
                             </div>
                             <div class="col-sm-3">
                                 <label ng-attr-title="{{vm.vari[0].IMPROBABLE}}">{{vm.vari[0].IMPROBABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
+                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvaluationImprobable">
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -218,13 +218,13 @@
                                 <label ng-attr-title="{{vm.vari[0].UNDESIRABLE}}">{{vm.vari[0].UNDESIRABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
+                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvaluationUndesirable">
                             </div>
                             <div class="col-sm-3">
                                 <label ng-attr-title="{{vm.vari[0].POSSIBLE}}">{{vm.vari[0].POSSIBLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
+                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvaluationPossible">
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -232,13 +232,13 @@
                                 <label ng-attr-title="{{vm.vari[0].INTOLERABLE}}">{{vm.vari[0].INTOLERABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
+                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvaluationIntolerable">
                             </div>
                             <div class="col-sm-3">
                                 <label ng-attr-title="{{vm.vari[0].PROBABLE}}">{{vm.vari[0].PROBABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
+                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvaluationProbable">
                             </div>
                         </div>
                     </fieldset>

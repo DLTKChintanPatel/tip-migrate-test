@@ -1,4 +1,4 @@
-// LINT_TAG 9A847DC84458E0E9C38FDD314C93913C6416DE1D5671279D12B85DCC18F5D009
+// LINT_TAG 3A94FAB4C7F4EF4A7EAD8A54F9C11B7FF549029094ED5C96209A7597E0FD15C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -74,7 +74,6 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         if (!this.domain.serialNumAssignmentsGridData) {
             this.domain.serialNumAssignmentsGridData = [];
         }
-        this.pivotGridConfig = updatePivotGridConfig( this.domain.serialNumAssignmentsGridData );
         let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self.domain.serialNumAssignmentsGridData.slice(),
@@ -185,8 +184,6 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.serialNumAssignmentsListGridContainer, self.serialNumAssignmentsListGenericName,
                 self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.serialNumAssignmentsGridData );
         };
         return gridConfig;
     }
@@ -195,7 +192,7 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         let dataGrid = getGridInstance( this.serialNumAssignmentsListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(() => {
             this.timeout(()=> {
-                this.scrollToSelectedListRow(dataGrid, this.domain.currentSerialNumAssignmentsRecordIndex);
+                this.scrollToSelectedListRow( dataGrid, this.domain.currentSerialNumAssignmentsRecordIndex );
             }, 100);
         });
     }

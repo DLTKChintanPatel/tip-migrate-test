@@ -1,10 +1,10 @@
-// LINT_TAG 59DDA7182127D21DCFB67186CFBC747CCE63B252B56EF53F86DA97B0CADD3DB
+// LINT_TAG 61BC34B31013EDBCBC333992E71EAD928EC5E08C91F5F143E3A46787EC827F9B
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     constructor ( amSpecificCriteriaDetailService, dataService, amspecificcriteriadomain, amSpecificCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
@@ -399,8 +399,6 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         gridConfig.stateStoring = initGridStateStoring(self, self.amSpecificCriteriaHistoryListGridContainer, self.amSpecificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.amSpecificCriteriaHistoryListGridContainer, self.amSpecificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
     }

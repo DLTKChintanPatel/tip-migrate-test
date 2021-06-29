@@ -1,9 +1,9 @@
-// LINT_TAG BEC8BC3B493B1131EF79F9FC230A566ADAAB4D24186E48D8264E4C9A04711AAD
+// LINT_TAG 510EA1B4A83F4C0D36971B0D054E83E224C75997FB453F43C68BDFD667234401
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 
@@ -24,18 +24,20 @@ class SupplierRecoveryController extends SupplierManagementController {
         this.sqmData = [];
         this.lineRemarks = "";
         this.availableDocTypes = [];
-        this.gridContainer = this.enums.SUPPLIER_RECOVERY_GRID_CONTAINER;
-        this.supplierRecoveryListGenericName = this.enums.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
+        this.gridListContainer = this.enums.SUPPLIER_RECOVERY_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.initializeGridData();
+        this.activate();
 
         if (this.vari) {
-            this.gridConfig = this.listGridConfig(this.vari);
+            this.gridListConfig = this.getListGridConfigs(this);
         } else {
             let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.gridConfig = self.listGridConfig(self.vari);
+                self.gridListConfig = self.getListGridConfigs(self);
             });
         }
         this.gridcanedit = false;
@@ -102,36 +104,138 @@ class SupplierRecoveryController extends SupplierManagementController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         super.setupAttachBars(this.specificRemarksAttachSettings);
     }
 
-    listGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+    activate() {
+        this.firstLoad = true;
+        this.createMapSource();
+    }
+
+    initializeGridData() {
+        this.originalGridData = [];
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.originalGridData.slice(),
+            "paginate": false
+        });
+        this.mapSourceGridData = this.mapSource.store()._array.slice();
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows(this.currentSelectedRecord, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.currentRecordIndex);
+        });
+    }
+
+    getListGridConfigs (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig['columns'] = this.supplierRecoveryService.getGridColumns(this.vari[0], this.$scope, this.$compile);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e);
-            this.gridInstance = e.component;
-            e.component.selectRowsByIndexes(0);
+        gridConfig.editing = {
+            "mode": 'row'
         };
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-            if (e.selectedRowsData.length) {
-                this.currentIndex = this.sqmData.indexOf(e.selectedRowsData[0]);
+        gridConfig.paging = {
+            "pageSize": 8
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            if (self.originalGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.currentSelectedRecord == null) {
+                        self.currentSelectedRecord = self.mapSourceGridData[0];
+                    }
+                    self.currentRecordIndex = self.mapSourceGridData.indexOf(self.currentSelectedRecord);
+                    if (self.currentRecordIndex >= 0) {
+                        self.updateGridRow();
+                    }
+                }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.mapSourceGridData = self.mapSource.store()._array.slice();
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.mapSourceGridData = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
+                }
+            }
+            self.gridSettings = e.component.state();
+            e.component.endUpdate();
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                self.currentSelectedRecord = e.selectedRowsData[0];
+                self.currentRecordIndex = self.mapSourceGridData.indexOf(e.selectedRowsData[0]);
                 this.getItemSpecificRemarks(e.selectedRowsData[0].itemMtsn);
                 this.specificRemarksAttachSettings.attachmentGrp = e.selectedRowsData[0].itemAttachmentGrp;
+            } else {
+                self.clearGridSelection();
             }
         };
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierRecoveryListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierRecoveryListGenericName, this.gridConfigList, this.vari[0]);
-
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                self.currentSelectedRecord = e.data;
+                self.currentRecordIndex = self.mapSourceGridData.indexOf(e.data);
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
+    }
+
+    clearGridSelection() {
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.currentRecordIndex = this.mapSourceGridData.indexOf(this.currentSelectedRecord);
+        if (this.currentRecordIndex == -1) {
+            if (this.mapSourceGridData.length > 0) {
+                this.currentRecordIndex = 0;
+                this.currentSelectedRecord = this.mapSourceGridData[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
     }
 
     getItemSpecificRemarks(mtsn) {
@@ -164,13 +268,18 @@ class SupplierRecoveryController extends SupplierManagementController {
             params.docTypeList = [ this.docTypes ];
         }
 
-        this.sqmData = this.supplierRecoveryService.getSQMData(params)
+        this.supplierRecoveryService.getSQMData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { "data": data.message });
                 }
                 this.sqmData = data.supplierRecovery;
+                this.originalGridData = data.supplierRecovery;
+                this.currentRecordIndex = -1;
+                this.currentSelectedRecord = null;
+                this.gridSettings = {};
+                this.activate();
             });
     }
 
@@ -207,13 +316,18 @@ class SupplierRecoveryController extends SupplierManagementController {
     }
 
     loadData(params) {
-        this.sqmData = this.supplierRecoveryService.getSQMData(params)
+        this.supplierRecoveryService.getSQMData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { "data": data.message });
                 }
                 this.sqmData = data.supplierRecovery;
+                this.originalGridData = data.supplierRecovery;
+                this.currentRecordIndex = -1;
+                this.currentSelectedRecord = null;
+                this.gridSettings = {};
+                this.activate();
             });
     }
 
@@ -239,40 +353,41 @@ class SupplierRecoveryController extends SupplierManagementController {
         };
     }
 
-    clickPrevious() {
-        $log.info('clickPrevious');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(--this.currentIndex);
+    prevRecord() {
+        this.currentRecordIndex--;
+        this.setRecord(this.mapSourceGridData[this.currentRecordIndex]);
     }
 
-    clickNext() {
-        $log.info('clickNext');
-        if (this.currentIndex < 0 || this.currentIndex >= (this.sqmData.length - 1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(++this.currentIndex);
+    nextRecord() {
+        this.currentRecordIndex++;
+        this.setRecord(this.mapSourceGridData[this.currentRecordIndex]);
     }
 
-    clickFirst() {
-        $log.info('clickFirst');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(0);
+    firstRecord() {
+        this.currentRecordIndex = 0;
+        this.setRecord(this.mapSourceGridData[this.currentRecordIndex]);
     }
 
-    clickLast() {
-        $log.info('clickLast');
-        if (this.currentIndex < 0 || this.currentIndex == (this.sqmData.length - 1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(this.sqmData.length - 1);
+    lastRecord() {
+        this.currentRecordIndex = this.mapSourceGridData.length - 1;
+        this.setRecord(this.mapSourceGridData[this.currentRecordIndex]);
+    }
+
+    setRecord(record) {
+        this.currentSelectedRecord = record;
+        this.updateGridRow();
+    }
+
+    allowPrev () {
+        return this.mapSourceGridData && this.currentRecordIndex > 0;
+    }
+
+    allowNext () {
+        return this.mapSourceGridData && this.currentRecordIndex < this.mapSourceGridData.length - 1;
     }
 
     drilldownEnteredBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.gridListContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -282,7 +397,7 @@ class SupplierRecoveryController extends SupplierManagementController {
     }
 
     drilldownProcessedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.gridListContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {

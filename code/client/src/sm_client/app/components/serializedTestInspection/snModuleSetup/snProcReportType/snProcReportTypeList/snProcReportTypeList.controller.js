@@ -1,4 +1,4 @@
-// LINT_TAG E414D53CF1A52F32785F5D110650407D51222EA94D1F5A12B62B064D16414B46
+// LINT_TAG 6FD8A2287EFCE6EE87187D502BFE91D7EE3CD60345095A3E8DC4874E534E6F93
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -98,7 +98,6 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
     }
 
     resetGridSettings() {
-        this.pivotGridConfig = updatePivotGridConfig( this.domain.snProcReportTypeGridData );
         let self = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self.domain.snProcReportTypeGridData.slice(),
@@ -210,8 +209,6 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.snProcReportTypeListGridContainer, self.snProcReportTypeListGenericName,
                 self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.snProcReportTypeGridData );
         };
         return gridConfig;
     }
@@ -220,7 +217,7 @@ class SnProcReportTypeListController extends SnProcReportTypeController {
         let dataGrid = getGridInstance( this.snProcReportTypeListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false ).then(()=>{
             this.timeout(()=> {
-                this.scrollToSelectedListRow(dataGrid, this.domain.currentSnProcReportTypeRecordIndex);
+                this.scrollToSelectedListRow( dataGrid, this.domain.currentSnProcReportTypeRecordIndex );
             }, 100);
         });
         // this.updateHeaderInfo(this.domain.selectedListRow);

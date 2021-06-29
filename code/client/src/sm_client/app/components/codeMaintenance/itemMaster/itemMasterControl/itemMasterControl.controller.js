@@ -1,4 +1,4 @@
-// LINT_TAG CB650B5B32F5EC261355499969C7339D6CBCDB6C8DD898777EE01520A62D09B6
+// LINT_TAG DB33F3241F4490C5F2E63B052A6BC1647401CD8763D1E9A7A8ADEA3EA539287D
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -219,8 +219,6 @@ class ItemMasterControl extends ItemMasterController {
         gridConfig.stateStoring = initGridStateStoring( self, self.itemMasterControlListGridContainer, self.itemMasterControlListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.itemMasterControlListGridContainer, self.itemMasterControlListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.itemMasterControlList );
         };
         return gridConfig;
     }
@@ -362,8 +360,6 @@ class ItemMasterControl extends ItemMasterController {
         gridConfig.stateStoring = initGridStateStoring( self, self.itemMasterControlAuditListGridContainer, self.itemMasterControlAuditListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.itemMasterControlAuditListGridContainer, self.itemMasterControlAuditListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.itemMasterControlAuditList );
         };
         return gridConfig;
     }

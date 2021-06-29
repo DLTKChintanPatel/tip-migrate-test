@@ -1,4 +1,4 @@
-// LINT_TAG 3D999827D4775091C0ACBF7DDED7100189D238B9733E0FB3E448398E1CB5B4ED
+// LINT_TAG 22AF48EE05406E0BF649AFDE02C0DEEA677A42EFC78CE592BF55704A7BEA91B5
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -127,6 +127,13 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         this.setupAttachBars(self.visibleAttachmentSettings);
         this.setupAttachBars(self.commentsHistAttachSettings);
         this.setupAttachBars(self.overrideAttachSettings);
+        this.domain.allAttachmentBarSettings = [
+            this.commentsAttachSettings,
+            // this.snSpecInstAttachSettings,
+            // this.visibleAttachmentSettings,
+            // this.commentsHistAttachSettings,
+            // this.overrideAttachSettings
+        ];
 
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
@@ -372,8 +379,6 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.historyListGridContainer, this.historyListGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.historyList );
         };
         return gridConfig;
     }
@@ -751,17 +756,16 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     element.spcDataEntryCanEdit = this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
                 }
 
-
                 if (element.elementType === 'timeLapseEvent') {
                     if (this.isFromSfe && this.sfeDomain.currentOperationInfo) {
                         var dataFetchParams = {
-                            "businessUnit": this.userData.businessUnit,
-                            "gOperationPk": this.sfeDomain.currentOperationInfo.operation.goperationPk,
-                            "gUiElementPk": element.guiElementsPk,
+                            "businessUnit":   this.userData.businessUnit,
+                            "gOperationPk":   this.sfeDomain.currentOperationInfo.operation.goperationPk,
+                            "gUiElementPk":   element.guiElementsPk,
                             "opCodeRevision": this.sfeDomain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                            "workOrder":    this.sfeDomain.selectedWorkOrderData.workOrder,
-                            "snsn":         this.elementIdSn,
-                            "screenName":   "specificInstructions"
+                            "workOrder":      this.sfeDomain.selectedWorkOrderData.workOrder,
+                            "snsn":           this.elementIdSn,
+                            "screenName":     "specificInstructions"
                         };
                         this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
                             // if (data.message) {
@@ -938,7 +942,6 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         }
     }
 
-    
     extraElementArguments() {
         let string = `
         <div class="margin-btn-rows" style="margin:5px;" ng-if="element.elementType === 'timeLapseEvent'">

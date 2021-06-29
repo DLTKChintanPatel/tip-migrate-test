@@ -79,6 +79,7 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
             this.segmentRecord.appliesToCa = this.segmentRecord.appliesToCa == "T";
             this.segmentRecord.appliesToApq = this.segmentRecord.appliesToApq == "T";
             this.segmentRecord.appliesToFme = this.segmentRecord.appliesToFme == "T";
+            this.segmentRecord.appliesToRsk = this.segmentRecord.appliesToRsk == "T";
         } else {
             this.segmentRecord = null;
         }
@@ -94,6 +95,7 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
         this.segmentRecord.appliesToCa = false;
         this.segmentRecord.appliesToApq = false;
         this.segmentRecord.appliesToFme = false;
+        this.segmentRecord.appliesToRsk = false;
         this.setAppliesToCheckBox();
         this.domain.isNew = true;
         this.domain.saveDataDisable = false;
@@ -136,6 +138,9 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
                 break;
             case "FME":
                 this.segmentRecord.appliesToFme  = true;
+                break;
+            case "RSK":
+                this.segmentRecord.appliesToRsk  = true;
                 break;
         }
     }

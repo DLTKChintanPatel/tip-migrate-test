@@ -1,4 +1,4 @@
-// LINT_TAG 86E194573DB3597F3020695F0E8087C939A4D91D1DA944841EDADDAF353DC6ED
+// LINT_TAG 97E865EC2372E41822B6C0C09E58FB4B462BCA53FC59C27FE30F49737EC2599F
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,9 @@ const AP = new WeakMap();
 class TraceableBOMDomain {
     constructor () {
         this.clear();
+        this.upperAttachmentBarSettings = [];
+        this.lowerAttachmentBarSettings = [];
+        this.ulCommentsAttachSettings = {};
     }
 
     clear () {
@@ -28,6 +31,7 @@ class TraceableBOMDomain {
         this.itemConfigRequired = null;
         this.modKeyMemo = '';
         this.lowerLevelGridSettings = {};
+        this.lowerRelSaveDeleteEnabled = true;
     }
 
     clearFlags() {
@@ -37,6 +41,7 @@ class TraceableBOMDomain {
         this.memoTextEdited = false;
         this.itemConfigRequired = null;
         this.modKeyData = false;
+        this.lowerRelSaveDeleteEnabled = true;
     }
 
     dumpToLog () {

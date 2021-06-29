@@ -1,4 +1,4 @@
-// LINT_TAG 97441EE4B9116E0B211988D9CC9782205B64972D0E58F14BF68DC57763654AF
+// LINT_TAG AD8436974CD0BD925C715803EE8505ECB0D854DE9B136B3A9326FEAFBAE594A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,6 +8,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoub
     initGridStateStoring } from '../grid/grid.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
@@ -29,6 +30,7 @@ class SupplierCategoryController extends ComponentController {
         this.domain = suppliercategorydomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiConfigTabActive = false;
+        this.domain.allAttachmentBarSettings = [];
         /*Based on menu item access set following flag*/
         if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
@@ -297,6 +299,7 @@ class SupplierCategoryController extends ComponentController {
     setAttachmentBars() {
         this.setupAttachBars(this.historyAttachSettings);
         this.setupAttachBars(this.commentAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentAttachSettings ];
     }
 
     ncGetGridConfig(scope) {
@@ -393,10 +396,13 @@ class SupplierCategoryController extends ComponentController {
                     this.domain.currentRecordIndex = this.domain.categoryListGridData.indexOf(e.data);
                     this.domain.currentSelectedCategoryRecord = e.data;
                     if (gridDoubleClick(e)) {
-                        this.getSrCategoryData(e.data);
                         this.$timeout(()=> {
                             angular.element('#genTab').trigger('click');
-                        }, 30);
+                        }, 300);
+                    } else {
+                        this.$timeout(()=> {
+                            this.getSrCategoryData(e.data);
+                        }, 300);
                     }
                 }
             }
@@ -833,6 +839,7 @@ class SupplierCategoryController extends ComponentController {
     saveCommentAttachments(attachmentGrp) {
         this.commentAttachSettings.attachmentGrp = attachmentGrp;
         this.isAttachmentUpdating = true;
+        this.domain.dataModified();
     }
 
     getHistoryComments(histInfo) {
@@ -1032,7 +1039,9 @@ class SupplierCategoryController extends ComponentController {
     }
 
     saveData() {
-        this.validateAndSaveSrCategory();
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.validateAndSaveSrCategory();
+        });
     }
 
     deleteRecord() {
@@ -1047,14 +1056,16 @@ class SupplierCategoryController extends ComponentController {
     }
 
     cancelData() {
-        this.setUpdatingFlagsToFalse();
-        this.domain.resetDataModifiedFlages();
-        this.domain.isCategoryCreating = false;
-        this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
-        this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
-        this.domain.clearOriginalSrCategorySpecificData();
-        this.updateCategoryInfo();
-        this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.setUpdatingFlagsToFalse();
+            this.domain.resetDataModifiedFlages();
+            this.domain.isCategoryCreating = false;
+            this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
+            this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
+            this.domain.clearOriginalSrCategorySpecificData();
+            this.updateCategoryInfo();
+            this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
+        });
     }
 
     validateAndSaveSrCategory() {
