@@ -1,4 +1,4 @@
-// LINT_TAG 6A410BEC84CB923D8EA9A6714C7360F1BDDBD315914DA98BD7F1EDB393D0E477
+// LINT_TAG 2662A942DBC9A59E6514980163FA5E3CCDEF05C71B7FB3BDD2BE7AD036127130
 
 'use strict';
 import $log from 'hlog';
@@ -102,35 +102,35 @@ class ncReportsAgingController extends ncReportsController {
         downloadFileFromServer('PUT', 'nc/aging', this.prepParamsForReport());
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'nc/aging';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'nc/aging';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
+    //     document.body.appendChild( form );
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForReport () {
         let status = [];

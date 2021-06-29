@@ -1,4 +1,4 @@
-// LINT_TAG D10A2DF2C8BE9BD8B16E5407859A33B9F4894DEE7AFA7B6ADEAE99B8AAA8DCC2
+// LINT_TAG 9539D426256E7A208706E74DF337F2E0C9B6FF3B1F843AB40EF56089B78E564A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -451,8 +451,12 @@ class SupplierMasterAuditTrailController {
             this.clearMemoAndAttachment();
             let dataGrid = getGridInstance(this.lowerListGridContainer);
             if (dataGrid) {
+                dataGrid.beginUpdate();
                 dataGrid.option('columns', this.currentActiveTab.columns);
-                dataGrid.refresh();
+                dataGrid.endUpdate();
+                this.timeout(() => {
+                    dataGrid.refresh();
+                }, 100);
             }
             if (this.currentSelectedUpperRow && this.currentSelectedUpperRow.supplierRevision) {
                 this.loadDataForLowerGrid(this.currentActiveTab.name)
