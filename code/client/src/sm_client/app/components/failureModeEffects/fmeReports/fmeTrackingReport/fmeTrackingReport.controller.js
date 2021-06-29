@@ -1,4 +1,4 @@
-// LINT_TAG D307E2D763C75C21E47E09AFD452ADE3065E380D0FD94EC1F703175101E14FEB
+// LINT_TAG 1EECE920D0614610E2B5B084C75D060F00E99DC388EEE02A4775C77147E593D3
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { openModelNumberFindForm } from '../../../common/modelNumberFindForm/modelNumberFindForm.controller';
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class FmeTrackingReportController extends FmeReportsController {
     constructor(dataService, $state, $q, $scope, fmeReportsDomain, fmeReportsService, fmeTrackingReportService, messageDialogBoxService) {
@@ -134,20 +135,7 @@ class FmeTrackingReportController extends FmeReportsController {
     }
 
     downloadReport() {
-        var params = this.prepareParamsForReport();
-        if (params) {
-            this.dataService.printFmeTrackingReport(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            });
-        }
+        downloadFileFromServer('PUT', 'fme/getFmeTrackingReport', this.prepareParamsForReport());
     }
 
     prepareParamsForReport() {

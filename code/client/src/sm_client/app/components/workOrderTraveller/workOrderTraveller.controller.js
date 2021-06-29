@@ -1,4 +1,4 @@
-// LINT_TAG CA4A55E4C05BBE6B148535970534C393C70DA7ED11B889DBE8DD8579FBA8F69A
+// LINT_TAG D1D233CD4895A10E2103FFDEB7D9155F6534E677828190BE35D9E2A9A4001CBE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,6 +7,7 @@ import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFind
 import { openProjectFindForm } from '../common/projectFindForm/projectFindForm.controller';
 import { openWorkCenterFindForm } from '../common/workCenterFind/workCenterFind.controller';
 import { openRouteCodeFindForm } from '../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class workOrderTravellerController extends ComponentController {
     constructor(dataService, $state, $q, $scope, $location, $timeout, $stateParams, messageDialogBoxService) {
@@ -21,7 +22,7 @@ class workOrderTravellerController extends ComponentController {
         this.record.printOneReportForEachSerial = false;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        
+
         this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
         this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
         this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
@@ -136,19 +137,8 @@ class workOrderTravellerController extends ComponentController {
     }
 
     downloadReport () {
-        var params = this.prepParamsForReport();
-        this.dataService.downloadTravellerReport(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            angular.element('#processReport').modal('hide');
-        });
+        angular.element('#processReport').modal('hide');
+        downloadFileFromServer('PUT', 'workOrderTravelerReport', this.prepParamsForReport());
     }
 
     prepParamsForReport () {
@@ -180,7 +170,6 @@ class workOrderTravellerController extends ComponentController {
         window.localStorage.setItem('includeInstructions', this.includeInstructions);
         window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges);
     }
-    
 }
 
 export default workOrderTravellerController;

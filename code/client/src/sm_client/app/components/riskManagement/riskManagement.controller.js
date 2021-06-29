@@ -1,4 +1,4 @@
-// LINT_TAG 2B76B1F12F811137676A1F275B55008235774DF59F1BB6E9DB4BDAED31D9B4F4
+// LINT_TAG 6599E2228E4B7DFEEDD747A8DC9AB5F7549AF901A6D65069A12CFBA0D9AD73F1
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -10,6 +10,7 @@ import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 import { openRskSubscriptionPrompt } from './rskSubscription/rskSubscription.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 //import { openRskStatusPresentationModal } from "./rskTaskPlan/rskStatusPresentationModal/rskStatusPresentationModal.controller";
 
 class RiskManagementController extends ComponentController {
@@ -406,19 +407,8 @@ class RiskManagementController extends ComponentController {
     }
 
     downloadReport (reportType) {
-        var params = this.prepParamsForReport();
-        this.riskManagementService.downloadProcessReport(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            angular.element('#processReport').modal('hide');
-        });
+        angular.element('#processReport').modal('hide');
+        downloadFileFromServer('PUT', 'rsk/rskProcessReport', this.prepParamsForReport()); // This does not currently work, and may need to be changed.
     }
 
     prepParamsForReport() {

@@ -1,4 +1,4 @@
-// LINT_TAG 128B204CABCC68C461E82BDDE138C9138B171F18E4D6FB717D249E1211D6BB8E
+// LINT_TAG 14FED3174F5A8226FF819D3E9CE87776830C96A981A1E5228000B4F374A69373
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { openModelNumberFindForm } from '../../../common/modelNumberFindForm/modelNumberFindForm.controller';
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class ApqTrackingReportController extends ApqReportsController {
     constructor(dataService, $state, $q, $scope, apqReportsDomain, apqReportsService, apqTrackingReportService, messageDialogBoxService) {
@@ -126,20 +127,7 @@ class ApqTrackingReportController extends ApqReportsController {
     }
 
     downloadReport() {
-        var params = this.prepareParamsForReport();
-        if (params) {
-            this.dataService.printApqTrackingReport(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            });
-        }
+        downloadFileFromServer('PUT', 'apq/getApqTrackingReport', this.prepareParamsForReport());
     }
 
     prepareParamsForReport() {
