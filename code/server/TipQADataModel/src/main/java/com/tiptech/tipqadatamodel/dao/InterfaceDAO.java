@@ -1,4 +1,4 @@
-// LINT_TAG 30435ED98554B4A7B87C53511C7104058218C11B37F05FAFF3D5FCF7F5B7C76D
+// LINT_TAG 65EB546411F91C9C1EA296E1028B8BFB5AD3D0DEB79633B6AB368481CEB4275
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,7 +110,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_NAME, ");
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
-        sql.append("P.DATE_REVISED ");
+        sql.append("P.DATE_REVISED, ");
+        sql.append("P.ERP_PROPERTIES ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.PROFILE_NAME = :profileName");
@@ -136,7 +137,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_NAME, ");
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
-        sql.append("P.DATE_REVISED ");
+        sql.append("P.DATE_REVISED, ");
+        sql.append("P.ERP_PROPERTIES ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -175,7 +177,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_NAME, ");
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
-        sql.append("P.DATE_REVISED ");
+        sql.append("P.DATE_REVISED, ");
+        sql.append("P.ERP_PROPERTIES ");
         sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
         sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
         sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -216,7 +219,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_NAME, ");
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
-        sql.append("P.DATE_REVISED ");
+        sql.append("P.DATE_REVISED, ");
+        sql.append("P.ERP_PROPERTIES ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -276,7 +280,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_NAME, ");
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
-        sql.append("P.DATE_REVISED ");
+        sql.append("P.DATE_REVISED, ");
+        sql.append("P.ERP_PROPERTIES ");
         sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
         sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
         sql.append("  and P.MRP_TYPE = :mrpType");
@@ -313,7 +318,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_NAME, ");
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
-        sql.append("P.DATE_REVISED ");
+        sql.append("P.DATE_REVISED, ");
+        sql.append("P.ERP_PROPERTIES ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
 		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
 		sql.append("  and P.MRP_TYPE IN (:mrpTypes)");
@@ -346,13 +352,14 @@ public class InterfaceDAO {
         return response;
     }
 
-    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request, String revisedBy) throws SQLException {
+    public Boolean saveInterfaceProfile(InterfaceProfileRequestDTO request, String revisedBy) throws Exception {
         
         Boolean response = false;
         GInterfaceProfile interfaceProfile = new GInterfaceProfile();
         BeanUtils.copyProperties(request, interfaceProfile);
         interfaceProfile.setRevisedBy(revisedBy);
         interfaceProfile.setDateRevised(dateUtils.getCurrentDBDate());
+        interfaceProfile.setErpProperties(StringHelper.stringToClob(request.getErpPropertiesString()));
         
         GInterfaceProfileBu interfaceProfileBu = new GInterfaceProfileBu();
         interfaceProfileBu.setProfileName(interfaceProfile.getProfileName());

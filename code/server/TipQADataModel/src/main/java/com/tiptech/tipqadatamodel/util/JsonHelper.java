@@ -1,4 +1,4 @@
-// LINT_TAG F2D5B99F08FC25E3FFDEBFEA1E016D247869890B016A836B3B6206FEAE2BE2A1
+// LINT_TAG C062D88C1D563E70383452C50B6E55B08CDBEA3503EEDC689E9D67BB6168B9BD
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -24,5 +24,10 @@ public class JsonHelper {
             value2.fields().forEachRemaining(kv -> objectNode.set(kv.getKey(), kv.getValue()));
         }
         return objectNode;
+    }
+
+    public static JsonNode stringToJSON (String stringValue) throws Exception{
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.readTree(stringValue);
     }
 }

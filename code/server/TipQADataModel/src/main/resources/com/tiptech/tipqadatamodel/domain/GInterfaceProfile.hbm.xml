@@ -53,6 +53,11 @@
                 <comment>Date/Time the record has been modified by a user or system.</comment>
             </column>
         </property>
+        <property name="erpProperties" type="clob">
+            <column name="ERP_PROPERTIES">
+                <comment> Addition properties needed for ERP connection </comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
