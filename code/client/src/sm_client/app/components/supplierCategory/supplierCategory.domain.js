@@ -1,4 +1,4 @@
-// LINT_TAG 1B5815EDA3B4BC3FF06AEDB7EB99B7DAAE75FF6D1EE3D5D2E03B99AD3D78B7FC
+// LINT_TAG 149B0044022C11AAFEF147687E915FFDDAC8A7306E42A88189D59E8D5CE0E3E9
 
 import $log from 'hlog';
 
@@ -10,7 +10,7 @@ class SupplierCategoryDomain {
         this.srCategorySpecificData = null;
         this.originalSrCategorySpecificData = {};
         this.isSrSetupReadOnly = false;
-        this.resetDataModifiedFlages();
+        this.resetDataModifiedFlags();
         this.categoryListGridData = [];
         this.currentSelectedCategoryRecord = null;
         this.isCategoryCreating = false;
@@ -24,11 +24,12 @@ class SupplierCategoryDomain {
         this.dataEdited = true;
     }
 
-    resetDataModifiedFlages() {
+    resetDataModifiedFlags() {
         this.saveDataDisable = true;
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.dataEdited = false;
+        this.shouldUpdateCategoryList = false;
     }
 
     setOriginalSrCategorySpecificData(record) {
