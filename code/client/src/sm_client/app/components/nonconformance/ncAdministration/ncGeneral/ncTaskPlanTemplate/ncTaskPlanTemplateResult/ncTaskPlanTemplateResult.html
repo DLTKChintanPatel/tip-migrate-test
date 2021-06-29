@@ -28,14 +28,14 @@
             <label>{{vm.vari[0].DESCRIPTION}}</label>
         </div>
         <div class="col-sm-9 col-md-6 col-lg-6">
-            <input ng-change="vm.updateTemplateDesc()" type="text" maxlength="80" class="form-control" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.dataObject.templateDesc"
+            <input ng-change="vm.updateTemplateDesc()" type="text" maxlength="80" class="form-control" ng-disabled="vm.domain.screenIsViewOnly || !vm.dataObject" ng-model="vm.dataObject.templateDesc"
             name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '408abeada9e25e4f3f5f2a27bf54753370341223029a0385c42e9ea2f04df9cd:3')" >
         </div>
     </div>
     <hr/>
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.domain.taskCodeDataEdited == true || vm.domain.screenIsViewOnly || vm.disabledLowerDataField" ng-click="vm.openTaskCodeFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.domain.taskCodeDataEdited == true || vm.domain.screenIsViewOnly || vm.disabledLowerDataField || !vm.dataObject" ng-click="vm.openTaskCodeFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
