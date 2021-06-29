@@ -1,4 +1,4 @@
-// LINT_TAG A994328CE3EE7F3B14CDB3107578B62626760F251244D158CDE1459FA8742757
+// LINT_TAG 6B97E66125D0501EF9DCED9AA6AC7B9486E56FB6A473235CBCB57DE5AEB22AD8
 /**
  * Base controller class
  */
@@ -1529,7 +1529,9 @@ class ComponentController {
         if (this.auditTrailGridContainers) {
             this.auditTrailGridContainers.forEach(gridContainer => {
                 let gridInstance = getGridInstance(gridContainer);
-                gridInstance.hideColumnChooser();
+                if (gridInstance) {
+                    gridInstance.hideColumnChooser();
+                }
             });
         }
     }
