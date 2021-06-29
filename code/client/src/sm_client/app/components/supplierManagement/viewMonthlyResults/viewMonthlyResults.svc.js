@@ -1,4 +1,4 @@
-// LINT_TAG 23029EB44F6CD1E8B44E73D5388B5568B3805EAB937ACBAF5EF16E6788E9F2A2
+// LINT_TAG 2B5BB5C3DDAE6422F687A40A0E4861AADDCB8BAE5A45A65D1FF39AFAAF4AEEA7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -68,23 +68,23 @@ class ViewMonthlyResultsService {
 
     getMonthlyResultsData() {
         let params = angular.merge(this.getParamBase(), this.resultsFilters);
-        if (this.supplier.length > 0) {
+        if (lodash.get(this, "supplier", null)) {
             params.supplier = [ this.supplier ];
         }
 
-        if (this.supplierType && this.supplierType.vendorType.length > 0) {
+        if (lodash.get(this, "supplierType.vendorType", null)) {
             params.supplierType = this.supplierType.vendorType;
         }
 
-        if (this.supplierCategory && this.supplierCategory.srCategory.length > 0) {
+        if (lodash.get(this, "supplierCategory.srCategory", null)) {
             params.supplierCategory = this.supplierCategory.srCategory;
         }
 
-        if (this.parentSupplierId.length > 0) {
+        if (lodash.get(this, "parentSupplierId", null)) {
             params.parentSupplierId = this.parentSupplierId;
         }
 
-        if (this.surveyApprovalClass.length > 0) {
+        if (lodash.get(this, "surveyApprovalClass", null)) {
             params.surveyApprovalClass = this.surveyApprovalClass;
         }
 
