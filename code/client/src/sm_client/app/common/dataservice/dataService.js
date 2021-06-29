@@ -9847,6 +9847,17 @@ class DataService {
         return this.doPut('rsk/getRskTaskPlanList', params);
     }
 
+    getRskTypePotentialAreasOfImpactList(params) {
+        return this.doPut('rsk/getRskTypePotentialAreasOfImpactList', params);
+    }
+
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotentialAreasOfImpactRecord', params);
+    }
+
+    deleteRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotentialAreasOfImpactRecord', params);
+    }
 
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
