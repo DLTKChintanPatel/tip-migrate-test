@@ -16,8 +16,8 @@
                 the CA Module.</comment>
       </column>
     </property>
-    <property name="rskRptType" type="string">
-      <column length="20" name="RSK_RPT_TYPE" not-null="true">
+    <property name="reportSetupType" type="string">
+      <column length="20" name="REPORT_SETUP_TYPE" not-null="true">
         <comment>Report Setup Type: The user-defined name of the report style that would be presented via the pull down menu when selecting the print option in the CA or
                 NC Processing Menu.</comment>
       </column>
@@ -26,6 +26,16 @@
       <column length="3" name="BUSINESS_UNIT" not-null="true">
         <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
                 system.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY" not-null="true">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED" not-null="true">
+        <comment>Date/Time the record has been modified by a user or system.</comment>
       </column>
     </property>
   </class>
