@@ -48,10 +48,10 @@ Begin
 	
 	DELETE FROM Q_TYPE_FIELDS WHERE Q_FIELD_ID = 1246 AND Q_TYPE = 'GT_AT';
 	
-	select @cnt = count(1) from Q_TYPE_FIELDS where Q_TYPE = 'GT_AT' and Q_FIELD_ID = 1246;
+	select @cnt = count(1) from Q_TYPE_FIELDS where Q_TYPE = 'GT_AT' and Q_FIELD_ID = 1249;
 	if @cnt < 1
 	BEGIN
-	  INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, MODAL_NAME) VALUES('GT_AT', 1246, 32, 'poNumberFindForm');
+	  INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, MODAL_NAME) VALUES('GT_AT', 1249, 32, 'poNumberFindForm');
 	End;
 	
 	-- ----------------------------------------------------------------------

@@ -1,4 +1,4 @@
-// LINT_TAG 8CF412C52A28D76D195F21691ACB79C272B0C42689286D467430CC9B0F7A815D
+// LINT_TAG 5D5AA59E009C30DD85005508545FF1C3B1A1099FA30B429D991601093A282357
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -505,6 +505,11 @@ public class AccessControlService {
                     isValid = false;
                     errorMessage = "ENTER_VALID_DEFAULT_BUSINESS_UNIT";
                 }
+            }
+
+            if(isValid && !isNullorEmpty(acIdsDTO.getEmail()) && !ValidationService.isValidEmailAddress(acIdsDTO.getEmail())) {
+                isValid = false;
+                errorMessage = "PLEASE_ENTER_VALID_EMAIL_STRING:loginiddetails";
             }
 
             if(isValid && !isNull(request.getCurrentBusinessUnit())) {
