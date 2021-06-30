@@ -320,6 +320,7 @@
 			<textField>
 				<reportElement positionType="Float" x="80" y="32" width="474" height="12" uuid="4eeb96ea-606e-48c6-9b0a-927118a546fb">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Serif" size="9"/>
@@ -329,6 +330,7 @@
 			<textField>
 				<reportElement x="80" y="44" width="474" height="12" uuid="ea658781-014d-4be5-8152-4cc2c0463b87">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Serif" size="9"/>
@@ -338,6 +340,7 @@
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="80" y="57" width="474" height="12" uuid="4ce6ba4e-31e4-4851-aa27-4988447c104e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Serif"/>
@@ -347,6 +350,7 @@
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="80" y="68" width="474" height="12" uuid="ab4edbfe-5b72-42bd-a921-0d84c7d015a4">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Serif" size="9"/>

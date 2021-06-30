@@ -29,12 +29,12 @@
       </column>
     </property>
     <property name="revisedBy" type="string">
-      <column length="8" name="REVISED_BY" not-null="true">
+      <column length="8" name="REVISED_BY" >
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
     <property name="dateRevised" type="timestamp">
-      <column length="7" name="DATE_REVISED" not-null="true">
+      <column length="7" name="DATE_REVISED" >
         <comment>Date/Time the record has been modified by a user or system.</comment>
       </column>
     </property>
@@ -50,7 +50,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "RSK_TYPE_RPT_TYPE_REL001" ON "RSK_TYPE_RPT_TYPE_REL" ("RSK_TYPE", "RSK_RPT_TYPE", "BUSINESS_UNIT")
+      CREATE UNIQUE INDEX "RSK_TYPE_RPT_TYPE_REL001" ON "RSK_TYPE_RPT_TYPE_REL" ("RSK_TYPE", "REPORT_SETUP_TYPE", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>

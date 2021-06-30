@@ -25,7 +25,14 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
- 	set @ex = dbo.columnExists('RSK_TYPE_RPT_TYPE_REL', 'RSK_RPT_TYPE');
+
+	set @ex = dbo.indexExists('RSK_TYPE_RPT_TYPE_REL', 'RSK_TYPE_RPT_TYPE_REL001');
+    if @ex > 0
+    begin
+           DROP INDEX RSK_TYPE_RPT_TYPE_REL.RSK_TYPE_RPT_TYPE_REL001;
+    end;
+
+	set @ex = dbo.columnExists('RSK_TYPE_RPT_TYPE_REL', 'RSK_RPT_TYPE');
 	if @ex < 1
 	begin
 	    ALTER TABLE RSK_TYPE_RPT_TYPE_REL DROP COLUMN RSK_RPT_TYPE;
@@ -48,6 +55,14 @@ Begin
 	begin
 		ALTER TABLE RSK_TYPE_RPT_TYPE_REL ADD DATE_REVISED DATETIME NULL;
 	end;
+
+	set @ex = dbo.indexExists('RSK_TYPE_RPT_TYPE_REL', 'RSK_TYPE_RPT_TYPE_REL001');
+    if @ex < 1
+    begin
+           CREATE UNIQUE INDEX RSK_TYPE_RPT_TYPE_REL001 ON RSK_TYPE_RPT_TYPE_REL (RSK_TYPE,REPORT_SETUP_TYPE, BUSINESS_UNIT);
+    end;
+
+
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
