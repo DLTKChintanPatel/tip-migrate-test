@@ -1,4 +1,4 @@
-// LINT_TAG 3852CBC0E9C2A2E8E82CFB1220E9AFF698D2F3D13A5660B75C1FC60C64BFA6F
+// LINT_TAG 381AF840B923CEA772DC3179BA7D1B6F02D13622331D9CDAB106DD98C5F6C14F
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -227,14 +227,16 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         this.record.rStatus = 'A';
         this.record.revisedAt = "";
     }
-    saveData() {
+
+    saveData(reactiveWhenDuplicate = false) {
         if (this.validationCheck()) {
             return;
         }
         this.changeInventoryCheckboxFromBoolean();
         let params = {
             ...this.record,
-            "active": this.newRecord ? "A" : this.record.active,
+            "active":                this.newRecord ? "A" : this.record.active,
+            "reactiveWhenDuplicate": reactiveWhenDuplicate ? 'T' : 'F'
         };
         delete params.authoredAt;
         delete params.revisedAt;
@@ -243,8 +245,17 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                 let self = this;
                 if (response.message) {
                     let message = response.message;
-                    let warningMessage = this.vari[0].DUPLICATE_RECORD;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (message == 'REACTIVATE_CONFIRMATION_MESSAGE') {
+                        message = this.getVariMessage('REACTIVATE_CONFIRMATION_MESSAGE');
+                        message = message.replace('%1%', this.getVariMessage('INVENTORY_STATUS'));
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.saveData(true);
+                            }
+                        });
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else if (response.tcmInventoryStatus) {
                     this.domain.formMode = this.enums.FROM_MODE_BROWSE;
                     let inventoryStatusRecord = response.tcmInventoryStatus;

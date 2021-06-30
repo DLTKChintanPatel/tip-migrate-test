@@ -1,4 +1,4 @@
-// LINT_TAG 9F57E6A4E5A3713AF41A44B0526E57E4147CD216C0F752D7C33B13C67482EBD7
+// LINT_TAG 3925712BA75BD234E702A5063D488A841F1FF560B9E836FF2378F4ACBF4E923D
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -185,35 +185,39 @@ class TmSkillLevelController extends ComponentController {
                     // this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     // angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
                 } else {
-                    if ( params.isUpdating && !params.isReactivating) {
-                        this.domain.tmSkillLevelGridData = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
-                        this.domain.tmSkillLevelGridData[this.domain.tmSkillLevelGridData.indexOf(this.domain.selectedListRow)] = data.data.gInspSkillLevel;
+                    let index = this.domain.tmSkillLevelGridData.findIndex(row => row.skillLevel == this.domain.selectedListRow.skillLevel && row.revision == this.domain.selectedListRow.revision && row.businessUnit == this.domain.selectedListRow.businessUnit);
+                    if (params.isUpdating && !params.isReactivating) {
+                        if (index != -1) {
+                            this.domain.tmSkillLevelGridData[index] = data.data.gInspSkillLevel;
+                        }
                         this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex] = data.data.gInspSkillLevel;
                     } else if (params.isCreating) {
-                        this.domain.tmSkillLevelGridData = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
-                        this.domain.tmSkillLevelGridData[this.domain.tmSkillLevelGridData.indexOf(this.domain.selectedListRow)] = data.data.gInspSkillLevel;
-                        this.domain.currentGridResults.push( data.data.gInspSkillLevel );
+                        this.domain.tmSkillLevelGridData.push(data.data.gInspSkillLevel);
+                        this.domain.currentGridResults.push(data.data.gInspSkillLevel);
                         this.domain.currentTmSkillLevelRecordIndex = this.domain.currentGridResults.length - 1;
                     } else if (params.isDeleting || params.isReactivating) {
-                        if ( this.domain.tmSkillLevelGridData && this.domain.tmSkillLevelGridData.length > 0 ) {
-                            let rowIndex = this.domain.tmSkillLevelGridData.indexOf( this.domain.selectedListRow );
-                            if ( rowIndex > -1 ) {
-                                this.domain.tmSkillLevelGridData.splice( rowIndex, 1 );
+                        if (index != -1) {
+                            this.domain.tmSkillLevelGridData.splice(index, 1);
+                        }
+                        if (this.domain.currentGridResults.length > 0) {
+                            this.domain.currentGridResults.splice(this.domain.currentTmSkillLevelRecordIndex, 1);
+                            if (this.domain.currentTmSkillLevelRecordIndex > 0) {
+                                this.domain.currentTmSkillLevelRecordIndex--;
                             }
                         }
-                        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                            let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                            if ( rowIndex > -1 ) {
-                                this.domain.currentGridResults.splice( rowIndex, 1 );
-                            }
+
+                        if (this.domain.tmSkillLevelGridData.length == 0) {
+                            this.setRecord(null, this.Scope);
+                            this.$state.go("app.trainingmanagement.tmskilllevel.tmskilllevelquery");
                         }
-                        this.domain.selectedListRow = null;
-                        this.domain.originalRecord = null;
-                        this.$state.go( "app.trainingmanagement.tmskilllevel.tmskilllevellist", {},  { "reload": 'app.trainingmanagement.tmskilllevel.tmskilllevellist' } );
+
+                        this.setRecord(this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex], this.Scope);
+                        this.parentScope.$broadcast('DATA_DELETED_OR_REACTIVATED');
+
                         return;
                     }
                     this.userAcceptedAllWarnings = false;
-                    this.setRecord( data.data.gInspSkillLevel, this.Scope );
+                    this.setRecord(data.data.gInspSkillLevel, this.Scope);
                 }
             });
         }
