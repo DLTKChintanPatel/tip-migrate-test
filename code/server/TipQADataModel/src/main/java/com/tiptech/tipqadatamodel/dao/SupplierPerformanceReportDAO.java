@@ -1,4 +1,4 @@
-// LINT_TAG 7DC930B5D4F1A8973C186A69939CB16CE38D9EC8F8C344034D2CB44D18275446
+// LINT_TAG 8CADED5BE6F3B2F1E6851CFDF9A5AAB3027D5DAFD3CDAF05F21AFD0666FFE44A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,9 +403,9 @@ order by V.V_NUMBER;
 
         if (!StringHelper.isNullorEmpty(req.getDistributionName())) {
             if (req.getDistributionName().contains("%") || req.getDistributionName().contains("_")) {
-                cr.add(Restrictions.like("distributionName", req.getDistributionName()));
+                cr.add(Restrictions.like("distributionName", req.getDistributionName()).ignoreCase());
             } else {
-                cr.add(Restrictions.eq("distributionName", req.getDistributionName()));
+                cr.add(Restrictions.eq("distributionName", req.getDistributionName()).ignoreCase());
             }
         }
         if (!StringHelper.isNullorEmpty(req.getDistributionDesc())) {

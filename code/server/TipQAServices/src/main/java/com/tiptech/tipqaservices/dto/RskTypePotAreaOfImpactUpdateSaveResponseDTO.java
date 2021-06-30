@@ -1,7 +1,6 @@
-// LINT_TAG 3207A09472CC76D5AFBA36B53FE4AFF0D946585BE0D58024ED48EE878D54F9F9
+// LINT_TAG 442B257F94996CD64A86452117A53C38ECEA26F53B0A8A483B2F3B81E33719B0
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 

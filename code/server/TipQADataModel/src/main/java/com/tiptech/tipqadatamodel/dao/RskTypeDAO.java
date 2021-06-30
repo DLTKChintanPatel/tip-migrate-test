@@ -1,22 +1,16 @@
-// LINT_TAG 52A9EDC6448414016A2B92A77A8F977A17FAA7E7502CB268976668E8535AD1B4
+// LINT_TAG 63B55D1A1124F4997778A57C7A2DE1FC7BCE545C6CCB765BDDEB35BADA7C4AF0
 package com.tiptech.tipqadatamodel.dao;
-import com.tiptech.tipqadatamodel.domain.ApqApprovals;
-import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
+import com.tiptech.tipqadatamodel.domain.RskApprovals;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.RskType;
-import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
-import com.tiptech.tipqadatamodel.domain.RskApprovals;
-import com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt;
-import com.tiptech.tipqadatamodel.domain.RskTypeHist;
-import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -24,7 +18,6 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -51,7 +44,7 @@ public class RskTypeDAO extends BaseDAO {
 
     public List<RskTypeHist> getRskTypeHistList(String type, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
-        if (!StringHelper.isNullorEmpty(type)) {
+        if (!isNullorEmpty(type)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
         }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
@@ -376,7 +369,6 @@ public class RskTypeDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("rskType", rskType);
 
-        List<Object[]> queryResponse = query.list();
         List<Object[]> queryList = query.list();
         List<RskTypeTaskPlanTempRelDTO> response = new ArrayList<>();
         if (queryList != null && !queryList.isEmpty()) {

@@ -1,9 +1,8 @@
-// LINT_TAG D22FD530050C1D0D130DCC95A24CF6D57C61066DF7C9C11B72FC45A98902CB7E
+// LINT_TAG B08D34251FF71FAB13EE4028088B06CD2559E87F7314C2C9C845A14947EE56E
 package com.tiptech.tipqaservices.dto;
 
- import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
 
 import java.util.List;
 

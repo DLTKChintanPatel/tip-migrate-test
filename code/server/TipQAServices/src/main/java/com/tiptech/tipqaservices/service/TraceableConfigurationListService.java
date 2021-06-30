@@ -1,8 +1,10 @@
-// LINT_TAG ED6234D76583E25F35BB97AA01D402979F5FB573F0C82628B2C2FC2270F43C59
+// LINT_TAG E25D6CBFF5EBA7186A8D8E9989F701148E32E939E48F002C1FDE367F9104784E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -3393,7 +3395,7 @@ public class TraceableConfigurationListService {
     
     
     public ReportResponseDTO traceableConfigurationCsvGenerate(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
-            List<Pair <TraceableIndenturedTreeView, String>> printableList) {
+            List<Pair <TraceableIndenturedTreeView, String>> printableList) throws IOException {
         ReportResponseDTO reportResponse = new ReportResponseDTO();
         List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request);
         if(request.getTraceableIndenturedTreeView() != null && request.getTraceableIndenturedTreeView().size() > 0) {
@@ -3411,92 +3413,126 @@ public class TraceableConfigurationListService {
     }
     
     
-    public List<CSVField> getAllHeadersForTraceableConfigurationCSV(TraceableConfigurationReportRequestDTO  request) {
+    public List<CSVField> getAllHeadersForTraceableConfigurationCSV(TraceableConfigurationReportRequestDTO  request) throws IOException {
         List<CSVField> headers = new ArrayList();
-        headers.add(new CSVField("partNumber", "PART_NUMBER"));
-        headers.add(new CSVField("serialNumber", "SERIAL_NUMBER"));
-        headers.add(new CSVField("partDesc", "PART_DESCRIPTION"));
-        headers.add(new CSVField("ncnumber", "NCNUMBER"));
-        headers.add(new CSVField("ncStatus", "NC_STATUS"));
-        headers.add(new CSVField("dateNcClosed", "DATE_NC_CLOSED"));
-        headers.add(new CSVField("externallyManaged", "EXTERNALLY_MANAGED"));
-        headers.add(new CSVField("partCriticality", "PART_CRITICALITY_CODE"));
-        headers.add(new CSVField("systemVersion", "SYSTEM_VERSION"));
-        headers.add(new CSVField("systemRevision", "SYSTEM_REVISION"));
-        headers.add(new CSVField("isConfigComplete", "UPPER_LEVEL_CONFIGURATION_COMPLETE"));
-        headers.add(new CSVField("deviceApproved", "UPPER_LEVEL_DEVICE_APPROVED"));
-        headers.add(new CSVField("workOrder", "UPPER_LEVEL_WORK_ORDER"));
-        headers.add(new CSVField("ulReceiverNumber", "UPPER_LEVEL_RECEIVER_NUMBER"));
-        headers.add(new CSVField("lineReplaceableUnit", "UPPER_LEVEL_LINE_REPLACEABLE_UNIT"));
-        headers.add(new CSVField("customerReportable", "UPPER_LEVEL_CUSTOMER_REPORTABLE"));
-        headers.add(new CSVField("ulOperation", "UPPER_LEVEL_OPERATION_CODE"));
-        headers.add(new CSVField("ulPartRev", "UPPER_LEVEL_PART_REVISION"));
-        headers.add(new CSVField("ulPartPlanner", "PART_PLANNER"));
-        headers.add(new CSVField("llDesignRevision", "LOWER_LEVEL_DESIGN_REVISION"));
-        headers.add(new CSVField("llPartRevision", "LOWER_LEVEL_BUILD_REVISION"));
-        headers.add(new CSVField("llOrder", "LOWER_LEVEL_DISPLAY_ORDER"));
-        headers.add(new CSVField("llRefDesignator", "LOWER_LEVEL_REFERENCE_DESIGNATOR"));
-        headers.add(new CSVField("receiverNumber", "LOWER_LEVEL_RECEIVER_NUMBER"));
-        headers.add(new CSVField("lotCode", "LOWER_LEVEL_LOT_CODE"));
-        headers.add(new CSVField("dateCode", "LOWER_LEVEL_DATE_CODE"));
-        headers.add(new CSVField("heatCode", "LOWER_LEVEL_HEAT_CODE"));
-        headers.add(new CSVField("traceCode", "LOWER_LEVEL_TRACE_CODE"));
-        headers.add(new CSVField("storedUid", "LOWER_LEVEL_STORED_UID"));
-        headers.add(new CSVField("concatenatedUid", "LOWER_LEVEL_CONCATENATED_UID"));
-        headers.add(new CSVField("rawUid", "LOWER_LEVEL_RAW_UID"));
-        headers.add(new CSVField("llCustCode", "LOWER_LEVEL_CUSTOMER_CODE"));
-        headers.add(new CSVField("traceBySerialNumber", "TRACE_BY_SERIAL_NUMBER"));
-        headers.add(new CSVField("traceByLotCode", "TRACE_BY_LOT_CODE"));
-        headers.add(new CSVField("traceByDateCode", "TRACE_BY_DATE_CODE"));
-        headers.add(new CSVField("traceByReceiverNumber", "TRACE_BY_RECEIVER_NUMBER"));
-        headers.add(new CSVField("traceByHeatCode", "TRACE_BY_HEAT_CODE"));
-        headers.add(new CSVField("traceByTraceCode", "TRACE_BY_TRACE_CODE"));
-        headers.add(new CSVField("traceByWorkOrder", "TRACE_BY_WORK_ORDER"));
-        headers.add(new CSVField("traceByUid", "TRACE_BY_UID"));
-        headers.add(new CSVField("traceByShelfLife", "TRACE_BY_SHELF_LIFE"));
-        headers.add(new CSVField("timeControlledItem", "TIME_CONTROLLED_ITEM"));
-        headers.add(new CSVField("lifeCycleDuration", "LIFE_CYCLE_DURATION"));
-        headers.add(new CSVField("uidConfirmed", "UID_CONFIRMED"));
-        headers.add(new CSVField("dateConfirmed", "DATE_UID_CONFIRMED"));
-        headers.add(new CSVField("whoConfirmed", "UID_CONFIRMED_BY"));
-        headers.add(new CSVField("llQtyType", "QUANTITY_TYPE"));
-        headers.add(new CSVField("llComponentFindNumber", "COMPONENT_FIND_NUMBER"));
-        headers.add(new CSVField("llComponentType", "COMPONENT_TYPE"));
-        headers.add(new CSVField("llMakeBuy", "MAKE_OR_BUY"));
-        headers.add(new CSVField("llComponentRelease", "COMPONENT_RELEASED"));
-        headers.add(new CSVField("llComponentBomConfigId", "BOM_CONFIGURATION_ID"));
-        headers.add(new CSVField("llEffectStartDate", "COMPONENT_EFFECTIVE_START_DATE"));
-        headers.add(new CSVField("llEffectEndDate", "COMPONENT_EFFECTIVE_END_DATE"));
-        headers.add(new CSVField("llComponentReleaseDate", "COMPONENT_RELEASE_DATE"));
-        headers.add(new CSVField("llQuantity", "QUANTITY"));
-        headers.add(new CSVField("llComponentLnNumber", "COMPONENT_LINE_NUMBER"));
-        headers.add(new CSVField("softwareRequired", "SOFTWARE_REQUIRED"));
-        headers.add(new CSVField("softwareType", "SOFTWARE_TYPE"));
-        headers.add(new CSVField("softwareCscName", "SOFTWARE_NAME"));
-        headers.add(new CSVField("softwareVersion", "SOFTWARE_VERSION"));
-        headers.add(new CSVField("itemType", "ITEM_TYPE"));
-        headers.add(new CSVField("drawingRev", "LOWER_LEVEL_DRAWING_REVISION"));
-        headers.add(new CSVField("drawingNumber", "LOWER_LEVEL_DRAWING_NUMBER"));
-        headers.add(new CSVField("whoModified", "REVISED_BY"));
-        headers.add(new CSVField("dateModified", "DATE_REVISED"));
-        headers.add(new CSVField("qaConfirmed", "CONFIRMED"));
-        headers.add(new CSVField("dateQaConfirmed", "DATE_CONFIRMED"));
-        headers.add(new CSVField("whoQaConfirmed", "CONFIRMED_BY"));
-        headers.add(new CSVField("supplier", "SUPPLIER"));
-        headers.add(new CSVField("faiNumber", "FAI_NUMBER"));
-        headers.add(new CSVField("llPartPlanner", "PART_PLANNER"));
-        headers.add(new CSVField("phantomNextAssembly", "PHANTOM_NEXT_ASSEMBLY"));
-        headers.add(new CSVField("ecpNumber", "ECP_NUMBER"));
-        headers.add(new CSVField("inventoryItemNumber", "UPPER_LEVEL_INVENTORY_ITEM_NUMBER"));
-        headers.add(new CSVField("container", "CONTAINER"));
-        headers.add(new CSVField("llInventoryItemNumber", "LOWER_LEVEL_INVENTORY_ITEM_NUMBER"));
-        headers.add(new CSVField("traceByInventoryItemNumber", "TRACE_BY_INVENTORY_ITEM_NUMBER"));
-        headers.add(new CSVField("shelfLifeExpiration", "SHELF_LIFE_EXPIRATION"));
-        headers.add(new CSVField("shelfLifeWipExpiration", "SHELF_LIFE_WIP_EXPIRATION"));
-        headers.add(new CSVField("cureStepOrder", "CURE_STEP_ORDER"));
-        headers.add(new CSVField("cureSubStepOrder", "CURE_SUB_STEP_ORDER"));
-        headers.add(new CSVField("folderLocation", "Folder Location"));
+        //set csv based on snsetup
+        headers = getSnSetupHeadersForTraceableConfigurationCSV(request.getBusinessUnit());
+        // if length is 0 no snsetup grid has been saved create default
+        if(headers.size() == 0) {
+            Map<String, String> textMap = tcDisplayGridText();
+            Iterator textMapIterator = textMap.entrySet().iterator();
+            while (textMapIterator.hasNext()) {
+                Map.Entry mapElement = (Map.Entry)textMapIterator.next();
+                headers.add(new CSVField(mapElement.getKey().toString(), mapElement.getValue().toString()));
+            }
+        }
         return headers;
+    }
+
+    public List<CSVField> getSnSetupHeadersForTraceableConfigurationCSV(String  businessUnit) throws IOException {
+        List<CSVField> headers = new ArrayList();
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(businessUnit);
+        Map<String, String> textMap = tcDisplayGridText();
+        if(!isNull(snSetup) && !isNullorEmpty(snSetup.getTraceReportConfigString())){
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode layoutObj = mapper.readTree(snSetup.getTraceReportConfigString());
+            JsonNode columnList = !isNull(layoutObj)  ? layoutObj.get("columns") : null;
+            if (!isNull(columnList)) {
+                headers.addAll(Arrays.asList( new CSVField[columnList.size()-1]));
+                for (int i = 0; i < columnList.size(); i++) {
+                    JsonNode column = columnList.get(i);
+                    if(column.get("visible").asBoolean()) {
+                        headers.add(column.get("visibleIndex").intValue(), new CSVField(column.get("dataField").textValue(), textMap.get(column.get("dataField").textValue())));
+                    }
+                }
+            }
+        }
+        //trimming off extra values (missing or hidden fields)
+        headers.removeAll(Collections.singleton(null));
+        return headers;
+    }
+
+    public Map<String, String> tcDisplayGridText() {
+        // needed as dev extreme does not save caption text with state storing
+        Map<String, String> entries = new HashMap<>();
+        entries.put( "partNumber", "PART_NUMBER");
+        entries.put( "serialNumber", "SERIAL_NUMBER");
+        entries.put( "partDesc", "PART_DESCRIPTION");
+        entries.put( "ncnumber", "NCNUMBER");
+        entries.put( "ncStatus", "NC_STATUS");
+        entries.put( "dateNcClosed", "DATE_NC_CLOSED");
+        entries.put( "externallyManaged", "EXTERNALLY_MANAGED");
+        entries.put( "partCriticality", "PART_CRITICALITY_CODE");
+        entries.put( "systemVersion", "SYSTEM_VERSION");
+        entries.put( "systemRevision", "SYSTEM_REVISION");
+        entries.put( "isConfigComplete", "UPPER_LEVEL_CONFIGURATION_COMPLETE");
+        entries.put( "deviceApproved", "UPPER_LEVEL_DEVICE_APPROVED");
+        entries.put( "workOrder", "UPPER_LEVEL_WORK_ORDER");
+        entries.put( "ulReceiverNumber", "UPPER_LEVEL_RECEIVER_NUMBER");
+        entries.put( "lineReplaceableUnit", "UPPER_LEVEL_LINE_REPLACEABLE_UNIT");
+        entries.put( "customerReportable", "UPPER_LEVEL_CUSTOMER_REPORTABLE");
+        entries.put( "ulOperation", "UPPER_LEVEL_OPERATION_CODE");
+        entries.put( "ulPartRev", "UPPER_LEVEL_PART_REVISION");
+        entries.put( "ulPartPlanner", "PART_PLANNER");
+        entries.put( "llDesignRevision", "LOWER_LEVEL_DESIGN_REVISION");
+        entries.put( "llPartRevision", "LOWER_LEVEL_BUILD_REVISION");
+        entries.put( "llOrder", "LOWER_LEVEL_DISPLAY_ORDER");
+        entries.put( "llRefDesignator", "LOWER_LEVEL_REFERENCE_DESIGNATOR");
+        entries.put( "receiverNumber", "LOWER_LEVEL_RECEIVER_NUMBER");
+        entries.put( "lotCode", "LOWER_LEVEL_LOT_CODE");
+        entries.put( "dateCode", "LOWER_LEVEL_DATE_CODE");
+        entries.put( "heatCode", "LOWER_LEVEL_HEAT_CODE");
+        entries.put( "traceCode", "LOWER_LEVEL_TRACE_CODE,");
+        entries.put( "storedUid", "LOWER_LEVEL_STORED_UID");
+        entries.put( "concatenatedUid", "LOWER_LEVEL_CONCATENATED_UID");
+        entries.put( "rawUid", "LOWER_LEVEL_RAW_UID");
+        entries.put( "llCustCode", "LOWER_LEVEL_CUSTOMER_CODE");
+        entries.put( "traceBySerialNumber", "TRACE_BY_SERIAL_NUMBER ");
+        entries.put( "traceByLotCode", "TRACE_BY_LOT_CODE");
+        entries.put( "traceByDateCode", "TRACE_BY_DATE_CODE");
+        entries.put( "traceByReceiverNumber", "TRACE_BY_RECEIVER_NUMBER");
+        entries.put( "traceByHeatCode", "TRACE_BY_HEAT_CODE");
+        entries.put( "traceByTraceCode", "TRACE_BY_TRACE_CODE");
+        entries.put( "traceByWorkOrder", "TRACE_BY_WORK_ORDER");
+        entries.put( "traceByUid", "TRACE_BY_UID");
+        entries.put( "traceByShelfLife", "TRACE_BY_SHELF_LIFE");
+        entries.put( "timeControlledItem", "TIME_CONTROLLED_ITEM");
+        entries.put( "lifeCycleDuration", "LIFE_CYCLE_DURATION");
+        entries.put( "uidConfirmed", "UID_CONFIRMED");
+        entries.put( "dateConfirmed", "DATE_UID_CONFIRMED");
+        entries.put( "whoConfirmed", "UID_CONFIRMED_BY");
+        entries.put( "llQtyType", "QUANTITY_TYPE");
+        entries.put( "llComponentFindNumber", "COMPONENT_FIND_NUMBER");
+        entries.put( "llComponentType", "COMPONENT_TYPE");
+        entries.put( "llMakeBuy", "MAKE_OR_BUY");
+        entries.put( "llComponentRelease", "COMPONENT_RELEASED");
+        entries.put( "llComponentBomConfigId", "BOM_CONFIGURATION_ID");
+        entries.put( "llEffectStartDate", "COMPONENT_EFFECTIVE_START_DATE");
+        entries.put( "llEffectEndDate", "COMPONENT_EFFECTIVE_END_DATE");
+        entries.put( "llComponentReleaseDate", "COMPONENT_RELEASE_DATE");
+        entries.put( "llQuantity", "QUANTITY");
+        entries.put( "llComponentLnNumber", "COMPONENT_LINE_NUMBER");
+        entries.put( "softwareRequired", "SOFTWARE_REQUIRED");
+        entries.put( "softwareType", "SOFTWARE_TYPE");
+        entries.put( "softwareCscName", "SOFTWARE_NAME");
+        entries.put( "softwareVersion", "SOFTWARE_VERSION");
+        entries.put( "itemType", "ITEM_TYPE");
+        entries.put( "drawingRev", "LOWER_LEVEL_DRAWING_REVISION");
+        entries.put( "drawingNumber", "LOWER_LEVEL_DRAWING_NUMBER");
+        entries.put( "whoModified", "REVISED_BY");
+        entries.put( "dateModified", "DATE_REVISED");
+        entries.put( "qaConfirmed", "CONFIRMED");
+        entries.put( "dateQaConfirmed", "DATE_CONFIRMED");
+        entries.put( "whoQaConfirmed", "CONFIRMED_BY");
+        entries.put( "supplier", "SUPPLIER");
+        entries.put( "faiNumber", "FAI_NUMBER");
+        entries.put( "llPartPlanner", "PART_PLANNER");
+        entries.put( "phantomNextAssembly", "PHANTOM_NEXT_ASSEMBLY");
+        entries.put( "ecpNumber", "ECP_NUMBER");
+        entries.put( "inventoryItemNumber", "UPPER_LEVEL_INVENTORY_ITEM_NUMBER");
+        entries.put( "llInventoryItemNumber", "LOWER_LEVEL_INVENTORY_ITEM_NUMBER");
+        entries.put( "llWorkOrder", "LOWER_LEVEL_WORK_ORDER");
+        return entries;
     }
     
     public List<Map<String, String>> populateTraceableConfigurationCSVfields(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
