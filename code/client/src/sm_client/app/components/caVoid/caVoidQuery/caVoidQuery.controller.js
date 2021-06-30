@@ -1,4 +1,4 @@
-// LINT_TAG 2E4151CDC5C09F4FDCF968D4E473C5DD153DCE801691C6C849F053C73349F1E1
+// LINT_TAG A6E13C209DB90B8EF95B39F49D715CF9CC2E0BE7C04870EE9DEA3C406FB67BBE
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
@@ -35,6 +35,7 @@ class CaVoidQueryController extends CaVoidController {
     newQuery() {
         let obj = {};
         obj.statusList = this.buildStatusList();
+        obj.modLinkFromList = [ "", "AM", "CH", "NC", "SPC" ];
         return obj;
     }
 
@@ -201,31 +202,30 @@ class CaVoidQueryController extends CaVoidController {
                 "helpdoc_key":    "SUPPLIER_PART_NUMBER"
             },
             {
-                "id":             "caFailChain",
-                "elementType":    "input",
-                "displayLabelID": "FAIL_CHAIN",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "maxlength":      30,
-                "bindValue":      "caFailChain",
-                "helpdoc_key": "FAILURE_CHAIN"
+                "id":                "modLinkFrom",
+                "elementType":       "dropdown",
+                "displayLabelID":    "LINKED_MODULE",
+                "dropdownselection": "modLinkFromList",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "query",
+                "bindValue":         "modLinkFrom",
+                "helpdoc_key":       "LINKED_MODULE"
             },
             {
-                "id":             "caReferenceDoc",
-                "elementType":    "input",
-                "displayLabelID": "REFERENCE_DOCUMENT",
+                "id":             "modLinkSn",
+                "elementType":    "number",
+                "displayLabelID": "SEQUENCE_NUMBER",
                 "showLabel":      true,
                 "isVisible":      true,
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "caReferenceDoc",
-                "helpdoc_key": "REFERENCE_DOCUMENT"
+                "bindValue":      "modLinkSn",
+                "helpdoc_key":    "SEQUENCE_NUMBER"
             },
             {
                 "id":               "workOrder",
