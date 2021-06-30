@@ -1,4 +1,4 @@
-// LINT_TAG C2812939A64CE994D474E64E06FF060F7F75961ADF06789B50EEA44AF0AACB5A
+// LINT_TAG 96B0886E9BF2D4C96BD49DD0C7F81A321001112D459EDB31F3E4527EA6F8D4C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2461,6 +2461,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and ca.CA_PN = :partNumber\n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getPartNumber().contains("_") || req.getProject().contains("%"))
+            {
+                sql.append("and am.PROJECT LIKE :project\n");
+            }
+            else{
+                sql.append("and am.PROJECT = :project\n");
+            }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getDateTo())){
             sql.append(" and am.DATE_STARTED < :dateTo \n");
@@ -2511,6 +2521,10 @@ public class AuditDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
             query.setParameter("partNumber", req.getPartNumber());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            query.setParameter("project", req.getProject());
         }
         
          query.setParameterList("businessUnitList", businessUnitList);
