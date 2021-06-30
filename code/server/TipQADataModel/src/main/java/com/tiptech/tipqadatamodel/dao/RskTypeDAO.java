@@ -501,13 +501,13 @@ public class RskTypeDAO extends BaseDAO {
 
     public List<RskTypePotentialAreasOfImpactRelDTO> getRskTypePotentialAreasOfImpactRelList(String rskType, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT.RSK_TYPE, ");
-        sql.append(" RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT.POTENTIAL_AREAS_OF_IMPACT_NAME, ");
-        sql.append(" RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT.BUSINESS_UNIT, ");
-        sql.append(" RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT.RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_PK ");
-        sql.append(" FROM RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT ");
-        sql.append(" WHERE RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT.RSK_TYPE = (:rskType) ");
+        sql.append("SELECT RSKTYPE_POTENTIALAREAS_OF_IMPACT.RSK_TYPE, ");
+        sql.append(" RSKTYPE_POTENTIALAREAS_OF_IMPACT.POTENTIAL_AREAS_OF_IMPACT_NAME, ");
+        sql.append(" RSKTYPE_POTENTIALAREAS_OF_IMPACT.BUSINESS_UNIT, ");
+        sql.append(" RSKTYPE_POTENTIALAREAS_OF_IMPACT.RSKTYPE_POTENTIALAREAS_OF_IMPACT_PK ");
+        sql.append(" FROM RSKTYPE_POTENTIALAREAS_OF_IMPACT ");
+        sql.append(" WHERE RSKTYPE_POTENTIALAREAS_OF_IMPACT.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND RSKTYPE_POTENTIALAREAS_OF_IMPACT.RSK_TYPE = (:rskType) ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
