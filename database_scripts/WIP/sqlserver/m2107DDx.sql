@@ -31,7 +31,7 @@ Begin
 	begin
       CREATE TABLE G_CHAR_MANAGEMENT (
         DRAWING_NUMBER nvarchar(30) NOT NULL,
-        DRAWING_REV nvarchar(10) NOT NULL,
+        DRAWING nvarchar(10) NOT NULL,
         PART_NUMBER nvarchar(50) NULL,
         PART_REVISION nvarchar(20) NULL,
         SUPPLIER nvarchar(30) NULL,

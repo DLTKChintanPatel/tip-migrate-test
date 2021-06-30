@@ -14,9 +14,9 @@
     <property name="gCharManagementPk" type="long" precision="10" scale="0">
         <column name="G_CHAR_MANAGEMENT_PK"/>
     </property>
-    <property name="drawingRev" type="string">
-      <column length="10" name="DRAWING_REV">
-          <comment>Drawing Revision: Drawing revision of that part number.</comment>
+    <property name="drawing" type="string">
+      <column length="10" name="DRAWING">
+          <comment>Drawing: Name of the drawing.</comment>
       </column>
     </property>
     <property name="drawingNumber" type="string">
