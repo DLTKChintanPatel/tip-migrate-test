@@ -10725,3 +10725,5 @@ PLEASE_ENTER_SAP_NAMESPACE = Please Enter SAP Namespace
 PLEASE_ENTER_WEBSERVICE_URL = Please Enter Webservice URL
 AGENT_SERVICE_NAME = Agent Service Name
 SAP_MOVEMENT_TYPE_HINT = (Separate with semicolon. I.e., For PO Movement type 101;102. For Cost Center Movement type 201;202)
+NOTE_THE_PREFERRED_DIRECTORY_LOCATION_FOR_THIS_DM_TYPE = Note: The Preferred Directory Location for this DM Type
+NOTE_THE_DM_DOCUMENT_IS_CHECKED_OUT_AT = Note: The DM Document is checked out at
