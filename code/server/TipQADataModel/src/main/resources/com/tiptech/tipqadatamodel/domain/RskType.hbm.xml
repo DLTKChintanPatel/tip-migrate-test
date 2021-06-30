@@ -527,8 +527,8 @@
                 <comment>Allow Void Action From NEW: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:NEW (New)</comment>
             </column>
         </property>
-        <property name="alwVdFromWca" type="string">
-            <column name="ALW_VD_FROM_WCA" length="1" not-null="true">
+        <property name="alwVdFromWp" type="string">
+            <column name="ALW_VD_FROM_WP" length="1" not-null="true">
                 <comment>Allow Void Action From WP: Sets up the system to allow this type of CA document to be voided by authorized users even after it has been:WP (Waiting
                     Processing)</comment>
             </column>
@@ -790,7 +790,7 @@
             </column>
         </property>
         <property name="escNotifyWp" type="java.lang.Long">
-            <column name="ESC_NOTIFY_WCA" precision="5" scale="0">
+            <column name="ESC_NOTIFY_WP" precision="5" scale="0">
                 <comment>Warn User: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
                     then it goes straight to Escalation.Example: RSK Type AA: Status Warn User WP = 3; Status WP = 5, RSK Type AA0000001 is assigned to RJW. Immediately
@@ -799,7 +799,7 @@
             </column>
         </property>
         <property name="escOverdueWp" type="java.lang.Long">
-            <column name="ESC_OVERDUE_WCA" precision="5" scale="0">
+            <column name="ESC_OVERDUE_WP" precision="5" scale="0">
                 <comment>Escalation: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
                     assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: RSK Type AA: Status Warn

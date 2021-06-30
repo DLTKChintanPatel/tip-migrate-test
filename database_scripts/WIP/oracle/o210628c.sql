@@ -15,6 +15,7 @@ set serveroutput on;
 DECLARE
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
@@ -157,7 +158,31 @@ BEGIN
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
-		  END;
+	  END;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'ESC_NOTIFY_WCA'
+		  and upper(table_name) = 'RSK_TYPE';
+	  if (v_column_exists > 0) then
+		  Execute Immediate 'ALTER TABLE RSK_TYPE RENAME COLUMN ESC_NOTIFY_WCA TO ESC_NOTIFY_WP';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'ESC_OVERDUE_WCA'
+		  and upper(table_name) = 'RSK_TYPE';
+	  if (v_column_exists > 0) then
+		  Execute Immediate 'ALTER TABLE RSK_TYPE RENAME COLUMN ESC_OVERDUE_WCA TO ESC_OVERDUE_WP';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'ALW_VD_FROM_WCA'
+		  and upper(table_name) = 'RSK_TYPE';
+	  if (v_column_exists > 0) then
+		  Execute Immediate 'ALTER TABLE RSK_TYPE RENAME COLUMN ALW_VD_FROM_WCA TO ALW_VD_FROM_WP';
+	  end if;
 
 
 	  -- ----------------------------------------------------------------------

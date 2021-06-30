@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
+import com.tiptech.tipqadatamodel.dao.RskProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.RskVoidDAO;
@@ -19,8 +20,10 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
+import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
@@ -76,8 +79,10 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementRequestDTO;
@@ -182,6 +187,9 @@ public class RiskManagementService extends BaseDAO {
     private SecurityDAO securityDAO;
 
     @Autowired
+    private RskProcessReportDAO rskProcessReportDAO;
+
+    @Autowired
     private GSetupDAO gSetupDAO;
 
     @Autowired
@@ -277,6 +285,9 @@ public class RiskManagementService extends BaseDAO {
         responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(buList));
         return responseDTO;
     }
+
+
+
 
     public RskTaskPlanListResponseDTO getRskTaskPlanList(RskTaskPlanListRequestDTO request) {
         RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();

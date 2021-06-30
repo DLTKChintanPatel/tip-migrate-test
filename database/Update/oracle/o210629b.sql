@@ -8,9 +8,6 @@
    desc: Added new Column ERP_PROPERTIES to G_INTERFACE_PROFILE
 */
 
-set serveroutput on;
-
-
 DECLARE 
   filename varchar(10);
   res NUMBER;

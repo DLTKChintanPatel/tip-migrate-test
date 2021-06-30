@@ -18,7 +18,7 @@ public class RskType extends DomainBase {
     private String approveAssignmnt;
     private String waitClsAssignmnt;
     private String alwVdFromNew;
-    private String alwVdFromWca;
+    private String alwVdFromWp;
     private String alwVdFromWa;
     private String alwVdFromWcl;
     private String alwVdFromCls;
@@ -1515,12 +1515,12 @@ public class RskType extends DomainBase {
         this.alwVdFromNew = alwVdFromNew;
     }
 
-    public String getAlwVdFromWca() {
-        return alwVdFromWca;
+    public String getAlwVdFromWp() {
+        return alwVdFromWp;
     }
 
-    public void setAlwVdFromWca(String alwVdFromWca) {
-        this.alwVdFromWca = alwVdFromWca;
+    public void setAlwVdFromWp(String alwVdFromWp) {
+        this.alwVdFromWp = alwVdFromWp;
     }
 
     public String getAlwVdFromWa() {

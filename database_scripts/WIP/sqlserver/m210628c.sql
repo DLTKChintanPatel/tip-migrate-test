@@ -30,13 +30,13 @@ Begin
 	-- ----------------------------------------------------------------------
 	set @ex = dbo.columnExists('RSK_TYPE', 'RISK_PRIORITY_MED_THRES');
 	if @ex < 1
-	begin		
+	begin
 	    ALTER TABLE RSK_TYPE ADD RISK_PRIORITY_MED_THRES numeric(10,0);
 	end;
 
 	set @ex = dbo.columnExists('RSK_TYPE', 'RISK_PRIORITY_HIGH_THRES');
 	if @ex < 1
-	begin		
+	begin
 		ALTER TABLE RSK_TYPE ADD RISK_PRIORITY_HIGH_THRES NUMERIC(10,0);
 	end;
 
@@ -48,13 +48,13 @@ Begin
 
 	set @ex = dbo.columnExists('RSK_TYPE', 'RISK_PRIORITY_LOW_COLOR');
 	if @ex < 1
-	begin		
+	begin
         ALTER TABLE RSK_TYPE ADD RISK_PRIORITY_LOW_COLOR NVARCHAR(7);
 	end;
 
 	set @ex = dbo.columnExists('RSK_TYPE', 'RISK_PRIORITY_MED_COLOR');
 	if @ex < 1
-	begin		
+	begin
 		ALTER TABLE RSK_TYPE ADD RISK_PRIORITY_MED_COLOR NVARCHAR(7);
 	end;
 
@@ -99,7 +99,7 @@ Begin
 	begin
 		ALTER TABLE RSK_TYPE ADD LIMIT_TASK_PLAN_COMPLETE NVARCHAR(1) DEFAULT 'N' NOT NULL;
 	end;
-	
+
 	set @ex = dbo.columnExists('RSK_TYPE', 'SPECIFIED_RPN');
 	if @ex < 1
 	begin
@@ -109,7 +109,7 @@ Begin
 	set @ex = dbo.columnExists('RSK_TYPE', 'REQ_ALL_LINKED_CA_CLS');
 	if @ex < 1
 	begin
-		
+
 		ALTER TABLE RSK_TYPE ADD REQ_ALL_LINKED_CA_CLS NVARCHAR(1) DEFAULT 'N' NOT NULL;
 
 	end;
@@ -117,19 +117,19 @@ Begin
 	set @ex = dbo.columnExists('RSK_TYPE', 'ALW_TASK_PLAN_COMPLETE_WO_CA');
 	if @ex < 1
 	begin
-	
+
 		ALTER TABLE RSK_TYPE ADD ALW_TASK_PLAN_COMPLETE_WO_CA NVARCHAR(1) DEFAULT 'N' NOT NULL;
 	end;
 
 	set @ex = dbo.columnExists('RSK_TYPE', 'REQ_CLS_CA_FOR_TASK_PLAN_COMP');
 	if @ex < 1
-	begin		
+	begin
 		ALTER TABLE RSK_TYPE ADD REQ_CLS_CA_FOR_TASK_PLAN_COMP NVARCHAR(1) DEFAULT 'N' NOT NULL;
 	end;
 
 	set @ex = dbo.columnExists('RSK_TYPE', 'TRANSFER_TEXT_FOR_CA');
 	if @ex < 1
-	begin		
+	begin
 		ALTER TABLE RSK_TYPE ADD TRANSFER_TEXT_FOR_CA NVARCHAR(1) DEFAULT 'T' NOT NULL;
 	end;
 
@@ -138,6 +138,27 @@ Begin
 	begin
        ALTER TABLE RSK_TYPE ADD USE_RSK_TYPE_TO_CA_TYPE_REL NVARCHAR(1) DEFAULT 'F' NOT NULL;
 	end;
+
+	set @ex = dbo.columnExists('RSK_TYPE', 'ESC_NOTIFY_WCA');
+	if @ex = 1
+	begin
+		EXEC sp_rename 'RSK_TYPE.ESC_NOTIFY_WCA', 'ESC_NOTIFY_WP', 'COLUMN';
+	end;
+
+	set @ex = dbo.columnExists('RSK_TYPE', 'ESC_OVERDUE_WCA');
+	if @ex = 1
+	begin
+		EXEC sp_rename 'RSK_TYPE.ESC_OVERDUE_WCA', 'ESC_OVERDUE_WP', 'COLUMN';
+	end;
+
+	set @ex = dbo.columnExists('RSK_TYPE', 'ALW_VD_FROM_WCA');
+	if @ex = 1
+	begin
+		EXEC sp_rename 'RSK_TYPE.ALW_VD_FROM_WCA', 'ALW_VD_FROM_WP', 'COLUMN';
+	end;
+
+
+
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
