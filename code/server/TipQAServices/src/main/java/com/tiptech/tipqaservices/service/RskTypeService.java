@@ -13,7 +13,7 @@ import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskType;
-import com.tiptech.tipqadatamodel.domain.RskTypePotentialAreasOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelDTO;
@@ -23,8 +23,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskReportTypeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskReportTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypePotentialAreasOfImpactRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypePotentialAreasOfImpactUpdateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -32,8 +32,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypePotentialAreasOfImpactResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypePotentialAreasOfImpactUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelUpdateSaveRequestDTO;
@@ -274,42 +274,42 @@ public class RskTypeService {
         return response;
     }
 
-    public RskTypePotentialAreasOfImpactResponseDTO getRskTypePotentialAreasOfImpactList(RskTypeRequestDTO request) {
-        RskTypePotentialAreasOfImpactResponseDTO response = new RskTypePotentialAreasOfImpactResponseDTO();
+    public RskTypePotAreaOfImpactResponseDTO getRskTypePotAreaOfImpactList(RskTypeRequestDTO request) {
+        RskTypePotAreaOfImpactResponseDTO response = new RskTypePotAreaOfImpactResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<RskTypePotentialAreasOfImpactRelDTO> rskTypePotentialAreasOfImpactRelList = rskTypeDAO.getRskTypePotentialAreasOfImpactRelList(request.getType(), businessUnitList);
-        response.setRskTypePotentialAreasOfImpactRelList(rskTypePotentialAreasOfImpactRelList);
+        List<RskTypePotAreaOfImpactRelDTO> rskTypePotAreaOfImpactRelList = rskTypeDAO.getRskTypePotAreaOfImpactRelList(request.getType(), businessUnitList);
+        response.setRskTypePotAreaOfImpactRelList(rskTypePotAreaOfImpactRelList);
         return response;
     }
 
-    public RskTypePotentialAreasOfImpactUpdateSaveResponseDTO updateSaveRskTypePotentialAreasOfImpactRecord(RskTypePotentialAreasOfImpactUpdateSaveRequestDTO request) {
-        RskTypePotentialAreasOfImpactUpdateSaveResponseDTO response = new RskTypePotentialAreasOfImpactUpdateSaveResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getRskTypePotentialAreasOfImpactRelRecord().getBusinessUnit());
-        RskTypePotentialAreasOfImpact newRecord = new RskTypePotentialAreasOfImpact();
-        BeanUtils.copyProperties(request.getRskTypePotentialAreasOfImpactRelRecord(), newRecord);
-        if (request.getRskTypePotentialAreasOfImpactRelRecord().getRskTypePotentialAreasOfImpactPk() == 0) {
-            RskTypePotentialAreasOfImpact existingRecord = rskTypeDAO.getRskTypePotentialAreasOfImpactRel(request.getRskTypePotentialAreasOfImpactRelRecord().getRskType(), request.getRskTypePotentialAreasOfImpactRelRecord().getPotentialAreasOfImpactName(), businessUnitList);
+    public RskTypePotAreaOfImpactUpdateSaveResponseDTO updateSaveRskTypePotAreaOfImpactRecord(RskTypePotAreaOfImpactUpdateSaveRequestDTO request) {
+        RskTypePotAreaOfImpactUpdateSaveResponseDTO response = new RskTypePotAreaOfImpactUpdateSaveResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getRskTypePotAreaOfImpactRelRecord().getBusinessUnit());
+        RskTypePotAreaOfImpact newRecord = new RskTypePotAreaOfImpact();
+        BeanUtils.copyProperties(request.getRskTypePotAreaOfImpactRelRecord(), newRecord);
+        if (request.getRskTypePotAreaOfImpactRelRecord().getRskTypePotAreaOfImpactPk() == 0) {
+            RskTypePotAreaOfImpact existingRecord = rskTypeDAO.getRskTypePotAreaOfImpactRel(request.getRskTypePotAreaOfImpactRelRecord().getRskType(), request.getRskTypePotAreaOfImpactRelRecord().getPotentialAreasOfImpactName(), businessUnitList);
             if (existingRecord != null) {
                 response.setMessage("DUPLICATE_RSK_POTENTIAL_AREAS_OF_IMPACT_NAME");
                 return response;
             }
-        } else if (isNull(rskTypeDAO.rskTypePotentialAreasOfImpactByPk(newRecord.getRskTypePotentialAreasOfImpactPk()))) {
+        } else if (isNull(rskTypeDAO.rskTypePotAreaOfImpactByPk(newRecord.getRskTypePotAreaOfImpactPk()))) {
             response.setMessage("RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_NAME_NOT_FOUND");
             return response;
         }
         rskTypeDAO.saveOrUpdate(newRecord);
-        //RskTypePotentialAreasOfImpactResponseDTO dto = rskTypeDAO.getRskTypePotentialAreasOfImpactRelList(request.getRskTypePotentialAreasOfImpactRelRecord().getRskType(),businessUnitList);
-        //response.setRskTypePotentialAreasOfImpactRelRecord(dto);
+        //RskTypePotAreaOfImpactResponseDTO dto = rskTypeDAO.getRskTypePotAreaOfImpactRelList(request.getRskTypePotAreaOfImpactRelRecord().getRskType(),businessUnitList);
+        //response.setRskTypePotAreaOfImpactRelRecord(dto);
         return response;
     }
 
-    public BaseDTO deleteRskTypePotentialAreasOfImpactRecord(RskTypePotentialAreasOfImpactUpdateSaveRequestDTO request) {
+    public BaseDTO deleteRskTypePotAreaOfImpactRecord(RskTypePotAreaOfImpactUpdateSaveRequestDTO request) {
         BaseDTO response = new BaseDTO();
-        RskTypePotentialAreasOfImpact rskTypePotentialAreasOfImpact = rskTypeDAO.rskTypePotentialAreasOfImpactByPk(request.getRskTypePotentialAreasOfImpactRelRecord().getRskTypePotentialAreasOfImpactPk());
-        if (isNull(rskTypePotentialAreasOfImpact)) {
+        RskTypePotAreaOfImpact rskTypePotAreaOfImpact = rskTypeDAO.rskTypePotAreaOfImpactByPk(request.getRskTypePotAreaOfImpactRelRecord().getRskTypePotAreaOfImpactPk());
+        if (isNull(rskTypePotAreaOfImpact)) {
             response.setMessage("INVALID_POTENTIAL_AREAS_OF_IMPACT_NAME");
         } else {
-            rskTypeDAO.deleteObject(rskTypePotentialAreasOfImpact);
+            rskTypeDAO.deleteObject(rskTypePotAreaOfImpact);
         }
         return response;
     }

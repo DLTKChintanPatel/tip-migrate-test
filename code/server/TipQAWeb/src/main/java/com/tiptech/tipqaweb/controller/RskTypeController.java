@@ -11,7 +11,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypePotentialAreasOfImpactUpdateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveRequestDTO;
@@ -67,8 +67,10 @@ import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypePotentialAreasOfImpactResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypePotentialAreasOfImpactUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelUpdateSaveRequestDTO;
@@ -164,41 +166,41 @@ public class RskTypeController {
         return response;
     }
 
-    @RequestMapping(value = "rsk/getRskTypePotentialAreasOfImpactList", method = RequestMethod.PUT)
-    public RskTypePotentialAreasOfImpactResponseDTO getRskTypePotentialAreasOfImpactList(@RequestBody RskTypeRequestDTO request) {
-        RskTypePotentialAreasOfImpactResponseDTO response = null;
+    @RequestMapping(value = "rsk/getRskTypePotAreaOfImpactList", method = RequestMethod.PUT)
+    public RskTypePotAreaOfImpactResponseDTO getRskTypePotAreaOfImpactList(@RequestBody RskTypeRequestDTO request) {
+        RskTypePotAreaOfImpactResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = rskTypeService.getRskTypePotentialAreasOfImpactList(request);
+                response = rskTypeService.getRskTypePotAreaOfImpactList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new RskTypePotentialAreasOfImpactResponseDTO();
+            response = new RskTypePotAreaOfImpactResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
-    @RequestMapping(value = "rsk/updateSaveRskTypePotentialAreasOfImpactRecord", method = RequestMethod.PUT)
-    public RskTypePotentialAreasOfImpactUpdateSaveResponseDTO updateSaveRskTypePotentialAreasOfImpactRecord(@RequestBody RskTypePotentialAreasOfImpactUpdateSaveRequestDTO request) {
-        RskTypePotentialAreasOfImpactUpdateSaveResponseDTO response = null;
+    @RequestMapping(value = "rsk/updateSaveRskTypePotAreaOfImpactRecord", method = RequestMethod.PUT)
+    public RskTypePotAreaOfImpactUpdateSaveResponseDTO updateSaveRskTypePotAreaOfImpactRecord(@RequestBody RskTypePotAreaOfImpactUpdateSaveRequestDTO request) {
+        RskTypePotAreaOfImpactUpdateSaveResponseDTO response = null;
         try {
-            response = rskTypeService.updateSaveRskTypePotentialAreasOfImpactRecord(request);
+            response = rskTypeService.updateSaveRskTypePotAreaOfImpactRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new RskTypePotentialAreasOfImpactUpdateSaveResponseDTO();
+            response = new RskTypePotAreaOfImpactUpdateSaveResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
-    @RequestMapping(value = "rsk/deleteRskTypePotentialAreasOfImpactRecord", method = RequestMethod.PUT)
-    public BaseDTO deleteRskTypePotentialAreasOfImpactRecord(@RequestBody RskTypePotentialAreasOfImpactUpdateSaveRequestDTO request) {
+    @RequestMapping(value = "rsk/deleteRskTypePotAreaOfImpactRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteRskTypePotAreaOfImpactRecord(@RequestBody RskTypePotAreaOfImpactUpdateSaveRequestDTO request) {
         BaseDTO response = null;
         try {
-            response = rskTypeService.deleteRskTypePotentialAreasOfImpactRecord(request);
+            response = rskTypeService.deleteRskTypePotAreaOfImpactRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
