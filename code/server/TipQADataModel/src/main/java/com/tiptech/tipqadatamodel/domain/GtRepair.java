@@ -1,4 +1,4 @@
-// LINT_TAG 6E3DDEB3BBBA607AA6956254AEFADB0E430A0E4DDB770EDFA7CB44D37D10EE81
+// LINT_TAG 7ABE092F27F7D52B735437AB95383E9DB048EA2C54875003637EE750EDFE850
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -122,9 +122,6 @@ public class GtRepair  extends DomainBase {
         this.gtRepairPk = item[index] != null? ((BigDecimal)item[index]).longValue(): 0L;
         index++;
         this.RStatus = (String) item[index++];
-        if (index < item.length) {
-            this.categoryCode = (String) item[index++];
-        }
     }
 
     public String getRevisedBy() {
