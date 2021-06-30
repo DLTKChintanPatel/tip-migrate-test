@@ -1,4 +1,4 @@
-// LINT_TAG AA4BAFAC7A0EC0D52E241F656923D234CB6EE8BBC16B063563F9441C0D02CC34
+// LINT_TAG E72DC0A0D102BC1BE0BF7A5A3488BFE63509A529468E7FA994B57A786FB993D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,7 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
      private String stockRoom;
      private List<String> warningAccepted;
      private boolean continueWithoutValidation;
+     private String categoryCode;
 
 
     public String getToolNum() {
@@ -281,4 +282,13 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
     public void setContinueWithoutValidation(boolean continueWithoutValidation) {
         this.continueWithoutValidation = continueWithoutValidation;
     }
+
+    public String getCategoryCode() {
+        return categoryCode;
+    }
+
+    public void setCategoryCode(String categoryCode) {
+        this.categoryCode = categoryCode;
+    }
+
 }

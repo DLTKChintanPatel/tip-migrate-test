@@ -1,4 +1,4 @@
-// LINT_TAG A55992163F5C0C8703D633DD5CF4DFCA42A18A5BA640DA95A0CAF05671965554
+// LINT_TAG A32D73E0E0E707FEC36E1287CA8C56D32110417401368185741B19937277F455
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4300,7 +4300,7 @@ public class CommonCodeMaintService {
     public GtRepairResponseDTO getToolRepair(GtRepairRequestDTO req) {
         GtRepairResponseDTO response = new GtRepairResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtRepair> repair = gtRepairDAO.getToolRepair(businessUnits, req);
+        List<GtRepair> repair = gtRepairDAO.getToolRepairList(businessUnits, req);
         List<GtRepair> repairList = new ArrayList<GtRepair>();
         for(GtRepair cc : repair) {
             GtRepair gtRepair = new GtRepair();
