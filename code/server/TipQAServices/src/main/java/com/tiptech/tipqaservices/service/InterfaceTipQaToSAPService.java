@@ -1,4 +1,4 @@
-// LINT_TAG B753524D126A0CDBB135FA8F0A6AA8005D91A9E154C0EBFE4B290DED3F1A49A8
+// LINT_TAG B7AC87A54DBA71295BC1E85FEFC6464D8B4165B39DA90B285A5E06B77B3F60F6
 package com.tiptech.tipqaservices.service;
 
 
@@ -59,7 +59,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             //todo temporary url commit
-            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT);
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT, sapOptions.sapAgentServiceNames);
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransListForReceiver(agentInfo, sapOptions.receiverAllowablePlants);
             ObjectMapper objectMapper = new ObjectMapper();

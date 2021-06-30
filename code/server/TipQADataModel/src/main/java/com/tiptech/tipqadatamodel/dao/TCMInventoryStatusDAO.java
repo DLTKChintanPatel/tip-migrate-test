@@ -1,4 +1,4 @@
-// LINT_TAG DF216E328924BEBC0E5EC55EBA2643067B3070AA77BD52FFC50B7F108B67CFB2
+// LINT_TAG 9B7CC734B81210620FE7B278AE232FD01B598539D0E24A58E8B4FD4784884358
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
@@ -78,4 +78,10 @@ public class TCMInventoryStatusDAO extends BaseDAO {
         return queryList(TCMInventoryStatus.class, conditions);
     }
 
+    public TCMInventoryStatus getInventoryStatusByStatus(String inventoryStatus, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "title", inventoryStatus));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(TCMInventoryStatus.class, conditions);
+    }
 }

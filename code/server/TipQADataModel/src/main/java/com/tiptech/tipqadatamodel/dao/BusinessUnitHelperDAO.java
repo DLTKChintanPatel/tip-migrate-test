@@ -1,4 +1,4 @@
-// LINT_TAG BA0A472CADCED83D70588A74D899E9CD54A94155C98BD69F8022DC380EB8B2
+// LINT_TAG 5927853600656AB5CB5A0AA4406D1CAE4B85D27BFEA8ECF1D7366CE9F9BAD698
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -952,8 +952,7 @@ public class BusinessUnitHelperDAO {
             {"ORACLE", "V11.5.9"}, {"ORACLE", "R12"}, {"ORACLE", "R12.2.5"}, 
             {"DELTEK", "V7.0"}, {"DELTEK", "V7.1"}, 
             {"DELTEK", "V7.1.1.42"},
-            {"SAP", "ECC5.0"}, {"SAP", "ECC6.0"},
-            {"SAP", "ECC6.0-EhP6"}, {"SAP", "ECC6.0-EhP7"},
+            {"SAP", "S/4 HANA - 1909 Cloud"}, {"SAP", "ECC6.0-EhP7"},
             {"MSDAX", "R2CU7"}            
         };
                 
