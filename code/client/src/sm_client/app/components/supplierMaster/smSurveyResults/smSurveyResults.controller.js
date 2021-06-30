@@ -1,4 +1,4 @@
-// LINT_TAG 8EE03C300FC65AC9A775D07C067B44B8B7920F0787CE6992294007384771426C
+// LINT_TAG F2D6A7AA3C45EC15B9AB56F9F26B449E4DCB88E8300F40C569648C4CF782B9A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,7 +16,6 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.stateParams = $stateParams;
         this.stateName = $state.current.name;
         this.location = $location;
-        this.timeout = $timeout;
         this.smSurveyResultsService = smSurveyResultsService;
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
@@ -879,14 +878,6 @@ class SmSurveyResultsController extends SupplierMasterController {
             }
             return true;
         });
-    }
-
-    doFocus (focusId) {
-        if (focusId) { //set focus for validation.
-            this.timeout(() => {
-                document.getElementById(focusId).focus();
-            }, 1);
-        }
     }
 
     cleanup(eventType, event) {
