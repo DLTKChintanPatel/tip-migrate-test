@@ -1,4 +1,4 @@
-// LINT_TAG 9E7597AA329EC28FCEE7030EF4ADFB0D8D66F2B3DC54528D1847D1BF5E4EFA1B
+// LINT_TAG 9A64B3EA6AFB9F6AFB93BA84AAEDFAB34E4C945183787F7641B5FC59C1407021
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -30,6 +30,7 @@ class AssetRepairQueryController extends AssetRepairController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
         this.record = {
             "repairStartDate": null,
             "repairEndDate":   null
@@ -140,9 +141,6 @@ class AssetRepairQueryController extends AssetRepairController {
         let repairStartDate = this.dateToFrmtDate(this.record.repairStartDate);
         let repairEndDate = this.dateToFrmtDate(this.record.repairEndDate);
         let params = {
-            //toolClass: this.domain.queryData.toolClass,
-            //toolClassDesc: this.domain.queryData.toolClassDesc,
-            // status: this.domain.active == true ? "A" : "I",
             "toolNum":         this.record.toolNum,
             "workOrder":       this.record.workOrder,
             "repairStartDate": repairStartDate,
@@ -151,32 +149,23 @@ class AssetRepairQueryController extends AssetRepairController {
             "repairCost":      this.record.repairCost,
             "repairCode":      this.record.repairCode,
             "loginid":         this.record.loginid,
-            // repairMtsn: this.record.,
             "ncsn":            this.record.ncsn,
             "repairedBy":      this.record.repairedBy,
-            //repairSn: this.record.,
-            //attachmentGrp: this.record.,
             "gtype":           this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'
                 ? this.userData.gtData.gtype : null,
             "categoryCode":     this.record.categoryCode,
             "purchaseOrder":    this.record.purchaseOrder,
             "replaceByToolNum": this.record.replaceByToolNum,
-            //purchaseOrder: this.record.,
-            //ncRequired: this.record.,
-            //replaceAction: this.record.,
             "RStatus":          this.domain.active == true ? "A" : "I",
-            //toolClassDesc: ,
-            //categoryCode: ,
-            //poNumber:
             "ncRequired":       this.record.ncRequired ==  true ? 'T' : this.record.ncRequired == false ? 'F' : null,
             "replaceAction":    this.record.replaceAction == true ? 'T' : this.record.replaceAction == false ? 'F' : null,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
         };
         this.dataService.listAssetRepair( params )
             .then( data => {
                 $log.info( 'listAssetRepair: ', data );
                 if ( data.data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element('#warningMesslistAssetRepairQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.gtRepairList;
