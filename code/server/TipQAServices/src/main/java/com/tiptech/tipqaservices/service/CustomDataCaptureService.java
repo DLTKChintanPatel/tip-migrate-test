@@ -1,4 +1,4 @@
-// LINT_TAG F4628BE5A381174F5ADB6132B821DD73075946112913276F8C5A4E4FF099E87
+// LINT_TAG 946824F036C93EF82246953E40B416F1AD0F8EFDC69EEE8979A4C5E58953FA1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2247,6 +2247,8 @@ public class CustomDataCaptureService {
             if(elementData.isIsMemoTextChanged()) {
                 long mtsn = memoService.saveMemo("RI", businessUnit, elementData.getMemoText(), customData.getTextMtsn());
                 customData.setTextMtsn(mtsn);
+            } else {
+                customData.setTextMtsn(elementData.getTextMtsn());
             }
             customData.setTextValue(elementData.getTextValue());
             customData.setNumberValue(elementData.getNumberValue());
@@ -2988,7 +2990,7 @@ public class CustomDataCaptureService {
 
     public ItemMasterCustomDataGetResponseDTO getItemMasterCustomElementData(CustomDataGetRequestDTO request) throws SQLException{
         ItemMasterCustomDataGetResponseDTO response = new ItemMasterCustomDataGetResponseDTO();
-        if(request.getElementIdList()!= null && !request.getElementIdList().isEmpty()) {
+        if(request.getElementIdList() != null && !request.getElementIdList().isEmpty()) {
             List<Long> elementIdList = request.getElementIdList();
             List<ImCustomData> savedData = customElementDao.getImCustomElementData(request.getModuleSn(), request.getScreenName(), elementIdList, request.getBusinessUnit());
             response.setCustomElementsData(savedData);
@@ -2996,7 +2998,7 @@ public class CustomDataCaptureService {
         return response;
     }
 
-    public CustomElementSaveResponseDTO saveImCustomData(CustomDataSaveRequestDTO req) throws SQLException, Exception{
+    public CustomElementSaveResponseDTO saveImCustomData(CustomDataSaveRequestDTO req) throws Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
         if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
@@ -3008,11 +3010,11 @@ public class CustomDataCaptureService {
 
     public boolean saveImCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long gitemMasterPk, String screenName, String businessUnit) throws Exception {
         boolean success = true;
+        Date now = dateUtils.getCurrentDBDate();
         for(CustomElementDataDTO elementData : elementDataList){
             ImCustomData customDataOld = (ImCustomData) customElementDao.getAlreadySaveCustomData(elementData.getElementId(), gitemMasterPk, businessUnit, screenName,"IM_CUSTOM_DATA", "G_ITEM_MASTER_PK", ImCustomData.class);
             ImCustomData customData = new ImCustomData();
             if(customDataOld != null) {
-                //TODO: check the if logic
                 if((StringHelper.isNullorEmpty(customDataOld.getTextValue())? StringHelper.isNullorEmpty(elementData.getTextValue()) : customDataOld.getTextValue().equals(elementData.getTextValue()))
                         && ((customDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null) : (customDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
                         && ((customDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0) : customDataOld.getTextMtsn() == elementData.getTextMtsn())
@@ -3025,8 +3027,8 @@ public class CustomDataCaptureService {
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
-                BeanUtils.copyProperties(customDataOld, customData);
-                customData.setImCustomDataPk(0);
+                String[] ignoredPropertiesList = {"imCustomDataPk", "textValue", "numberValue", "dateValue", "attachmentGrp", "startTime", "endTime", "elapsedTime"};
+                BeanUtils.copyProperties(customDataOld, customData, ignoredPropertiesList);
                 customData.setRevision(customData.getRevision() + 1);
             } else {
                 customData.setRevision(1);
@@ -3049,7 +3051,7 @@ public class CustomDataCaptureService {
             customData.setElapsedTime(elementData.getElapsedTime());
 
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate());
+            customData.setDateModified(now);
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
