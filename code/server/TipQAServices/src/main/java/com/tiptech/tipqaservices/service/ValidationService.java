@@ -1,4 +1,4 @@
-// LINT_TAG E8D494B05E1EE726B738CFD0ED73B3D9E55622AE565380A82B22D22F6D49EFB2
+// LINT_TAG E994FC09BACC6FCEED4C41A3C4DEE78A4B3EF45B5EDA6D553ED442AB821CC645
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -150,6 +150,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -3600,5 +3601,10 @@ public class ValidationService {
             }
         }
         return resultPair;
+    }
+
+    public static boolean isValidEmailAddress(String emailAddress) {
+        EmailValidator validator = EmailValidator.getInstance();
+        return validator.isValid(emailAddress);
     }
 }
