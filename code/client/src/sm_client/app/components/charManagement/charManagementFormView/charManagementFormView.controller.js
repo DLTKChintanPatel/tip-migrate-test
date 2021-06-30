@@ -1,4 +1,4 @@
-// LINT_TAG 689DC7DF013C99F4DCE87DCADC285540F60F549764985361236FDEF5A55CC3EC
+// LINT_TAG 44FE1BB3ED92F63BA6D7B1F4B7719FE11BBF9F6DFC1F161BA9C327F19A1C0C4A
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -49,6 +49,7 @@ class CharManagementFormViewController extends CharManagementController {
         })();
 
         self.scope.$on('CREATE_NEW', () => {
+            this.charManagementRecord = this.domain.charManagementRecord;
             self.loadFile(self);
         });
     }
@@ -136,10 +137,12 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     initHeaderDrawer() {
+        this.charManagementRecord = {};
         this.adminDrawerView = [];
         this.headerUiFields();
         this.assignUILayoutDataSources(this.adminDrawerView);
         this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.adminDrawerView ]);
+        this.charManagementRecord.uomTypeList = [ "Metric", "Imperial" ];
     }
 
     prepareEaselCanvas() {
@@ -959,6 +962,10 @@ class CharManagementFormViewController extends CharManagementController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
+    }
+
+    default() {
+        angular.element("#defaultPopUpModal").modal("show");
     }
 }
 

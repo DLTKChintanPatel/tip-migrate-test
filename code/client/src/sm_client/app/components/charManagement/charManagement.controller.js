@@ -1,4 +1,4 @@
-// LINT_TAG 2A4EEEEEFF19EE4E48B84B4B148031FFD5B28F92D244B1B3EB3569789860C854
+// LINT_TAG 516E8412854D8A70C9BA357B9243ED56621656CA2E9FDB8D76971EAA6B1B2A13
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -49,10 +49,39 @@ class CharManagementController extends ComponentController {
             this.inputElem.setAttribute("multiple", "true");
             this.inputElem.addEventListener('change', function (evt) {
                 self.domain.fileRef = evt.target.files[0];
-                self.scope.$broadcast("CREATE_NEW");
+                self.initNewRecord(self.domain.fileRef.name);
             }, false);
         }
         this.inputElem.click();
+    }
+
+    initNewRecord(fileName) {
+        this.charManagementRecord = {
+            "drawaing":         "",
+            "drawingNumber":    "",
+            "firstarticle":     "F",
+            "lotByLot":         "T",
+            "engineering":      "F",
+            "periodicInsp":     "F",
+            "appliesToCertify": "F",
+            "sourceInsp":       "F",
+            "periodType":       "N",
+            "fileName":         fileName,
+            "businessUnit":     this.userData.businessUnit
+        };
+
+        this.domain.currentSelectedRecord = this.charManagementRecord;
+
+        let params = {
+            "charManagement": this.apqRecord.apqsn,
+            "newRecord":      true,
+            "businessUnit":   this.userdata.businessUnit
+        };
+        return this.apqProcessingService.getApqTaskPlanList(params)
+            .then(data => {
+                this.domain.currentSelectedRecord = data.charManagement;
+                self.scope.$broadcast("CREATE_NEW");
+            });
     }
 }
 

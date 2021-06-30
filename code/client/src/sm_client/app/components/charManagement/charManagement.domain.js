@@ -1,4 +1,4 @@
-// LINT_TAG DFA4806CB9B06E04DEB0C660A04BB3DE9F496383C3CF1E033659D92CC1FF0117
+// LINT_TAG 9A94CFD55736482F9BA92000B9DABFA4A5CEC33511EAA036A137E7ED24954240
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,9 @@ class CharManagementDomain {
         this.gridSettings = {};
         this.charManagementListGridData = [];
         this.fileRef = null;
+        this.charManagementRecord = null;
+        this.currentSelectedRecord = null;
+        this.currentRecordIndex = -1;
     }
 
     clear () {

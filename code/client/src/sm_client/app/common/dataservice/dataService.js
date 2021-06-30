@@ -1,4 +1,4 @@
-// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
+// LINT_TAG 3DCC5F1C4330F6294CB96047635BBA6266AB57B606A391735A1736A82F55E3FA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9644,7 +9644,6 @@ class DataService {
         return this.doPut('apq/getApqVoidData', params);
     }
 
-
     getRskVoidList(params) {
         return this.doPut('rsk/getRskVoidData', params);
     }
@@ -10307,6 +10306,10 @@ class DataService {
 
     getPartCertificationBySupplierRevision(params) {
         return this.doPut('sm/getPartCertificationBySupplierRevision', params);
+    }
+
+    saveOrUpdateCharManagement(params) {
+        return this.doPut('saveUpdateCharManagement', params);
     }
 
     static factory($q, $http, restService) {
