@@ -401,7 +401,7 @@ class TransferController extends ComponentController {
             this.$state.go('app.inventorymaster.inventorymasterlist');
             return;
         }
-        if ( this.userData.licenseInfo.rsk && this.userData.moduleId != this.enums.MODULE_NAME.RSK && (this.userData.menuAccessMap.RSKfrmRskProcess2500) ) {
+        if ( this.userData.licenseInfo.rsk && this.userData.moduleId != this.enums.MODULE_NAME.RSK && (this.userData.menuAccessMap.RSKfrmRskProcess1114) ) {
             this.$state.go('app.riskmanagement.rsklist');
             return;
         }
