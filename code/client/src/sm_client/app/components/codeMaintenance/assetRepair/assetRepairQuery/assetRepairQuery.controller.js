@@ -1,4 +1,4 @@
-// LINT_TAG 9A64B3EA6AFB9F6AFB93BA84AAEDFAB34E4C945183787F7641B5FC59C1407021
+// LINT_TAG 2BDBDD635C4B71D95C7E0D50A7E8A2F56337ACDC9043FA92C417C2D899A76666
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -17,8 +17,6 @@ class AssetRepairQueryController extends AssetRepairController {
         this.fromState = $stateParams.fromState;
         this.assetrepairQueryService = assetRepairQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.assetRepairService = assetrepairservice;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = assetrepairdomain;
         this.warningMessOkClickAction = null;
         this.record = [];
@@ -165,8 +163,8 @@ class AssetRepairQueryController extends AssetRepairController {
             .then( data => {
                 $log.info( 'listAssetRepair: ', data );
                 if ( data.data.message ) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element('#warningMesslistAssetRepairQuery').modal('show');
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.domain.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.data.gtRepairList;
                     this.domain.gridSettings = {};
