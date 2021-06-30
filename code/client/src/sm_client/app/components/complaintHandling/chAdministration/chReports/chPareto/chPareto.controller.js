@@ -1,4 +1,4 @@
-// LINT_TAG BD89643122ACE0FDB82FBE7EE19D4798FEC399A03BFDDA2A12E31955C80FD4B5
+// LINT_TAG 8AD2CF5951A47CED4A74E00AA2E371A13CC672AC00533134EA08C122F07CE071
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -6,6 +6,7 @@ import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdF
 import { openDepartmentFindForm } from "../../../../common/departmentFindForm/departmentFindForm.controller";
 import { openCustomerFindForm } from "../../../../common/customerFindForm/customerFindForm.controller";
 import { openPartNumberFindForm } from "../../../../common/partNumberFindForm/partNumberFindForm.controller";
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class chParetoController extends chReportsController {
     constructor(chParetoService, dataService, $state, chreportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -196,17 +197,7 @@ class chParetoController extends chReportsController {
         params.businessUnit = this.userData.businessUnit;
         params.statusList = this.status;
         params.showSql = this.showSql;
-        this.dataService.getChParetoReport(params).then( result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-        });
+        downloadFileFromServer('PUT', 'ch/getParetoReport', params);
     }
 
     updateMRUs () {

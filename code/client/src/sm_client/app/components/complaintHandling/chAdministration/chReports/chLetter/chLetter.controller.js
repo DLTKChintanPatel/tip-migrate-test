@@ -1,8 +1,9 @@
-// LINT_TAG F240F84EE7B062CDCBF8B444E74F62FC4B7B9F4577424CFB2B93F879C2E0F12E
+// LINT_TAG CDBDC0CC09138E0B707AEB9926524A8419F8738590A0FE903E1E4CD9DF9D9986
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class chLetterController extends chReportsController {
     constructor(chLetterService, dataService, $state, chreportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -114,17 +115,7 @@ class chLetterController extends chReportsController {
         params.includeGraphic = this.includeGraphic;
         params.requestedBy = this.requestedBy;
         params.showName = this.showName;
-        this.dataService.getChLetterReport(params).then( result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-        });
+        downloadFileFromServer('PUT', 'ch/getLetterReport', params);
     }
 
     updateMRUs () {

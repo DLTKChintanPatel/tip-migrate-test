@@ -1,8 +1,9 @@
-// LINT_TAG C3438C3FF52E7C0F4F2F61F4720426BB6148A21F857359201FEC6EAB26AB5444
+// LINT_TAG A02AE360C53ADA9FB8BA9038C6EAAE2DAFBEDF06E83AD0DCDA5D3C8F313E8740
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class DMTypeController extends ComponentController {
     constructor(name, dataService, dmtypedomain, dmtypeservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -17,6 +18,7 @@ class DMTypeController extends ComponentController {
         this.dmTypeListGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
         this.useHistory = "";
         this.newDMType = false;
+        this.domain.allAttachmentBarSettings = [];
         this.messageDialogBoxService = messageDialogBoxService;
 
         if (this.userData.menuAccessMap.DMfrmDmType651) {
@@ -79,60 +81,64 @@ class DMTypeController extends ComponentController {
             this.messageDialogBoxService.show(this.getVariMessage("INVALID_NOTIFICATION_TEMPLATE"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        let params = this.domain.dmType;
-        if (params.dmTypePk === 0) {
-            this.newDMType = true;
-        } else {
-            this.newDMType = false;
-        }
-        params.useHistory = this.useHistory;
-        this.dataService.saveOrUpdateDmType(params).then(data => {
-            if (data.data.message == "DUPLICATE_DMTYPE_CODE") {
-                this.warningMessage = this.vari[0].DUPLICATE_DMTYPE_CODE;
-
-                angular.element("#parentWarningMess").modal("show");
-                this.preventWarningMessageClickOk = null;
-            } else if (data.data.message == "DUPLICATE_DMTYPE_CODE_IN_HIST") {
-                this.warningYesNoMessage = this.vari[0].DUPLICATE_DMTYPE_CODE_IN_HIST;
-                angular.element("#warningMessYesNo").modal("show");
-                // this.typeHist = data.data.dmTypeHist;
-                // this.domain.dmType.typeRev = this.typeHist.typeRev;
-                this.clickWarningYes = this.setHistoryToData;
-                this.clickWarningNo = this.saveNoHist;
-            } else if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#parentWarningMess").modal("show");
-                this.preventWarningMessageClickOk = null;
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let params = this.domain.dmType;
+            if (params.dmTypePk === 0) {
+                this.newDMType = true;
             } else {
-                if (data.data.dmType) {
-                    this.useHistory = "";
-                    this.domain.dmType = data.data.dmType;
-                    // this.domain.dmType.isCommentRevised = "F";
-                    // this.domain.dmType.isAttachmentModified = "F";
-                    // this.domain.dmType.commentText ="";
-                    this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
-                    if (!this.newDMType) {
-                        this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.data.dmType;
-                    } else {
-                        this.domain.dmTypeListGridData.push(data.data.dmType);
-                        this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
-                    }
-                    this.domain.createNewDisable = false;
-                    this.domain.deleteDisable = false;
-                    this.domain.saveDataDisable = true;
-                    this.domain.edited = false;
-                    this.scope.$broadcast('SAVE_CONFIGURATION');
-                }
+                this.newDMType = false;
             }
+            params.useHistory = this.useHistory;
+            this.dataService.saveOrUpdateDmType(params).then(data => {
+                if (data.data.message == "DUPLICATE_DMTYPE_CODE") {
+                    this.warningMessage = this.vari[0].DUPLICATE_DMTYPE_CODE;
+
+                    angular.element("#parentWarningMess").modal("show");
+                    this.preventWarningMessageClickOk = null;
+                } else if (data.data.message == "DUPLICATE_DMTYPE_CODE_IN_HIST") {
+                    this.warningYesNoMessage = this.vari[0].DUPLICATE_DMTYPE_CODE_IN_HIST;
+                    angular.element("#warningMessYesNo").modal("show");
+                    // this.typeHist = data.data.dmTypeHist;
+                    // this.domain.dmType.typeRev = this.typeHist.typeRev;
+                    this.clickWarningYes = this.setHistoryToData;
+                    this.clickWarningNo = this.saveNoHist;
+                } else if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#parentWarningMess").modal("show");
+                    this.preventWarningMessageClickOk = null;
+                } else {
+                    if (data.data.dmType) {
+                        this.useHistory = "";
+                        this.domain.dmType = data.data.dmType;
+                        // this.domain.dmType.isCommentRevised = "F";
+                        // this.domain.dmType.isAttachmentModified = "F";
+                        // this.domain.dmType.commentText ="";
+                        this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
+                        if (!this.newDMType) {
+                            this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.data.dmType;
+                        } else {
+                            this.domain.dmTypeListGridData.push(data.data.dmType);
+                            this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
+                        }
+                        this.domain.createNewDisable = false;
+                        this.domain.deleteDisable = false;
+                        this.domain.saveDataDisable = true;
+                        this.domain.edited = false;
+                        this.scope.$broadcast('SAVE_CONFIGURATION');
+                    }
+                }
+            });
         });
     }
 
     cancelData() {
-        this.domain.resetDMType();
-        this.useHistory = "";
-        this.domain.validNotificationTemplate = true;
-        this.scope.$broadcast('CANCEL_DATA');
-        this.scope.$broadcast('SELECTED_ROW_CHANGED');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.resetDMType();
+            this.useHistory = "";
+            this.domain.validNotificationTemplate = true;
+            this.scope.$broadcast('CANCEL_DATA');
+            this.scope.$broadcast('SELECTED_ROW_CHANGED');
+        });
     }
 
     createNewDMType() {

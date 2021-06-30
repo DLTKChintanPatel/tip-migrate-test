@@ -1,4 +1,5 @@
-// LINT_TAG F7F9BE05FBD88F1A9D75B80ADDCDF7B555481C10DC5D3C97DF27313DF68A00EC
+
+// LINT_TAG 344B1CC0076693F6D2EE416D8271BE0A98FA00758A5FC839525EC58095C6288A
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -23,6 +24,7 @@ class dmTypeDomain {
         this.originalGridData = [];
         this.dmTypeListGridData = [];
         this.validNotificationTemplate = true;
+        this.allAttachmentBarSettings = [];
     }
 
     /**Call on new DM Type creation */
