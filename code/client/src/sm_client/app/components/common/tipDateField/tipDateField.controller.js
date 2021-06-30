@@ -1,4 +1,4 @@
-// LINT_TAG 1F28CF2E2705AF7ABFF3971DE0DA8F21C3337CF2ABFD0F028680AE434C13AF87
+// LINT_TAG 1490542719D990B8EC8521641F405E1942A15A97252D6297C5E551DD18BBD69D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -83,7 +83,7 @@ class TipDateFieldController {
             lodash.set(configuration, 'bindingOptions.dateOutOfRangeMessage', 'vm.dateOutOfRangeMessage');
         }
 
-        configuration.onValueChanged = (e) => validate(e, this.onValueChanged);
+        configuration.onValueChanged = (e) => validate(e);
 
         configuration.onFocusOut = (e) => validate(e, this.onFocusOut);
     }

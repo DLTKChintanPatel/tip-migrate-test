@@ -1,4 +1,4 @@
-// LINT_TAG 6304E42557DF6494AF624B21A215B3A32CCAA6FE08E4731B5034582B289102C
+// LINT_TAG 7BFB348022C2265FBBCCB8734DB9B19D6C2AFECCE8F230EE92F15F0EE0EF4571
 'use strict';
 
 class Enums {
@@ -13,8 +13,8 @@ class Enums {
         this.MODULE_NAME.SFE = 'SFE';
 
         /**auditProcess*/
-        this.AUDIT_RESULT_GRID_CONTAINER = 'gridContainer';
-        this.AUDIT_RESULT_GRID_GENERIC_NAME = 'auditresult';
+        this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
+        this.AUDIT_RESULT_GRID_GENERIC_NAME = 'auditResult';
         this.AUDIT_LIST_GRID_CONTAINER = 'gridContainer';
         this.AUDIT_LIST_GRID_GENERIC_NAME = 'auditlist';
         this.AUDIT_PROCESS_CODE_GRID_CONTAINER = 'gridContainer1';

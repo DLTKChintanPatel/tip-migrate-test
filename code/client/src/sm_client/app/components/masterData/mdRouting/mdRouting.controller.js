@@ -1,4 +1,4 @@
-// LINT_TAG 248E426FF46E269EBE3E1F25F49DF48E3328BDC318CF053E850022D443ED6BA4
+// LINT_TAG E346CA4D119A5DB4B1D304DE4E296F653360BE7B7B2B04CF959BA589D387D956
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -278,7 +278,7 @@ class mdRoutingController extends masterDataController {
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
                     angular.element('#copyRouteCodeModal').modal('hide');
-                    this.Scope.$broadcast('ROUTING_CHANGED');
+                    this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
                 }
             } );
     }
@@ -389,7 +389,7 @@ class mdRoutingController extends masterDataController {
             this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         }
         if (this.$state && this.$state.current && this.$state.current.name.includes("app.masterdata.mdrouting.mdroutinglist")) {
-            this.Scope.$broadcast('ROUTING_CHANGED');
+            this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
         } else {
             this.navigateToListTab();
         }
