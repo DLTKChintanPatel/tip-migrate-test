@@ -2,18 +2,18 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
-public class RskTypePotentialAreasOfImpact extends DomainBase {
-    private long rskTypePotentialAreasOfImpactPk;
+public class RskTypePotAreaOfImpact extends DomainBase {
+    private long rskTypePotAreaOfImpactPk;
     private String rskType;
     private String potentialAreasOfImpactName;
     private String businessUnit;
 
-    public long getRskTypePotentialAreasOfImpactPk() {
-        return rskTypePotentialAreasOfImpactPk;
+    public long getRskTypePotAreaOfImpactPk() {
+        return rskTypePotAreaOfImpactPk;
     }
 
-    public void setRskTypePotentialAreasOfImpactPk(long rskTypePotentialAreasOfImpactPk) {
-        this.rskTypePotentialAreasOfImpactPk = rskTypePotentialAreasOfImpactPk;
+    public void setRskTypePotAreaOfImpactPk(long rskTypePotAreaOfImpactPk) {
+        this.rskTypePotAreaOfImpactPk = rskTypePotAreaOfImpactPk;
     }
 
     public String getRskType() {

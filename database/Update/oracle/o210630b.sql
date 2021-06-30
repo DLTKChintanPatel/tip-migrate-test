@@ -5,7 +5,7 @@
    date: 06/30/2021
    versions: 10.0.0.16
    issue: TWJ-1454
-   desc: Increased MRP_VERSION column length to 50
+   desc: Fix SAP MRP VERSION for All businessUnit
 */
 
 set serveroutput on;
@@ -14,10 +14,11 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  BusinessUnit varchar2(3 char);
+  CURSOR business_unit_cursor is 
+    SELECT DISTINCT BUSINESS_UNIT FROM G_HOST_INFO;
 BEGIN
-  filename := 'o210630a';
+  filename := 'o210630b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -31,12 +32,18 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-	  BEGIN
-		   Execute Immediate 'ALTER TABLE G_HOST_INFO MODIFY MRP_VERSION VARCHAR2(50 CHAR)';
-      EXCEPTION
-          WHEN column_not_exists THEN
-            NULL;
-      END;
+	   Execute Immediate 'DELETE FROM G_HOST_INFO WHERE MRP_TYPE = ''SAP''';
+	
+	   OPEN business_unit_cursor; 
+	   LOOP 
+	   FETCH business_unit_cursor into BusinessUnit; 
+		  EXIT WHEN business_unit_cursor%notfound;
+		  BEGIN
+			INSERT INTO G_HOST_INFO(MRP_TYPE, MRP_VERSION, BUSINESS_UNIT) VALUES ('SAP', 'S/4 HANA - 1909 Cloud', BusinessUnit);
+			INSERT INTO G_HOST_INFO(MRP_TYPE, MRP_VERSION, BUSINESS_UNIT) VALUES ('SAP', 'ECC6.0-EhP7', BusinessUnit);
+		 END;
+	   END LOOP; 
+	   CLOSE business_unit_cursor;  
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

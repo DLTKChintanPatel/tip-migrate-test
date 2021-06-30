@@ -3,7 +3,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.RskType;
-import com.tiptech.tipqadatamodel.domain.RskTypePotentialAreasOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
@@ -12,7 +13,7 @@ import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypePotentialAreasOfImpactRelDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -344,18 +345,18 @@ public class RskTypeDAO extends BaseDAO {
         return querySingle(RskTypeRptTypeRel.class, conditions);
     }
 
-    public RskTypePotentialAreasOfImpact getRskTypePotentialAreasOfImpactRel(String rskType, String potentialAreasOfImpactName, List<String> businessUnitList) {
+    public RskTypePotAreaOfImpact getRskTypePotAreaOfImpactRel(String rskType, String potentialAreasOfImpactName, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
         conditions.add(new QueryCondition(ConditionType.EQ, "potentialAreasOfImpactName", potentialAreasOfImpactName));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return querySingle(RskTypePotentialAreasOfImpact.class, conditions);
+        return querySingle(RskTypePotAreaOfImpact.class, conditions);
     }
 
-    public RskTypePotentialAreasOfImpact rskTypePotentialAreasOfImpactByPk(long rskTypePotentialAreasOfImpactPk) {
+    public RskTypePotAreaOfImpact rskTypePotAreaOfImpactByPk(long rskTypePotAreaOfImpactPk) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "rskTypePotentialAreasOfImpactPk", rskTypePotentialAreasOfImpactPk));
-        return querySingle(RskTypePotentialAreasOfImpact.class, conditions);
+        conditions.add(new QueryCondition(ConditionType.EQ, "rskTypePotAreaOfImpactPk", rskTypePotAreaOfImpactPk));
+        return querySingle(RskTypePotAreaOfImpact.class, conditions);
     }
 
     public List<RskTypeTaskPlanTempRelDTO> getRskTypeTaskPlanTempRelList(String rskType, List<String> businessUnitList) {
@@ -499,15 +500,15 @@ public class RskTypeDAO extends BaseDAO {
         return response;
     }
 
-    public List<RskTypePotentialAreasOfImpactRelDTO> getRskTypePotentialAreasOfImpactRelList(String rskType, List<String> businessUnitList) {
+    public List<RskTypePotAreaOfImpactRelDTO> getRskTypePotAreaOfImpactRelList(String rskType, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT RSKTYPE_POTENTIALAREAS_OF_IMPACT.RSK_TYPE, ");
-        sql.append(" RSKTYPE_POTENTIALAREAS_OF_IMPACT.POTENTIAL_AREAS_OF_IMPACT_NAME, ");
-        sql.append(" RSKTYPE_POTENTIALAREAS_OF_IMPACT.BUSINESS_UNIT, ");
-        sql.append(" RSKTYPE_POTENTIALAREAS_OF_IMPACT.RSKTYPE_POTENTIALAREAS_OF_IMPACT_PK ");
-        sql.append(" FROM RSKTYPE_POTENTIALAREAS_OF_IMPACT ");
-        sql.append(" WHERE RSKTYPE_POTENTIALAREAS_OF_IMPACT.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND RSKTYPE_POTENTIALAREAS_OF_IMPACT.RSK_TYPE = (:rskType) ");
+        sql.append("SELECT RSK_TYPE_POT_AREA_OF_IMPACT.RSK_TYPE, ");
+        sql.append(" RSK_TYPE_POT_AREA_OF_IMPACT.POTENTIAL_AREAS_OF_IMPACT_NAME, ");
+        sql.append(" RSK_TYPE_POT_AREA_OF_IMPACT.BUSINESS_UNIT, ");
+        sql.append(" RSK_TYPE_POT_AREA_OF_IMPACT.RSK_TYPE_POT_AREA_OF_IMPACT_PK ");
+        sql.append(" FROM RSK_TYPE_POT_AREA_OF_IMPACT ");
+        sql.append(" WHERE RSK_TYPE_POT_AREA_OF_IMPACT.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND RSK_TYPE_POT_AREA_OF_IMPACT.RSK_TYPE = (:rskType) ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -515,9 +516,9 @@ public class RskTypeDAO extends BaseDAO {
         query.setParameter("rskType", rskType);
 
         List<Object[]> queryList = query.list();
-        List<RskTypePotentialAreasOfImpactRelDTO> response = new ArrayList<>();
+        List<RskTypePotAreaOfImpactRelDTO> response = new ArrayList<>();
         if (queryList != null && !queryList.isEmpty()) {
-            response = queryList.stream().map(entry -> new RskTypePotentialAreasOfImpactRelDTO(entry)).collect(Collectors.toList());
+            response = queryList.stream().map(entry -> new RskTypePotAreaOfImpactRelDTO(entry)).collect(Collectors.toList());
         }
         return response;
     }
