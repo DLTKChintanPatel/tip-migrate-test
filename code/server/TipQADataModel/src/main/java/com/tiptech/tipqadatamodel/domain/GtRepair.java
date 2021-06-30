@@ -1,4 +1,4 @@
-// LINT_TAG 2B79B17E78EF80521AFBC1400C96C9F6BF5396F47F15CED589E979323C0FC747
+// LINT_TAG 6E3DDEB3BBBA607AA6956254AEFADB0E430A0E4DDB770EDFA7CB44D37D10EE81
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -52,6 +52,7 @@ public class GtRepair  extends DomainBase {
      private String commentText;
      private String ncNumber;
      private String ncStatus;
+     private String categoryCode;
      
 
     public GtRepair() {
@@ -88,6 +89,42 @@ public class GtRepair  extends DomainBase {
        this.ncRequired = ncRequired;
        this.replaceAction = replaceAction;
        this.RStatus = RStatus;
+    }
+
+    public GtRepair(Object[] item) {
+        int index = 0;
+        this.toolNum = (String) item[index++];
+        this.repairStartDate = (item[index] == null) ? null: (Date) item[index];
+        index++;
+        this.repairHrs = (String) item[index++];
+        this.repairEndDate = (item[index] == null) ? null: (Date) item[index];
+        index++;
+        this.repairCost = item[index] != null? ((BigDecimal)item[index]): null;
+        index++;
+        this.repairCode = (String) item[index++];
+        this.loginid = (String) item[index++];
+        this.repairMtsn = item[index] != null? ((BigDecimal)item[index]).longValue(): null;
+        index++;
+        this.ncsn = item[index] != null? ((BigDecimal)item[index]).longValue(): null;
+        index++;
+        this.repairedBy = (String) item[index++];
+        this.repairSn = item[index] != null? ((BigDecimal)item[index]).longValue(): 0L;
+        index++;
+        this.businessUnit = (String) item[index++];
+        this.workOrder = (String) item[index++];
+        this.attachmentGrp = item[index] != null? ((BigDecimal)item[index]).longValue(): 0L;
+        index++;
+        this.gtype = (String) item[index++];
+        this.replaceByToolNum = (String) item[index++];
+        this.purchaseOrder = (String) item[index++];
+        this.ncRequired =(String) item[index++];
+        this.replaceAction = (String) item[index++];
+        this.gtRepairPk = item[index] != null? ((BigDecimal)item[index]).longValue(): 0L;
+        index++;
+        this.RStatus = (String) item[index++];
+        if (index < item.length) {
+            this.categoryCode = (String) item[index++];
+        }
     }
 
     public String getRevisedBy() {
@@ -287,8 +324,13 @@ public class GtRepair  extends DomainBase {
         this.ncStatus = ncStatus;
     }
 
-    
+    public String getCategoryCode() {
+        return categoryCode;
+    }
 
+    public void setCategoryCode(String categoryCode) {
+        this.categoryCode = categoryCode;
+    }
 
 }
 
