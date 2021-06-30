@@ -10706,3 +10706,4 @@ ENTER_A_VALID_DATE_LAST_INSPECTED = Please enter a valid Date Last Inspected bef
 ENTER_A_VALID_DATE_LAST_SKIPPED = Please enter a valid Date Last Skipped before continuing.
 ENTER_A_VALID_DATE_OF_FIRST_RECEIPT = Please enter a valid Date of First Receipt before continuing.
 CSV_CREATED=A .csv label file will be downloaded.
+GENEALOGY_REPORT_LIST=Genealogy Report list
