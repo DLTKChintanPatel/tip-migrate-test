@@ -1,4 +1,4 @@
-// LINT_TAG 554F9AB5FFBBDE8898D07DE51D728E50A039FE13ABC62201D5FC3855ABD9EBAD
+// LINT_TAG 1CD750AB4A4C4FF9D278F331FDB3D2921979204ABC992DC3FC6E9A21A069362F
 'use strict';
 import $log from 'hlog';
 
@@ -11,6 +11,7 @@ class RiMaintenanceDomain {
         this.riSetup = {};
         this.riPwAdmin = {};
         this.allowViewEditInspections = false;
+        this.gridSettings = {};
 
         // Query Check boxes
         this.queryCheckBoxData = {};
@@ -30,6 +31,7 @@ class RiMaintenanceDomain {
         this.currentRIIndex = -1;
         this.firstRILoad = true;
         this.currentSelectedRI = {};
+        this.gridSettings = {};
 
         // Identification tab
         this.RIIdentDeliveryDateDetailListData = [];
