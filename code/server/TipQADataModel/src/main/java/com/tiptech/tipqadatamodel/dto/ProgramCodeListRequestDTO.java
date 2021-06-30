@@ -16,6 +16,15 @@ public class ProgramCodeListRequestDTO extends BaseRequestDTO{
     private String appliesToFracas;
     private String useAutogenTraceInRi;
     private String useProgramMrbAppr;
+    private String loginId;
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
 
     public String getProgramCode() {
         return programCode;

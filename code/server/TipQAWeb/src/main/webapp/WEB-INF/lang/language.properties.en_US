@@ -10725,3 +10725,4 @@ PLEASE_ENTER_SAP_NAMESPACE = Please Enter SAP Namespace
 PLEASE_ENTER_WEBSERVICE_URL = Please Enter Webservice URL
 AGENT_SERVICE_NAME = Agent Service Name
 SAP_MOVEMENT_TYPE_HINT = (Separate with semicolon. I.e., For PO Movement type 101;102. For Cost Center Movement type 201;202)
+PLEASE_ENTER_A_RECORD_STATUS_AND_CA_STATUS_BEFORE_CONTINUING = Please Enter a record status and CA Type before continuing
