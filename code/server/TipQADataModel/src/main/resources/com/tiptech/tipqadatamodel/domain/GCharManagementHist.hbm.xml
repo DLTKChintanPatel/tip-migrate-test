@@ -15,12 +15,12 @@
         <column name="G_CHAR_MANAGEMENT_PK"/>
     </property>
     <property name="drawing" type="string">
-      <column length="10" name="DRAWING">
+      <column length="10" name="DRAWING" not-null="true">
           <comment>Drawing: Name of the drawing.</comment>
       </column>
     </property>
     <property name="drawingNumber" type="string">
-      <column length="30" name="DRAWING_NUMBER">
+      <column length="30" name="DRAWING_NUMBER" not-null="true">
           <comment>Custom Popup Field</comment>
       </column>
     </property>
@@ -62,7 +62,7 @@
       </column>
     </property>
     <property name="operationCode" type="string">
-      <column length="15" name="OPERATION_CODE" not-null="true">
+      <column length="15" name="OPERATION_CODE">
           <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
               recorded.</comment>
       </column>
@@ -87,7 +87,7 @@
       </column>
     </property>
     <property name="critStatus" type="string">
-      <column length="1" name="CRIT_STATUS" not-null="true">
+      <column length="1" name="CRIT_STATUS">
           <comment>Criteria Status: (A)pproved - Criteria has been approved. This version will be used for inspections.(W)aiting Approval - Criteria is not approved. This
               version will not be used for inspections.</comment>
       </column>
@@ -219,6 +219,11 @@
           <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
+      <property name="fileName" type="long">
+          <column length="255" name="FILE_NAME" not-null="true">
+              <comment>File Name: Name of the file of the drawing.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

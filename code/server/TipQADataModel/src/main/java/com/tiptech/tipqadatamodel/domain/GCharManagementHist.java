@@ -1,4 +1,4 @@
-// LINT_TAG FE62325F547265B560EE854C5AE43FC0E085A122DFC6BDA251735FA7B3229C04
+// LINT_TAG BBA6DF76BACBFB5E6A616AB4881FD38D5F3684EE04DB318C56C0B832042E8AD8
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -56,6 +56,7 @@ public class GCharManagementHist  extends DomainBase {
     private String whoModified;
     private String RStatus;
     private long revision;
+    private String fileName;
 
     public long getgCharManagementHistPk() {
         return gCharManagementHistPk;
@@ -383,6 +384,14 @@ public class GCharManagementHist  extends DomainBase {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public String getFileName() {
+        return fileName;
+    }
+
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
     }
 }
 

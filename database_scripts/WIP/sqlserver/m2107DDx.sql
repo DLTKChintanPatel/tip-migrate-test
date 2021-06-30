@@ -64,6 +64,7 @@ Begin
         QUANTITY_TYPE nvarchar(1) NULL,
         QUANTITY numeric(14,4) NULL,
         DATE_EXPIRES datetime NULL,
+        FILE_NAME nvarchar(255) NULL,
         BUSINESS_UNIT nvarchar(3) NOT NULL,
         DATE_MODIFIED datetime NOT NULL,
         WHO_MODIFIED nvarchar(8) NOT NULL,
