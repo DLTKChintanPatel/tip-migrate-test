@@ -1,4 +1,4 @@
-// LINT_TAG 42B456921FB755467C3B1A16152410D7D627A19DA871060A9FA9DDA92E0AA2A0
+// LINT_TAG D94FE9F793FF256C71267B7AC760F89112E090A1A3C25EC446D1B41EEF557DF2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3476,6 +3476,7 @@ public class CorrectiveActionService extends BaseDAO {
     private void buildQuery(CaVoidDataRequestDTO req, BetterQueryOptionsDTO qOptions) {
         Map<String, String> crit = qOptions.getCriteria();
         Map<String, List<String>> lists = qOptions.getLists();
+        Map<String, Long> numberCrit = qOptions.getNumbers();
         String temp = req.getCanumber();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
             crit.put("CANUMBER", temp);
@@ -3519,6 +3520,14 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> ncs = req.getCaStatus();
         if (ncs != null && !ncs.isEmpty()) {
             lists.put("CA_STATUS", ncs);
+        }
+        temp = req.getModLinkFrom();
+        if (StringUtils.isNotEmpty(temp)) {
+            crit.put("CORRECT.MOD_LINK_FROM", temp);
+        }
+        Long num = req.getModLinkSn();
+        if (!isNull(num)) {
+            numberCrit.put("CORRECT.MOD_LINK_SN", num);
         }
     }
 
