@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 
 <hibernate-mapping>
-    <class name="com.tiptech.tipqadatamodel.domain.RskTypePoAreaOfImpact" optimistic-lock="version" table="RSK_TYPE_POT_AREA_OF_IMPACT">
+    <class name="com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact" optimistic-lock="version" table="RSK_TYPE_POT_AREA_OF_IMPACT">
         <comment>RSK Type to Potential Areas Of Impact Relation table.</comment>
         <id name="rskTypePotAreaOfImpactPk" type="long">
             <column name="RSK_TYPE_POT_AREA_OF_IMPACT_PK" precision="10" scale="0"/>
