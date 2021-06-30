@@ -433,12 +433,18 @@ class ApqTaskPlanController extends AdvProductQualityController {
         return editorConfig;
     }
 
-    updateTaskDescriptionText() {
-        let row = this.getSelectedRow();
+    updateTaskDescriptionText(self) {
+        if (!self) {
+            self = this;
+        }
+        let row = self.getSelectedRow();
         if (row != null) {
-            this.isModified = true;
+            self.isModified = true;
             row.isTaskPlanTextRevised = 'T';
-            row.taskPlanText = this.taskDescText;
+            row.taskPlanText = self.taskDescText;
+            if (this.bindValue && this.bindValue == "taskDescText") {
+                row.taskPlanText = angular.copy(this.textValue);
+            }
         }
     }
 
@@ -466,11 +472,17 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     updateTaskResultsText(self) {
-        let row = this.getSelectedRow();
+        if (!self) {
+            self = this;
+        }
+        let row = self.getSelectedRow();
         if (row != null) {
-            this.isModified = true;
+            self.isModified = true;
             row.isResultTextRevised = 'T';
-            row.taskResultText = this.taskResultsText;
+            row.taskResultText = self.taskResultsText;
+            if (this.bindValue && this.bindValue == "taskResultsText") {
+                row.taskResultText = angular.copy(this.textValue);
+            }
         }
     }
 

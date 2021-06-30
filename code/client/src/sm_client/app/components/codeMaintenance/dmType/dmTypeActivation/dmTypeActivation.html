@@ -433,6 +433,15 @@
                     </label>
                 </div>
             </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label>{{vm.vari[0].PREFERRED_CHECK_OUT_DIRECTORY}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control" ng-model="vm.domain.dmType.defaultDocPath"
+                           ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                </div>
+            </div>
         </div>
     </div>
 </div>
