@@ -1,4 +1,4 @@
-// LINT_TAG 9B29F0FE239E292EC175EF68E89C40DBAD31D5435244DC2712746305B1367BBA
+// LINT_TAG C2019B1625D0F9175323D802AE428A7CF69EDA6271721BA9B3B232B99F89ECA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2188,7 +2188,7 @@ class CaIdentificationController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = (this.caRecord && this.caRecord.typeRev) ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
-            let caTypeBusinessUnit = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
+            let caTypeBusinessUnit = (this.caRecord && this.caRecord.caType) ? this.caRecord.businessUnit : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   'caIdentification',
@@ -3018,7 +3018,7 @@ class CaIdentificationController extends CorrectiveActionController {
         }
     }
 
-    partInfoFromItemMaster(rec) {
+    partInfoFromItemMaster(rec, flowableCustomElements) {
         if (this.caRecord) {
             this.caRecord.caBuyer = rec.partBuyer;
             this.caRecord.planner = rec.partPlanner;
@@ -3036,17 +3036,22 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.caEndItemSn = rec.endingSerialNumber;
             this.caRecord.caDrawNum = rec.drawingNumber;
         }
+        if (flowableCustomElements && flowableCustomElements.length > 0) {
+            flowableCustomElements = flowableCustomElements.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+            this.assignCustomDataToElement(flowableCustomElements, false, null, "G", true);
+        }
     }
 
     lookupPartNumber () {
         if (this.caRecord && this.caRecord.caPn) {
             let params = {
-                "partNumber":   this.caRecord.caPn,
-                "businessUnit": this.userData.businessUnit
+                "partNumber":                  this.caRecord.caPn,
+                "businessUnit":                this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             this.caIdentificationService.getItemMaster(params).then(data => {
                 if (data.itemMaster) {
-                    this.partInfoFromItemMaster(data.itemMaster);
+                    this.partInfoFromItemMaster(data.itemMaster, data.flowableCustomElements);
                 }
                 this.dataModified();
             });

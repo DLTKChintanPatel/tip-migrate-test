@@ -1,4 +1,4 @@
-// LINT_TAG 9D74DB094D9B0BE2DB4C280D386FED6BFB0C185EE28626E966850C6AC45B83A4
+// LINT_TAG 384C7FD9AB848F66D7FFFD796329FD4A5371E2E8893815E734739EEEBA4AB1B5
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3527,25 +3527,33 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     loadPartNumberDetails() {
         let params1 = {
-            "partNumber":   this.chProductComplaint.product.partNumber,
-            "businessUnit": this.userData.businessUnit,
-            "RStatus":      'A'
+            "partNumber":                  this.chProductComplaint.product.partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
         };
         if (this.chProductComplaint.product.partNumber != null && this.chProductComplaint.product.partNumber != undefined && this.chProductComplaint.product.partNumber != "") {
-            this.chProductComplaintService.getItemMasterList(params1).then(data1 => {
+            this.chProductComplaintService.getItemMaster(params1).then(data1 => {
                 if (data1.message) {
                     this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                     angular.element('#warningMessChDiscrep').modal('show');
                 } else {
-                    if (data1.itemMasterList.length > 0) {
-                        let itemMaster = data1.itemMasterList[0];
+                    if (data1.itemMaster) {
+                        let itemMaster = data1.itemMaster;
                         this.chProductComplaint.product.partDescription = itemMaster.partDesc;
+                        if (data1.flowableCustomElements && data1.flowableCustomElements.length > 0) {
+                            this.flowItemMasterCustomDataToChRecord(data1.flowableCustomElements);
+                        }
                     }
                 }
             });
         } else {
             this.chProductComplaint.product.partDescription = "";
         }
+    }
+
+    flowItemMasterCustomDataToChRecord(flowableCustomElementsData) {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 
     viewLetterList() {

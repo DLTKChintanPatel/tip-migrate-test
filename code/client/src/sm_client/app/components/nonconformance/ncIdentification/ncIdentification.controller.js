@@ -1,4 +1,4 @@
-// LINT_TAG 15C1E883761BB27F4EB2DF6A6781FEE0827D95232D03251E32FF6AE064168865
+// LINT_TAG 8AE0C79FA8A8C3D4259AF49411630F56DEF18C03C5F17CCD619EF09B334220B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5183,7 +5183,7 @@ class NcIdentificationController extends NonconformanceController {
         }, 0);
     }
 
-    partInfoFromItemMaster(rec, modlink) {
+    partInfoFromItemMaster(rec, modlink, flowableCustomElements) {
         //dont fill buyer if coming from RI and buyer is already entered
         if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
             this.ncRecord.ncBuyer = rec.partBuyer;
@@ -5215,6 +5215,14 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.partExtendedCost = null;
         }
         this.serialPattern = rec.patternNumber ? rec.patternNumber : "";
+        if (flowableCustomElements && flowableCustomElements.length > 0) {
+            this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
+        }
+    }
+
+    flowItemMasterCustomDataToNcRec(flowableCustomElementsData) {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, false, "G", true);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -6722,12 +6730,13 @@ class NcIdentificationController extends NonconformanceController {
             if (this.ncRecord.ncPn) {
                 this.partNumberQueryData = [];
                 let params = {
-                    "partNumber":   this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
-                    "businessUnit": this.userData.businessUnit
+                    "partNumber":                  this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
+                    "businessUnit":                this.userData.businessUnit,
+                    "fetchFlowableCustomElements": true
                 };
                 this.dataService.getItemMaster( params ).then( data =>{
                     if (data.data.itemMaster) {
-                        this.partInfoFromItemMaster(data.data.itemMaster);
+                        this.partInfoFromItemMaster(data.data.itemMaster, null, data.data.flowableCustomElements);
                     }
                 } );
             } else {

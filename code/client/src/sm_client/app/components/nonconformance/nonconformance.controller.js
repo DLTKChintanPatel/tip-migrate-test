@@ -1,4 +1,4 @@
-// LINT_TAG 8B4D3DB4288CB98F3F3647304C217C1962BC4369BEBB4BCEF6901E7F37B81F56
+// LINT_TAG 53CA2627A5426072B8E85874BB26E7C0FEAF077C41220CF669BE47B2D5AFD7AD
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -3084,7 +3084,14 @@ class NonconformanceController extends ComponentController {
                                 }
                                 if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById[key].attachmentSettings) {
                                     if ( !validationOnly ) {
-                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        if (isfromOtherModule) {
+                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                "NC", this.userData.businessUnit).then(data => {
+                                                this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                            });
+                                        } else {
+                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        }
                                     }
                                 }
                                 break;

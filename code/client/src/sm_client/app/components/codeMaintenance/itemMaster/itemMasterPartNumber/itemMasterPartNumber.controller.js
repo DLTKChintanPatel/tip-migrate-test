@@ -1,4 +1,4 @@
-// LINT_TAG 9233061FBA469DAE3281C49A5393AE405CB14810D5B8CDC1B9DE7176A049E367
+// LINT_TAG 75EE03A44B420A419ACC08056BBDC193F4B1FDCDD7B1381AAFEC372CBD45DD38
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -2707,7 +2707,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.findFormLoaded.dataSegment = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {
-                "appliesTo": "IM"
+                "appliesTo":                 "IM",
+                "disableAppliesToOperation": true
             };
             openDataSegmentFindForm(this, false, findFormParams, this.timeout);
         }, 0);
@@ -2742,21 +2743,17 @@ class ItemMasterPartNumber extends ItemMasterController {
             "moduleName":   "IM",
             "screenName":   this.name
         };
-        // this.customDataCaptureView = [];
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return this.itemMasterPartNumberService.getAllCustomElements(params).then(data => {
-                let message = this.getVariMessage(data.message);
-                if (message) {
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.elements && data.elements.length > 0) {
-                        this.hasCustomElement = true;
-                        this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
-                            this.prepareElementToDisplay(data.elements[i]);
-                            this.adminDrawerView.push(data.elements[i]);
-                        }
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.elements && data.elements.length > 0) {
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = false;
+                    for (let i = 0; i < data.elements.length; i++) {
+                        this.prepareElementToDisplay(data.elements[i]);
+                        this.adminDrawerView.push(data.elements[i]);
                     }
                 }
             });
@@ -2775,10 +2772,6 @@ class ItemMasterPartNumber extends ItemMasterController {
         elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
         //copy original value forcanFlowOver
         elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
-
-        if (elementToView.elementType === 'timeControlled') {
-            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
-        }
 
         if (this.isFromUIConfig) {
             elementToView.typeCodeSetup = true;
@@ -2800,8 +2793,6 @@ class ItemMasterPartNumber extends ItemMasterController {
         elementToView.ngChangeEventName = "dataChanged";
         elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
-        elementToView.bindValue2 = elementToView.elementId + 'ev2';
-        elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
         }
@@ -2851,13 +2842,10 @@ class ItemMasterPartNumber extends ItemMasterController {
                 "businessUnit":  this.itemMasterRecord.businessUnit
             };
             return this.itemMasterPartNumberService.getSavedCustomElementDataForIm(params).then(data => {
-                let message = this.getVariMessage(data.message);
-                if (message) {
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.customElementsData) {
-                        this.assignCustomDataToElement(data.customElementsData);
-                    }
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.customElementsData) {
+                    this.assignCustomDataToElement(data.customElementsData);
                 }
             });
         }
@@ -2878,7 +2866,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                    this.getMemoText( dataFromDb[i].textMtsn, "G" ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
@@ -2904,24 +2892,11 @@ class ItemMasterPartNumber extends ItemMasterController {
                             default:
                                 break;
                         }
+                        break;
                     }
                 }
             }
         }
-    }
-
-    getMemoTextByMtsn(mtsn) {
-        let memoTextParams = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'G',
-            "rStatus":      'A',
-            "mtsn":         mtsn
-        };
-        return this.dataService.getMemoText(memoTextParams).then(data => {
-            if (data.data) {
-                return data.data;
-            }
-        });
     }
 
     saveCustomElementsData(itemMasterRecord) {
@@ -2989,11 +2964,6 @@ class ItemMasterPartNumber extends ItemMasterController {
                         case 'date':
                         case 'datetime':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
-                            break;
-                        case 'timeControlled'://TODO:
-                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
-                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
                         default:
                             break;

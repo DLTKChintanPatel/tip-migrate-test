@@ -1,4 +1,4 @@
-// LINT_TAG CF92938B69BC129E304347938C0F8623CA3B247A07A2587B861BB098C8BA76EE
+// LINT_TAG E1F2CC9326695D1B9D02FAC6064898BCB2036C4EA0189EC827F7FDD53FE3018F
 /**
  * Base controller class
  */
@@ -2677,6 +2677,56 @@ class ComponentController {
         return supportedItems.filter((item, index, arr) => {
             return index === 0 || item !== arr[index - 1];
         });
+    }
+
+    getMemoText( mtsn, moduleName ) {
+        let deferred = this.$q.defer();
+        if (mtsn && moduleName) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "moduleType":   moduleName,
+                "rStatus":      'A',
+                "mtsn":         mtsn
+            };
+            this.dataService.getMemoText( params ).then( data => {
+                if ( data.data ) {
+                    deferred.resolve(data.data);
+                } else {
+                    deferred.resolve({});
+                }
+            } );
+        } else {
+            deferred.resolve({});
+        }
+        return deferred.promise;
+    }
+
+    copyAttachmentFromSourceModuleToDestModule(srcModule, srcBusinessUnit, srcAttachmentGroup, destModule, destBusinessUnit) {
+        let deferred = this.$q.defer();
+        if ( srcModule && destModule && srcAttachmentGroup && srcBusinessUnit && destBusinessUnit ) {
+            var copyAttachmentsDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = srcModule;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = srcBusinessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = srcAttachmentGroup;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = destModule;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = destBusinessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+
+            this.dataService.copyAttachments( copyAttachmentsDTO )
+                .then( result => {
+                    deferred.resolve(result.data);
+                } );
+        } else {
+            return deferred.resolve(0);
+        }
+        return deferred.promise;
     }
 }
 

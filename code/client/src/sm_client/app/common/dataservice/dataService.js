@@ -1,4 +1,4 @@
-// LINT_TAG 1C6D644B99DB2E91C8F74405B25998D2C3DB2FE8F4DAF3422938D3B2B1E71FE8
+// LINT_TAG 4F16DB7D708202FFF991BA3BE2C5593279A584521ADAD1E33AA55A6A61C4DEDB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9590,7 +9590,6 @@ class DataService {
         return this.doPut("securityGroup/rskTypeRel/update", params);
     }
 
-
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
@@ -10277,6 +10276,14 @@ class DataService {
 
     getPartCertificationBySupplierRevision(params) {
         return this.doPut('sm/getPartCertificationBySupplierRevision', params);
+    }
+
+    getSavedCustomElementDataForItemMaster(params) {
+        return this.doPut('im/dataCapture/getSavedData', params);
+    }
+
+    saveImCustomElementData(params) {
+        return this.doPut("im/dataCapture/saveData", params);
     }
 
     static factory($q, $http, restService) {

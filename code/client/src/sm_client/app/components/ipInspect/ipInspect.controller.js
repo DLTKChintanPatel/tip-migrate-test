@@ -1,4 +1,4 @@
-// LINT_TAG 943C3F7A8345325E5DA6AEA5EAC72502FC660D436503E71E8C4788BA11BB7C9D
+// LINT_TAG FDE3145610DD63CE08EEBB1313B3DC57D194D0BC36A8AFD9CAE11C0B65A126F4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4469,8 +4469,11 @@ class IpInspectController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage( this.warningMessage );
                 } else {
-                    if ( data.customElementsData ) {
+                    if ( data.customElementsData && data.customElementsData.length > 0) {
                         this.assignCustomDataToElement( data.customElementsData );
+                    } else {
+                        //no custom element has been recorded yet, try to flow over data to matching segmetns from item master
+                        this.loadPartNumberDetails();
                     }
                 }
             } );
@@ -4478,7 +4481,7 @@ class IpInspectController extends ComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.lookUpUIElementById ) {
@@ -4493,15 +4496,23 @@ class IpInspectController extends ComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                    this.getMemoText(dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "IP").then(data => {
+                                        let previousMemoText = this.customElementData[ dataFromDb[i].elementId ];
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? angular.copy(previousMemoText) : angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    if (isFromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "IP", this.userData.businessUnit).then(data => {
+                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
                                 }
                                 break;
                             case 'number':
@@ -4523,21 +4534,6 @@ class IpInspectController extends ComponentController {
                 }
             }
         }
-    }
-
-    /**Return memotext for mtsn*/
-    getMemoTextByMtsn( mtsn ) {
-        let riParams = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'IP',
-            "rStatus":      'A',
-            "mtsn":         mtsn
-        };
-        return this.dataService.getMemoText( riParams ).then( data => {
-            if ( data.data ) {
-                return data.data;
-            }
-        } );
     }
 
     /**Save custom element data in DB*/
@@ -4583,7 +4579,7 @@ class IpInspectController extends ComponentController {
                 }
             }
             for ( let key in this.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3')) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById[key]) {
                     let data = {};
                     data.elementId = key;
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
@@ -5433,6 +5429,38 @@ class IpInspectController extends ComponentController {
             this.inspectionProcessCodeGridData = this.inspectionProcessCodeGridData.filter(record => this.domain.processCodeByOperationStep.processCode != record.processCode);
             this.domain.processCodeByOperationStep = null;
         }
+    }
+
+    loadPartNumberDetails(populateOnlyCustomFields) {
+        let params = {
+            "partNumber":                  this.domain.inspectDetails.ipRec.partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
+        };
+        this.ipIdentService.getItemMaster(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.itemMaster) {
+                this.populatePartNumberRelatedFields(data.itemMaster, data.flowableCustomElements, populateOnlyCustomFields);
+            }
+        });
+    }
+
+    populatePartNumberRelatedFields(itemMasterRec, flowableCustomElements, populateOnlyCustomFields) {
+        if (!populateOnlyCustomFields) {
+            this.domain.inspectDetails.ipRec.partNumber = itemMasterRec.partNumber;
+            this.domain.inspectDetails.ipRec.partDesc = itemMasterRec.partDesc;
+            this.domain.inspectDetails.ipRec.partRevision = itemMasterRec.partRevision;
+            this.domain.inspectDetails.ipRec.partCriticalityCode = itemMasterRec.partCriticalityCode;
+        }
+        if (flowableCustomElements && flowableCustomElements.length > 0) {
+            this.flowItemMasterCustomDataToIpRec(flowableCustomElements);
+        }
+    }
+
+    flowItemMasterCustomDataToIpRec(flowableCustomElementsData) {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 }
 
