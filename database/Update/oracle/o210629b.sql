@@ -1,20 +1,20 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-   mods by: Enosis
-   date: 06/28/2021
+   mods by: Enosis.
+   date: 06/29/2021
    versions: 10.0.0.16
-   issue: TWJ-2687
-   desc: Update notification template content for dashboard escaping html tag sybmol
+   issue: TWJ-5484
+   desc: Added new Column ERP_PROPERTIES to G_INTERFACE_PROFILE
 */
-set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210628a';
+  filename := 'o210629b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -28,20 +28,24 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-    UPDATE G_NOTIFICATION_TEMPLATE
-    SET CONTENT = REPLACE(REPLACE(REPLACE(CONTENT, '<Trend Name>', '&lt;Trend Name&gt;'), '<Limit>', '&lt;Limit&gt;'), '<Value>', '&lt;Value&gt;'),
-    MODULE_TYPE = 'DASHBO'
-    WHERE MODULE_TYPE IN ('DASHBO', 'DashBo') 
-    AND DESCRIPTION IN ('Default High Alert Notification', 'Default Low Alert Notification')
-
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_INTERFACE_PROFILE ADD ERP_PROPERTIES CLOB';
+		
+	  EXCEPTION
+		WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
 	  commit;
-	
+	  
     end;
-  End If;
+  End If;	 
 END;
 /
+
 Exit;

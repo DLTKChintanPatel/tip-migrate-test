@@ -1,4 +1,4 @@
-// LINT_TAG B603623223995ADA6622713C73D091AD22478FFCEC5CBE1E0CAFADBE4B8D283A
+// LINT_TAG DE0D732C30A4D7F25A7FBA0E4CFD6B209DEE43C254E77C60F90EDDF6E1A397
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -34,6 +34,7 @@ public class TCMInventoryStatusDTO {
     private String dfltOpnCntnrTransVal;
     private String alwTransAllocLabWorkOnly;
     private String defaultForTraceConfig;
+    private String reactiveWhenDuplicate;
     
     public Long getTcmInvStatPk() {
         return tcmInvStatPk;
@@ -161,6 +162,14 @@ public class TCMInventoryStatusDTO {
 
     public void setDefaultForTraceConfig(String defaultForTraceConfig) {
         this.defaultForTraceConfig = defaultForTraceConfig;
+    }
+
+    public String getReactiveWhenDuplicate() {
+        return reactiveWhenDuplicate;
+    }
+
+    public void setReactiveWhenDuplicate(String reactiveWhenDuplicate) {
+        this.reactiveWhenDuplicate = reactiveWhenDuplicate;
     }
 
     public boolean validate() {

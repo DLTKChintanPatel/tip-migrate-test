@@ -1,4 +1,4 @@
-// LINT_TAG 5A1D1D9A243B36D82F17829364EFAA861D6189E3B725F3C0BA6FF46B781882C0
+// LINT_TAG 5C7089484F54D5BA1C404A9F0F0F7682562BA262A8E75710FCD48EBA0726B3D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,4 +126,7 @@ public class SAPOptions {
 
     @JsonProperty("allowablePersonnelType")
     public String allowablePersonnelType;
+
+    @JsonProperty("sapAgentServiceNames")
+    public SAPAgentServiceName sapAgentServiceNames = new SAPAgentServiceName();
 }

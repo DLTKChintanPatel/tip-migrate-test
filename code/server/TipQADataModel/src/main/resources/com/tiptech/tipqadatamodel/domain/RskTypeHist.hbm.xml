@@ -532,8 +532,8 @@
                 <comment>Allow Void Action From NEW: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:NEW (New)</comment>
             </column>
         </property>
-        <property name="alwVdFromWca" type="string">
-            <column name="ALW_VD_FROM_WCA" length="1" not-null="true">
+        <property name="alwVdFromWp" type="string">
+            <column name="ALW_VD_FROM_WP" length="1" not-null="true">
                 <comment>Allow Void Action From WP: Sets up the system to allow this type of CA document to be voided by authorized users even after it has been:WP (Waiting
                     Processing)</comment>
             </column>
@@ -795,7 +795,7 @@
             </column>
         </property>
         <property name="escNotifyWp" type="java.lang.Long">
-            <column name="ESC_NOTIFY_WCA" precision="5" scale="0">
+            <column name="ESC_NOTIFY_WP" precision="5" scale="0">
                 <comment>Warn User: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
                     then it goes straight to Escalation.Example: RSK Type AA: Status Warn User WP = 3; Status WP = 5, RSK Type AA0000001 is assigned to RJW. Immediately
@@ -804,7 +804,7 @@
             </column>
         </property>
         <property name="escOverdueWp" type="java.lang.Long">
-            <column name="ESC_OVERDUE_WCA" precision="5" scale="0">
+            <column name="ESC_OVERDUE_WP" precision="5" scale="0">
                 <comment>Escalation: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
                     assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: RSK Type AA: Status Warn
@@ -1151,96 +1151,96 @@
         <property name="useEmailForRsk" type="string">
             <column name="USE_EMAIL_FOR_RSK" length="1" not-null="true"/>
         </property>
-<!--        <property name="riskPriorityMedThres" type="java.lang.Long">-->
-<!--            <column name="RISK_PRIORITY_MED_THRES" precision="10" scale="0">-->
-<!--                <comment>This parameter indicates the Risk Priority Medium threshold.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityHighThres" type="java.lang.Long">-->
-<!--            <column name="RISK_PRIORITY_HIGH_THRES" precision="10" scale="0">-->
-<!--                <comment>This parameter indicates the Risk Priority High threshold.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityExtrThres" type="java.lang.Long">-->
-<!--            <column name="RISK_PRIORITY_EXTR_THRES" precision="10" scale="0">-->
-<!--                <comment>This parameter indicates the Risk Priority Extreme threshold.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityLowColor" type="string">-->
-<!--            <column length="7" name="RISK_PRIORITY_LOW_COLOR">-->
-<!--                <comment>The parameter indicates the Risk Priority Low color.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityMedColor" type="string">-->
-<!--            <column length="7" name="RISK_PRIORITY_MED_COLOR">-->
-<!--                <comment>The parameter indicates the Risk Priority Medium color.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityHighColor" type="string">-->
-<!--            <column length="7" name="RISK_PRIORITY_HIGH_COLOR">-->
-<!--                <comment>The parameter indicates the Risk Priority High color.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityExtrColor" type="string">-->
-<!--            <column length="7" name="RISK_PRIORITY_EXTR_COLOR">-->
-<!--                <comment>The parameter indicates the Risk Priority Extreme color.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityLowCaReq" type="string">-->
-<!--            <column length="1" name="RISK_PRIORITY_LOW_CA_REQ" not-null="true" default="'F'">-->
-<!--                <comment>The parameter indicates whether a CA is required for Risk Priority Low.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityMedCaReq" type="string">-->
-<!--            <column length="1" name="RISK_PRIORITY_MED_CA_REQ" not-null="true" default="'F'">-->
-<!--                <comment>The parameter indicates whether a CA is required for Risk Priority Medium.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityHighCaReq" type="string">-->
-<!--            <column length="1" name="RISK_PRIORITY_HIGH_CA_REQ" not-null="true" default="'T'">-->
-<!--                <comment>The parameter indicates whether a CA is required for Risk Priority High.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="riskPriorityExtrCaReq" type="string">-->
-<!--            <column length="1" name="RISK_PRIORITY_EXTR_CA_REQ" not-null="true" default="'T'">-->
-<!--                <comment>The parameter indicates whether a CA is required for Risk Priority Extreme.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="limitTaskPlanComplete" type="string">-->
-<!--            <column length="1" name="LIMIT_TASK_PLAN_COMPLETE" not-null="true" default="'N'">-->
-<!--                <comment>The parameter indicates an NMP value for whether to prevent Task Plan Row Completion when the Re-Evaluation RPN value is Greater Than Specified.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="specifiedRpn" type="long">-->
-<!--            <column name="SPECIFIED_RPN" precision="10" scale="0" not-null="true" default="0">-->
-<!--                <comment>This parameter indicates the Specified RPN for preventing Task Plan Row Completion.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="reqAllLinkedCaCls" type="string">-->
-<!--            <column length="1" name="REQ_ALL_LINKED_CA_CLS" not-null="true" default="'F'">-->
-<!--                <comment>The parameter indicates whether all linked CA's are required to be Closed before completing an RSK Record.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="alwTaskPlanCompleteWoCa" type="string">-->
-<!--            <column length="1" name="ALW_TASK_PLAN_COMPLETE_WO_CA" not-null="true" default="'N'">-->
-<!--                <comment>The parameter indicates an NMP value for whether to allow individual RSK Task Plan Records to be Completed when a Record Requires a CA and no CA has been Created.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="reqClsCaForTaskPlanComp" type="string">-->
-<!--            <column length="1" name="REQ_CLS_CA_FOR_TASK_PLAN_COMP" not-null="true" default="'N'">-->
-<!--                <comment>The parameter indicates an NMP value for whether to require a linked CA to be Closed when Completing an Individual Task Plan Record.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="transferTextForCa" type="string">-->
-<!--            <column length="1" name="TRANSFER_TEXT_FOR_CA" not-null="true" default="'T'">-->
-<!--                <comment>The parameter indicates whether to Transfer Text when Generating a Corrective Action.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
-<!--        <property name="useRskTypeToCaTypeRel" type="string">-->
-<!--            <column length="1" name="USE_RSK_TYPE_TO_CA_TYPE_REL" not-null="true" default="'F'">-->
-<!--                <comment>The parameter indicates whether to use the RSK Type to CA Type Relation.</comment>-->
-<!--            </column>-->
-<!--        </property>-->
+        <property name="riskPriorityMedThres" type="java.lang.Long">
+            <column name="RISK_PRIORITY_MED_THRES" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority Medium threshold.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighThres" type="java.lang.Long">
+            <column name="RISK_PRIORITY_HIGH_THRES" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority High threshold.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrThres" type="java.lang.Long">
+            <column name="RISK_PRIORITY_EXTR_THRES" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority Extreme threshold.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityLowColor" type="string">
+            <column length="7" name="RISK_PRIORITY_LOW_COLOR">
+                <comment>The parameter indicates the Risk Priority Low color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityMedColor" type="string">
+            <column length="7" name="RISK_PRIORITY_MED_COLOR">
+                <comment>The parameter indicates the Risk Priority Medium color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighColor" type="string">
+            <column length="7" name="RISK_PRIORITY_HIGH_COLOR">
+                <comment>The parameter indicates the Risk Priority High color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrColor" type="string">
+            <column length="7" name="RISK_PRIORITY_EXTR_COLOR">
+                <comment>The parameter indicates the Risk Priority Extreme color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityLowCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_LOW_CA_REQ" not-null="true" default="'F'">
+                <comment>The parameter indicates whether a CA is required for Risk Priority Low.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityMedCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_MED_CA_REQ" not-null="true" default="'F'">
+                <comment>The parameter indicates whether a CA is required for Risk Priority Medium.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_HIGH_CA_REQ" not-null="true" default="'T'">
+                <comment>The parameter indicates whether a CA is required for Risk Priority High.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_EXTR_CA_REQ" not-null="true" default="'T'">
+                <comment>The parameter indicates whether a CA is required for Risk Priority Extreme.</comment>
+            </column>
+        </property>
+        <property name="limitTaskPlanComplete" type="string">
+            <column length="1" name="LIMIT_TASK_PLAN_COMPLETE" not-null="true" default="'N'">
+                <comment>The parameter indicates an NMP value for whether to prevent Task Plan Row Completion when the Re-Evaluation RPN value is Greater Than Specified.</comment>
+            </column>
+        </property>
+        <property name="specifiedRpn" type="long">
+            <column name="SPECIFIED_RPN" precision="10" scale="0" not-null="true" default="0">
+                <comment>This parameter indicates the Specified RPN for preventing Task Plan Row Completion.</comment>
+            </column>
+        </property>
+        <property name="reqAllLinkedCaCls" type="string">
+            <column length="1" name="REQ_ALL_LINKED_CA_CLS" not-null="true" default="'F'">
+                <comment>The parameter indicates whether all linked CA's are required to be Closed before completing an RSK Record.</comment>
+            </column>
+        </property>
+        <property name="alwTaskPlanCompleteWoCa" type="string">
+            <column length="1" name="ALW_TASK_PLAN_COMPLETE_WO_CA" not-null="true" default="'N'">
+                <comment>The parameter indicates an NMP value for whether to allow individual RSK Task Plan Records to be Completed when a Record Requires a CA and no CA has been Created.</comment>
+            </column>
+        </property>
+        <property name="reqClsCaForTaskPlanComp" type="string">
+            <column length="1" name="REQ_CLS_CA_FOR_TASK_PLAN_COMP" not-null="true" default="'N'">
+                <comment>The parameter indicates an NMP value for whether to require a linked CA to be Closed when Completing an Individual Task Plan Record.</comment>
+            </column>
+        </property>
+        <property name="transferTextForCa" type="string">
+            <column length="1" name="TRANSFER_TEXT_FOR_CA" not-null="true" default="'T'">
+                <comment>The parameter indicates whether to Transfer Text when Generating a Corrective Action.</comment>
+            </column>
+        </property>
+        <property name="useRskTypeToCaTypeRel" type="string">
+            <column length="1" name="USE_RSK_TYPE_TO_CA_TYPE_REL" not-null="true" default="'F'">
+                <comment>The parameter indicates whether to use the RSK Type to CA Type Relation.</comment>
+            </column>
+        </property>
         <property name="useRskToStdText" type="string">
             <column name="USE_RSK_TO_STD_TEXT" length="1" default="'M'">
                 <comment>Schedule Automation: Indicates if the schedule status of RSK Task Code and RSK Processing will
