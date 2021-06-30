@@ -1,4 +1,4 @@
-// LINT_TAG 8F3F77AFD051AC3854D6E9198A82F0D7532AD9E1DF255B3F798435121FE4691
+// LINT_TAG DD59008B6E4EA077978DAFB7146EDBF3B5A43ADBE33E76646FE0B77B3DAB6821
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1456,12 +1456,15 @@ class CorrectiveActionController extends ComponentController {
     }
 
     caSubscriptionClickOk () {
-        this.caSubscriptionSaveSuccessAction = () => {
-            this.timeout(() => {
-                angular.element('#caSubscriptionCloseButton').trigger('click');
-            }, 0);
-        };
-        this.saveCaSubscription();
+        if (this.canSaveCaSubscription()) {
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.caSubscriptionSaveSuccessAction = () => {
+                this.timeout(() => {
+                    angular.element('#caSubscriptionCloseButton').trigger('click');
+                }, 0);
+            };
+        }
     }
 
     caSubscriptionClickCancel () {

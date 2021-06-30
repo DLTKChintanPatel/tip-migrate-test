@@ -1,4 +1,4 @@
-// LINT_TAG 384C7FD9AB848F66D7FFFD796329FD4A5371E2E8893815E734739EEEBA4AB1B5
+// LINT_TAG 8FD51D2F33C889EEDF0C70CE720B966704FD2EBAC99A4ECA1E5B732B13BD0209
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3243,19 +3243,25 @@ class ChProductComplaintController extends ComplaintHandlingController {
         }
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         if ( this.chRecord ) {
             switch ( eventType ) {
                 case "stateChange":
-                    super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
-                    // this.saveData();
+
+                    if (event && this.domain.isChUpdating) {
+                        doLogout = false;
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        break;
+                    }
+
+                    super.cleanup();
                     if ( ( !super.getGoingToState().includes( "app.complainthandling" ) || super.getGoingToState().includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                         super.unlockCh( this.chRecord.chsn );
-                    } else {
-                        // this.updateMemosTextForLetter();
                     }
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);

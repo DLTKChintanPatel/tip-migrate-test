@@ -683,6 +683,14 @@
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.vendor" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
                                     <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.vendorAllowableCompanyCodes" name="none" autocomplete="off">
                                 </div>
@@ -707,13 +715,23 @@
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INTERFACE_CUSTOMER_MASTER}}">{{vm.vari[0].CUSTOMER_MASTER}}</legend>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6" style="text-align:left;">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
-                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.customerAllowableCompanyCodes" name="none" autocomplete="off">
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.customer" name="none" autocomplete="off">
+                                </div>
                             </div>
                         </div>
-                        <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vm.vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.customerAllowableCompanyCodes" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
                     </fieldset>
                 </div>
             </div>
@@ -723,6 +741,14 @@
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_MASTER}}">{{vm.vari[0].ITEM_MASTER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.itemMaster" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
@@ -752,6 +778,14 @@
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.POLine" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
                                     <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.poLineAllowablePlants" name="none" autocomplete="off">
                                 </div>
@@ -774,6 +808,14 @@
         <div ng-if="vm.queryData.agentType == 'BOM'">
             <div class="row margin-btn-rows">
                 <div class="col-md-8">
+                    <div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6" style="text-align:left;">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.bom" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
                     <div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6" style="text-align:left;">
@@ -800,13 +842,23 @@
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</legend>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6" style="text-align:left;">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.workCenterAllowablePlants" name="none" autocomplete="off">
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.workCenter" name="none" autocomplete="off">
+                                </div>
                             </div>
                         </div>
-                        <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.workCenterAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
                     </fieldset>
                 </div>
             </div>
@@ -816,13 +868,23 @@
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</legend>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6" style="text-align:left;">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.projectAllowablePlants" name="none" autocomplete="off">
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.project" name="none" autocomplete="off">
+                                </div>
                             </div>
                         </div>
-                        <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.projectAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
                     </fieldset>
                 </div>
             </div>
@@ -832,6 +894,14 @@
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RECEIVER}}">{{vm.vari[0].RECEIVER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.receiver" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
@@ -859,13 +929,23 @@
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INVENTORY}}">{{vm.vari[0].INVENTORY}}</legend>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6" style="text-align:left;">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.inventoryAllowablePlants" name="none" autocomplete="off">
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.inventory" name="none" autocomplete="off">
+                                </div>
                             </div>
                         </div>
-                        <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.inventoryAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
                     </fieldset>
                 </div>
             </div>
@@ -875,13 +955,23 @@
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ROUTING}}">{{vm.vari[0].ROUTING}}</legend>
-                        <div class="row margin-btn-rows">
-                            <div class="col-md-6" style="text-align:left;">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
-                                <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.routingAllowablePlants" name="none" autocomplete="off">
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.routing" name="none" autocomplete="off">
+                                </div>
                             </div>
                         </div>
-                        <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}">{{vm.vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.routingAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
                     </fieldset>
                 </div>
             </div>
@@ -891,6 +981,14 @@
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.workOrder" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
@@ -948,7 +1046,15 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ROUTING}}">{{vm.vari[0].COMMODITY}}</legend>
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMODITY}}">{{vm.vari[0].COMMODITY}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.commodity" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
@@ -978,6 +1084,14 @@
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.personnel" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAP_ALLOWABLE_PERSONNEL_TYPE}}">{{vm.vari[0].SAP_ALLOWABLE_PERSONNEL_TYPE}}</label>
                                     <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.allowablePersonnelType" name="none" autocomplete="off">
                                 </div>
@@ -1001,6 +1115,14 @@
                 <div class="col-md-8">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.repairOrder" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6" style="text-align:left;">
