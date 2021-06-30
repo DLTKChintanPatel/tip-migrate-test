@@ -2607,7 +2607,7 @@ class ComponentController {
 
     doFocus(focusId) {
         if (focusId) {
-            $('#' + focusId).focus();
+            document.getElementById(focusId).focus();
         }
     }
 
