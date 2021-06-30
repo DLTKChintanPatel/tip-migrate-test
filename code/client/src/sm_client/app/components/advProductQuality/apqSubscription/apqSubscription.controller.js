@@ -1,4 +1,4 @@
-// LINT_TAG 86FED6F98A968C2DA0DA1A226EC107EC20DA2047952BCEB8668B066F85098596
+// LINT_TAG A381919EDE2795CF8B4B78ACDBE7D47B445E308604A79E051116119D16F1A9E7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -501,11 +501,7 @@ class ApqSubscriptionController extends ComponentController {
 
     apqSubscriptionClickOk() {
         if (this.apqSubscriptionModified) {
-            this.saveApqSubscription().then(data => {
-                if (data) {
-                    angular.element('#apqSubscriptionModal').modal('hide');
-                }
-            });
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             angular.element('#apqSubscriptionModal').modal('hide');
         }

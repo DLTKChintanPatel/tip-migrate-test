@@ -1,4 +1,4 @@
-// LINT_TAG F15B5B906CEA6B927F12F3A9980D3AA427A7444646E6B516D6CEA58D51BEFF4E
+// LINT_TAG E14DB91A3FA8F438407734EB3FB6DD98F665EF4492A170A1FFF7DAAAFD3B99F
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -360,7 +360,15 @@ class assetRepairFormViewController extends AssetRepairController {
                         this.domain.repairCodeList = data.gtRepairCdList;
                         this.domain.repairCodeListFormatted = {};
                         this.domain.repairCodeList.forEach(elem => this.domain.repairCodeListFormatted[elem.repairCode] = elem.repairCode + " - " + elem.repairDesc);
-                        this.domain.repairCodeListFormatted.sort();
+                        this.domain.repairCodeListFormatted = Object.fromEntries(Object.entries(this.domain.repairCodeListFormatted).sort(([ , a ], [ , b ]) => {
+                            if (this.isNullOrEmpty(a)) {
+                                return 1;
+                            } else if (this.isNullOrEmpty(b)) {
+                                return -1;
+                            } else {
+                                return a.localeCompare(b);
+                            }
+                        }));
                     }
                 } );
         }

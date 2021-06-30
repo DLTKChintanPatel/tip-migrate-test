@@ -1,4 +1,4 @@
-// LINT_TAG 47ED9D4F017248E330FBDEF3A1590F523B685C0860A6D467B0C66B7253662E60
+// LINT_TAG 6710FAEAC5912FC3C4E537C4FF800C5611EB6238751C12F870C522C8E1D1D4A1
 'use strict';
 import $log from 'hlog';
 
@@ -24,6 +24,7 @@ class DmProcessDomain {
         this.screenViewOnly = false;
 
         this.sessionVariables = null;
+        this.gridSettings = {};
 
         this.dmData = {
             "dmRecord":     {},

@@ -119,8 +119,10 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-3 col-sm-3">
-                                            <input type="input" maxlength = "3" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-model="vm.domain.ncType.dfltDispMngDispCode" ng-change="vm.dataModified();"
+                                            <input type="input" capitalize="true" maxlength = "3" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-model="vm.domain.ncType.dfltDispMngDispCode" ng-change="vm.dataModified();"
                                             ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_DISPOSITION_CODE_FOR_DISPOSITION_MANAGER, 'Default_Disp_Code_for_Disp_Manager', '9e47da6d057c835f736b1aec4c0bcec0d63ff059b0bfef6d63b041f802e4a698:10')"/>
+                                            <span ng-hide="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer;left: calc(100% - 46px);"
+                                            ng-click="vm.openDispositionCodeFindForm()"><i class="fa fa-ellipsis-v"/></span>
                                         </div>
                                         <div class="col-md-9 col-sm-9">
                                             <label >{{vm.vari[0].DEFAULT_DISPOSITION_CODE_FOR_DISPOSITION_MANAGER}}</label>
@@ -247,14 +249,14 @@
                             <label>{{vm.vari[0].DISCREPANCY_DESCRIPTION}}</label>
                             <input type="text" ng-disabled="vm.screenIsViewOnly" maxlength = "30" class="form-control" ng-model="vm.domain.ncType.discrepancyDesc" name="discrepancyDesc" ng-change="vm.dataModified();" autocomplete="off"
                             ng-blur="vm.validateDiscrepancyDescOnBlur()">
-                            <span ng-disabled="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px; left: calc(100% - 46px);"
+                            <span ng-hide="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px; left: calc(100% - 46px);"
                                 ng-click="vm.openDiscrepancyDescFindForm()"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                         <div class="col-xs-12 col-md-4">
                             <label>{{vm.vari[0].DISPOSITION_DESCRIPTION}}</label>
                             <input type="text" ng-disabled="vm.screenIsViewOnly" maxlength = "30" class="form-control" ng-model="vm.domain.ncType.dispositionDesc" name="dispositionDesc" ng-change="vm.dataModified();" autocomplete="off"
                             ng-blur="vm.validateDispositionDescOnBlur()">
-                            <span ng-disabled="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px;left: calc(100% - 46px);"
+                            <span ng-hide="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px;left: calc(100% - 46px);"
                                 ng-click="vm.openDispositionDescFindForm()"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                 </fieldset>
@@ -279,3 +281,4 @@
 
 <!-- Find Form -->
 <tipstddispositionfindform lang="vm.vari[0]" pagescope="vm"></tipstddispositionfindform>
+<tipdispositioncodefindform lang="vm.vari[0]" pagescope="vm"></tipdispositioncodefindform>
