@@ -9681,8 +9681,16 @@ class DataService {
         return this.doPut('apq/deleteApqProcessReportRecord', params);
     }
 
+    deleteRskProcessReportRecord(params) {
+        return this.doPut('rsk/deleteRskProcessReportRecord', params);
+    }
+
     getApqListForEscApq(params) {
         return this.doPut('apq/getApqListForEscApq', params);
+    }
+
+    getRskListForEscRsk(params) {
+        return this.doPut('rsk/getRskListForEscRsk', params);
     }
 
     getApqTypeListforCurrentBu(params) {
