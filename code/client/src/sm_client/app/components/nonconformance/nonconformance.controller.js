@@ -1,4 +1,4 @@
-// LINT_TAG 8B4D3DB4288CB98F3F3647304C217C1962BC4369BEBB4BCEF6901E7F37B81F56
+// LINT_TAG BAB08265011D2F9351C62005A681214142EE7A8F0FFFE9DA14EA3F7A68491757
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1798,10 +1798,13 @@ class NonconformanceController extends ComponentController {
     }
 
     ncSubscriptionClickOk() {
-        this.ncSubscriptionSaveSuccessAction = () => {
-            angular.element('#ncSubscriptionModal').modal('hide');
-        };
-        this.saveNcSubscription();
+        if (this.canSaveNcSubscription()) {
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.ncSubscriptionSaveSuccessAction = () => {
+                angular.element('#ncSubscriptionModal').modal('hide');
+            };
+        }
     }
 
     ncSubscriptionClickCancel() {
@@ -2069,7 +2072,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canCreateNcSubscription() {
-        if ((this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
+        if (!this.ncSubscriptionModified && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
             this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
             if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
                 for (let row of this.ncSubscriptionGridData) {

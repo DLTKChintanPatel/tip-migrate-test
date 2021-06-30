@@ -1,4 +1,4 @@
-// LINT_TAG 7D9127D37117863E151D13ACEFD96D6A51EF01738927624DB163190C97483A4E
+// LINT_TAG 6B895FEC9C868A49D8A71FD69AE23E255CCC1895A14B1D57B88A8D965CD42117
 'use strict';
 import $log from 'hlog';
 var controller = {};
@@ -27,11 +27,11 @@ class DownloadFileController {
         return vari && vari[0] && vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     }
 
-    downloadFileFromServer (method, name, fields) {
+    downloadFileFromServer (method, name, fields, overrideFilename) {
         if (!window.showDirectoryPicker || !this.isActivated()) {
-            return this.downloadFileAsLegacy(method, name, fields);
+            return this.downloadFileAsLegacy(method, name, fields, overrideFilename);
         } else {
-            return this.downloadFileToDirectory(method, name, fields);
+            return this.downloadFileToDirectory(method, name, fields, overrideFilename);
         }
     }
 
@@ -89,8 +89,8 @@ class DownloadFileController {
         if (this.dataService.directoryHandle) {
             return this.saveFileToDirectory(filename, data);
         } else {
-            window.showDirectoryPicker().then(directoryHandle => {
-                directoryHandle.requestPermission({ "mode": 'readwrite' }).then(isGranted => {
+            return window.showDirectoryPicker().then(directoryHandle => {
+                return directoryHandle.requestPermission({ "mode": 'readwrite' }).then(isGranted => {
                     if (isGranted == 'granted') {
                         this.dataService.directoryHandle = directoryHandle;
                         return this.saveFileToDirectory(filename, data);
@@ -119,7 +119,7 @@ class DownloadFileController {
         }
     }
 
-    downloadFileToDirectory (method, name, fields) {
+    downloadFileToDirectory (method, name, fields, overrideFilename) {
         let promise = null;
         if (method == 'POST') {
             this.dataService.updateRequests(false);
@@ -141,18 +141,23 @@ class DownloadFileController {
             let message = resp.headers('Warning');
             if (message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
             } else {
-                let filename = this.getFilename(resp);
+                let filename = overrideFilename ? overrideFilename : this.getFilename(resp);
                 if (!this.checkFileAlreadyDownloaded(filename)) {
                     this.messageDialogBoxService.show(this.dataService.returnLanguage()[0].THE_FILE_WILL_BE_DOWNLOADED_FOR_VIEWING.replace('%1%', filename), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        return this.trySaveFileToDirectory(filename, resp.data);
+                        return this.trySaveFileToDirectory(filename, resp.data).then(() => {
+                            return true;
+                        });
                     });
+                } else {
+                    return true;
                 }
             }
         });
     }
 
-    downloadFileAsLegacy (method, name, fields) {
+    downloadFileAsDataFromServer (method, name, fields) {
         let promise = null;
         if (method == 'POST') {
             this.dataService.updateRequests(false);
@@ -174,14 +179,49 @@ class DownloadFileController {
             let message = resp.headers('Warning');
             if (message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return null;
             } else {
                 let filename = this.getFilename(resp);
+                return {
+                    "filename": filename,
+                    "data":     resp.data
+                };
+            }
+        });
+    }
+
+    downloadFileAsLegacy (method, name, fields, overrideFilename) {
+        let promise = null;
+        if (method == 'POST') {
+            this.dataService.updateRequests(false);
+            promise = this.$http({
+                "method":  method,
+                "url":     this.dataService.API_BASE_URL + name,
+                "data":    this.convertFieldsIntoString(fields),
+                "headers": {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                    'Accept':       '*/*'
+                },
+                "responseType": 'blob'
+            });
+        } else {
+            promise = this.dataService.doPut(name, fields, undefined, { "responseType": "blob" });
+        }
+        return promise.then((resp) => {
+            this.dataService.updateReponses(false);
+            let message = resp.headers('Warning');
+            if (message) {
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            } else {
+                let filename = overrideFilename ? overrideFilename : this.getFilename(resp);
                 let dllink = document.createElement('a');
                 dllink.href = window.URL.createObjectURL(resp.data);
                 dllink.setAttribute("download", filename);
                 document.body.appendChild(dllink);
                 dllink.click();
                 document.body.removeChild(dllink);
+                return true;
             }
         });
     }
@@ -217,8 +257,12 @@ class DownloadFileController {
     }
 }
 
-export function downloadFileFromServer(method, name, fields) {
-    return controller.downloadFileFromServer(method, name, fields);
+export function downloadFileFromServer (method, name, fields, overrideFilename = null) {
+    return controller.downloadFileFromServer(method, name, fields, overrideFilename);
+}
+
+export function downloadFileAsDataFromServer (method, name, fields) {
+    return controller.downloadFileAsDataFromServer(method, name, fields);
 }
 
 export default DownloadFileController;

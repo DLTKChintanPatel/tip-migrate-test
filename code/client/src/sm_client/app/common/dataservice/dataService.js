@@ -1,4 +1,4 @@
-// LINT_TAG 1C6D644B99DB2E91C8F74405B25998D2C3DB2FE8F4DAF3422938D3B2B1E71FE8
+// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -45,6 +45,7 @@ class DataService {
         this.directoryHandle = null;
         this.savedFiles = [];
         this.editedFiles = [];
+        this.checkedInFiles = [];
     }
 
     deleteFilesFromDirectory () {
@@ -53,6 +54,23 @@ class DataService {
         this.editedFiles = [];
         return Promise.all(savedFiles.map(item => {
             return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
+    }
+
+    registerCheckedInFile(directoryHandle, filename) {
+        this.checkedInFiles.push({
+            "directoryHandle": directoryHandle,
+            "filename":        filename
+        });
+    }
+
+    deleteCheckedInFiles () {
+        let checkedInFiles = this.checkedInFiles;
+        this.checkedInFiles = [];
+        return Promise.all(checkedInFiles.map(item => {
+            return item.directoryHandle.removeEntry(item.filename).then(() => {
             }, () => {
             });
         }));
@@ -9590,7 +9608,6 @@ class DataService {
         return this.doPut("securityGroup/rskTypeRel/update", params);
     }
 
-
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
@@ -9627,6 +9644,11 @@ class DataService {
         return this.doPut('apq/getApqVoidData', params);
     }
 
+
+    getRskVoidList(params) {
+        return this.doPut('rsk/getRskVoidData', params);
+    }
+
     voidApq(params) {
         return this.doPut('apq/voidApqDocument', params);
     }
@@ -9643,8 +9665,16 @@ class DataService {
         return this.doPut('apq/getApqProcessReportList', params);
     }
 
+    getRskProcessReportList(params) {
+        return this.doPut('rsk/getRskProcessReportList', params);
+    }
+
     updateSaveApqProcessReportRecord(params) {
         return this.doPut('apq/updateSaveApqProcessReportRecord', params);
+    }
+
+    updateSaveRskProcessReportRecord(params) {
+        return this.doPut('rsk/updateSaveRskProcessReportRecord', params);
     }
 
     deleteApqProcessReportRecord(params) {
@@ -9847,6 +9877,17 @@ class DataService {
         return this.doPut('rsk/getRskTaskPlanList', params);
     }
 
+    getRskTypePotentialAreasOfImpactList(params) {
+        return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
+    }
+
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
+    }
+
+    deleteRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
+    }
 
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
