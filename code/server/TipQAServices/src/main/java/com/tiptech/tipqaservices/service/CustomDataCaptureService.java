@@ -1,4 +1,4 @@
-// LINT_TAG 946824F036C93EF82246953E40B416F1AD0F8EFDC69EEE8979A4C5E58953FA1E
+// LINT_TAG 6FD2367D32A8F0F83D03223ECC5299E873E0FC63E41431008D09D21D8D056574
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,10 +12,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.LongNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.gson.Gson;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
@@ -257,6 +259,12 @@ public class CustomDataCaptureService {
 
     @Autowired
     private ReportService reportService;
+
+    @Autowired
+    private MemosDAO memosDAO;
+
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
     
     public class AttributeClass {
         
@@ -3055,5 +3063,43 @@ public class CustomDataCaptureService {
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
+    }
+
+    public NcCustomElementDataDTO flowItemMasterElementValueToModuleRecord(CustomElementDTO element, ImCustomData imCustomData, String moduleType) throws Exception {
+        NcCustomElementDataDTO elementData = new NcCustomElementDataDTO();
+        elementData.setElementId(element.getElementId());
+        elementData.setGUiElementsFk(element.getGUiElementsPk());
+        switch (element.getElementType()) {
+            case "input":
+            case "checkbox":
+            case "dropdown":
+            case "radiogroup":
+            case "receiverInterface":
+                elementData.setTextValue(imCustomData.getTextValue());
+                break;
+            case "number":
+                elementData.setNumberValue(imCustomData.getNumberValue());
+                break;
+            case "date":
+            case "datetime":
+            case "datetimewithstamp":
+                elementData.setDateValue(imCustomData.getDateValue());
+                break;
+            case "textarea":
+            case "attachmentbarWithTextarea":
+                elementData.setTextMtsn(memosDAO.copyMemo("G", imCustomData.getTextMtsn(), imCustomData.getBusinessUnit(), moduleType, element.getBusinessUnit()));
+                if(imCustomData.getAttachmentGrp() != 0) {
+                    elementData.setAttachmentGrp(attachmentsDAO.copyAttachmentGroup("G", imCustomData.getAttachmentGrp(), imCustomData.getBusinessUnit(), moduleType, element.getBusinessUnit()));
+                }
+                break;
+            case "timeControlled":
+                elementData.setElapsedTime(imCustomData.getElapsedTime());
+                elementData.setStartTime(imCustomData.getStartTime());
+                elementData.setEndTime(imCustomData.getEndTime());
+                break;
+            default:
+                break;
+        }
+        return elementData;
     }
 }
