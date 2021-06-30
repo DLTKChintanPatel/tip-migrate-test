@@ -10,52 +10,84 @@
             </generator>
         </id>
         <property name="textValue" type="string">
-            <column name="TEXT_VALUE" length="255"/>
+            <column name="TEXT_VALUE" length="255">
+                <comment>Store data segment text value</comment>
+            </column>
         </property>
         <property name="numberValue" type="big_decimal">
-            <column name="NUMBER_VALUE" precision="14" scale="4"/>
+            <column name="NUMBER_VALUE" precision="14" scale="4">
+                <comment>Store data segment number value</comment>
+            </column>
         </property>
         <property name="dateValue" type="timestamp">
-            <column name="DATE_VALUE" />
+            <column name="DATE_VALUE">
+                <comment>Store data segment date value</comment>
+            </column>
         </property>
         <property name="textMtsn" type="long">
-            <column name="TEXT_MTSN" precision="10" scale="0" not-null="true"/>
+            <column name="TEXT_MTSN" precision="10" scale="0" not-null="true">
+                <comment>Store the memo text serial number for text box data segment value</comment>
+            </column>
         </property>
         <property name="attachmentGrp" type="long">
-            <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true"/>
+            <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true">
+                <comment>Storey group no for attachments collected in attachment type segment</comment>
+            </column>
         </property>
         <property name="startTime" type="timestamp">
-            <column name="START_TIME"/>
+            <column name="START_TIME">
+                <comment>Store start time of time duration segment</comment>
+            </column>
         </property>
         <property name="endTime" type="timestamp">
-            <column name="END_TIME"/>
+            <column name="END_TIME">
+                <comment>Store end time of time duration segment</comment>
+            </column>
         </property>
         <property name="elapsedTime" type="long">
-            <column name="ELAPSED_TIME" precision="10" scale="0"/>
+            <column name="ELAPSED_TIME" precision="10" scale="0">
+                <comment>Store elapsed time for time duration segment</comment>
+            </column>
         </property>
         <property name="whoModified" type="string">
-            <column name="WHO_MODIFIED" length="8" />
+            <column name="WHO_MODIFIED" length="8">
+                <comment>Store the login id who modified the custom record last time</comment>
+            </column>
         </property>
         <property name="dateModified" type="timestamp">
-            <column name="DATE_MODIFIED" />
+            <column name="DATE_MODIFIED">
+                <comment>Store the date when the custom records gets modified for the last time</comment>
+            </column>
         </property>
         <property name="revision" type="long">
-            <column name="REVISION" precision="10" scale="0" not-null="true" />
+            <column name="REVISION" precision="10" scale="0" not-null="true">
+                <comment>Store the revision</comment>
+            </column>
         </property>
         <property name="GItemMasterPk" type="long">
-            <column name="G_ITEM_MASTER_PK" precision="10" scale="0" not-null="true" />
+            <column name="G_ITEM_MASTER_PK" precision="10" scale="0" not-null="true">
+                <comment>Store the primary key of the item master record for which the custom data has been recorded</comment>
+            </column>
         </property>
         <property name="screenName" type="string">
-            <column name="SCREEN_NAME" length="80" not-null="true"/>
+            <column name="SCREEN_NAME" length="80" not-null="true">
+                <comment>Applicable screen name</comment>
+            </column>
         </property>
         <property name="GUiElementsFk" type="long">
-            <column name="G_UI_ELEMENTS_FK" precision="10" scale="0" not-null="true" />
+            <column name="G_UI_ELEMENTS_FK" precision="10" scale="0" not-null="true">
+                <comment>Primary key of the associated data segment</comment>
+            </column>
         </property>
         <property name="elementId" type="long">
-            <column name="ELEMENT_ID" precision="10" scale="0" not-null="true" />
+            <column name="ELEMENT_ID" precision="10" scale="0" not-null="true">
+                <comment>Element id of the associated data segment</comment>
+            </column>
         </property>
         <property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>Business unit</comment>
+            </column>
         </property>
     </class>
 
