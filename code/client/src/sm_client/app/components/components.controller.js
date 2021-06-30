@@ -1,4 +1,4 @@
-// LINT_TAG 6B97E66125D0501EF9DCED9AA6AC7B9486E56FB6A473235CBCB57DE5AEB22AD8
+// LINT_TAG 4094A2525AE702EBB46E5BF0B60E2D585F4316365C988FF381CB80A24EF6409
 /**
  * Base controller class
  */
@@ -2607,7 +2607,7 @@ class ComponentController {
 
     doFocus(focusId) {
         if (focusId) {
-            $('#' + focusId).focus();
+            document.getElementById(focusId).focus();
         }
     }
 
