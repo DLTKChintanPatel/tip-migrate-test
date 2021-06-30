@@ -1,4 +1,4 @@
-// LINT_TAG 481F6440EBB3F30FD9DAECB954CC96C0A7B696466A1B768D9F7A573E51A011A
+// LINT_TAG 6FCDA78D3C93B99AEE23D6B4E6E4637BFE70CAB5B854DD39B05B0AD7127E9410
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1459,10 +1459,13 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     chSubscriptionClickOk() {
-        this.chSubscriptionSaveSuccessAction = () => {
-            angular.element('#chSubscriptionModal').modal('hide');
-        };
-        this.saveChSubscription();
+        if (this.canCancelChSubscription()) {
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.chSubscriptionSaveSuccessAction = () => {
+                angular.element('#chSubscriptionModal').modal('hide');
+            };
+        }
     }
 
     chSubscriptionClickCancel() {
