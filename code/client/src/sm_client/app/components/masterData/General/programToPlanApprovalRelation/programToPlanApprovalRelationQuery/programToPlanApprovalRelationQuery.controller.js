@@ -1,32 +1,32 @@
-// LINT_TAG DDF2D4089BE6E4A81868683A47B1C044429758415629C99E5E660A8A39FE55F2
+// LINT_TAG 48927406D1E6EDEE91B0A78B3F8BAF8042C49A390A9E09B42BAA8FD6AFD1245E
 'use strict';
 import $log from 'hlog';
-import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller'
+import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
 
-class ProgramToPlanApprovalRelationQueryController extends ProgramToPlanApprovalRelationController
-{
-    constructor(programToPlanApprovalRelationQueryService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $location, $timeout, programToPlanApprovalRelationService, messageDialogBoxService){
+class ProgramToPlanApprovalRelationQueryController extends ProgramToPlanApprovalRelationController {
+    constructor(programToPlanApprovalRelationQueryService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $location, $timeout, programToPlanApprovalRelationService, messageDialogBoxService) {
         super("programToPlanApprovalRelationQuery", programToPlanApprovalRelationService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.programToPlanApprovalRelationQueryService = programToPlanApprovalRelationQueryService;
         this.parentScope = $scope.$parent;
-    }   
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {
-            active: true
+            "active": true
         };
     }
 
-    getQueryData(){
+    getQueryData() {
         $log.info('queryData');
         let params = {
-            programCode: this.domain.queryData.programCode,
-            programDesc: this.domain.queryData.programDesc,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "programCode":  this.domain.queryData.programCode,
+            "programDesc":  this.domain.queryData.programDesc,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.domain.queryData.loginId
         };
         this.programToPlanApprovalRelationQueryService.getProgramCodeList(params)
             .then( data => {
@@ -41,6 +41,5 @@ class ProgramToPlanApprovalRelationQueryController extends ProgramToPlanApproval
                 }
             } );
     }
-
-} 
+}
 export default ProgramToPlanApprovalRelationQueryController;
