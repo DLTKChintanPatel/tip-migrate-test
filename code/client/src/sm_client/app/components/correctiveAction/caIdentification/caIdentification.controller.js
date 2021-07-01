@@ -1,4 +1,4 @@
-// LINT_TAG 55AB3CFB4ECF999D5155B121CB9F607928B5F13EDED2031DF60E363A29F8390
+// LINT_TAG D5C355D5CA54F4AF9E9BC6318840D20AA68AD6A44BFF92CD2C6F587941AB739B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -192,7 +192,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             // this.domain.setDomainData( data );
                             super.updateDomainData(data, this.parentScope);
                             this.caData = data;
-                            this.caRecord = this.caData.caResults;
+                            this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
                             // super.setHeaderInfo( this.caRecord, this.parentScope );
 
                             // this.domain.setCaGridList( [] );
@@ -210,7 +210,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 });
         } else {
             this.caData = this.domain.getCaData();
-            this.caRecord = this.caData.caResults;
+            this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
             this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
             this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
             if (this.stateParams.isCreateFromOtherMod) {
