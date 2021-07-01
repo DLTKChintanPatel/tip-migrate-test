@@ -1,4 +1,4 @@
-// LINT_TAG C2019B1625D0F9175323D802AE428A7CF69EDA6271721BA9B3B232B99F89ECA
+// LINT_TAG 55AB3CFB4ECF999D5155B121CB9F607928B5F13EDED2031DF60E363A29F8390
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1486,26 +1486,22 @@ class CaIdentificationController extends CorrectiveActionController {
                 for (var i = 0; i < this.userData.suppliers.length; i++) {
                     this.caRecord.supplierList.push(this.userData.suppliers[i]);
                 }
-                // if(this.caRecord.supplierList.length == 1 && !this.caRecord.caSupplier){
-                //     this.caRecord.caSupplier = this.caRecord.supplierList[0];
-                // }
-                if (lookUpArrayIsReady) {
+
+                if (lookUpArrayIsReady && (!this.caRecord.caSupplier || this.domain.getIsCaCreating())) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.caRecord.supplierList.length == 1 && !this.caRecord.caSupplier) {
+                    if (this.caRecord.supplierList.length == 1) {
                         this.caRecord.caSupplier = this.caRecord.supplierList[0];
                         this.lookUpUIElementById.caSupplier.isReadOnly = true;
-                    } else {
-                        //Auto select default supplier if there is multiple available in list
-                        if (this.caRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                            this.caRecord.ncSupplier = this.userData.restrictSupplier;
-                        }
+                    } else if (this.caRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
+                        //Auto select default supplier if there is multiple available in list when no supplier is present or creating new CA record
+                        this.caRecord.caSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
             this.caRecord.supplierList.sort();
 
             this.updateFactoryList();
-            this.updateSiteCode();
+            this.updateSiteCode(lookUpArrayIsReady);
             this.updateLocationCode();
             this.updatefracasIdentifierList();
             this.updatePartCriticalityList();
@@ -1616,8 +1612,10 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.caRecord.siteCode = this.caRecord.siteCodeList[0];
                         this.lookUpUIElementById.siteCode.isReadOnly = true;
                     } else {
-                        //Auto select default site code if there is multiple available in list
-                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
+                        //Auto select default site code if there is multiple available in list when no Site Code is present or creating new CA record
+                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'
+                            && this.caRecord.siteCodeList.indexOf(this.userData.restrictSupplierSite) > -1
+                            && (!this.caRecord.siteCode || this.domain.getIsCaCreating())) {
                             this.caRecord.siteCode = this.userData.restrictSupplierSite;
                         }
                     }
