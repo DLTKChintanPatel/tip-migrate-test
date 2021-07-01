@@ -1,4 +1,4 @@
-// LINT_TAG D072A35EA9DD0DA8690F0CAB94CAE1D2A3A342D4F009F9A4AF4AD20FC06E5149
+// LINT_TAG FCEE4ED9B3DD6027647595242F7D8DD0A58E743B626F5F30CE17373C736DC0BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,11 +10,11 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
-import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
-import java.util.ArrayList;
+
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -167,6 +167,7 @@ public class ProgramDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(loginId)) {
             sql.append("        LEFT JOIN GD_PROGRAM_TO_LOGIN ");
             sql.append("        ON GD_PROGRAM_TO_LOGIN.PROGRAM_CODE = G_PROGRAM_CODE.PROGRAM_CODE");
+            sql.append("        AND GD_PROGRAM_TO_LOGIN.BUSINESS_UNIT = G_PROGRAM_CODE.BUSINESS_UNIT");
         }
 
         if(!StringHelper.isNullorEmpty(rStatus)){
