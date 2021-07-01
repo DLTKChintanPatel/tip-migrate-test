@@ -11,13 +11,13 @@
           <param name="sequence">G_CHAR_MANAGEMENT_SEQ</param>
       </generator>
     </id>
-    <property name="drawing" type="string">
-      <column length="10" name="DRAWING" not-null="true">
+    <property name="drawingNo" type="string">
+      <column length="10" name="DRAWING_NO" not-null="true">
           <comment>Drawing: Name of the drawing.</comment>
       </column>
     </property>
-    <property name="drawingNumber" type="string">
-      <column length="30" name="DRAWING_NUMBER" not-null="true">
+    <property name="drawingRev" type="string">
+      <column length="30" name="DRAWING_REV" not-null="true">
           <comment>Custom Popup Field</comment>
       </column>
     </property>
@@ -216,7 +216,7 @@
           <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
-      <property name="fileName" type="long">
+      <property name="fileName" type="string">
           <column length="255" name="FILE_NAME" not-null="true">
               <comment>File Name: Name of the file of the drawing.</comment>
           </column>
@@ -226,6 +226,13 @@
   <database-object>
     <create>
       CREATE UNIQUE INDEX "G_CHAR_MANAGEMENT_PK" ON "G_CHAR_MANAGEMENT" ("G_CHAR_MANAGEMENT_PK")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+        CREATE UNIQUE INDEX "G_CHAR_MANAGEMENT001" ON "G_CHAR_MANAGEMENT" ("DRAWING_NO", "DRAWING_REV", "PART_NUMBER", "PART_REVISION", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG 1F0A7A2CBD9C17CF966CB89CEFA26E553106D098C582C463B94DE285F8FFCFDB
+// LINT_TAG C3ACA70384A46148434512795F218F89A00F5BE7D79714822064DA01FFC13C9D
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -12,8 +12,8 @@ import java.util.Date;
 public class GCharManagement  extends DomainBase {
 
     private long gCharManagementPk;
-    private String drawing;
-    private String drawingNumber;
+    private String drawingNo;
+    private String drawingRev;
     private String partNumber;
     private String partRevision;
     private String supplier;
@@ -65,20 +65,20 @@ public class GCharManagement  extends DomainBase {
         this.gCharManagementPk = gCharManagementPk;
     }
 
-    public String getDrawing() {
-        return drawing;
+    public String getDrawingNo() {
+        return drawingNo;
     }
 
-    public void setDrawing(String drawing) {
-        this.drawing = drawing;
+    public void setDrawingNo(String drawingNo) {
+        this.drawingNo = drawingNo;
     }
 
-    public String getDrawingNumber() {
-        return drawingNumber;
+    public String getDrawingRev() {
+        return drawingRev;
     }
 
-    public void setDrawingNumber(String drawingNumber) {
-        this.drawingNumber = drawingNumber;
+    public void setDrawingRev(String drawingRev) {
+        this.drawingRev = drawingRev;
     }
 
     public String getPartNumber() {

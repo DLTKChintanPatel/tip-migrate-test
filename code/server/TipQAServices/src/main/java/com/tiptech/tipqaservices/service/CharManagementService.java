@@ -1,4 +1,4 @@
-// LINT_TAG 6234411CA2C6147A6477A40992EBC80C4AD7CFABB84C3FC19E1260281677BF4F
+// LINT_TAG CFD4A747A00B5344DCED6C7AB4316FA28E06A7281A5CDC2EF566A79372AF7447
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
@@ -31,9 +31,11 @@ public class CharManagementService {
             newRecord.setRStatus("A");
             newRecord.setWhoModified(userInfo.getLoginId());
             newRecord.setDateModified(dateUtils.getCurrentDBDate());
-            charManagementDAO.saveObject(newRecord);
-            request.setCharManagement(newRecord);
+            charManagementDAO.saveOrUpdateCharManagement(newRecord);
+            request.setCharManagement(charManagementDAO.getCharManagementRecord(newRecord.getDrawingNo(),
+                    newRecord.getDrawingRev(), newRecord.getPartNumber(), newRecord.getPartRevision(), newRecord.getBusinessUnit()));
         }
+
         return request;
     }
 }
