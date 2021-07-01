@@ -2547,7 +2547,7 @@ public class CorrectiveActionService extends BaseDAO {
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWCL, businessUnit));
                 }
             }
-        }
+        } // test
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(correctObj.getBusinessUnit());
         if((caTypeObj.getUseEmailForCa() == null || caTypeObj.getUseEmailForCa().isEmpty()) && gBusinessUnit != null) {
             caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
