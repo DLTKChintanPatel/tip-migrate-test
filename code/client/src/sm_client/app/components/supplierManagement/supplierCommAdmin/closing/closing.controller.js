@@ -1,4 +1,4 @@
-// LINT_TAG BBD06F2922D3E5E08BA7D67403E4B130D911F497CFEB8F5E1624FB4EF20FF385
+// LINT_TAG 42EA96226DE4BE9CE458DF4CD02242A9736142569BD2D1DD63399D5D704D76D8
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -10,6 +10,7 @@ class ClosingController extends SupplierCommAdminController {
         this.dataService = dataService;
         this.closingService = closingService;
         this.vari = this.dataService.returnLanguage();
+        this.name = 'commClosing';
 
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {

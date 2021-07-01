@@ -1,4 +1,4 @@
-// LINT_TAG 2CA28A09FC35652659682DA14E2CDF5C0F4910A8E905C101C01164791436B1A3
+// LINT_TAG 6B3EB94F63E4C39604F8321D12E820E981F074C837D1916196A19C24EC37404E
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -10,6 +10,7 @@ class BodytextController extends SupplierCommAdminController {
         this.dataService = dataService;
         this.bodytextService = bodytextService;
         this.vari = this.dataService.returnLanguage();
+        this.name = 'commBody';
 
         this.availablePeriods = this.bodytextService.getAvailablePeriods();
 

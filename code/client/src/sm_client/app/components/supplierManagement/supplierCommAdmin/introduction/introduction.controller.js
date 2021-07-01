@@ -1,4 +1,4 @@
-// LINT_TAG 5672B8D047B617E0F2036397C53EA837EE6C069D8FC7346354B00B1199257657
+// LINT_TAG C54B5EEA839AB52C368A047D95BEEA7F1407BC31A4D2907FAE9543DCD89C1AFE
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -10,6 +10,7 @@ class IntroductionController extends SupplierCommAdminController {
         this.dataService = dataService;
         this.introductionService = introductionService;
         this.vari = this.dataService.returnLanguage();
+        this.name = 'commIntro';
 
         this.todaysDate = new Date();
 

@@ -1,4 +1,4 @@
-// LINT_TAG AA3CDB78C51D2E1B654993E13A841461C22C02E0A7067113A34BB836BBC806AD
+// LINT_TAG C2698CF2265FA941C651B679520839A34A141A3086EE82B4CDE125C96BE2E776
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -10,7 +10,7 @@ class HeaderController extends SupplierCommAdminController {
         this.dataService = dataService;
         this.headerService = headerService;
         this.vari = this.dataService.returnLanguage();
-
+        this.name = 'commHeader';
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();

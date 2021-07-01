@@ -1,4 +1,4 @@
-// LINT_TAG CF7138ADE65B5C9534AD491D89EDBC9CA832FD607E2E02FBA4AD3F6973012D3A
+// LINT_TAG 33F780253EAEF82A4501946A20522AA73A649F3C0C72DE39D63CEE0F04B7E418
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -150,6 +150,42 @@ class SupplierCommAdminController extends SupplierManagementController {
 
     navigateToHeader() {
         angular.element('#tabHeader').trigger('click');
+    }
+
+    isRecordEdited() {
+        return this.supplierCommAdminService.addLetter || this.supplierCommAdminService.isLetterUpdated;
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let supplierLetterTabList = [ 'commLetterList', 'commHeader', 'commIntro', 'commBody',
+            'commChart', 'commClosing' ];
+        if (supplierLetterTabList.indexOf(this.name) != -1) {
+            let allowedState = [ 'app.suppliermanagement.suppliercommadmin.letterlist', 'app.suppliermanagement.suppliercommadmin.header', 'app.suppliermanagement.suppliercommadmin.introduction',
+                'app.suppliermanagement.suppliercommadmin.bodytext', 'app.suppliermanagement.suppliercommadmin.chart', 'app.suppliermanagement.suppliercommadmin.closing' ];
+            shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false; }
+                break;
+        }
+        return doLogout;
     }
 }
 
