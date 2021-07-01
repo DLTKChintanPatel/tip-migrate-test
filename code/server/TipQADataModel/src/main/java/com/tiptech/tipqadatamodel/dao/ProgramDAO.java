@@ -1,4 +1,4 @@
-// LINT_TAG D072A35EA9DD0DA8690F0CAB94CAE1D2A3A342D4F009F9A4AF4AD20FC06E5149
+// LINT_TAG FCEE4ED9B3DD6027647595242F7D8DD0A58E743B626F5F30CE17373C736DC0BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,11 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
+
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -21,6 +24,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -145,50 +149,101 @@ public class ProgramDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     @Transactional
-    public List<GProgramCode> getProgramCodeList(String programCode, String programDesc, String appliesToFracas, String useAutogenTraceInRi, String useProgramMrbAppr, String rStatus, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GProgramCode.class);
-        
-        if(!StringHelper.isNullorEmpty(rStatus)){
-            cr.add(Restrictions.eq("RStatus", rStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+    public List<GProgramCode> getProgramCodeList(String programCode, String programDesc, String appliesToFracas, String useAutogenTraceInRi, String useProgramMrbAppr, String rStatus, List<String> businessUnits, String loginId){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT G_PROGRAM_CODE.PROGRAM_CODE,");
+        sql.append("                G_PROGRAM_CODE.PROGRAM_DESC,");
+        sql.append("                G_PROGRAM_CODE.DATE_REVISED,");
+        sql.append("                G_PROGRAM_CODE.BUSINESS_UNIT,");
+        sql.append("                G_PROGRAM_CODE.R_STATUS,");
+        sql.append("                G_PROGRAM_CODE.APPLIES_TO_FRACAS,");
+        sql.append("                G_PROGRAM_CODE.USE_AUTOGEN_TRACE_IN_RI,");
+        sql.append("                G_PROGRAM_CODE.USE_PROGRAM_MRB_APPR,");
+        sql.append("                G_PROGRAM_CODE.G_PROGRAM_CODE_PK,");
+        sql.append("                G_PROGRAM_CODE.REVISED_BY");
+        sql.append("                FROM G_PROGRAM_CODE");
+        if (!StringHelper.isNullorEmpty(loginId)) {
+            sql.append("        LEFT JOIN GD_PROGRAM_TO_LOGIN ");
+            sql.append("        ON GD_PROGRAM_TO_LOGIN.PROGRAM_CODE = G_PROGRAM_CODE.PROGRAM_CODE");
+            sql.append("        AND GD_PROGRAM_TO_LOGIN.BUSINESS_UNIT = G_PROGRAM_CODE.BUSINESS_UNIT");
         }
-        
+
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            sql.append("        WHERE G_PROGRAM_CODE.R_STATUS = :rStatus");
+        }else{
+            sql.append("        WHERE G_PROGRAM_CODE.R_STATUS = 'A'");
+        }
+
+        if (!StringHelper.isNullorEmpty(loginId)) {
+            sql.append("        AND GD_PROGRAM_TO_LOGIN.LOGINID = :loginId");
+        }
+
         if(!StringHelper.isNullorEmpty(programCode)){
             if(programCode.contains("%") || programCode.contains("_")){
-                cr.add(Restrictions.like("programCode", programCode));
+                sql.append("        AND G_PROGRAM_CODE.PROGRAM_CODE LIKE :programCode");
             }else{
-                cr.add(Restrictions.eq("programCode", programCode));
+                sql.append("        AND G_PROGRAM_CODE.PROGRAM_CODE = :programCode");
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(programDesc)){
             if(programDesc.contains("%") || programDesc.contains("_")){
-                cr.add(Restrictions.like("programDesc", programDesc));
+                sql.append("        AND G_PROGRAM_CODE.PROGRAM_DESC LIKE :programDesc");
             }else{
-                cr.add(Restrictions.eq("programDesc", programDesc));
+                sql.append("        AND G_PROGRAM_CODE.PROGRAM_DESC = :programDesc");
             }
         }
-        
-        if(!StringHelper.isNullorEmpty(appliesToFracas)){
-            cr.add(Restrictions.eq("appliesToFracas", appliesToFracas));
-        }
-        
-        if(!StringHelper.isNullorEmpty(useAutogenTraceInRi)){
-            cr.add(Restrictions.eq("useAutogenTraceInRi", useAutogenTraceInRi));
-        }
-        
-        if(!StringHelper.isNullorEmpty(useProgramMrbAppr)){
-            cr.add(Restrictions.eq("useProgramMrbAppr", useProgramMrbAppr));
-        }
-        
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GProgramCode> response = cr.list();
+        if(!StringHelper.isNullorEmpty(appliesToFracas)){
+            sql.append("        AND G_PROGRAM_CODE.APPLIES_TO_FRACAS = :appliesToFracas");
+        }
+
+        if(!StringHelper.isNullorEmpty(useAutogenTraceInRi)){
+            sql.append("        AND G_PROGRAM_CODE.USE_AUTOGEN_TRACE_IN_RI = :useAutogenTraceInRi");
+        }
+
+        if(!StringHelper.isNullorEmpty(useProgramMrbAppr)){
+            sql.append("        AND G_PROGRAM_CODE.USE_PROGRAM_MRB_APPR = :useProgramMrbAppr");
+        }
+
+        sql.append("        AND G_PROGRAM_CODE.BUSINESS_UNIT IN (:businessUnits)");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        if (!StringHelper.isNullorEmpty(loginId)) {
+            query.setParameter("loginId", loginId);
+        }
+
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
+        }
+
+        if(!StringHelper.isNullorEmpty(programCode)){
+            query.setParameter("programCode", programCode);
+        }
+
+        if(!StringHelper.isNullorEmpty(programDesc)){
+            query.setParameter("programDesc", programDesc);
+        }
+
+        if(!StringHelper.isNullorEmpty(appliesToFracas)){
+            query.setParameter("appliesToFracas", appliesToFracas);
+        }
+
+        if(!StringHelper.isNullorEmpty(useAutogenTraceInRi)){
+            query.setParameter("useAutogenTraceInRi", useAutogenTraceInRi);
+        }
+
+        if(!StringHelper.isNullorEmpty(useProgramMrbAppr)){
+            query.setParameter("useProgramMrbAppr", useProgramMrbAppr);
+        }
+        query.setParameter("businessUnits", businessUnits);
+        query.addEntity(GProgramCode.class);
+        List<GProgramCode> response = query.list();
+
         return response;
     }
     

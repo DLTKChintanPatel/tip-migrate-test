@@ -50,6 +50,9 @@
         <property name="includeWoTravelerInGenealogy" type="string">
             <column length="1" name="INCLUDE_TRAVELER_IN_GENEALOGY" not-null="true" default="'F'"/>
         </property>
+        <property name="traceReportConfig" type="clob">
+            <column name="TRACE_REPORT_CONFIG" />
+        </property>
     </class>
 
   <database-object>

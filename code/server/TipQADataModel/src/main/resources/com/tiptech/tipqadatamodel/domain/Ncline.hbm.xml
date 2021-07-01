@@ -182,7 +182,7 @@
         <column length="10" name="SPLIT_TO_NCNUMBER"/>
     </property>
       <property name="splitFromNcnumber" type="string">
-          <column name="SPLIT_FROM_NCNUMBER">
+          <column length="10" name="SPLIT_FROM_NCNUMBER">
               <comment>Split from Nc Number: The nc number from which this nc is created by splitting</comment>
           </column>
       </property>

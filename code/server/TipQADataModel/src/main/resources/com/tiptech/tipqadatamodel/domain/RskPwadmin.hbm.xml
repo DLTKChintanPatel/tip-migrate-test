@@ -85,7 +85,7 @@
       </column>
     </property>
     <property name="alwReassignEmailCc" type="string">
-      <column length="1" name="ALLOW_REASSIGN_EMAIL_CC" not-null="true" default="F">
+      <column length="1" name="ALLOW_REASSIGN_EMAIL_CC" not-null="true" default="'F'">
         <comment>Allow user to override RSK Type CA Required Setting for the Associated Risk Impact Value</comment>
       </column>
     </property>

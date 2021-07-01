@@ -363,9 +363,10 @@ public class MainMenu extends JFrame {
                 if("Build-Number".equalsIgnoreCase(splittedLine[0])) {
                     String currentVersion = splittedLine[1];
                     if(currentVersion != null) {
+                        int indexOfTipWeb = currentVersion.indexOf("-TIPWEB");
+                        int endIndex = indexOfTipWeb + ((currentVersion.charAt(indexOfTipWeb + 10) == '.') ? 13 : 10);
+                        currentVersion = currentVersion.substring(0, endIndex); // endIndex is exclusive
                         currentVersion = currentVersion.replaceAll("-TIPWEB", "");
-                        currentVersion = currentVersion.replaceAll("_DevA", "");
-                        currentVersion = currentVersion.replaceAll("_Beta", "");
                     }
                     return currentVersion;
                 }

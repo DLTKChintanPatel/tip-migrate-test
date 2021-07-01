@@ -142,6 +142,18 @@ Begin
 		EXEC sp_rename 'RSK_TYPE_HIST.ESC_NOTIFY_WCA', 'ESC_NOTIFY_WP', 'COLUMN';
 	end;
 
+	set @ex = dbo.columnExists('RSK_TYPE_HIST', 'ESC_OVERDUE_WCA');
+	if @ex = 1
+	begin
+		EXEC sp_rename 'RSK_TYPE_HIST.ESC_OVERDUE_WCA', 'ESC_OVERDUE_WP', 'COLUMN';
+	end;
+
+	set @ex = dbo.columnExists('RSK_TYPE_HIST', 'ALW_VD_FROM_WCA');
+	if @ex = 1
+	begin
+		EXEC sp_rename 'RSK_TYPE_HIST.ALW_VD_FROM_WCA', 'ALW_VD_FROM_WP', 'COLUMN';
+	end;
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
