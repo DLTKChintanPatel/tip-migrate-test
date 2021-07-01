@@ -3087,7 +3087,14 @@ class NonconformanceController extends ComponentController {
                                 }
                                 if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById[key].attachmentSettings) {
                                     if ( !validationOnly ) {
-                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        if (isfromOtherModule) {
+                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                "NC", this.userData.businessUnit).then(data => {
+                                                this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                            });
+                                        } else {
+                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        }
                                     }
                                 }
                                 break;

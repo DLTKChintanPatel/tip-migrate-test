@@ -1,4 +1,4 @@
-// LINT_TAG E80805785AEF925764261977D2629F9F5D3AB728C37E5CFCDFE35D745E831B4E
+// LINT_TAG 75EE03A44B420A419ACC08056BBDC193F4B1FDCDD7B1381AAFEC372CBD45DD38
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -14,6 +14,7 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from "../../../common/zoomMemoForm/zoomMemoForm.controller";
+import { openDataSegmentFindForm } from '../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class ItemMasterPartNumber extends ItemMasterController {
     constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, itemmasteruiconfigdomain, messageDialogBoxService) {
@@ -85,6 +86,10 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         $scope.$on('SAVE_CONFIGURATION', function () {
             self.saveConfiguration();
+        });
+
+        $scope.$on('SAVE_CUSTOM_ELEMENT_DATA', function (event, arg) {
+            self.saveCustomElementsData(arg);
         });
 
         this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
@@ -177,7 +182,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
         this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
         this.uiConfig = this.domain.uiConfigObject;
-        // this.updateRecordsToElementsRelation();
+        this.updateRecordsToElementsRelation();
         let uiConfigRev = this.uiConfig.uiConfigRev;
         let generalView = this.getViewWithoutDataSources(this.generalView);
         let revisionView = this.getViewWithoutDataSources(this.revisionView);
@@ -791,9 +796,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         } else {
             securityGroup = this.userData.primarySecurityGroup;
         }
-        // let loadCustomElementPromise = this.loadCustomElements();
-        // Promise.all([ loadCustomElementPromise ]).then(() => {
-        Promise.resolve([]).then(() => {
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   `${this.name}:${securityGroup}`,
@@ -839,7 +843,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                 if (this.isFromUIConfig) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 }
-                // this.loadCustomElementsData();
+                this.loadCustomElementsData();
                 this.updateViews();
                 // this.showHideQtySection();
             });
@@ -2694,6 +2698,311 @@ class ItemMasterPartNumber extends ItemMasterController {
                     } else {
                         self.itemMasterRecord.receivingOpportunityCount = null;
                     }
+                }
+            });
+        }
+    }
+
+    addDataSegment() {
+        this.findFormLoaded.dataSegment = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {
+                "appliesTo":                 "IM",
+                "disableAppliesToOperation": true
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
+    }
+
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if (duplicateElement) {
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newElementToAdd = angular.copy(selectedElements[i]);
+                    this.prepareElementToDisplay(newElementToAdd);
+                    this.adminDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                    this.scope.$emit('ITEM_MASTER_UI_CONFIG_EDITED');
+                }
+            }
+        }
+    }
+
+    loadCustomElements() {
+        let params = {
+            "moduleFk":     this.uiConfig.acItemMasterUiConfigPk,
+            "moduleRev":    this.uiConfig.uiConfigRev,
+            "moduleSn":     !this.objectIsEmpty(this.itemMasterRecord) ? this.itemMasterRecord.gitemMasterPk : "",
+            "businessUnit": !this.objectIsEmpty(this.itemMasterRecord) ? this.itemMasterRecord.businessUnit : "",
+            "moduleName":   "IM",
+            "screenName":   this.name
+        };
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.itemMasterPartNumberService.getAllCustomElements(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.elements && data.elements.length > 0) {
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = false;
+                    for (let i = 0; i < data.elements.length; i++) {
+                        this.prepareElementToDisplay(data.elements[i]);
+                        this.adminDrawerView.push(data.elements[i]);
+                    }
+                }
+            });
+        }
+    }
+
+    prepareElementToDisplay(elementToView) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = this.isScreenReadOnly;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+
+        elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+        //copy original value forcanFlowOver
+        elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
+
+        if (this.isFromUIConfig) {
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateUiConfig(this);
+            };
+            elementToView.isFlowOverIconVisible = true;
+            elementToView.isFlowOverIconDisabled = !this.userData.isWebAdmin || this.itemmasteruiconfigdomain.viewOnly;
+        }
+
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataChanged";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.bindValue = elementToView.elementId;
+        if (elementToView.defaultSelectedOption) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if (elementToView.maxLimitTc) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSaveEvent = () => {
+                this[elementToView.ngChangeEventName]();
+            };
+        }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    loadCustomElementsData() {
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+                }
+            }
+        }
+
+        if (this.itemMasterRecord && this.itemMasterRecord.gitemMasterPk && elementIdList.length > 0) {
+            let params = {
+                "elementIdList": elementIdList,
+                "moduleSn":      this.itemMasterRecord.gitemMasterPk,
+                "screenName":    this.name,
+                "businessUnit":  this.itemMasterRecord.businessUnit
+            };
+            return this.itemMasterPartNumberService.getSavedCustomElementDataForIm(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.customElementsData) {
+                    this.assignCustomDataToElement(data.customElementsData);
+                }
+            });
+        }
+    }
+
+    assignCustomDataToElement ( dataFromDb ) {
+        if ( dataFromDb && dataFromDb.length > 0 ) {
+            for ( let i = 0; i < dataFromDb.length; i++ ) {
+                for ( let key in this.lookUpUIElementById ) {
+                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
+                        switch ( this.lookUpUIElementById[key].elementType ) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if ( dataFromDb[i].textMtsn ) {
+                                    this.getMemoText( dataFromDb[i].textMtsn, "G" ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                    });
+                                } else {
+                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                }
+                                if ( dataFromDb[i].attachmentGrp ) {
+                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                }
+                                break;
+                            case 'number':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                break;
+                            case 'timeControlled':
+                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                break;
+                            default:
+                                break;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    saveCustomElementsData(itemMasterRecord) {
+        let deferred = this.$q.defer();
+        let dataToSave = this.createCustomElemenetDataDto();
+        if (itemMasterRecord && itemMasterRecord.gitemMasterPk) {
+            let params = {
+                "customElementsData": dataToSave,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "moduleSn":           itemMasterRecord.gitemMasterPk,
+                "screenName":         this.name,
+            };
+            this.itemMasterPartNumberService.saveImCustomElementData(params).then(data => {
+                let message = this.getVariMessage(data.message);
+                if (message) {
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                deferred.resolve();
+            });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise;
+    }
+
+    createCustomElemenetDataDto() {
+        let customElementDataDTO = [];
+        if (this.customElementData) {
+            for (let key in this.customElementData) {
+                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.customElementData[newKey] = "";
+                }
+                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for (let key in this.customElementData) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
+                    let data = {};
+                    data.elementId = key;
+                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
+                    switch (this.lookUpUIElementById[key].elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                                data.isMemoTextChanged = true;
+                            }
+                            if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number(this.customElementData[key]);
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push(data);
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
+
+    updateRecordsToElementsRelation() {
+        let elementSpecData = [];
+        for (let element in this.lookUpUIElementById) {
+            if (this.lookUpUIElementById[element].isCustomElement) {
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
+                elementSpecData.push(spec);
+            }
+        }
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params = {
+                "enableDataCapture": true,
+                "moduleFk":          this.uiConfig.acItemMasterUiConfigPk,
+                "moduleRev":         this.uiConfig.uiConfigRev,
+                "moduleName":        "IM",
+                "loginId":           this.userData.loginId,
+                "elementSpecData":   elementSpecData,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.itemMasterPartNumberService.updateRecordsToElementsRelation(params).then(data => {
+                let message = this.getVariMessage(data.message);
+                if (message) {
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.isCustomElementUpdated = false;
                 }
             });
         }

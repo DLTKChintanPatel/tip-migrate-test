@@ -10309,6 +10309,14 @@ class DataService {
         return this.doPut('sm/getPartCertificationBySupplierRevision', params);
     }
 
+    getSavedCustomElementDataForItemMaster(params) {
+        return this.doPut('im/dataCapture/getSavedData', params);
+    }
+
+    saveImCustomElementData(params) {
+        return this.doPut("im/dataCapture/saveData", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
