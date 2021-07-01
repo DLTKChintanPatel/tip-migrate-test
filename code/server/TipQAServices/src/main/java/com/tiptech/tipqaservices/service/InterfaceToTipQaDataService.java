@@ -7154,8 +7154,13 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Updating TM Personnel record: " + stgPersonnel.getPersonnelId(), logs);
                     //TM Personnel UPDATE Begins
-                    TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
-                            stgPersonnel.getPersonnelId());
+                    TmPersonnel tmPersonnel = null;
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
+                    } else {
+                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
+                                stgPersonnel.getPersonnelId());
+                    }
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
                     String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
@@ -7239,10 +7244,12 @@ public class InterfaceToTipQaDataService {
 
                 if (!("T".equals(stgPersonnel.getTmAcRecord()))) {
                     //Should be A or B - Update ACIDS
+                    String logTrace = isNullorEmpty(stgPersonnel.getLoginid()) ? " Personnel Id " + stgPersonnel.getPersonnelId() :
+                            "login Id "+ stgPersonnel.getLoginid();
                     GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
                     if (businessUnitObject == null || isNullorEmpty(businessUnitObject.getSecurityGroupDefault())) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Unable to add the login record for : " + stgPersonnel.getLoginid() + " due to " +
+                                "Unable to add the login record for : " + logTrace + " due to " +
                                         "incorrect setup. The business unit does have a default security group",
                                 logs);
                         savePersonnelOrAcids = false;
@@ -7250,7 +7257,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Updating Login Record : " + stgPersonnel.getLoginid(), logs);
+                                "Updating Login Record : Login Id " + stgPersonnel.getLoginid() + " Personnel Id :" + stgPersonnel.getPersonnelId(), logs);
                         AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs,
                                 stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
                         Boolean newRecord = Boolean.FALSE;
@@ -7292,7 +7299,7 @@ public class InterfaceToTipQaDataService {
                                 stgPersonnel.getPersonnelId(), logId, logs);
                         if (stgPersonnelBums == null || stgPersonnelBums.isEmpty()) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                    "Personnel record: " + stgPersonnel.getPersonnelId() + " No Login BU Record found",
+                                    "Personnel record: " + stgPersonnel.getPersonnelId() + " No Login BUM Record found",
                                     logs);
                         } else {
                             for (StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
@@ -7300,7 +7307,7 @@ public class InterfaceToTipQaDataService {
                                 //ACIDS BUM UPDATE BEGINS
                                 businessUnit = stgPersonnelBum.getBusinessUnit();
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                        "Updating Login BU Record : " + acIds.getLoginid(), logs);
+                                        "Updating Login BUM Record : " + acIds.getLoginid(), logs);
                                 AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(acIds.getLoginid(),
                                         businessUnit, agentInfo, logId, logs);
                                 newRecord = Boolean.FALSE;
