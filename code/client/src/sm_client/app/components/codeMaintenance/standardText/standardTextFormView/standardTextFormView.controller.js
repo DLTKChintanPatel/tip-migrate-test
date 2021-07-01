@@ -1,4 +1,4 @@
-// LINT_TAG 21490054C268D1B77D644A9A5716D9CF8EF455DA53E939C2B40C253E84994C2
+// LINT_TAG 73334F79BC5E9FFA655AE5D5A3001D6C0F6B808CDAAFAD733B0D75C114002FBF
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller';
@@ -44,6 +44,7 @@ class StandardTextFormViewController extends StandardTextController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.standardTextAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.standardTextAttachmentSettings ];
     }
 
     saveStandardTextAttachment(attachmentGrp) {
