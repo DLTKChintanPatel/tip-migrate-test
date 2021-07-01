@@ -1,4 +1,4 @@
-// LINT_TAG 516E8412854D8A70C9BA357B9243ED56621656CA2E9FDB8D76971EAA6B1B2A13
+// LINT_TAG F0694F4CD23868CF890FDA965042F005137A06E55E8D6DEDC2CDEC6DF42FEFD8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -49,16 +49,16 @@ class CharManagementController extends ComponentController {
             this.inputElem.setAttribute("multiple", "true");
             this.inputElem.addEventListener('change', function (evt) {
                 self.domain.fileRef = evt.target.files[0];
-                self.initNewRecord(self.domain.fileRef.name);
+                self.initNewRecord(self, self.domain.fileRef.name);
             }, false);
         }
         this.inputElem.click();
     }
 
-    initNewRecord(fileName) {
+    initNewRecord(self, fileName) {
         this.charManagementRecord = {
-            "drawaing":         "",
-            "drawingNumber":    "",
+            "drawingNo":        "",
+            "drawingRev":       "",
             "firstarticle":     "F",
             "lotByLot":         "T",
             "engineering":      "F",
@@ -67,21 +67,86 @@ class CharManagementController extends ComponentController {
             "sourceInsp":       "F",
             "periodType":       "N",
             "fileName":         fileName,
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit":     self.userData.businessUnit
         };
 
-        this.domain.currentSelectedRecord = this.charManagementRecord;
+        self.domain.currentSelectedRecord = self.charManagementRecord;
+        self.domain.newRecord = true;
+        self.domain.recordEdited = true;
+        self.navigateToFormView({}, 'CREATE_NEW');
+        self.scope.$broadcast('CREATE_NEW');
+    }
 
-        let params = {
-            "charManagement": this.apqRecord.apqsn,
-            "newRecord":      true,
-            "businessUnit":   this.userdata.businessUnit
-        };
-        return this.apqProcessingService.getApqTaskPlanList(params)
-            .then(data => {
-                this.domain.currentSelectedRecord = data.charManagement;
-                self.scope.$broadcast("CREATE_NEW");
-            });
+    saveChanges() {
+        this.scope.$broadcast('SAVE_RECORD');
+    }
+
+    saveDataCompleted(charManagementRecord, insertNewRecord) {
+        this.resetEditFlags();
+        if (!this.objectIsEmpty(charManagementRecord)) {
+            if (insertNewRecord) {
+                this.insertRecordIntoGrid(charManagementRecord);
+            }
+            this.updateSelectedListRow(charManagementRecord);
+        }
+    }
+
+    resetEditFlags() {
+        this.domain.newRecord = false;
+        this.domain.recordEdited = false;
+    }
+
+    insertRecordIntoGrid(charManagementRecord) {
+        this.domain.originalGridData.push(charManagementRecord);
+        this.domain.charManagementListGridData.push(charManagementRecord);
+        this.domain.currentRecordIndex = this.domain.charManagementListGridData.length - 1;
+    }
+
+    updateSelectedListRow(charManagementRecord) {
+        let selectedListRow = this.domain.currentSelectedRecord;
+        if (this.objectIsEmpty(selectedListRow)) {
+            selectedListRow = {};
+        }
+        lodash.merge(selectedListRow, charManagementRecord);
+        let matchFunction = (cmRec1, cmRec2) =>  cmRec1.gCharManagementPk == cmRec2.gCharManagementPk;
+        this.findAndMergeRecordOnList(this.getOriginalGridRecords(), charManagementRecord, matchFunction);
+        this.findAndMergeRecordOnList(this.getCurrentGridRecords(), charManagementRecord, matchFunction);
+        this.domain.currentSelectedRecord = selectedListRow;
+    }
+
+    findAndMergeRecordOnList(list, record, match = (a, b) => false ) {
+        let item = list.find(element =>  match(element, record));
+        if (item) {
+            lodash.merge(item, record);
+        }
+    }
+
+    getCurrentGridRecords() {
+        if (!this.domain.charManagementListGridData) {
+            this.domain.charManagementListGridData = [];
+        }
+        return this.domain.charManagementListGridData;
+    }
+
+    getOriginalGridRecords() {
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        return this.domain.originalGridData;
+    }
+
+    navigateToFormView (stateParams = {}, alternateBroadcastMessage = null) {
+        if (this.objectIsEmpty(stateParams) && this.$state.current.name.includes('app.charmanagement.charmanagementformview')) {
+            if (alternateBroadcastMessage) {
+                this.scope.$broadcast(alternateBroadcastMessage);
+            }
+        } else {
+            this.$state.go('app.charmanagement.charmanagementformview', stateParams);
+        }
+    }
+
+    cancelChanges() {
+        this.resetEditFlags();
     }
 }
 

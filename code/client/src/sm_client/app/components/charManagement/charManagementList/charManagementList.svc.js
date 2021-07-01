@@ -1,4 +1,4 @@
-// LINT_TAG 6C29FC183735EBC9C70BC2F2A2E1B0A8BE23072EF69E94FFAA6BC05AC3152D5D
+// LINT_TAG 3DD7F9D38C7A83E9ACF8D4796155B5240272AEA92711DC37B65EBA997A8A0838
 'use strict';
 
 class CharManagementListService {
@@ -14,19 +14,31 @@ class CharManagementListService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'drawing',
-                "caption":   lang.DRAWING
+                "dataField": 'drawingNo',
+                "caption":   lang.DRAWING_NO
             },
             {
                 "alignment": 'center',
-                "dataField": 'drawingNumber',
-                "caption":   lang.DRAWING_NUMBER
+                "dataField": 'drawingRev',
+                "caption":   lang.DRAWING_REV
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang.PART_NUMBER
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER
 
             }
         ];

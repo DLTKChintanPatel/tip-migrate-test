@@ -1,8 +1,16 @@
-// LINT_TAG 44FE1BB3ED92F63BA6D7B1F4B7719FE11BBF9F6DFC1F161BA9C327F19A1C0C4A
+// LINT_TAG C45F3102289D0B923CC497BCCD0E6514558412A9CF389EE534D62F4A1140A841
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
 import panzoom from 'panzoom';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CharManagementFormViewController extends CharManagementController {
@@ -18,6 +26,10 @@ class CharManagementFormViewController extends CharManagementController {
         this.initHeaderDrawer();
 
         let self = this;
+
+        if (this.domain.fileRef) {
+            self.loadFile(self);
+        }
 
         this.scope.$on('tip:logout', (event) => {
             this.removeOrAddFormVieweners(false);
@@ -49,8 +61,12 @@ class CharManagementFormViewController extends CharManagementController {
         })();
 
         self.scope.$on('CREATE_NEW', () => {
-            this.charManagementRecord = this.domain.charManagementRecord;
+            self.charManagementRecord = self.domain.currentSelectedRecord;
             self.loadFile(self);
+        });
+
+        self.scope.$on('SAVE_RECORD', () => {
+            self.saveRecord();
         });
     }
 
@@ -137,11 +153,11 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     initHeaderDrawer() {
-        this.charManagementRecord = {};
-        this.adminDrawerView = [];
+        this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
+        this.charManageDrawerView = [];
         this.headerUiFields();
-        this.assignUILayoutDataSources(this.adminDrawerView);
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.adminDrawerView ]);
+        this.assignUILayoutDataSources(this.charManageDrawerView);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.charManageDrawerView ]);
         this.charManagementRecord.uomTypeList = [ "Metric", "Imperial" ];
     }
 
@@ -750,36 +766,37 @@ class CharManagementFormViewController extends CharManagementController {
     headerUiFields() {
         this.charManageDrawerView = [
             {
-                "id":                "drawing",
+                "id":                "drawingNo",
                 "elementType":       "input",
-                "displayLabelID":    "DRAWING",
+                "displayLabelID":    "DRAWING_NO",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
-                "bindValue":         "drawing",
+                "bindValue":         "drawingNo",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         10,
             },
             {
-                "id":                "drawingNumber",
+                "id":                "drawingRev",
                 "elementType":       "input",
-                "displayLabelID":    "DRAWING_NUMBER",
+                "displayLabelID":    "DRAWING_REV",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
-                "bindValue":         "drawingNumber",
+                "bindValue":         "drawingRev",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         30,
             },
             {
                 "id":                "partNumber",
-                "elementType":       "input",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "PART_NUMBER",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
+                "ngClickEventName":  "insertPartNumber",
                 "bindValue":         "partNumber",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
@@ -799,7 +816,7 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "supplier",
-                "elementType":       "input",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "SUPPLIER",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -823,7 +840,7 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "customerNumber",
-                "elementType":       "input",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "CUSTOMER",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -835,7 +852,7 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "manufacturer",
-                "elementType":       "input",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "MANUFACTURER",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -847,7 +864,7 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "poNumber",
-                "elementType":       "input",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "PO_NUMBER",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -871,7 +888,7 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "operationCode",
-                "elementType":       "input",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "OPERATION_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -883,7 +900,7 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "stepOrder",
-                "elementType":       "number",
+                "elementType":       "numbersearchable",
                 "displayLabelID":    "STEP_ORDER",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -895,7 +912,7 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "stepOrderSub",
-                "elementType":       "number",
+                "elementType":       "numbersearchable",
                 "displayLabelID":    "SUB_STEP_ORDER",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -907,7 +924,7 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "processCode",
-                "elementType":       "input",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "PROCESS_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -966,6 +983,30 @@ class CharManagementFormViewController extends CharManagementController {
 
     default() {
         angular.element("#defaultPopUpModal").modal("show");
+    }
+
+    saveRecord() {
+        let self = this;
+        let params = {
+            "charManagement": this.charManagementRecord,
+            "newRecord":      this.domain.newRecord,
+            "businessUnit":   this.userData.businessUnit
+        };
+
+        this.charManagementFormViewService.saveOrUpdateCharManagement(params)
+            .then(data => {
+                if (data.message) {
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.charManagement) {
+                        self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+                    }
+                }
+            });
+    }
+
+    dataModified() {
+        this.domain.recordEdited = true;
     }
 }
 
