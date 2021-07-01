@@ -1,4 +1,4 @@
-// LINT_TAG CA3B27614DD9652BF322E61488497B20CBE833E90C16AA7E766C29E2EC1590CA
+// LINT_TAG D6EEF8AE19D9A1B211FB09E54E39A47F8032E61A5350DFA7E37DF253B8D9E6B3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -15,6 +15,7 @@ import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrd
 import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 import { openMaterialExpirationWarningMessages } from './../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
 import { openTwoPaneForm } from '../../../common/twoPaneForm/twoPaneForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class MaterialAllocationController extends ComponentController {
     constructor(materialAllocationService, dataService, $state, materialAllocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -100,7 +101,8 @@ class MaterialAllocationController extends ComponentController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars(this.resultsAttachSettings);
@@ -987,31 +989,37 @@ class MaterialAllocationController extends ComponentController {
     }
 
     performOverride() {
-        if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
-            let params = {
-                "modLinkFrom":           "TCM_MAT_ALLOC",
-                "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
-                "whoApproved":           this.supervisorLoginId,
-                "overriddenFor":         this.userData.loginId,
-                "businessUnit":          this.userData.businessUnit,
-                "comments":              this.overrideComments,
-                "workOrder":             this.tempInventoryGridData.workOrder,
-                "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber
-            };
-            this.materialExpirSupOverrides.push(params);
-            let item = {
-                "materialAllocation": this.tempInventoryGridData
-            };
-            this.addMaterialAllocationToLowerGrid(item);
-            this.tempInventoryGridData = {};
-            this.drawRedBorder = false;
-            this.materialExpirSupOverrideFlag = false;
-            angular.element("#supervisorOverride").modal("hide");
-        } else {
-            this.drawRedBorder = true;
-            let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
-            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
+        saveAttachmentBars([ this.resultsAttachSettings ]).then(() => {
+            if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
+                let params = {
+                    "modLinkFrom":           "TCM_MAT_ALLOC",
+                    "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
+                    "whoApproved":           this.supervisorLoginId,
+                    "overriddenFor":         this.userData.loginId,
+                    "businessUnit":          this.userData.businessUnit,
+                    "comments":              this.overrideComments,
+                    "workOrder":             this.tempInventoryGridData.workOrder,
+                    "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber
+                };
+                this.materialExpirSupOverrides.push(params);
+                let item = {
+                    "materialAllocation": this.tempInventoryGridData
+                };
+                this.addMaterialAllocationToLowerGrid(item);
+                this.tempInventoryGridData = {};
+                this.drawRedBorder = false;
+                this.materialExpirSupOverrideFlag = false;
+                angular.element("#supervisorOverride").modal("hide");
+            } else {
+                this.drawRedBorder = true;
+                let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
+                this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    cancelOverride () {
+        cancelAttachmentBars([ this.resultsAttachSettings ]);
     }
 
     loadPn() {

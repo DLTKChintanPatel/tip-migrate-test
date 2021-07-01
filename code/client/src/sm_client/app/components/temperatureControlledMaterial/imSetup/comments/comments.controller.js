@@ -1,10 +1,11 @@
-// LINT_TAG B80FE6D422F7DC5B8B04D242698F3D5C3432F12167F5C856037712A9B0B5FEA8
+// LINT_TAG F6EAF4316C3C3D757DB416D2C81EFE67529F987F5BF12778FAEADC0D6B92A646
 'use strict';
 import ImSetupController from '../imSetup.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class CommentsController extends ImSetupController {
     constructor(dataService, $state, imSetupDomain, $stateParams, $q, $scope, $location, $timeout, imSetupService, messageDialogBoxService) {
-        super("comments", imSetupService, dataService, $state, imSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("comments", imSetupService, dataService, $state, imSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -12,6 +13,7 @@ class CommentsController extends ImSetupController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.imSetupService = imSetupService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.hasSavedAttachmentBars = false;
 
         let self = this;
         this.setCommentsAttachSettings();
@@ -25,15 +27,15 @@ class CommentsController extends ImSetupController {
 
     setCommentsAttachSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly": !this.domain.recordEdited,
-            "moduleType": "TCM",
+            "isViewOnly":          !this.domain.recordEdited,
+            "moduleType":          "TCM",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
         };
         this.commentsAttachSettings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
         this.commentsAttachSettings.maxAttachmentSize = this.userData.setupObj.maxAttachmentSize;
@@ -41,16 +43,17 @@ class CommentsController extends ImSetupController {
         this.commentsAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
         this.commentsAttachSettings.businessUnit = this.userData.businessUnit;
         this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.commentsAttachmentGrp;
+        this.domain.allAttachmentBarSettings = [ this.commentsAttachSettings ];
     }
 
     loadMemoText(mtsn) {
-        if(this.domain.recordEdited) {
+        if (this.domain.recordEdited) {
             return;
         }
         let memoTextReqDto = {
-            "moduleType": "TCM",
-            "rStatus": "A",
-            "mtsn": mtsn,
+            "moduleType":   "TCM",
+            "rStatus":      "A",
+            "mtsn":         mtsn,
             "businessUnit": this.userData.businessUnit
         };
         if (this.domain.mtsnMap[mtsn]) {
@@ -59,7 +62,7 @@ class CommentsController extends ImSetupController {
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 this.dataService.getMemoText(memoTextReqDto).then(result => result.data)
                     .then(data => {
-                        if(data.message) {
+                        if (data.message) {
                             this.showWarningMessage(data.message);
                         } else {
                             this.domain.mtsnMap[mtsn] = data.memoHtml;
@@ -73,7 +76,7 @@ class CommentsController extends ImSetupController {
     }
 
     setMemoText(mtsn, text) {
-        if(mtsn == this.domain.currentSelectedRecord.commentsMtsn) {
+        if (mtsn == this.domain.currentSelectedRecord.commentsMtsn) {
             this.$timeout(()=> {
                 this.domain.currentSelectedRecord.commentText = text;
             }, 0);
@@ -82,6 +85,7 @@ class CommentsController extends ImSetupController {
 
     commentsAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRecord.commentsAttachmentGrp = attachmentGrp;
+        this.domain.recordEdited = true;
     }
 
     getEditorConfig() {
@@ -97,6 +101,37 @@ class CommentsController extends ImSetupController {
         return editorConfig;
     }
 
+    cleanup(eventType, event) {
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                if ((super.getGoingToState() != 'app.imsetup.activation' && super.getGoingToState() != 'app.imsetup.comments'  &&  super.getGoingToState() != 'app.imsetup.validation') && this.checkNavigationValidity()) {
+                    event.preventDefault();
+                } else if (!this.hasSavedAttachmentBars) {
+                    event.preventDefault();
+                    let goingToState = super.getGoingToState();
+                    saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        this.hasSavedAttachmentBars = true;
+                        this.$state.go(goingToState);
+                    });
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default CommentsController;

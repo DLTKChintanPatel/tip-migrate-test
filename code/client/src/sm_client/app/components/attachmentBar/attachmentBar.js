@@ -1,4 +1,4 @@
-// LINT_TAG FC62F33DE873F188DA12D692234341D37F2323100A7FAD26246A3BE5F4452F66
+// LINT_TAG A5CF04BA05EE6D60F940854F2C42E0E4C57527D71BB743BFAF2E06D98B62DAEA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1120,6 +1120,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             case 'SR': return false;
             case 'DM': return false;
             case 'CH': return false;
+            case 'TM': return false;
+            case 'TCM': return false;
             default:   return !thisScope.settings.isNotLegacy;
         }
     };
