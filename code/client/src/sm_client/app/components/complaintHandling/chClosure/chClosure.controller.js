@@ -1,4 +1,4 @@
-// LINT_TAG 871F31C3449B8653AAA0CA47C711C7E1B1883F2458728889DC8025A515B371C0
+// LINT_TAG 272D5D236B9A28E0AC76CBC282F7DDEB27AF8D5F86AA8DCECE64169FA4674784
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -934,8 +934,16 @@ class chClosureController extends ComplaintHandlingController {
                 $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);
                 // this.updateViews();
                 this.drawAsterisks();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     getDefaultContacts () {

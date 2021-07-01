@@ -1,4 +1,4 @@
-// LINT_TAG A13E7615278BF2EAEF370F4CF7E06EE86CF77D972A16BD5F073BFEF5CFB6FFA6
+// LINT_TAG 3664881D3ABEC962CC9C006B1E5DB3D1D4EEEDABE589E0768903F9AF7F95B67B
 'use strict';
 import $log from 'hlog';
 
@@ -8,7 +8,7 @@ class MDTaskCodeDomain {
         this.clear();
     }
 
-    clear(){
+    clear() {
         AP.set( this, {} );
         this.fromModule = null;
         this.recordEdited = false;
@@ -17,23 +17,24 @@ class MDTaskCodeDomain {
         this.currentRecordIndex = 0;
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
         this.queryData = {
-            active: true
+            "active": true
         };
         this.mapSource = {};
+        this.allAttachmentBarSettings = [];
     }
-        
+
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'MDTaskCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new MDTaskCodeDomain();

@@ -1,4 +1,4 @@
-// LINT_TAG F0A7FFCEDF5CD3FACE780B825EA9FBEB26BE4EC90F10EE40AB72B4B988C2D777
+// LINT_TAG BBB3970B997230621634641E311AAF5308C8EDD076B8FB63E7E44541ADF36864
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
@@ -44,7 +44,7 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
     openPersonnelIdFindFormModal() {
         this.isSupervisorFindForm = false;
         angular.element("#personnelIdQuery").modal("show");
-        openPersonnelIdFindForm(this, false, true);
+        openPersonnelIdFindForm(this, false, false);
     }
 
     personnelIdFindFormGridClickOK(selectedRowData) {

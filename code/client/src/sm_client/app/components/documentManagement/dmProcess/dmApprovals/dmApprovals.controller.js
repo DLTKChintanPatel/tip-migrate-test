@@ -1,10 +1,11 @@
-// LINT_TAG 293719B278552E33E181F675645B28A75A79E6A37D3A20D0791C3BA3D58C32F5
+// LINT_TAG 29FABDECA43265C11BD800D81969F72DAD7073BEC8CED28F5A710E036AE4E567
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance } from '../../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class DmApprovalsController extends dmProcessController {
     constructor( dmApprovalsService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService) {
@@ -116,6 +117,7 @@ class DmApprovalsController extends dmProcessController {
 
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updatecommentsAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.updatecommentsAttachSettings ];
     }
 
     applyMenuItemAccess() {
@@ -604,23 +606,29 @@ class DmApprovalsController extends dmProcessController {
     }
 
     saveComments() {
-        //call main update function
-        let params = angular.copy(this.domain.dmData.dmRecord);
-        params.dmDocumentToKeywordList = angular.copy(this.domain.dmData.keyword);
-        params.attachGrpAppr = this.updatecommentsAttachSettings.attachmentGrp;
-        params.approvalStringMtsn = this.descriptionTextUpdate;
-        params.approvalMtsnEdited = true;
-        params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
-        this.dataService.saveOrUpdateDmDocument(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#warningMess").modal("show");
-            } else if (data.data.dmDocument) {
-                this.domain.dmData.dmRecord = data.data.dmDocument;
-                this.domain.makeDmCopy();
-                this.setApprovalData();
-            }
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            //call main update function
+            let params = angular.copy(this.domain.dmData.dmRecord);
+            params.dmDocumentToKeywordList = angular.copy(this.domain.dmData.keyword);
+            params.attachGrpAppr = this.updatecommentsAttachSettings.attachmentGrp;
+            params.approvalStringMtsn = this.descriptionTextUpdate;
+            params.approvalMtsnEdited = true;
+            params.docReviewDate = params.docReviewDate ? this.dateToFrmtDate(params.docReviewDate) : null;
+            this.dataService.saveOrUpdateDmDocument(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element("#warningMess").modal("show");
+                } else if (data.data.dmDocument) {
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                    this.domain.makeDmCopy();
+                    this.setApprovalData();
+                }
+            });
         });
+    }
+
+    cancelComments () {
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings);
     }
 
     cleanup(eventType, event) {
@@ -643,9 +651,11 @@ class DmApprovalsController extends dmProcessController {
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        this.domain.saveDataDisable = true;
-                                        this.domain.resetDmData();
-                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.saveDataDisable = true;
+                                            this.domain.resetDmData();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
                                     }
                                 }
                             });
@@ -711,6 +721,9 @@ class DmApprovalsController extends dmProcessController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    saveCommentAttachments (attachmentGrp) {
     }
 }
 

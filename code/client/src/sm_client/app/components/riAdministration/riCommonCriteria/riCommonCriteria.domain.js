@@ -1,4 +1,4 @@
-// LINT_TAG A7764CF8F80ADECE77BA985EF27C64916E6B1DA54E53DB93CF2EBEF82A6BD976
+// LINT_TAG E6E15E71E4482AED6D3C821768540D7A3E5057A6384794B683D1A4B8BF9F894B
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,7 @@ class RiCommonCriteriaDomain {
         this.segmentRecord = {};
         this.customDataEdited = false;
         this.allAttachmentBarSettings = [];
+        this.gridSettings = {};
     }
 
     clear () {
@@ -46,6 +47,7 @@ class RiCommonCriteriaDomain {
         this.currentGridResults = [];
         this.segmentRecord = {};
         this.customDataEdited = false;
+        this.gridSettings = {};
     }
 
     getSelectedListRow() {
