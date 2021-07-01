@@ -3,30 +3,30 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 
-public class RskTypePotentialAreasOfImpactRelDTO extends BaseDTO {
-    private long rskTypePotentialAreasOfImpactPk;
+public class RskTypePotAreaOfImpactRelDTO extends BaseDTO {
+    private long rskTypePotAreaOfImpactPk;
     private String rskType;
     private String potentialAreasOfImpactName;
     private String businessUnit;
 
-    public RskTypePotentialAreasOfImpactRelDTO() {
+    public RskTypePotAreaOfImpactRelDTO() {
 
     }
 
-    public RskTypePotentialAreasOfImpactRelDTO(Object[] element) {
+    public RskTypePotAreaOfImpactRelDTO(Object[] element) {
         int i = 0;
         this.rskType = (String) element[i++];
         this.potentialAreasOfImpactName = (String) element[i++];
         this.businessUnit = (String) element[i++];
-        this.rskTypePotentialAreasOfImpactPk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
+        this.rskTypePotAreaOfImpactPk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
     }
 
-    public long getRskTypePotentialAreasOfImpactPk() {
-        return rskTypePotentialAreasOfImpactPk;
+    public long getRskTypePotAreaOfImpactPk() {
+        return rskTypePotAreaOfImpactPk;
     }
 
-    public void setRskTypePotentialAreasOfImpactPk(long rskTypePotentialAreasOfImpactPk) {
-        this.rskTypePotentialAreasOfImpactPk = rskTypePotentialAreasOfImpactPk;
+    public void setRskTypePotAreaOfImpactPk(long rskTypePotAreaOfImpactPk) {
+        this.rskTypePotAreaOfImpactPk = rskTypePotAreaOfImpactPk;
     }
 
     public String getRskType() {

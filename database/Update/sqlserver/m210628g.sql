@@ -5,13 +5,13 @@
        date: 06/28/2021
    versions: 10.0.0.16
       issue: TWJ-860
-       desc: New Table RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT
+       desc: New Table RSK_TYPE_POT_AREA_OF_IMPACT
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210628b'
+select @filename = 'm210628g'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -26,23 +26,23 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.tableExists('RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT');
+	set @ex = dbo.tableExists('RSK_TYPE_POT_AREA_OF_IMPACT');
 	if @ex < 1
 	begin
 
-        CREATE TABLE RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT (
-			RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_PK numeric(10,0) NOT NULL IDENTITY(1,1),
+        CREATE TABLE RSK_TYPE_POT_AREA_OF_IMPACT (
+			RSK_TYPE_POT_AREA_OF_IMPACT_PK numeric(10,0) NOT NULL IDENTITY(1,1),
 			RSK_TYPE nvarchar(2) NOT NULL,
 			POTENTIAL_AREAS_OF_IMPACT_NAME nvarchar(50) NOT NULL,
 			BUSINESS_UNIT nvarchar(3) NOT NULL,
-			CONSTRAINT RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_PK PRIMARY KEY (RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_PK)
+			CONSTRAINT RSK_TYPE_POT_AREA_OF_IMPACT_PK PRIMARY KEY (RSK_TYPE_POT_AREA_OF_IMPACT_PK)
 		);
 	end;
 
-	set @ex = dbo.indexExists('RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT', 'RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT001');
+	set @ex = dbo.indexExists('RSK_TYPE_POT_AREA_OF_IMPACT', 'RSK_TYPE_POT_AREA_OF_IMPACT001');
 	if @ex < 1
 	begin
-		CREATE UNIQUE INDEX RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT001 ON RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT (RSK_TYPE,POTENTIAL_AREAS_OF_IMPACT_NAME,BUSINESS_UNIT);
+		CREATE UNIQUE INDEX RSK_TYPE_POT_AREA_OF_IMPACT001 ON RSK_TYPE_POT_AREA_OF_IMPACT (RSK_TYPE,POTENTIAL_AREAS_OF_IMPACT_NAME,BUSINESS_UNIT);
 	end;
 
 
