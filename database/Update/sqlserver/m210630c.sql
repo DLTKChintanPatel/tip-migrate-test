@@ -27,7 +27,7 @@ Else
         --			Put all SQL statements here
         -- ----------------------------------------------------------------------
 		set @ex = dbo.columnExists('SN_SETUP_EXT', 'TRACE_REPORT_CONFIG');
-    if @ex > 0
+    if @ex < 1
 		begin
 	        ALTER TABLE SN_SETUP_EXT ADD TRACE_REPORT_CONFIG varchar(max);
 		end;
