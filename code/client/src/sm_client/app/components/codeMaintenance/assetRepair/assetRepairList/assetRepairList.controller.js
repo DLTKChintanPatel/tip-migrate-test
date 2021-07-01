@@ -1,4 +1,4 @@
-// LINT_TAG DB2FF78B6CC5AFFA6210156726BB34420DE5267D51B1F61F439FA8F449E4D6EA
+// LINT_TAG 7BAF5B72BDF4B3ED116FF1B6A5E8084701175C6654B82B02394447E5A7256DC9
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../AssetRepair.controller';
@@ -224,7 +224,7 @@ class AssetRepairListController extends AssetRepairController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'businessUnit1',
+                "dataField": 'categoryCode',
                 "caption":   lang.CATEGORY_CODE
             },
             {

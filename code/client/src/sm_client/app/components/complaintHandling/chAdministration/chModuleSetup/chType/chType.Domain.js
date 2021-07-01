@@ -1,4 +1,4 @@
-// LINT_TAG 326A93EFB166BBAA40ABFBF362ABE6698AB0E9E369785A5E1A4155953F23D875
+// LINT_TAG 514B2B3E1CB1F547DEE372F1A4FE9533F73A1F09E248226F73939EC56403732C
 'use strict';
 import $log from 'hlog';
 
@@ -37,6 +37,7 @@ class ChTypeDomain {
         this.ncTypes = null;
         this.customerTypesMap = [];
         this.customerTypesMapByType = [];
+        this.allAttachmentBarSettings = [];
     }
 
     updateChTypeGridData() {
