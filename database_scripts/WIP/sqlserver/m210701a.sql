@@ -1,22 +1,22 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Selva
-       date: 06/28/2021
+    mods by: Enosis
+       date:07/01/2021
    versions: 10.0.0.16
-      issue: TWJ-860
-       desc: New Table RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT
+      issue: TWJ-2332
+       desc: New Table IM_CUSTOM_DATA
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210628b'
+select @filename = 'm210701a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
-  PRINT 'skipped ' + @filename
+  PRINT 'skipped ' + @filename 
   RETURN
 End
 Else
@@ -26,26 +26,33 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.tableExists('RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT');
+	set @ex = dbo.tableExists('IM_CUSTOM_DATA');
 	if @ex < 1
 	begin
 
-        CREATE TABLE RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT (
-			RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_PK numeric(10,0) NOT NULL IDENTITY(1,1),
-			RSK_TYPE nvarchar(2) NOT NULL,
-			POTENTIAL_AREAS_OF_IMPACT_NAME nvarchar(50) NOT NULL,
+        CREATE TABLE IM_CUSTOM_DATA (
+			TEXT_VALUE nvarchar(255),
+			NUMBER_VALUE numeric(14,4),
+			DATE_VALUE datetime,
+			TEXT_MTSN numeric(10,0) NOT NULL,
+			ATTACHMENT_GRP numeric(10,0) NOT NULL,
+			START_TIME datetime,
+			END_TIME datetime,
+			ELAPSED_TIME numeric(10,0),
+			WHO_MODIFIED nvarchar(8),
+			DATE_MODIFIED datetime,
+			REVISION numeric(10,0) NOT NULL,
+			G_ITEM_MASTER_PK numeric(10,0) NOT NULL,
+			SCREEN_NAME nvarchar(80) NOT NULL,
+			G_UI_ELEMENTS_FK numeric(10,0) NOT NULL,
+			ELEMENT_ID numeric(10,0) NOT NULL,
 			BUSINESS_UNIT nvarchar(3) NOT NULL,
-			CONSTRAINT RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_PK PRIMARY KEY (RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_PK)
+			IM_CUSTOM_DATA_PK numeric(10,0) NOT NULL IDENTITY(1,1),
+			CONSTRAINT IM_CUSTOM_DATA_PK PRIMARY KEY (IM_CUSTOM_DATA_PK)
 		);
 	end;
 
-	set @ex = dbo.indexExists('RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT', 'RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT001');
-	if @ex < 1
-	begin
-		CREATE UNIQUE INDEX RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT001 ON RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT (RSK_TYPE,POTENTIAL_AREAS_OF_IMPACT_NAME,BUSINESS_UNIT);
-	end;
-
-
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

@@ -1,20 +1,21 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Selva
-       date: 06/28/2021
+    mods by: Riley
+       date: 06/30/2021
    versions: 10.0.0.16
-      issue: TWJ-860
-       desc: Update RSK_TYPE_CA_TYPE_REL Table
+      issue: TWJ-2052
+       desc: TIPQA WEB: CSV File doesn't download, and should print as it is configured in the grid - Adding report grid config to sn setup
+       Tables: SN_SETUP_EXT
 */
 
-DECLARE
+DECLARE 
   filename varchar(10);
   res NUMBER;
-  object_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210628e';
+  filename := 'o210630c';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -28,34 +29,19 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-
-	BEGIN
-		 Execute Immediate 'ALTER TABLE RSK_TYPE_CA_TYPE_REL ADD RISK_IMPACT VARCHAR2(20 CHAR) NOT NULL';
+    BEGIN
+			Execute Immediate 'ALTER TABLE SN_SETUP_EXT ADD TRACE_REPORT_CONFIG CLOB';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
-	END;
-
-	BEGIN
-		 Execute Immediate 'ALTER TABLE RSK_TYPE_CA_TYPE_REL ADD REVISED_BY VARCHAR2(8 CHAR)';
-		  EXCEPTION
-		    WHEN column_exists THEN
-			  NULL;
-	END;
-
-	BEGIN
-		 Execute Immediate 'ALTER TABLE RSK_TYPE_CA_TYPE_REL ADD DATE_REVISED DATE';
-		  EXCEPTION
-		    WHEN column_exists THEN
-			  NULL;
-	END;
+		  END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-      commit;
-
+	  commit;
+	
     end;
   End If;
 END;

@@ -1,4 +1,4 @@
-// LINT_TAG A32D73E0E0E707FEC36E1287CA8C56D32110417401368185741B19937277F455
+// LINT_TAG 4B04E91F9E015678CEDAA3CBC7A8CDB71FA0081296BABD4036A5D61E4AED4EA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1824,7 +1824,7 @@ public class CommonCodeMaintService {
     public ProgramCodeListResponseDTO getProgramCodeList(ProgramCodeListRequestDTO request) {
         ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setProgramCodes(programDAO.getProgramCodeList(request.getProgramCode(), request.getProgramDesc(), request.getAppliesToFracas(), request.getUseAutogenTraceInRi(), request.getUseProgramMrbAppr(), request.getrStatus(), businessUnits));
+        response.setProgramCodes(programDAO.getProgramCodeList(request.getProgramCode(), request.getProgramDesc(), request.getAppliesToFracas(), request.getUseAutogenTraceInRi(), request.getUseProgramMrbAppr(), request.getrStatus(), businessUnits, request.getLoginId()));
         return response;
     }
 

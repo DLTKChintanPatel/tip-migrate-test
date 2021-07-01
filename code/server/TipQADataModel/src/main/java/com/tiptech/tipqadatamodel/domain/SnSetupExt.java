@@ -1,7 +1,13 @@
-// LINT_TAG 21C615631C0D38CCE797D1C16C255E866D941541FB03FB005FFB1F668AD9024
+// LINT_TAG 9173338C5E7A02EF7D0F9AFE26F6382E99BE8E21A73BDFFAE82037BEF6425ECD
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import javax.persistence.Basic;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import java.sql.Clob;
+import java.sql.SQLException;
 
 /**
  *
@@ -23,6 +29,12 @@ public class SnSetupExt {
     private String enableLowerTraceConfEmail;
     private String notifyTemplate;
     private String includeWoTravelerInGenealogy;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    private Clob traceReportConfig;
+    // non db fields
+    private String traceReportConfigString;
     // one-to-one
     @JsonIgnore
     private SnSetup snSetup;
@@ -41,6 +53,24 @@ public class SnSetupExt {
         this.enableLowerTraceConfEmail = "F";
         this.notifyTemplate = "";
         this.includeWoTravelerInGenealogy = "F";
+    }
+
+    public Clob getTraceReportConfig() {
+        return traceReportConfig;
+    }
+
+    public void setTraceReportConfig(Clob traceReportConfig) throws SQLException {
+        this.traceReportConfig = traceReportConfig;
+        this.traceReportConfigString = clobToString(traceReportConfig);
+    }
+
+    public String getTraceReportConfigString() {
+        return traceReportConfigString;
+    }
+
+    public void setTraceReportConfigString(String traceReportConfigString) throws SQLException {
+        this.traceReportConfig = stringToClob(traceReportConfigString);
+        this.traceReportConfigString = traceReportConfigString;
     }
 
     public long getSnSetupPk() {
@@ -161,5 +191,21 @@ public class SnSetupExt {
 
     public void setIncludeWoTravelerInGenealogy(String includeWoTravelerInGenealogy) {
         this.includeWoTravelerInGenealogy = includeWoTravelerInGenealogy;
+    }
+
+    public Clob stringToClob(String str) throws SQLException {
+        Clob clobObject = null;
+        if (str != null) {
+            clobObject = new javax.sql.rowset.serial.SerialClob(str.toCharArray());
+        }
+        return clobObject;
+    }
+
+    public String clobToString(Clob clobObject) throws SQLException {
+        String str = "";
+        if (clobObject != null) {
+            str = clobObject.getSubString(1, (int) clobObject.length());
+        }
+        return str;
     }
 }

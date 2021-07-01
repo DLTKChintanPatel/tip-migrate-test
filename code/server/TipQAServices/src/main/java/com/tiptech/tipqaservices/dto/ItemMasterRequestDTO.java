@@ -1,4 +1,4 @@
-// LINT_TAG 850F2081408FAF22ADBEA588134190FD0EE1F94631AABCC344D5F882B899D6F8
+// LINT_TAG 644C752C8FD2DB5AA5EBFF9196B9172364F00D97D03A2768532217C9F787D2D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class ItemMasterRequestDTO {
 
     private String partNumber;
     private String businessUnit;
+    private boolean fetchFlowableCustomElements;
 
     public ItemMasterRequestDTO () {
     }
@@ -32,6 +33,14 @@ public class ItemMasterRequestDTO {
 
     public void setBusinessUnit ( String businessUnit ) {
         this.businessUnit = businessUnit;
+    }
+
+    public boolean isFetchFlowableCustomElements() {
+        return fetchFlowableCustomElements;
+    }
+
+    public void setFetchFlowableCustomElements(boolean fetchFlowableCustomElements) {
+        this.fetchFlowableCustomElements = fetchFlowableCustomElements;
     }
 
     public boolean validate () {

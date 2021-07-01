@@ -4666,7 +4666,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String wdsProject = null;
                     if("RECEIVE".equals(transactionType)) {
                         customerNumber = getCustomerForReceiver(sessionFactoryORA, hostOrderNumber, projectViewName);
-                        wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getReceiptNum(), isSalesOrder);
+                        wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getReceiptNum(), orgIds, isSalesOrder);
                     }
 
                     stgReceiver.setDateRec((Date) queryResult[10-salesOrderIndex]);
@@ -4915,7 +4915,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return customerNumber;
     }
 
-    private String getWdsProjectForReceiver(SessionFactory sessionFactoryORA, String receiptNum, boolean isSalesOrder) {
+    private String getWdsProjectForReceiver(SessionFactory sessionFactoryORA, String receiptNum, List<String> orgIds, boolean isSalesOrder) {
         Session session = null;
         String wdsProject = null;
         try {
@@ -4929,8 +4929,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             projectSql.append(" AND R.SHIPMENT_NUM = P.SHIPMENT_NUM ");
             projectSql.append(" AND R.RELEASE_NUM = P.RELEASE_NUM ");
             projectSql.append(" AND R.RECEIPT_NUM  = :receiptNum ");
+            projectSql.append(" AND R.ORGANIZATION_ID IN :orgIds ");
             SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
             projectQuery.setParameter("receiptNum", receiptNum);
+            projectQuery.setParameterList("orgIds", orgIds);
             List<String> projectQueryResult = projectQuery.list();
 
             if (projectQueryResult.size() > 1 && !isSalesOrder) {
