@@ -1,4 +1,4 @@
-// LINT_TAG 9240436F68E606748E66A0DBF5DA2B07B247CC8F46D2C2C8684F571742EF1ED6
+// LINT_TAG 5B219F882764D9C2B9A5A930D042D12B503A5E648BA4BEF93D50EEC9E16CA782
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -30,6 +30,7 @@ import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationP
 import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
 import { openFileForm } from '../../../../common/fileForm/fileForm.controller';
 import { downloadFileFromServer, downloadFileAsDataFromServer } from '../../../../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 import lodash from 'lodash';
 
@@ -2177,6 +2178,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.enableLink();
                 this.drawAsterisks();
                 this.loadCustomElementsData();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 
                 self = this;
                 setTimeout(function () {
@@ -2187,6 +2189,16 @@ class DmParentDocumentController extends dmEvaluationController {
                 }, 250);
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.projectView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.classificationView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.linkView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.nonconfomView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     enableLink() {
@@ -3367,9 +3379,11 @@ class DmParentDocumentController extends dmEvaluationController {
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         if (this.goingToStateWithoutSaving) {
-                                            this.domain.saveDataDisable = true;
-                                            this.domain.resetDmData();
-                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                                this.domain.saveDataDisable = true;
+                                                this.domain.resetDmData();
+                                                this.$state.go(this.goingToStateWithoutSaving, {});
+                                            });
                                         }
                                     }
                                 });

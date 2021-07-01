@@ -1,4 +1,4 @@
-// LINT_TAG BE78565238605FFFDA4441AA1784472E809F386EBFC934E2B76BDE6C39997951
+// LINT_TAG 921EDC2E10CED12FFC99FC95A67CF38ABC1435518CB5137985895CBD9522E794
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ChApprovalsController extends ComplaintHandlingController {
     constructor ( chApprovalsService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
@@ -162,6 +163,7 @@ class ChApprovalsController extends ComplaintHandlingController {
 
         this.setupAttachBars( this.commentsAttachSettings );
         this.setupAttachBars( this.updatecommentsAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.updatecommentsAttachSettings ];
     }
 
     allowAccess() {
@@ -303,23 +305,30 @@ class ChApprovalsController extends ComplaintHandlingController {
     }
 
     saveComments () {
-        let coRecordParams = angular.copy( this.chRecord );
-        coRecordParams.chDateCreat = coRecordParams.chDateCreat ? this.dateToFrmtDate( coRecordParams.chDateCreat ) : null;
-        coRecordParams.chDateReq = coRecordParams.chDateReq ? this.dateToFrmtDate( coRecordParams.chDateReq ) : null;
-        let descriptionMemoReqDto = {
-            "chsn":                this.chRecord.chsn,
-            "approvalDescription": this.chData.descriptionText,
-            "approvalMtsn":        this.chRecord.approvalMtsn,
-            "businessUnit":        this.userData.businessUnit,
-            "chRecord":            coRecordParams
-        };
-        this.chApprovalsService.updateApprovalComment( descriptionMemoReqDto )
-            .then( data => {
-                this.chRecord = data.chRecord;
-                this.domain.chData.chRecord = this.chRecord;
-                angular.element( '#approvalCommentsModel' ).modal( 'hide' );
-            } );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let coRecordParams = angular.copy( this.chRecord );
+            coRecordParams.chDateCreat = coRecordParams.chDateCreat ? this.dateToFrmtDate( coRecordParams.chDateCreat ) : null;
+            coRecordParams.chDateReq = coRecordParams.chDateReq ? this.dateToFrmtDate( coRecordParams.chDateReq ) : null;
+            let descriptionMemoReqDto = {
+                "chsn":                this.chRecord.chsn,
+                "approvalDescription": this.chData.descriptionText,
+                "approvalMtsn":        this.chRecord.approvalMtsn,
+                "businessUnit":        this.userData.businessUnit,
+                "chRecord":            coRecordParams
+            };
+            this.chApprovalsService.updateApprovalComment( descriptionMemoReqDto )
+                .then( data => {
+                    this.chRecord = data.chRecord;
+                    this.domain.chData.chRecord = this.chRecord;
+                    angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                } );
+        });
     }
+
+    cancelComments () {
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings);
+    }
+
     addRequirement () {
         this.domain.findFormLoaded.tipreassigneefindform = true;
         this.timeout(() => {

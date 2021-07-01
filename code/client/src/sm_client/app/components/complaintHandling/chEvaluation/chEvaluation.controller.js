@@ -1,4 +1,4 @@
-// LINT_TAG 51E3BADC70B3378D93021FDF3603EE4A2C379EED25C8D2001BAE351465068066
+// LINT_TAG 90DC7D018CDC4629B6F90C7D59BA982973F479AB48378A913A5D17D9C3775896
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1624,6 +1624,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.chRecord, this.parentScope );
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 if ( this.isFromChUIConfig ) {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
@@ -1680,6 +1681,14 @@ class ChEvaluationController extends ComplaintHandlingController {
                 }
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.commentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     /** Save UI layout configuration into the database */

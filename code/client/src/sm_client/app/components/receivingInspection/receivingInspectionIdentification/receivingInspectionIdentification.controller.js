@@ -1298,9 +1298,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
                 "ngClickEventName":        "openPartGroupFindForm",
                 "helpdoc_key":             "PART_GROUP"
             },

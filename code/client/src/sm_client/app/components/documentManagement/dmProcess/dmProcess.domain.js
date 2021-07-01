@@ -1,4 +1,4 @@
-// LINT_TAG 47ED9D4F017248E330FBDEF3A1590F523B685C0860A6D467B0C66B7253662E60
+// LINT_TAG 3CCCBFC01D70E81C0AD0D0CB619E24FC7E2E647E25B1A2F0A98554998E34A544
 'use strict';
 import $log from 'hlog';
 
@@ -22,8 +22,10 @@ class DmProcessDomain {
         this.saveDataDisable = true;
         this.filenameUpload = null;
         this.screenViewOnly = false;
+        this.allAttachmentBarSettings = [];
 
         this.sessionVariables = null;
+        this.gridSettings = {};
 
         this.dmData = {
             "dmRecord":     {},
