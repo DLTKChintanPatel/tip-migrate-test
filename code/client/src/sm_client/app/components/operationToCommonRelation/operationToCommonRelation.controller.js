@@ -1,4 +1,4 @@
-// LINT_TAG 8273BA5E8FEB865FD5F1ED94594E03FD1F72AD4C6EA77898889FA58090653DFE
+// LINT_TAG BD28D11E96032D4B04247A437CFB24F2856D180DC72FC06EFF40D55482F4FD19
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -24,6 +24,11 @@ class OperationToCommonRelationController extends ComponentController {
         }
 
         super.activate();
+        if ($stateParams && $stateParams.module != this.domain.fromModule) {
+            this.domain.fromModule = $stateParams.module;
+        }
+
+        this.domain.fromModule == "IP" ? this.validateUnAuthorizedAccess("IPfrmIpOperationToCrit121") : this.validateUnAuthorizedAccess('SFEfrmIpOperationToCrit827');
     }
 
     setRecord ( record, scope ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 19B5D229261D7AB22BFA586B250A6855D9C60B5D03A38341C9DC9F79F03863A3
+// LINT_TAG F0D1B498933D0743FF6442F429127B770A852A62491D347436EB323D77B4AA61
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,17 @@ class ProcessToCommonRelation extends ComponentController {
         }
 
         super.activate();
+        if ($stateParams && $stateParams.module != this.domain.fromModule) {
+            this.domain.fromModule = $stateParams.module;
+        }
+
+        if (this.domain.fromModule == "AM") {
+            this.validateUnAuthorizedAccess("AMfrmAmProcToCrit389");
+        } else if (this.domain.fromModule == "IP") {
+            this.validateUnAuthorizedAccess("IPfrmIpProcessToCrit121");
+        } else  {
+            this.validateUnAuthorizedAccess("SFEfrmIpProcessToCrit827");
+        }
     }
 
     setRecord ( record, scope ) {
