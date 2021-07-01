@@ -928,6 +928,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDmVendorRelHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSurveyHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSubtiersHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ImCustomData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSecToRskType.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
