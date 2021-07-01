@@ -3,12 +3,14 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
+import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskAging;
 import com.tiptech.tipqadatamodel.domain.RskAppr;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskRecordHist;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
+import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RskListResultDTO;
@@ -232,6 +234,12 @@ public class RiskManagementDAO extends BaseDAO {
             session.detach(response);
         }
         return response;
+    }
+
+    public List<RskTypeCaTypeRel> getRskTypeToCaTypeRelList(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(RskTypeCaTypeRel.class, conditions);
     }
 
     public void updateRskRecord(RskRecord rskRecord) {
