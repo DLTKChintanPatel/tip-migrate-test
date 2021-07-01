@@ -1,4 +1,4 @@
-// LINT_TAG 2A42DB687FBAF08EE4285138C0CC8C6B0525D1151F53EA077DECF0912B881021
+// LINT_TAG 16FDD7752EB3F710ECB384C41C8D594123FEE93621858C5B72B8C510A7CD72E0
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -187,6 +187,8 @@ class DmEvaluationController extends dmProcessController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;

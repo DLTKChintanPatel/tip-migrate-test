@@ -1,4 +1,4 @@
-// LINT_TAG A5E64797F2D13BD8236424238A36C8299FA1B8891AD70465B4EDA6750E399DE
+// LINT_TAG 4A62A928D708874417F8B9AE5D04567DB103DF5B83812188A8BAE0EF225004B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13,6 +13,8 @@ import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSeg
 import * as dx from 'DevExpress/dist/js/dx.all';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class ComplaintHandlingController extends ComponentController {
     constructor(name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService ) {
@@ -69,6 +71,7 @@ class ComplaintHandlingController extends ComponentController {
         this.chSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -650,26 +653,13 @@ class ComplaintHandlingController extends ComponentController {
 
     getProcessReport() {
         this.processParams.businessUnit = this.userData.businessUnit;
-        this.dataService.getChProcessReport(this.processParams).then( result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-        });
+        downloadFileFromServer('PUT', 'ch/getProcessReport', this.processParams);
     }
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild(form);
+            downloadFileFromServer('POST', 'ch/getReport', this.prepParamsForReport());
         }
-        return;
     }
 
     validateRequestData() {
@@ -684,35 +674,35 @@ class ComplaintHandlingController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm() {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ch/getReport';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ch/getReport';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm(form);
+    //     this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};
@@ -888,19 +878,21 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     cancelChanges() {
-        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
-            this.domain.isChUpdating = false;
-            this.domain.isChCreating = false;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope);
-            if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
-                this.unlockCh(this.domain.chData.chRecord.chsn);
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
+                this.domain.isChUpdating = false;
+                this.domain.isChCreating = false;
+                this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope);
+                if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
+                    this.unlockCh(this.domain.chData.chRecord.chsn);
+                }
+            } else {
+                this.domain.clear();
+                this.domain.isChUpdating = false;
+                this.domain.isChCreating = false;
+                this.navigateToPage('chlist');
             }
-        } else {
-            this.domain.clear();
-            this.domain.isChUpdating = false;
-            this.domain.isChCreating = false;
-            this.navigateToPage('chlist');
-        }
+        });
     }
 
     prevRecord() {
@@ -940,11 +932,15 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     saveData() {
-        this.scope.$broadcast('CH_RECORD_SAVE');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('CH_RECORD_SAVE');
+        });
     }
 
     process() {
-        this.scope.$broadcast('CH_RECORD_PROCESS');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('CH_RECORD_PROCESS');
+        });
     }
 
     setRecord(record, scope) {
@@ -1462,10 +1458,13 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     chSubscriptionClickOk() {
-        this.chSubscriptionSaveSuccessAction = () => {
-            angular.element('#chSubscriptionModal').modal('hide');
-        };
-        this.saveChSubscription();
+        if (this.canCancelChSubscription()) {
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.chSubscriptionSaveSuccessAction = () => {
+                angular.element('#chSubscriptionModal').modal('hide');
+            };
+        }
     }
 
     chSubscriptionClickCancel() {
@@ -2384,6 +2383,8 @@ class ComplaintHandlingController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;

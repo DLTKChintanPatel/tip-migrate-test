@@ -1,4 +1,4 @@
-// LINT_TAG F3BA50B4D0DBCD590059F68450F769F8BF75C0304FCD4197E4B9283C44659092
+// LINT_TAG 481CE132CBBD605A108BCEBBB0FB110662F8988AEC8A49770CEBB1D7CEABB547
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -49,6 +49,29 @@ class mdRoutingQueryController extends mdRoutingController {
         });
     }
 
+    getRoutingTypeList() {
+        let routingTypeList = [];
+        if (!this.queryRouteType) {
+            return routingTypeList;
+        }
+        if (this.queryRouteType.primary) {
+            routingTypeList.push("P");
+        }
+
+        if (this.queryRouteType.standard) {
+            routingTypeList.push("S");
+        }
+
+        if (this.queryRouteType.rework) {
+            routingTypeList.push("R");
+        }
+
+        if (this.queryRouteType.other) {
+            routingTypeList.push("O");
+        }
+        return routingTypeList;
+    }
+
     queryRouting() {
         this.domain.selectedRouting = null;
         let params = {
@@ -66,7 +89,7 @@ class mdRoutingQueryController extends mdRoutingController {
             "dateRevisedFrom":  this.queryData.dateRevisedFrom ? this.dateToFrmtDate(this.queryData.dateRevisedFrom) : null,
             "dateRevisedTo":    this.queryData.dateRevisedTo ? this.dateToFrmtDate(this.queryData.dateRevisedTo) : null,
             "whoModified":      this.queryData.revisedBy,
-            "routingType":      this.queryData.routingType,
+            "routingTypeList":  this.getRoutingTypeList(),
             "operationCode":    this.queryData.operationCode ? this.queryData.operationCode.toUpperCase() : "",
             "workCenter":       this.queryData.workCenter ? this.queryData.workCenter.toUpperCase() : "",
             "workCenterDesc":   this.queryData.workCenterDesc ? this.queryData.workCenterDesc : "",
@@ -86,6 +109,9 @@ class mdRoutingQueryController extends mdRoutingController {
                 } else {
                     this.domain.routingList = data.data.routeList;
                     this.domain.active = this.active;
+                    this.domain.selectedRoutingIndex = -1;
+                    this.domain.selectedRouting = null;
+                    this.domain.gridSettings = {};
                     this.navigateToListTab();
                 }
             });
@@ -96,29 +122,6 @@ class mdRoutingQueryController extends mdRoutingController {
         self.queryData = {};
         self.queryRouteType = {};
         self.active = true;
-    }
-
-    queryRouteTypeChange(type) {
-        if (type == 'primary') {
-            if (this.queryRouteType.primary == true) {
-                this.queryData.routingType = "P";
-            }
-        } else if (type == 'standard') {
-            if (this.queryRouteType.standard == true) {
-                this.queryData.routingType = "S";
-            }
-        } else if (type == 'rework') {
-            if (this.queryRouteType.rework == true) {
-                this.queryData.routingType = "R";
-            }
-        } else if (type == 'other') {
-            if (this.queryRouteType.other == true) {
-                this.queryData.routingType = "O";
-            }
-        } else {
-            this.queryRouteType = null;
-            this.queryData.routeType = null;
-        }
     }
 
     openNcNumber() {

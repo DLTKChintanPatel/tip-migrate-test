@@ -1,4 +1,4 @@
-// LINT_TAG 8D54A03614664C45706B15BA5C85E892095B32B823B8CE9EE7515BB604DCA447
+// LINT_TAG BAD193753656F29FC7FC390E4EB3B93E87639954375F8D5B07B9D70409A356E0
 'use strict';
 import $log from 'hlog';
 import CaProcessReportTypeController from '../caProcessReportType.controller';
@@ -143,6 +143,17 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.caProcessReportTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+    }
+
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 }
 

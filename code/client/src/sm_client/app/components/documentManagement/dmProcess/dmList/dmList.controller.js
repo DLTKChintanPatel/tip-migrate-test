@@ -1,9 +1,9 @@
-// LINT_TAG 1DACD6312405694C697E5A84280272F13D3E93EC8047F51F32EED252327206CD
+// LINT_TAG C59E9A788B8E9DA910FD93099EE4D252287480F6CB2F19A0A6ECA14907C81E8
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll, getAllSortOptions } from '../../../grid/grid.controller';
 
 class dmListController extends dmProcessController {
     constructor(dmListService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService) {
@@ -15,6 +15,10 @@ class dmListController extends dmProcessController {
         this.qyeryButton = false;
         this.disObsoleteBtn(true);
         this.scope = $scope;
+        this.pivotGridContainer = this.enums.DM_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.DM_LIST_PIVOT_GENERIC_NAME;
+        this.domain.findFormLoaded = {};
+        this.loadPivotGrid = true;
         this.domain.sName = $state.current.name;
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
@@ -34,6 +38,7 @@ class dmListController extends dmProcessController {
         this.firstLoad = true;
 
         this.dmListGridData = this.domain.dmResults;
+        this.createMapSource();
         let self = this;
         if (this.vari) {
             this.dmListGridConfig = this.listGetGridConfig(this);
@@ -43,6 +48,10 @@ class dmListController extends dmProcessController {
                 self.dmListGridConfig = self.listGetGridConfig(self);
             });
         }
+
+        this.timeout(() => {
+            this.setPivotGridConfig();
+        }, 100);
 
         $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");
@@ -92,6 +101,16 @@ class dmListController extends dmProcessController {
         }
     }
 
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.dmListGridData,
+            "paginate": false
+        });
+        this.domain.currentGridResults = this.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
+    }
+
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dmListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
@@ -103,11 +122,14 @@ class dmListController extends dmProcessController {
         gridConfig.export = {
             "enabled": false
         };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -128,55 +150,50 @@ class dmListController extends dmProcessController {
             superOnContentReady(e, true);
 
             if (this.domain.dmResults.length > 0) {
-                var dataGrid = getGridInstance(self.dmListGridContainer);
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                if (self.firstLoad) {
+                    self.firstLoad = false;
 
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && lastSelectedRow == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.dmRowData = e.component.getSelectedRowsData(0)[0];
-                    self.domain.setSelectedListRow(self.dmRowData);
-                    self.domain.currentDmRecordIndex = 0;
-                    self.listGridSelect(self.dmRowData, false, true);
-                    //self.scope.$emit("DM_Record_Selected", self.dmRowData, false);
-                    self.domain.obsoleteDis = (self.dmRowData.dmStatus == 'OBS' ? true : false || self.dmRowData.dmStatus == 'VD' ? true : false);
-                    // if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
-                    //     $('#chDisposition').hide();
-                    // } else {
-                    //     $('#chDisposition').show();
-                    // }
-                }
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
 
-                if (self.mapSource) {
-                    self.mapSource.filter(filter ? filter : null);
-                    self.mapSource.sort(sortOptions ? sortOptions : null);
-
-                    self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
-
-                    let self_ = this;
-                    if (filter || sortOptions) {
-                        self_.mapSource.load().done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self_.domain.setCurrentGridResults(items);
-                            self_.domain.currentDmRecordIndex = items.indexOf(self.domain.selectedListRow);
-                        });
-                    } else {
-                        self.domain.currentDmRecordIndex = self.domain.getCurrentGridResults().indexOf(self.domain.selectedListRow);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedListRow == null) {
+                        self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
+                    }
+                    self.domain.currentDmRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                    if (self.domain.currentDmRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                        self.listGridSelect(self.domain.selectedListRow, false, true);
+                        self.domain.obsoleteDis = (self.domain.selectedListRow.dmStatus == 'OBS' ? true : false || self.domain.selectedListRow.dmStatus == 'VD' ? true : false);
                     }
                 }
 
-                // if (Object.keys(self.domain.getChData()).length == 0) {
-                //     self.loadSelectedListRow(self.domain.selectedListRow);
-                // }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                }
 
                 if (self.repaintGrid) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
-                    dataGrid.repaint();
+                    e.component.repaint();
                 }
             }
+            self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
@@ -232,11 +249,35 @@ class dmListController extends dmProcessController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.dmListGridData);
+            activatePivotGrid(e, self.vari[0], self.domain.findFormLoaded, 'dmListPivot');
             e.component.endUpdate();
             $log.info(`onToolbarPreparing end: ${new Date().getTime() - this.domain.startMs}`);
         };
         return gridConfig;
+    }
+
+    clearGridSelection() {
+        this.domain.currentDmRecordIndex = -1;
+        this.domain.selectedListRow = null;
+        let dataGrid = getGridInstance(this.dmListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentDmRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+        if (this.domain.currentDmRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentDmRecordIndex = 0;
+                this.domain.selectedListRow = this.domain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
+        this.listGridSelect(this.domain.selectedListRow, false, true);
     }
 
     refreshData () {
@@ -283,6 +324,8 @@ class dmListController extends dmProcessController {
                     $log.info(`queryDmDocument received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadDmListGrid Received: ', data);
                     getGridInstance(this.dmListGridContainer).beginUpdate();
+                    this.pivotGridConfig = {};
+                    this.loadPivotGrid = false;
                     if (data.data.message && data.data.messageType != "INFO") {
                         this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -290,18 +333,19 @@ class dmListController extends dmProcessController {
                             self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         self.dmListGridData = data.data.resultList ? data.data.resultList : [];
-                        self.pivotGridConfig = updatePivotGridConfig(self.dmListGridData);
-                        self.mapSource = new DevExpress.data.DataSource({
-                            "store":    self.dmListGridData,
-                            "paginate": false
-                        });
+                        self.domain.gridSettings = {};
+                        self.clearGridSelection();
+                        self.createMapSource();
                         self.domain.dmResults = data.data.resultList;
-                        self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
                         self.repaintGrid = true;
                         if (data.data.resultList && data.data.resultList.length == 1) {
                             //this.listGridSelect(data.data.resultList[0]);
                         }
+                        this.timeout(() => {
+                            this.loadPivotGrid = true;
+                            this.setPivotGridConfig();
+                        }, 100);
                     }
                     getGridInstance(this.dmListGridContainer).endUpdate();
                     $log.info('RESULTS: ', data);
@@ -309,21 +353,29 @@ class dmListController extends dmProcessController {
         }
     }
 
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.dmListGridContainer);
-        dataGrid.selectRows(this.domain.selectedListRow, false);
-        // this.scrollToSelectedListRow(dataGrid, this.domain.currentDmRecordIndex);
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.dmListGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
-                dataGrid.pageIndex(pageIndex);
-            }
-        }
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.dmListGridContainer);
+        let columns = this.dmListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.dmListGridData, columns, []);
+        return additionalColumns;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.dmListGridContainer);
+        dataGrid.selectRows(this.domain.selectedListRow, false).then(() => {
+            this.timeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentDmRecordIndex);
+            }, 300);
+        });
     }
 
     cleanup(eventType, event) {

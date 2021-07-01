@@ -1,9 +1,9 @@
-// LINT_TAG 54780BAE5969E59246B3E68423A3A680F7EB9DEC49F2FA71D4F3767BC557B2FC
+// LINT_TAG F535940AF33023FE63EAA6AD0DC54578E5AA11863DB9281DE8A61CD0B2EC9C1A
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, getAllSortOptions } from '../../../../grid/grid.controller';
 
 class TmSkillLevelListController extends TmSkillLevelController {
     constructor(tmSkillLevelListService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -21,7 +21,6 @@ class TmSkillLevelListController extends TmSkillLevelController {
 
         this.tmSkillLevelListGridContainer = this.enums.TM_SKILL_LEVEL_LIST_GRID_CONTAINER;
         this.tmSkillLevelListGenericName = this.enums.TM_SKILL_LEVEL_LIST_GENERIC_NAME;
-        this.tmSkillLevelList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -57,25 +56,32 @@ class TmSkillLevelListController extends TmSkillLevelController {
             self.changeSelectedRow();
         });
 
+        $scope.$on('DATA_DELETED_OR_REACTIVATED', function(event, arg) {
+            self.createMapSource();
+        });
+
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
         this.loadListData();
     }
 
     loadListData() {
-        this.tmSkillLevelList = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.tmSkillLevelList );
-        let self_ = this;
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.tmSkillLevelList,
-            "paginate": false
-        } );
         if (this.domain.newQueryExecuted) {
-            this.firstLoad = true;
             this.repaintGrid = true;
             this.domain.newQueryExecuted = false;
-            this.domain.currentRecordIndex = 0;
+            this.domain.currentTmSkillLevelRecordIndex = 0;
         }
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.tmSkillLevelGridData.slice(),
+            "paginate": false
+        });
+        this.domain.currentGridResults = this.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     listGetGridConfig ( self ) {
@@ -91,7 +97,8 @@ class TmSkillLevelListController extends TmSkillLevelController {
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -106,57 +113,60 @@ class TmSkillLevelListController extends TmSkillLevelController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
-            let self = this;
-
-            if ( this.domain.tmSkillLevelGridData && this.domain.tmSkillLevelGridData.length > 0) {
-                var dataGrid = e.component;
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.tmSkillLevelRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.tmSkillLevelRowData );
-                    this.domain.currentTmSkillLevelRecordIndex = this.domain.currentGridResults.indexOf( self.tmSkillLevelRowData );
-                    // self.updateHeaderInfo(self.critRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+            $log.info( 'onContentReady', e );
+            if (self.domain.tmSkillLevelGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedListRow == null) {
+                        self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
+                    }
+                    self.domain.currentTmSkillLevelRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                    if (self.domain.currentTmSkillLevelRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
                 }
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
 
-                self.domain.setCurrentGridResults( self.mapSource.store()._array.slice() );
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                if ( filter || sortOptions ) {
-                    self.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self.domain.setCurrentGridResults( items );
-                            self.domain.currentTmSkillLevelRecordIndex = self.domain.getCurrentGridResults().indexOf(lastSelectedRow);
-                        } );
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
                 }
 
-                // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-                //     self.loadSelectedListRow( self.domain.selectedListRow );
-                // }
-
-                if ( self.repaintGrid ) { // grid isn't always loading showing all data
+                if (self.repaintGrid) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
-                    dataGrid.repaint();
+                    e.component.repaint();
                 }
             }
-            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
+            if (e.selectedRowsData.length > 0) {
+                self.domain.selectedListRow = e.selectedRowsData[0];
+                self.domain.currentTmSkillLevelRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -179,28 +189,40 @@ class TmSkillLevelListController extends TmSkillLevelController {
         gridConfig.stateStoring = initGridStateStoring( self, self.tmSkillLevelListGridContainer, self.tmSkillLevelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.tmSkillLevelListGridContainer, self.tmSkillLevelListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.tmSkillLevelList );
         };
         return gridConfig;
     }
 
-    changeSelectedRow () {
-        let dataGrid = getGridInstance( this.tmSkillLevelListGridContainer );
-        dataGrid.selectRows( this.domain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentTmSkillLevelRecordIndex );
-        // this.updateHeaderInfo(this.domain.selectedListRow);
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.tmSkillLevelListGridContainer);
+        dataGrid.selectRows(this.domain.selectedListRow, false).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentTmSkillLevelRecordIndex);
+            }, 300);
+        });
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
+    clearGridSelection() {
+        this.domain.currentTmSkillLevelRecordIndex = -1;
+        this.domain.selectedListRow = null;
+        let dataGrid = getGridInstance(this.tmSkillLevelListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentTmSkillLevelRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+        if (this.domain.currentTmSkillLevelRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentTmSkillLevelRecordIndex = 0;
+                this.domain.selectedListRow = this.domain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
             }
         }
+        this.changeSelectedRow();
     }
 
     navigateToDetailPage() {

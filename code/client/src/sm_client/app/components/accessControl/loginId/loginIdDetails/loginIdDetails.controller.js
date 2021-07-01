@@ -1,9 +1,9 @@
-// LINT_TAG D78FDB01D948A27EA82EAA4BD93DD0F80BF3660EED9B14B27F1CC32CE5A78855
+// LINT_TAG 81D1EA3A61BA150941A6AFF424B7445B1A8858A1B8E9319B082E608BEA0F37A9
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 

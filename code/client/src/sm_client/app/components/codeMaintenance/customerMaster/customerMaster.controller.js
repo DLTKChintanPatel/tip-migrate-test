@@ -1,4 +1,4 @@
-// LINT_TAG 4BFC6F037F41338F3369E7C43952AE3208A8E0FF0EA75B4309D9AE0783A659D9
+// LINT_TAG 4A5D3A647D7C55B2749A5AAE7B18E657810C09D5FBD7D5761F9F9EA643DE65DD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -100,22 +100,7 @@ class CustomerMasterController extends ComponentController {
                     this.customerScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.customerListGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.customerListGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.loadCustomerSiteData(false);
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.loadCustomerSiteData(false);
-                        this.navToQueryTab();
-                    }
+                    this.removeFromGrid();
                 }
             });
     }
@@ -140,29 +125,14 @@ class CustomerMasterController extends ComponentController {
                                 this.customerScope.$emit("SET_WARNING_MESS", data.data.message);
                                 angular.element('#warningMess').modal('show');
                             } else {
-                                this.domain.customerListGridData.splice(this.domain.currentRecordIndex, 1);
-                                if (this.domain.customerListGridData.length > 0) {
-                                    if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                                    } else {
-                                        this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                                    }
-                                    this.domain.saveCancel();
-                                    this.loadCustomerSiteData(false);
-                                } else {
-                                    this.domain.currentSelectedRecord = null;
-                                    this.domain.saveCancel();
-                                    this.loadCustomerSiteData(false);
-                                    this.navToQueryTab();
-                                }
+                                this.removeFromGrid();
                             }
                         });
                 }
             });
     }
 
-    loadCustomerSiteData(onClick) {
+    loadCustomerSiteData(onClick, deletedRecord = false) {
         if (this.domain.currentSelectedRecord) {
             $log.info('loadCustomerSiteData');
             let params = {
@@ -192,7 +162,11 @@ class CustomerMasterController extends ComponentController {
                                 this.navToQueryTab();
                             }
                         } else {
-                            this.customerScope.$broadcast('CUSTOMER_CHANGED');
+                            if (!deletedRecord) {
+                                this.customerScope.$broadcast('CUSTOMER_CHANGED');
+                            } else {
+                                this.customerScope.$broadcast('DELETE_DATA');
+                            }
                         }
                     }
                 });
@@ -203,44 +177,59 @@ class CustomerMasterController extends ComponentController {
         }
     }
 
-    prevRecord() {
-        if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-            this.loadCustomerSiteData(false);
+    removeFromGrid() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
         }
+        if (this.domain.gridDataResults.length > 0) {
+            this.domain.gridDataResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.gridDataResults[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.loadCustomerSiteData(false, true);
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.loadCustomerSiteData(false, true);
+            this.navToQueryTab();
+        }
+    }
+
+    prevRecord() {
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.customerListGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-            this.loadCustomerSiteData(false);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-            this.loadCustomerSiteData(false);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.customerListGridData.length - 1;
-            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-            this.loadCustomerSiteData(false);
-        }
+        this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
     }
 
-    allowPrev() {
-        return (this.domain.customerListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.loadCustomerSiteData(false);
     }
 
-    allowNext() {
-        return (this.domain.customerListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.customerListGridData.length - 1)) ? true : false;
+    allowPrev () {
+        return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext () {
+        return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
     navToListTab() {

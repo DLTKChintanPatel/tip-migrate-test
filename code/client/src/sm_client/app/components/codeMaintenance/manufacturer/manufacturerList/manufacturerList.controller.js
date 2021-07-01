@@ -1,4 +1,4 @@
-// LINT_TAG F211441BE23A830F7004027AD5F3E310A84BD5F37E2CDF8CF87276C0DBD8BCFA
+// LINT_TAG 65B9179F1F1439BB4F2AA170DE1D8A5942CA14FE912F17FA65D925BC0D1E72BB
 'use strict';
 import $log from 'hlog';
 import ManufacturerController from '../manufacturer.controller';
@@ -63,9 +63,6 @@ class ManufacturerListController extends ManufacturerController {
         gridConfig.columns = self.manufacturerListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'standard'
         };

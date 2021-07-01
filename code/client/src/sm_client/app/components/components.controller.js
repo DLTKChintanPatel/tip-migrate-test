@@ -1,4 +1,4 @@
-// LINT_TAG CF92938B69BC129E304347938C0F8623CA3B247A07A2587B861BB098C8BA76EE
+// LINT_TAG 4094A2525AE702EBB46E5BF0B60E2D585F4316365C988FF381CB80A24EF6409
 /**
  * Base controller class
  */
@@ -1525,6 +1525,17 @@ class ComponentController {
         });
     }
 
+    closeAuditTrail() {
+        if (this.auditTrailGridContainers) {
+            this.auditTrailGridContainers.forEach(gridContainer => {
+                let gridInstance = getGridInstance(gridContainer);
+                if (gridInstance) {
+                    gridInstance.hideColumnChooser();
+                }
+            });
+        }
+    }
+
     getAllAuditTrails(moduleName, moduleParam, businessUnit) {
         if (!businessUnit) {
             businessUnit = this.userData.businessUnit;
@@ -2596,7 +2607,7 @@ class ComponentController {
 
     doFocus(focusId) {
         if (focusId) {
-            $('#' + focusId).focus();
+            document.getElementById(focusId).focus();
         }
     }
 

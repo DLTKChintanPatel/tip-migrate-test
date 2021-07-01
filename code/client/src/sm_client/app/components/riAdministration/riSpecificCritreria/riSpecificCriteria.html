@@ -101,18 +101,18 @@
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].MANUFACTURER}}</label>
             <input id="manufacturer" type="text" ng-model="vm.domain.headerData.manufacturer" class="form-control"
-            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="manufacturer" autocomplete="off"
+            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="manufacturer" autocomplete="off" maxlength="25"
             ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:4')" >
             <span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PO_NUMBER}}</label>
             <input type="text" ng-model="vm.domain.headerData.poNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
-            capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:5')">
+            capitalize="true" name="none" autocomplete="off" maxlength="20" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:5')">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PO_LINE_NUMBER}}</label>
-            <input id="poLine" type="text" validate-number ng-model="vm.domain.headerData.poLine" class="form-control"
+            <input id="poLine" type="text" validate-number ng-model="vm.domain.headerData.poLine" class="form-control" maxlength="10"
             ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
             ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:6')" >
         </div>

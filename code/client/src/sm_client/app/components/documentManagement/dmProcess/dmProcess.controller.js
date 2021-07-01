@@ -1,4 +1,4 @@
-// LINT_TAG 9EB6650B9F00EC4C2F2E2FC7E02E96A9573295FB76DDDE2F8C5F6BBE8A776B58
+// LINT_TAG 1D9025DE90650C796DBAD7867A56ACB9EF107EE9DCFB8D105CB50803497491D2
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -10,6 +10,7 @@ import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindFor
 import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class dmProcessController extends ComponentController {
     constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService) {
@@ -31,6 +32,7 @@ class dmProcessController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.allAttachmentBarSettings = [];
         this.yesAction = () => {
             angular.element('#warningMessYesNoDm').modal('hide');
         };
@@ -1332,34 +1334,34 @@ class dmProcessController extends ComponentController {
                         self.domain.setDmData(data.data);
                         // defer.resolve();
                         if (nav) {
-                            if (data.data.dmRecord.dmStatus == "WE") {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-                            } else if (data.data.dmRecord.dmStatus == "WA") {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
-                            } else if (data.data.dmRecord.dmStatus == "WR") {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
-                            } else if (data.data.dmRecord.dmStatus == "REL") {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
-                            } else {
-                                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-                            }
+                            // if (data.data.dmRecord.dmStatus == "WE") {
+                            this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                            // } else if (data.data.dmRecord.dmStatus == "WA") {
+                            //     this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+                            // } else if (data.data.dmRecord.dmStatus == "WR") {
+                            //     this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+                            // } else if (data.data.dmRecord.dmStatus == "REL") {
+                            //     this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+                            // } else {
+                            //     this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+                            // }
                         }
                         this.Scope.$broadcast("SELECTED_ROW_CHANGED");
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
             // defer.resolve();
-            if (this.domain.dmData.dmRecord.dmStatus == "WE") {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-            } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
-            } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
-            } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
-            } else {
-                this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
-            }
+            // if (this.domain.dmData.dmRecord.dmStatus == "WE") {
+            this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+            // } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
+            //     this.$state.go( 'app.documentmanagement.dmprocess.dmapprovals', {} );
+            // } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
+            //     this.$state.go( 'app.documentmanagement.dmprocess.dmrelease', {} );
+            // } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
+            //     this.$state.go( 'app.documentmanagement.dmprocess.dmreleaseddocument', {} );
+            // } else {
+            //     this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
+            // }
         }
         // return promise;
     }
@@ -2162,12 +2164,16 @@ class dmProcessController extends ComponentController {
     }
 
     saveData() {
-        this.Scope.$broadcast("DM_SAVE_CHANGES");
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.Scope.$broadcast("DM_SAVE_CHANGES");
+        });
     }
 
     cancelChanges() {
-        this.Scope.$broadcast("DM_CANCEL_CHANGES");
-        this.unlockDm();
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.Scope.$broadcast("DM_CANCEL_CHANGES");
+            this.unlockDm();
+        });
     }
 
     resetEditFlags() {

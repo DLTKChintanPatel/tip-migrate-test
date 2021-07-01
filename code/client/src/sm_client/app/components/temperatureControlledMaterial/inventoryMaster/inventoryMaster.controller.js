@@ -1,7 +1,8 @@
-// LINT_TAG AE54B70754F3EE9A22557248730C5EE731F37EF75C9BDE744F7D8D62ED0B6DC9
+// LINT_TAG 82D97CEFEE5D32A229FD3DD2CD180A38FC469DB17B293F3E3070D467184BCAEE
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 import moment from 'moment';
 import QRCode from 'qrcode';
 class InventoryMasterController extends ComponentController {
@@ -58,14 +59,12 @@ class InventoryMasterController extends ComponentController {
     }
 
     disableChangeStatus() {
-        return !this.domain.currentSelectedIM.inventoryItemNumber || this.domain.currentSelectedIM.statusType == 'OUT';
+        return !this.domain.currentSelectedIM.inventoryItemNumber || this.domain.currentSelectedIM.statusType == 'OUT' || this.domain.isScreenReadOnly;
     }
 
     downloadReport(reportType) {
         if (this.validateRequestData()) {
-            let form = this.constructDownloadForm(reportType);
-            form.submit();
-            document.body.removeChild(form);
+            downloadFileFromServer('POST', 'tcm/get' + reportType, this.prepParamsForReport());
         }
     }
 
@@ -77,35 +76,35 @@ class InventoryMasterController extends ComponentController {
         }
     }
 
-    constructDownloadForm(reportType) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "tcm/get" + reportType;
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm(reportType) {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + "tcm/get" + reportType;
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm(form);
+    //     this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};

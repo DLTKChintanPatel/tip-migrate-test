@@ -1,9 +1,9 @@
-// LINT_TAG 5C1DAFC4632ABA91A26B3C5D246D0525D254463081540B5EA64B778A594E6281
+// LINT_TAG 9C027293B984038FFBED8D586834B8EFE82F1C44829E912CC6273CF232EAE222
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring, getAllSortOptions } from '../../../../../grid/grid.controller';
 
 class defectToFactoryRelationListController extends defectToFactoryRelationController {
     constructor(defectToFactoryRelationListService, dataService, $state, defecttofactoryrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -16,7 +16,8 @@ class defectToFactoryRelationListController extends defectToFactoryRelationContr
         this.userData = this.dataService.getUser().getUserData();
 
         this.defectListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.DEFECT_TO_FACTORY_REL_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.DEFECT_TO_FACTORY_REL_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         var self = this;
@@ -42,14 +43,23 @@ class defectToFactoryRelationListController extends defectToFactoryRelationContr
     }
 
     activate() {
-        if (this.domain.defectList) {
-            this.defectListGridData = this.domain.defectList;
-        }
+        this.firstLoad = true;
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
     }
 
     updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.selectedDefect, false);
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows(this.domain.selectedDefect, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.selectedDefectIndex);
+        });
     }
 
     getListGridConfigs(self) {
@@ -60,41 +70,94 @@ class defectToFactoryRelationListController extends defectToFactoryRelationContr
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.paging = {
+            "pageSize": 8
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedDefect == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedDefectIndex = 0;
-                self.domain.selectedDefect = (self.domain.defectList && self.domain.defectList.length > 0) ? self.domain.defectList[0] : {};
-                self.getDefectData(self.domain.selectedDefect, false);
-            } else {
-                // if (self.domain.defectList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.defectList.indexOf(self.domain.selectedDefect));
-                self.domain.selectedDefectIndex = self.domain.defectList.indexOf(self.domain.selectedDefect);
-                self.domain.selectedDefect = self.domain.defectList[self.domain.defectList.indexOf(self.domain.selectedDefect)];
-                //}
+            if (self.domain.originalGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedDefect == null) {
+                        self.domain.selectedDefect = self.domain.gridDataResults[0];
+                    }
+                    self.domain.selectedDefectIndex = self.domain.gridDataResults.indexOf(self.domain.selectedDefect);
+                    if (self.domain.selectedDefectIndex >= 0) {
+                        self.updateGridRow();
+                        self.getDefectData(self.domain.selectedDefect, false);
+                    }
+                }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.gridDataResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                }
+            }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                self.domain.selectedDefect = e.selectedRowsData[0];
+                self.domain.selectedDefectIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedDefectIndex = self.domain.defectList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedDefect = self.domain.defectList[self.domain.defectList.indexOf(e.selectedRowsData[0])];
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.getDefectData(self.domain.selectedDefect, true);
                 } else {
-                    self.domain.selectedDefectIndex = self.domain.defectList.indexOf(e.data);
                     self.domain.selectedDefect = e.data;
+                    self.domain.selectedDefectIndex = self.domain.gridDataResults.indexOf(e.data);
                 }
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
+    }
+
+    clearGridSelection() {
+        this.domain.selectedDefectIndex = -1;
+        this.domain.selectedDefect = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.selectedDefectIndex = this.domain.gridDataResults.indexOf(this.domain.selectedDefect);
+        if (this.domain.selectedDefectIndex == -1) {
+            if (this.domain.gridDataResults.length > 0) {
+                this.domain.selectedDefectIndex = 0;
+                this.domain.selectedDefect = this.domain.gridDataResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
     }
 
     getListGridColumns(lang) {

@@ -1,9 +1,10 @@
-// LINT_TAG 7F006858F6E01FBE010ADF75425FB8D0CCCACB6B1D794DF49BCEADD99F9164A9
+// LINT_TAG 611267874CABB8ED7B8C632C2EFEAD722CEE30696A4C032CD16A4B0E15AF1AC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../../components.controller';
 import { showFirstPane } from '../../../splitter/splitter';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class TraceableElementTransactionsController extends ComponentController {
     constructor(name, dataService, traceableelementtransactionsdomain, traceableelementtransactionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -18,6 +19,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.$compile = $compile;
         this.domain.isShopFloorTransaction = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.tab = 'TR';
+        this.domain.allAttachmentBarSettings = [];
 
         this.activate();
         this.getSnSetUp();
@@ -161,14 +163,16 @@ class TraceableElementTransactionsController extends ComponentController {
     }
 
     cancelEdit () {
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.dataChanged = false;
-        this.domain.newRecord = false;
-        // this.domain.recordCreationInProcess = false;
-        this.domain.selectedGridRow = angular.copy(this.domain.originalRecord);
-        this.Scope.$broadcast( 'RECORD_CHANGED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.dataChanged = false;
+            this.domain.newRecord = false;
+            // this.domain.recordCreationInProcess = false;
+            this.domain.selectedGridRow = angular.copy(this.domain.originalRecord);
+            this.Scope.$broadcast( 'RECORD_CHANGED' );
+        });
     }
 
     checkSaveDataFlag () {
@@ -292,47 +296,74 @@ class TraceableElementTransactionsController extends ComponentController {
 
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
-        if (this.domain.selectedGridRow) {
-            this.domain.selectedGridRow.opdatetime = this.dateToFrmtDate(this.domain.selectedGridRow.opdatetime);
-            this.domain.selectedGridRow.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedGridRow.commentText);
-            let params = {
-                "snTransHistRecord": this.domain.selectedGridRow,
-                "businessUnit":      this.domain.selectedGridRow.businessUnit,
-                "isReactivating":    isReactivating ? true : false,
-                "isUpdating":        !isDeleting && this.domain.selectedGridRow.snTransHistPk > 0 ? true : false,
-                "isCreating":        ( this.domain.selectedGridRow.snTransHistPk != 0 && this.domain.selectedGridRow.snTransHistPk > 0 ) ? false : true,
-                "isDeleting":        isDeleting ? true : false,
-            };
-            // if((params.isUpdating) && !this.validateData()){
-            //     return;
-            // }
-            this.dataService.updateDelTraceElemTransactions( params ).then( data =>{
-                $log.info( "saveDataToDb result: ", data );
-                if ( data.data.message ) {
-                    if (data.data.message != "NO_CHANGES_MADE") {
-                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                        angular.element( "#warningMessTraceElemTransParent" ).modal( "show" );
-                    }
-                } else {
-                    if ( params.isUpdating && !params.isReactivating) {
-                        this.domain.transDataGridResults[this.domain.currentRecordIndex] = data.data.snTransHistRecord;
-                    } else if (params.isDeleting || params.isReactivating) {
-                        if ( this.domain.transDataGridResults && this.domain.transDataGridResults.length > 0 ) {
-                            let rowIndex = this.domain.transDataGridResults.indexOf( this.domain.selectedGridRow );
-                            if ( rowIndex > -1 ) {
-                                this.domain.transDataGridResults.splice( rowIndex, 1 );
-                            }
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.selectedGridRow) {
+                this.domain.selectedGridRow.opdatetime = this.dateToFrmtDate(this.domain.selectedGridRow.opdatetime);
+                this.domain.selectedGridRow.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedGridRow.commentText);
+                let params = {
+                    "snTransHistRecord": this.domain.selectedGridRow,
+                    "businessUnit":      this.domain.selectedGridRow.businessUnit,
+                    "isReactivating":    isReactivating ? true : false,
+                    "isUpdating":        !isDeleting && this.domain.selectedGridRow.snTransHistPk > 0 ? true : false,
+                    "isCreating":        ( this.domain.selectedGridRow.snTransHistPk != 0 && this.domain.selectedGridRow.snTransHistPk > 0 ) ? false : true,
+                    "isDeleting":        isDeleting ? true : false,
+                };
+                // if((params.isUpdating) && !this.validateData()){
+                //     return;
+                // }
+                this.dataService.updateDelTraceElemTransactions( params ).then( data =>{
+                    $log.info( "saveDataToDb result: ", data );
+                    if ( data.data.message ) {
+                        if (data.data.message != "NO_CHANGES_MADE") {
+                            this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                            angular.element( "#warningMessTraceElemTransParent" ).modal( "show" );
                         }
-                        this.domain.selectedGridRow = null;
-                        this.domain.originalRecord = null;
-                        this.$state.go( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
-                        return;
+                    } else {
+                        if (params.isCreating) {
+                            this.domain.traceElementTransactionsListFromDb.push(data.data.snTransHistRecord);
+                            this.domain.transDataGridResults.push(data.data.snTransHistRecord);
+                            this.domain.currentRecordIndex = this.domain.transDataGridResults.length - 1;
+                        } else if ( params.isUpdating && !params.isReactivating) {
+                            let rowIndex = this.domain.traceElementTransactionsListFromDb.findIndex(row => row.snTransHistPk == this.domain.selectedGridRow.snTransHistPk);
+                            if ( rowIndex > -1 ) {
+                                this.domain.traceElementTransactionsListFromDb[rowIndex] = data.data.snTransHistRecord;
+                            }
+                            this.domain.transDataGridResults[this.domain.currentRecordIndex] = data.data.snTransHistRecord;
+                        } else if (params.isDeleting || params.isReactivating) {
+                            if ( this.domain.traceElementTransactionsListFromDb && this.domain.traceElementTransactionsListFromDb.length > 0 ) {
+                                let rowIndex = this.domain.traceElementTransactionsListFromDb.findIndex(row => row.snTransHistPk == this.domain.selectedGridRow.snTransHistPk);
+                                if ( rowIndex > -1 ) {
+                                    this.domain.traceElementTransactionsListFromDb.splice( rowIndex, 1 );
+                                }
+                                this.domain.selectedGridRow = null;
+                                this.domain.originalRecord = null;
+                                this.$state.go( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
+                                return;
+                            }
+                            if ( this.domain.transDataGridResults && this.domain.transDataGridResults.length > 0 ) {
+                                this.domain.transDataGridResults.splice( this.currentRecordIndex, 1 );
+                                if (this.domain.transDataGridResults.length > 0) {
+                                    if (this.currentRecordIndex > 0) {
+                                        this.domain.currentRecordIndex--;
+                                    }
+                                    this.domain.selectedGridRow = this.domain.transDataGridResults[this.currentRecordIndex];
+                                    this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
+                                } else {
+                                    this.domain.selectedGridRow = null;
+                                    this.domain.originalRecord = null;
+                                }
+                            }
+                            if (!this.domain.traceElementTransactionsListFromDb || this.domain.traceElementTransactionsListFromDb.length == 0 ) {
+                                this.$state.go( 'app.traceableelementtransactions.traceableelementtransactionsquery' );
+                            }
+                            this.Scope.$broadcast('DELETE_RECORD');
+                            return;
+                        }
+                        this.setRecord( data.data.snTransHistRecord);
                     }
-
-                    this.setRecord( data.data.snTransHistRecord);
-                }
-            });
-        }
+                });
+            }
+        });
     }
 
     checkIfUnsavedDataAvailable() {

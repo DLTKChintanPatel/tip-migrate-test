@@ -15,7 +15,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                <input type="text" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" maxlength="60"
+                                <input type="text" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly || !vm.routeCode" maxlength="60"
                                 ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeDesc"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:1')" >
                             </div>

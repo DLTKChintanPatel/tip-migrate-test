@@ -1,4 +1,4 @@
-// LINT_TAG 86722E4B88A60675CBE3632CB44EA121A1401A4101DAEBF7E675A3A9758E1DBE
+// LINT_TAG 23BD9310556A0C4B3A3DC85277582557A1D9B9A06AC1B8C04D24E76A79755D5B
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,10 @@ class ProgramCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
     createRecord() {

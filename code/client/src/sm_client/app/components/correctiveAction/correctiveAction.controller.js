@@ -1,4 +1,4 @@
-// LINT_TAG 421C8EE49FDE09454DDECA369925949D189167E338F98CB7A0024193F19F677
+// LINT_TAG DD59008B6E4EA077978DAFB7146EDBF3B5A43ADBE33E76646FE0B77B3DAB6821
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -8,6 +8,7 @@ import GridController, { getGridInstance, getToolBarConfig, gridDoubleClick, ini
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService) {
@@ -1034,11 +1035,8 @@ class CorrectiveActionController extends ComponentController {
 
     downloadReport () {
         if ( this.validateRequestData() ) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild( form );
+            downloadFileFromServer('POST', 'ca/getReport', this.prepParamsForReport());
         }
-        return;
     }
 
     emailReport() {
@@ -1134,35 +1132,35 @@ class CorrectiveActionController extends ComponentController {
         this.setHeaderInfo( caRecord, this.Scope);
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/getReport';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ca/getReport';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
-        //this.processReport.reportOption = "selectedCurCa";
-        return form;
-    }
+    //     document.body.appendChild( form );
+    //     //this.processReport.reportOption = "selectedCurCa";
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForReport () {
         let params = {};
@@ -1458,12 +1456,15 @@ class CorrectiveActionController extends ComponentController {
     }
 
     caSubscriptionClickOk () {
-        this.caSubscriptionSaveSuccessAction = () => {
-            this.timeout(() => {
-                angular.element('#caSubscriptionCloseButton').trigger('click');
-            }, 0);
-        };
-        this.saveCaSubscription();
+        if (this.canSaveCaSubscription()) {
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.caSubscriptionSaveSuccessAction = () => {
+                this.timeout(() => {
+                    angular.element('#caSubscriptionCloseButton').trigger('click');
+                }, 0);
+            };
+        }
     }
 
     caSubscriptionClickCancel () {
@@ -2630,6 +2631,7 @@ class CorrectiveActionController extends ComponentController {
                     }
                     this.domain.caProcessTypeList = tempCaProcessTypeList;
                     if (this.domain.caTypeToCaProcessReportList == null || this.domain.caTypeToCaProcessReportList.length < 1) {
+                        params.type = this.domain.caData.caTypes.type;
                         this.dataService.getCaTypeReportTypeRelList(params).then(data => {
                             console.log(data);
                             if (data.data.message) {

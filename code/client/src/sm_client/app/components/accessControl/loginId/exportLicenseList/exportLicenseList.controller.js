@@ -1,9 +1,9 @@
-// LINT_TAG 4CAD64150F69CC27B63CCDF86B169D930B45E6FF5191D10D3602F749330DFF03
+// LINT_TAG F3AFCD6B5F630930DEE8957D2989B15F1A6DB0B27952AB2184033E1FE26F7052
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class ExportLicenseListController extends LoginIdController {
     constructor(exportLicenseListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -76,9 +76,6 @@ class ExportLicenseListController extends LoginIdController {
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
-        };
-        gridConfig.onContentReady = ( e ) => {
-
         };
         gridConfig.onSelectionChanged = ( e ) => {
 

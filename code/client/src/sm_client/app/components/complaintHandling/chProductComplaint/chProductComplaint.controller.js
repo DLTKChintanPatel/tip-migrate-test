@@ -1,4 +1,4 @@
-// LINT_TAG 9D74DB094D9B0BE2DB4C280D386FED6BFB0C185EE28626E966850C6AC45B83A4
+// LINT_TAG 41F93FCA49CD04502B781A5961C49234AD225D727623340FEA6E83ED886D2F56
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2696,6 +2696,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.chRecord, this.parentScope );
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 if ( this.isFromChUIConfig ) {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
@@ -2755,6 +2756,16 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.complaintView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.productInfoView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.productCommentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.problemDescriptionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     validatePartNum () {
@@ -3243,19 +3254,25 @@ class ChProductComplaintController extends ComplaintHandlingController {
         }
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         if ( this.chRecord ) {
             switch ( eventType ) {
                 case "stateChange":
-                    super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
-                    // this.saveData();
+
+                    if (event && this.domain.isChUpdating) {
+                        doLogout = false;
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        break;
+                    }
+
+                    super.cleanup();
                     if ( ( !super.getGoingToState().includes( "app.complainthandling" ) || super.getGoingToState().includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                         super.unlockCh( this.chRecord.chsn );
-                    } else {
-                        // this.updateMemosTextForLetter();
                     }
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);

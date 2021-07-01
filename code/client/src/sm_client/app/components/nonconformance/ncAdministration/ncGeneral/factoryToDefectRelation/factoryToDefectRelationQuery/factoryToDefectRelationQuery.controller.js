@@ -1,4 +1,4 @@
-// LINT_TAG AB942E6AAEAD37496DC95EACDB264485C645B1E813B406CA3E0B70A136E7D73B
+// LINT_TAG EFE1360ADE9E496DF2EEFB71D859C66848FD7C36ADD51D1B33514785795F2D00
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -33,26 +33,27 @@ class factoryToDefectRelationQueryController extends factoryToDefectRelationCont
 
     queryFactory() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            factoryCode: this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
-        }
+            "businessUnit": this.userData.businessUnit,
+            "factoryCode":  this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
+        };
         this.dataService.getNcFactoryList(params)
             .then(data => {
                 $log.info('FactoryList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalFactoryWarningModal').modal('show');
-                }
-                else {
-                    this.domain.factoryCodeList = data.data.factoryList;
+                } else {
+                    this.domain.originalGridData = data.data.factoryList;
+                    this.domain.selectedFactoryIndex = -1;
                     this.domain.selectedFactory = null;
+                    this.domain.gridSettings = {};
                     this.navigateToListTab();
                 }
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.factorytodefectrelation.factorytodefectrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.factorytodefectrelation.factorytodefectrelationlist');
     }
 
     //Find Form Start
@@ -69,7 +70,7 @@ class factoryToDefectRelationQueryController extends factoryToDefectRelationCont
 
     //Find Form End
 
-    clearFactory(){
+    clearFactory() {
         this.queryData = [];
     }
 }
