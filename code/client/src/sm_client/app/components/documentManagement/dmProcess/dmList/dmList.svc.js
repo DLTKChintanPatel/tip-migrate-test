@@ -1,4 +1,4 @@
-// LINT_TAG F00DEBCA57326E553E3D7BEA71D8FFB79C8386CD1A77A6B834495DD002629B6A
+// LINT_TAG CAE89A2798684AB5AFE3FD47E5DBD8F0584E1576DCBEF31D3ED5FE609B5E588B
 'use strict';
 import $log from 'hlog';
 
@@ -132,7 +132,7 @@ class dmListService {
             {
                 "alignment": 'center',
                 "dataField": 'docReviewDate',
-                "dataType":  'string',
+                "dataType":  'date',
                 "caption":   lang.DOCUMENT_REVIEW_DATE
             },
             // {

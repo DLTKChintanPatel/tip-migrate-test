@@ -210,7 +210,7 @@
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}" >{{vm.vari[0].BUDGET}}</label>
                                 <input type="text" validate-number  class="form-control" ng-model="vm.record.courseBudget"
-                                    ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:19')">
+                                    ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly() || vm.isIntructorInfoReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:19')">
                             </div>
                         </div>
                         <div class="row">
@@ -218,14 +218,14 @@
                                 <label >{{vm.vari[0].BUDGET_APPROVED}}</label>
                                 <!-- <div id="budgetApprovedChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.budgetApproved"></div> -->
-                                <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET_APPROVED, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:20')">
+                                <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly() || vm.isIntructorInfoReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET_APPROVED, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:20')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACTUAL_COST}}" >{{vm.vari[0].ACTUAL_COST}}</label>
                                 <input type="text" validate-number  class="form-control" ng-model="vm.record.actualCost"
-                                    ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:21')">
+                                    ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly() || vm.isIntructorInfoReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:21')">
                             </div>
                         </div>
                     </fieldset>
@@ -238,7 +238,7 @@
                                 <label >{{vm.vari[0].SURVEY_REQUIRED}}</label>
                                 <!-- <div id="surveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.surveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SURVEY_REQUIRED, 'Survey_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:22')">
+                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly() || vm.isIntructorInfoReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SURVEY_REQUIRED, 'Survey_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:22')">
                             </div>
                         </div>
                         <div class="row">

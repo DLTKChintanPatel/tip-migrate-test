@@ -1,4 +1,4 @@
-// LINT_TAG 25FCD2D5A9329B38F779562C4172B71EE46B8A375185F27721C26F66D1C8884A
+// LINT_TAG 5B219F882764D9C2B9A5A930D042D12B503A5E648BA4BEF93D50EEC9E16CA782
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -29,7 +29,8 @@ import NodeViewController from '../../../../nodeView/nodeView.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
 import { openFileForm } from '../../../../common/fileForm/fileForm.controller';
-import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
+import { downloadFileFromServer, downloadFileAsDataFromServer } from '../../../../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 import lodash from 'lodash';
 
@@ -933,25 +934,14 @@ class DmParentDocumentController extends dmEvaluationController {
             this.downloadFile(this.domain.dmData.dmRecord);
             return;
         }
-        let self = this;
         let params = {
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
             "pageHeader":   this.domain.dmData.dmType.rptHeader,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.dmPrintReportHeader(params)
-            .then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-                self.downloadFile(self.domain.dmData.dmRecord);
-            });
+        downloadFileFromServer('PUT', 'dm/printReportHeader', params).then(() => {
+            this.downloadFile(this.domain.dmData.dmRecord);
+        });
     }
 
     // downloadFile(data) {
@@ -1015,8 +1005,8 @@ class DmParentDocumentController extends dmEvaluationController {
             downloadFileParams.fileName = data.filename;
             downloadFileParams.businessUnit = data.businessUnit;
             downloadFileParams.useDmDocument = true;
-            downloadFileParams._csrf = this.xsrf;
-            return downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams);
+            downloadFileParams._csrf = data._csrf;
+            return downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams, data.filenameata);
             // this.dataService.updateRequests(false); //Show load panel
             // return this.$http({
             //     "method":  'POST',
@@ -1063,7 +1053,11 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    checkIn(fileSelected) {
+    useSecuredFileSystemAccess () {
+        return this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+    }
+
+    checkInLegacy(fileSelected) {
         if (fileSelected) {
             let params = this.checkInReqDto;
             params.checkIn = true;
@@ -1083,11 +1077,288 @@ class DmParentDocumentController extends dmEvaluationController {
                 }
             });
         } else {
-            this.selectFilesForCheckIn();
+            this.selectFilesForCheckInLegacy();
         }
     }
 
     undoCheckOut() {
+        if (this.domain.dmData.dmType) {
+            if (this.useSecuredFileSystemAccess() && window.showDirectoryPicker) {
+                return this.displayUndoCheckOutModal().then(success => {
+                    if (success) {
+                        return this.accessDirectoryAndVerifyFile().then(fileData => {
+                            if (fileData) {
+                                this.dataService.registerCheckedInFile(fileData.directoryHandle, this.domain.dmData.dmRecord.filename);
+                                return this.registerUndoCheckOut();
+                            }
+                        });
+                    }
+                });
+            } else {
+                return this.undoCheckOutLegacy();
+            }
+        } else {
+            this.$q.resolve([]);
+        }
+    }
+
+    accessDirectoryAndVerifyNoFile () {
+        return window.showDirectoryPicker().then(directoryHandle => {
+            return directoryHandle.requestPermission({ "mode": 'readwrite' }).then(isGranted => {
+                if (isGranted == 'granted') {
+                    return directoryHandle.getFileHandle(this.domain.dmData.dmRecord.filename, { "create": false }).then(fileHandle => {
+                        return this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_FILE_EXISTS_IN_THE_SELECTED_DIRECTORY'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            return null;
+                        });
+                    }, () => {
+                        return directoryHandle;
+                    });
+                } else {
+                    return null;
+                }
+            });
+        });
+    }
+
+    displayCheckOutModal () {
+        this.agingCommentModel = '';
+        return this.$q((resolve, reject) => {
+            this.displayCheckOutModalResolve = resolve;
+            angular.element('#checkOutModal').modal('show');
+        });
+    }
+
+    checkOutModalOk () {
+        angular.element('#checkOutModal').modal('hide');
+        if (this.domain.dmData.dmType.promptForCommentsStatus != 'T' || this.agingCommentModel) {
+            this.displayCheckOutModalResolve({
+                "success": true,
+                "comment": this.agingCommentModel
+            });
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage('ENTER_FILE_STATUS_COMMENT'), this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    angular.element("#checkOutModal").modal("show");
+                }
+            });
+        }
+    }
+
+    checkOutModalCancel () {
+        this.displayCheckOutModalResolve({
+            "success": false,
+            "comment": null
+        });
+    }
+
+    displayCheckInModal () {
+        this.agingCommentModel = '';
+        return this.$q((resolve, reject) => {
+            this.displayCheckInModalResolve = resolve;
+            angular.element('#checkInModal').modal('show');
+        });
+    }
+
+    checkInModalOk () {
+        angular.element('#checkInModal').modal('hide');
+        if (this.domain.dmData.dmType.promptForCommentsStatus != 'T' || this.agingCommentModel) {
+            this.displayCheckInModalResolve({
+                "success": true,
+                "comment": this.agingCommentModel
+            });
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage('ENTER_FILE_STATUS_COMMENT'), this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    angular.element("#checkInModal").modal("show");
+                }
+            });
+        }
+    }
+
+    checkInModalCancel () {
+        this.displayCheckInModalResolve({
+            "success": false,
+            "comment": null
+        });
+    }
+
+    displayUndoCheckOutModal () {
+        return this.$q((resolve, reject) => {
+            this.displayUndoCheckOutModalResolve = resolve;
+            angular.element('#undoCheckOutModal').modal('show');
+        });
+    }
+
+    undoCheckOutModalOk () {
+        angular.element('#undoCheckOutModal').modal('hide');
+        this.displayUndoCheckOutModalResolve(true);
+    }
+
+    undoCheckOutModalCancel () {
+        this.displayUndoCheckOutModalResolve(false);
+    }
+
+    checkOutPrepare () {
+        if (this.domain.dmData.dmType) {
+            if (this.useSecuredFileSystemAccess() && window.showDirectoryPicker) {
+                return this.displayCheckOutModal().then(data => {
+                    if (data.success) {
+                        return this.accessDirectoryAndVerifyNoFile().then(directoryHandle => {
+                            if (directoryHandle) {
+                                return this.checkOut(directoryHandle, data.comment);
+                            }
+                        });
+                    }
+                });
+            } else {
+                return this.checkOutPrepareLegacy();
+            }
+        } else {
+            return this.$q.resolve([]);
+        }
+    }
+
+    checkOut (directoryHandle, comment) {
+        let downloadFileParams = {
+            "dmsn":          this.domain.dmData.dmRecord.dmsn,
+            "docRev":        this.domain.dmData.dmRecord.docRev,
+            "fileName":      this.domain.dmData.dmRecord.filename,
+            "businessUnit":  this.domain.dmData.dmRecord.businessUnit,
+            "useDmDocument": true,
+            "_csrf":         this.domain.dmData.dmRecord._csrf
+        };
+        return downloadFileAsDataFromServer('POST', 'downloadDMDocument', downloadFileParams).then(data => {
+            if (data) {
+                return directoryHandle.getFileHandle(this.domain.dmData.dmRecord.filename, { "create": true }).then(fileHandle => {
+                    return fileHandle.createWritable({ "keepExistingData": false }).then(stream => {
+                        return stream.truncate(0).then(() => {
+                            return stream.write(data.data).then(() => {
+                                return stream.close().then(() => {
+                                    return this.registerCheckOut(comment);
+                                }, () => {
+                                    return this.unableToWriteToFile();
+                                });
+                            }, () => {
+                                return this.unableToWriteToFile();
+                            });
+                        }, () => {
+                            return this.unableToWriteToFile();
+                        });
+                    }, () => {
+                        return this.unableToWriteToFile();
+                    });
+                }, () => {
+                    return this.unableToWriteToFile();
+                });
+            }
+        });
+    }
+
+    checkInPrepare () {
+        if (this.domain.dmData.dmType) {
+            if (this.useSecuredFileSystemAccess() && window.showDirectoryPicker) {
+                return this.displayCheckInModal().then(data => {
+                    if (data.success) {
+                        return this.accessDirectoryAndVerifyFile().then(fileData => {
+                            if (fileData.directoryHandle) {
+                                return this.checkIn(fileData.directoryHandle, fileData.fileHandle, data.comment);
+                            }
+                        });
+                    }
+                });
+            } else {
+                return this.checkInPrepareLegacy();
+            }
+        } else {
+            return this.$q.resolve([]);
+        }
+    }
+
+    checkIn (directoryHandle, fileHandle, comment) {
+        return this.registerCheckIn(fileHandle, comment).then(() => {
+            return this.dataService.registerCheckedInFile(directoryHandle, this.domain.dmData.dmRecord.filename);
+        });
+    }
+
+    unableToWriteToFile () {
+        return this.messageDialogBoxService.show(this.getVariMessage('UNABLE_TO_WRITE_TO_FILE'), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    registerCheckOut (comment) {
+        let params = {
+            "checkIn":       true,
+            "dmsn":          this.domain.dmData.dmRecord.dmsn,
+            "businessUnit":  this.domain.dmData.dmRecord.businessUnit,
+            "agingComments": comment,
+            "checkOut":      true,
+            "loginId":       this.userData.loginId
+        };
+        return this.dataService.checkInCheckOutDmDocument(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.data.dmDocument) {
+                this.agingCommentModel = "";
+                this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
+                this.domain.makeDmCopy();
+                return this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+            }
+        });
+    }
+
+    registerUndoCheckOut () {
+        let params = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.domain.dmData.dmRecord.businessUnit,
+            "loginId":      this.userData.loginId,
+            "unCheckOut":   true,
+        };
+        return this.dataService.checkInCheckOutDmDocument(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.data.dmDocument) {
+                this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
+                this.domain.makeDmCopy();
+                return this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+            }
+        });
+    }
+
+    registerCheckIn (fileHandle, comment) {
+        return this.$q((resolve, reject) => {
+            fileHandle.getFile().then(file => {
+                let BYTES_PER_CHUNK = 1000 * 1024;
+                this.upload(0, file.size, file.size < BYTES_PER_CHUNK ? file.size : 0 + BYTES_PER_CHUNK, '', file, $.Deferred()).then(content => {
+                    let params = {
+                        "filename":         this.domain.dmData.dmRecord.filename,
+                        "businessUnit":     this.domain.dmData.dmRecord.businessUnit,
+                        "documentStoredAs": 'P',
+                        "attachment":       window.btoa(content),
+                        "checkIn":          true,
+                        "dmsn":             this.domain.dmData.dmRecord.dmsn,
+                        "agingComments":    comment,
+                        "loginId":          this.userData.loginId
+                    };
+                    return this.dataService.checkInCheckOutDmDocument(params).then(data => {
+                        if (data.data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            resolve([]);
+                        } else if (data.data.dmDocument) {
+                            this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
+                            this.domain.makeDmCopy();
+                            this.loadUILayout(this.domain.dmData.dmType.dmTypeCode).then(() => {
+                                resolve([]);
+                            });
+                        }
+                    });
+                });
+            }, () => {
+                this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                resolve([]);
+            });
+        });
+    }
+
+    undoCheckOutLegacy() {
         let params = {
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
             "businessUnit": this.domain.dmData.dmRecord.businessUnit,
@@ -1106,12 +1377,47 @@ class DmParentDocumentController extends dmEvaluationController {
         });
     }
 
-    checkOutCancel() {
+    accessDirectory () {
+        return window.showDirectoryPicker().then(directoryHandle => {
+            return directoryHandle.requestPermission({ "mode": 'readwrite' }).then(isGranted => {
+                if (isGranted == 'granted') {
+                    return directoryHandle;
+                } else {
+                    return null;
+                }
+            }, () => {
+                return null;
+            });
+        }, () => {
+            return null;
+        });
+    }
+
+    accessDirectoryAndVerifyFile () {
+        return this.accessDirectory().then(directoryHandle => {
+            if (directoryHandle) {
+                return directoryHandle.getFileHandle(this.domain.dmData.dmRecord.filename, { "create": false }).then(fileHandle => {
+                    return {
+                        "directoryHandle": directoryHandle,
+                        "fileHandle":      fileHandle
+                    };
+                }, () => {
+                    return this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        return null;
+                    });
+                });
+            } else {
+                return null;
+            }
+        });
+    }
+
+    checkOutCancelLegacy() {
         this.domain.doNotWarnOnCheckout = false;
         angular.element("#warningMessYesNoCheckout").modal("hide");
     }
 
-    checkOutPrepare(confirm) {
+    checkOutPrepareLegacy(confirm) {
         if (!confirm && !this.domain.doNotWarnOnCheckout) {
             this.warningMessage = this.vari[0].DM_DOCUMENT_CHECK_OUT_WARNING;
             angular.element("#warningMessYesNoCheckout").modal("show");
@@ -1123,12 +1429,12 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.agingCommentModel = "";
                 angular.element("#agingMess").modal("show");
             } else {
-                this.checkOut();
+                this.checkOutLegacy();
             }
         }
     }
 
-    openCheckIn() {
+    openCheckInLegacy() {
         let params = {
             "url":       null,
             "addParams": {},
@@ -1145,21 +1451,21 @@ class DmParentDocumentController extends dmEvaluationController {
 
     submitFiles(files) {
         this.fileRef = files[0];
-        this.preparedCheckInFile(this.fileRef);
+        this.preparedCheckInFileLegacy(this.fileRef);
     }
 
-    checkInPrepare() {
+    checkInPrepareLegacy() {
         if (this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
             this.activateCheckIn = true;
             this.activateCheckOut = false;
             this.agingCommentModel = "";
             angular.element("#agingMess").modal("show");
         } else {
-            this.openCheckIn();
+            this.openCheckInLegacy();
         }
     }
 
-    selectFilesForCheckIn() {
+    selectFilesForCheckInLegacy() {
         this.attachedDocuments = [];
         this.documentNames = [];
         let self = this;
@@ -1179,19 +1485,19 @@ class DmParentDocumentController extends dmEvaluationController {
         this.checkInFileChooser.click();
     }
 
-    checkInFileChecks() {
+    checkInFileChecksLegacy() {
         //User presses cancel on the file dialog the fileRef can be null.
         if (!this.fileRef) {
             return;
         }
         if (this.fileRef) {
             this.disableSubmitBtn = false;
-            // self.preparedCheckInFile( this.fileRef );
-            this.validateDocument();
+            // self.preparedCheckInFileLegacy( this.fileRef );
+            this.validateDocumentLegacy();
         }
     }
 
-    preparedCheckInFile(fileInfo, originalName) {
+    preparedCheckInFileLegacy(fileInfo, originalName) {
         let attachmentUploadDTO = {};
 
         attachmentUploadDTO.filename = originalName || fileInfo.name;
@@ -1216,7 +1522,7 @@ class DmParentDocumentController extends dmEvaluationController {
         self.upload(start, end, temp_end, content, uploading_file, uploadDefer).then(content => {
             attachmentUploadDTO.attachment = window.btoa( content );
             self.checkInReqDto = attachmentUploadDTO;
-            self.checkIn(true);
+            self.checkInLegacy(true);
             defer.resolve(true);
         });
 
@@ -1232,7 +1538,7 @@ class DmParentDocumentController extends dmEvaluationController {
             }
             attachmentUploadDTO.attachment = window.btoa(binary);
             self.checkInReqDto = attachmentUploadDTO;
-            self.checkIn(true);
+            self.checkInLegacy(true);
         });
         reader.readAsArrayBuffer(fileInfo);
         // this.documentNames.push(attachmentUploadDTO.filename);
@@ -1241,24 +1547,24 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     // DDD: Made changes as Badri Asked in the validation to Prevent Message from Yes No message.
-    validateDocument() {
+    validateDocumentLegacy() {
         if (this.fileRef.name != this.domain.dmData.dmRecord.filename) {
             let warningMessage = this.vari[0].CHECK_IN_DOCUMENT_ERROR_ON_NEW_DOC;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         //continue
-                        // this.checkIn(true);
-                        // this.preparedCheckInFile(this.fileRef, this.domain.dmData.dmRecord.filename);
+                        // this.checkInLegacy(true);
+                        // this.preparedCheckInFileLegacy(this.fileRef, this.domain.dmData.dmRecord.filename);
                     }
                     // else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                     //     //Open file chooser
-                    //     this.selectFilesForCheckIn();
+                    //     this.selectFilesForCheckInLegacy();
                     // }
                 });
         } else {
-            // this.checkIn(true);
-            this.preparedCheckInFile(this.fileRef);
+            // this.checkInLegacy(true);
+            this.preparedCheckInFileLegacy(this.fileRef);
         }
     }
 
@@ -1275,14 +1581,14 @@ class DmParentDocumentController extends dmEvaluationController {
         } else {
             angular.element("#agingMess").modal("hide");
             if (this.activateCheckOut) {
-                this.checkOut();
+                this.checkOutLegacy();
             } else if (this.activateCheckIn) {
-                this.openCheckIn();
+                this.openCheckInLegacy();
             }
         }
     }
 
-    checkOut() {
+    checkOutLegacy() {
         let self = this;
         this.downloadFile(this.domain.dmData.dmRecord).then(success => {
             if (success) {
@@ -1799,7 +2105,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.defaultUiFields();
         //dm does not have type so default to 1 always get the latest config
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([ loadCustomElementPromise ]).then(() => {
+        return Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
@@ -1807,7 +2113,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "typeRev":      1,
                 "businessUnit": this.userData.businessUnit
             };
-            super.loadUILayout(params, true).then(result => {
+            return super.loadUILayout(params, true).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
@@ -1872,6 +2178,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.enableLink();
                 this.drawAsterisks();
                 this.loadCustomElementsData();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 
                 self = this;
                 setTimeout(function () {
@@ -1882,6 +2189,16 @@ class DmParentDocumentController extends dmEvaluationController {
                 }, 250);
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.projectView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.classificationView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.linkView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.nonconfomView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     enableLink() {
@@ -2088,6 +2405,9 @@ class DmParentDocumentController extends dmEvaluationController {
             }
             if (this.domain.dmData.dmType.categoryValidate) {
                 this.setElementState("25", "F", this.domain.dmData.dmType.categoryValidate, "F");
+            }
+            if (this.domain.dmData.dmRecord) {
+                this.lookUpUIElementById["13"].isReadOnly = this.useSecuredFileSystemAccess() && this.domain.dmData.dmRecord.dateCheckedout ? false :  true;
             }
         }
     }
@@ -2499,13 +2819,13 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 "id":                      13,
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "CHECKED_OUT_LOCATION",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSourceName":          "domain.dmData.dmRecord",
                 "ngChangeEventName":       "dataUpdated",
-                "bindValue":               "docPath",
+                "bindValue":               this.useSecuredFileSystemAccess() ? "checkedoutDocPath" : "docPath",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -3059,9 +3379,11 @@ class DmParentDocumentController extends dmEvaluationController {
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         if (this.goingToStateWithoutSaving) {
-                                            this.domain.saveDataDisable = true;
-                                            this.domain.resetDmData();
-                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                                this.domain.saveDataDisable = true;
+                                                this.domain.resetDmData();
+                                                this.$state.go(this.goingToStateWithoutSaving, {});
+                                            });
                                         }
                                     }
                                 });

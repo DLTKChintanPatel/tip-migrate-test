@@ -1,4 +1,4 @@
-// LINT_TAG 8E181470BAC2BD5165E75DD7FE5374389984CD5681CA18E4B7C67C02FAD16E93
+// LINT_TAG F3AFCD6B5F630930DEE8957D2989B15F1A6DB0B27952AB2184033E1FE26F7052
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -76,9 +76,6 @@ class ExportLicenseListController extends LoginIdController {
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
-        };
-        gridConfig.onContentReady = ( e ) => {
-
         };
         gridConfig.onSelectionChanged = ( e ) => {
 

@@ -407,7 +407,7 @@
 
             </fieldset>
         </div>
-        <div class="col-md-6 col-sm-12">
+        <div class="col-md-10 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
                     <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
@@ -431,6 +431,15 @@
                                ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAILS_WITH_DM_REASSIGNMENTS, 'SEND_EMAILS_WITH_DM_REASSIGNMENTS', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:34')" />
                         {{vm.vari[0].SEND_EMAILS_WITH_DM_REASSIGNMENTS}}
                     </label>
+                </div>
+            </div>
+            <div class="row margin-btn-rows" ng-if="vm.useSecuredFileSystemAccess()">
+                <div class="col-md-4 col-sm-6">
+                    <label>{{vm.vari[0].PREFERRED_CHECK_OUT_DIRECTORY}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input type="text" class="form-control" ng-model="vm.domain.dmType.defaultDocPath"
+                           ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
                 </div>
             </div>
         </div>
