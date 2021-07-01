@@ -1,4 +1,4 @@
-// LINT_TAG 12E20A96CE0DC22CAB693C39B218870C7B7DD3F93B1B7D37B98E2D58A4C9B4B6
+// LINT_TAG 4A856A3A35EF4E678C9910BB581AC962892C22DFA4EFF1AB6B1217F7BDBE96EF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1557,6 +1557,21 @@ public class SecurityDAO extends BaseDAO {
         }
         
         return result;
+    }
+
+    public List<AcItemMasterUiConfig> getMaxRevisionItemMasterUiConfigForAllSecGroup() {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1064);
+        sql.append(" SELECT aimuc.* \n");
+        sql.append(" FROM AC_ITEM_MASTER_UI_CONFIG aimuc  \n");
+        sql.append(" WHERE UI_CONFIG_REV = ( SELECT MAX(UI_CONFIG_REV)\n");
+        sql.append(" FROM AC_ITEM_MASTER_UI_CONFIG aimuc2 \n");
+        sql.append(" WHERE aimuc2.SECURITY_GROUP = aimuc.SECURITY_GROUP)\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(AcItemMasterUiConfig.class);
+        List<AcItemMasterUiConfig> itemMasterUiConfigs = query.list();
+        return itemMasterUiConfigs;
     }
 
     public AcItemMasterUiConfig getItemMasterUiConfig(Session session, String securityGroup) {
