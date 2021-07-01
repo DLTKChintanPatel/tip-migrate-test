@@ -1,4 +1,4 @@
-// LINT_TAG 519FA41251C0EB2A43A942007EE945188F592B6BA75EFAEA1D051BB288571EB5
+// LINT_TAG EF35D0684F12ABAB95A20B4BA020B7F0B386BEB3AD7177AB8E2642300BF1D72B
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -38,6 +38,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.multiDefectGridCanEdit = true;
         this.$q = $q;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.validateUnAuthorizedAccess('SNfrmSnTestInsp5');
         this.initProperties();
         this.initMiscObjects();
         this.loadData();

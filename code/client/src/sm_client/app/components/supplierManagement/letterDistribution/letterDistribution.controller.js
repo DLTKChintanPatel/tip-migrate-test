@@ -1,4 +1,4 @@
-// LINT_TAG AB2144E4A0251150DCB0E1A7E7691D1D2D6BBD15B96F164CAD4C0D31204B24B7
+// LINT_TAG 69EA23D62D231BE11B9FD69C92AB86F1D5BF4076BD82EDED75D4BE1040F992C4
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -144,6 +144,14 @@ class LetterDistributionController extends SupplierManagementController {
             this.domain.currentRecordIndex = this.domain.currentLetterDistributionGridResults.length - 1;
             this.setRecord(this.domain.currentLetterDistributionGridResults[this.domain.currentRecordIndex]);
         }
+    }
+
+    allowPrev() {
+        return this.domain.saveDataDisable && this.domain.currentRecordIndex != 0 && this.domain.currentLetterDistributionGridResults.length;
+    }
+
+    allowNext() {
+        return this.domain.saveDataDisable && this.domain.currentRecordIndex != this.domain.currentLetterDistributionGridResults.length - 1 && this.domain.currentLetterDistributionGridResults.length;
     }
 
     setRecord(record) {

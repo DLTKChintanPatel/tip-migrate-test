@@ -9878,15 +9878,15 @@ class DataService {
     }
 
     getRskTypePotentialAreasOfImpactList(params) {
-        return this.doPut('rsk/getRskTypePotentialAreasOfImpactList', params);
+        return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
     updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotentialAreasOfImpactRecord', params);
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
     }
 
     deleteRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotentialAreasOfImpactRecord', params);
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
     }
 
     saveApqTaskPlans(params) {
@@ -10307,6 +10307,14 @@ class DataService {
 
     getPartCertificationBySupplierRevision(params) {
         return this.doPut('sm/getPartCertificationBySupplierRevision', params);
+    }
+
+    getSavedCustomElementDataForItemMaster(params) {
+        return this.doPut('im/dataCapture/getSavedData', params);
+    }
+
+    saveImCustomElementData(params) {
+        return this.doPut("im/dataCapture/saveData", params);
     }
 
     static factory($q, $http, restService) {

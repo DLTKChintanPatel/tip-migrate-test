@@ -1,4 +1,4 @@
-// LINT_TAG 4794D14132E7C5A7256F8B77A3312980F71D9B71998C369E7DE89E3E78BE6FEA
+// LINT_TAG EA5C2DE3DA6245E7F094C532D028B7B52B67854EFC491722AA484C1BFD9EA6D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18,6 +18,7 @@ class ItemMasterUiConfigController extends acSecurityGroupController {
 
         this.itemmasteruiconfigdomain.securityGroup = this.acsecuritygroupdomain.currentSelectedRecord.securityGroup;
         this.itemmasteruiconfigdomain.setUiConfig(null);
+        this.itemmasteruiconfigdomain.viewOnly = this.acsecuritygroupdomain.viewOnly;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );

@@ -2166,8 +2166,8 @@ class CorrectiveActionController extends ComponentController {
                                     } else {
                                         if (isfromOtherModule) {
                                             this.getMemoTextByMtsnFromOtheModule( dataFromDb[i].textMtsn, moduleName).then( data => {
-                                                customElementData[ dataFromDb[i].elementId ] = data.text;
                                                 this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[ dataFromDb[i].elementId ]);
+                                                customElementData[ dataFromDb[i].elementId ] = data.text;
                                             });
                                         } else {
                                             this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
@@ -2181,7 +2181,14 @@ class CorrectiveActionController extends ComponentController {
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     if ( !validationOnly ) {
-                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        if (isfromOtherModule) {
+                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                "CA", this.userData.businessUnit).then(data => {
+                                                this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                            });
+                                        } else {
+                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        }
                                     }
                                 }
                                 break;
