@@ -1,4 +1,4 @@
-// LINT_TAG AE472EC8BB3BF08D6AB77C3B601C89042B8E000C9DDF5BEA06AF56AC34D33F7
+// LINT_TAG 68B40DA98CBC69BAAD5BB06319F3C3BC5BE5BB24C24E2CBDF0C204ABC0708194
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.TCMAllocationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMAllocationStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryStatusListRequestDTO;
@@ -57,6 +59,23 @@ public class TCMCodeMaintenanceService {
     
     public TCMInventoryStatusResponseDTO createInventoryStatus(TCMInventoryStatusDTO request) throws Exception {
         TCMInventoryStatusResponseDTO response =  new TCMInventoryStatusResponseDTO();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        TCMInventoryStatus existingRecord = TCMInventoryStatusDAO.getInventoryStatusByStatus(request.getTitle(), businessUnitList);
+        if (existingRecord != null) {
+            if ("T".equals(request.getReactiveWhenDuplicate())) {
+                request.setTcmInvStatPk(existingRecord.getTcmInvStatPk());
+                return activateOrDeactivateInventoryStatus(request);
+            }
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            if ("A".equals(existingRecord.getActive())) {
+                response.setMessage("DUPLICATE_RECORD");
+            } else {
+                response.setMessage("REACTIVATE_CONFIRMATION_MESSAGE");
+            }
+            return response;
+        }
+
         List<TCMInventoryStatus> changedRecords = new ArrayList<>();     
         TCMInventoryStatus tcmInventoryStatus = new TCMInventoryStatus();       
         if (!request.getTitle().isEmpty()) {
