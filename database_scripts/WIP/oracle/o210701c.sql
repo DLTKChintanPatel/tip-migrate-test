@@ -14,7 +14,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o210701a';
+  filename := 'o210701c';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
