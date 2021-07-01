@@ -1,4 +1,4 @@
-// LINT_TAG 1EAB81ABA6670B953011359B41C5B6B2A72FD1872A212A18624AE712FAF512C1
+// LINT_TAG E593F1521B5AFF05CA4A457663406DE0ED4B2B2EAABB25532DCFA2B81D33ABC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -273,7 +273,13 @@ public class GPartGroupDAO {
         if(!isNullorEmpty(req.getClauseCode())){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GPartGroupToClauseRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
+            if(req.getClauseCode().contains("_") || req.getClauseCode().contains("%"))
+            {
+                detachedCr.add(Restrictions.like("clauseCode", req.getClauseCode()));
+            }
+            else{
+                detachedCr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
+            }
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("partGroup")));
             cr.add(Subqueries.propertyIn("partGroup", detachedCr));
         }
