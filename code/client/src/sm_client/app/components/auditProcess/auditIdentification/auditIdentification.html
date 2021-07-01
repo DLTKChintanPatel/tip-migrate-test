@@ -213,8 +213,9 @@
                         <span ng-show="vm.isSupplierReq" class="required">*</span>
                     </div>
                     <div class="col-md-5 col-sm-5">
-                        <input class="form-control" type="text" ng-model="vm.setParams.supplier" ng-disabled="vm.isSupplierReadOnly" capitalize="true" name="none" autocomplete="off"
+                        <input class="form-control" type="text" ng-model="vm.setParams.supplier" ng-disabled="vm.isSupplierReadOnly" capitalize="true" name="none" autocomplete="off" ng-blur="vm.validateSupplierAndGetSiteCodes()"
                         ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:0')" >
+                        <span ng-click="!vm.isSupplierReadOnly && vm.openAmSupplierFindForm()" style="pointer-events: auto; cursor:pointer; left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -223,7 +224,7 @@
                         <span ng-show="vm.isSiteCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select ng-model="vm.setParams.siteCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.siteCodeList"
+                        <select ng-model="vm.setParams.siteCode" class="form-control" ng-options="temp for temp in vm.previewSiteCodeList"
                         ng-disabled="vm.isSiteCodeReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:1')" ></select>
                     </div>
                 </div>
