@@ -1,4 +1,4 @@
-// LINT_TAG 7F761B89A4628535E3FAEB0BABAEF87829762771FB62A9BFE2F1CA9D3BB90370
+// LINT_TAG 543F2D9AF294FE10503679BE26EBF1D005C5177EA6FBC790D631D1D33890CF1E
 'use strict';
 
 import $log from 'hlog';
@@ -591,7 +591,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
+                    if (!this.domain.isFromUIConfiguration && (!this.domain.saveDataDisable || this.domain.relationDataEdited) && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -601,6 +601,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
+                                        this.domain.relationDataEdited = false;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
                                     }
