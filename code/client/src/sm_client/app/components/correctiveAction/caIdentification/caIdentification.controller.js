@@ -1,4 +1,4 @@
-// LINT_TAG C2019B1625D0F9175323D802AE428A7CF69EDA6271721BA9B3B232B99F89ECA
+// LINT_TAG B567546B647C10D5017CDA069D33CACFF555A5F7338809B18306AB9C1CA3046
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1919,7 +1919,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly(disabled) {
-        this.isStatusViewOnly = disabled;
+        this.isStatusViewOnly = disabled || !this.domain.relatedCaTypeAllowsEdit;
     }
 
     getIsStatusViewOnly() {
@@ -2245,7 +2245,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
+                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
                     let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                     this.canEditWithoutReverse = canEditWithoutReverse;
@@ -4446,7 +4446,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord && this.caType && this.caPwadmin) {
             let flag = this.caType[field] ? this.caType[field] : (this.caType.caTypeExt[field] ? this.caType.caTypeExt[field] : 'F');
             let pwadminFlag = this.caRecord.caStatus == 'CLS' ? this.caPwadmin.alwEditWoRevCls : this.caPwadmin.alwEditWoRev;
-            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T'));
+            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit;
         } else {
             return true;
         }
@@ -4591,7 +4591,7 @@ class CaIdentificationController extends CorrectiveActionController {
         gridConfig.columns = this.caIdentificationService.getAssociatedPartNumbersColumns(this.vari[0], this);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.domain.userHasEditAccess
+            "allowUpdating": this.domain.userHasEditAccess  && this.domain.relatedCaTypeAllowsEdit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -4629,7 +4629,8 @@ class CaIdentificationController extends CorrectiveActionController {
         };
         gridConfig.onEditingStart = (e) => {
             let index = this.associatedPartNumbersListResult.indexOf(e.data);
-            if (!this.caRecord || (this.caRecord.caStatus !== 'NEW' && !((this.caRecord.caStatus == 'WA' || this.caRecord.caStatus == 'WCL' || this.caRecord.caStatus == 'CLS') && this.caType && this.caType.editAssocPartsWoReverse == 'T')) || !this.domain.userHasEditAccess) {
+            if (!this.caRecord || (this.caRecord.caStatus !== 'NEW' && !((this.caRecord.caStatus == 'WA' || this.caRecord.caStatus == 'WCL' || this.caRecord.caStatus == 'CLS')
+                    && this.caType && this.caType.editAssocPartsWoReverse == 'T')) || !this.domain.userHasEditAccess  || !this.domain.relatedCaTypeAllowsEdit) {
                 e.cancel = true;
             } else if (this.addingAssociatedPN && this.associatedPNRowIndex != index) {
                 e.cancel = true;
@@ -4649,7 +4650,8 @@ class CaIdentificationController extends CorrectiveActionController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS') && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess) {
+                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS')
+                                && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess  && self.domain.relatedCaTypeAllowsEdit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPartNumberFindForm(${options.rowIndex})"></i>`)(self.identScope));
                         }
                     };
@@ -4670,7 +4672,8 @@ class CaIdentificationController extends CorrectiveActionController {
                                 }
                             }
                         });
-                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS') && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess) {
+                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS')
+                                && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess && self.domain.relatedCaTypeAllowsEdit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPartNumberFindForm(${options.rowIndex})">`;
