@@ -1,4 +1,4 @@
-// LINT_TAG 56E6E53E1201B272589939BD4146E8B17BFBF6808BA6F4BB6690A4638F6FF55C
+// LINT_TAG F2D6A7AA3C45EC15B9AB56F9F26B449E4DCB88E8300F40C569648C4CF782B9A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -329,7 +329,7 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.criticalView = [
             {
                 "id":                "surveyLast",
-                "elementType":       "date",
+                "elementType":       "tipDate",
                 "displayLabelID":    "DATE_LAST_SURVEYED",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -373,7 +373,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             },
             {
                 "id":                "surveyNext",
-                "elementType":       "date",
+                "elementType":       "tipDate",
                 "displayLabelID":    "DATE_SURVEY_DUE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -386,7 +386,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             },
             {
                 "id":                "sfollowDue",
-                "elementType":       "date",
+                "elementType":       "tipDate",
                 "displayLabelID":    "DATE_FOLLOW_UP_DUE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -413,7 +413,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             },
             {
                 "id":                "sfollowDone",
-                "elementType":       "date",
+                "elementType":       "tipDate",
                 "displayLabelID":    "DATE_FOLLOW_UP_COMPLETED",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -534,7 +534,15 @@ class SmSurveyResultsController extends SupplierMasterController {
     }
 
     saveData() {
-        if (this.validateRequiredField()) {
+        if (!this.validateRequiredField()) {
+            this.drawRedBorders();
+            return;
+        }
+        this.validateApprovalClass().then(isValid => {
+            if (!isValid) {
+                return;
+            }
+
             let smRecordParams = angular.copy(this.smRecord);
             this.formatDateForDB(smRecordParams);
             smRecordParams.siteCode = this.domain.getCurrentSiteCode();
@@ -563,9 +571,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                     this.smRecord.isCommentsRevised = "F";
                     this.smRecord.isAttachmentRevised = "F";
                 });
-        } else {
-            this.drawRedBorders();
-        }
+        });
     }
 
     /**Validate required fields */
@@ -848,6 +854,30 @@ class SmSurveyResultsController extends SupplierMasterController {
     surveyApprovalFindFormGridClickOK(row) {
         this.smRecord.appClass = row.appClass;
         this.dataModified();
+    }
+
+    validateApprovalClass() {
+        let params = {
+            "appClass":     this.smRecord.appClass,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return this.smSurveyResultsService.findSurveyApprovalList(params).then(data =>{
+            let warningMessage = null;
+            if (data.message) {
+                warningMessage = data.message;
+            } else if (!data.surveyApprovalList || data.surveyApprovalList.length == 0) {
+                warningMessage = "PLEASE_ENTER_VALID_SURVEY_APPROVAL_CLASS";
+            }
+
+            if (!this.isNullOrEmptyString(warningMessage)) {
+                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                    this.doFocus("appClass");
+                });
+                return false;
+            }
+            return true;
+        });
     }
 
     cleanup(eventType, event) {

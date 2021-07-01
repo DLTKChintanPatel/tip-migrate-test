@@ -1,4 +1,4 @@
-// LINT_TAG 8FD51D2F33C889EEDF0C70CE720B966704FD2EBAC99A4ECA1E5B732B13BD0209
+// LINT_TAG 41F93FCA49CD04502B781A5961C49234AD225D727623340FEA6E83ED886D2F56
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2696,6 +2696,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.chRecord, this.parentScope );
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 if ( this.isFromChUIConfig ) {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
@@ -2755,6 +2756,16 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.complaintView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.productInfoView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.productCommentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.problemDescriptionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     validatePartNum () {

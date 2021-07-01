@@ -1,4 +1,4 @@
-// LINT_TAG CEB0D524908FEF1CE480D1D8CCBBF6EDAFF90516ED306387260FC4646A93EC83
+// LINT_TAG 6A0F09FE01D02739D18363741C43895EBAF6301556155B179246B1F7780BE1D2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -181,6 +181,16 @@ class TmClassController extends TmClassSchedulingController {
         if (this.record.tiMtsn > 0 && !this.record.instructorComments) {
             this.loadInstCommnets(this.record);
         }
+    }
+
+    isIntructorInfoReadOnly() {
+        let isReadOnly = false;
+
+        if (this.domain.tmPwadmin && this.domain.tmPwadmin.editInstructorInfo == 'T' && this.userData.personnelId != this.record.instructorId) {
+            isReadOnly = true;
+        }
+
+        return isReadOnly;
     }
 
     loadClassPurpose (ref) {

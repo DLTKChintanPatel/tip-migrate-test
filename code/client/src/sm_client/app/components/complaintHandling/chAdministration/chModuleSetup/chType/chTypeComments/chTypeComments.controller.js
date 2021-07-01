@@ -1,4 +1,4 @@
-// LINT_TAG 9351374CAAFC2C9D4EBACBD32B1950130235493BFA6FCDFE4D47429933C3CAAA
+// LINT_TAG 2987593B5324F6FC4A3CFB88563BCCCECC5E2CFCC04AD8F2A77E3A1676513E86
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../chType.controller';
@@ -41,6 +41,7 @@ class ChTypeCommentsController extends ChTypeController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.chTypeAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.chTypeAttachmentSettings ];
     }
 
     saveChTypeAttachment(attachmentGrp) {
