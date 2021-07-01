@@ -1,4 +1,4 @@
-// LINT_TAG 389D55BD2B21F0033815817B731E6B720ECACE7EE1823C9A7C594EFA04484B0D
+// LINT_TAG A7D68D10381CA528C1FB9AA1AC0293D6096976CAA8FE8A645FF82E67123054E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -24,6 +24,7 @@ class SerialNumAssignmentsController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+        this.validateUnAuthorizedAccess('SNfrmGSerialAssign214');
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;

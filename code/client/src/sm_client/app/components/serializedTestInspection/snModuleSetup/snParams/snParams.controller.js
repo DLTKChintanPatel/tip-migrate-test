@@ -1,4 +1,4 @@
-// LINT_TAG D8D56DFAA5A8405E41989091FD6F634E1AD359DB0E5776BD58B979732565A3C8
+// LINT_TAG AF4CCE923B39CD27195D2CF11CB03F06B764D563E84C1DDB41E2D4B19BBC1E25
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,7 @@ class SnParamsController extends ComponentController {
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
+        this.validateUnAuthorizedAccess('SNfrmSnSetup482');
         var self = this;
         super.activate();
     }

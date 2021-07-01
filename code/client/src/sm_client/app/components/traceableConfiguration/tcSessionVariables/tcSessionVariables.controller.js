@@ -1,4 +1,4 @@
-// LINT_TAG 48E8BED1A6BA12A86BACAD9AD05545E42F51FE26E02682008599D0E9EEE1B9AA
+// LINT_TAG BC6D77D81142C7CD9C696D489AE77D81EBCDB33003D6B850D9456382C2F6463D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,6 +20,7 @@ class TcSessionVariablesController extends ComponentController {
         var self = this;
         this.localStorage = null;
         this.screenViewOnly = false;
+        this.validateUnAuthorizedAccess('SNfrmSnSessionVars5');
         if ($stateParams && $stateParams.accessType) {
             if ($stateParams.accessType == "E") {
                 this.screenViewOnly = false;

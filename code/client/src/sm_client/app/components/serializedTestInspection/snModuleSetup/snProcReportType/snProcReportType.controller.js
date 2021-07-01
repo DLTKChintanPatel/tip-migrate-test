@@ -1,4 +1,4 @@
-// LINT_TAG 2F1B87CE30B0476FE563BFFFE0E39BD6573A644D5DFEB534BBDF2516406EEF5C
+// LINT_TAG 5C3DCB6FB94757E3EAB8329BE3CC1DB4FB2907340867C719525D07C7E095B15A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -20,6 +20,7 @@ class SnProcReportTypeController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+        this.validateUnAuthorizedAccess('SNfrmSnDeviceHistRptSetup482');
         super.activate();
 
         // this.snProcReportTypeListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
