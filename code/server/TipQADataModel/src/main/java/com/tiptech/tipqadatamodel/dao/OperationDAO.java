@@ -1,4 +1,4 @@
-// LINT_TAG 3737C073490B8567CB4E2B0B03364EEA324102FD00551F7FC87E06A899923C2
+// LINT_TAG 192116296EB3B15E66583C196334C3035D3701FC6B0FF7004057E77D05B58B55
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -108,7 +108,9 @@ public class OperationDAO extends BaseDAO {
                 gOp.setGOperationPk(gOpHist.getGOperationPk());
             } else {
                 GOperation op = querySingle(session, GOperation.class, conditions);
-                gOp.setGOperationPk(op.getGOperationPk());
+                if(!isNull(op)) {
+                    gOp.setGOperationPk(op.getGOperationPk());
+                }
             }
             if (!isNull(gOpExt)) {
                 copyProperties(gOpExt, gOp, new String[]{ "GOperationPk" });

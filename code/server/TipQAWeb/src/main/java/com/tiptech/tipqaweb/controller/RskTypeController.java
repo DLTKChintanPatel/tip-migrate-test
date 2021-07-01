@@ -1,4 +1,5 @@
-// LINT_TAG 728BCC30037C4407F99F96B1AB822F494810974F1106012923544BCF8E723CDD
+// LINT_TAG 4051143ED947E4061279CFCD806F61AF35BE1DABBDAFCC866879B3A76A860B71
+// LINT_TAG 7C83B9454F009B9B17363E54344BE9F9956FB8B41571C7F794A3AA3AFFC2C6D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,69 +7,15 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypePotentialAreasOfImpactUpdateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTypesForReportResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCategoryCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCategoryCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCategoryCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCategoryCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCauseCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCauseCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCauseCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCauseCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeHistListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeStdLnRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeStdLnRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeStdLnRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeStdLnRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypePotentialAreasOfImpactResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypePotentialAreasOfImpactUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeProcessCdRelUpdateSaveRequestDTO;
@@ -77,19 +24,16 @@ import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeSaveOrUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.RskTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypesForReportResponseDTO;
-import com.tiptech.tipqaservices.service.CaTypeService;
 import com.tiptech.tipqaservices.service.RskTypeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
@@ -164,41 +108,41 @@ public class RskTypeController {
         return response;
     }
 
-    @RequestMapping(value = "rsk/getRskTypePotentialAreasOfImpactList", method = RequestMethod.PUT)
-    public RskTypePotentialAreasOfImpactResponseDTO getRskTypePotentialAreasOfImpactList(@RequestBody RskTypeRequestDTO request) {
-        RskTypePotentialAreasOfImpactResponseDTO response = null;
+    @RequestMapping(value = "rsk/getRskTypePotAreaOfImpactList", method = RequestMethod.PUT)
+    public RskTypePotAreaOfImpactResponseDTO getRskTypePotAreaOfImpactList(@RequestBody RskTypeRequestDTO request) {
+        RskTypePotAreaOfImpactResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = rskTypeService.getRskTypePotentialAreasOfImpactList(request);
+                response = rskTypeService.getRskTypePotAreaOfImpactList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new RskTypePotentialAreasOfImpactResponseDTO();
+            response = new RskTypePotAreaOfImpactResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
-    @RequestMapping(value = "rsk/updateSaveRskTypePotentialAreasOfImpactRecord", method = RequestMethod.PUT)
-    public RskTypePotentialAreasOfImpactUpdateSaveResponseDTO updateSaveRskTypePotentialAreasOfImpactRecord(@RequestBody RskTypePotentialAreasOfImpactUpdateSaveRequestDTO request) {
-        RskTypePotentialAreasOfImpactUpdateSaveResponseDTO response = null;
+    @RequestMapping(value = "rsk/updateSaveRskTypePotAreaOfImpactRecord", method = RequestMethod.PUT)
+    public RskTypePotAreaOfImpactUpdateSaveResponseDTO updateSaveRskTypePotAreaOfImpactRecord(@RequestBody RskTypePotAreaOfImpactUpdateSaveRequestDTO request) {
+        RskTypePotAreaOfImpactUpdateSaveResponseDTO response = null;
         try {
-            response = rskTypeService.updateSaveRskTypePotentialAreasOfImpactRecord(request);
+            response = rskTypeService.updateSaveRskTypePotAreaOfImpactRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new RskTypePotentialAreasOfImpactUpdateSaveResponseDTO();
+            response = new RskTypePotAreaOfImpactUpdateSaveResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
-    @RequestMapping(value = "rsk/deleteRskTypePotentialAreasOfImpactRecord", method = RequestMethod.PUT)
-    public BaseDTO deleteRskTypePotentialAreasOfImpactRecord(@RequestBody RskTypePotentialAreasOfImpactUpdateSaveRequestDTO request) {
+    @RequestMapping(value = "rsk/deleteRskTypePotAreaOfImpactRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteRskTypePotAreaOfImpactRecord(@RequestBody RskTypePotAreaOfImpactUpdateSaveRequestDTO request) {
         BaseDTO response = null;
         try {
-            response = rskTypeService.deleteRskTypePotentialAreasOfImpactRecord(request);
+            response = rskTypeService.deleteRskTypePotAreaOfImpactRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
