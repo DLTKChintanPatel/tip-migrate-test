@@ -1,4 +1,4 @@
-// LINT_TAG 75FA7BC1EF8FCC77E21AFDEA7B28E1E3219E59603D3F452440FB2314A7793373
+// LINT_TAG C334634554BBB237B55D5B538039B7E68D6E2FA0F24673CA0B54E44813D212C2
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,11 +7,11 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import snParamsTraceableConfigComponent from './snParamsTraceableConfig.component';
-import snParamsTraceableConfigService from './snParamsTraceableConfig.svc';
-import operationFindForm from '../../../../common/operationFindForm/operationFindForm';
+import snParamsTraceableConfigDetail from './snParamsTraceableConfigDetails/snParamsTraceableConfigDetails';
+import snParamsTraceableConfigReport from './snParamsTraceableConfigReport/snParamsTraceableConfigReport';
 
 let snParamsTraceableConfig = angular.module('snParamsTraceableConfig', [
-    'ui.router', 'ngSanitize', 'app.common', 'operationfindform'
+    'ui.router', 'ngSanitize', 'app.common', snParamsTraceableConfigDetail.name, snParamsTraceableConfigReport.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -22,7 +22,6 @@ let snParamsTraceableConfig = angular.module('snParamsTraceableConfig', [
                 "template": '<snparamstraceableconfig></snparamstraceableconfig>',
             });
     })
-    .directive('snparamstraceableconfig', snParamsTraceableConfigComponent)
-    .factory('snParamsTraceableConfigService', snParamsTraceableConfigService.factory);
+    .directive('snparamstraceableconfig', snParamsTraceableConfigComponent);
 
 export default snParamsTraceableConfig;

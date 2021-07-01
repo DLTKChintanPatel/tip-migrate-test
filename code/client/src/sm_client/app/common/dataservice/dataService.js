@@ -9878,15 +9878,15 @@ class DataService {
     }
 
     getRskTypePotentialAreasOfImpactList(params) {
-        return this.doPut('rsk/getRskTypePotentialAreasOfImpactList', params);
+        return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
     updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotentialAreasOfImpactRecord', params);
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
     }
 
     deleteRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotentialAreasOfImpactRecord', params);
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
     }
 
     saveApqTaskPlans(params) {

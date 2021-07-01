@@ -1,4 +1,4 @@
-// LINT_TAG F9E65966A0813840262D0987DB16C65FDB7036F8D7DA2BB2076C28FB691D9D31
+// LINT_TAG 773AB6DE69D0091342BC32C157463DBF6F52C1BFCE7216ED13422A1546C39119
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -8,6 +8,7 @@ import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm
 // import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 // import { openCorrectiveActionFindForm } from '../../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 import lodash from 'lodash';
 
 class dmReleaseController extends dmProcessController {
@@ -39,6 +40,7 @@ class dmReleaseController extends dmProcessController {
         this.loadData(this);
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
+        this.allAttachmentBarSettings = [];
 
         this.notificationEdited = false;
 
@@ -164,29 +166,32 @@ class dmReleaseController extends dmProcessController {
             "viewingDoc":          false
         };
         super.setupAttachBars(this.commentAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentAttachSettings ];
     }
 
     loadCommentData(dmType) {
-        if (dmType && dmType.relMtsn > 0) {
-            this.commentAttachSettings.attachmentGrp = dmType.attachGrpRel;
-            let memoRequestDto = {
-                "moduleType":   "DM",
-                "rStatus":      "A",
-                "mtsn":         dmType.relMtsn,
-                "businessUnit": dmType.businessUnit
-            };
-            if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.dataService.getMemo(memoRequestDto)
-                    .then(data => {
-                        //$("#commentsText").html(data.data.memoHtml);
-                        this.domain.dmData.dmRecord.relStringMtsn = angular.copy(data.data.text);
-                    });
+        if (this.domain.dmData.dmRecord) {
+            this.commentAttachSettings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpRel ? this.domain.dmData.dmRecord.attachGrpRel : dmType.attachGrpRel;
+            if (dmType && dmType.relMtsn > 0) {
+                let memoRequestDto = {
+                    "moduleType":   "DM",
+                    "rStatus":      "A",
+                    "mtsn":         dmType.relMtsn,
+                    "businessUnit": dmType.businessUnit
+                };
+                if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+                    this.dataService.getMemo(memoRequestDto)
+                        .then(data => {
+                            //$("#commentsText").html(data.data.memoHtml);
+                            this.domain.dmData.dmRecord.relStringMtsn = angular.copy(data.data.text);
+                        });
+                } else {
+                    this.domain.dmData.dmRecord.relStringMtsn = "";
+                }
             } else {
-                this.domain.dmData.dmRecord.relStringMtsn = "";
-            }
-        } else {
-            if ( this.domain.dmData && this.domain.dmData.dmRecord) {
-                this.domain.dmData.dmRecord.relStringMtsn = "";
+                if ( this.domain.dmData && this.domain.dmData.dmRecord) {
+                    this.domain.dmData.dmRecord.relStringMtsn = "";
+                }
             }
         }
     }
@@ -554,10 +559,12 @@ class dmReleaseController extends dmProcessController {
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        this.domain.saveDataDisable = true;
-                                        this.notificationEdited = false;
-                                        this.domain.resetDmData();
-                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.saveDataDisable = true;
+                                            this.notificationEdited = false;
+                                            this.domain.resetDmData();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
                                     }
                                 }
                             });
@@ -802,6 +809,11 @@ class dmReleaseController extends dmProcessController {
 
     allowTaskPlanning() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
+    }
+
+    saveCommentAttachments (attachmentGrp) {
+        this.domain.dmData.dmRecord.attachGrpRel = attachmentGrp;
+        this.domain.saveDataDisable = false;
     }
 }
 
