@@ -1,4 +1,4 @@
-// LINT_TAG 581A7149666750D2EF0FB80E77488E06899DD4EDBC819862048A3E7B91A07D11
+// LINT_TAG 2B7BFF1C4BFFB748E21ACE5E3B0782D23848F8E31FA4728EC9A2DEFE9A836ED6
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -13,14 +13,12 @@ class ChartController extends SupplierCommAdminController {
         this.name = 'commChart';
 
         let self = this;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
-        });          
+        });
 
-        this.availablePeriods = [1, 3, 6, 12, 24];
-        
+        this.availablePeriods = [ 1, 3, 6, 12, 24 ];
     }
-    
 }
 
 export default ChartController;
