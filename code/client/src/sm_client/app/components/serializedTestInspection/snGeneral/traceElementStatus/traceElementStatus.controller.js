@@ -1,4 +1,4 @@
-// LINT_TAG 364EAFF4F82B575AFB84AC8101260812EE1269DEA6CB67E4B15B78BCB4035676
+// LINT_TAG A0A6004948ADDACFD9BBF0B2D40438F40426E9FF23134FF7EBD8AB1FFF2B997D
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -20,6 +20,8 @@ class TraceElementStatusController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        this.validateUnAuthorizedAccess('SNfrmSnItemStatus214');
 
         super.activate();
 
