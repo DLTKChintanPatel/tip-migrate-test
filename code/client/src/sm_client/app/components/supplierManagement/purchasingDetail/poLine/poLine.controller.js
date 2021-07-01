@@ -1,4 +1,4 @@
-// LINT_TAG CFF128B0E883026C193DA1127828EA34ECB4597CA0627AC2086E22B38071F02C
+// LINT_TAG 29E4EDAB65A3022934E84E54C184C3FB42AC509AF842647BE0FFDDE1FD25AF63
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -37,6 +37,8 @@ class PoLineController extends PurchasingDetailController {
         this.gridcanedit = false;
 
         let self = this;
+        this.MIN_MEASUREMENT = 0;
+        this.MAX_MEASUREMENT = 9999999999;
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -230,6 +232,21 @@ class PoLineController extends PurchasingDetailController {
                     $log.info('onValueChanged', args);
                     self.selectClause(args.value, e);
                 };
+            }
+
+            if (e.parentType == 'dataRow' && e.dataField == 'releaseNumber') {
+                e.editorOptions.min = this.MIN_MEASUREMENT;
+                e.editorOptions.max = this.MAX_MEASUREMENT;
+            }
+
+            if (e.parentType == 'dataRow' && e.dataField == 'poLine') {
+                e.editorOptions.min = this.MIN_MEASUREMENT;
+                e.editorOptions.max = this.MAX_MEASUREMENT;
+            }
+
+            if (e.parentType == 'dataRow' && e.dataField == 'shipmentNumber') {
+                e.editorOptions.min = this.MIN_MEASUREMENT;
+                e.editorOptions.max = this.MAX_MEASUREMENT;
             }
         };
 

@@ -15,7 +15,7 @@
                 <div class="equal-margin-forms">
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
-                    <input type="text" validate-number ng-change="vm.domain.markChanged();" ng-disabled="vm.domain.readOnly"
+                    <input type="text" validate-number ng-change="vm.domain.markChanged();" ng-disabled="true"
                            ng-model="vm.domain.currentEscRecord.amsn"  ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:1')" >
                 </div>
             </div>
@@ -24,7 +24,7 @@
             <div class="col-lg-8 col-md-12">
                 <div class="equal-margin-forms">
                     <label ng-attr-title="{{vm.vari[0].AUDIT_STATUS}}">{{vm.vari[0].AUDIT_STATUS}}</label>&nbsp;
-                    <input type="text" ng-change="vm.domain.markChanged();" ng-disabled="vm.domain.readOnly"
+                    <input type="text" ng-change="vm.domain.markChanged();" ng-disabled="true"
                            ng-model="vm.domain.currentEscRecord.auditStatus" name="none" autocomplete="off"
                            ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_STATUS, 'Audit_Status', '5fefb8367ccb67e6d45117235aeeabdf9529b1ac46557d922d7259f34e3f44fb:2')" >
                 </div>

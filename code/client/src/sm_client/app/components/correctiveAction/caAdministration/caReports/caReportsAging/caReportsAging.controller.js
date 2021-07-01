@@ -1,4 +1,4 @@
-// LINT_TAG E00EC9B91E102DF214C3C720A6749103BAB28D6963F52A4EB5E2529B24081A8A
+// LINT_TAG 28F461D612166E00A7C68E1F3A24CD821638A3C94B16A70C8A049F60C2305969
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -59,8 +59,13 @@ class caReportsAgingController extends caReportsController {
     }
 
     chooseDownloadReportType() {
-        this.domain.downloadReportScope = this;
-        angular.element('#downloadCommentsModel').modal('show');
+        if (this.record.caStatus && this.record.caStatus.length > 0 && this.record.caType && this.record.caType.length > 0) {
+            this.domain.downloadReportScope = this;
+            angular.element('#downloadCommentsModel').modal('show');
+        } else {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_CA_STATUS_BEFORE_CONTINUING;
+            angular.element("#warningMessCaAging").modal("show");
+        }
     }
 
     downloadReport() {
