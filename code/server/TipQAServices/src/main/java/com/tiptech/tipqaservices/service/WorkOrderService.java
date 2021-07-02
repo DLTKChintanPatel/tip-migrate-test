@@ -1,4 +1,4 @@
-// LINT_TAG 2FC24EE21611B0E4B70734613C89647BEA5A464C134A5E1F407CD8F97AC65D8A
+// LINT_TAG E0126DD4C748D87F72E5C0CCAB062DC5D8D95BEB0BE33712A46FCFE538E80ACC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2291,11 +2291,15 @@ public class WorkOrderService {
         //updating operation code from setps or adding new steps
         if (isNewStep || isOperationCodeUpdated){
             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
-            instructionList = getSpecificInstructionsByOperationForCopy(workOrderNew, woOpStepResult, operation, businessUnits, dataSegmentsOfPlanZeroInsts, 0L, 0L);
+            Map<Long, Long> previousSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
+            instructionList = getSpecificInstructionsByOperationForCopy(workOrderNew, woOpStepResult, operation, businessUnits, dataSegmentsOfPlanZeroInsts, 0L, 0L, previousSpecInstPkToUpdatedSpecInstSn);
 
             if(instructionList != null && !instructionList.isEmpty()){
                 operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
                 manufacturingPlanService.updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, request.getBusinessUnit());
+                if(!previousSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
+                    manufacturingPlanService.prepareOperationTimeLapseDataAndCopyToNewSpecInst(previousSpecInstPkToUpdatedSpecInstSn, instructionList);
+                }
             }
         } else if(stepOrder != 0 && stepOrderSub != 0){
             WorkInstructionListRequestDTO instructionRequest = new WorkInstructionListRequestDTO(woOpStepResult.getOperationCode(), workOrderNew.getPartNumber(), workOrderNew.getPartRevision(), workOrderNew.getWorkOrder(), woOpStepResult.getBusinessUnit(), stepOrder, stepOrderSub, woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), false);
@@ -2942,7 +2946,8 @@ public class WorkOrderService {
             List<String> businessUnits,
             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
             Long stepOrder,
-            Long subStepOrder) throws SQLException, IOException {
+            Long subStepOrder,
+            Map<Long, Long> previousSpecInstPkToUpdateSpecInstSn) throws SQLException, IOException {
         List <SnSpecInstructions> instructions = new ArrayList<>();
         boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
 
@@ -2954,7 +2959,7 @@ public class WorkOrderService {
             if((operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
                         workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), operation.getBusinessUnit(),
-                        instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null);
+                        instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, previousSpecInstPkToUpdateSpecInstSn);
 
             }
         }

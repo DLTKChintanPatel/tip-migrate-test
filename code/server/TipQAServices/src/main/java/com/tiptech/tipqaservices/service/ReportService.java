@@ -1,4 +1,4 @@
-// LINT_TAG 7525DC1F47D8C244BF59858F2110FD1CF95E4ECBE571EDE75ABD7D3A43BF5064
+// LINT_TAG E464617A173994F6CBBAA54666A95C1F345619520A069081C9249BE81319F25E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1527,7 +1527,8 @@ public class ReportService {
 
     private void populateTimeLapseGridRow(TimeLapseEventTypeDTO timeLapseDto, JsonNode gridRow, long operationPkForOperationTimeLapse) {
         GUiElements uiElement = customElementDAO.getUiElementByPk(gridRow.get("elementsPk").asLong());
-        List<OperationTimeLapseData> operationTimeLapseList = customElementDAO.getOperationTimeLapseList(operationPkForOperationTimeLapse, uiElement.getGUiElementsPk());
+        //TODO: check how to send out module pk to getOperationTimeLapse method
+        List<OperationTimeLapseData> operationTimeLapseList = customElementDAO.getOperationTimeLapseList(operationPkForOperationTimeLapse, uiElement.getGUiElementsPk(), null);
         OperationTimeLapseData operationTimeLapseRecord = operationTimeLapseList.stream()
                 .filter(item -> item.getDataSegmentPk() == uiElement.getGUiElementsPk())
                 .findFirst().orElse(null);

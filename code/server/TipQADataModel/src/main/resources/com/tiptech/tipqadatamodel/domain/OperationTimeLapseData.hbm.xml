@@ -31,6 +31,11 @@
     <property name="subStepOrder" type="java.lang.Long">
         <column name="SUB_STEP_ORDER" precision="10" scale="0"  not-null="true"/>
     </property>
+    <property name="modulePk" type="java.lang.Long">
+        <column name="MODULE_PK" precision="10" scale="0">
+          <comment>Holds the primary key of the module record (e.g: specific instruction record) to which the time lapse segment gets associated</comment>
+        </column>
+    </property>
   </class>
 
   <database-object>

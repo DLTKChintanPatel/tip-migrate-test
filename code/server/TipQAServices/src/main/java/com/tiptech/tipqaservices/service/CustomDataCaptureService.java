@@ -1,4 +1,4 @@
-// LINT_TAG 6FD2367D32A8F0F83D03223ECC5299E873E0FC63E41431008D09D21D8D056574
+// LINT_TAG EBF08967BF7DA061D59F2485A6F2BBD53F6C9F086F80F4962A0CBB1C32339720
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2538,7 +2538,8 @@ public class CustomDataCaptureService {
         CreateOperationTimeLapseResponseDTO response = new CreateOperationTimeLapseResponseDTO();
         List<OperationTimeLapseData> operationTimeLapseDataList = req.getTimeLapseEventData();
         customElementDao.saveOrUpdateObjects(operationTimeLapseDataList);
-        List<OperationTimeLapseData> tempOperationTimeLapseDataList = customElementDao.getOperationTimeLapseList(operationTimeLapseDataList.get(0).getgOperationPk(), operationTimeLapseDataList.get(0).getgUiElementPk());
+        List<OperationTimeLapseData> tempOperationTimeLapseDataList = customElementDao.getOperationTimeLapseList(operationTimeLapseDataList.get(0).getgOperationPk(), operationTimeLapseDataList.get(0).getgUiElementPk()
+                , operationTimeLapseDataList.get(0).getModulePk());
         if(tempOperationTimeLapseDataList != null) {
             response.setTimeLapseEventData(tempOperationTimeLapseDataList);
         }   
@@ -2547,7 +2548,11 @@ public class CustomDataCaptureService {
             
     public CreateOperationTimeLapseResponseDTO getOperationTimeLapse(GetOperationTimeLapseRequestDTO req) throws SQLException, Exception{
         CreateOperationTimeLapseResponseDTO response = new CreateOperationTimeLapseResponseDTO();
-        List<OperationTimeLapseData> operationTimeLapseDataList = customElementDao.getOperationTimeLapseList(req.getgOperationPk(),req.getgUiElementPk());
+        List<OperationTimeLapseData> operationTimeLapseDataList = customElementDao.getOperationTimeLapseList(req.getgOperationPk(),req.getgUiElementPk(), req.getModulePk());
+        if(operationTimeLapseDataList == null || operationTimeLapseDataList.isEmpty()) {
+            //For old data, there is no value populated in modulePk column, therefore if there is no pk specific data then need to fetch data with null in modulePk
+            operationTimeLapseDataList = customElementDao.getOperationTimeLapseList(req.getgOperationPk(), req.getgUiElementPk(), null);
+        }
         response.setTimeLapseEventData(operationTimeLapseDataList);
         return response;
     }
@@ -3101,5 +3106,23 @@ public class CustomDataCaptureService {
                 break;
         }
         return elementData;
+    }
+
+    public void copyOperationTimeLapseDataFromPreviousRecToUpdatedRec(Map<Long, Long> previousModulePkToUpdatedModulePk, List<Long> previousModulePks) {
+        if(previousModulePks != null && !previousModulePks.isEmpty() && previousModulePkToUpdatedModulePk != null && !previousModulePkToUpdatedModulePk.isEmpty()) {
+            List<OperationTimeLapseData> operationTimeLapseDataList = customElementDao.getTimeLapseOperationDataByModulePkList(previousModulePks);
+            if(operationTimeLapseDataList != null && !operationTimeLapseDataList.isEmpty()) {
+                List<OperationTimeLapseData> updatedTimeLapseDataList = new ArrayList<>();
+                String[] ignoredProperties = {"operationTimeLapseDataPk", "modulePk"};
+
+                for(OperationTimeLapseData operationTimeLapseData : operationTimeLapseDataList) {
+                    OperationTimeLapseData newTimeLapseData = new OperationTimeLapseData();
+                    BeanUtils.copyProperties(operationTimeLapseData, newTimeLapseData, ignoredProperties);
+                    newTimeLapseData.setModulePk(previousModulePkToUpdatedModulePk.get(operationTimeLapseData.getModulePk()));
+                    updatedTimeLapseDataList.add(newTimeLapseData);
+                }
+                customElementDao.saveOrUpdateObjects(updatedTimeLapseDataList);
+            }
+        }
     }
 }

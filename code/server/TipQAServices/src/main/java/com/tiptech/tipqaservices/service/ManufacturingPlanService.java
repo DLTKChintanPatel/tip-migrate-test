@@ -1,4 +1,4 @@
-// LINT_TAG B489100E3A49D3FEE6186B89321913DB202288F85A35728837287AEC90EF8F8F
+// LINT_TAG 75ABAE50181273AD3154F203BEAA84D4771623CB3776CAB0CC8A271073079C58
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -580,6 +580,7 @@ public class ManufacturingPlanService {
         List<SnSpecInstructions> instructionList = new ArrayList<>();
         Map<Long, SnSpecInstructions> newInstructionSnToOldInstructionMap = new HashMap<>();
         Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
+        Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
         Map<String, GOperation> updatedOperationByStep = new HashMap<>();
         List<GRouteOperationSteps> operationStepsToSave = new ArrayList<>();
 
@@ -613,7 +614,8 @@ public class ManufacturingPlanService {
                             dataSegmentsOfPlanZeroInsts,
                             businessUnitList,
                             req.getRouteCode().getRouteCode(),
-                            req.getRouteCode().getRouteNumber()
+                            req.getRouteCode().getRouteNumber(),
+                            prevSpecInstPkToUpdatedSpecInstSn
 //                            ,
 //                            step.getStepOrder(),
 //                            step.getStepOrderSub()
@@ -696,7 +698,24 @@ public class ManufacturingPlanService {
             }
         }
         updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
+
+        if(!prevSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
+            //Copy operation time lapse data to have update specInstPk in their modulePk field
+            prepareOperationTimeLapseDataAndCopyToNewSpecInst(prevSpecInstPkToUpdatedSpecInstSn, instructionList);
+        }
         return response;
+    }
+
+    public void prepareOperationTimeLapseDataAndCopyToNewSpecInst(Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn, List<SnSpecInstructions> instructionList) {
+        List<Long> previousSpecInstPks = new ArrayList<>();
+        for(Map.Entry mapElement : prevSpecInstPkToUpdatedSpecInstSn.entrySet()) {
+            previousSpecInstPks.add((Long) mapElement.getKey());
+            Long instructionPk = instructionList.stream().filter(record -> record.getSpecInstSn() == ((Long) mapElement.getValue()).longValue())
+                    .findFirst().orElse(new SnSpecInstructions())
+                    .getSnSpecInstructionsPk();
+            prevSpecInstPkToUpdatedSpecInstSn.put((Long) mapElement.getKey(), instructionPk);
+        }
+        customDataCaptureService.copyOperationTimeLapseDataFromPreviousRecToUpdatedRec(prevSpecInstPkToUpdatedSpecInstSn, previousSpecInstPks);
     }
 
     public GManufacturingPlan findDuplicatePlanMatchingHeaders(GManufacturingPlan plan) {
@@ -761,6 +780,7 @@ public class ManufacturingPlanService {
         List<GOperation> operationList = new ArrayList<>();
         List<List<GUiCustomRecords> > captureList = new ArrayList<>();
         Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
+        Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
                 req.getRouteCode().getRouteCode(),
                 req.getRouteCode().getRouteRev(),
@@ -809,7 +829,8 @@ public class ManufacturingPlanService {
                         dataSegmentsOfPlanZeroInsts,
                         businessUnitList,
                         routeCode.getRouteCode(),
-                        routeCode.getRouteNumber()
+                        routeCode.getRouteNumber(),
+                        prevSpecInstPkToUpdatedSpecInstSn
                 );
             }
 
@@ -921,6 +942,11 @@ public class ManufacturingPlanService {
             }
         }
         updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, gManufacturingPlan.getBusinessUnit());
+
+        if(!prevSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
+            //Copy operation time lapse data to have update specInstPk in their modulePk field
+            prepareOperationTimeLapseDataAndCopyToNewSpecInst(prevSpecInstPkToUpdatedSpecInstSn, instructionList);
+        }
         logger.error("TEMP : Done adding route to plan");
         return response;
     }
@@ -1024,6 +1050,8 @@ public class ManufacturingPlanService {
         }
 
         Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
+        Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
+        List<Long> previousSpecInstPkList = new ArrayList<>();
 
         //copy new step/substep
         for ( GRouteOperationSteps addstep : addsteps ) {
@@ -1066,6 +1094,7 @@ public class ManufacturingPlanService {
             boolean shouldClonePlanZeroSpecificInst = cloneSpecInstForCurrentOpStep(addstep, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, routeCode.getRouteCode(), routeCode.getRouteNumber(), stepOrder, stepOrderSub);
 
             if (shouldClonePlanZeroSpecificInst && canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
+                //TODO: Time Lapse clone: Parameter passing
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(
                         addstep.getOperationCode(),
                         addstep.getStepOrder(),
@@ -1082,7 +1111,8 @@ public class ManufacturingPlanService {
                         dataSegmentsOfPlanZeroInsts,
                         businessUnitList,
                         routeCode.getRouteCode(),
-                        routeCode.getRouteNumber()
+                        routeCode.getRouteNumber(),
+                        prevSpecInstPkToUpdatedSpecInstSn
 //                        ,
 //                        stepOrder,
 //                        stepOrderSub
@@ -1091,6 +1121,14 @@ public class ManufacturingPlanService {
 
             if (!instructionList.isEmpty()) {
                 operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
+            }
+
+            for(Map.Entry mapElement : prevSpecInstPkToUpdatedSpecInstSn.entrySet()) {
+                previousSpecInstPkList.add((Long) mapElement.getKey());
+                Long instructionPk = instructionList.stream().filter(record -> record.getSpecInstSn() == ((Long) mapElement.getValue()).longValue())
+                        .findFirst().orElse(new SnSpecInstructions())
+                        .getSnSpecInstructionsPk();
+                prevSpecInstPkToUpdatedSpecInstSn.put((Long) mapElement.getKey(), instructionPk);
             }
 
             GOperation newop = new GOperation();
@@ -1162,6 +1200,11 @@ public class ManufacturingPlanService {
         }
 
         updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
+
+        if(!prevSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
+            //Copy operation time lapse data to have update specInstPk in their modulePk field
+            customDataCaptureService.copyOperationTimeLapseDataFromPreviousRecToUpdatedRec(prevSpecInstPkToUpdatedSpecInstSn, previousSpecInstPkList);
+        }
         
         customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
         
@@ -4243,6 +4286,7 @@ public class ManufacturingPlanService {
 
             List<SnSpecInstructions> specificInstructionsList;
             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
+            Map<Long, Long> previousSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
             WoOpStepResultTextDTO woOpStepResult = new WoOpStepResultTextDTO();
             copyProperties(oldStep, woOpStepResult);
 
@@ -4254,9 +4298,8 @@ public class ManufacturingPlanService {
                         break;
                     }
                 }
-
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn);
             } else{
                 long gRouteOperationStepsPk = 0;
                 for(GRouteOperationSteps addstep : addsteps){
@@ -4273,14 +4316,16 @@ public class ManufacturingPlanService {
                         break;
                     }
                 }
-
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn);
             }
 
             if (!isNull(specificInstructionsList) && !specificInstructionsList.isEmpty()) {
                 shopFloorDAO.saveOrUpdateSpecificInstructionList(specificInstructionsList);
                 updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
+                if(!previousSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
+                    prepareOperationTimeLapseDataAndCopyToNewSpecInst(previousSpecInstPkToUpdatedSpecInstSn, specificInstructionsList);
+                }
             }
 
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);

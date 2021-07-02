@@ -1,4 +1,4 @@
-// LINT_TAG BAA31939DE3F37CD97BC8B80804C8804DF01334432997F00DC2DCDF74556FF5E
+// LINT_TAG 2C3EBE3AA3513CA9F1B60C61CE62714192BA129BC01338C8BD008607B84DD621
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class GetOperationTimeLapseRequestDTO extends BaseRequestDTO {
     private long gOperationPk;
     private long gUiElementPk;
+    private Long modulePk;
     
     public GetOperationTimeLapseRequestDTO() {
     
@@ -35,5 +36,13 @@ public class GetOperationTimeLapseRequestDTO extends BaseRequestDTO {
 
     public void setgUiElementPk(long gUiElementPk) {
         this.gUiElementPk = gUiElementPk;
+    }
+
+    public Long getModulePk() {
+        return modulePk;
+    }
+
+    public void setModulePk(Long modulePk) {
+        this.modulePk = modulePk;
     }
 }

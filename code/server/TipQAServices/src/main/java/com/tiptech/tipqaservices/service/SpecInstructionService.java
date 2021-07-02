@@ -1,4 +1,4 @@
-// LINT_TAG 27359EF14D09B1BEAB655250CCF61BAD7066D6E9FD3ACB79E155ABF5170A9CBC
+// LINT_TAG 90574529D7FD29332330CD4E4E447C6899810B98270A1912E53660CEC9F802D9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -144,7 +144,8 @@ public class SpecInstructionService {
                                                      Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
                                                      List<String> businessUnitList,
                                                      String routeCode,
-                                                     Long routeNumber) throws SQLException, IOException {
+                                                     Long routeNumber,
+                                                     Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws SQLException, IOException {
 
 
         String memoTextConcatenated = "";
@@ -167,6 +168,8 @@ public class SpecInstructionService {
                 businessUnitList,
                 snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
 
+        List<Long> instructionPkListThatHasTimeLapseSegment = new ArrayList<>();
+
         for (SnSpecInstructions instruction : instructionsToBeCopied) {
             if (ignoreInstructionWithPlanZeroForCopy(instruction, snSetup) || !allowInstructionWithPlanZeroForCopy(instruction, partNumber, stepOrder, subStepOrder, snSetup)) {
                 continue;
@@ -184,7 +187,6 @@ public class SpecInstructionService {
                     instruction.getBusinessUnit(),
                     "SNS",
                     "specificInstructions"));
-
             for (CustomElementDTO element : allElements.getElements()) {
                 if (dataSegmentAlreadyAdded.contains(element.getElementId())) {
                     String htmlToRemove = getHtmlToRemove(element.getElementId());
@@ -199,6 +201,8 @@ public class SpecInstructionService {
                                 element.getElementId(),
                                 "specificInstructions");
                         spec.setRecordAssetGroupsGrid(assetSpecData);
+                    } else if("timeLapseEvent".equals(element.getElementType()) && !instructionPkListThatHasTimeLapseSegment.contains(instruction.getSnSpecInstructionsPk())) {
+                        instructionPkListThatHasTimeLapseSegment.add(instruction.getSnSpecInstructionsPk());
                     }
                     dataSegments.add(spec);
                     dataSegmentAlreadyAdded.add(element.getElementId());
@@ -242,6 +246,9 @@ public class SpecInstructionService {
             instructionsList.add(concatenatedInstruction);
             if (dataSegments.size() > 0) {
                 dataSegmentsOfPlanZeroInsts.put(concatenatedInstruction.getSpecInstSn(), dataSegments);
+            }
+            for(Long instructionPk : instructionPkListThatHasTimeLapseSegment) {
+                prevSpecInstPkToUpdatedSpecInstSn.put(instructionPk, concatenatedInstruction.getSpecInstSn());
             }
         }
     }

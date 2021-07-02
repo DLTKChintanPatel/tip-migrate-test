@@ -1,4 +1,4 @@
-// LINT_TAG A4D4EF3D811974ED40D77B7242082B54B45D96391CC47C37DFCAE71A859839F6
+// LINT_TAG 9BB7108CB99F497EE59D799BC2919E139E44A766E0A002342D32304824E253AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ public class OperationTimeLapseData extends DomainBase {
     private long operationCodeCollectionPk;
     private long stepOrder;
     private long subStepOrder;
+    private Long modulePk;
     
     public OperationTimeLapseData() {
     
@@ -94,5 +95,13 @@ public class OperationTimeLapseData extends DomainBase {
 
     public long getSubStepOrder() {
         return subStepOrder;
+    }
+
+    public Long getModulePk() {
+        return modulePk;
+    }
+
+    public void setModulePk(Long modulePk) {
+        this.modulePk = modulePk;
     }
 }
