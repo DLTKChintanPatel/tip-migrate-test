@@ -1,4 +1,4 @@
-// LINT_TAG 737B1559E13598887BF1559279F807749B7B302F0465915BD38E8A48BC0F9323
+// LINT_TAG D3C44292FEA111FECCEA904A911A7A2E30286BF284EE68F68B107076835EF235
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -37,4 +37,19 @@ public class CharManagementController {
         }
         return response;
     }
+
+//    @RequestMapping(value = "/dm/uploadDmDocument", method = RequestMethod.POST, consumes = {"multipart/form-data"})
+//    public CharManagementDrawingUploadRequestDTO uploadDmDocument(@RequestParam(name = "file", required = false) MultipartFile file,
+//                                                                  @RequestParam(name = "request", required = false) CharManagementDrawingUploadRequestDTO request) {
+//        CharManagementDrawingUploadRequestDTO response = null;
+//        try {
+////            response = charManagementService.uploadCharManagementDrawing(file, request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new CharManagementDrawingUploadRequestDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
 }
