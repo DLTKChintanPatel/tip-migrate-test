@@ -1,4 +1,4 @@
-// LINT_TAG 5D5AA59E009C30DD85005508545FF1C3B1A1099FA30B429D991601093A282357
+// LINT_TAG 185E5B09EB9A9E94E8273E3E65407017CC8C93625DEAF719C510B52B6CAAA9D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -507,7 +507,7 @@ public class AccessControlService {
                 }
             }
 
-            if(isValid && !isNullorEmpty(acIdsDTO.getEmail()) && !ValidationService.isValidEmailAddress(acIdsDTO.getEmail())) {
+            if(isValid && !isNull(acIdsDTO) && !isNullorEmpty(acIdsDTO.getEmail()) && !ValidationService.isValidEmailAddress(acIdsDTO.getEmail())) {
                 isValid = false;
                 errorMessage = "PLEASE_ENTER_VALID_EMAIL_STRING:loginiddetails";
             }
