@@ -1,4 +1,4 @@
-// LINT_TAG A6E735259F15A0B205E91CE0298688185632850612DC89BD6411F8005904C334
+// LINT_TAG 3C6419B4717704808C9D7D11510D97ED665DDF56F36B05504A8FEE09000B25E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class FindFormCustomerRequestDTO {
     private String appliesToFracas;
     private String businessUnit;
     private Long siteId;
+    private boolean siteIdSpecificSite;
 
     public String getCustomer() {
         return customer;
@@ -101,6 +102,14 @@ public class FindFormCustomerRequestDTO {
 
     public void setSiteId(Long siteId) {
         this.siteId = siteId;
+    }
+
+    public boolean isSiteIdSpecificSite() {
+        return siteIdSpecificSite;
+    }
+
+    public void setSiteIdSpecificSite(boolean siteIdSpecificSite) {
+        this.siteIdSpecificSite = siteIdSpecificSite;
     }
 
     public boolean validate() throws Exception {
