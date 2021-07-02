@@ -1,4 +1,4 @@
-// LINT_TAG 96B0886E9BF2D4C96BD49DD0C7F81A321001112D459EDB31F3E4527EA6F8D4C4
+// LINT_TAG 9BA0C3B29DAD3AEB792463B266757792F967073EFD09227ACB63F75C57D66F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2463,7 +2463,7 @@ public class AuditDAO extends BaseDAO{
         }
 
         if(!StringHelper.isNullorEmpty(req.getProject())){
-            if(req.getPartNumber().contains("_") || req.getProject().contains("%"))
+            if(req.getProject().contains("_") || req.getProject().contains("%"))
             {
                 sql.append("and am.PROJECT LIKE :project\n");
             }
@@ -2900,6 +2900,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+           if(req.getProject().contains("_") || req.getProject().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+           }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
            if(req.getFactoryCode().contains("_") || req.getFactoryCode().contains("%"))
@@ -3033,6 +3043,16 @@ public class AuditDAO extends BaseDAO{
            }
            else{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
+           }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+           if(req.getProject().contains("_") || req.getProject().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
            }
         }
         
@@ -3213,6 +3233,16 @@ public class AuditDAO extends BaseDAO{
            else{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("_") || req.getProject().contains("%"))
+            {
+                sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+            }
+            else{
+                sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+            }
         }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
