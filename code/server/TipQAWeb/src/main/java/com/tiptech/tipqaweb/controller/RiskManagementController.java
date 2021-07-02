@@ -3,6 +3,12 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
@@ -10,7 +16,14 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiskManagementModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeRelProcessReportListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeRelProcessReportListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
@@ -176,6 +189,46 @@ public class RiskManagementController {
         return response;
     }
 
+    @RequestMapping(value = "/rsk/getRskTrackingReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getRskTrackingReport(@RequestBody RskTrackingReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = riskManagementService.getRskTrackingReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "rsk/getRskListForEscRsk", method = RequestMethod.PUT)
+    public RskListForEscResponseDTO getRskListForEscRsk(@RequestBody RskListEscalationRequestDTO req) {
+        RskListForEscResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.getRskListForEscRsk(req);
+            }
+        } catch (Exception e) {
+            response = new RskListForEscResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "rsk/getRskTypesToCreate", method = RequestMethod.PUT)
     public RskTypeResponseDTO getRskTypesToCreate(@RequestBody BaseRequestDTO request) {
         RskTypeResponseDTO response = null;
@@ -236,6 +289,37 @@ public class RiskManagementController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskTypeToCaTypeRelList", method = RequestMethod.PUT)
+    public RskTypeToCaTypeRelListResponseDTO getRskTypeToCaTypeRelList(@RequestBody BaseRequestDTO req) {
+        RskTypeToCaTypeRelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.getRskTypeToCaTypeRelList(req);
+            }
+        } catch (Exception e) {
+            response = new RskTypeToCaTypeRelListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "rsk/getRskTypeRelProcessReportList", method = RequestMethod.PUT)
+    public RskTypeRelProcessReportListResponseDTO getRskTypeRelProcessReportList(@RequestBody RskTypeRelProcessReportListRequestDTO request){
+        RskTypeRelProcessReportListResponseDTO response = null;
+        try {
+            response = rskTypeService.getRskTypeRelProcessReportList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeRelProcessReportListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

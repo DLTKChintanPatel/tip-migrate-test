@@ -8,7 +8,7 @@
        desc: TIPQA WEB: CSV File doesn't download, and should print as it is configured in the grid - Adding report grid config to sn setup
        Tables: SN_SETUP_EXT
 */
-set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -29,7 +29,12 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-	  Execute Immediate 'ALTER TABLE SN_SETUP_EXT ADD TRACE_REPORT_CONFIG CLOB;';
+    BEGIN
+			Execute Immediate 'ALTER TABLE SN_SETUP_EXT ADD TRACE_REPORT_CONFIG CLOB';
+		  EXCEPTION
+		    WHEN column_exists THEN
+			  NULL;
+		  END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

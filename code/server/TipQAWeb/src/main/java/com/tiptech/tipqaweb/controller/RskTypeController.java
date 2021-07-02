@@ -7,9 +7,18 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskReportTypeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeRelCaTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeRelCaTypeResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
@@ -75,6 +84,36 @@ public class RskTypeController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskTypeReportTypeRelList", method = RequestMethod.PUT)
+    public RskProcessReportTypeRelListResponseDTO getRskTypeReportTypeRelList(@RequestBody RskProcessReportTypeRelListRequestDTO request){
+        RskProcessReportTypeRelListResponseDTO response = null;
+        try {
+            response = rskTypeService.getRskTypeReportTypeRelList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskProcessReportTypeRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/updateSaveRskTypeRelCaTypeRecord", method = RequestMethod.PUT)
+    public @ResponseBody
+    RskTypeRelCaTypeResponseDTO updateSaveRskTypeRelCaTypeRecord(@RequestBody RskTypeRelCaTypeRequestDTO request){
+        RskTypeRelCaTypeResponseDTO response = null;
+        try {
+            response = rskTypeService.updateSaveRskTypeRelCaTypeRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeRelCaTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
         return response;
     }
 
