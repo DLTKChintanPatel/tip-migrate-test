@@ -1,4 +1,4 @@
-// LINT_TAG 251F98EE842440E7CE91EFCF7A359FCDDCCE613C99CB426FA0B73F1BBD88EC9B
+// LINT_TAG D9F2B68B1E97BC39AA889AC923157FADBDBA98BA12248AE401352E69B0E4B195
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -836,6 +836,15 @@ class DashboardController extends ComponentController {
             html.style.width = self.replaceSpanTags(html.innerHTML).length * 12 + "px";
             // html.style.width = html.value * 9 + "px"
         };
+        html.onclick = function(evt) {
+            alert("Charecteristics: " + self.parseCharecteristics(text)
+                + "\nMulti: " + self.parseMulti(text)
+                + "\nTolerance: " + self.parseTolerance(text)
+                + "\nDatum: " + self.parseDatum(text)
+                + "\nTarget: " + self.parseTarget(text)
+                + "\nNotes: " + self.parseNotes(text));
+            // html.style.width = html.value * 9 + "px"
+        };
         let charBody = document.getElementById('charBody');
         charBody.appendChild(html);
 
@@ -869,6 +878,7 @@ class DashboardController extends ComponentController {
         return text;
     }
 
+    //Finds and returns the first gdt symbol found in the string.
     parseCharecteristics(text) {
         let subst = [ "À", "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
         for (let i = 0; i < text.length; i++) {
@@ -878,11 +888,55 @@ class DashboardController extends ComponentController {
         }
     }
 
+    //Finds and returns integer found before or after x/X.
+    //Example: "x2 123.113" will return 2
+    //Example: "ABC 12X 12.12" will return 12
     parseMulti(text) {
-        let matches = text.match(/^((^(x|X)\d+)|(\d+^(x|X)))/g);
-        if (matches.length > 0) {
+        let matches = text.match(/((\d+X)|(X\d+))/ig);
+        if (matches && matches.length > 0) {
             return matches[0].match(/\d+/g)[0];
         }
+        return "";
+    }
+
+    //Finds and returns integer or float found after +-
+    //Example: "x2 +-123.113" will return 123.113
+    //Example: "ABC 12X 10+-.12" will return .12
+    parseTolerance(text) {
+        let matches = text.match(/¶\.?\d+/g);
+        if (matches && matches.length > 0) {
+            return matches[0].match(/\.?\d+/g)[0];
+        }
+        return "";
+    }
+
+    //Finds Charecters given in last frames of feature control frame
+    //Example: "12|10.121|A|B|C" will return [A, B, C]
+    //Example: "12|10.12 D|A|C" will return [A, C]
+    parseDatum(text) {
+        let subStrList = text.split("|");
+        let datums = [];
+        if (subStrList && subStrList.length > 0) {
+            subStrList.forEach(subStr => {
+                if (subStr.length === 1 && subStr.match(/[a-z]/ig)) {
+                    datums.push(subStr);
+                }
+            });
+        }
+        return datums;
+    }
+
+    //Finds the first number in the string that is not tolerance or multi
+    //Example: "x2 123.113" will return 123.113
+    //Example: "ABC 12X 10+-.12" will return 10
+    parseTarget(text) {
+        let matches = text.match(/(?!(x|¶))(\d*\.?\d+|\d+)(?!x)/ig);
+        return matches && matches.length > 0 ? matches[0] : "";
+    }
+
+    parseNotes(text) {
+        let matches = text.match(/([a-z][a-z]([a-z]|\s)*)/ig);
+        return matches && matches.length > 0 ? matches[0] : "";
     }
 }
 export default DashboardController;
