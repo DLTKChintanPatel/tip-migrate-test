@@ -1,4 +1,4 @@
-// LINT_TAG 3F2582AF01283AFDF953F932A4FC789113CE0DF47D712E74571CB23C4459A53D
+// LINT_TAG CF61E850E58916004695075F0F899DBD8970A3899EB629F14E4879DF862C17FE
 'use strict';
 import $log from 'hlog';
 
@@ -18,7 +18,7 @@ class TmPersonalToSkillRelationDomain {
         // this.isAqlListDataLoaded = false
         // this.showIpTypeHistory = false;
         this.queryObject = {};
-        this.mapSource = [];  
+        this.mapSource = [];
         this.tmPersonnelToSkillRelGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
@@ -26,33 +26,34 @@ class TmPersonalToSkillRelationDomain {
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.tmPwadmin = null;
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
-        this.mapSource = [];  
-        this.tmPersonnelToSkillRelGridData = []
+        this.mapSource = [];
+        this.tmPersonnelToSkillRelGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentTmPersonalToSkillRelationRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
+        this.currentTmPersonalToSkillRelationRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow(selectedListRow) {
         this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow
+        this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {
