@@ -1,9 +1,10 @@
-// LINT_TAG C91EEBBCB141565FD59D65ED55849017339F4373F7B9AB506C5C35FBB58DC358
+// LINT_TAG D9E08562033C4BFDA794E58BFEFCFFB6D8DC6B7C6A162B516B197C8DE1ED108D
 
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { getGridInstance } from '../../grid/grid.controller';
 
 // import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
@@ -22,6 +23,7 @@ class ItemMasterController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.itemMasterService = itemMasterService;
+        this.domain.allAttachmentBarSettings = [];
         this.vari = this.dataService.returnLanguage();
 
         if ( !this.vari ) {
@@ -137,14 +139,16 @@ class ItemMasterController extends ComponentController {
     }
 
     cancelEdit () {
-        this.domain.modifiedItemMasterRecord = null;
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.recordCreationInProcess = false;
-        this.domain.headerDisable = false;
-        this.domain.isTraceByRecordChanged = false;
-        this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.modifiedItemMasterRecord = null;
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.recordCreationInProcess = false;
+            this.domain.headerDisable = false;
+            this.domain.isTraceByRecordChanged = false;
+            this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     activateRecord(confirmed) {
@@ -238,88 +242,91 @@ class ItemMasterController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
-            this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
-            this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
-            this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
-            let gItemMaster = angular.copy(this.domain.modifiedItemMasterRecord);
-            gItemMaster.dateModified = this.dateToFrmtDate(gItemMaster.dateModified);
-            let params = {
-                "gItemMaster": gItemMaster,
-                "isCreating":  ( gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0 ) ? false : true,
-                "isUpdating":  gItemMaster.gitemMasterPk > 0 ? true : false,
-                "isActivate":  false,
-            };
-            this.dataService.createOrUpdateItemMaster( params ).then( data =>{
-                $log.info( "createOrUpdateItemMaster result: ", data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "ITEM_MASTER_RECORD_NOT_FOUND" ) {
-                        this.warningMessage = this.vari[0][data.data.message];
-                        angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
-                    } else if ( data.data.message == "BUSINESS_UNIT_BLANK" ) {
-                        this.warningMessage = this.vari[0][data.data.message];
-                        angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
-                    } else if ( data.data.message.includes("SN_MATCH_PATTERN") ) {
-                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
-                        });
-                    }  else if ( data.data.message.includes("ENTER_START_SN") ) {
-                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
-                        });
-                    } else if ( data.data.message.includes("ENTER_SN_FORMAT") ) {
-                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
-                        });
-                    } else if (data.data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
-                        let key = data.data.message.substr(0, 45);
-                        let variable = data.data.message.substr(-1);
-                        let message = this.vari[0][key];
-                        if (variable == 'A') {
-                            message = message.replace('%1%', 'Active');
-                        } else if (variable == 'I') {
-                            message = message.replace("%1%", "Inactive");
-                        }
-                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.warningMessage = data.data.message;
-                        angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
-                        // this.saveFunc = this.saveDataToDb;
-                        // this.handleValidationErrors( data.data.message );
-                    }
-                } else {
-                    // this.domain.modifiedItemMasterRecord = null;
-                    data.data.gItemMaster.dateModified = data.data.gItemMaster.dateModified ? this.frmtDateToDate(data.data.gItemMaster.dateModified) : null;
-                    if ( params.isUpdating ) {
-                        let index = this.domain.itemMasterGridData.findIndex(record => record.gitemMasterPk == this.domain.selectedListRow.gitemMasterPk);
-                        if (index != -1) {
-                            this.domain.itemMasterGridData.splice(index, 1, data.data.gItemMaster);
-                        }
-                        this.domain.itemMasterList[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
-                        if (this.traceByRecordChanged() && this.domain.snSetupObj && this.domain.snSetupObj.updateBomFromItemMaster == "T") {
-                            this.domain.isTraceByRecordChanged = false;
-                            this.showUpdTcBomModal();
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
+                this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
+                this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
+                let gItemMaster = angular.copy(this.domain.modifiedItemMasterRecord);
+                gItemMaster.dateModified = this.dateToFrmtDate(gItemMaster.dateModified);
+                let params = {
+                    "gItemMaster": gItemMaster,
+                    "isCreating":  ( gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0 ) ? false : true,
+                    "isUpdating":  gItemMaster.gitemMasterPk > 0 ? true : false,
+                    "isActivate":  false,
+                };
+                this.dataService.createOrUpdateItemMaster( params ).then( data =>{
+                    $log.info( "createOrUpdateItemMaster result: ", data );
+                    if ( data.data.message ) {
+                        if ( data.data.message == "ITEM_MASTER_RECORD_NOT_FOUND" ) {
+                            this.warningMessage = this.vari[0][data.data.message];
+                            angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+                        } else if ( data.data.message == "BUSINESS_UNIT_BLANK" ) {
+                            this.warningMessage = this.vari[0][data.data.message];
+                            angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+                        } else if ( data.data.message.includes("SN_MATCH_PATTERN") ) {
+                            this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                            });
+                        }  else if ( data.data.message.includes("ENTER_START_SN") ) {
+                            this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                            });
+                        } else if ( data.data.message.includes("ENTER_SN_FORMAT") ) {
+                            this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                            });
+                        } else if (data.data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
+                            let key = data.data.message.substr(0, 45);
+                            let variable = data.data.message.substr(-1);
+                            let message = this.vari[0][key];
+                            if (variable == 'A') {
+                                message = message.replace('%1%', 'Active');
+                            } else if (variable == 'I') {
+                                message = message.replace("%1%", "Inactive");
+                            }
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.domain.isTraceByRecordChanged = false;
+                            this.warningMessage = data.data.message;
+                            angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+                            // this.saveFunc = this.saveDataToDb;
+                            // this.handleValidationErrors( data.data.message );
                         }
                     } else {
-                        this.domain.itemMasterGridData.push(data.data.gItemMaster);
-                        this.domain.itemMasterList.push(data.data.gItemMaster);
-                        this.domain.currentItemMasterRecordIndex = this.domain.itemMasterList.length - 1;
-                        // this.domain.criteriaGridData.push( data.data.critRecord );
-                        // this.domain.headerDisable = false
+                        // this.domain.modifiedItemMasterRecord = null;
+                        data.data.gItemMaster.dateModified = data.data.gItemMaster.dateModified ? this.frmtDateToDate(data.data.gItemMaster.dateModified) : null;
+                        if ( params.isUpdating ) {
+                            let index = this.domain.itemMasterGridData.findIndex(record => record.gitemMasterPk == this.domain.selectedListRow.gitemMasterPk);
+                            if (index != -1) {
+                                this.domain.itemMasterGridData.splice(index, 1, data.data.gItemMaster);
+                            }
+                            this.domain.itemMasterList[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
+                            if (this.traceByRecordChanged() && this.domain.snSetupObj && this.domain.snSetupObj.updateBomFromItemMaster == "T") {
+                                this.domain.isTraceByRecordChanged = false;
+                                this.showUpdTcBomModal();
+                            } else {
+                                this.domain.isTraceByRecordChanged = false;
+                            }
+                        } else {
+                            this.domain.itemMasterGridData.push(data.data.gItemMaster);
+                            this.domain.itemMasterList.push(data.data.gItemMaster);
+                            this.domain.currentItemMasterRecordIndex = this.domain.itemMasterList.length - 1;
+                            // this.domain.criteriaGridData.push( data.data.critRecord );
+                            // this.domain.headerDisable = false
+                        }
+                        // if ( params.isUpdating ) {
+                        //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                        // } else {
+                        //     this.domain.criteriaGridData.push( data.data.critRecord );
+                        //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
+                        //     this.domain.criteriaGridData.push(data.data.critRecord);
+                        // }
+                        // data.data.gItemMaster.gItemMasterExt = data.data.gItemMasterExt;
+                        this.itemMasterScope.$broadcast( 'SAVE_CUSTOM_ELEMENT_DATA', data.data.gItemMaster );
+                        this.setRecord( data.data.gItemMaster, this.Scope );
                     }
-                    // if ( params.isUpdating ) {
-                    //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
-                    // } else {
-                    //     this.domain.criteriaGridData.push( data.data.critRecord );
-                    //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
-                    //     this.domain.criteriaGridData.push(data.data.critRecord);
-                    // }
-                    // data.data.gItemMaster.gItemMasterExt = data.data.gItemMasterExt;
-                    this.setRecord( data.data.gItemMaster, this.Scope );
-                }
-                this.itemMasterScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-            } );
+                    this.itemMasterScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
+                });
+            });
         }
     }
 

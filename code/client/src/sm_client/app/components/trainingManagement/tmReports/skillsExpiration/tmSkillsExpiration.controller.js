@@ -1,10 +1,11 @@
-// LINT_TAG EEF89AB44DDF9453D21EF61A589EC36CF24211899B4697AF05C9CA34035C2CC5
+// LINT_TAG D0EADF9A47B5A39EC9A07F580EFB430F355AD09125D913FBF3E8BFF36CBEF1C1
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
 import { openLoginIdFindForm } from "../../../common/loginIdFindForm/loginIdFindForm.controller";
 import { openPersonnelIdFindForm } from "../../../common/personnelIdFindForm/personnelIdFindForm.controller";
 import { openSkillLevelFindForm } from "../../../common/skillLevelFindForm/skillLevelFindForm.controller";
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class TmSkillsExpirationController extends TmReportsController {
     constructor(skillsExpirationService,  dataService, $state,  tmreportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -89,15 +90,7 @@ class TmSkillsExpirationController extends TmReportsController {
             ...this.record,
             'businessUnit': this.userData.businessUnit
         };
-        this.dataService.getSkillsExpirationReport(params)
-            .then(result => {
-                if (result.data.byteLength === 0) {
-                    this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
-                    angular.element('#warningSkillsExpirationReport').modal('show');
-                } else {
-                    this.downloadReport(result);
-                }
-            });
+        downloadFileFromServer('PUT', 'tm/skillsExpiration', params);
     }
 }
 

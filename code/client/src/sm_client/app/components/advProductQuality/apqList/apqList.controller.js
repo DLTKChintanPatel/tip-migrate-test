@@ -1,4 +1,4 @@
-// LINT_TAG 7E450BAE89A1880E745B3243FB8AB2FE85E79C4F939F3EDCD5E32EE14710B1E7
+// LINT_TAG D683C46FF5A209AD822FCEE0E7831188F12ACA874D3E466E6D456F753B2AB534
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -119,11 +119,9 @@ class ApqListController extends AdvProductQualityController {
         };
 
         gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 8
+            "pageSize": 6
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -168,6 +166,8 @@ class ApqListController extends AdvProductQualityController {
                         }
                     }
                 }
+            } else {
+                self.setCurrentRecord({});
             }
         };
 
@@ -279,8 +279,8 @@ class ApqListController extends AdvProductQualityController {
     changeSelectedRow (preserve) {
         let dataGrid = getGridInstance( this.apqListGridContainer );
         if (dataGrid) {
-            if (dataGrid.pageSize() != 8) {
-                dataGrid.pageSize(8);
+            if (dataGrid.pageSize() != 6) {
+                dataGrid.pageSize(6);
             }
             if (this.domain.allSelectedApqListRows && this.domain.allSelectedApqListRows.length > 1) {
                 dataGrid.selectRows( this.domain.allSelectedApqListRows, preserve );
