@@ -1,4 +1,4 @@
-// LINT_TAG 89693EC9C7E707502844EAD5AD985BEC39D559C23E33E0CF71A1772A524521C3
+// LINT_TAG 81D7B41DC97374B5B4759B176D7C36B33BF2EF1226D6234D66A2BA8D52F65102
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -424,7 +424,10 @@ class ApqSubscriptionController extends ComponentController {
         this.currentApqSubIndex = this.currentGridResults.findIndex(row => row.apqSubscriptionRelationPk === 0);
         setTimeout(() => {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.currentGridResults.length - 1), false);
-        }, 0);
+            if (selfScope.parentInfo.allowSubscribeAllLogin != 'T') {
+                this.getLoginIdAdditionalValues(apqSubscription.loginid);
+    }
+        }, 200);
     }
 
     saveApqSubscription() {
