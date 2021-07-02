@@ -1,4 +1,4 @@
-// LINT_TAG 1EF86F2BA972C64D61A9883E9052AFAE20BF25463E95624CE3B5E1591003062C
+// LINT_TAG EE3FBD6C48C674967EA5ACA18E86C0331D02B1620C25FBBF40CFABA18556C750
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -98,6 +98,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "stepOrder":                 attributes[i].stepOrder,
                 "subStepOrder":              attributes[i].subStepOrder,
                 "opCodeRevision":            this.customRecordRev,
+                "modulePk":                  this.operationRecord.goperationPk,
             };
             operationTimeLapseDataList.push(operationTimeLapseObj);
         }
@@ -1197,7 +1198,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     getOperationTimeLapseData(gOperationPk, gUiElementPk) {
         let params = {
             "gOperationPk": gOperationPk,
-            "gUiElementPk": gUiElementPk
+            "gUiElementPk": gUiElementPk,
+            "modulePk":     gOperationPk
         };
 
         return this.dataService.getOperationTimeLapseData(params).then(data => {
