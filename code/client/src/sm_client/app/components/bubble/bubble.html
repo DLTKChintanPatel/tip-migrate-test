@@ -49,6 +49,22 @@
             </div>
         </div>
 
+        <div class="modal" id="rdModal" tabindex="-1" role="dialog" data-backdrop="static">
+            <div class="modal-dialog" role="document" style="margin-top: 100px;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-center">Recognized Text</h5>
+                    </div>
+                    <div class="modal-body" id="charBody">
+                        <canvas id="charDim" style="height: 200px;width: 400px;"></canvas>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.modalOkClicked()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">OK</div></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
         
     </div>
