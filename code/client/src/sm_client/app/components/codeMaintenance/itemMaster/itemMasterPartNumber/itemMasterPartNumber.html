@@ -1,5 +1,13 @@
     <div id="tab_identification" class="white-bk" style="padding:20px">
     <div id="ItemMasterPartNumberParentId" class="white-bk">
+        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+            <div class="div-display-inline">
+                <div class="pull-right">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromUIConfig"
+                            ng-disabled="!vm.userData.isWebAdmin || (vm.itemmasteruiconfigdomain && vm.itemmasteruiconfigdomain.viewOnly)" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                </div>
+            </div>
+        </div>
         <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
 
       <div class="row">
@@ -90,3 +98,6 @@
 <tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partCriticalityFindForm" style="z-index: 1070;"></tippartcriticalityfindform>
 
 <tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
+
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>

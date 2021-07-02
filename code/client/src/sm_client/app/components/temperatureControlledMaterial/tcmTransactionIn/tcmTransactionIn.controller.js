@@ -1,4 +1,4 @@
-// LINT_TAG 66178A1DC80E0557DA8897FD98519B018B1BEC5E5B85CCAC3C7BF173C52F4842
+// LINT_TAG E5F3AF07C1DD60ACCF43FD9DC6C34A40CC453EAB60B953F673FD5732BF8A9A1C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -12,6 +12,8 @@ import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderF
 import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 import { openAssetNumberFindForm } from './../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openMaterialExpirationWarningMessages } from './../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class TcmTransactionInController extends ComponentController {
     constructor(tcmTransactionInService, tcmTransactionInDomain, $timeout, messageDialogBoxService,
@@ -93,7 +95,8 @@ class TcmTransactionInController extends ComponentController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars(this.resultsAttachSettings);
@@ -678,26 +681,13 @@ class TcmTransactionInController extends ComponentController {
     }
 
     printSheet(transactionPkList) {
-        var params = {
+        let params = {
             "businessUnit":      this.userData.businessUnit,
             "transactionIdList": transactionPkList,
             "transactionId":     null,
             "rStatus":           null,
         };
-        return new Promise((resolve, reject) => {
-            this.dataService.printMaterialLabel(params)
-                .then(result => {
-                    var contentDispositionHeader = result.headers('Content-Disposition');
-                    var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                    var file = new Blob([ result.data ], { "type": 'application/pdf' });
-                    let dllink = document.createElement('a');
-                    dllink.href = window.URL.createObjectURL(file);
-                    dllink.setAttribute("download", fileName);
-                    document.body.appendChild(dllink);
-                    dllink.click();
-                    document.body.removeChild(dllink);
-                });
-        });
+        return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
     }
 
     openAssetNumberFindForm() {
@@ -793,36 +783,42 @@ class TcmTransactionInController extends ComponentController {
     }
 
     performOverride() {
-        if (this.overrideComments && this.materialExpirSupOverrideFlag == true) {
-            let params = {
-                "modLinkFrom":           "TCM_INVENTORY",
-                "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
-                "whoApproved":           this.supervisorLoginId,
-                "overriddenFor":         this.userData.loginId,
-                "businessUnit":          this.userData.businessUnit,
-                "comments":              this.overrideComments,
-                "inventoryItemNumber":   this.tempInventoryGridData[0].inventoryItemNumber
-            };
-            let flag = true;
-            for (let item of this.materialExpirSupOverrides) {
-                if (item.inventoryItemNumber === params.inventoryItemNumber) {
-                    item = params;
-                    flag = false;
+        saveAttachmentBars([ this.resultsAttachSettings ]).then(() => {
+            if (this.overrideComments && this.materialExpirSupOverrideFlag == true) {
+                let params = {
+                    "modLinkFrom":           "TCM_INVENTORY",
+                    "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
+                    "whoApproved":           this.supervisorLoginId,
+                    "overriddenFor":         this.userData.loginId,
+                    "businessUnit":          this.userData.businessUnit,
+                    "comments":              this.overrideComments,
+                    "inventoryItemNumber":   this.tempInventoryGridData[0].inventoryItemNumber
+                };
+                let flag = true;
+                for (let item of this.materialExpirSupOverrides) {
+                    if (item.inventoryItemNumber === params.inventoryItemNumber) {
+                        item = params;
+                        flag = false;
+                    }
                 }
+                if (flag) {
+                    this.materialExpirSupOverrides.push(params);
+                }
+                this.appendGridData(this.tempInventoryGridData);
+                this.tempInventoryGridData = [];
+                this.drawRedBorder = false;
+                this.materialExpirSupOverrideFlag = false;
+                angular.element("#supervisorOverride").modal("hide");
+            } else {
+                this.drawRedBorder = true;
+                let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
+                this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
-            if (flag) {
-                this.materialExpirSupOverrides.push(params);
-            }
-            this.appendGridData(this.tempInventoryGridData);
-            this.tempInventoryGridData = [];
-            this.drawRedBorder = false;
-            this.materialExpirSupOverrideFlag = false;
-            angular.element("#supervisorOverride").modal("hide");
-        } else {
-            this.drawRedBorder = true;
-            let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
-            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
+        });
+    }
+
+    cancelOverride () {
+        cancelAttachmentBars([ this.resultsAttachSettings ]);
     }
 
     loadPn() {

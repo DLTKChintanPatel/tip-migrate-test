@@ -1,4 +1,4 @@
-// LINT_TAG 325906F1D5D4468371321FDBDE985E249264DA75139FD358C34FB27F4DCFE758
+// LINT_TAG 94DE41FA9406C70898CE62DE4BF9E9218794615D40DC0A4D67DE1E45245A8609
 'use strict';
 import $log from 'hlog';
 
@@ -30,6 +30,7 @@ class TmSkillLevelDomain {
         this.preqSkillsReqList = [];
         this.courseTempList = [];
         this.gridSettings = {};
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {

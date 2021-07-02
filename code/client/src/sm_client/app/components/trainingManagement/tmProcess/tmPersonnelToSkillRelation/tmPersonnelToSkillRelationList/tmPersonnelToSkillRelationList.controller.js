@@ -1,4 +1,4 @@
-// LINT_TAG FF94DFFF170A2B90BACA41C2CA4187B27D253582382FE1FC14AC38B8F48E7E87
+// LINT_TAG D37F8395C3D78BDB0557DCDC420352FC590C6002F70AD252EB75795DF48F4E7E
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
 class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelController {
-    constructor(tmPersonnelToSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('tmPersonnelToSkillRelationList', dataService, tmpersonneltoskillrelationdomain, tmPersonnelToSkillRelationListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(tmPersonnelToSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('tmPersonnelToSkillRelationList', dataService, tmpersonneltoskillrelationdomain, tmPersonnelToSkillRelationListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.scope = $scope;
         this.location = $location;

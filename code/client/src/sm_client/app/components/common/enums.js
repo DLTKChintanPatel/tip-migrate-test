@@ -1748,9 +1748,18 @@ class Enums {
         this.PROJECT_TO_PROGRAM_LIST_GRID_CONTAINER = "mdProjectToProgramRelationGridContainer";
         this.PROJECT_TO_PROGRAM_LIST_GRID_GENERIC_NAME = "mdProjectToProgramRelationGridGenericName";
 
-        //IP/RI Charecteristic Management
+        // RSK Type Relation CA Type Grid
+        this.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER = "rskTypeRelCaTypeGridContainer";
+        this.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "apqTypeRelCaTypeGridGenericName";
+
+        // RSK Type Relation Process Report Grid
+        this.RSK_TYPE_REL_PROCESS_REPORT_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";
+        this.RSK_TYPE_REL_PROCESS_REPORT_GENERIC_NAME = "rskTypeRelProcessReportGenericName";
+
+	//IP/RI Charecteristic Management
         this.CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer";
         this.CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName";
+
     }
 }
 
