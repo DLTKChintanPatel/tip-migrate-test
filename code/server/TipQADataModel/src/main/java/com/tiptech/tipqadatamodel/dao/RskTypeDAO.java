@@ -1,8 +1,11 @@
 // LINT_TAG 63B55D1A1124F4997778A57C7A2DE1FC7BCE545C6CCB765BDDEB35BADA7C4AF0
 package com.tiptech.tipqadatamodel.dao;
+import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.RskType;
+import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeProcessCdRel;
@@ -58,6 +61,26 @@ public class RskTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(RskType.class, conditions);
+    }
+
+    public List<RskTypeRptTypeRel> getRskTypeProcessReportRelList(String rskType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(RskTypeRptTypeRel.class, conditions);
+    }
+
+    public List<RskTypeCaTypeRel> getRskTypeCaTypeRelList(List<String> businessUnitList, String caType, String rskType){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(RskTypeCaTypeRel.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("rskType", caType));
+        ca.add(Restrictions.eq("caType", rskType));
+        List<RskTypeCaTypeRel> rskTypeCaTypeRel =  ca.list();
+        if(rskTypeCaTypeRel == null){
+            rskTypeCaTypeRel = new ArrayList<>();
+        }
+        return rskTypeCaTypeRel;
     }
 
     public RskType getRskType(String type, List<String> businessUnitList) {
