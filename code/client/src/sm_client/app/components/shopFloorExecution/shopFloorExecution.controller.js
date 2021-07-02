@@ -1,4 +1,4 @@
-// LINT_TAG F9EE67249950026DA0E6B12D706F4038B7FE561885C2855E4842F3545F7AC320
+// LINT_TAG A6C6E615E7F0AC3F8178B3FB4B0576AA91823C3F2A5E2981345D9295772C43AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5528,15 +5528,19 @@ class ShopFloorExecutionController extends ComponentController {
         let currentOp = this.domain.currentOperationInfo;
         let params = {
             "workOrder":       this.domain.selectedWorkOrderData.workOrder,
+            "partNumber":      this.domain.selectedWorkOrderData.partNumber,
             "businessUnit":    this.userData.businessUnit,
             "operationCode":   currentOp.woOperationStepRecord.operationCode,
             "stepOrder":       currentOp.woOperationStepRecord.stepOrder,
             "stepOrderSub":    currentOp.woOperationStepRecord.stepOrderSub,
+            "operationStatus": currentOp.woOperationStepRecord.operationStatus,
+            "routeRev":        currentOp.woOperationStepRecord.routeRev,
             "serialNums":      this.witnessSerialNumbers ? this.witnessSerialNumbers : null,
             "quantity":        this.witnessQuantity,
             "witnessId":       this.witnessLoginId,
             "witnessComments": this.witnessComments,
-            "attachmentGroup": this.witnessCommentAttachSettings.attachmentGrp
+            "attachmentGroup": this.witnessCommentAttachSettings.attachmentGrp,
+            "whoModifiedStep": this.userData.loginId
         };
         this.dataService.saveSFEWitnessData(params).then(data => {
             if (data.data.message) {
@@ -5547,6 +5551,10 @@ class ShopFloorExecutionController extends ComponentController {
             this.witnessLoginId = "";
             this.witnessPassword = "";
             this.witnessSerialSet = false;
+
+            if (data.data.operationStatusChanged && data.data.changedOperationStatus) {
+                this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.changedOperationStatus;
+            }
         });
         angular.element('#witnessModal').modal("hide");
         this.setFocusToBarcodeInput("barCodeInput");
