@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: tab
-       date:06/xx/2021
+    mods by: Enosis
+       date:07/01/2021
    versions: 10.0.0.16
       issue: TWJ-2332
        desc: New Table IM_CUSTOM_DATA

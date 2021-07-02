@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.RskPwadmin;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.RskApprovalCommentsAttachRequestDTO;
@@ -56,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.RskTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 //import com.tiptech.tipqadatamodel.dto.RskTypeListResponseDTo;
+import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDataRequestDTO;
@@ -286,7 +288,12 @@ public class RiskManagementService extends BaseDAO {
         return responseDTO;
     }
 
-
+    public RskTypeToCaTypeRelListResponseDTO getRskTypeToCaTypeRelList(BaseRequestDTO req){
+        RskTypeToCaTypeRelListResponseDTO response = new RskTypeToCaTypeRelListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setRskTypeToRskCaTypeList(riskManagementDAO.getRskTypeToCaTypeRelList(businessUnits));
+        return response;
+    }
 
 
     public RskTaskPlanListResponseDTO getRskTaskPlanList(RskTaskPlanListRequestDTO request) {

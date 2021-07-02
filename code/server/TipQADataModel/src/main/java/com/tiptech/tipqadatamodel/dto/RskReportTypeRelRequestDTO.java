@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 
 /**
@@ -15,7 +16,7 @@ import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 public class RskReportTypeRelRequestDTO {
     private String businessUnit;
     private String type;
-    private RskTypeRptTypeRel rskTypeReportTypeRelRecord;
+    private RskTypeCaTypeRel rskTypeCaTypeRelRecord;
     private boolean isNew;
     private String rskRptType;
 
@@ -35,12 +36,12 @@ public class RskReportTypeRelRequestDTO {
         this.type = type;
     }
 
-    public RskTypeRptTypeRel getRskTypeReportTypeRelRecord() {
-        return rskTypeReportTypeRelRecord;
+    public RskTypeCaTypeRel getRskTypeCaTypeRelRecord() {
+        return rskTypeCaTypeRelRecord;
     }
 
-    public void setRskTypeReportTypeRelRecord(RskTypeRptTypeRel rskTypeReportTypeRelRecord) {
-        this.rskTypeReportTypeRelRecord = rskTypeReportTypeRelRecord;
+    public void setRskTypeCaTypeRelRecord(RskTypeCaTypeRel rskTypeCaTypeRelRecord) {
+        this.rskTypeCaTypeRelRecord = rskTypeCaTypeRelRecord;
     }
 
     public boolean isIsNew() {

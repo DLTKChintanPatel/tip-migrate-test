@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
+import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 
 import java.util.List;
@@ -17,25 +18,25 @@ import java.util.List;
  *
  * @author rs
  */
-public class RskReportTypeRelResponseDTO extends BaseDTO {
-    private List<RskTypeRptTypeRel> rskTypeReportTypeRelList;
-    private RskTypeRptTypeRel rskTypeReportTypeRelRecord;
+public class RskTypeRelCaTypeResponseDTO extends BaseDTO {
+    private List<RskTypeCaTypeRel> rskTypeCaTypeRelList;
+    private RskTypeCaTypeRel RskTypeCaTypeRelRecord;
     private List<RskProcessReport> rskReportTypeList;
 
-    public List<RskTypeRptTypeRel> getRskTypeReportTypeRelList() {
-        return rskTypeReportTypeRelList;
+    public List<RskTypeCaTypeRel> getRskTypeCaTypeRelList() {
+        return rskTypeCaTypeRelList;
     }
 
-    public void setRskTypeReportTypeRelList(List<RskTypeRptTypeRel> rskTypeReportTypeRelList) {
-        this.rskTypeReportTypeRelList = rskTypeReportTypeRelList;
+    public void setRskTypeCaTypeRelList(List<RskTypeCaTypeRel> rskTypeCaTypeRelList) {
+        this.rskTypeCaTypeRelList = rskTypeCaTypeRelList;
     }
 
-    public RskTypeRptTypeRel getRskTypeReportTypeRelRecord() {
-        return rskTypeReportTypeRelRecord;
+    public RskTypeCaTypeRel getRskTypeCaTypeRelRecord() {
+        return RskTypeCaTypeRelRecord;
     }
 
-    public void setRskTypeReportTypeRelRecord(RskTypeRptTypeRel rskTypeReportTypeRelRecord) {
-        this.rskTypeReportTypeRelRecord = rskTypeReportTypeRelRecord;
+    public void setRskTypeCaTypeRelRecord(RskTypeCaTypeRel rskTypeCaTypeRelRecord) {
+        RskTypeCaTypeRelRecord = rskTypeCaTypeRelRecord;
     }
 
     public List<RskProcessReport> getRskReportTypeList() {
@@ -45,5 +46,4 @@ public class RskReportTypeRelResponseDTO extends BaseDTO {
     public void setRskReportTypeList(List<RskProcessReport> rskReportTypeList) {
         this.rskReportTypeList = rskReportTypeList;
     }
-    
 }
