@@ -1,4 +1,4 @@
-// LINT_TAG 7A43C4B289A9287C1C20BC204B34C961CED00358200E9F7964351AE55030A8E9
+// LINT_TAG 137B32DB68DC71217AF0FC15BB147B5595EB0B5B7E622616ACEAF24A9D586A20
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -233,10 +233,12 @@ class CaListController extends CorrectiveActionController {
                             }
 
                             self.caRowData.isCaViewOnly = false;
+                            self.setCaTypeAllowEdit(self);
                         });
                     }
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow(false);
+                    self.setCaTypeAllowEdit(self);
                 }
 
                 if (self.mapSource) {
@@ -333,6 +335,7 @@ class CaListController extends CorrectiveActionController {
                                 }
 
                                 self.caRowData.isCaViewOnly = false;
+                                self.setCaTypeAllowEdit(self);
                             });
                             self.changeSelectedRow(false);
                         }
