@@ -1,4 +1,4 @@
-// LINT_TAG 35F7D94AFF9DD316038CC5282F4D3F9FB63A70A6D98D9CEFB04B7D1FB2E55569
+// LINT_TAG 6B8F10A9BC8C7987C7E2A968BC39FF729CBF9B213FB34A8FEF239EAA20EC306A
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -112,6 +112,8 @@ class OutToSupplierController extends CheckOutTransactionController {
     }
 
     validateSupplierAndGetSiteCodes() {
+        //Some how siteCode was getting cleared on this server request
+        let siteCode = this.domain.outToSupplierInfo.siteCode;
         if (this.domain.outToSupplierInfo.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -120,6 +122,8 @@ class OutToSupplierController extends CheckOutTransactionController {
             this.dataService.getSupplierName(params).then(data => {
                 this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 this.domain.supplierName = data.data.supplierName;
+                //assign back privious site code
+                this.domain.outToSupplierInfo.siteCode = siteCode;
                 if (this.siteCodeList && this.domain.outToSupplierInfo.siteCode && this.siteCodeList.indexOf(this.domain.outToSupplierInfo.siteCode) < 0) {
                     this.domain.outToSupplierInfo.siteCode = "";
                 }
@@ -148,8 +152,8 @@ class OutToSupplierController extends CheckOutTransactionController {
 
     populatePoNumberFields() {
         let params = {
-            "poNumber":      this.domain.outToSupplierInfo.poNumber,
-            "businessUnit":  this.userData.businessUnit,
+            "poNumber":     this.domain.outToSupplierInfo.poNumber,
+            "businessUnit": this.userData.businessUnit,
         };
         this.dataService.getPoNumberList( params ).then( data =>{
             if ( data.data.message ) {
