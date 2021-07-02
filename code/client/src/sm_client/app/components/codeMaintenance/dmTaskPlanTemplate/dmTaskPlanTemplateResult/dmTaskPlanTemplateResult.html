@@ -5,7 +5,7 @@
         </div>
         <div class="col-sm-6 col-md-3 col-lg-3">
             <input type="text" class="form-control" ng-model="vm.record.templateName" ng-disabled="!vm.domain.newRecord" capitalize="true" name="none" autocomplete="off"
-            maxlength="10" ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:0')" />
+            maxlength="30" ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:0')" />
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
             <label>{{vm.vari[0].REVISED_BY}}</label>
@@ -28,7 +28,7 @@
         </div>
         <div class="col-sm-9 col-md-6 col-lg-6">
             <input ng-change="vm.valueChanged()" type="text" class="form-control" ng-disabled="vm.isFieldReadOnly()" ng-model="vm.record.templateDesc" name="none" autocomplete="off"
-            maxlength="50" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:3')" />
+            maxlength="80" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:3')" />
         </div>
         <div class="col-sm-6 col-md-4 col-lg-4">
             <div ng-if="vm.domain.fromModule =='DM'" dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_DM}'

@@ -1,4 +1,4 @@
-// LINT_TAG DF36D078F262D4E3CEFDD04F98AB0E21D06E4EEABC86D16D70D64E8BE51E8962
+// LINT_TAG 58FAFF8CA955D15C9C2B59A807FD44DE7554602571C02B5A3F4E7D8DF2B24870
 
 'use strict';
 import $log from 'hlog';
@@ -893,7 +893,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
         //set containment element state - due to allowFullAccessDiscrep pwadmin param
-        if (this.domain.userHasEditAccess && this.hasEditAccessForContainmentOnly()) {
+        if (this.domain.userHasEditAccess && this.hasEditAccessForContainmentOnly() && this.domain.relatedCaTypeAllowsEdit) {
             this.setContainmentFieldsEditable();
         }
         setTimeout(() =>{
@@ -1668,6 +1668,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly ( disabled, allowProcess ) {
+        disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
         this.isStatusViewOnly = disabled;
         disabled = !allowProcess && disabled;
         if (this.caRecord && this.caRecord.caStatus != "NEW" || this.domain.getCaPwadmin().allowProcNew !== "T") {
@@ -2016,7 +2017,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
+                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
                     let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);

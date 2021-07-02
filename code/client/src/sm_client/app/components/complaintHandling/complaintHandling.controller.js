@@ -2433,6 +2433,7 @@ class ComplaintHandlingController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
+                    this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
@@ -2440,6 +2441,7 @@ class ComplaintHandlingController extends ComponentController {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.CHDrawerView.push(data.elements[i]);
+                            this.customDataDivArray.push(data.elements[i].id);
                         }
                     }
                 }
@@ -2482,7 +2484,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement(dataFromDb) {
+    assignCustomDataToElement(dataFromDb, moduleName, isFromOtherModule) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let key in this.lookUpUIElementById) {
@@ -2497,15 +2499,23 @@ class ComplaintHandlingController extends ComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
-                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                    this.getMemoText(dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "CH").then(data => {
+                                        let previousMemoText = this.customElementData[dataFromDb[i].elementId];
                                         this.customElementData[dataFromDb[i].elementId] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[dataFromDb[i].elementId]);
+                                        this.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? angular.copy(previousMemoText) : angular.copy(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
                                     this.customElementData[dataFromDb[i].elementId] = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    if (isFromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "CH", this.userData.businessUnit).then(data => {
+                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
                                 }
                                 break;
                             case 'number':
@@ -2527,21 +2537,6 @@ class ComplaintHandlingController extends ComponentController {
                 }
             }
         }
-    }
-
-    /**Return memotext for mtsn*/
-    getMemoTextByMtsn(mtsn) {
-        let chParams = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'CH',
-            "rStatus":      'A',
-            "mtsn":         mtsn
-        };
-        return this.dataService.getMemoText(chParams).then(data => {
-            if (data.data) {
-                return data.data;
-            }
-        });
     }
 
     /**Save custom element data in DB*/

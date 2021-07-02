@@ -1,4 +1,4 @@
-// LINT_TAG FD793CD8C4357936A89D31BE95F2ED65F23CA8DA374F7CC89B66CD6EF2ABB05E
+// LINT_TAG C9C6DB6C917EE589D63BC9B5164A065C540350B8979E48AF22E14B7658386093
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -318,6 +318,7 @@ class ReceivingInspectionController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
+                    this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
@@ -325,6 +326,7 @@ class ReceivingInspectionController extends ComponentController {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
                             this.RIDrawerView.push(data.elements[i]);
+                            this.customDataDivArray.push(data.elements[i].id);
                         }
                     }
                 }
@@ -368,8 +370,13 @@ class ReceivingInspectionController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage( this.warningMessage );
                 } else {
-                    if ( data.customElementsData ) {
+                    if ( data.customElementsData && data.customElementsData.length > 0) {
                         this.assignCustomDataToElement( data.customElementsData );
+                    } else {
+                        //no custom data has been collected, try to flow data to matching segments from item master record
+                        if (!this.isNullOrEmpty(this.domain.currentSelectedRI.partNumber)) {
+                            this.handleFlowableCustomElementFromItemMaster(this.domain.currentSelectedRI.partNumber);
+                        }
                     }
                 }
             } );
@@ -377,7 +384,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.domain.lookUpUIElementById ) {
@@ -393,15 +400,23 @@ class ReceivingInspectionController extends ComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                    this.getMemoText( dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "RI" ).then( data => {
+                                        let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.domain.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.domain.customElementData[ dataFromDb[i].elementId ]);
+                                        this.domain.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? angular.copy(previousMemoText) : angular.copy(this.domain.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.domain.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
-                                    this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    if (isFromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "RI", this.userData.businessUnit).then(data => {
+                                            this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
                                 }
                                 break;
                             case 'number':
@@ -1325,6 +1340,26 @@ class ReceivingInspectionController extends ComponentController {
                 this.domain.riPwadmin = data.riPwadmin;
             }
         });
+    }
+
+    handleFlowableCustomElementFromItemMaster(partNumber) {
+        let params = {
+            "partNumber":                  partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
+        };
+        this.receivingInspectionIdentificationService.getItemMaster(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.itemMaster && data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                this.flowItemMasterCustomDataToRiRec(data.flowableCustomElements);
+            }
+        });
+    }
+
+    flowItemMasterCustomDataToRiRec(flowableCustomElementsData) {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 }
 

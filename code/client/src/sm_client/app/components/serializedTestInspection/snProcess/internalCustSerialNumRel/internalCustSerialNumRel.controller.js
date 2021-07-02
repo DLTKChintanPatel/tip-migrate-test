@@ -1,4 +1,4 @@
-// LINT_TAG 110E10BB2415ED7D42B2AA1717ED878392EBC945C8A59CDA3BD97FDCF65FA9AB
+// LINT_TAG 10C30B4CE8F22C7545B217FE7F63C16304765D411367EA036780B2796215AB9D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -17,7 +17,7 @@ class InternalCustSerialNumRelController extends ComponentController {
         this.internalcustserialnumrelservice = internalcustserialnumrelservice;
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
-
+        this.validateUnAuthorizedAccess('SNfrmSNInternal5');
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }

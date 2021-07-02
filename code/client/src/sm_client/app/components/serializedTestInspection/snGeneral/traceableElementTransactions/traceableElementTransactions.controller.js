@@ -1,4 +1,4 @@
-// LINT_TAG 611267874CABB8ED7B8C632C2EFEAD722CEE30696A4C032CD16A4B0E15AF1AC
+// LINT_TAG 7270A668B6CA0113F9DEF4E67F35A0205EA93CC41F195B763B256D42EB62BF96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,6 +24,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.activate();
         this.getSnSetUp();
         this.getNcPwadmin();
+        this.validateUnAuthorizedAccess('SNfrmSnTransHist214');
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function () {
             // self.activate();
