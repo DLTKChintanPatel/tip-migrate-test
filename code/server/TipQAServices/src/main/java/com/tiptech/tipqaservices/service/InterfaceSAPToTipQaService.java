@@ -1,4 +1,4 @@
-// LINT_TAG 415F0233CE15ED8A0D30AEB07B40519CC4867AFB0B5BD8171C135ACDD1703B4
+// LINT_TAG 6AE51DDD4BE72B596711E2CEEF889B2A536075D9516720EBDCAF0C0B7B592A61
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1929,6 +1929,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             StgWoCustomer stgWoCustomer = new StgWoCustomer();
             BeanUtils.copyProperties(stgWorkOrder, stgWoCustomer);
             stgWoCustomer.setCustomerId(workOrderObject.get("Kunnr").asText());
+            if(isNullorEmpty(stgWoCustomer.getCustomerId())) {
+                return;
+            }
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Work Order Customer Record :Customer Id : " + stgWoCustomer.getCustomerId());
 
