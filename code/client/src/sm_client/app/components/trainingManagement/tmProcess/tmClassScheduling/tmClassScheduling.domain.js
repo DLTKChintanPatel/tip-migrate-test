@@ -1,4 +1,4 @@
-// LINT_TAG F9D02A4FF64BFA1C2112564E285F62F1BC55D756EB8E4D04BC455796CD0B21BD
+// LINT_TAG ADEB013F99CCDCA2353635319EBFEDFF0E534281A504B1B2F089761C51B7850D
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,7 @@ class tmClassSchedulingDomain {
         this.originalRecord = {};
         this.currentGridResults = [];
         this.deselectAll = false;
+        this.allAttachmentBarSettings = [];
     }
 
     createRecord() {
