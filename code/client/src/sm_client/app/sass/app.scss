@@ -5072,3 +5072,10 @@ a.title, a > span.title {
   background-color: #333;
   color: #fff;
 }
+
+#enabledModulesListGridContainer {
+  .dx-scrollbar-vertical,
+     .dx-scrollbar-vertical .dx-scrollable-scroll {
+        height: 100% !important;
+     }
+}

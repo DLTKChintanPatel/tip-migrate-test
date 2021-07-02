@@ -1,4 +1,4 @@
-// LINT_TAG D4E7D4B35B5312BE7352F85AE1705AB43917BB4B4AECCEE9BA6716E93977955F
+// LINT_TAG D7490952A760C080B7EFE79A5230EFB88109E36A9E9C8FF49A0455FB7C781274
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -616,9 +616,10 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         }
 
         let params = {
-            "customer":     customerNumber,
-            "siteId":       siteId,
-            "businessUnit": this.userData.businessUnit
+            "customer":           customerNumber,
+            "siteId":             siteId,
+            "businessUnit":       this.userData.businessUnit,
+            "siteIdSpecificSite": true
         };
         return this.dataService.getCustomerList(params)
             .then(result => result.data)
