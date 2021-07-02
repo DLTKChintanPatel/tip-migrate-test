@@ -1,4 +1,4 @@
-// LINT_TAG CA63A272B771AA85CED19F3887653E9A5411252764674EAF7DC6886B9466E865
+// LINT_TAG 20516115BC2ACA3D148461F849B1636144FDD67A8DA873889189C8AB5324B76D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -429,7 +429,9 @@ class SmPartStatusController extends SupplierMasterController {
                         for (i in secondary) {
                             var temp = {};
                             temp.name = secondary[i];
-                            new_arr.push(temp);
+                            var isExistInHostOrganizationList = this.hostOrganizationList.filter(obj=>obj.name === temp.name);
+                            if (isExistInHostOrganizationList.length == 0)
+                                new_arr.push(temp);
                         }
                         var temp2 = this.hostOrganizationList.concat(new_arr);
                         this.hostOrganizationList = temp2;
