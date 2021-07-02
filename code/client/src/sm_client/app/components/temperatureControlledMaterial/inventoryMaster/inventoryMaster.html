@@ -99,7 +99,7 @@
                         <strong>Requalification</strong>
                     </div>
                     <div class="pull-right">
-                        <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
+                        <button type="button" class="btn-sm bg-primary" ng-click="vm.cancelRequalification()" data-dismiss="modal">{{vm.vari[0].CANCEL}}
                         </button>
                         <button type="button" ng-disabled="!vm.canEdit()" ng-click="vm.saveRequalification(true, false)" class="btn-sm bg-primary">
                             {{vm.vari[0].OK}}
@@ -221,7 +221,7 @@
                         <strong>Change Status</strong>
                     </div>
                     <div class="pull-right">
-                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.cancelChangeStatus()" data-dismiss="modal">{{vm.vari[0].CANCEL}}
                         </button>
                         <button type="button" class="btn btn-sm btn-primary" ng-click="vm.changeStatusClickOk()" >
                             {{vm.vari[0].OK}}

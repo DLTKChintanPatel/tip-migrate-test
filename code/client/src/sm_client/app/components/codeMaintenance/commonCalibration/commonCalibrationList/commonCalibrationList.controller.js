@@ -1,4 +1,4 @@
-// LINT_TAG 40D9107CFD0B5896F9FDEDBCED70C8541659DC52E8057DF47BECBF7FD07AA0C8
+// LINT_TAG BDC6A1EFB6031B7469B73DE67F39D811CED737F4846FC3A9360D0EBFF16CF399
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -133,7 +133,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );
 
-                this.commoncalibrationdomain.setCurrentGridResults( this.mapSource.store()._array );
+                this.commoncalibrationdomain.setCurrentGridResults( this.mapSource.store()._array.slice() );
 
                 if ( filter || sortOptions ) {
                     this.mapSource.load()

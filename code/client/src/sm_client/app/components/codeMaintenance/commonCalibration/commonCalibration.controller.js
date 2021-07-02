@@ -1,4 +1,4 @@
-// LINT_TAG E18C7AE827E9CC882D5C05DB1F0B7EE653C57BBA8DC5F1F248EE40A96F152481
+// LINT_TAG 9C16E29BB2925430050391E16435384523B0476EEF12C93C29216504E1DB0225
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -335,8 +335,8 @@ class CommonCalibrationController extends ComponentController {
                     }
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.commCrit;
                 } else {
-                    // this.domain.criteriaGridData.push( data.commCrit );
-                    this.domain.currentGridResults.push( params );
+                    this.domain.criteriaGridData.push( data.commCrit );
+                    this.domain.currentGridResults.push( data.commCrit );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                 }
                 this.setRecord( data.commCrit, this.Scope );

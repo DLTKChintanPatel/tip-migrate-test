@@ -1,4 +1,4 @@
-// LINT_TAG 376B71C30342C8C022AB3CC2958C2DCD345FCF40F150557E49596D11244AB6A0
+// LINT_TAG 2192C6CD050769E7E691F2508826E56C290C05B4547C1F907F1CF6E4928EF463
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1500,9 +1500,9 @@ class AuditIdentificationController extends AuditProcessController {
 
             if (!this.domain.isAuditReadOnly) {
                 this.lookUpUIElementById["5"].isReadOnly = !(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T");
-                // if(this.amTypeData.lockSiteCode == "T"){
-                //     this.lookUpUIElementById["5"].isReadOnly = true;
-                // }
+                if (this.amTypeData.lockSiteCode == "T") {
+                    this.lookUpUIElementById["5"].isReadOnly = true;
+                }
 
                 this.lookUpUIElementById["11"].isReadOnly = false;
                 if (this.amTypeData.lockFactoryFld == "T" || !(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T")) {

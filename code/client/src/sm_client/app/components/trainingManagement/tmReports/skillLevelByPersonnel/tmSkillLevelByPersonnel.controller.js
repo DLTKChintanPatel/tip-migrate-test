@@ -1,10 +1,11 @@
-// LINT_TAG BBB3970B997230621634641E311AAF5308C8EDD076B8FB63E7E44541ADF36864
+// LINT_TAG 2503090C91950B6C8EE898CC1DFCF6968E2D90F897FF12CB6185A553E56F4E6C
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
 import { openSkillLevelFindForm } from "../../../common/skillLevelFindForm/skillLevelFindForm.controller";
 import { openLoginIdFindForm } from "../../../common/loginIdFindForm/loginIdFindForm.controller";
 import { openPersonnelIdFindForm } from "../../../common/personnelIdFindForm/personnelIdFindForm.controller";
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class TmSkillLevelByPersonnelController extends TmReportsController {
     constructor(tmSkillLevelByPersonnelService,  dataService, $state,  tmreportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -60,7 +61,7 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
     openSupervisorFindForm() {
         this.isSupervisorFindForm = true;
         angular.element("#personnelIdQuery").modal("show");
-        openPersonnelIdFindForm(this, false, true);
+        openPersonnelIdFindForm(this, false, false);
     }
 
     openSkillFindForm() {
@@ -78,15 +79,7 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
             ...this.record,
             'businessUnit': this.userData.businessUnit
         };
-        this.dataService.getSkillLevelByPersonnelReport(params)
-            .then(result => {
-                if (result.data.byteLength === 0) {
-                    this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
-                    angular.element('#warningSkillLevelByPersonnel').modal('show');
-                } else {
-                    this.downloadReport(result);
-                }
-            });
+        downloadFileFromServer('PUT', 'tm/skillLevelByPersonnel', params);
     }
 }
 
