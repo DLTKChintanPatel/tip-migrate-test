@@ -9201,6 +9201,10 @@ class DataService {
         return this.doPut('ca/updateSaveCaReportTypeRelRecord', params);
     }
 
+    updateSaveRskTypeRelCaTypeRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypeRelCaTypeRecord', params);
+    }
+
     deleteCaTypeReportTypeRelRecord(params) {
         return this.doPut('ca/deleteCaTypeReportTypeRelRecord', params);
     }
@@ -9612,6 +9616,14 @@ class DataService {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
 
+    getRskTypeRelProcessReportList(params) {
+        return this.doPut('rsk/getRskTypeRelProcessReportList', params);
+    }
+
+    getRskTypeReportTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeReportTypeRelList', params);
+    }
+
     updateSaveApqReportTypeRelRecord(params) {
         return this.doPut('apq/updateSaveApqReportTypeRelRecord', params);
     }
@@ -9681,8 +9693,16 @@ class DataService {
         return this.doPut('apq/deleteApqProcessReportRecord', params);
     }
 
+    deleteRskProcessReportRecord(params) {
+        return this.doPut('rsk/deleteRskProcessReportRecord', params);
+    }
+
     getApqListForEscApq(params) {
         return this.doPut('apq/getApqListForEscApq', params);
+    }
+
+    getRskListForEscRsk(params) {
+        return this.doPut('rsk/getRskListForEscRsk', params);
     }
 
     getApqTypeListforCurrentBu(params) {
@@ -9967,6 +9987,10 @@ class DataService {
 
     getApqTypeToRptTypeRelList(params) {
         return this.doPut('apq/getApqTypeToRptTypeRelList', params);
+    }
+
+    getRskTypeToCaTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeToCaTypeRelList', params);
     }
 
     downloadApqProcessReport(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG FFC93FE3802CA88BFCE9953906FCAD6156138CA3D2D8A4823ECED3BD75F23DDC
+// LINT_TAG BD5A5A4D3E37AC7A73812B28F1B422F0CDBDEB74FF4D0CEB105E13C53C4C236E
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -381,6 +381,7 @@ class inventoryController extends InventoryMasterController {
         };
         this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.setupAttachBars(this.inventoryMasterAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.inventoryMasterAttachSettings ];
     }
 
     disableEditRecord() {

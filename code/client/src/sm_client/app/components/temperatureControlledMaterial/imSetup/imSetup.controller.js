@@ -1,8 +1,10 @@
-// LINT_TAG F34F8EE6B710AF42CC4C76EC23E5DFF8B03FD6C9F2F5D56EC6E9A8B06EEFD873
+
+// LINT_TAG 63E185D267A63C9C4EEAED601A84359D7A49202D14A85F08D5CF95580CD0666F
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
 import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ImSetupController extends ComponentController {
     constructor(name, imSetupService, dataService, $state, imSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -16,6 +18,7 @@ class ImSetupController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.validateUnAuthorizedAccess("TCMfrmIMSetup1010", "NOT_AUTHORIZED");
         this.domain.screenReadOnly = this.getUserAccessTypeValue('TCMfrmIMSetup1010') == 'V';
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -168,9 +171,11 @@ class ImSetupController extends ComponentController {
     }
 
     cancelChanges() {
-        this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
-        this.domain.recordEdited = false;
-        this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
+            this.domain.recordEdited = false;
+            this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
+        });
     }
 
     isNullOrEmpty(data) {
@@ -236,31 +241,33 @@ class ImSetupController extends ComponentController {
                     this.setFocusForAssetNumberOrStockRoomComb();
                 });
             } else {
-                let params = {
-                    "businessUnit": this.userData.businessUnit,
-                    "imSetup":      {
-                        ...this.domain.currentSelectedRecord,
-                        "reqToolNum":                    this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
-                        "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
-                        "matlAllocProjectValidate":      this.domain.currentSelectedRecord.matlAllocProjectValidate == true ? 'T' : 'F',
-                    },
-                    "commentText": this.domain.currentSelectedRecord.commentText
-                };
-                this.imSetupService.saveImSetup(params).then(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else {
-                        data.imSetup = {
-                            ...data.imSetup,
-                            "reqToolNum":                    data.imSetup.reqToolNum == 'T' ? true : false,
-                            "allowShelfLifeExpirationEntry": data.imSetup.allowShelfLifeExpirationEntry == 'T' ? true : false,
-                            "matlAllocProjectValidate":      data.imSetup.matlAllocProjectValidate == 'T' ? true : false,
-                        };
-                        this.domain.revisionHistoryData.unshift(data.imSetup);
-                        this.domain.currentSelectedRecord = data.imSetup;
-                        this.domain.recordEdited = false;
-                        this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
-                    }
+                saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    let params = {
+                        "businessUnit": this.userData.businessUnit,
+                        "imSetup":      {
+                            ...this.domain.currentSelectedRecord,
+                            "reqToolNum":                    this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
+                            "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
+                            "matlAllocProjectValidate":      this.domain.currentSelectedRecord.matlAllocProjectValidate == true ? 'T' : 'F',
+                        },
+                        "commentText": this.domain.currentSelectedRecord.commentText
+                    };
+                    this.imSetupService.saveImSetup(params).then(data => {
+                        if (data.message) {
+                            this.showWarningMessage(data.message);
+                        } else {
+                            data.imSetup = {
+                                ...data.imSetup,
+                                "reqToolNum":                    data.imSetup.reqToolNum == 'T' ? true : false,
+                                "allowShelfLifeExpirationEntry": data.imSetup.allowShelfLifeExpirationEntry == 'T' ? true : false,
+                                "matlAllocProjectValidate":      data.imSetup.matlAllocProjectValidate == 'T' ? true : false,
+                            };
+                            this.domain.revisionHistoryData.unshift(data.imSetup);
+                            this.domain.currentSelectedRecord = data.imSetup;
+                            this.domain.recordEdited = false;
+                            this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
+                        }
+                    });
                 });
             }
         });

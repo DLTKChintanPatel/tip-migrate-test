@@ -396,7 +396,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelOverride()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-click="vm.performOverride()">{{vm.vari[0].OK}}</button>
             </div>
         </div>

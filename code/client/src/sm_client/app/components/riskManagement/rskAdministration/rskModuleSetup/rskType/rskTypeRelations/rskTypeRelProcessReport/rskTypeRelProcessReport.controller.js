@@ -28,9 +28,11 @@ class RskTypeRelProcessReportController extends RskTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
-        this.gridContainer = "rskTypeRelProcessReport";
-        this.gridGenericName = this.enums.RSK_TYPE_REL_PROC_CODE_GENERIC_NAME;
-        if (this.userData.menuAccessMap.CAtsProcessCodeRelations182 && this.userData.menuAccessMap.CAtsProcessCodeRelations182.accessType == 'E') {
+        // this.gridContainer = "rskTypeRelProcessReport";
+        // this.gridGenericName = this.enums.RSK_TYPE_REL_PROC_CODE_GENERIC_NAME;
+        this.rskTypeRelProcessReportGridContainer = this.enums.RSK_TYPE_REL_PROCESS_REPORT_GRID_CONTAINER;
+        this.rskTypeRelProcessReportGenericName = this.enums.RSK_TYPE_REL_PROCESS_REPORT_GENERIC_NAME;
+        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -49,7 +51,7 @@ class RskTypeRelProcessReportController extends RskTypeController {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
-            this.rskTypeRelProcessReportService.getRskTypeProcessCdRelList(params).then(data => {
+            this.rskTypeRelProcessReportService.getRskTypeRelProcessReportList(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -200,9 +202,9 @@ class RskTypeRelProcessReportController extends RskTypeController {
             // }
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.rskTypeRelProcessReportGridContainer, self.gridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridContainer, self.gridGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+            getToolBarConfig(e, self, self.rskTypeRelProcessReportGridContainer, self.rskTypeRelProcessReportGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         };
 
         return gridConfig;
@@ -279,7 +281,7 @@ class RskTypeRelProcessReportController extends RskTypeController {
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
-        let dataGrid = getGridInstance(this.gridContainer);
+        let dataGrid = getGridInstance(this.rskTypeRelProcessReportGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.openGridProcessCodeFindForm(this.selectedRelationIndex);
     }
@@ -290,7 +292,7 @@ class RskTypeRelProcessReportController extends RskTypeController {
             if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
-                let dataGrid = getGridInstance(this.gridContainer);
+                let dataGrid = getGridInstance(this.rskTypeRelProcessReportGridContainer);
                 dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
             }
         } else {
@@ -362,7 +364,7 @@ class RskTypeRelProcessReportController extends RskTypeController {
                     if (this.gridData.length == index) {
                         this.selectedRelationIndex--;
                     }
-                    let dataGrid = getGridInstance(this.gridContainer);
+                    let dataGrid = getGridInstance(this.rskTypeRelProcessReportGridContainer);
                     dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
                     this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 } else {

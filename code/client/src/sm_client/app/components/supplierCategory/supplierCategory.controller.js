@@ -1,4 +1,4 @@
-// LINT_TAG 2EF27D2A68F192CEE2AE0CD387D1BF7A49CDE98EDFD773AA869AF12DFC19AEED
+// LINT_TAG 5B6FB3FF6A8F25DE24EBCAE42C344A677A02F5F05D74E80B7976A374952C233B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1258,7 +1258,9 @@ class SupplierCategoryController extends ComponentController {
                     categoryInfo.srCategory = params.srCategory;
                     categoryInfo.businessUnit = params.businessUnit;
                     this.domain.shouldUpdateCategoryList = true;
-                    this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+                    this.domain.currentSelectedCategoryRecord = this.domain.categoryListGridData[this.domain.currentRecordIndex];
+                    this.$scope.$broadcast('SR_CATEGORY_UI_CONFIG_LOADED', categoryInfo);
+                    this.getSrCategoryData(this.domain.currentSelectedCategoryRecord );
                 }
             });
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 26EEE25EF4CA7F9D1FFA5C2313B5ABED0B11142C8F5769AB0B279CF6C4308A8C
+// LINT_TAG 46B45760455D0E76659695984C5E2C9859668D695992AAF2AB734392FF32220D
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -48,10 +48,10 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             self.loadCommentData();
         }, this);
 
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if ( self.domain.saveDataDisable == false && self.isTheAppChangingState()) {
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            if (!this.domain.saveDataDisable) {
                 event.preventDefault();
-                self.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, self.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
 
@@ -70,9 +70,11 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
+        this.domain.allAttachmentBarSettings = [ this.commentAttachmentSetting ];
     }
 
     loadCommentData () {

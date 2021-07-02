@@ -1,4 +1,4 @@
-// LINT_TAG FD655C9E054304570C7652896D1CF5616680733B77F5577BD6ED7D19816B0B0B
+// LINT_TAG D3008C5D22EBCDDF3725A53E06882F8ABD0F903751EAAC10721ECE822E9D0FE2
 'use strict';
 import $log from 'hlog';
 
@@ -75,6 +75,7 @@ class MdWorkOrderDomain {
         this.mdSetup = {};
         this.sfeWorkOrderPriorityList = [];
         this.loadPriorityList = true;
+        this.allAttachmentBarSettings = [];
     }
 
     dumpToLog () {
