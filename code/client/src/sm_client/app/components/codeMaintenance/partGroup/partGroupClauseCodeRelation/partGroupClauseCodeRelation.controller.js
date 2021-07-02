@@ -54,6 +54,9 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self_.loadPartGroupClauseCodeRelationList();
+        } );
     }
 
     loadData () {

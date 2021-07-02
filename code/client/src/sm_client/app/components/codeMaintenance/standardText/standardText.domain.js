@@ -1,4 +1,4 @@
-// LINT_TAG E6FF5E734D88E9FD4690D94920A0DCA2054AF114015B26C429EBED7919D64E53
+// LINT_TAG FFE7502BE8090568CE74ABBE5D2FAAF4E7B2EEDB66CF9E16D4F4855D978E127C
 'use strict';
 import $log from 'hlog';
 
@@ -15,23 +15,24 @@ class StandardTextDomain {
         this.currentSelectedRecord = {};
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
         this.queryData = {
-            active: true
+            "active": true
         };
         this.mapSource = {};
+        this.allAttachmentBarSettings = [];
     }
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'standardTextDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new StandardTextDomain();

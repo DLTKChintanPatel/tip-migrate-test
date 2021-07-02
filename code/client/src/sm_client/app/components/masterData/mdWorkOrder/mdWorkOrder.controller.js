@@ -1,9 +1,10 @@
-// LINT_TAG 72180558343CBFA753AE6DFE08F9760309C96E7A0B7502525CEDB7CAD4B7070D
+// LINT_TAG 7D39BFE30BD6ED40D40AE3764C6F3E77659F92AE1254F57199E47E54D1F597C3
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class MDWorkOrderController extends MasterDataController {
     constructor( dataService, mdworkorderdomain, mdWorkOrderService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService) {
@@ -17,6 +18,7 @@ class MDWorkOrderController extends MasterDataController {
         this.userData = this.dataService.getUser().getUserData();
         this.parentScope = $scope.$parent.$parent.vm;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.allAttachmentBarSettings = [];
 
         if (this.objectIsEmpty(this.domain.mdSetup)) {
             this.getMdSetup();
@@ -221,27 +223,31 @@ class MDWorkOrderController extends MasterDataController {
     }
 
     saveWorkOrder() {
-        this.scope.$broadcast('WORK_ORDER_SAVE');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('WORK_ORDER_SAVE');
+        });
     }
 
     cancelWorkOrder() {
-        this.domain.recordEdited = false;
-        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentWoRecordIndex];
-        if ( this.domain.selectedListRow) {
-            this.domain.selectedListRow.orderQty = null;
-            this.domain.selectedListRow.woPriority = null;
-            this.domain.selectedListRow.woOffset = null;
-            this.domain.selectedListRow.partStdCost = null;
-            this.domain.selectedListRow.actualCost = null;
-            this.domain.selectedListRow.totalIncurredCost = null;
-            this.domain.selectedListRow.routeRev = null;
-            this.domain.selectedListRow.planNumber = null;
-            this.domain.selectedListRow.planRevision = null;
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.recordEdited = false;
+            this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentWoRecordIndex];
+            if ( this.domain.selectedListRow) {
+                this.domain.selectedListRow.orderQty = null;
+                this.domain.selectedListRow.woPriority = null;
+                this.domain.selectedListRow.woOffset = null;
+                this.domain.selectedListRow.partStdCost = null;
+                this.domain.selectedListRow.actualCost = null;
+                this.domain.selectedListRow.totalIncurredCost = null;
+                this.domain.selectedListRow.routeRev = null;
+                this.domain.selectedListRow.planNumber = null;
+                this.domain.selectedListRow.planRevision = null;
+            }
 
-        this.scope.$broadcast('WORK_ORDER_CHANGED');
+            this.scope.$broadcast('WORK_ORDER_CHANGED');
 
-        this.getWorkOrderData(this.domain.selectedListRow);
+            this.getWorkOrderData(this.domain.selectedListRow);
+        });
     }
 
     getWorkOrderData() {

@@ -1,14 +1,15 @@
-// LINT_TAG 14AAD65738A4B5A3769B5FD2240AC5D921B94AD1F786135DE7C736D883C5FEC9
+// LINT_TAG 7C3C9E50607D7A940470C5FD3B0D94C1F8290A1A5D0FD83FB69A7A936EFBA2A6
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, gridCellDoubleClick, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, gridGetRowIndexByKey } from '../../../../grid/grid.controller';
 import { openSkillLevelFindForm }  from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class TmSkillRelationListController extends TmPersonnelToSkillRelController {
-    constructor(tmSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super('tmSkillRelationList', dataService, tmpersonneltoskillrelationdomain, tmSkillRelationListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(tmSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService) {
+        super('tmSkillRelationList', dataService, tmpersonneltoskillrelationdomain, tmSkillRelationListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.scope = $scope;
         this.location =  $location;
@@ -43,6 +44,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         this.firstLoad = true;
         this.testResultArray = [ "P", "F", "N" ];
         this.selectedSkillRowData = null;
+        this.targetRow = null;
 
         var self = this;
 
@@ -74,6 +76,12 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadListData();
         });
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            if (this.domain.dataChanged) {
+                event.preventDefault();
+                this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
 
         this.initAttachmentBars();
         this.loadListData();
@@ -90,6 +98,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.commentAttachmentAuditSetting = {
@@ -106,6 +115,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
         this.setupAttachBars( this.commentAttachmentSetting );
         this.setupAttachBars( this.commentAttachmentAuditSetting );
+        this.domain.allAttachmentBarSettings = [ this.commentAttachmentSetting ];
     }
 
     loadListData(selectedRelationIndex, newRecIndex) {
@@ -114,6 +124,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             this.selectedRelationIndex = selectedRelationIndex ? selectedRelationIndex : 0;
             this.newRecIndex = newRecIndex ? newRecIndex : 0;
             this.isGridDataModified = false;
+            this.domain.dataChanged = false;
             let params = {
                 "pisn":         this.domain.selectedListRow.pisn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
@@ -313,20 +324,26 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            // if (self.isGridDataModified == false) {
-            let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
-            if (data) {
-                self.selectedRelationIndex = self.tmSkillRelationListGridData.indexOf(data);
-            } else {
-                self.selectedRelationIndex = self.tmSkillRelationListGridData.length - 1;
+            let promise = this.$q.resolve([]);
+            if (e.currentDeselectedRowKeys[0]) {
+                this.targetRow = e.currentDeselectedRowKeys[0];
+                promise = saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    this.targetRow = null;
+                });
             }
+            promise.then(() => {
+                this.timeout(() => {
+                    let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+                    if (data) {
+                        self.selectedRelationIndex = self.tmSkillRelationListGridData.indexOf(data);
+                    } else {
+                        self.selectedRelationIndex = self.tmSkillRelationListGridData.length - 1;
+                    }
 
-            this.selectedSkillRowData = data;
-            this.loadSkillRelatedData();
-            // } else {
-            //     e.component.selectRowsByIndexes(self.selectedRelationIndex);
-            // }
+                    this.selectedSkillRowData = data;
+                    this.loadSkillRelatedData();
+                }, 0);
+            });
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmSkillRelationListGridContainer, self.tmSkillRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -338,6 +355,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     dataChanged () {
         if ( !this.isTmSkillRelationByPersonnelViewOnly() ) {
             this.isGridDataModified = true;
+            this.domain.dataChanged = true;
             // this.dataModified();
         }
     }
@@ -352,60 +370,69 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     }
 
     addRowSkillRecord() {
-        let row = {
-            "GSkillsToEmpPk":      0,
-            "gSkillsToEmpPk":      0,
-            "skillLevel":          "",
-            "skillDesc":           "",
-            "loginid":             this.domain.selectedListRow.loginId,
-            "businessUnit":        this.domain.selectedListRow.businessUnit,
-            "origBusinessUnit":    "",
-            "dateSkillObtained":   null,
-            "dateSkillExpires":    null,
-            "rStatus":             "A",
-            "dateExtended":        null,
-            "revision":            0,
-            //"dateExtended":             null,
-            "reasonModified":      "",
-            "dateModified":        null,
-            "whoModified":         "",
-            "testScore":           "",
-            "testResult":          "",
-            "dateResult":          null,
-            "skillRelMtsn":        0,
-            "attachmentGrp":       0,
-            "nextEscDate":         null,
-            "lastEscLoginid":      "",
-            "pisn":                this.domain.selectedListRow.pisn,
-            "skillReq":            "F",
-            "courseOfStudy":       "",
-            "schoolName":          "",
-            "dateAttended":        null,
-            "documentAchieved":    "",
-            "designationAchieved": "",
-            "escsn":               0
-        };
-        this.tmSkillRelationListGridData.push(row);
-        this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
-        this.newRecIndex = this.selectedRelationIndex;
-        let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
-        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-        this.dataChanged();
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let row = {
+                "GSkillsToEmpPk":      0,
+                "gSkillsToEmpPk":      0,
+                "skillLevel":          "",
+                "skillDesc":           "",
+                "loginid":             this.domain.selectedListRow.loginId,
+                "businessUnit":        this.domain.selectedListRow.businessUnit,
+                "origBusinessUnit":    "",
+                "dateSkillObtained":   null,
+                "dateSkillExpires":    null,
+                "rStatus":             "A",
+                "dateExtended":        null,
+                "revision":            0,
+                //"dateExtended":             null,
+                "reasonModified":      "",
+                "dateModified":        null,
+                "whoModified":         "",
+                "testScore":           "",
+                "testResult":          "",
+                "dateResult":          null,
+                "skillRelMtsn":        0,
+                "attachmentGrp":       0,
+                "nextEscDate":         null,
+                "lastEscLoginid":      "",
+                "pisn":                this.domain.selectedListRow.pisn,
+                "skillReq":            "F",
+                "courseOfStudy":       "",
+                "schoolName":          "",
+                "dateAttended":        null,
+                "documentAchieved":    "",
+                "designationAchieved": "",
+                "escsn":               0
+            };
+            this.timeout(() => {
+                this.tmSkillRelationListGridData.push(row);
+                this.selectedRelationIndex = this.tmSkillRelationListGridData.length - 1;
+                this.newRecIndex = this.selectedRelationIndex;
+                let dataGrid = getGridInstance(this.tmSkillRelationListGridContainer);
+                dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+                this.dataChanged();
+            }, 0);
+        });
     }
 
     deleteRowFromGrid( ) {
-        let dataGrid = getGridInstance( this.tmSkillRelationListGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
-        if ( selectedRows ) {
-            let rowKeys = dataGrid.getSelectedRowKeys();
-            let self = this;
-            angular.forEach( rowKeys, ( row ) => {
-                $log.info( 'clickDelete row', row );
-                let rIndex = gridGetRowIndexByKey( self.tmSkillRelationListGridContainer, row );
-                self.tmSkillRelationListGridData.splice(rIndex, 1 );
-            } );
-            self.dataChanged();
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.timeout(() => {
+                let dataGrid = getGridInstance( this.tmSkillRelationListGridContainer );
+                let selectedRows = dataGrid.getSelectedRowsData();
+                if ( selectedRows ) {
+                    let rowKeys = dataGrid.getSelectedRowKeys();
+                    let self = this;
+                    angular.forEach( rowKeys, ( row ) => {
+                        $log.info( 'clickDelete row', row );
+                        let rIndex = gridGetRowIndexByKey( self.tmSkillRelationListGridContainer, row );
+                        self.tmSkillRelationListGridData.splice(rIndex, 1 );
+                    } );
+                    this.commentAttachmentSetting.attachmentGrp = 0;
+                    self.dataChanged();
+                }
+            }, 0);
+        });
     }
 
     deleteWarn (container, deleteFunction) {
@@ -471,31 +498,35 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
     saveDataToDb() {
         if (this.validateSavingData()) {
-            getGridInstance(this.tmSkillRelationListGridContainer).saveEditData().then(data => {
-                let params = {
-                    "personnelToSkillRelList": this.tmSkillRelationListGridData,
-                    "businessUnit":            this.userData.businessUnit,
-                    "pisn":                    this.domain.selectedListRow.pisn
-                };
-                this.tmSkillRelationListService.saveUpdateDeletePersonnelToSkillRel(params).then(data =>{
-                    if (data.message) {
-                        if (data.message.includes("Skill Level:")) {
-                            this.warningMessage = this.vari[0].PREREQ_SKILL_REQUIRED_OR_EXPIRED;
-                            this.warningMessage = this.warningMessage + "\n" + data.message;
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                getGridInstance(this.tmSkillRelationListGridContainer).saveEditData().then(data => {
+                    let params = {
+                        "personnelToSkillRelList": this.tmSkillRelationListGridData,
+                        "businessUnit":            this.userData.businessUnit,
+                        "pisn":                    this.domain.selectedListRow.pisn
+                    };
+                    this.tmSkillRelationListService.saveUpdateDeletePersonnelToSkillRel(params).then(data =>{
+                        if (data.message) {
+                            if (data.message.includes("Skill Level:")) {
+                                this.warningMessage = this.vari[0].PREREQ_SKILL_REQUIRED_OR_EXPIRED;
+                                this.warningMessage = this.warningMessage + "\n" + data.message;
+                            } else {
+                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            }
+                            angular.element("#tmSkillRelationWarningModal").modal("show");
                         } else {
-                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            this.loadListData(this.selectedRelationIndex, this.newRecIndex);
                         }
-                        angular.element("#tmSkillRelationWarningModal").modal("show");
-                    } else {
-                        this.loadListData(this.selectedRelationIndex, this.newRecIndex);
-                    }
+                    });
                 });
             });
         }
     }
 
     cancelChange() {
-        this.loadListData();
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.loadListData();
+        });
     }
 
     loadSkillRelatedData() {
@@ -528,14 +559,22 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     }
 
     commentAttachmentSaveEvent(attachmentGrp) {
-        this.selectedSkillRowData.attachmentGrp = attachmentGrp;
-        this.dataChanged();
+        let row = this.selectedSkillRowData;
+        if (this.targetRow) {
+            row = this.targetRow;
+        }
+        if (row) {
+            row.attachmentGrp = attachmentGrp;
+            this.dataChanged();
+        }
     }
 
     commentsChanged() {
-        this.selectedSkillRowData.isCommentTextRevised = "T";
-        this.selectedSkillRowData.commentText = this.commentsText;
-        this.dataChanged();
+        if (this.selectedSkillRowData) {
+            this.selectedSkillRowData.isCommentTextRevised = "T";
+            this.selectedSkillRowData.commentText = this.commentsText;
+            this.dataChanged();
+        }
     }
 
     // Test Result
@@ -614,59 +653,63 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     skillLevelFindFormGridMutipleClickOK(selectedRowData) {
         angular.element("#skillLevelQuery").modal("hide");
         if (selectedRowData) {
-            let isDuplicateFound = false;
-            for (let j = 0;j < selectedRowData.length && !isDuplicateFound;j++) {
-                if (!this.checkIfSameRecordExist(selectedRowData[j].skillLevel)) {
-                    let row = {
-                        "GSkillsToEmpPk":      0,
-                        "gSkillsToEmpPk":      0,
-                        "skillLevel":          selectedRowData[j].skillLevel,
-                        "skillDesc":           selectedRowData[j].skillDesc,
-                        "businessUnit":        this.domain.selectedListRow.businessUnit,
-                        "origBusinessUnit":    selectedRowData[j].businessUnit,
-                        "dateSkillObtained":   null,
-                        "dateSkillExpires":    null,
-                        "rStatus":             "A",
-                        "dateExtended":        null,
-                        "revision":            1,
-                        //"dateExtended":             null,
-                        "reasonModified":      "",
-                        "dateModified":        null,
-                        "whoModified":         "",
-                        "testScore":           "",
-                        "testResult":          "",
-                        "dateResult":          null,
-                        "skillRelMtsn":        0,
-                        "attachmentGrp":       0,
-                        "nextEscDate":         null,
-                        "lastEscLoginid":      "",
-                        "pisn":                this.domain.selectedListRow.pisn,
-                        "skillReq":            "F",
-                        "courseOfStudy":       "",
-                        "schoolName":          "",
-                        "dateAttended":        null,
-                        "documentAchieved":    "",
-                        "designationAchieved": "",
-                        "escsn":               0,
-                        "appliesToAm":         selectedRowData[j].appliesToAm,
-                        "appliesToCa":         selectedRowData[j].appliesToCa,
-                        "appliesToGt":         selectedRowData[j].appliesToGt,
-                        "appliesToIp":         selectedRowData[j].appliesToIp,
-                        "appliesToNc":         selectedRowData[j].appliesToNc,
-                        "appliesToRi":         selectedRowData[j].appliesToRi,
-                        "appliesToSn":         selectedRowData[j].appliesToSn,
-                        "appliesToTm":         selectedRowData[j].appliesToTm,
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.timeout(() => {
+                    let isDuplicateFound = false;
+                    for (let j = 0;j < selectedRowData.length && !isDuplicateFound;j++) {
+                        if (!this.checkIfSameRecordExist(selectedRowData[j].skillLevel)) {
+                            let row = {
+                                "GSkillsToEmpPk":      0,
+                                "gSkillsToEmpPk":      0,
+                                "skillLevel":          selectedRowData[j].skillLevel,
+                                "skillDesc":           selectedRowData[j].skillDesc,
+                                "businessUnit":        this.domain.selectedListRow.businessUnit,
+                                "origBusinessUnit":    selectedRowData[j].businessUnit,
+                                "dateSkillObtained":   null,
+                                "dateSkillExpires":    null,
+                                "rStatus":             "A",
+                                "dateExtended":        null,
+                                "revision":            1,
+                                //"dateExtended":             null,
+                                "reasonModified":      "",
+                                "dateModified":        null,
+                                "whoModified":         "",
+                                "testScore":           "",
+                                "testResult":          "",
+                                "dateResult":          null,
+                                "skillRelMtsn":        0,
+                                "attachmentGrp":       0,
+                                "nextEscDate":         null,
+                                "lastEscLoginid":      "",
+                                "pisn":                this.domain.selectedListRow.pisn,
+                                "skillReq":            "F",
+                                "courseOfStudy":       "",
+                                "schoolName":          "",
+                                "dateAttended":        null,
+                                "documentAchieved":    "",
+                                "designationAchieved": "",
+                                "escsn":               0,
+                                "appliesToAm":         selectedRowData[j].appliesToAm,
+                                "appliesToCa":         selectedRowData[j].appliesToCa,
+                                "appliesToGt":         selectedRowData[j].appliesToGt,
+                                "appliesToIp":         selectedRowData[j].appliesToIp,
+                                "appliesToNc":         selectedRowData[j].appliesToNc,
+                                "appliesToRi":         selectedRowData[j].appliesToRi,
+                                "appliesToSn":         selectedRowData[j].appliesToSn,
+                                "appliesToTm":         selectedRowData[j].appliesToTm,
 
-                    };
-                    this.tmSkillRelationListGridData.push(row);
-                    this.dataChanged();
-                } else {
-                    isDuplicateFound = true;
-                    this.warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
-                    this.warningMessage = this.warningMessage.replace("%1%", selectedRowData[j].skillLevel);
-                    angular.element("#tmSkillRelationWarningModal").modal("show");
-                }
-            }
+                            };
+                            this.tmSkillRelationListGridData.push(row);
+                            this.dataChanged();
+                        } else {
+                            isDuplicateFound = true;
+                            this.warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
+                            this.warningMessage = this.warningMessage.replace("%1%", selectedRowData[j].skillLevel);
+                            angular.element("#tmSkillRelationWarningModal").modal("show");
+                        }
+                    }
+                }, 0);
+            });
         }
     }
 
