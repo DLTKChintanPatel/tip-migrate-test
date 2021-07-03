@@ -172,9 +172,9 @@
             <div class=" col-sm-6 col-md-6 col-xs-12">
                 <fieldset class="scheduler-border tipitem">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                    <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.domain.dmData.dmRecord.relStringMtsn" ng-change="vm.commentChanged()" ng-disabled="vm.isStatusViewOnly"
+                    <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.domain.dmData.dmRecord.relStringMtsn" ng-change="vm.commentChanged()" ng-disabled="vm.isStatusViewOnly || vm.domain.selectedListRow.dmStatus === 'VD'"
                     ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:12')" ></textarea>
-                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isStatusViewOnly"></attachmentbar>
+                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isStatusViewOnly || vm.domain.selectedListRow.dmStatus === 'VD'"></attachmentbar>
                 </fieldset>
             </div>
             <div style="clear: both;"></div>
