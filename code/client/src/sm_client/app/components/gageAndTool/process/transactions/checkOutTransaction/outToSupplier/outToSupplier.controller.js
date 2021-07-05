@@ -1,4 +1,4 @@
-// LINT_TAG 38F94C820AD35D6C8CB8B3C2C56E06985D496633178F004FBB9960923F1090C3
+// LINT_TAG FB42CAB47A887A8611658C8EC5067C7F7A9FE28C4CB74D7FA4F40D33BD03F07B
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -112,7 +112,7 @@ class OutToSupplierController extends CheckOutTransactionController {
     }
 
     validateSupplierAndGetSiteCodes() {
-        //Some how siteCode was getting cleared on this server request
+        // Somehow siteCode was getting cleared on this server request
         let siteCode = this.domain.outToSupplierInfo.siteCode;
         if (this.domain.outToSupplierInfo.supplier) {
             let params = {
@@ -122,13 +122,14 @@ class OutToSupplierController extends CheckOutTransactionController {
             this.dataService.getSupplierName(params).then(data => {
                 this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 this.domain.supplierName = data.data.supplierName;
-                //assign back privious site code
+                // Assign back previous siteCode
                 this.domain.outToSupplierInfo.siteCode = siteCode;
                 if (this.siteCodeList && this.domain.outToSupplierInfo.siteCode && this.siteCodeList.indexOf(this.domain.outToSupplierInfo.siteCode) < 0) {
                     this.domain.outToSupplierInfo.siteCode = "";
                 }
                 if (this.isNullOrUndefined(this.domain.outToSupplierInfo.siteCode)) {
                     this.domain.outToSupplierInfo.siteCode = "";
+                }
             });
         } else {
             this.siteCodeList = [];
@@ -155,7 +156,7 @@ class OutToSupplierController extends CheckOutTransactionController {
     populatePoNumberFields() {
         let params = {
             "poNumber":     this.domain.outToSupplierInfo.poNumber,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.getPoNumberList( params ).then( data =>{
             if ( data.data.message ) {
