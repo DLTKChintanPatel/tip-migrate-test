@@ -1,4 +1,4 @@
-// LINT_TAG 6B8F10A9BC8C7987C7E2A968BC39FF729CBF9B213FB34A8FEF239EAA20EC306A
+// LINT_TAG 38F94C820AD35D6C8CB8B3C2C56E06985D496633178F004FBB9960923F1090C3
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -127,6 +127,8 @@ class OutToSupplierController extends CheckOutTransactionController {
                 if (this.siteCodeList && this.domain.outToSupplierInfo.siteCode && this.siteCodeList.indexOf(this.domain.outToSupplierInfo.siteCode) < 0) {
                     this.domain.outToSupplierInfo.siteCode = "";
                 }
+                if (this.isNullOrUndefined(this.domain.outToSupplierInfo.siteCode)) {
+                    this.domain.outToSupplierInfo.siteCode = "";
             });
         } else {
             this.siteCodeList = [];
