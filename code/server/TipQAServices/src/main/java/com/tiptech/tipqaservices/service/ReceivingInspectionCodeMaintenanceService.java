@@ -1,4 +1,4 @@
-// LINT_TAG F4EF816D05417B4D7554ADF02530B927A72B79316652AA7F208A67A11F5695C0
+// LINT_TAG 9301D8CE9832930859B31729B9CA812FEA92A8547AAE1A9DECEF54890930FBAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -785,14 +785,14 @@ public class ReceivingInspectionCodeMaintenanceService {
         if ( isCreate ) {
         
             // Validate Supplier
-            ValidationType validationType = ValidationType.fromString( "T" );
+            ValidationType validationType = ValidationType.fromString( "V" );
             resultPair = validationService.validateSupplier( rec.getSupplier(), businessUnit, validationType);
             addThisFailure( fails, resultPair, validationType, "supplier", warningsAccepted );
             
             // Validate Manufacturer
-            validationType = ValidationType.fromString( "T" );
+            validationType = ValidationType.fromString( "V" );
             resultPair = validationService.validateManufacturer( rec.getManufacturer(), buList, validationType);
-            addThisFailure( fails, resultPair, validationType, "supplier", warningsAccepted );
+            addThisFailure( fails, resultPair, validationType, "manufacturer", warningsAccepted );
         
         }
         
