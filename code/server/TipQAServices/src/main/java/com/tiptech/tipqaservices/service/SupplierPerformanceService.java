@@ -1,4 +1,4 @@
-// LINT_TAG B31B0E73D6816DFA5051A400C040CCA9471D07277CA9399BABA5DDDD895CEE0E
+// LINT_TAG FEB2E89B48E37496BC3FB6B72B30014FFCCF764E6D6236DFFBE243540662D589
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -814,7 +814,7 @@ public class SupplierPerformanceService {
         
         long daysDiff = 0;
 
-        if(useWorkDays.equals("T")) {
+        if("T".equals(useWorkDays)) {
             daysDiff = gWorkDaysDAO.getNoOfWorkDays(dateDeadline, dateTarget, businessUnit);
         } else {
             Date sDate = DateUtils.truncate(dateDeadline);
