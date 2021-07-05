@@ -1,6 +1,7 @@
-// LINT_TAG 2192C6CD050769E7E691F2508826E56C290C05B4547C1F907F1CF6E4928EF463
+// LINT_TAG 5631501BBF4A1B4C33D6F4D5E5C7C203643B26152BF0E5D3EDA62001FD470878
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
@@ -60,6 +61,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.$compile = $compile;
         this.$state = $state;
         this.isFromPreview = false;
+        this.isFromInitiate = false;
 
         this.openCommodityFindForm = openCommodityFindForm;
         this.assignVariables();
@@ -134,6 +136,7 @@ class AuditIdentificationController extends AuditProcessController {
         });
 
         $scope.$on('AM_INITIATE', () => {
+            self.isFromInitiate = true;
             self.openAuditSetParameters();
         });
 
@@ -479,6 +482,7 @@ class AuditIdentificationController extends AuditProcessController {
                     this.auditIdentificationData.amRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
                 }
                 this.auditIdentificationData.amRecord.siteCodeList.push("");
+                this.auditIdentificationData.amRecord.siteCode = "";
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -494,10 +498,10 @@ class AuditIdentificationController extends AuditProcessController {
         // Handle Supplier validation and site code population for preview and nonpreview state
         let supplier = "";
         let shoudlVerifySupplier = false;
-        if (!this.isFromPreview  && lodash.get(this, "auditIdentificationData.amRecord.supplier", null)) {
+        if (!this.isFromPreview && !this.isFromInitiate && lodash.get(this, "auditIdentificationData.amRecord.supplier", null)) {
             shoudlVerifySupplier = true;
             supplier = this.auditIdentificationData.amRecord.supplier;
-        } else if (this.isFromPreview && lodash.get(this, "setParams.supplier", null)) {
+        } else if ((this.isFromPreview || this.isFromInitiate) && lodash.get(this, "setParams.supplier", null)) {
             shoudlVerifySupplier = true;
             supplier = this.setParams.supplier;
         }
@@ -509,21 +513,25 @@ class AuditIdentificationController extends AuditProcessController {
             };
             this.auditIdentificationService.validateSupplier(params).then(data=>{
                 let currentSiteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (!this.isFromPreview) {
+                if (!this.isFromPreview && !this.isFromInitiate) {
                     this.auditIdentificationData.amRecord.siteCodeList = currentSiteCodeList;
                     this.auditIdentificationData.amRecord.vname = data.supplierName;
                     //assign back privious site code
                     this.auditIdentificationData.amRecord.siteCode = siteCode;
                 } else {
                     this.previewSiteCodeList = currentSiteCodeList;
+                    this.setParams.siteCode = "";
                 }
             });
-        } else if (this.isFromPreview) {
+        } else if (this.isFromPreview || this.isFromInitiate) {
             this.previewSiteCodeList = [];
+            this.setParams.siteCode = "";
         } else {
             this.auditIdentificationData.amRecord.siteCodeList = [];
             if (!this.isNullOrEmptyString(siteCode)) {
                 this.auditIdentificationData.amRecord.siteCodeList.push(siteCode);
+            } else {
+                this.auditIdentificationData.amRecord.siteCode = "";
             }
         }
     }
@@ -2266,8 +2274,10 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
-        if (this.isFromPreview) {
-            this.setParams.supplier = supplierRowData.supplierNumber;
+        if (this.isFromPreview || this.isFromInitiate) {
+            if (lodash.get(supplierRowData, "supplierNumber", null)) {
+                this.setParams.supplier = supplierRowData.supplierNumber;
+            }
             this.updateSiteCode();
             return;
         }
@@ -2475,6 +2485,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.unlockAudit();
         }
         this.isFromPreview = false;
+        this.isFromInitiate = false;
     }
 
     clickOkSetAuditParameters(isPreview) {
@@ -2483,6 +2494,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.warningMessage = this.getVariMessage("SUPPLIER_SITECODE_REQ_ON_AM_INITIATE");
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.isFromPreview = false;
+            this.isFromInitiate = false;
             return;
         }
 
@@ -2533,6 +2545,7 @@ class AuditIdentificationController extends AuditProcessController {
                 }
             }
             this.isFromPreview = false;
+            this.isFromInitiate = false;
             if (!isPreview) {
                 this.unlockAudit();
             }
