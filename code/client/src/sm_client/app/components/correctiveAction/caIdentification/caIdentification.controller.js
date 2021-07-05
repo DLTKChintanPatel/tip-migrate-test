@@ -1,4 +1,4 @@
-// LINT_TAG 69F14330E76B606B6AE37002645037B6889EC06B21A55A402584FDF3B0599F9E
+// LINT_TAG E050A096F217267E17D423704089380D53189619960F105D64565ED4CD026CB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1601,11 +1601,12 @@ class CaIdentificationController extends CorrectiveActionController {
     updateSiteCode(lookUpArrayIsReady) {
         if (this.caRecord) {
             if (this.userData.restrictSupplier) {
-                this.caRecord.siteCodeList = [];
+                this.caRecord.siteCodeList = [ "" ];
                 let caSupplier = this.caRecord.caSupplier;
                 for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
                     this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
                 }
+                this.caRecord.siteCodeList.sort();
                 if (lookUpArrayIsReady) {
                     //Auto select the supplier if there is only one to select and then lock the field
                     if (this.caRecord.supplierList.length == 1 && this.caRecord.siteCodeList.length == 1) {
@@ -1622,6 +1623,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
                 //Clear the sitecode on supplier number change
                 if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
+                    this.caRecord.siteCode = "";
+                }
+                if (this.isNullOrUndefined(this.caRecord.siteCode)) {
                     this.caRecord.siteCode = "";
                 }
             } else {
@@ -1660,6 +1664,9 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caIdentificationService.validateSupplier(params).then(data => {
                 this.caRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
+                    this.caRecord.siteCode = "";
+                }
+                if (this.isNullOrUndefined(this.caRecord.siteCode)) {
                     this.caRecord.siteCode = "";
                 }
             });
@@ -2603,6 +2610,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.doFocus();
             if (supplierRowData && supplierRowData.siteCode) {
                 this.caRecord.siteCode = supplierRowData.siteCode;
+            } else {
+                this.caRecord.siteCode = "";
             }
             this.dataModified();
         }
