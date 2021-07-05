@@ -1,4 +1,4 @@
-// LINT_TAG 49EF47B11E73929209517D327FB54BE4FC61F39ACD235E7E9D0573A56A09DE5C
+// LINT_TAG F9E11EDF72978FDCF76DDC9684764CE24C6945AEB8C9DC578FC121D79DC2DEC6
 package com.tiptech.tipqaservices.service;
 
 import org.springframework.http.HttpEntity;
@@ -39,7 +39,7 @@ public class InterfaceRestService {
     }
 
     ResponseEntity<String> post(String url, String requesBody) {
-        String fullUrl = httpServer + '/' + url + "$format=json";
+        String fullUrl = httpServer + '/' + url;
         HttpEntity<String> requestEntity = new HttpEntity<>(requesBody, httpHeaders);
         return restTemplate.postForEntity(fullUrl, requestEntity, String.class);
     }

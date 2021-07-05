@@ -1,4 +1,4 @@
-// LINT_TAG 702BB124E3427F4C141C2547871A851390E6B3C38844ACD9A6D1AD0C8E6B76A5
+// LINT_TAG D6EB9AC59B4F5A3CA0FFD5054B5EB84E72107C193F4C94194A0C8184631B7E9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -293,6 +293,7 @@ import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateAllRecordAssetElementDataRequestDTO;
+import com.tiptech.tipqaservices.dto.WitnessCompletionResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
@@ -4084,12 +4085,27 @@ public class ShopFloorService {
         return response;
     }
     
-    public SuccessDTO saveSfeWitnessTrans(SFEWitnessTransSaveRequestDTO req) throws Exception{
+    public WitnessCompletionResponseDTO saveSfeWitnessTrans(SFEWitnessTransSaveRequestDTO req) throws Exception{
         long memoSave = memoService.saveMemo("G", req.getBusinessUnit(), req.getWitnessComments(), null);
         req.setWitnessCommentMtsn(memoSave);
-        SuccessDTO response = new SuccessDTO();
+        WitnessCompletionResponseDTO response = new WitnessCompletionResponseDTO();
         response.setSuccess(shopFloorDAO.saveWitnessTrans(req));
+        changeOperationStatusToStarted(req, response);
         return response;
+    }
+
+    public void changeOperationStatusToStarted(SFEWitnessTransSaveRequestDTO request, WitnessCompletionResponseDTO response) throws Exception {
+        UpdateWorkOrderOperationStepsRequestDTO stepRec = new UpdateWorkOrderOperationStepsRequestDTO();
+        PropertyHelper.copyProperties(request, stepRec);
+        response.setOperationStatusChanged(false);
+        if ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus())) {
+            stepRec.setOperationStatus("S");
+            boolean isSuccess = startWorkOrderOperation(stepRec);
+            if (isSuccess) {
+                response.setOperationStatusChanged(isSuccess);
+                response.setChangedOperationStatus(stepRec.getOperationStatus());
+            }
+        }
     }
 
     public SFEWitnessTransResponseDTO getWitnessOpTransListForWitnessWithLoginIdDetails(SFEWitnessTransRequestDTO req){
