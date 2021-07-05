@@ -1,4 +1,4 @@
-// LINT_TAG 2120262B2BD80559BEB3638F142FEAF92116604E7FEC75702CA74FF76F6E800C
+// LINT_TAG FADBFD0613C047DA222918F6E2CE0C35F67FA8AC45BD642EB9554C35A0516923
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -106,7 +106,19 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.auditAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "SR",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
         super.setupAttachBars(this.commentAttachSettings);
+        super.setupAttachBars(this.auditAttachmentSettings);
         this.domain.allAttachmentBarSettings = [ this.commentAttachSettings ];
     }
 
@@ -325,8 +337,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         let row = this.getSelectedRowAudit();
         if (row != null) {
             this.selectedRowAudit = row;
-            this.commentAttachSettings.attachmentGrp = this.selectedRowAudit.attachmentGrp;
-            // this.commentText = row.commentText;
+            this.auditAttachmentSettings.attachmentGrp = this.selectedRowAudit.attachmentGrp;
         }
     }
 
@@ -405,6 +416,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             return;
         }
         this.smQAAuditGridConfig = this.getAuditListGridConfig(this.vari);
+        this.auditAttachmentSettings.attachmentGrp = 0;
         let row = rows[0];
         let params = {};
         params.businessUnit = row.businessUnit;
