@@ -1,4 +1,4 @@
-// LINT_TAG C2812939A64CE994D474E64E06FF060F7F75961ADF06789B50EEA44AF0AACB5A
+// LINT_TAG 9BA0C3B29DAD3AEB792463B266757792F967073EFD09227ACB63F75C57D66F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2461,6 +2461,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and ca.CA_PN = :partNumber\n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("_") || req.getProject().contains("%"))
+            {
+                sql.append("and am.PROJECT LIKE :project\n");
+            }
+            else{
+                sql.append("and am.PROJECT = :project\n");
+            }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getDateTo())){
             sql.append(" and am.DATE_STARTED < :dateTo \n");
@@ -2511,6 +2521,10 @@ public class AuditDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
             query.setParameter("partNumber", req.getPartNumber());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            query.setParameter("project", req.getProject());
         }
         
          query.setParameterList("businessUnitList", businessUnitList);
@@ -2886,6 +2900,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+           if(req.getProject().contains("_") || req.getProject().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+           }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
            if(req.getFactoryCode().contains("_") || req.getFactoryCode().contains("%"))
@@ -3019,6 +3043,16 @@ public class AuditDAO extends BaseDAO{
            }
            else{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
+           }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+           if(req.getProject().contains("_") || req.getProject().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
            }
         }
         
@@ -3199,6 +3233,16 @@ public class AuditDAO extends BaseDAO{
            else{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("_") || req.getProject().contains("%"))
+            {
+                sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+            }
+            else{
+                sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+            }
         }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
