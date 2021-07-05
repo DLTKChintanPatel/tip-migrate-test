@@ -1,7 +1,8 @@
-// LINT_TAG AB3CF5452548AC01C799A2503B4046C852F0FFB3F2B3D2CB2853983B1478EFEA
+// LINT_TAG 9FF799CCE2CD4AF19E0015D99FA8B69550613B5CCF1A6139E3AFBAE45DE1E3F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class StandardTextController extends ComponentController {
     constructor(name, standardTextService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -15,6 +16,7 @@ class StandardTextController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
         console.log("StandardText:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
@@ -154,8 +156,10 @@ class StandardTextController extends ComponentController {
     }
 
     cancelChanges() {
-        this.clearFlags();
-        this.Scope.$broadcast('STANDARD_TEXT_RECORD_CHANGED');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.clearFlags();
+            this.Scope.$broadcast('STANDARD_TEXT_RECORD_CHANGED');
+        });
     }
 
     clearFlags() {
@@ -164,7 +168,9 @@ class StandardTextController extends ComponentController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_STANDARD_TEXT_CHANGES');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.Scope.$broadcast('SAVE_STANDARD_TEXT_CHANGES');
+        });
     }
 
     dataModified() {

@@ -1,4 +1,4 @@
-// LINT_TAG 8E86B77A02E97473CF1691E6EED11B605035C031ED61CCF9A22DF1F517212B85
+// LINT_TAG 6ADFFC98FF2E7E45280591AAAC22EF4AF5A96F49B39C42DEDD44626C05033C57
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1487,6 +1487,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly ( disabled ) {
+        disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
         this.isStatusViewOnly = disabled;
         if (this.caRecord && this.caRecord.caStatus != "WCA" || this.domain.getCaPwadmin().allowProcWca !== "T") {
             disabled = true;
@@ -1862,7 +1863,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
+                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
                     let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev  == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls  == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCA" || canEditWithoutReverse);
@@ -1998,7 +1999,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         let params = {
             "currentLetter":  this.caLineItem.caLetter,
             "fromState":      this.$state.current.name,
-            "screenReadOnly": !this.domain.userHasEditAccess
+            "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit
         };
 
         if (this.isEditingRecord()) {

@@ -1,4 +1,4 @@
-// LINT_TAG DB33F3241F4490C5F2E63B052A6BC1647401CD8763D1E9A7A8ADEA3EA539287D
+// LINT_TAG 1582E39BEAD60B6A0340156F4B50227C3C70E70B8C27220017CA2061BC14182A
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -137,7 +137,8 @@ class ItemMasterControl extends ItemMasterController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.itemHoldAttachSettings = {
@@ -150,6 +151,7 @@ class ItemMasterControl extends ItemMasterController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.itemHoldAuditAttachSettings );

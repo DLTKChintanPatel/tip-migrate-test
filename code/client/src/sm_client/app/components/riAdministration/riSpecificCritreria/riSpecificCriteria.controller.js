@@ -1,4 +1,4 @@
-// LINT_TAG 44D01A454C2CBECEDA478357130BA2E7E6678DB70EF0C84FEEC5E52D98D2F06F
+// LINT_TAG 3D9FE4ADA15BABA8994155B74234C21B9513A152268D60528F3EADA18E0474D3
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -80,6 +80,8 @@ class RiSpecificCriteriaController extends ComponentController {
         this.isCritCreated = false;
 
         this.showError = false;
+
+        this.setReadOnlyFlags();
 
         super.activate();
     }
@@ -1507,6 +1509,12 @@ class RiSpecificCriteriaController extends ComponentController {
                     });
             }
         }
+    }
+
+    setReadOnlyFlags() {
+        this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
     }
 }
 
