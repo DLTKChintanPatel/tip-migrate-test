@@ -1,4 +1,4 @@
-// LINT_TAG 5DB1E49492FBA0C2995775AAAEE96379A1948EBED375013C9484F7D5F462F38D
+// LINT_TAG F7062E4AFC5ED41574C2BE0E5C2AD2502A8BA599757E7F8B95A2E6D9D96F6AE9
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -6,11 +6,11 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../grid/grid.controller';
 
 class LetterListController extends SupplierCommAdminController {
-    constructor(letterListService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(letterListService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(letterListService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, supplierCommAdminService) {
+        super('commLetterList', supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
-        this.letterListService = letterListService;
+        this.letterListService = supplierCommAdminService;
         this.vari = this.dataService.returnLanguage();
 
         $log.info('letterListService', letterListService);

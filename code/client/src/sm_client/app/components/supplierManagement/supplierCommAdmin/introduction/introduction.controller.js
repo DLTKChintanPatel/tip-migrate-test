@@ -1,16 +1,15 @@
-// LINT_TAG C54B5EEA839AB52C368A047D95BEEA7F1407BC31A4D2907FAE9543DCD89C1AFE
+// LINT_TAG D782FEC30D43D8B00FFE3C831FB16E91C5EF5FCF15028A8F6E6A7D4564AB0161
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 
 class IntroductionController extends SupplierCommAdminController {
-    constructor(introductionService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(introductionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(introductionService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, supplierCommAdminService) {
+        super('commIntro', supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
-        this.introductionService = introductionService;
+        this.introductionService = supplierCommAdminService;
         this.vari = this.dataService.returnLanguage();
-        this.name = 'commIntro';
 
         this.todaysDate = new Date();
 

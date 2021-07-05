@@ -1,16 +1,15 @@
-// LINT_TAG 42EA96226DE4BE9CE458DF4CD02242A9736142569BD2D1DD63399D5D704D76D8
+// LINT_TAG 5B7309FE63B57893C04070CD726981D9637E6727506016BAB00A783A7135E3E3
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 
 class ClosingController extends SupplierCommAdminController {
-    constructor(closingService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(closingService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(closingService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, supplierCommAdminService) {
+        super('commClosing', supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.closingService = closingService;
         this.vari = this.dataService.returnLanguage();
-        this.name = 'commClosing';
 
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {

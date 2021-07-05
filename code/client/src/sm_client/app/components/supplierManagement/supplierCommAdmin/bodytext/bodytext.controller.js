@@ -1,16 +1,15 @@
-// LINT_TAG 6B3EB94F63E4C39604F8321D12E820E981F074C837D1916196A19C24EC37404E
+// LINT_TAG EDC3C4532C2CE326DC910A76C7A6568B14A6220E0186585680F3D7C900821FD1
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 
 class BodytextController extends SupplierCommAdminController {
-    constructor(bodytextService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(bodytextService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(bodytextService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, supplierCommAdminService) {
+        super('commBody', supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
-        this.bodytextService = bodytextService;
+        this.bodytextService = supplierCommAdminService;
         this.vari = this.dataService.returnLanguage();
-        this.name = 'commBody';
 
         this.availablePeriods = this.bodytextService.getAvailablePeriods();
 

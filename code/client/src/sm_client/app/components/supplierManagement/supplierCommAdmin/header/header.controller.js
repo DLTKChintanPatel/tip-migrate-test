@@ -1,16 +1,15 @@
-// LINT_TAG C2698CF2265FA941C651B679520839A34A141A3086EE82B4CDE125C96BE2E776
+// LINT_TAG CCAC145D89FBF7E9A0026AE3A172883E4DFCEB6AC6FC8FDAA8DA36536C3A317B
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 
 class HeaderController extends SupplierCommAdminController {
-    constructor(headerService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(headerService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(headerService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, supplierCommAdminService) {
+        super('commHeader', supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.headerService = headerService;
         this.vari = this.dataService.returnLanguage();
-        this.name = 'commHeader';
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();

@@ -1,16 +1,15 @@
-// LINT_TAG 2B7BFF1C4BFFB748E21ACE5E3B0782D23848F8E31FA4728EC9A2DEFE9A836ED6
+// LINT_TAG 91A6407A04041E234DCD7D0FE1D6C146CBAB9184FBE8E141ECA36088AE082455
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 
 class ChartController extends SupplierCommAdminController {
-    constructor(chartService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(chartService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(chartService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, supplierCommAdminService) {
+        super('commChart', supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.chartService = chartService;
         this.vari = this.dataService.returnLanguage();
-        this.name = 'commChart';
 
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {

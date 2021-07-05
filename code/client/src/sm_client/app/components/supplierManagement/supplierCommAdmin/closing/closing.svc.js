@@ -1,10 +1,9 @@
+// LINT_TAG EAD5CA7FDF7D89AF07226F10C6FEF82229B64C16DBEC01006F91F34B650298A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 
-
 class ClosingService {
-
     constructor(dataService) {
         this.dataService = dataService;
     }
@@ -15,5 +14,5 @@ class ClosingService {
     }
 }
 
-ClosingService.factory.$inject = ['dataService', 'supplierCommAdmin'];
+ClosingService.factory.$inject = [ 'dataService' ];
 export default ClosingService;

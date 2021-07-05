@@ -1,12 +1,12 @@
-// LINT_TAG 33F780253EAEF82A4501946A20522AA73A649F3C0C72DE39D63CEE0F04B7E418
+// LINT_TAG CC1797882CB2EDE2BDC43C63037E960EF9BAF28D5EBEC8C00D746C039E399064
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 
 class SupplierCommAdminController extends SupplierManagementController {
-    constructor(supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('supplierCommAdmin', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
+    constructor(name, supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.parent = SupplierManagementController;
