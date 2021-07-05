@@ -1,4 +1,4 @@
-// LINT_TAG 846C27E2702FBD7108391FE7A99BC689E52C91B6349845D2F3B4AD911A039E56
+// LINT_TAG C2F718B3B775FC0BD6BB4F62D0EA801542503554CEFB4892DA40655558E9FD7A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2318,7 +2318,7 @@ class AppController extends ComponentController {
                                         "name":       lang.COMMODITY_TO_COMMON_RELATION,
                                         "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
                                         "parentName": "app.ipcommoditytocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827 ? this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827.accessType : "N",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121 ? this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121.accessType : "N",
                                         "module":     "SFE"
                                     },
                                     {
@@ -2326,7 +2326,7 @@ class AppController extends ComponentController {
                                         "name":       lang.COMMON_CRITERIA,
                                         "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
                                         "parentName": "app.ipcommoncriteria",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommCrit827 ? this.userData.menuAccessMap.SFEfrmIpCommCrit827.accessType : "N",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCommCrit121 ? this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType : "N",
                                         "module":     "SFE"
                                     },
                                     {
@@ -2341,7 +2341,7 @@ class AppController extends ComponentController {
                                         "name":       lang.OPERATION_COMMON_RELATION,
                                         "url":        "app.operationtocommonrelation.operationtocommonquery",
                                         "parentName": "app.operationtocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpOperationToCrit827 ? this.userData.menuAccessMap.SFEfrmIpOperationToCrit827.accessType : "N",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpOperationToCrit121 ? this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType : "N",
                                         "module":     "SFE"
                                     },
                                     {
@@ -2349,7 +2349,7 @@ class AppController extends ComponentController {
                                         "name":       lang.PART_GROUP_TO_COMMON_RELATION,
                                         "url":        "app.partgrouptocommonrelation.partgrouptocommonquery",
                                         "parentName": "app.partgrouptocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpPgrpToCrit827 ? this.userData.menuAccessMap.SFEfrmIpPgrpToCrit827.accessType : "N",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 ? this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType : "N",
                                         "module":     "SFE"
                                     },
                                     {
@@ -2357,7 +2357,7 @@ class AppController extends ComponentController {
                                         "name":       lang.PROCESS_TO_COMMON_RELATION,
                                         "url":        "app.processtocommonrelation.processtocommonquery",
                                         "parentName": "app.processtocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpProcessToCrit827 ? this.userData.menuAccessMap.SFEfrmIpProcessToCrit827.accessType : "N",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpProcessToCrit121 ? this.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType : "N",
                                         "module":     "SFE"
                                     },
                                     {
@@ -2372,7 +2372,7 @@ class AppController extends ComponentController {
                                         "name":       lang.SPECIFIC_CRITERIA,
                                         "url":        "app.specificcriteria.specificcriteriaquery",
                                         "parentName": "app.specificcriteria",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCriteria827 ? this.userData.menuAccessMap.SFEfrmIpCriteria827.accessType : "N",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N",
                                         "module":     "SFE"
 
                                     },
