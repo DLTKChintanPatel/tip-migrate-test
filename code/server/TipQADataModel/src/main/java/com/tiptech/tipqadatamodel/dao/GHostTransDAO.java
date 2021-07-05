@@ -1,4 +1,4 @@
-// LINT_TAG C46DE049A38A4030966432A89D84BE892AA9F487C557C9ABF53ADB7215B634E2
+// LINT_TAG CB03BCD2452172405E92C6735409EC0C1E70282EF94B1F6530FEE11A958975C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -178,6 +178,27 @@ public class GHostTransDAO extends BaseDAO{
             session.detach(response);
         }
         return response;
+    }
+
+    @Transactional
+    public List<GHostTrans> getGHostTransRecords(List<String> moduleCodeList, String transStat, String businessUnit) throws Exception {
+        List<GHostTrans> gHostTrans = new ArrayList<>();
+        if(moduleCodeList.isEmpty()) {
+            return gHostTrans;
+        }
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GHostTrans> criteria = builder.createQuery(GHostTrans.class);
+        Root<GHostTrans> root = criteria.from(GHostTrans.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
+        predicates.add(builder.in(root.get("moduleCode")).value(moduleCodeList));
+        predicates.add(builder.equal(root.get("transtat"), transStat));
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.desc(root.get("dateModified")));
+        gHostTrans = session.createQuery(criteria).list();
+        return gHostTrans;
     }
 
 

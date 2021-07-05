@@ -1,4 +1,4 @@
-// LINT_TAG 9A685B1E7E653C46F1F9C6031027D510A2CAB494CC84176E09298475C9F2786
+// LINT_TAG 168AC2C66261422E0CD255A328746B1E6D2D6511E77082521BA8766550B36463
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,10 +71,14 @@ public class CustomerDAO {
         sql.append("    G_CUSTOMER_SITES.PHONE_NUMBER, \n");
         sql.append("    G_CUSTOMER_SITES.FAX_NUMBER, \n");
         sql.append("    G_CUSTOMER_SITES.EMAIL_ADDRESS, \n");
-        sql.append("    G_CUSTOMER_SITES.INSTITUTION \n");
+        sql.append("    G_CUSTOMER_SITES.INSTITUTION, \n");
+        sql.append("    G_CUSTOMER_SITES.SITE_ID \n");
         sql.append("    FROM G_CUSTOMER \n");
         sql.append("    LEFT JOIN G_CUSTOMER_SITES ON (G_CUSTOMER.CUSTOMER_NUMBER = G_CUSTOMER_SITES.CUSTOMER_NUMBER) \n");
         sql.append("    AND (G_CUSTOMER.BUSINESS_UNIT = G_CUSTOMER_SITES.BUSINESS_UNIT) \n");
+        if (req.isSiteIdSpecificSite() && req.getSiteId() != null) {
+            sql.append("  AND (G_CUSTOMER_SITES.SITE_ID = :siteId) \n");
+        }
         sql.append("    WHERE  G_CUSTOMER.BUSINESS_UNIT IN (:businessUnit) AND G_CUSTOMER.R_STATUS = 'A' \n");
 
         if (!StringHelper.isNullorEmpty(req.getCustomer())) {
@@ -128,9 +132,6 @@ public class CustomerDAO {
         }
         if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {
             sql.append("  AND (G_CUSTOMER.APPLIES_TO_FRACAS = :appliesToFracas) \n");
-        }
-        if (req.getSiteId() != null) {
-            sql.append("  AND (G_CUSTOMER_SITES.SITE_ID = :siteId) \n");
         }
         sql.append(" ORDER BY G_CUSTOMER.CUSTOMER_NAME ASC \n");
 
