@@ -15,6 +15,7 @@ class SupplierCategoryDomain {
         this.currentSelectedCategoryRecord = null;
         this.isCategoryCreating = false;
         this.allAttachmentBarSettings = [];
+        this.lastCheckedSupplierCategory = '';
     }
 
     dataModified() {
@@ -22,6 +23,7 @@ class SupplierCategoryDomain {
         this.createNewDisable = true;
         this.deleteDisable = true;
         this.dataEdited = true;
+        this.lastCheckedSupplierCategory = '';
     }
 
     resetDataModifiedFlags() {
@@ -30,6 +32,7 @@ class SupplierCategoryDomain {
         this.deleteDisable = false;
         this.dataEdited = false;
         this.shouldUpdateCategoryList = false;
+        this.lastCheckedSupplierCategory = '';
     }
 
     setOriginalSrCategorySpecificData(record) {

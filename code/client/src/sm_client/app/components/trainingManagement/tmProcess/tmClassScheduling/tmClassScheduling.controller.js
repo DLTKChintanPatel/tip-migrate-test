@@ -1,9 +1,10 @@
-// LINT_TAG F8EE8BEFCAEDC1E6102D35730F65B54A8E8DC7F10C778A339D3AEC239F30B19E
+// LINT_TAG FDC715B6B9644573689BD0DB4BA4DB87863F347BB883E8B5F3E00E47FCF542CF
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 import GridController, { getGridInstance, gridDeleteRow, gridDoubleClick, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class TmClassSchedulingController extends ComponentController {
     constructor ( name, dataService, tmclassschedulingdomain, tmclassschedulingservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
@@ -22,6 +23,7 @@ class TmClassSchedulingController extends ComponentController {
         this.tmClassSchedulingService = tmclassschedulingservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.allAttachmentBarSettings = [];
         this.name = name;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -84,44 +86,46 @@ class TmClassSchedulingController extends ComponentController {
 
     saveData(record) {
         if (record && this.validateData(record)) {
-            record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
-            record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
-            this.convertDateBackToDbCompatible(record);
-            record.trainingClassDesc = angular.copy(record.courseDesc);
-            let params = {
-                "isNew":                 this.domain.newRecord,
-                "tmClassScheduleDTO":    record,
-                "businessUnit":          this.userData.businessUnit,
-                "isClassUpdated":        true,
-                "isClassPurposeRevised": record.isClassPurposeRevised,
-                "isInstCommentsRevised": record.isInstCommentsRevised,
-                "userAcceptedWarnings":  this.userAcceptedAllWarnings
-            };
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
+                record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
+                this.convertDateBackToDbCompatible(record);
+                record.trainingClassDesc = angular.copy(record.courseDesc);
+                let params = {
+                    "isNew":                 this.domain.newRecord,
+                    "tmClassScheduleDTO":    record,
+                    "businessUnit":          this.userData.businessUnit,
+                    "isClassUpdated":        true,
+                    "isClassPurposeRevised": record.isClassPurposeRevised,
+                    "isInstCommentsRevised": record.isInstCommentsRevised,
+                    "userAcceptedWarnings":  this.userAcceptedAllWarnings
+                };
 
-            this.saveUpdateClassScheduling( params )
-                .then( data => {
-                    $log.info( 'saveUpdateClassScheduling: ', data );
-                    if ( data.message ) {
-                        this.handleValidationErrors(data.message, record);
-                        // this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        // angular.element("#warningMessTmClassScheduling").modal("show");
-                    } else {
-                        let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                        this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
-                        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
-                        if ( this.domain.newRecord == true ) {
-                            this.domain.originalGridData.push( data.tmClassScheduleDTO[0] );
-                            this.domain.currentGridResults.push( data.tmClassScheduleDTO[0] );
-                            this.domain.currentRecordIndex = ( this.domain.currentGridResults.length - 1 );
+                this.saveUpdateClassScheduling( params )
+                    .then( data => {
+                        $log.info( 'saveUpdateClassScheduling: ', data );
+                        if ( data.message ) {
+                            this.handleValidationErrors(data.message, record);
+                            // this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            // angular.element("#warningMessTmClassScheduling").modal("show");
                         } else {
-                            this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO[0];
-                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];
+                            let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                            this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
+                            this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+                            if ( this.domain.newRecord == true ) {
+                                this.domain.originalGridData.push( data.tmClassScheduleDTO[0] );
+                                this.domain.currentGridResults.push( data.tmClassScheduleDTO[0] );
+                                this.domain.currentRecordIndex = ( this.domain.currentGridResults.length - 1 );
+                            } else {
+                                this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO[0];
+                                this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];
+                            }
+                            this.userAcceptedAllWarnings = false;
+                            this.domain.saveCancel();
+                            this.segmentScope.$broadcast('RECORD_CHANGED');
                         }
-                        this.userAcceptedAllWarnings = false;
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('RECORD_CHANGED');
-                    }
-                } );
+                    } );
+            });
         }
     }
 
@@ -243,18 +247,20 @@ class TmClassSchedulingController extends ComponentController {
     }
 
     cancelData() {
-        if (this.domain.newRecord) {
-            if (this.domain.currentSelectedRecord) {
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.newRecord) {
+                if (this.domain.currentSelectedRecord) {
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('CANCEL_DATA');
+                } else {
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
+                }
             } else {
                 this.domain.saveCancel();
-                this.navToQueryTab();
+                this.segmentScope.$broadcast('CANCEL_DATA');
             }
-        } else {
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-        }
+        });
     }
 
     createNewSegment() {

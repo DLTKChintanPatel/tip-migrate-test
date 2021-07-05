@@ -1,4 +1,4 @@
-// LINT_TAG FDE53EC856D7D89636D56BED4299B9E76CBCCEBEAF0BD44917F746C979385C63
+// LINT_TAG E4D67C138BDD2CB1DCF3F534F5A01607F52C408FDAA124A48B1845E01B725F67
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -151,11 +151,11 @@ class GageRRController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.currentGridResults && !this.domain.dataChanged && this.domain.currentGageRRRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && !this.domain.dataChanged && this.domain.currentGageRRRecordIndex > 0 );
     }
 
     allowNext () {
-        return ( this.domain.currentGridResults && !this.domain.dataChanged && this.domain.currentGageRRRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && !this.domain.dataChanged && this.domain.currentGageRRRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
     }
 
     isGageRRViewOnly() {

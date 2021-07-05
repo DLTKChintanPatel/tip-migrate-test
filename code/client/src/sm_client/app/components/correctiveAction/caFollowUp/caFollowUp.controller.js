@@ -1,4 +1,4 @@
-// LINT_TAG A0E00F8E4BB2FF97B9DCF648D7CDEDDDF6820C89CFAA71D03267D2BDDDA9EB0C
+// LINT_TAG B9F8F1F9881C6A17CA2EB6B8455CA354E7C0F07E7996B06B39D2D580415328C8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -898,6 +898,7 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly ( disabled ) {
+        disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
         this.isStatusViewOnly = disabled;
         if (this.caRecord && this.caRecord.caStatus != "WFL" || this.domain.getCaPwadmin().allowProcWfl !== "T") {
             disabled = true;
@@ -996,7 +997,7 @@ class CaFollowUpController extends CorrectiveActionController {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
+                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
                     let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                     (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WFL" || canEditWithoutReverse);
@@ -1334,7 +1335,7 @@ class CaFollowUpController extends CorrectiveActionController {
     openTaskPlanning () {
         let params = {
             "fromState":      this.$state.current.name,
-            "screenReadOnly": !this.domain.userHasEditAccess
+            "screenReadOnly": !this.domain.userHasEditAccess  || !this.domain.relatedCaTypeAllowsEdit
         };
         this.$state.go( 'app.correctiveaction.cataskplan', params );
     }

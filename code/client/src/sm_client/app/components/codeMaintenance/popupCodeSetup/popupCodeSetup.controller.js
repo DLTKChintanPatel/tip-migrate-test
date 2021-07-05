@@ -1,4 +1,4 @@
-// LINT_TAG 19698F82C0175FF420011D436363AD2F61901FC8C8AEB41B3307F918E09A7C4
+// LINT_TAG 8869190BA3957300CB7FD863916B07BA47842161325CF993789737D36FA839DF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -46,6 +46,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         treeListConfig.parentIdExpr = 'parentPk';
         treeListConfig.columnAutoWidth = true;
         treeListConfig.expandedExpr = 'isExpanded';
+        treeListConfig.focusedRowEnabled = true,
         treeListConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true
@@ -58,13 +59,19 @@ class PopupCodeSetupController extends CodeMaintenanceController {
             if (keys.length == 0 && this.newPopupCode == false) {
                 e.component.selectRowsByIndexes(0);
                 this.selectedPopupCodeIndex = 0;
-                this.selectedPopupCode = this.popupCodeSetupGridData[this.selectedPopupCodeIndex];
+                //this.selectedPopupCode = this.popupCodeSetupGridData[this.selectedPopupCodeIndex];
+                this.selectedPopupCode = e.component.getSelectedRowsData()[0];
+                if (this.selectedPopupCode && this.selectedPopupCode.gdllCodesPk) {
+                    e.component.option("focusedRowKey", this.selectedPopupCode.gdllCodesPk);
+                }
             }
         };
         treeListConfig.onSelectionChanged = (e) => {
             if (!this.popupCodeSetupDataEdited) {
                 this.selectedPopupCode = e.selectedRowsData;
                 this.selectedPopupCodeIndex = this.popupCodeSetupGridData.indexOf(e.selectedRowsData[0]);
+            } else {
+                e.component.selectRowsByIndexes( this.selectedPopupCodeIndex );
             }
             if (this.selectedPopupCode.length > 0  && !this.newPopupCode) {
                 this.enableDelete = true;
@@ -84,7 +91,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
                 e.component.columnOption("loginId", "allowEditing", false);
             } else {
                 this.enableDelete = true;
-                e.component.columnOption("codeId", "allowEditing", e.key == null);
+                e.component.columnOption("codeId", "allowEditing", e.key == 'new');
                 e.component.columnOption("codeDesc", "allowEditing", true);
                 e.component.columnOption("loginId", "allowEditing", this.currentSelectedPopupName.formDesc == "NC Predisposition Popup (13)" &&  this.currentSelectedPopupCode.codeName == "Department Responsible");
             }
@@ -95,7 +102,13 @@ class PopupCodeSetupController extends CodeMaintenanceController {
             if (this.popupCodeSetupDataEdited == true && index != this.selectedPopupCodeIndex) {
                 e.cancel = true;
             }
-            this.popupCodeSetupDataEdited = true;
+            //this.popupCodeSetupDataEdited = true;
+        };
+        treeListConfig.onFocusedRowChanged = (e) => {
+            if (this.popupCodeSetupDataEdited) {
+                e.cancel = true;
+                e.component.option("focusedRowKey", this.selectedPopupCode.gdllCodesPk);
+            }
         };
         treeListConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
@@ -158,7 +171,13 @@ class PopupCodeSetupController extends CodeMaintenanceController {
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false
-            }
+            },
+            // {
+            //     "alignment":    'center',
+            //     "dataField":    'gdllCodesPk',
+            //     "caption":      "CODE",
+            //     "allowEditing": false
+            // }
         ];
         return columns;
     }
@@ -254,7 +273,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         this.popupCodeSetupDataEdited = true;
         this.newPopupCode = true;
         let params = {
-            "gdllCodesPk":  null,
+            "gdllCodesPk":  "new",
             "codetypeSn":   this.currentSelectedPopupCode.codeTypeSn,
             "codeId":       "",
             "codeDesc":     "",
@@ -265,7 +284,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
             "parentPk":     parentPk
         };
         this.popupCodeSetupGridData.push(params);
-        //let treeList = getTreeListInstance(this.popupCodeSetupGridContainer);
+        let treeList = getTreeListInstance(this.popupCodeSetupGridContainer);
         //let treeRowIndex;
         if (parentPk > 0) {
             this.parentIndex = this.selectedPopupCodeIndex;
@@ -280,7 +299,14 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         //    treeList.expandRow(treeRowIndex);
         //}
         //treeRowIndex = treeList.getRowIndexByKey(this.selectedPopupCode.gdllCodesPk);
-        //treeList.selectRowsByIndexes(treeRowIndex);
+        let paramList = [];
+        paramList.push(params);
+        setTimeout(() => {
+            //treeList.selectRowsByIndexes(this.selectedPopupCodeIndex);
+            //treeList.navigateToRow(this.selectedPopupCodeIndex);
+            treeList.option("focusedRowKey", "new");
+            treeList.selectRows(paramList);
+        }, 500);
     }
 
     rowCancelChanges() {
@@ -299,6 +325,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
                 }
                 let treeList = getTreeListInstance(this.popupCodeSetupGridContainer);
                 treeList.selectRows(this.selectedPopupCode, false);
+                treeList.option("focusedRowKey", this.selectedPopupCode.gdllCodesPk);
             }
         } else {
             this.selectedPopupCode = this.selectedPopupCodeCopy;
@@ -372,6 +399,9 @@ class PopupCodeSetupController extends CodeMaintenanceController {
                 "isReactivation":   false,
                 "allowNestedCodes": this.currentSelectedPopupName.allowNestedCodes
             };
+            if (this.newPopupCode) {
+                params.gDllCodeRecord.gdllCodesPk = null;
+            }
             this.savePopupData(params);
         }
     }

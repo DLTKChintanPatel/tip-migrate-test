@@ -1,10 +1,11 @@
-// LINT_TAG 3925712BA75BD234E702A5063D488A841F1FF560B9E836FF2378F4ACBF4E923D
+// LINT_TAG EFC8F2F6269802099744110BC1D2C0065670441F2A099EC42439F27954D10131
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class TmSkillLevelController extends ComponentController {
     constructor ( name, dataService, tmskillleveldomain, tmskilllevelservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
@@ -22,6 +23,7 @@ class TmSkillLevelController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.getSetupParams();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.allAttachmentBarSettings = [];
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -158,67 +160,69 @@ class TmSkillLevelController extends ComponentController {
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
         if (this.domain.selectedListRow) {
-            this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentText);
-            this.domain.selectedListRow.trainingText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.trainingText);
-            let params = {
-                "gInspSkillLevel":             this.domain.selectedListRow,
-                "businessUnit":                this.domain.selectedListRow.businessUnit,
-                "isCreating":                  ( this.domain.selectedListRow.ginspSkillLevelPk != 0 && this.domain.selectedListRow.ginspSkillLevelPk > 0 ) ? false : true,
-                "isUpdating":                  !isDeleting && this.domain.selectedListRow.ginspSkillLevelPk > 0 ? true : false,
-                "isDeleting":                  isDeleting ? true : false,
-                "isReactivating":              isReactivating ? true : false,
-                "isAppicableProcModified":     this.domain.isGridDataModifiedApplicableGrid,
-                "isPreqReqSkillModified":      this.domain.isGridDataModifiedPreReqGrid,
-                "isCourseIdModified":          this.domain.isGridDataModifiedCourseTempGrid,
-                "tmSkillToProcList":           this.domain.applicableProcList,
-                "tmSkillToPrereqSkillList":    this.domain.preqSkillsReqList,
-                "tmSkillToCourseTemplateList": this.domain.courseTempList
-            };
-            params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
-            if ((params.isCreating || params.isUpdating) && !this.validateData()) {
-                return;
-            }
-            this.dataService.saveUpdateDeleteSkillLevelRecord( params ).then( data =>{
-                $log.info( "saveDataToDb result: ", data );
-                if ( data.data.message ) {
-                    this.handleValidationErrors(data.data.message);
-                    // this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    // angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
-                } else {
-                    let index = this.domain.tmSkillLevelGridData.findIndex(row => row.skillLevel == this.domain.selectedListRow.skillLevel && row.revision == this.domain.selectedListRow.revision && row.businessUnit == this.domain.selectedListRow.businessUnit);
-                    if (params.isUpdating && !params.isReactivating) {
-                        if (index != -1) {
-                            this.domain.tmSkillLevelGridData[index] = data.data.gInspSkillLevel;
-                        }
-                        this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex] = data.data.gInspSkillLevel;
-                    } else if (params.isCreating) {
-                        this.domain.tmSkillLevelGridData.push(data.data.gInspSkillLevel);
-                        this.domain.currentGridResults.push(data.data.gInspSkillLevel);
-                        this.domain.currentTmSkillLevelRecordIndex = this.domain.currentGridResults.length - 1;
-                    } else if (params.isDeleting || params.isReactivating) {
-                        if (index != -1) {
-                            this.domain.tmSkillLevelGridData.splice(index, 1);
-                        }
-                        if (this.domain.currentGridResults.length > 0) {
-                            this.domain.currentGridResults.splice(this.domain.currentTmSkillLevelRecordIndex, 1);
-                            if (this.domain.currentTmSkillLevelRecordIndex > 0) {
-                                this.domain.currentTmSkillLevelRecordIndex--;
-                            }
-                        }
-
-                        if (this.domain.tmSkillLevelGridData.length == 0) {
-                            this.setRecord(null, this.Scope);
-                            this.$state.go("app.trainingmanagement.tmskilllevel.tmskilllevelquery");
-                        }
-
-                        this.setRecord(this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex], this.Scope);
-                        this.parentScope.$broadcast('DATA_DELETED_OR_REACTIVATED');
-
-                        return;
-                    }
-                    this.userAcceptedAllWarnings = false;
-                    this.setRecord(data.data.gInspSkillLevel, this.Scope);
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentText);
+                this.domain.selectedListRow.trainingText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.trainingText);
+                let params = {
+                    "gInspSkillLevel":             this.domain.selectedListRow,
+                    "businessUnit":                this.domain.selectedListRow.businessUnit,
+                    "isCreating":                  ( this.domain.selectedListRow.ginspSkillLevelPk != 0 && this.domain.selectedListRow.ginspSkillLevelPk > 0 ) ? false : true,
+                    "isUpdating":                  !isDeleting && this.domain.selectedListRow.ginspSkillLevelPk > 0 ? true : false,
+                    "isDeleting":                  isDeleting ? true : false,
+                    "isReactivating":              isReactivating ? true : false,
+                    "isAppicableProcModified":     this.domain.isGridDataModifiedApplicableGrid,
+                    "isPreqReqSkillModified":      this.domain.isGridDataModifiedPreReqGrid,
+                    "isCourseIdModified":          this.domain.isGridDataModifiedCourseTempGrid,
+                    "tmSkillToProcList":           this.domain.applicableProcList,
+                    "tmSkillToPrereqSkillList":    this.domain.preqSkillsReqList,
+                    "tmSkillToCourseTemplateList": this.domain.courseTempList
+                };
+                params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
+                if ((params.isCreating || params.isUpdating) && !this.validateData()) {
+                    return;
                 }
+                this.dataService.saveUpdateDeleteSkillLevelRecord( params ).then( data =>{
+                    $log.info( "saveDataToDb result: ", data );
+                    if ( data.data.message ) {
+                        this.handleValidationErrors(data.data.message);
+                        // this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        // angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
+                    } else {
+                        let index = this.domain.tmSkillLevelGridData.findIndex(row => row.skillLevel == this.domain.selectedListRow.skillLevel && row.revision == this.domain.selectedListRow.revision && row.businessUnit == this.domain.selectedListRow.businessUnit);
+                        if (params.isUpdating && !params.isReactivating) {
+                            if (index != -1) {
+                                this.domain.tmSkillLevelGridData[index] = data.data.gInspSkillLevel;
+                            }
+                            this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex] = data.data.gInspSkillLevel;
+                        } else if (params.isCreating) {
+                            this.domain.tmSkillLevelGridData.push(data.data.gInspSkillLevel);
+                            this.domain.currentGridResults.push(data.data.gInspSkillLevel);
+                            this.domain.currentTmSkillLevelRecordIndex = this.domain.currentGridResults.length - 1;
+                        } else if (params.isDeleting || params.isReactivating) {
+                            if (index != -1) {
+                                this.domain.tmSkillLevelGridData.splice(index, 1);
+                            }
+                            if (this.domain.currentGridResults.length > 0) {
+                                this.domain.currentGridResults.splice(this.domain.currentTmSkillLevelRecordIndex, 1);
+                                if (this.domain.currentTmSkillLevelRecordIndex > 0) {
+                                    this.domain.currentTmSkillLevelRecordIndex--;
+                                }
+                            }
+
+                            if (this.domain.tmSkillLevelGridData.length == 0) {
+                                this.setRecord(null, this.Scope);
+                                this.$state.go("app.trainingmanagement.tmskilllevel.tmskilllevelquery");
+                            }
+
+                            this.setRecord(this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex], this.Scope);
+                            this.parentScope.$broadcast('DATA_DELETED_OR_REACTIVATED');
+
+                            return;
+                        }
+                        this.userAcceptedAllWarnings = false;
+                        this.setRecord(data.data.gInspSkillLevel, this.Scope);
+                    }
+                });
             });
         }
     }
@@ -339,17 +343,19 @@ class TmSkillLevelController extends ComponentController {
     }
 
     cancelEdit () {
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.recordCreationInProcess = false;
-        this.domain.dataChanged = false;
-        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex] = angular.copy(this.domain.originalRecord);
-        this.domain.selectedListRow.isAttachmentRevised = "F";
-        this.domain.selectedListRow.isCommentTextRevised = "F";
-        this.domain.selectedListRow.isTrainingTextRevised = "F";
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.recordCreationInProcess = false;
+            this.domain.dataChanged = false;
+            this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex] = angular.copy(this.domain.originalRecord);
+            this.domain.selectedListRow.isAttachmentRevised = "F";
+            this.domain.selectedListRow.isCommentTextRevised = "F";
+            this.domain.selectedListRow.isTrainingTextRevised = "F";
+            this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     validateData() {
@@ -617,16 +623,6 @@ class TmSkillLevelController extends ComponentController {
                 this.domain.tmSetup = data.data.setup;
             }
         });
-    }
-
-    isTheAppChangingState() {
-        let appChangingState = false;
-        let goingToState = super.getGoingToState();
-        if ((!goingToState.includes("app.trainingmanagement.tmskilllevel.tmskillleveltraining"))
-            && (!goingToState.includes("app.trainingmanagement.tmskilllevel.tmskillleveldetail"))) {
-            appChangingState = true;
-        }
-        return appChangingState;
     }
 }
 

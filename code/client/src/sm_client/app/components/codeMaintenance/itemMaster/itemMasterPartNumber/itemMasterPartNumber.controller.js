@@ -1,4 +1,4 @@
-// LINT_TAG 75EE03A44B420A419ACC08056BBDC193F4B1FDCDD7B1381AAFEC372CBD45DD38
+// LINT_TAG 34AE3717DB6FF37E71B208B12D0E0D70035D8C8D0218AB47D29AC6CC38BB3227
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -845,9 +845,21 @@ class ItemMasterPartNumber extends ItemMasterController {
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 // this.showHideQtySection();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.revisionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.durationView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.traceView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.extraView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.temperatureControlView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     // Look at code starting from here on Friday
