@@ -1,4 +1,4 @@
-// LINT_TAG 4094A2525AE702EBB46E5BF0B60E2D585F4316365C988FF381CB80A24EF6409
+// LINT_TAG 832D07049D1090CCA1D59059B04F71D1D74339A6280E1EA28D682B67144D5829
 /**
  * Base controller class
  */
@@ -63,6 +63,7 @@ class ComponentController {
             $log.info("CAPTURED StateChange.");
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
+            self.goingToStateParams = toParams;
             self.buChanged = true;
             var api = fromState.name !== "" ? "" : "login";
             this.dataService.updateLoggedInUsers(api);
@@ -420,6 +421,11 @@ class ComponentController {
     getGoingToState() {
         return this.goingToState;
     }
+
+    getGoingToStateParams() {
+        return this.goingToStateParams;
+    }
+
     checkStates() {
         if (this.stateTransitionList.includes(this.leavingState) && this.stateToList.includes(this.goingToState)) {
             console.log("CONTAINS TRUE");
