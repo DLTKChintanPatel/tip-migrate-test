@@ -1,4 +1,4 @@
-// LINT_TAG 6A492A6D494A25EBFE819DD06AB7733D35822843049D1C71E67B74D02606132A
+// LINT_TAG 1F03FECEB8F3E523EB4FD505BA7ED8D52F3C5D313F89851A426FE2540F67BE4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GUiElementsData;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GtCustomData;
+import com.tiptech.tipqadatamodel.domain.ImCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
@@ -1721,4 +1722,65 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         FmeCustomData result = (FmeCustomData) cr.uniqueResult();
         return result;
-    }}
+    }
+
+    public List<ImCustomData> getImCustomElementData(long gitemMasterPk, String screenName, List<Long> elementIdList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return (List<ImCustomData>) getCustomElementData(session, gitemMasterPk, screenName, elementIdList, businessUnit, "IM_CUSTOM_DATA", "G_ITEM_MASTER_PK", ImCustomData.class);
+    }
+
+
+    public List<?> getCustomElementData(Session session, long moduleSn, String screenName, List<Long> elementIdList, String businessUnit, String customTableName, String moduleSnFieldName, Class domainClass) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                "FROM " + customTableName +" A\n" +
+                "LEFT JOIN " + customTableName + " B\n" +
+                "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
+                "AND A." + moduleSnFieldName + " = B." + moduleSnFieldName + "\n" );
+        sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
+                "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
+                "AND A.REVISION    < B.REVISION\n" +
+                "WHERE B.REVISION  IS NULL\n" +
+                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                "AND A." + moduleSnFieldName + " = :moduleSn \n" +
+                "AND A.BUSINESS_UNIT = :businessUnit \n" +
+                "AND A.SCREEN_NAME = :screenName \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(domainClass);
+        query.setParameter("moduleSn", moduleSn);
+        query.setParameter("screenName", screenName);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("elementIdList", elementIdList);
+        List<?> result = query.list();
+        return result;
+    }
+
+
+    public Object getAlreadySaveCustomData(long elementId, long moduleSn, String businessUnit, String screenName, String customTableName, String moduleSnFieldName, Class domain) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(" SELECT *\n");
+        sb.append(" FROM " + customTableName  +"\n");
+        sb.append(" WHERE ELEMENT_ID = :elementId \n");
+        sb.append(" AND " + moduleSnFieldName +" = :moduleSn\n");
+        sb.append(" AND BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" AND REVISION = (SELECT MAX(REVISION)\n");
+        sb.append(" FROM "+ customTableName +"\n");
+        sb.append(" WHERE ELEMENT_ID = :elementId \n");
+        sb.append(" AND " + moduleSnFieldName + " = :moduleSn )\n");
+        sb.append(" AND SCREEN_NAME = :screenName");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("moduleSn", moduleSn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("elementId", elementId);
+        query.setParameter("screenName", screenName);
+
+        query.addEntity(domain);
+
+        return query.uniqueResult();
+
+    }
+}

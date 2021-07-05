@@ -1,4 +1,4 @@
-// LINT_TAG 3879B8F275B2ED23A3FDBA0BA7F2AA72EECED5697A0662C32B1E699BD1CE1252
+// LINT_TAG AB567DBB36A101505E1FB77DAADC2AE70BC1FC1CF652CD168F97321B63DC8914
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
@@ -512,7 +512,9 @@ public class SrSetupDAO extends BaseDAO{
 
         //Next, updateRelation PN Certs set Use In Skip Lot to True. To do this start by getting all Vendors that are set for skip lot in the category.
         List<Object[]> allSkipLotVendors = getAllUpdatedVendors(session, getAllSkipLotVendorsSQL, srCategory, businessUnit);
-        insertVendorSurveyHistBySurveyPks(session, allSkipLotVendors, insertGvendorSurveyHistSQL);
+        if(allSkipLotVendors != null && !allSkipLotVendors.isEmpty()) {
+            insertVendorSurveyHistBySurveyPks(session, allSkipLotVendors, insertGvendorSurveyHistSQL);
+        }
 
         //Using the vendor list generated above, for each row in that list set all PN in SR_PN_CERT for skip lot where skip lot was false.
         for (Object[] record : allSkipLotVendors) {
@@ -636,7 +638,9 @@ public class SrSetupDAO extends BaseDAO{
         setVendor.executeUpdate();
 
         List<Object[]> getAllNotSkipLotVendors = getAllUpdatedVendors(session, getAllNotSkipLotVendorsSQL, srCategory, businessUnit);
-        insertVendorSurveyHistBySurveyPks(session, getAllNotSkipLotVendors, insertGvendorSurveyHistSQL);
+        if(getAllNotSkipLotVendors != null && !getAllNotSkipLotVendors.isEmpty()) {
+            insertVendorSurveyHistBySurveyPks(session, getAllNotSkipLotVendors, insertGvendorSurveyHistSQL);
+        }
 
         //Finally, the USE_FOR_SKIPLOT flag in RI_MASTER for each part shall also be set to False.  To do this start by finding all RI Master Relationships that are set for skip lot in the category.
         NativeQuery getRIMasters = session.createNativeQuery(getRIMastersSQL);

@@ -1,4 +1,4 @@
-// LINT_TAG 521CA0D80E449C69D26BA2F6C5EF5E9EE55DA4E6CA1FB03631CF461ED1F7138B
+// LINT_TAG 2B62249EB9CB9A4B2ACC42D413D7A0FC0502341404ACA69B38365D885EC335A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqaservices.dto.ApqCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
@@ -41,6 +43,7 @@ import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
@@ -766,6 +769,37 @@ public class CustomDataCaptureController {
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.saveRskCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "im/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody ItemMasterCustomDataGetResponseDTO getSavedCustomElementDataForItemMaster(@RequestBody CustomDataGetRequestDTO request) {
+        ItemMasterCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getItemMasterCustomElementData(request);
+            }
+        } catch (Exception e) {
+            response = new ItemMasterCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "im/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForItemMaster(@RequestBody CustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveImCustomData(request);
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();

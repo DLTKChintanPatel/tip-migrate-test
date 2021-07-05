@@ -1,4 +1,4 @@
-// LINT_TAG BF4B78229A4FF00AFC1682F56C0C13F68883B86475864E260E443D6D41D02C57
+// LINT_TAG ED9FCE60D51A7BD1578989F4755A0CB70826150C3312BB50FEF8FCFF8DF04502
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -96,6 +96,9 @@ public class InterfaceSAPService extends InterfaceERPService {
                 break;
             case WORK_ORDER_ROUTING:
                 agentUrl = sapAgentServiceName.workOrder + "?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
+                break;
+            case OPERATION:
+                agentUrl = "etoperationconfirmationSet";
                 break;
             default:
                 break;

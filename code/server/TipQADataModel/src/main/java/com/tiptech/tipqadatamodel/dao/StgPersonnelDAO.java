@@ -1,4 +1,4 @@
-// LINT_TAG CF6EB10D9647FA40F9119ED786DAFB97562471E51CA1E7114B803FB0CFB0B229
+// LINT_TAG F65EA9720649021AF4A112F20FAE7233BE3892AE5FF0D520F66E63806B0C3C6F
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
@@ -99,6 +99,18 @@ public class StgPersonnelDAO extends BaseDAO{
         } else {
             conditions.add(new QueryCondition(ConditionType.NULL, "loginid", null));
         }
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+        TmPersonnel tmPersonnel = (TmPersonnel) querySingle(TmPersonnel.class, conditions);
+        if(Objects.isNull(tmPersonnel)) {
+            tmPersonnel = new TmPersonnel();
+            tmPersonnel.setRStatus("A");
+        }
+        return tmPersonnel;
+    }
+
+    public TmPersonnel getTmPersonnelByPersonnelIdAndMrpType(String mrpType, String personnelId) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostMrpType", mrpType));
         conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
         TmPersonnel tmPersonnel = (TmPersonnel) querySingle(TmPersonnel.class, conditions);
         if(Objects.isNull(tmPersonnel)) {

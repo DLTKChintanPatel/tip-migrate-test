@@ -13,9 +13,13 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
@@ -26,6 +30,8 @@ import java.util.Enumeration;
 import java.util.List;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+
+import static com.tiptech.dbupdaterapplication.DatabaseConnection.getServerNameFromConnectionSettings;
 
 public class CreateDatabaseActionListeners implements ActionListener {
     private CreateNewDatabase createNewDatabaseGUI;
@@ -183,7 +189,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
         }).execute();
     }
 
-    private void createDatabase(DbUpdaterSwingWorker swingWorker) {
+    private void createDatabase(DbUpdaterSwingWorker swingWorker) throws InterruptedException {
 
         MainMenu.progressBar.setIndeterminate(true);
         MainMenu.progressBar.setVisible(true);
@@ -220,8 +226,10 @@ public class CreateDatabaseActionListeners implements ActionListener {
             else if("oracle".equalsIgnoreCase(databaseType)) userSql = userSqlForOracle(username, password);
         }
 
+        String errorMsg = null;
+        Connection connection = null;
         try {
-            Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+            connection = DatabaseConnection.makeConnection(connectionSettings);
             if("mssql".equalsIgnoreCase(databaseType)){
                 String sql = "CREATE DATABASE " + databaseName;
                 DatabaseConnection.runSql(connection,sql);
@@ -272,7 +280,8 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 return;
             }
 
-
+            Log.appendLog("\n Updating database to the latest version.\n");
+            DatabaseConnection.runSQLScripts(connectionSettings, databaseType,"Update", swingWorker);
 
             Log.appendLog("\n Script executing has been completed successfully.\n");
 
@@ -292,16 +301,37 @@ public class CreateDatabaseActionListeners implements ActionListener {
             Log.appendLog("Database creation process has been completed.");
             connection.close();
         } catch (SQLException e) {
-            Log.appendLog("Error Running Sql : "+ e.getMessage(), e);
+            errorMsg = e.getMessage();
         } catch (Exception e) {
-            if(e.getMessage().equals("Directory Not Found")) {
-                showError(e.getMessage());
-            } else if(!"SQL error".equals(e.getMessage())) {
-                Log.appendLog("Connection Error", e);
-            } else {
-                Log.appendLog("Error occurred while " + currentStep, e);
-            }
+            errorMsg = e.getMessage();
         } finally {
+            boolean isDatabaseAlreadyExist = false;
+            if (errorMsg != null && (errorMsg.toLowerCase().contains("database '" + databaseName.toLowerCase() + "' already exists") ||
+                    errorMsg.toLowerCase().contains("user name '" + username.toLowerCase() + "' conflicts with another user"))) {
+                isDatabaseAlreadyExist = true;
+                errorMsg = "The database creation has failed and the schema was dropped for the following reason:\n" + errorMsg;
+                showError(errorMsg);
+            }
+
+            if (errorMsg != null && !isDatabaseAlreadyExist) {
+                Log.appendLog("\n  The database creation has failed. Dropping the schema...");
+                boolean isSuccess = false;
+                if (connection != null || !"mssql".equalsIgnoreCase(databaseType)) {
+                    int threshold = 10;
+                    for (int i = 1; !isSuccess && i <= threshold; ++i) {
+                        isSuccess = dropDatabaseOnUnsuccessfulDatabaseCreation(connection, connectionSettings, dbaUsername, dbaPassword);
+                        Thread.sleep(2000);
+                    }
+                } else {
+                    Log.appendLog("Connection error while dropping database");
+                }
+
+                if (isSuccess) {
+                    errorMsg = "The database creation has failed and the schema was dropped for the following reason:\n" + errorMsg;
+                    showError(errorMsg);
+                }
+            }
+
             Log.appendLineBreak();
         }
     }
@@ -429,7 +459,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             }
             File file = new File(folderPath);
             if (!file.exists()) {
-                showError(folderPath + "Directory Not Found");
+                showError("Directory Not Found: " + folderPath);
                 return hibernetTableNameList;
             }
 
@@ -549,5 +579,74 @@ public class CreateDatabaseActionListeners implements ActionListener {
         }
 
         return url;
+    }
+
+    private boolean dropDatabaseOnUnsuccessfulDatabaseCreation(Connection connection, ConnectionSettings connectionSettings, String dbaUsername, String dbaPassword) {
+        String databaseType = connectionSettings.getDatabaseType();
+        String databaseName = connectionSettings.getDatabaseName();
+        String username = connectionSettings.getUserName();
+
+        boolean isSuccess = false;
+        try {
+            if ("mssql".equalsIgnoreCase(databaseType)) {
+                DatabaseConnection.runSql(connection, "use master");
+                DatabaseConnection.runSql(connection, "alter database " + databaseName + " set single_user with rollback immediate");
+                DatabaseConnection.runSql(connection, "drop database " + databaseName);
+            } else {
+                ProcessBuilder processBuilder = new ProcessBuilder();
+                Process proc;
+
+                String serverName = getServerNameFromConnectionSettings(databaseType, connectionSettings);
+                String sqlCommand = "sqlplus " + dbaUsername + "/" + dbaPassword + "@" + serverName;
+
+                if (Settings.os.contains("win")) {
+                    processBuilder.command("cmd.exe", "/c", sqlCommand);
+                } else {
+                    processBuilder.command("bash", "-c", sqlCommand);
+                }
+
+                proc = processBuilder.start();
+                BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
+                BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(proc.getOutputStream()));
+                writer.newLine();
+
+                String deleteUserSql = getScriptToDeleteOracleUser(username);
+                System.out.println(deleteUserSql);
+                writer.write(deleteUserSql);
+                writer.newLine();
+
+                writer.write("DROP USER " + username + " CASCADE;");
+                writer.newLine();
+
+                writer.write("exit;");
+                writer.newLine();
+
+                writer.close();
+
+                String s = null;
+                while ((s = stdInput.readLine()) != null) {
+                    System.out.println(s);
+                    if (s.toLowerCase().contains("user dropped")) {
+                        isSuccess = true;
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            isSuccess = false;
+            Log.appendLog("Error occurred while dropping database");
+        }
+        return isSuccess;
+    }
+
+    private String getScriptToDeleteOracleUser(String username) {
+        String sql = "BEGIN\n";
+        sql = sql.concat("  FOR r IN (select sid,serial# from v$session where username='" + username + "')\n");
+        sql = sql.concat("  LOOP\n");
+        sql = sql.concat("      EXECUTE IMMEDIATE 'alter system kill session ''' || r.sid  || ',' || r.serial# || ''' immediate';\n");
+        sql = sql.concat("  END LOOP;\n");
+        sql = sql.concat("END;\n");
+        sql = sql.concat("/");
+
+        return sql;
     }
 }

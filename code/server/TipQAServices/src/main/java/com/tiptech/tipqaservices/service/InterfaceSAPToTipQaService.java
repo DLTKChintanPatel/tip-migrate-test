@@ -1,4 +1,4 @@
-// LINT_TAG 4B51BFCCD6A0F589A93894271CC815FB8EBC6363AD0D9009DA9526CC424F1D18
+// LINT_TAG 781F93A49026B27067056FDAB5863ED0BC2E934AF218DD646AAD131680963996
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -36,6 +36,8 @@ import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SAPAgentServiceName;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
@@ -1836,7 +1838,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         stgWorkOrder.setHostLastImportDate(hostLastImportDate);
 
                         agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Inventory record: " + stgWorkOrder.getWorkOrder() + "; Plant Code : " + plantCode);
+                                "Work Order record: " + stgWorkOrder.getWorkOrder() + "; Plant Code : " + plantCode);
 
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logDTO.getLogs());
 
@@ -1870,17 +1872,40 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     private IntSnTransTmp populateSnAssignFromJSON(JsonNode hostSnAssign, StgWorkOrder stgWorkOrder, AgentInfoDTO agentInfo) {
         IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
+        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), agentInfo.getBusinessUnit());
+        List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(stgWorkOrder.getWorkOrderType(),
+                businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+        GWorkOrderType workOrderType = null;
+        if (!(typeList.isEmpty() || typeList.get(0) == null)) {
+            workOrderType = typeList.get(0);
+        }
         intSnTransTmp.setWorkOrder(hostSnAssign.get("Aufnr").asText());
         intSnTransTmp.setSerialnum(hostSnAssign.get("Serial").asText());
         intSnTransTmp.setOperation(hostSnAssign.get("Ktsch").asText());
         intSnTransTmp.setStepOrder(hostSnAssign.get("Vornr").asLong());
         intSnTransTmp.setHostMrpType(agentInfo.getMrpType());
         intSnTransTmp.setPartNumber(stgWorkOrder.getPartNumber());
+        intSnTransTmp.setComponent(stgWorkOrder.getPartNumber());
+        intSnTransTmp.setPartRev(stgWorkOrder.getPartRevision());
+        intSnTransTmp.setOperator(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         intSnTransTmp.setHostLastImportDate(stgWorkOrder.getHostLastImportDate());
         intSnTransTmp.setHostOrganization(stgWorkOrder.getHostOrganization());
         intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
+        intSnTransTmp.setOpdatetime(stgWorkOrder.getHostLastImportDate());
+        intSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? stgWorkOrder.getWorkOrder(): stgWorkOrder.getLotCode());
         intSnTransTmp.setFromHost("T");
         intSnTransTmp.setrStatus("A");
+        String autoCreateConfig = "F";
+        if ("T".equals(buObject.getAutoCreateConfiguration())
+                && (itemMaster != null && "T".equals(itemMaster.getConfigurationRequired()))
+                && stgWorkOrder.getOrderQty() != null
+                && stgWorkOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
+                && workOrderType != null
+                && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
+            autoCreateConfig = "T";
+        }
+        intSnTransTmp.setCreateConfiguration(autoCreateConfig);
         return intSnTransTmp;
     }
 
@@ -1904,6 +1929,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             StgWoCustomer stgWoCustomer = new StgWoCustomer();
             BeanUtils.copyProperties(stgWorkOrder, stgWoCustomer);
             stgWoCustomer.setCustomerId(workOrderObject.get("Kunnr").asText());
+            if(isNullorEmpty(stgWoCustomer.getCustomerId())) {
+                return;
+            }
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Work Order Customer Record :Customer Id : " + stgWoCustomer.getCustomerId());
 
@@ -1923,7 +1951,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             processSubAgentWorkOrderPickList(logDTO);
         }
         if(sapOptions.activateWORouting != null && sapOptions.activateWORouting) {
-            processSubAgentWorkOrderROuting(logDTO);
+            processSubAgentWorkOrderRouting(logDTO);
         }
         return true;
     }
@@ -1956,7 +1984,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgWorkOrderOperationSteps;
     }
 
-    private void processSubAgentWorkOrderROuting (InterfaceAgentLogDTO logDTO) throws Exception {
+    private void processSubAgentWorkOrderRouting (InterfaceAgentLogDTO logDTO) throws Exception {
         try {
             SAPOptions sapOptions = logDTO.getAgentInfo().getInterfaceOptions().sapOptions;
             String [] plantCodes = sapOptions.workCenterAllowablePlants.split(";");
@@ -2027,7 +2055,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgBomUpper;
     }
 
-    private StgBomLower populateWOBomLowerFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) {
+    private StgBomLower populateWOBomLowerFromJSON(JsonNode hostWoBOM, AgentInfoDTO agentInfo) throws Exception{
         StgBomLower stgBomLower = new StgBomLower();
         stgBomLower.generateDefaultValues(agentInfo);
         setDefaultValuesForBomLowerLevel(stgBomLower, agentInfo);
@@ -2035,7 +2063,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setLlPartRev(isNullorEmpty(hostWoBOM.get("Revlv").asText()) ? "N/A" : hostWoBOM.get("Revlv").asText());
         stgBomLower.setLlMakeBuy(hostWoBOM.get("MakeBuy").asText());
         stgBomLower.setLlOrder(convertLongToBigDecimal(hostWoBOM.get("Posnr").asLong()));
-        //stgBomLower.setLlEffectStartDate();
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyymmdd");
+        Date lleffectStartDate = isNullorEmpty(hostWoBOM.get("Datuv").asText()) ? null : dateFormat.parse(hostWoBOM.get("Datuv").asText());
+        stgBomLower.setLlEffectStartDate(lleffectStartDate);
         stgBomLower.setLlQuantity(hostWoBOM.get("Menge").decimalValue());
         return stgBomLower;
     }
@@ -2072,11 +2102,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostWorkOrders = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostWorkOrderList = sortJSONByDate(hostWorkOrders, "Aedat", null);
                     for(JsonNode workOrderObject : hostWorkOrderList) {
-                        ArrayNode hostWorkOrdeBOMList = (ArrayNode) workOrderObject.get("NavBOMWOAssociation").get("results");
+                        ArrayNode hostWorkOrderBOMList = (ArrayNode) workOrderObject.get("NavBOMWOAssociation").get("results");
                         Long bomConfigId = workOrderObject.get("BomConfigId").asLong();
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
                         StgBomUpper previouslyProcessedBomUpper = null;
-                        for(JsonNode hostWoBOM : hostWorkOrdeBOMList) {
+                        for(JsonNode hostWoBOM : hostWorkOrderBOMList) {
                             StgBomUpper stgBomUpper = populateWOBomUpperFromJSON(hostWoBOM, logDTO.getAgentInfo());
                             stgBomUpper.setHostOrganization(plantCode);
                             stgBomUpper.setHostLastImportDate(hostLastImportDate);
@@ -2149,7 +2179,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentWorkOrderPickList", logDTO);
         } finally {
-            completeAgentLogForAgent("Work Order BOM", logDTO);
+            completeAgentLogForAgent("Work Order PickList", logDTO);
         }
         return response;
     }

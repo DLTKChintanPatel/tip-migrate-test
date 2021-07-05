@@ -1,4 +1,4 @@
-// LINT_TAG D94FE9F793FF256C71267B7AC760F89112E090A1A3C25EC446D1B41EEF557DF2
+// LINT_TAG 975E4C3C66321E6B21DEDCE8E2EB8F5A48E1D5D4346FBB91618A91B60FD1FB50
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3681,13 +3681,24 @@ public class CorrectiveActionService extends BaseDAO {
             return response;
         }
 
+        CaTypeHistDTO caType = caTypeDAO.getCaTypeHistDTO(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
         String previousStatus = fetched.getCaStatus();
         String newCaRev = StringHelper.IncRevLetter(fetched.getCaRev());
         fetched.setApprovalMtsn(null);
         fetched.setAttachGrpAppr(0);
         fetched.setCaStatus(newCaStatus);
         fetched.setCaRev(newCaRev);
-        fetched.setCaWhoResp(userInfo.getLoginId());
+        String whoResp = null;
+        if ("WCA".equals(req.getNewCaStatus()) && caType.getWcaAssignmnt() != null) {
+            whoResp = caType.getWcaAssignmnt();
+        } else if ("WFL".equals(req.getNewCaStatus()) && caType.getFlwAssignmnt() != null) {
+            whoResp = caType.getFlwAssignmnt();
+        } else if ("WCL".equals(req.getNewCaStatus()) && caType.getWaitClsAssignmnt() != null) {
+            whoResp = caType.getWaitClsAssignmnt();
+        } else {
+            whoResp = userInfo.getLoginId();
+        }
+        fetched.setCaWhoResp(whoResp);
         fetched.setCaDeptResp(userDAO.getDeptForUser(businessUnit, userInfo.getLoginId()));
         if ("WCL".equals(newCaStatus) || "WFL".equals(newCaStatus) || "WA".equals(newCaStatus) || "WCA".equals(newCaStatus) || "NEW".equals(newCaStatus)) {
             fetched.setProcessDateCls(null);
@@ -3702,7 +3713,6 @@ public class CorrectiveActionService extends BaseDAO {
             fetched.setProcessDateDis(null);
             fetched.setProcessDateCca(null);
         }
-        CaTypeHistDTO caType = caTypeDAO.getCaTypeHistDTO(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setCaEscalationInfo(caType, fetched);
         correctiveActionDAO.updateCaRecord(fetched);

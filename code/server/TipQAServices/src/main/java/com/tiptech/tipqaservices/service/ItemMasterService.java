@@ -1,4 +1,4 @@
-// LINT_TAG 11ED0160E0C0465A47DA3135D252C05BA2D7DE088FF49439F66D78A4D7F351D9
+// LINT_TAG 623A57104641C874262BDA124A7F202120E666659046217655CEA8503235878B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,13 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
+import com.tiptech.tipqadatamodel.domain.ImCustomData;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -33,6 +38,8 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateOpportunityCountRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListResponseDTO;
@@ -48,6 +55,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -97,6 +106,15 @@ public class ItemMasterService {
     @Autowired
     private ExportLicenseService exportLicenseSvc;
 
+    @Autowired
+    private SecurityDAO securityDAO;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private CustomElementDAO customElementDAO;
+
     final static Logger logger = LogManager.getLogger( ItemMasterService.class );
 
     @Transactional
@@ -128,7 +146,37 @@ public class ItemMasterService {
         }
         response.setItemMaster( dto );
 
+        if(dto != null && req.isFetchFlowableCustomElements()) {
+            response.setFlowableCustomElements(getFlowableItemMasterCustomElementData(dto.getGItemMasterPk(), dto.getBusinessUnit()));
+        }
+
         return response;
+    }
+
+    public List<ImCustomData> getFlowableItemMasterCustomElementData(long gitemMasterPk, String businessUnit) throws Exception {
+        List<CustomElementDTO> flowableElements = getFlowableElementsFromItemMasterUiConfig(gitemMasterPk, businessUnit);
+        List<Long> flowableElementIds = flowableElements.stream().map(record -> record.getElementId()).collect(Collectors.toList());
+        List<ImCustomData> savedFlowableCustomElementData = customElementDAO.getImCustomElementData(gitemMasterPk, "itemMasterPartNumber", flowableElementIds, businessUnit);
+        return savedFlowableCustomElementData;
+    }
+
+    public List<CustomElementDTO> getFlowableElementsFromItemMasterUiConfig(long gitemMasterPk, String businessUnit) throws Exception {
+        List<AcItemMasterUiConfig> itemMasterUiConfigs = securityDAO.getMaxRevisionItemMasterUiConfigForAllSecGroup();
+        List<CustomElementDTO> customElements = new ArrayList<>();
+        if(itemMasterUiConfigs != null && itemMasterUiConfigs.size() > 0) {
+            for(AcItemMasterUiConfig uiConfig : itemMasterUiConfigs) {
+                CustomElementGetRequestDTO customElementGetReqDto = new CustomElementGetRequestDTO();
+                customElementGetReqDto.setModuleFk(uiConfig.getAcItemMasterUiConfigPk());
+                customElementGetReqDto.setModuleRev(uiConfig.getUiConfigRev());
+                customElementGetReqDto.setModuleName("IM");
+                customElementGetReqDto.setScreenName("itemMasterPartNumber");
+                customElementGetReqDto.setBusinessUnit(businessUnit);
+                customElementGetReqDto.setModuleSn(gitemMasterPk);
+                CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetReqDto);
+                customElements.addAll(customElementResponse.getElements().stream().filter(record -> "T".equals(record.getCanFlowOver())).collect(Collectors.toList()));
+            }
+        }
+        return customElements;
     }
 
     public String getTraceBySerialNumber ( ItemMasterGetItemRequestDTO request ) throws Exception {

@@ -14,11 +14,9 @@ import java.awt.FileDialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -248,7 +246,7 @@ public class MainMenuActionListeners implements ActionListener {
         }
         File libFolder = new File(folderPath);
         if(!libFolder.exists()) {
-            showError(  folderPath+"Directory Not Found");
+            showError(  "Directory Not Found: " + folderPath);
             return;
         }
         File[] listOfFiles = libFolder.listFiles();
@@ -718,13 +716,13 @@ public class MainMenuActionListeners implements ActionListener {
             Log.appendLog("Database update process has been completed.");
             return true;
         } catch (Exception ex) {
-            if("Directory Not Found".equals(ex.getMessage())) {
+            if(ex.getMessage().contains("Directory Not Found")) {
                 JOptionPane.showMessageDialog(mainMenu,
                         ex.getMessage(),
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
                 Log.appendLog("Error Updating ", ex);
-            } else if(!"SQL error".equals(ex.getMessage())) {
+            } else if(!ex.getMessage().contains("SQL Error")) {
                 Log.appendLog("Connection Rejected", ex);
             }
             return false;

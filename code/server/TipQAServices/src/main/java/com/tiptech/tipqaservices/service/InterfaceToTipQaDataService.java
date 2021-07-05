@@ -1,4 +1,4 @@
-// LINT_TAG 5A66CC19D55E5BCA1879F2155D5FAD14AE1B341050C647EA0F71817E8E3BF0E3
+// LINT_TAG C6E4AED7DC79F01FB986B534B67A0CE21450455AE710AF5F151A6AE9B65A8F93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -166,6 +166,7 @@ import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
+import com.tiptech.tipqadatamodel.domain.ImCustomData;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.NcType;
@@ -284,8 +285,8 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
@@ -296,7 +297,6 @@ import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
@@ -721,6 +721,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private ItemMasterService itemMasterService;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) ) {
@@ -7151,8 +7154,13 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Updating TM Personnel record: " + stgPersonnel.getPersonnelId(), logs);
                     //TM Personnel UPDATE Begins
-                    TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
-                            stgPersonnel.getPersonnelId());
+                    TmPersonnel tmPersonnel = null;
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
+                    } else {
+                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
+                                stgPersonnel.getPersonnelId());
+                    }
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
                     String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
@@ -7236,10 +7244,12 @@ public class InterfaceToTipQaDataService {
 
                 if (!("T".equals(stgPersonnel.getTmAcRecord()))) {
                     //Should be A or B - Update ACIDS
+                    String acIdsIdentifier = isNullorEmpty(stgPersonnel.getLoginid()) ? " Personnel Id " + stgPersonnel.getPersonnelId() :
+                            "login Id "+ stgPersonnel.getLoginid();
                     GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
                     if (businessUnitObject == null || isNullorEmpty(businessUnitObject.getSecurityGroupDefault())) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Unable to add the login record for : " + stgPersonnel.getLoginid() + " due to " +
+                                "Unable to add the login record for : " + acIdsIdentifier + " due to " +
                                         "incorrect setup. The business unit does have a default security group",
                                 logs);
                         savePersonnelOrAcids = false;
@@ -7247,7 +7257,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Updating Login Record : " + stgPersonnel.getLoginid(), logs);
+                                "Updating Login Record : Login Id " + stgPersonnel.getLoginid() + " Personnel Id :" + stgPersonnel.getPersonnelId(), logs);
                         AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs,
                                 stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
                         Boolean newRecord = Boolean.FALSE;
@@ -7289,7 +7299,7 @@ public class InterfaceToTipQaDataService {
                                 stgPersonnel.getPersonnelId(), logId, logs);
                         if (stgPersonnelBums == null || stgPersonnelBums.isEmpty()) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                    "Personnel record: " + stgPersonnel.getPersonnelId() + " No Login BU Record found",
+                                    "Personnel record: " + stgPersonnel.getPersonnelId() + " No Login BUM Record found",
                                     logs);
                         } else {
                             for (StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
@@ -7297,7 +7307,7 @@ public class InterfaceToTipQaDataService {
                                 //ACIDS BUM UPDATE BEGINS
                                 businessUnit = stgPersonnelBum.getBusinessUnit();
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                        "Updating Login BU Record : " + acIds.getLoginid(), logs);
+                                        "Updating Login BUM Record : " + acIds.getLoginid(), logs);
                                 AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(acIds.getLoginid(),
                                         businessUnit, agentInfo, logId, logs);
                                 newRecord = Boolean.FALSE;
@@ -9767,9 +9777,26 @@ stgSpecificCriteria.getSiteCode() : null,
 
     private void populateReceiverCustomData(StgReceiver stgReceiver, RiRecord riRecord, boolean isNewRecord, AgentInfoDTO agentInfo) throws Exception{
         List<NcCustomElementDataDTO> customElementsDataToSave = new ArrayList<>();
-        List<CustomElementDTO> customElements = getReceiverCustomElements(stgReceiver.getBusinessUnit());
+        List<CustomElementDTO> customElements = receivingInspectionService.getReceiverCustomElements(stgReceiver.getBusinessUnit());
         Map<String, Long> customFieldsOverWriteSettings = getOverWriteSettingsForReceiverCustomFields(agentInfo);
+        List<ImCustomData> itemMasterFlowableCustomDataList = new ArrayList<>();
+        List<Long> flowableItemMasterElementIds = new ArrayList<>();
+        if(riRecord.getPartNumber() != null) {
+            ItemMasterRequestDTO itemMasterInfoReqDto = new ItemMasterRequestDTO();
+            itemMasterInfoReqDto.setPartNumber(riRecord.getPartNumber());
+            itemMasterInfoReqDto.setBusinessUnit(riRecord.getBusinessUnit());
+            itemMasterInfoReqDto.setFetchFlowableCustomElements(true);
+            ItemMasterResponseDTO itemMasterInfo = itemMasterService.getItemMaster(itemMasterInfoReqDto);
+            if(itemMasterInfo != null && itemMasterInfo.getFlowableCustomElements() != null) {
+                itemMasterFlowableCustomDataList.addAll(itemMasterInfo.getFlowableCustomElements());
+            }
+            flowableItemMasterElementIds = itemMasterFlowableCustomDataList.stream().map(record -> record.getElementId()).collect(Collectors.toList());
+        }
         for(CustomElementDTO element : customElements) {
+            if(flowableItemMasterElementIds.contains(element.getElementId())) {
+                ImCustomData imCustomData = itemMasterFlowableCustomDataList.stream().filter(record -> record.getElementId() == element.getElementId()).findFirst().orElse(new ImCustomData());
+                customElementsDataToSave.add(customDataCaptureService.flowItemMasterElementValueToModuleRecord(element, imCustomData, "RI"));
+            }
             if(!"receiverInterface".equals(element.getElementType())) {
                 continue;
             }
@@ -9805,34 +9832,10 @@ stgSpecificCriteria.getSiteCode() : null,
         }
 
         if(!customElementsDataToSave.isEmpty()) {
-            saveOrUpdateRiCustomData(customElementsDataToSave, riRecord);
+            receivingInspectionService.saveOrUpdateRiCustomData(customElementsDataToSave, riRecord, "receivingInspection", EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         }
 
     }
-
-    private List<CustomElementDTO> getReceiverCustomElements(String businessUnit) throws Exception {
-        RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
-        CustomElementGetRequestDTO request = new CustomElementGetRequestDTO();
-        request.setModuleFk(1);
-        request.setModuleRev(riSetup.getRisetupSn());
-        request.setModuleSn(riSetup.getRisetupSn());
-        request.setBusinessUnit(riSetup.getBusinessUnit());
-        request.setModuleName("RI");
-        request.setScreenName("receivingInspectionIdentification");
-        CustomElementGetResponseDTO response = customDataCaptureService.getElementsByCustomRecord(request);
-        return response.getElements();
-    }
-
-    private void saveOrUpdateRiCustomData(List<NcCustomElementDataDTO> customElementsDataToSave, RiRecord riRecord) throws Exception{
-        RiCustomDataSaveRequestDTO riCustomDataSaveRequest = new RiCustomDataSaveRequestDTO();
-        riCustomDataSaveRequest.setBusinessUnit(riRecord.getBusinessUnit());
-        riCustomDataSaveRequest.setRisn(riRecord.getRisn());
-        riCustomDataSaveRequest.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        riCustomDataSaveRequest.setScreenName("receivingInspection");
-        riCustomDataSaveRequest.setCustomElementsData(customElementsDataToSave);
-        customDataCaptureService.saveRiCustomData(riCustomDataSaveRequest);
-    }
-
     public Map<String, Long> getOverWriteSettingsForReceiverCustomFields(AgentInfoDTO agentInfo) {
         List<GAgentOverwriteSettings> overwriteSettingsList = interfaceService.getAgentOverwriteSettings(agentInfo.getInterfaceType(),
                 agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
