@@ -1,4 +1,4 @@
-// LINT_TAG A6C6E615E7F0AC3F8178B3FB4B0576AA91823C3F2A5E2981345D9295772C43AB
+// LINT_TAG 76C6E093F95B4130DF489C2EF5B8E00460B29FD26940D655453EB4B1089B0442
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -43,7 +43,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.formLoaded = {};
         this.domain.serialNumbers = null;
         this.pieceLevelDataCaptureGridContainer = this.enums.PIECE_LEVEL_DATA_CAPTURE_GRID;
-        // this.$stateParams = $stateParams;
+        this.sfeEntryStateParams = $stateParams.data;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -635,6 +635,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     hasViewOnlyAccess() {
+        const menuAccessKey = lodash.get(this, 'sfeEntryStateParams.fromState', '') == 'app.testinspect.testinspectcreate' ? 'SNfrmSnTestInsp5' : 'SFEfrmSfeProcess822';
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
             if (this.domain.selectedWorkOrderData && (this.domain.selectedWorkOrderData.workOrderStatus === 'CLS' || this.woIsViewOnly())) {
                 return true;
@@ -644,9 +645,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'V') {
             return true;
         } else {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go( 'error', { "data": this.warningMessage } );
-            return true;
+            return !this.validateUnAuthorizedAccess(menuAccessKey);
         }
     }
 
