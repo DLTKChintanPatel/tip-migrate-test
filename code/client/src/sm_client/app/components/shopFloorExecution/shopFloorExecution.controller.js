@@ -1,4 +1,4 @@
-// LINT_TAG F9EE67249950026DA0E6B12D706F4038B7FE561885C2855E4842F3545F7AC320
+// LINT_TAG 76C6E093F95B4130DF489C2EF5B8E00460B29FD26940D655453EB4B1089B0442
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -43,7 +43,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.formLoaded = {};
         this.domain.serialNumbers = null;
         this.pieceLevelDataCaptureGridContainer = this.enums.PIECE_LEVEL_DATA_CAPTURE_GRID;
-        // this.$stateParams = $stateParams;
+        this.sfeEntryStateParams = $stateParams.data;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -635,6 +635,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     hasViewOnlyAccess() {
+        const menuAccessKey = lodash.get(this, 'sfeEntryStateParams.fromState', '') == 'app.testinspect.testinspectcreate' ? 'SNfrmSnTestInsp5' : 'SFEfrmSfeProcess822';
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
             if (this.domain.selectedWorkOrderData && (this.domain.selectedWorkOrderData.workOrderStatus === 'CLS' || this.woIsViewOnly())) {
                 return true;
@@ -644,9 +645,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'V') {
             return true;
         } else {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go( 'error', { "data": this.warningMessage } );
-            return true;
+            return !this.validateUnAuthorizedAccess(menuAccessKey);
         }
     }
 
@@ -5463,6 +5462,11 @@ class ShopFloorExecutionController extends ComponentController {
             this.tempWitnessedList = angular.copy(this.witnessSerialNumbers);
             this.tempNonWitnessedList = angular.copy(this.nonWitnessSerialNumbers);
 
+            if (this.nonWitnessSerialNumbers.length == 1 && this.witnessSerialNumbers.length == 0) {
+                this.witnessSerialNumbers.push(this.nonWitnessSerialNumbers[0]);
+                this.nonWitnessSerialNumbers = [];
+            }
+
             angular.element("#witnessSerialModal").modal("show");
         }
     }
@@ -5523,15 +5527,19 @@ class ShopFloorExecutionController extends ComponentController {
         let currentOp = this.domain.currentOperationInfo;
         let params = {
             "workOrder":       this.domain.selectedWorkOrderData.workOrder,
+            "partNumber":      this.domain.selectedWorkOrderData.partNumber,
             "businessUnit":    this.userData.businessUnit,
             "operationCode":   currentOp.woOperationStepRecord.operationCode,
             "stepOrder":       currentOp.woOperationStepRecord.stepOrder,
             "stepOrderSub":    currentOp.woOperationStepRecord.stepOrderSub,
+            "operationStatus": currentOp.woOperationStepRecord.operationStatus,
+            "routeRev":        currentOp.woOperationStepRecord.routeRev,
             "serialNums":      this.witnessSerialNumbers ? this.witnessSerialNumbers : null,
             "quantity":        this.witnessQuantity,
             "witnessId":       this.witnessLoginId,
             "witnessComments": this.witnessComments,
-            "attachmentGroup": this.witnessCommentAttachSettings.attachmentGrp
+            "attachmentGroup": this.witnessCommentAttachSettings.attachmentGrp,
+            "whoModifiedStep": this.userData.loginId
         };
         this.dataService.saveSFEWitnessData(params).then(data => {
             if (data.data.message) {
@@ -5542,6 +5550,10 @@ class ShopFloorExecutionController extends ComponentController {
             this.witnessLoginId = "";
             this.witnessPassword = "";
             this.witnessSerialSet = false;
+
+            if (data.data.operationStatusChanged && data.data.changedOperationStatus) {
+                this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.changedOperationStatus;
+            }
         });
         angular.element('#witnessModal').modal("hide");
         this.setFocusToBarcodeInput("barCodeInput");

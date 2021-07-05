@@ -1,4 +1,4 @@
-// LINT_TAG 519FA41251C0EB2A43A942007EE945188F592B6BA75EFAEA1D051BB288571EB5
+// LINT_TAG D616679AABBD641680EC0C74DA5E805A4883FFEFBB89962934F66ED83EEFC9A9
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -38,6 +38,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.multiDefectGridCanEdit = true;
         this.$q = $q;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.validateUnAuthorizedAccess('SNfrmSnTestInsp5');
         this.initProperties();
         this.initMiscObjects();
         this.loadData();
@@ -2361,7 +2362,7 @@ class TetsInspectionCreateController extends TestInspectController {
                     event.preventDefault();
                     cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.$state.go(super.getGoingToState());
+                        this.$state.go(super.getGoingToState(), super.getGoingToStateParams());
                     });
                 }
                 doLogout = false;

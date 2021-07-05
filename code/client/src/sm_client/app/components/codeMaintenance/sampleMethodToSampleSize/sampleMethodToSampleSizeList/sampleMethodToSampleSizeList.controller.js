@@ -1,4 +1,4 @@
-// LINT_TAG 8A6DCA14C9E1F3836C842979A18ED60956E4F54A17751199B0228F29EB9BBDD6
+// LINT_TAG 2856BF493F9B8E7A6A635ABBEB19829FA43611370D8818803F4DB819C4880B28
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -56,7 +56,11 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.sampleMethodGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.timeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentSampleMethodGridResults.indexOf(this.domain.currentSelectedRecord));
+            }, 300);
+        });
     }
 
     getListGridConfig(self) {
@@ -67,10 +71,11 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
         gridConfig.height = 500;
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 10
+        };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };

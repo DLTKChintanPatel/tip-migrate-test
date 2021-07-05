@@ -1,4 +1,4 @@
-// LINT_TAG 773AB6DE69D0091342BC32C157463DBF6F52C1BFCE7216ED13422A1546C39119
+// LINT_TAG 5D170AFBC1D96F98B2C457CFACC4B11D533B5CC407925215F915923E5EB88881
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -155,7 +155,7 @@ class dmReleaseController extends dmProcessController {
 
     initAttachmentBars() {
         this.commentAttachSettings = {
-            "isViewOnly":          this.isStatusViewOnly,
+            "isViewOnly":          this.isStatusViewOnly || this.domain.selectedListRow.dmStatus === 'VD',
             "moduleType":          "DM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,

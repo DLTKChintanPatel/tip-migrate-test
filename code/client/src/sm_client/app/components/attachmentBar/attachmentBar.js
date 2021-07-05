@@ -1,4 +1,4 @@
-// LINT_TAG 389C538387419E2F8921F17A3190DCD55A6EFBC0F1DAAEAFBD0D2FB42DE96EEF
+// LINT_TAG 84B15572EC0D77390A5CB4E3B3B6B62BAB1E26A93C6FD2F333A37B77B1BA73CE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1110,15 +1110,19 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
     thisScope.moduleTypeUsesLegacy = () => {
         switch (thisScope.settings.moduleType) {
-            case 'RI': return false;
-            case 'NC': return false;
-            case 'CA': return false;
-            case 'AM': return false;
-            case 'IP': return false;
-            case 'AC': return false;
-            case 'SN': return false;
-            case 'SR': return false;
-            case 'DM': return false;
+            case 'RI':  return false;
+            case 'NC':  return false;
+            case 'CA':  return false;
+            case 'AM':  return false;
+            case 'IP':  return false;
+            case 'AC':  return false;
+            case 'SN':  return false;
+            case 'SR':  return false;
+            case 'DM':  return false;
+            case 'CH':  return false;
+            case 'TM':  return false;
+            case 'TCM': return false;
+            case 'G':   return false;
             default:   return !thisScope.settings.isNotLegacy;
         }
     };

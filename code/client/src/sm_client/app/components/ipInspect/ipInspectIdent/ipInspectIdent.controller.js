@@ -1,4 +1,4 @@
-// LINT_TAG 755C20E32C40BACBD7451417AB2B6700D5B25BA860C255E6EA2F5B19600BFF5A
+// LINT_TAG F682365AC7854D615554D942FED95485EBA0C2FB2D4AEDE00AE27C165FCE7C20
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -35,6 +35,7 @@ class IpInspectIdentController extends IpInspectController {
         this.domain = ipinspectdomain;
         this.ipIdentService = ipInspectIdentService;
         this.timeout = $timeout;
+        this.messageDialogBoxService = messageDialogBoxService;
         $log.info( "ipInspectController-state: ", $state );
 
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
@@ -443,6 +444,7 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":               "partNumber",
                 "ngClickEventName":        "openPartFind",
                 "ngChangeEventName":       "valChanged",
+                "ngBlurEventName":         "loadPartNumberDetails",
                 "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
@@ -1492,9 +1494,7 @@ class IpInspectIdentController extends IpInspectController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
-            this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
-            this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
-            this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
+            this.loadPartNumberDetails();
             this.valChanged();
         }
     }
@@ -2113,6 +2113,7 @@ class IpInspectIdentController extends IpInspectController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
+                    this.customDataDivArray = [];
                     if (data.data.elements && data.data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
@@ -2120,6 +2121,7 @@ class IpInspectIdentController extends IpInspectController {
                             data.data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.data.elements[i]);
                             this.adminDrawerView.push(data.data.elements[i]);
+                            this.customDataDivArray.push(data.data.elements[i].id);
                         }
                     }
                 }

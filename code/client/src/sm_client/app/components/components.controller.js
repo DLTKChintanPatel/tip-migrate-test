@@ -1,4 +1,4 @@
-// LINT_TAG 4094A2525AE702EBB46E5BF0B60E2D585F4316365C988FF381CB80A24EF6409
+// LINT_TAG 8B75C2FFE9490E0FFE5B0B13BA00AD224843232FABA24E55ABB3B40C5D0B7D97
 /**
  * Base controller class
  */
@@ -63,6 +63,7 @@ class ComponentController {
             $log.info("CAPTURED StateChange.");
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
+            self.goingToStateParams = toParams;
             self.buChanged = true;
             var api = fromState.name !== "" ? "" : "login";
             this.dataService.updateLoggedInUsers(api);
@@ -420,6 +421,11 @@ class ComponentController {
     getGoingToState() {
         return this.goingToState;
     }
+
+    getGoingToStateParams() {
+        return this.goingToStateParams;
+    }
+
     checkStates() {
         if (this.stateTransitionList.includes(this.leavingState) && this.stateToList.includes(this.goingToState)) {
             console.log("CONTAINS TRUE");
@@ -2365,7 +2371,9 @@ class ComponentController {
         if (accessType == "N") {
             let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": message });
+            return false;
         }
+        return true;
     }
 
     //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/
@@ -2688,6 +2696,56 @@ class ComponentController {
         return supportedItems.filter((item, index, arr) => {
             return index === 0 || item !== arr[index - 1];
         });
+    }
+
+    getMemoText( mtsn, moduleName ) {
+        let deferred = this.$q.defer();
+        if (mtsn && moduleName) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "moduleType":   moduleName,
+                "rStatus":      'A',
+                "mtsn":         mtsn
+            };
+            this.dataService.getMemoText( params ).then( data => {
+                if ( data.data ) {
+                    deferred.resolve(data.data);
+                } else {
+                    deferred.resolve({});
+                }
+            } );
+        } else {
+            deferred.resolve({});
+        }
+        return deferred.promise;
+    }
+
+    copyAttachmentFromSourceModuleToDestModule(srcModule, srcBusinessUnit, srcAttachmentGroup, destModule, destBusinessUnit) {
+        let deferred = this.$q.defer();
+        if ( srcModule && destModule && srcAttachmentGroup && srcBusinessUnit && destBusinessUnit ) {
+            var copyAttachmentsDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = srcModule;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = srcBusinessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = srcAttachmentGroup;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = destModule;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = destBusinessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+
+            this.dataService.copyAttachments( copyAttachmentsDTO )
+                .then( result => {
+                    deferred.resolve(result.data);
+                } );
+        } else {
+            return deferred.resolve(0);
+        }
+        return deferred.promise;
     }
 }
 

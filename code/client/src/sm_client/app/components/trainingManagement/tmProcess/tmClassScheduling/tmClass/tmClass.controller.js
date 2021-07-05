@@ -1,4 +1,4 @@
-// LINT_TAG CEB0D524908FEF1CE480D1D8CCBBF6EDAFF90516ED306387260FC4646A93EC83
+// LINT_TAG 37FF20CAC1EAD5171A8E26A37F6698D1ECDE8FDB9E72DEC8F37BFD46FB4FD2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -106,6 +106,11 @@ class TmClassController extends TmClassSchedulingController {
         };
 
         this.setupAttachBars( this.instructorCommentsAttachSettings );
+
+        this.domain.allAttachmentBarSettings = [
+            this.classPurposeAttachSettings,
+            this.instructorCommentsAttachSettings
+        ];
     }
 
     getSkillLevelList(self) {
@@ -181,6 +186,16 @@ class TmClassController extends TmClassSchedulingController {
         if (this.record.tiMtsn > 0 && !this.record.instructorComments) {
             this.loadInstCommnets(this.record);
         }
+    }
+
+    isIntructorInfoReadOnly() {
+        let isReadOnly = false;
+
+        if (this.domain.tmPwadmin && this.domain.tmPwadmin.editInstructorInfo == 'T' && this.userData.personnelId != this.record.instructorId) {
+            isReadOnly = true;
+        }
+
+        return isReadOnly;
     }
 
     loadClassPurpose (ref) {
