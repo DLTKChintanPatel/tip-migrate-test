@@ -1,4 +1,4 @@
-// LINT_TAG 19B886F16E944FA638DE00A2654256BB278207D746F22A235DB73B47552CDB6C
+// LINT_TAG 2F703EEE7C745F124908300F058B2AFC64F55F333B33F50EF724E56C87AB1DAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1539,7 +1539,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         CriteriaQuery<ChStandardLetter> criteria = builder.createQuery(ChStandardLetter.class);
         Root<ChStandardLetter> root = criteria.from(ChStandardLetter.class);
         criteria.select(root).where(builder.in(root.get("businessUnit")).value(businessUnits));
-        criteria.orderBy(builder.asc(root.get("chLetterTypeOrder")));
+        criteria.orderBy(builder.asc(root.get("chLetterTypeOrder")), builder.asc(root.get("chLetterType")));
         List<ChStandardLetter> chLetterTypeList = session.createQuery(criteria).getResultList();
         return chLetterTypeList;
     }
