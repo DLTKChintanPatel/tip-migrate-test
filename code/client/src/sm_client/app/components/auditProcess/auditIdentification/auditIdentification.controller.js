@@ -1,7 +1,6 @@
-// LINT_TAG FF0BBD0D9B7168215B964656AE30935C41333458E1C008B021662038EF1076D5
+// LINT_TAG 2192C6CD050769E7E691F2508826E56C290C05B4547C1F907F1CF6E4928EF463
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
@@ -523,6 +522,9 @@ class AuditIdentificationController extends AuditProcessController {
             this.previewSiteCodeList = [];
         } else {
             this.auditIdentificationData.amRecord.siteCodeList = [];
+            if (!this.isNullOrEmptyString(siteCode)) {
+                this.auditIdentificationData.amRecord.siteCodeList.push(siteCode);
+            }
         }
     }
 
