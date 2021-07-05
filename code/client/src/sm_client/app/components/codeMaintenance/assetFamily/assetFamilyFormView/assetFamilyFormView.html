@@ -24,7 +24,7 @@
                 <label>
                     {{vm.vari[0].ACTIVATE_FREQUENCY_ADJUSTMENT}}
                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
-                    ng-change="vm.valueChanged()" ng-model="vm.record.activateFreqAdj"  maxlength="1" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_FREQUENCY_ADJUSTMENT, 'Activate_Freq_Adjustment', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:1')" >
+                    ng-change="vm.valueChanged()" ng-model="vm.record.activateFreqAdj" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_FREQUENCY_ADJUSTMENT, 'Activate_Freq_Adjustment', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:1')" >
                 </label>
             </div>        
         </div>
@@ -35,7 +35,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
                 <input type="text" class="form-control" ng-disabled="vm.domain.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtCronRunDate" readonly name="none" autocomplete="off"
-                ng-model="vm.record.gtCronRunDateValue" readonly name="none" autocomplete="off" maxlength="7" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:2')" >
+                ng-model="vm.record.gtCronRunDateValue" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:2')" >
             </div>
         </div>
     </div>
@@ -119,7 +119,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" maxlength="3" readonly name="none" autocomplete="off"
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:9')" >
             </div>
         </div>
