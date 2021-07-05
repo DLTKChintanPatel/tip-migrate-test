@@ -1,4 +1,4 @@
-// LINT_TAG 1A74C0CD7D797AB450CC9A6FADD66A3A214652552EE8C23ED129ADEDF15F5CB4
+// LINT_TAG A75784A2EC692EA647004F70245ECEA6AB5D6F7601222E77703125F77A660C9B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -190,6 +190,7 @@ import com.tiptech.tipqadatamodel.dto.as9102DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form2DTO;
 import com.tiptech.tipqadatamodel.dto.as9102form3DTO;
+import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -285,6 +286,7 @@ import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateSiRecordTotalQtyRequestDTO;
+import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -4683,6 +4685,18 @@ public class ReceivingInspectionService {
         RiPriorityListRequestDTO listRequest = new RiPriorityListRequestDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getRiPriorityRecord().getBusinessUnit());
         List<RiPriorityWithNamesDTO> priorityList = receivingDAO.getRiPriorityList(listRequest, businessUnits);
+
+        FindPartNumberRequestDTO partNumberRequestDTO = new FindPartNumberRequestDTO();
+        partNumberRequestDTO.setBusinessUnit(request.getRiPriorityRecord().getBusinessUnit());
+        partNumberRequestDTO.setPartNumber(request.getRiPriorityRecord().getPartNumber());
+        FindPartNumberResponseDTO findPartNumberResponseDTO = lookupService.findPartNumberList(partNumberRequestDTO);
+
+        if (findPartNumberResponseDTO.getgItemMasterList().size() == 0) {
+            response.setMessage("ENTER_VALID_PART_NUMBER");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+
         for(RiPriorityWithNamesDTO dto : priorityList) {
             if(!isNullorEmpty(request.getRiPriorityRecord().getPartNumber()) && !isNullorEmpty(dto.getPartNumber())
                     && request.getRiPriorityRecord().getPartNumber().equals(dto.getPartNumber())) {
