@@ -1,4 +1,4 @@
-// LINT_TAG 41C78FF59156831AE7CECF62131D08351E993903AFE10F87CC8AE396B933A60B
+// LINT_TAG 6A374B6874A28C36D1916D9C7D38C09F74D464397264F6847BBB736915571E01
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -41,6 +41,7 @@ class RiSkipLotGeneralController extends ComponentController {
         this.setAccess();
 
         super.activate();
+        this.validateUnAuthorizedAccess("RIfrmRISkipLotTmpl70");
     }
 
     setAccess() {
