@@ -1,4 +1,4 @@
-// LINT_TAG 9BA0C3B29DAD3AEB792463B266757792F967073EFD09227ACB63F75C57D66F50
+// LINT_TAG 9F68A46B546164270302605BD7D8CA2691B879F58110BD14F6523FE7E90D5B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3133,6 +3133,10 @@ public class AuditDAO extends BaseDAO{
         if(req.getFromDate() != null){
             sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
         }
+
+        if(!StringHelper.isNullorEmpty(req.getExcludeSupplier())) {
+            sql.append(" and G_VENDOR.V_STATUS <> :vstatus \n");
+        }
         
         if(req.getGroupBy().equals("A")){
             sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
@@ -3156,7 +3160,10 @@ public class AuditDAO extends BaseDAO{
         }
         if(req.getFromDate() != null){
             query.setParameter("dateFrom", req.getFromDate());
-        }        
+        }
+        if (!StringHelper.isNullorEmpty(req.getExcludeSupplier())) {
+            query.setParameter("vstatus", req.getExcludeSupplier());
+        }
         List<Object[]> queryResponse = query.list();
         List<auditScheduleDataDTO> response = new ArrayList<>();
         for (Object item[] : queryResponse) {
