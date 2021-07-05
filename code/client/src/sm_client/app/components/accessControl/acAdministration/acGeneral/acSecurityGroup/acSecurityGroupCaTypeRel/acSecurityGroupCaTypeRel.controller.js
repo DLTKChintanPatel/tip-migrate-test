@@ -1,4 +1,4 @@
-// LINT_TAG 9A73A77C052EFEAD2A4FDE87362A89F8A5F3AE9FACB7332BC5147071292197DB
+// LINT_TAG C6E700070A22337B1CBB23A031A50DBE224D20715177A1E6AB81B6B4470EB170
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -286,19 +286,29 @@ class acSecurityGroupCaTypeRelController extends acSecurityGroupController {
                     self.updateDesc(e.row.data);
                 };
             }
-            if ( e.dataField == "allowCreate" ) {
+
+            if ( e.parentType == 'dataRow' && e.dataField == "allowCreate" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowCreate = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowCreate = e.row.data.allowCreate;
+                    if (self.selectedRelation.allowCreate == 'T') {
+                        e.row.data.allowEdit = 'T';
+                        self.selectedRelation.allowEdit = 'T';
+                    }
                     self.dataModified(true, false);
                 };
             }
+
             if ( e.dataField == "allowEdit" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowEdit = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowEdit = e.row.data.allowEdit;
+                    if (self.selectedRelation.allowCreate == 'T') {
+                        e.row.data.allowEdit = 'T';
+                        self.selectedRelation.allowEdit = 'T';
+                    }
                     self.dataModified(true, false);
                 };
             }
