@@ -313,7 +313,7 @@
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.allowAttributeSpecs" ></div> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label> -->
                             <label>
-                                <input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'"
+                                <input type="checkbox" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:31')">
                                 {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
                         </div>                 
@@ -324,12 +324,12 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="row">
                         <div class="col-sm-6">
-                            <label><input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName()"
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName()"
                             ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CAPABLE, 'MACHINE_CAPABLE', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:32')"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
                         </div>
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
-                            <input type="text" ng-model="vm.critRecord.machineDataTestName" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control"
+                            <input type="text" ng-model="vm.critRecord.machineDataTestName" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control"
                             ng-focus="vm.helpModalListener(vm.vari[0].TEST_NAME, 'TEST_NAME', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:33')"/>
                         </div>
                     </div>
@@ -337,21 +337,21 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataChanged()"
+                                <input type="radio" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataChanged()"
                                 ng-focus="vm.helpModalListener(vm.vari[0].STATIC, 'RETRIEVAL_METHOD', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:34')">
                                 {{ vm.vari[0].STATIC }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataChanged()"
+                                <input type="radio" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataChanged()"
                                 ng-focus="vm.helpModalListener(vm.vari[0].POLLING, 'RETRIEVAL_METHOD', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:35')">
                                 {{ vm.vari[0].POLLING }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="A" ng-change="vm.dataChanged()"
+                                <input type="radio" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="A" ng-change="vm.dataChanged()"
                                 ng-focus="vm.helpModalListener(vm.vari[0].AUTO_ACCEPT, 'RETRIEVAL_METHOD', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:36')">
                                 {{ vm.vari[0].AUTO_ACCEPT }}
                             </label>                
@@ -359,19 +359,19 @@
                     </div>
                     <div>
                         <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
-                        <input type="text" ng-model="vm.critRecord.machineDataDeviceId" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" class="form-control"
+                        <input type="text" ng-model="vm.critRecord.machineDataDeviceId" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" class="form-control"
                         ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:37')"/>
                     </div>
                 </div>
 
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <button class="btn btn-md btn-primary" ng-disabled="vm.disableCustomFunction()" ng-click="vm.loadCustomElements()">
+                        <button class="btn btn-md btn-primary" ng-disabled="vm.isScreenReadOnly || vm.disableCustomFunction()" ng-click="vm.loadCustomElements()">
                             {{vm.vari[0].CUSTOM}}
                         </button>
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                        <button type="button" class="btn btn-primary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
                             {{vm.vari[0].TEST_CONNECTION}}
                         </button>
                     </div>

@@ -5073,6 +5073,13 @@ a.title, a > span.title {
   color: #fff;
 }
 
+#enabledModulesListGridContainer {
+  .dx-scrollbar-vertical,
+     .dx-scrollbar-vertical .dx-scrollable-scroll {
+        height: 100% !important;
+     }
+}
+
 .gdtSymbolSpan {
   font-family: verisurfgdt; 
   font-size: 20
