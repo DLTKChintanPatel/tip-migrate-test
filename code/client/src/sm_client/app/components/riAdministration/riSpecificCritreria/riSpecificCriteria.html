@@ -80,13 +80,13 @@
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].PART_REVISION}}</label>
             <input type="text" maxlength = "20" ng-model="vm.domain.headerData.partRevision" class="form-control"
-            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off" maxlength="10"
+            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:1')" >
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].SUPPLIER}}</label>
             <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
-            capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes('main')" name="supplier" autocomplete="off" maxlength="30"
+            capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes('main')" name="supplier" autocomplete="off" maxlength="50"
             ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:2')" >
             <span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
