@@ -1,4 +1,4 @@
-// LINT_TAG B9906BC77D25E1BA14ED099A50A98F9752B92CBC42D58D5DFEF610E1DE00EA34
+// LINT_TAG B4A2F8798A50D5D5DCFF89E5E92B3765CED68EDF798012843CB6F537BB58126A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -28,11 +28,8 @@ class IpCommodityToCommonRelationController extends ComponentController {
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
-        if ($stateParams && $stateParams.module != this.domain.fromModule) {
-            this.domain.fromModule = $stateParams.module;
-        }
 
-        this.domain.fromModule == "IP" ? this.validateUnAuthorizedAccess("IPfrmIpCommodityToCriteria121") : this.validateUnAuthorizedAccess('SFEfrmIpCommodityToCriteria827');
+        this.validateUnAuthorizedAccess("IPfrmIpCommodityToCriteria121");
     }
 
     setRecord(record, scope) {

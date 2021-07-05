@@ -1,4 +1,4 @@
-// LINT_TAG 6BA9A52BF73DAE601EAEA1FE882441B2B63178F88A0BD48BE6CB46A27B3DCC57
+// LINT_TAG 846C27E2702FBD7108391FE7A99BC689E52C91B6349845D2F3B4AD911A039E56
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2314,7 +2314,7 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
                                         "name":       lang.COMMODITY_TO_COMMON_RELATION,
                                         "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
                                         "parentName": "app.ipcommoditytocommonrelation",
@@ -2322,7 +2322,7 @@ class AppController extends ComponentController {
                                         "module":     "SFE"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommCrit827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpCommCrit121'),
                                         "name":       lang.COMMON_CRITERIA,
                                         "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
                                         "parentName": "app.ipcommoncriteria",
@@ -2337,7 +2337,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpFirstReceipt827 ? this.userData.menuAccessMap.SFEfrmIpFirstReceipt827.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpOperationToCrit827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpOperationToCrit121'),
                                         "name":       lang.OPERATION_COMMON_RELATION,
                                         "url":        "app.operationtocommonrelation.operationtocommonquery",
                                         "parentName": "app.operationtocommonrelation",
@@ -2345,7 +2345,7 @@ class AppController extends ComponentController {
                                         "module":     "SFE"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpPgrpToCrit827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpPgrpToCrit121'),
                                         "name":       lang.PART_GROUP_TO_COMMON_RELATION,
                                         "url":        "app.partgrouptocommonrelation.partgrouptocommonquery",
                                         "parentName": "app.partgrouptocommonrelation",
@@ -2353,7 +2353,7 @@ class AppController extends ComponentController {
                                         "module":     "SFE"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpProcessToCrit827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpProcessToCrit121'),
                                         "name":       lang.PROCESS_TO_COMMON_RELATION,
                                         "url":        "app.processtocommonrelation.processtocommonquery",
                                         "parentName": "app.processtocommonrelation",
@@ -2368,7 +2368,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGRouting827 ? this.userData.menuAccessMap.SFEfrmGRouting827.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCriteria827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpCriteria121'),
                                         "name":       lang.SPECIFIC_CRITERIA,
                                         "url":        "app.specificcriteria.specificcriteriaquery",
                                         "parentName": "app.specificcriteria",

@@ -1,4 +1,4 @@
-// LINT_TAG 37D170D46C994C533B7A2491B0A8FD2C14904B39B73E46206B43CB8D30EBA752
+// LINT_TAG 616582916D4D21CAD6893F4E119657C6497A7B8090D392AAEAABC5B8E5228269
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -25,11 +25,8 @@ class IpCommonCriteriaController extends ComponentController {
         }
 
         this.getIpSetup();
-        if ($stateParams && $stateParams.module != this.domain.fromModule) {
-            this.domain.fromModule = $stateParams.module;
-        }
 
-        this.domain.fromModule == "IP" ? this.validateUnAuthorizedAccess("IPfrmIpCommCrit121") : this.validateUnAuthorizedAccess('SFEfrmIpCommCrit827');
+        this.validateUnAuthorizedAccess("IPfrmIpCommCrit121");
     }
 
     getIpSetup () {

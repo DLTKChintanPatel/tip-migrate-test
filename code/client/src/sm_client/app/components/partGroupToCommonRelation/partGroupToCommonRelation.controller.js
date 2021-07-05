@@ -1,4 +1,4 @@
-// LINT_TAG 545ABC767611C7113FB4E2A4B27A99B0B12D3D6C34C65ADE856FBFC8AC902C87
+// LINT_TAG 5104F62ABA4E52534D4DFED0473F698BACFA109FA37C1A3B09B4D3EE7BD23D32
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,18 +23,7 @@ class PartGroupToCommonRelation extends ComponentController {
         }
 
         super.activate();
-        if ($stateParams && $stateParams.module != this.domain.fromModule) {
-            this.domain.fromModule = $stateParams.module;
-        }
-        if (this.domain.fromModule == "AM") {
-            this.validateUnAuthorizedAccess("AMfrmAmPgrpToCrit389");
-        } else if (this.domain.fromModule == "SFE") {
-            this.validateUnAuthorizedAccess("SFEfrmIpPgrpToCrit827");
-        } else if (this.domain.fromModule == "RI") {
-            this.validateUnAuthorizedAccess("RIfrmRiPgrpToCrit70");
-        } else  {
-            this.validateUnAuthorizedAccess("IPfrmIpPgrpToCrit121");
-        }
+        this.validateUnAuthorizedAccess("IPfrmIpPgrpToCrit121");
     }
 
     setRecord ( record, scope ) {
