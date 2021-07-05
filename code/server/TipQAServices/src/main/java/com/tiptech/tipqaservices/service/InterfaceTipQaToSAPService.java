@@ -1,4 +1,4 @@
-// LINT_TAG B7AC87A54DBA71295BC1E85FEFC6464D8B4165B39DA90B285A5E06B77B3F60F6
+// LINT_TAG 15351A0EBE452459DD41ABB520590E4D92E4A879A25C367809C3FF9C8ECB9C24
 package com.tiptech.tipqaservices.service;
 
 
@@ -23,6 +23,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -44,6 +46,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
 //    @Autowired
 //    private GHostTransDeliverDAO gHostTransDeliverDAO;
+
+    private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-mm-dd");
 
     @Override
     Boolean processAgentReceiverOut(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -86,12 +90,14 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     JsonHelper.removeKeysFromJSON(ghostTransDispJSONObject, ignoredFieldsForGHostTransDisp);
                     JsonNode mergedObject = JsonHelper.mergeJSON(gHostTransJSONObject, ghostTransDispJSONObject);
 
+
+
                     rootNode.put("gHostTrans", mergedObject);
 
                     logger.debug("Receiver Out Record :");
                     logger.debug(gHostTransJSONObject.toString());
 
-                    agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + rootNode.toString() , logDTO.getLogs());
+                    agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + gHostTransJSONObject.toString() , logDTO.getLogs());
 
                      System.out.println(mergedObject.toString());
 
@@ -115,4 +121,54 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return response;
     }
 
+    private JsonNode prepareJSONForOperationOut(GHostTrans gHostTrans) {
+        ObjectMapper objectMapper = new ObjectMapper();
+        ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
+        gHostTransJSONObject.put("QA_ORDER_NUMBER", gHostTrans.getQaOrderNumber());
+        gHostTransJSONObject.put("HOST_ORDER_NUMBER", gHostTrans.getHostOrderNumber());
+        gHostTransJSONObject.put("QTY_ACCEPTED", gHostTrans.getQtyAccepted());
+        gHostTransJSONObject.put("QTY_REJECTED", gHostTrans.getQtyRejected());
+        gHostTransJSONObject.put("QTY_SCRAP", gHostTrans.getQtyScrap());
+        gHostTransJSONObject.put("QTY_MRB", gHostTrans.getQtyMrb());
+        gHostTransJSONObject.put("DATE_COMPLETED", dateFormat.format(gHostTrans.getDateCompleted()));
+        gHostTransJSONObject.put("HOST_ORGANIZATION", gHostTrans.getHostOrganization());
+        gHostTransJSONObject.put("PERSONNEL_ID", gHostTrans.getPersonnelId());
+        gHostTransJSONObject.put("WAREHOUSE", gHostTrans.getWarehouse());
+        gHostTransJSONObject.put("STEP_ORDER", gHostTrans.getStepOrder());
+        gHostTransJSONObject.put("STEP_ORDER_SUB", gHostTrans.getStepOrderSub());
+        return gHostTransJSONObject;
+    }
+
+    @Override
+    Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        try {
+            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started OperationOut Agent");
+
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.OPERATION, sapOptions.sapAgentServiceNames);
+
+            List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("SFE", "IP", "SN"), "R", agentInfo.getBusinessUnit());
+            for(GHostTrans gHostTrans : gHostTransList) {
+                //JsonNode gHostTransJSONObject = objectMapper.valueToTree(gHostTrans);
+                JsonNode gHostTransJSONObject = prepareJSONForOperationOut(gHostTrans);
+                logger.debug("Operation Out Record :");
+                logger.debug(gHostTransJSONObject.toString());
+                agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Operation Out Record \n" + gHostTransJSONObject.toString() , logDTO.getLogs());
+
+                ResponseEntity<String> restResponse = restService.post(url, gHostTransJSONObject.toString());
+                HttpStatus responseStatus = restResponse.getStatusCode();
+                gHostTrans.setTranstat(responseStatus == HttpStatus.OK ? "C" : "E");
+                gHostTransDAO.saveOrUpdate(gHostTrans);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentOperation", logDTO);
+        } finally {
+            completeAgentLogForAgent("Operation Out", logDTO);
+        }
+        return response;
+    }
 }

@@ -1,10 +1,12 @@
-// LINT_TAG 8D44238FB549ACA875302BD07035CA61D99E9830C97ACCE86B1D10E1B0DC0700
+// LINT_TAG 5D71BD80CEFDFA297B9CF24F3F9722DBBC4EFD90845549FC0EF4A09379EBF0F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -29,6 +31,7 @@ public class FindFormCustomerResponseDTO {
     private String faxNumber;
     private String emailAddress;
     private String institution;
+    private Long siteId;
 
     public FindFormCustomerResponseDTO(Object[] element) {
         this.customer = (String)element[0];
@@ -49,6 +52,7 @@ public class FindFormCustomerResponseDTO {
         this.faxNumber = (String)element[15];
         this.emailAddress = (String)element[16];
         this.institution = (String)element[17];
+        this.siteId = (element[18] != null ? ((BigDecimal) element[18]).longValue() : null);
     }
 
 
@@ -195,6 +199,12 @@ public class FindFormCustomerResponseDTO {
     public void setInstitution(String institution) {
         this.institution = institution;
     }
-    
-    
+
+    public Long getSiteId() {
+        return siteId;
+    }
+
+    public void setSiteId(Long siteId) {
+        this.siteId = siteId;
+    }
 }
