@@ -1,4 +1,4 @@
-// LINT_TAG 6A273A538D44E52A219D3EC1933D1E69610D39B5321C710F1CFE1427ED377F12
+// LINT_TAG 8C8E95F136C6AB45545027D94F8CD9ED2E77DBB98BC362CD67EC65A4C08754C9
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -63,7 +63,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         this.gridcanedit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.clauseCodeAttachmentSettings = {
             "isViewOnly":          true,
-            "moduleType":          "NC",
+            "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -109,9 +109,6 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell'
-        };
-        gridConfig.export = {
-            "enabled": true
         };
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -210,7 +207,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                 }
                 e.component.byKey(e.selectedRowKeys[0]).then(keyData => {
                     let memoRequestDto = {
-                        "moduleType":   "NC",
+                        "moduleType":   "RI",
                         "rStatus":      "A",
                         "mtsn":         keyData.clauseMtsn,
                         "businessUnit": keyData.businessUnit
