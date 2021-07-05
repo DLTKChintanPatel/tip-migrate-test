@@ -1,4 +1,4 @@
-// LINT_TAG 5631501BBF4A1B4C33D6F4D5E5C7C203643B26152BF0E5D3EDA62001FD470878
+// LINT_TAG B5F48E0AE9CD033BA6976F8AC2B31BC9B9E041E0015E1BDEEC6D5104E29C996A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -474,7 +474,9 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateSiteCode() {
         if (!this.domain.isAuditReadOnly) {
-            this.markRecordChanged();
+            if (!this.isFromPreview && !this.isFromInitiate) {
+                this.markRecordChanged();
+            }
             if (this.userData.restrictSupplier) {
                 this.auditIdentificationData.amRecord.siteCodeList = [];
                 let supplier = this.auditIdentificationData.amRecord.supplier;
