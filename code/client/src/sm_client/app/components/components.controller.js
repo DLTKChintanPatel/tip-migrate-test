@@ -1,4 +1,4 @@
-// LINT_TAG 832D07049D1090CCA1D59059B04F71D1D74339A6280E1EA28D682B67144D5829
+// LINT_TAG 8B75C2FFE9490E0FFE5B0B13BA00AD224843232FABA24E55ABB3B40C5D0B7D97
 /**
  * Base controller class
  */
@@ -2371,7 +2371,9 @@ class ComponentController {
         if (accessType == "N") {
             let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": message });
+            return false;
         }
+        return true;
     }
 
     //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/
