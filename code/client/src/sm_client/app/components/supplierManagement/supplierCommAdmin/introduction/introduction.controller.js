@@ -1,4 +1,4 @@
-// LINT_TAG D782FEC30D43D8B00FFE3C831FB16E91C5EF5FCF15028A8F6E6A7D4564AB0161
+// LINT_TAG C0602D6D922686A498DB8D895FF252C6538A7644ADC36D43BEE566E204145A89
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -8,7 +8,8 @@ class IntroductionController extends SupplierCommAdminController {
         super('commIntro', supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
-        this.introductionService = supplierCommAdminService;
+        this.introductionService = introductionService;
+        this.supplierCommAdminService = supplierCommAdminService;
         this.vari = this.dataService.returnLanguage();
 
         this.todaysDate = new Date();
@@ -20,7 +21,7 @@ class IntroductionController extends SupplierCommAdminController {
     }
 
     updateIntroText() {
-        this.introductionService.commAdminMemoData.updateIntroText = true;
+        this.supplierCommAdminService.commAdminMemoData.updateIntroText = true;
         this.updateField();
     }
 
@@ -38,11 +39,11 @@ class IntroductionController extends SupplierCommAdminController {
                 }
             });
         };
-        editorConfig.readOnly = '(vm.introductionService.isLetterReadOnly || "F" == vm.introductionService.commAdminData.showIntroMtsn)'; // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                        //incase editing is always readonly or always editable
+        editorConfig.readOnly = '(vm.supplierCommAdminService.isLetterReadOnly || "F" == vm.supplierCommAdminService.commAdminData.showIntroMtsn)'; // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                        //incase editing is always readonly or always editable
         editorConfig.bindingOptions = {
-            "value":    'vm.introductionService.commAdminMemoData.introText', //  This is a model element that we want to tie
-            "readOnly": '(vm.introductionService.isLetterReadOnly || "F" == vm.introductionService.commAdminData.showIntroMtsn) || vm.domain.isScreenReadOnlyForAdmin', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
-            "disabled": '(vm.introductionService.isLetterReadOnly || "F" == vm.introductionService.commAdminData.showIntroMtsn)'
+            "value":    'vm.supplierCommAdminService.commAdminMemoData.introText', //  This is a model element that we want to tie
+            "readOnly": '(vm.supplierCommAdminService.isLetterReadOnly || "F" == vm.supplierCommAdminService.commAdminData.showIntroMtsn) || vm.domain.isScreenReadOnlyForAdmin', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
+            "disabled": '(vm.supplierCommAdminService.isLetterReadOnly || "F" == vm.supplierCommAdminService.commAdminData.showIntroMtsn)'
         };
         return editorConfig;
     }

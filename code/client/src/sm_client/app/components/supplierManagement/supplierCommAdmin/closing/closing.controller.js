@@ -1,4 +1,4 @@
-// LINT_TAG 5B7309FE63B57893C04070CD726981D9637E6727506016BAB00A783A7135E3E3
+// LINT_TAG B75D8A910B8E05CE30520E6239EFF0C8885438528C66218596B130697F00E543
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -9,6 +9,7 @@ class ClosingController extends SupplierCommAdminController {
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.closingService = closingService;
+        this.supplierCommAdminService = supplierCommAdminService;
         this.vari = this.dataService.returnLanguage();
 
         let self = this;
@@ -18,7 +19,7 @@ class ClosingController extends SupplierCommAdminController {
     }
 
     updateClosingText() {
-        this.closingService.commAdminMemoData.updateCloseText = true;
+        this.supplierCommAdminService.commAdminMemoData.updateCloseText = true;
         this.updateField();
     }
 
@@ -35,11 +36,11 @@ class ClosingController extends SupplierCommAdminController {
                 }
             });
         };
-        editorConfig.readOnly = '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn)'; // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                        //incase editing is always readonly or always editable
+        editorConfig.readOnly = '(vm.supplierCommAdminService.isLetterReadOnly || "F" == vm.supplierCommAdminService.commAdminData.showCloseMtsn)'; // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                        //incase editing is always readonly or always editable
         editorConfig.bindingOptions = {
-            "value":    'vm.closingService.commAdminMemoData.closeText', //  This is a model element that we want to tie
-            "readOnly": '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn) || vm.domain.isScreenReadOnlyForAdmin', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
-            "disabled": '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn)'
+            "value":    'vm.supplierCommAdminService.commAdminMemoData.closeText', //  This is a model element that we want to tie
+            "readOnly": '(vm.supplierCommAdminService.isLetterReadOnly || "F" == vm.supplierCommAdminService.commAdminData.showCloseMtsn) || vm.domain.isScreenReadOnlyForAdmin', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
+            "disabled": '(vm.supplierCommAdminService.isLetterReadOnly || "F" == vm.supplierCommAdminService.commAdminData.showCloseMtsn)'
         };
         return editorConfig;
     }

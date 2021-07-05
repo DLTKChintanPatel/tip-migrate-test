@@ -1,4 +1,4 @@
-// LINT_TAG 91A6407A04041E234DCD7D0FE1D6C146CBAB9184FBE8E141ECA36088AE082455
+// LINT_TAG BF73BF2300AD1F946A62B9222F821FC6124C8B259AB993A547CF709878D1B710
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -9,6 +9,8 @@ class ChartController extends SupplierCommAdminController {
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.chartService = chartService;
+        this.supplierCommAdminService = supplierCommAdminService;
+
         this.vari = this.dataService.returnLanguage();
 
         let self = this;
