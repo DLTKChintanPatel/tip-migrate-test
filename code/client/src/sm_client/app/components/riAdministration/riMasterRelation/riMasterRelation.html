@@ -19,7 +19,7 @@
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
                     <span ng-click="vm.domain.selectedListRow.partNumber && vm.partNumberDrillDownOpen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
-                    <span ng-click="!vm.isRiMasterViewOnly() && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                    <span ng-click="!vm.isRiMasterViewOnly() && vm.domain.selectedListRow && !vm.domain.selectedListRow.riMasterPk > 0 && !vm.domain.partNumberDisabled && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -32,7 +32,7 @@
                      ng-blur="(vm.domain.selectedListRow && vm.domain.selectedListRow.riMasterPk == 0) && vm.validateSupplierAndGetSiteCodes(true)" name="none" autocomplete="off"
                      ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:1')">
                     <span ng-click="vm.domain.selectedListRow.supplier && vm.supplierDrillDownOpen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
-                    <span ng-click="!vm.isRiMasterViewOnly() && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                    <span ng-click="!vm.isRiMasterViewOnly() && vm.domain.selectedListRow && !vm.domain.selectedListRow.riMasterPk > 0 && !vm.domain.supplierSiteCodeDisabled && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -58,7 +58,7 @@
                     <input type="text" ng-model="vm.domain.selectedListRow.partFamily" class="form-control" capitalize="true"
                      ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partFamilyDisabled" name="none" autocomplete="off"
                      ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:4')" >
-                    <span ng-hide="vm.domain.partFamilyDisabled" ng-click="!vm.isRiMasterViewOnly() && vm.openPartFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                    <span ng-hide="vm.domain.partFamilyDisabled" ng-click="!vm.isRiMasterViewOnly() && vm.domain.selectedListRow && !vm.domain.selectedListRow.riMasterPk > 0 && !vm.domain.partFamilyDisabled && vm.openPartFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -95,7 +95,7 @@
                     <input type="text" ng-model="vm.domain.selectedListRow.manufacturer" class="form-control" capitalize="true"
                      ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.manufacturerDisabled" name="none" autocomplete="off"
                      ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', '6ddee942b50e34f4944efe40b4e760bcb24220869cfae868d0efb254af3be7fa:6')" >
-                    <span ng-click="!vm.isRiMasterViewOnly() && vm.openManufacturerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
+                    <span ng-click="!vm.isRiMasterViewOnly() && vm.domain.selectedListRow && !vm.domain.selectedListRow.riMasterPk > 0 && !vm.domain.manufacturerDisabled && vm.openManufacturerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback" style="width: 24px"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
