@@ -1,4 +1,4 @@
-// LINT_TAG AD6187319CFAA9176B433C6768E966EE8E010AE35AB74313810EEF042C254F0C
+// LINT_TAG C0BF091407567A559330F3552B6DDA82493C83FD6573142C69FB67C1CC51B065
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -294,13 +294,15 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly ( disabled ) {
+        disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
         this.isStatusViewOnly = disabled;
     }
 
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 ) && this.caRecord && this.caRecord.caStatus == "WA") {
+            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 )
+                    && this.caRecord && this.caRecord.caStatus == "WA" ) {
                 this.setIsStatusViewOnly( false );
                 this.domain.userHasEditAccess = true;
             } else {

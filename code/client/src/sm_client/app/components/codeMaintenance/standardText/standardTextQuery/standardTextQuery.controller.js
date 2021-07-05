@@ -1,4 +1,4 @@
-// LINT_TAG CE637E3EBD544A3C3522E31003CDC0F52F01B2CB04889C2C1DA4AF8AE34BF763
+// LINT_TAG 477A092DE6D67944BB1EE3563EB2A51FB3F3375E6AF46141A2F69FF886FD59C4
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller';
@@ -60,6 +60,7 @@ class StandardTextQueryController extends StandardTextController {
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;
+                    this.domain.originalGridDataResults = [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();

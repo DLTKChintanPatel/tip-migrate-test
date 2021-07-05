@@ -1,4 +1,4 @@
-// LINT_TAG DD1E6D64471557B93F28D75F0D76275789E5115A4E994CC83B7F53A00993168A
+// LINT_TAG 32B8A2D245BCE22A35046A424BDFB828C2887484B7821ABCFA1DD2C8B85F99C3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -491,7 +491,7 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
-        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
+        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig() || !this.domain.relatedCaTypeAllowsEdit;
         this.closureAttachSettings = {
             "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
@@ -887,6 +887,7 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly ( disabled ) {
+        disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
         this.isCaViewOnly = disabled;
         if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin().allowProcWcl != "T") {
             disabled = true;
@@ -1146,7 +1147,7 @@ class CaClosureController extends CorrectiveActionController {
                         }
                     });
                 }
-                let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
+                let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
                 let canEditWithoutReverse = this.caRecord && this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                 this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse);
@@ -1220,7 +1221,7 @@ class CaClosureController extends CorrectiveActionController {
             this.lookUpUIElementById["effectivenessText"].isReadOnly = true;
             this.lookUpUIElementById["closureComment"].isReadOnly = true;
         }
-        if (this.isFromCaUIConfig) {
+        if (this.isFromCaUIConfig || !this.domain.relatedCaTypeAllowsEdit ) {
             this.lookUpUIElementById["effectVerified"].isReadOnly = true;
             this.lookUpUIElementById["teamRecognized"].isReadOnly = true;
             this.lookUpUIElementById["dateEffectivenessDue"].isReadOnly = true;

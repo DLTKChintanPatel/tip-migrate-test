@@ -1,4 +1,4 @@
-// LINT_TAG 6C7FE5357E1E45982B585B75E427D7F459250C78BA73F732FE0BA390F0AA0D48
+// LINT_TAG EEFAB575A6D841E58FAC59FCDA6B89203712E5F2A700DFD35116644BE0A99E93
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../assetCriticalitycode.controller';
@@ -23,6 +23,7 @@ class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
     test() {
         console.log('ButtonClcicked');
