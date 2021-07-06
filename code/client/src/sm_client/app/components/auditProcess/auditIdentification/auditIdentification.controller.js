@@ -1,4 +1,4 @@
-// LINT_TAG 53D68B94F8A15BE1E7422084F8866367865B4B58ECFA4EA973DD8FE90B59A765
+// LINT_TAG E027B99A7AD9D529C09D210D34C160CEEBD3835151CE8B58B40C26027A4EADF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -495,20 +495,20 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     validateSupplierAndGetSiteCodes() {
-        //Some how siteCode was getting cleared on this server request
+        // Somehow siteCode was getting cleared on this server request
         let siteCode = this.auditIdentificationData.amRecord.siteCode;
         // Handle Supplier validation and site code population for preview and nonpreview state
         let supplier = "";
-        let shoudlVerifySupplier = false;
+        let shouldVerifySupplier = false;
         if (!this.isFromPreview && !this.isFromInitiate && lodash.get(this, "auditIdentificationData.amRecord.supplier", null)) {
-            shoudlVerifySupplier = true;
+            shouldVerifySupplier = true;
             supplier = this.auditIdentificationData.amRecord.supplier;
         } else if ((this.isFromPreview || this.isFromInitiate) && lodash.get(this, "setParams.supplier", null)) {
-            shoudlVerifySupplier = true;
+            shouldVerifySupplier = true;
             supplier = this.setParams.supplier;
         }
 
-        if (shoudlVerifySupplier) {
+        if (shouldVerifySupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     supplier
@@ -518,7 +518,7 @@ class AuditIdentificationController extends AuditProcessController {
                 if (!this.isFromPreview && !this.isFromInitiate) {
                     this.auditIdentificationData.amRecord.siteCodeList = currentSiteCodeList;
                     this.auditIdentificationData.amRecord.vname = data.supplierName;
-                    //assign back privious site code
+                    // Assign back previous site code
                     this.auditIdentificationData.amRecord.siteCode = siteCode;
                 } else {
                     this.previewSiteCodeList = currentSiteCodeList;
@@ -535,6 +535,7 @@ class AuditIdentificationController extends AuditProcessController {
             } else {
                 this.auditIdentificationData.amRecord.siteCode = "";
             }
+            this.auditIdentificationData.amRecord.vname = "";
         }
     }
 
@@ -2290,13 +2291,6 @@ class AuditIdentificationController extends AuditProcessController {
         this.auditIdentificationData.amRecord.vname = vName;
         this.dataUpdated();
     }
-
-    // isNullOrEmpty(field){
-    //     if(field == '' || field == null || field == 0){
-    //         return true
-    //     }
-    //     return false
-    // }
 
     updatedObjComment() {
         if (!this.domain.isAuditReadOnly) {
