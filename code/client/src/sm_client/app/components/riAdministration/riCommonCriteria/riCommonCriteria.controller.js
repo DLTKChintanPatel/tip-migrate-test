@@ -1,4 +1,4 @@
-// LINT_TAG EDFF46D0BBA86944B2FA1C87C90A0CC1AC82CF6263C33430AF92FA1D5A6A9EC3
+// LINT_TAG 585B950A3E182C8D5966E84BED2B91E4C15BE4D72CFF0D044EA8E9A82653F47D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,6 +38,7 @@ class RiCommonCriteriaController extends ComponentController {
         this.domain.allAttachmentBarSettings = [];
 
         super.activate();
+        this.validateUnAuthorizedAccess("RIfrmRICommCrit70");
     }
 
     getRiSetup () {

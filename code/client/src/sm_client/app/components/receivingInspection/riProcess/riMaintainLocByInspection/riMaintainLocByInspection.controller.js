@@ -1,4 +1,4 @@
-// LINT_TAG 6BA9B456E9975420E6CDEFEB40C7ED26D50B39D3600119D75115D3B80BAA8A64
+// LINT_TAG 6C3092C29378DB5459703DD18FF8B56657A1923B79F386075E0DB3399B469A1F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components.controller';
@@ -41,6 +41,7 @@ class RiMaintainLocByInspectionController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.validateUnAuthorizedAccess("RIfrmLocationField2");
     }
 
     // save data

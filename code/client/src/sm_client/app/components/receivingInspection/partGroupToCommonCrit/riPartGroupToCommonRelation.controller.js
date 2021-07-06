@@ -1,4 +1,4 @@
-// LINT_TAG FC7732A9741A4E00E6D67268808A9C8205B848FC69B394F81E2385616EB6D76B
+// LINT_TAG 65C8329E9EA07A6ACF44D1ABE27D8633395902074384D10CD02AC78887E2A46F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,6 +35,7 @@ class PartGroupToCommonRelation extends ComponentController {
                 this.springlogout();
             }
         } );
+        this.validateUnAuthorizedAccess("RIfrmRiPgrpToCrit70");
     }
 
     setRecord ( record, scope ) {
