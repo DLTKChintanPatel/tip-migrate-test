@@ -1,4 +1,4 @@
-// LINT_TAG 1FF108B7C226F0923F8ED81A09D8B81640A38D23ABD3D3AEA9BAE30C1DAA83EC
+// LINT_TAG F420F827855637B28FC9AB0A89CCF5ACFF3C5E6F49759D9264C54E8E0E86ABCC
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -61,6 +61,7 @@ class MdManufacturingPlanController extends masterDataController {
                 this.springlogout();
             }
         });
+        this.validateUnAuthorizedAccess("SFEfrmManufacturingPlan822");
     }
 
     loadPlanningTypeList() {

@@ -1,4 +1,4 @@
-// LINT_TAG D1D233CD4895A10E2103FFDEB7D9155F6534E677828190BE35D9E2A9A4001CBE
+// LINT_TAG 226693FCED76AC77401C82BFC1BA1CA4EC93EC7876E21457FBA7B40222978EBC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -43,6 +43,7 @@ class workOrderTravellerController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.validateUnAuthorizedAccess("SFEfrmSfeWOTravelerRpt858");
     }
 
     openPartNumberFindForm() {

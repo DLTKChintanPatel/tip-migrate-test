@@ -26,13 +26,25 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Created', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:1')" >
+                                        <tip-date-field 
+                                        type="date"
+                                        max='2999-12-31'
+                                        min='1753-01-01'
+                                        ng-model="vm.record.dateCreatedFrom"
+                                        class-name="form-control" 
+                                        ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Created', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:1')"
+                                        show-message-in-modal="true"></tip-date-field>
                                     </div>
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Created', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:2')" >
+                                        <tip-date-field 
+                                        type="date"
+                                        max='2999-12-31'
+                                        min='1753-01-01'
+                                        ng-model="vm.record.dateCreatedTo"
+                                        class-name="form-control" 
+                                        ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Created', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:2')"
+                                        show-message-in-modal="true"></tip-date-field>
                                     </div>
                                 </div>
                             </fieldset>
