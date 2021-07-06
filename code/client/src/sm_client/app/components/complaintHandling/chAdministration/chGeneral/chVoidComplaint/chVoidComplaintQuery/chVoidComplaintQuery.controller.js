@@ -1,15 +1,15 @@
-// LINT_TAG F12DC8014F762853FA3EA8F619AAA014A9A64D5B1B06C064175F908E092AECB6
+// LINT_TAG 2CE6EEC069798239FB30EADA7A70EACB4DC31942EE686E3A2A4E72324CB3052
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
-import ChVoidComplaintController from '../chVoidComplaint.controller'
-import {openPartNumberFindForm} from '../../../../../common/partNumberFindForm/partNumberFindForm.controller';
-import {openCustomerFindForm} from '../../../../../common/customerFindForm/customerFindForm.controller';
-import {openSourceCodeFindForm} from '../../../../../common/sourceCodeFindForm/sourceCodeFindForm.controller';
-import {openComplaintFindForm} from '../../../../../common/complaintFindForm/complaintFindForm.controller';
+import ChVoidComplaintController from '../chVoidComplaint.controller';
+import { openPartNumberFindForm } from '../../../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openCustomerFindForm } from '../../../../../common/customerFindForm/customerFindForm.controller';
+import { openSourceCodeFindForm } from '../../../../../common/sourceCodeFindForm/sourceCodeFindForm.controller';
+import { openComplaintFindForm } from '../../../../../common/complaintFindForm/complaintFindForm.controller';
 class ChVoidComplaintQueryController extends ChVoidComplaintController {
     constructor(chVoidComplaintQueryService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $location, $timeout, chVoidComplaintService, messageDialogBoxService) {
-        super("chVoidComplaintQuery", chVoidComplaintService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $timeout)
+        super("chVoidComplaintQuery", chVoidComplaintService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -31,14 +31,16 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
 
     clearQuery() {
         $log.info('clearQuery');
+        this.domain.toggleBtn = 1;
+        this.selectAllOpenStatus();
         this.domain.queryData = {
-            selectedStatus: this.domain.queryData.selectedStatus
+            "selectedStatus": this.domain.queryData.selectedStatus
         };
     }
 
     queryData() {
         $log.info('queryData');
-        if(this.objectIsEmpty(this.domain.queryData.selectedStatus)){
+        if (this.objectIsEmpty(this.domain.queryData.selectedStatus)) {
             this.messageDialogBoxService.show(this.getVariMessage('YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -62,20 +64,20 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
         dateOfIncidentTo = dateOfIncidentTo ? moment(new Date(dateOfIncidentTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
         let params = {
-            chnumber: this.domain.queryData.chnumber,
-            sourceCode: this.domain.queryData.sourceCode,
-            customerNumber: this.domain.queryData.customerNumber,
-            customerType: this.domain.queryData.customerType,
-            partNumber: this.domain.queryData.partNumber,
-            productModelNum: this.domain.queryData.productModelNum,
-            lotNumber: this.domain.queryData.lotNumber,
-            serialNum: this.domain.queryData.serialNum,
-            chDateAwareFrom: chDateAwareFrom,
-            chDateAwareTo: chDateAwareTo,
-            dateOfIncidentFrom: dateOfIncidentFrom,
-            dateOfIncidentTo: dateOfIncidentTo,
-            selectedStatus: this.domain.queryData.selectedStatus,
-            businessUnit: this.userData.businessUnit,
+            "chnumber":           this.domain.queryData.chnumber,
+            "sourceCode":         this.domain.queryData.sourceCode,
+            "customerNumber":     this.domain.queryData.customerNumber,
+            "customerType":       this.domain.queryData.customerType,
+            "partNumber":         this.domain.queryData.partNumber,
+            "productModelNum":    this.domain.queryData.productModelNum,
+            "lotNumber":          this.domain.queryData.lotNumber,
+            "serialNum":          this.domain.queryData.serialNum,
+            "chDateAwareFrom":    chDateAwareFrom,
+            "chDateAwareTo":      chDateAwareTo,
+            "dateOfIncidentFrom": dateOfIncidentFrom,
+            "dateOfIncidentTo":   dateOfIncidentTo,
+            "selectedStatus":     this.domain.queryData.selectedStatus,
+            "businessUnit":       this.userData.businessUnit,
         };
         this.chVoidComplaintQueryService.chGetVoidComplaintList(params)
             .then(data => {
@@ -84,8 +86,8 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.complaintList.map(row => {
-                        row.chDateAware = row.chDateAware ? new Date(row.chDateAware): row.chDateAware;
-                        row.dateOfIncident = row.dateOfIncident ? new Date(row.dateOfIncident): row.dateOfIncident;
+                        row.chDateAware = row.chDateAware ? new Date(row.chDateAware) : row.chDateAware;
+                        row.dateOfIncident = row.dateOfIncident ? new Date(row.dateOfIncident) : row.dateOfIncident;
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;
@@ -99,7 +101,7 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
 
     selectAllOpenStatus() {
         if (this.domain.toggleBtn == 1) {
-            this.domain.queryData.selectedStatus = ["NEW", "WE", "WCA", "WA", "WCL"];
+            this.domain.queryData.selectedStatus = [ "NEW", "WE", "WCA", "WA", "WCL" ];
             this.domain.toggleBtn = 0;
         } else {
             this.domain.queryData.selectedStatus = [];
@@ -108,7 +110,7 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
     }
 
     dateChanged(dateField) {
-        if ((this.domain.queryData.chDateAwareFrom && this.domain.queryData.chDateAwareTo && this.domain.queryData.chDateAwareFrom > this.domain.queryData.chDateAwareTo) 
+        if ((this.domain.queryData.chDateAwareFrom && this.domain.queryData.chDateAwareTo && this.domain.queryData.chDateAwareFrom > this.domain.queryData.chDateAwareTo)
         || (this.domain.queryData.dateOfIncidentFrom && this.domain.queryData.dateOfIncidentTo && this.domain.queryData.dateOfIncidentFrom > this.domain.queryData.dateOfIncidentTo)) {
             this.domain.queryData[dateField] = null;
             let warningMessage = this.getVariMessage("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE");
@@ -116,16 +118,16 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
         }
     }
 
-    openPartNumberFindForm(){
+    openPartNumberFindForm() {
         openPartNumberFindForm(this);
     }
 
-    partNumberFindFormGridClickOK(data){
+    partNumberFindFormGridClickOK(data) {
         this.domain.queryData.partNumber = data[0].partNumber;
         angular.element('#partNumberQuery').modal('hide');
     }
 
-    openCustomerFindForm(){
+    openCustomerFindForm() {
         angular.element('#customerQuery').modal('show');
         openCustomerFindForm(this);
     }
@@ -135,7 +137,7 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
         angular.element('#customerQuery').modal('hide');
     }
 
-    openSourceCodeFindForm(){
+    openSourceCodeFindForm() {
         angular.element('#sourceCodeQuery').modal('show');
         openSourceCodeFindForm(this);
     }
@@ -145,14 +147,13 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
         angular.element('#sourceCodeQuery').modal('hide');
     }
 
-    openComplaintFindForm(){
+    openComplaintFindForm() {
         openComplaintFindForm(this);
     }
 
     complaintFindFormGridClickOK(data) {
         this.domain.queryData.chnumber = data.chnumber;
     }
-
 }
 
 export default ChVoidComplaintQueryController;
