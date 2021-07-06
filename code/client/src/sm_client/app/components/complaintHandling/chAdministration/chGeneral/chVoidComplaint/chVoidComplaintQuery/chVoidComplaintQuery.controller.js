@@ -1,4 +1,4 @@
-// LINT_TAG F9DB3F25EE7D795B95E98FB0F79FD1BCE39C84A636F099AB6D489D0D01C26070
+// LINT_TAG 2CE6EEC069798239FB30EADA7A70EACB4DC31942EE686E3A2A4E72324CB3052
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -31,6 +31,8 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
 
     clearQuery() {
         $log.info('clearQuery');
+        this.domain.toggleBtn = 1;
+        this.selectAllOpenStatus();
         this.domain.queryData = {
             "selectedStatus": this.domain.queryData.selectedStatus
         };
