@@ -1,4 +1,4 @@
-// LINT_TAG 78FE00E0C6A677A3D273CD2A17E6BC29E2854FD8737C2256F4C7812637826DD9
+// LINT_TAG 276F0E1F57C5B98BD445CEF3D98B3E9B237F22A2878DDEF911DA469A6B4AF71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3797,7 +3797,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 	if(!isNullorEmpty(req.getCaProgramcode())) {
             sql.append(" AND  (CORRECT.CA_PROGRAMCODE = :caProgramCode) ");
         }
-	if(!isNullorEmpty(req.getCaPo())) {
+	if(!isNullorEmpty(req.getCaLocation())) {
             sql.append(" AND  (CORRECT.CA_LOCATION = :caLocation) ");
         }
 	if(!isNullorEmpty(req.getCustomerNumber())) {
@@ -3879,8 +3879,8 @@ public class CorrectiveActionDAO extends BaseDAO {
 	if(!isNullorEmpty(req.getCaProgramcode())) {
             query.setParameter("caProgramCode", req.getCaProgramcode());
         }
-	if(!isNullorEmpty(req.getCaPo())) {
-            query.setParameter("caLocation", req.getCaPo());
+	if(!isNullorEmpty(req.getCaLocation())) {
+            query.setParameter("caLocation", req.getCaLocation());
         }
 	if(!isNullorEmpty(req.getCustomerNumber())) {
             query.setParameter("customerNumber", req.getCustomerNumber());
