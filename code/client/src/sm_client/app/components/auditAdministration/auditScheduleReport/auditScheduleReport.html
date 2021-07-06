@@ -26,12 +26,12 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom"
+                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom" max="9999-12-31"
                                         ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Created', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:1')">
                                     </div>
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo"
+                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo" max="9999-12-31"
                                         ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Created', '5dcf80d077cf7b005024e394feaec60083cf9521efae7d93da38dc25b94f9a2a:2')">
                                     </div>
                                 </div>

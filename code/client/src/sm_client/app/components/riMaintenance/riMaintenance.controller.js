@@ -1,4 +1,4 @@
-// LINT_TAG 27C6396D70586A8F35CBAB34F2AE47BCAC365E28BFA57A8AB1C39037E9986235
+// LINT_TAG 33A19941604C085DC4F01D18B9A8ADD9290EE728DF6827FAA35059E03AD091E4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -43,7 +43,7 @@ class RiMaintenanceController extends ComponentController {
         });
 
         this.domain.isScreenReadOnly = true;
-        if (this.userData && this.userData.menuAccessMap["RIfrmRiRecord70"].accessType == 'E') {
+        if (this.userData && this.userData.menuAccessMap["RIfrmRiRecord70"] && this.userData.menuAccessMap["RIfrmRiRecord70"].accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         }
 
@@ -60,6 +60,7 @@ class RiMaintenanceController extends ComponentController {
         this.domain.allAttachmentBarSettings = [];
 
         super.activate();
+        this.validateUnAuthorizedAccess("RIfrmRiRecord70");
     }
 
     riSetupData() {

@@ -1,4 +1,4 @@
-// LINT_TAG 308E5BAD3B7C58D3D9A20A3920E09FF1C5B77E1904A40BDC42E8510CF41C1C09
+// LINT_TAG 14AE181EBB4340BE21E6BB28685FED2F8E120D13935D817C1C0EFC41ADB2F7ED
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
@@ -35,6 +35,8 @@ class CaVoidQueryController extends CaVoidController {
     newQuery() {
         let obj = {};
         obj.statusList = this.buildStatusList();
+        obj.modLinkFromList = [ "", "AM", "CH", "NC", "SPC" ];
+        obj.modLinkFrom = "";
         return obj;
     }
 
@@ -65,7 +67,7 @@ class CaVoidQueryController extends CaVoidController {
                 "bindValue":        "canumber",
                 "maxlength":        10,
                 "ngClickEventName": "openCaNumberFindForm",
-                "helpdoc_key": "CA_NUMBER"
+                "helpdoc_key":      "CA_NUMBER"
             },
             {
                 "id":                "caStatus",
@@ -82,7 +84,7 @@ class CaVoidQueryController extends CaVoidController {
                 "allOpenEventName":  "allOpenCaStatus",
                 "maxlength":         3,
                 "clearEventName":    "clearCaStatus",
-                "helpdoc_key": "CA_STATUS"
+                "helpdoc_key":       "CA_STATUS"
             },
             {
                 "id":               "caPn",
@@ -97,7 +99,7 @@ class CaVoidQueryController extends CaVoidController {
                 "bindValue":        "caPn",
                 "maxlength":        50,
                 "ngClickEventName": "lookupPartNumber",
-                "helpdoc_key": "PART_NUMBER"
+                "helpdoc_key":      "PART_NUMBER"
             },
             {
                 "id":               "caCommodity",
@@ -112,7 +114,7 @@ class CaVoidQueryController extends CaVoidController {
                 "bindValue":        "caCommodity",
                 "maxlength":        81,
                 "ngClickEventName": "lookupCommodity",
-                "helpdoc_key": "COMMODITY_CODE"
+                "helpdoc_key":      "COMMODITY_CODE"
             },
             {
                 "id":               "caWhoResp",
@@ -127,7 +129,7 @@ class CaVoidQueryController extends CaVoidController {
                 "bindValue":        "caWhoResp",
                 "maxlength":        10,
                 "ngClickEventName": "lookupAssignedTo",
-                "helpdoc_key": "ASSIGNED_TO"
+                "helpdoc_key":      "ASSIGNED_TO"
             },
             {
                 "id":               "caRecNum",
@@ -142,7 +144,7 @@ class CaVoidQueryController extends CaVoidController {
                 "bindValue":        "caRecNum",
                 "maxlength":        50,
                 "ngClickEventName": "lookupReceiver",
-                "helpdoc_key": "RECEIVER_NUMBER"
+                "helpdoc_key":      "RECEIVER_NUMBER"
             },
             {
                 "id":             "caPo",
@@ -156,7 +158,7 @@ class CaVoidQueryController extends CaVoidController {
                 "dataSourceName": "query",
                 "maxlength":      20,
                 "bindValue":      "caPo",
-                "helpdoc_key": "PO_NUMBER"
+                "helpdoc_key":    "PO_NUMBER"
             },
             {
                 "id":             "caLn",
@@ -169,7 +171,7 @@ class CaVoidQueryController extends CaVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "bindValue":      "caLn",
-                "helpdoc_key": "PO_LINE_NUMBER"
+                "helpdoc_key":    "PO_LINE_NUMBER"
             },
             {
                 "id":               "caSupplier",
@@ -184,7 +186,7 @@ class CaVoidQueryController extends CaVoidController {
                 "bindValue":        "caSupplier",
                 "maxlength":        30,
                 "ngClickEventName": "lookupSupplier",
-                "helpdoc_key":"CA_SUPPLIER"
+                "helpdoc_key":      "CA_SUPPLIER"
             },
             {
                 "id":             "caSupPn",
@@ -198,34 +200,33 @@ class CaVoidQueryController extends CaVoidController {
                 "dataSourceName": "query",
                 "maxlength":      50,
                 "bindValue":      "caSupPn",
-                "helpdoc_key": "SUPPLIER_PART_NUMBER"
+                "helpdoc_key":    "SUPPLIER_PART_NUMBER"
             },
             {
-                "id":             "caFailChain",
-                "elementType":    "input",
-                "displayLabelID": "FAIL_CHAIN",
+                "id":                "modLinkFrom",
+                "elementType":       "dropdown",
+                "displayLabelID":    "LINKED_MODULE",
+                "dropdownselection": "modLinkFromList",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "query",
+                "bindValue":         "modLinkFrom",
+                "helpdoc_key":       "LINKED_MODULE"
+            },
+            {
+                "id":             "modLinkSn",
+                "elementType":    "number",
+                "displayLabelID": "SEQUENCE_NUMBER",
                 "showLabel":      true,
                 "isVisible":      true,
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "maxlength":      30,
-                "bindValue":      "caFailChain",
-                "helpdoc_key": "FAILURE_CHAIN"
-            },
-            {
-                "id":             "caReferenceDoc",
-                "elementType":    "input",
-                "displayLabelID": "REFERENCE_DOCUMENT",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "bindValue":      "caReferenceDoc",
-                "helpdoc_key": "REFERENCE_DOCUMENT"
+                "bindValue":      "modLinkSn",
+                "helpdoc_key":    "SEQUENCE_NUMBER"
             },
             {
                 "id":               "workOrder",
@@ -240,7 +241,7 @@ class CaVoidQueryController extends CaVoidController {
                 "bindValue":        "workOrder",
                 "maxlength":        50,
                 "ngClickEventName": "lookupWorkOrder",
-                "helpdoc_key": "WORK_ORDER"
+                "helpdoc_key":      "WORK_ORDER"
             }
         ];
     }

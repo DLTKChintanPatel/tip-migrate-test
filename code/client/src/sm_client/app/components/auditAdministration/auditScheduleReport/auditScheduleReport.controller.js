@@ -1,4 +1,4 @@
-// LINT_TAG 87DA813A9E9285108DB50B236C40FC22ED0B01921309330A6FED53E6927F276A
+// LINT_TAG FCC0A63C615B766E23F9C40C1B1E66D796139E566D5FFBE773E7A1A1E36904C7
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -150,7 +150,7 @@ class auditScheduleReportController extends auditAdministrationController {
             "completedAudit":  this.record.completedAudit,
             "showInactive":    this.record.showInactive,
             "businessUnit":    this.userData.businessUnit,
-            "excludeSupplier": this.record.excludeSupplier,
+            "excludeSupplier": this.isNullOrUndefined(this.record.excludeSupplier) ? "" : this.record.excludeSupplier,
             "groupBy":         this.record.groupBy,
         };
 
