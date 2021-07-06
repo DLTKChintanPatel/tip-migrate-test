@@ -127,6 +127,7 @@
                         <label>{{ vm.vari[0].COMMENTS }}</label>
                         <textarea id="commentArea" class="form-control" rows="4" ng-readonly="true" ng-model="vm.selectedRowAudit.commentText"
                         ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:5')" ></textarea>
+                        <attachmentbar settings="vm.auditAttachmentSettings"></attachmentbar>
                     </div>
                 </div>
             </div>

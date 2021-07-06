@@ -1,4 +1,4 @@
-// LINT_TAG A62C1FB3610D2A90E6A2F9DD66208831EFBB31D13D6366C5E1E0BA6D8736F3CA
+// LINT_TAG A003CA21608B54B5110126AF2779930123291AC79D8CEFA26486D09DCD717A02
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../assetClassification.controller';
@@ -21,6 +21,7 @@ class AssetClassificationQueryController extends AssetClassificationController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

@@ -1,4 +1,4 @@
-// LINT_TAG C2019B1625D0F9175323D802AE428A7CF69EDA6271721BA9B3B232B99F89ECA
+// LINT_TAG E050A096F217267E17D423704089380D53189619960F105D64565ED4CD026CB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -192,7 +192,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             // this.domain.setDomainData( data );
                             super.updateDomainData(data, this.parentScope);
                             this.caData = data;
-                            this.caRecord = this.caData.caResults;
+                            this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
                             // super.setHeaderInfo( this.caRecord, this.parentScope );
 
                             // this.domain.setCaGridList( [] );
@@ -210,7 +210,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 });
         } else {
             this.caData = this.domain.getCaData();
-            this.caRecord = this.caData.caResults;
+            this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
             this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
             this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
             if (this.stateParams.isCreateFromOtherMod) {
@@ -1486,26 +1486,22 @@ class CaIdentificationController extends CorrectiveActionController {
                 for (var i = 0; i < this.userData.suppliers.length; i++) {
                     this.caRecord.supplierList.push(this.userData.suppliers[i]);
                 }
-                // if(this.caRecord.supplierList.length == 1 && !this.caRecord.caSupplier){
-                //     this.caRecord.caSupplier = this.caRecord.supplierList[0];
-                // }
-                if (lookUpArrayIsReady) {
+
+                if (lookUpArrayIsReady && (!this.caRecord.caSupplier || this.domain.getIsCaCreating())) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.caRecord.supplierList.length == 1 && !this.caRecord.caSupplier) {
+                    if (this.caRecord.supplierList.length == 1) {
                         this.caRecord.caSupplier = this.caRecord.supplierList[0];
                         this.lookUpUIElementById.caSupplier.isReadOnly = true;
-                    } else {
-                        //Auto select default supplier if there is multiple available in list
-                        if (this.caRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                            this.caRecord.ncSupplier = this.userData.restrictSupplier;
-                        }
+                    } else if (this.caRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
+                        //Auto select default supplier if there is multiple available in list when no supplier is present or creating new CA record
+                        this.caRecord.caSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
             this.caRecord.supplierList.sort();
 
             this.updateFactoryList();
-            this.updateSiteCode();
+            this.updateSiteCode(lookUpArrayIsReady);
             this.updateLocationCode();
             this.updatefracasIdentifierList();
             this.updatePartCriticalityList();
@@ -1605,25 +1601,31 @@ class CaIdentificationController extends CorrectiveActionController {
     updateSiteCode(lookUpArrayIsReady) {
         if (this.caRecord) {
             if (this.userData.restrictSupplier) {
-                this.caRecord.siteCodeList = [];
+                this.caRecord.siteCodeList = [ "" ];
                 let caSupplier = this.caRecord.caSupplier;
                 for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
                     this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
                 }
+                this.caRecord.siteCodeList.sort();
                 if (lookUpArrayIsReady) {
                     //Auto select the supplier if there is only one to select and then lock the field
                     if (this.caRecord.supplierList.length == 1 && this.caRecord.siteCodeList.length == 1) {
                         this.caRecord.siteCode = this.caRecord.siteCodeList[0];
                         this.lookUpUIElementById.siteCode.isReadOnly = true;
                     } else {
-                        //Auto select default site code if there is multiple available in list
-                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
+                        //Auto select default site code if there is multiple available in list when no Site Code is present or creating new CA record
+                        if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'
+                            && this.caRecord.siteCodeList.indexOf(this.userData.restrictSupplierSite) > -1
+                            && (!this.caRecord.siteCode || this.domain.getIsCaCreating())) {
                             this.caRecord.siteCode = this.userData.restrictSupplierSite;
                         }
                     }
                 }
                 //Clear the sitecode on supplier number change
                 if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
+                    this.caRecord.siteCode = "";
+                }
+                if (this.isNullOrUndefined(this.caRecord.siteCode)) {
                     this.caRecord.siteCode = "";
                 }
             } else {
@@ -1662,6 +1664,9 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caIdentificationService.validateSupplier(params).then(data => {
                 this.caRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
+                    this.caRecord.siteCode = "";
+                }
+                if (this.isNullOrUndefined(this.caRecord.siteCode)) {
                     this.caRecord.siteCode = "";
                 }
             });
@@ -1919,7 +1924,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly(disabled) {
-        this.isStatusViewOnly = disabled;
+        this.isStatusViewOnly = disabled || !this.domain.relatedCaTypeAllowsEdit;
     }
 
     getIsStatusViewOnly() {
@@ -2245,7 +2250,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
+                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
                     let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                     this.canEditWithoutReverse = canEditWithoutReverse;
@@ -2605,6 +2610,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.doFocus();
             if (supplierRowData && supplierRowData.siteCode) {
                 this.caRecord.siteCode = supplierRowData.siteCode;
+            } else {
+                this.caRecord.siteCode = "";
             }
             this.dataModified();
         }
@@ -4446,7 +4453,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord && this.caType && this.caPwadmin) {
             let flag = this.caType[field] ? this.caType[field] : (this.caType.caTypeExt[field] ? this.caType.caTypeExt[field] : 'F');
             let pwadminFlag = this.caRecord.caStatus == 'CLS' ? this.caPwadmin.alwEditWoRevCls : this.caPwadmin.alwEditWoRev;
-            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T'));
+            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit;
         } else {
             return true;
         }
@@ -4591,7 +4598,7 @@ class CaIdentificationController extends CorrectiveActionController {
         gridConfig.columns = this.caIdentificationService.getAssociatedPartNumbersColumns(this.vari[0], this);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.domain.userHasEditAccess
+            "allowUpdating": this.domain.userHasEditAccess  && this.domain.relatedCaTypeAllowsEdit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -4629,7 +4636,8 @@ class CaIdentificationController extends CorrectiveActionController {
         };
         gridConfig.onEditingStart = (e) => {
             let index = this.associatedPartNumbersListResult.indexOf(e.data);
-            if (!this.caRecord || (this.caRecord.caStatus !== 'NEW' && !((this.caRecord.caStatus == 'WA' || this.caRecord.caStatus == 'WCL' || this.caRecord.caStatus == 'CLS') && this.caType && this.caType.editAssocPartsWoReverse == 'T')) || !this.domain.userHasEditAccess) {
+            if (!this.caRecord || (this.caRecord.caStatus !== 'NEW' && !((this.caRecord.caStatus == 'WA' || this.caRecord.caStatus == 'WCL' || this.caRecord.caStatus == 'CLS')
+                    && this.caType && this.caType.editAssocPartsWoReverse == 'T')) || !this.domain.userHasEditAccess  || !this.domain.relatedCaTypeAllowsEdit) {
                 e.cancel = true;
             } else if (this.addingAssociatedPN && this.associatedPNRowIndex != index) {
                 e.cancel = true;
@@ -4649,7 +4657,8 @@ class CaIdentificationController extends CorrectiveActionController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS') && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess) {
+                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS')
+                                && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess  && self.domain.relatedCaTypeAllowsEdit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPartNumberFindForm(${options.rowIndex})"></i>`)(self.identScope));
                         }
                     };
@@ -4670,7 +4679,8 @@ class CaIdentificationController extends CorrectiveActionController {
                                 }
                             }
                         });
-                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS') && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess) {
+                        if ((self.caRecord.caStatus == 'NEW' || ((self.caRecord.caStatus == 'WA' || self.caRecord.caStatus == 'WCL' || self.caRecord.caStatus == 'CLS')
+                                && self.caType && self.caType.editAssocPartsWoReverse == 'T')) && self.domain.userHasEditAccess && self.domain.relatedCaTypeAllowsEdit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPartNumberFindForm(${options.rowIndex})">`;
