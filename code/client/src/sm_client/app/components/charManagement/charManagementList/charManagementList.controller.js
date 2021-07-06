@@ -1,4 +1,4 @@
-// LINT_TAG 77B2FF92D19B6366B6434D35CD01793C2CABBAC7B87C021574CF026B784787F1
+// LINT_TAG 5B11B613C8D3D7E5286CE77D31814D96F080868BF31061B69D4D00E080E0BBED
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -29,8 +29,13 @@ class CharManagementListController extends CharManagementController {
         this.gridListContainer = this.enums.CHAR_MANAGEMENT_LIST_CONTAINER;
         this.gridListGenericName = this.enums.CHAR_MANAGEMENT_LIST_GENERIC_NAME;
         this.gridListConfig = this.getCharManagementListGridConfigs(self);
+        this.domain.currentSelectedRecord = null;
 
         this.activate();
+
+        this.scope.$on('RECORD_CHANGED', function() {
+            self.updateGridRow();
+        });
     }
 
     activate() {
@@ -90,6 +95,7 @@ class CharManagementListController extends CharManagementController {
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
                         self.domain.currentSelectedRecord = self.domain.charManagementListGridData[0];
+                        self.domain.currentRecordIndex = 0;
                     }
                     self.domain.currentRecordIndex = self.domain.charManagementListGridData.indexOf(self.domain.currentSelectedRecord);
                     if (self.domain.currentRecordIndex >= 0) {
@@ -137,7 +143,7 @@ class CharManagementListController extends CharManagementController {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.navToFormViewTab();
+                    self.navigateToFormView();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.charManagementListGridData.indexOf(e.data);

@@ -1,9 +1,13 @@
-// LINT_TAG 6808A44C538A0B957FB99A0D7203D4EFC0E7F9EB8CB981514E3ECCF95EEB50DE
+// LINT_TAG D6000ACA5F5CC979F90C4894B205F4BD6CC9CB460D4993895A74B77371CDBEE4
 'use strict';
 
 class CharManagementService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    saveOrUpdateCharManagement(params) {
+        return this.dataService.saveOrUpdateCharManagement(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

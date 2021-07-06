@@ -1,4 +1,4 @@
-// LINT_TAG 25A00846C0A0F88AFFAB8897E1B4C1930B9351644BBE60FBFD6A4F9AB10CFCCC
+// LINT_TAG 95814F365FF51480508839E2AF5606848D765BDA4E0CB404B36D441499EFC1C6
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -21,6 +21,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.charManagementFormViewService = charManagementFormViewService;
         this.charManagementDomain = charManagementDomain;
         this.dataService = dataService;
+        this.loadData();
         this.initEventListeners();
         this.initBubble();
         this.initHeaderDrawer();
@@ -67,7 +68,12 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         self.scope.$on('SAVE_RECORD', () => {
-            self.saveRecord();
+            self.saveRecord(self.charManagementRecord);
+        });
+
+        self.scope.$on('RECORD_CHANGED', () => {
+            self.loadData();
+            self.initHeaderDrawer();
         });
     }
 
@@ -154,7 +160,6 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     initHeaderDrawer() {
-        this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
         this.charManageDrawerView = [];
         this.headerUiFields();
         this.assignUILayoutDataSources(this.charManageDrawerView);
@@ -421,9 +426,9 @@ class CharManagementFormViewController extends CharManagementController {
 
     loadFile(self) {
         if (self.domain.fileRef && self.domain.fileRef.name.endsWith("pdf")) {
-            var fileReader = new FileReader();
+            let fileReader = new FileReader();
             fileReader.onload = function() {
-                var typedarray = new Uint8Array(this.result);
+                let typedarray = new Uint8Array(this.result);
                 self.renderPdf(typedarray);
             };
             fileReader.readAsArrayBuffer(self.domain.fileRef);
@@ -1002,38 +1007,41 @@ class CharManagementFormViewController extends CharManagementController {
         angular.element("#defaultPopUpModal").modal("show");
     }
 
-    saveRecord() {
-        let self = this;
-        let params = {
-            "charManagement": this.charManagementRecord,
-            "newRecord":      this.domain.newRecord,
-            "businessUnit":   this.userData.businessUnit
-        };
+    // saveRecord() {
+    //     let self = this;
+    //     let params = {
+    //         "charManagement": this.charManagementRecord,
+    //         "newRecord":      this.domain.newRecord,
+    //         "businessUnit":   this.userData.businessUnit
+    //     };
 
-        this.charManagementFormViewService.saveOrUpdateCharManagement(params)
-            .then(data => {
-                if (data.message) {
-                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.charManagement) {
-                        if (self.domain.newRecord) {
-                            let uploadParams = {
-                                "charManagementPk": data.charManagement.gCharManagementPk,
-                                "fileName":         data.charManagement.fileName,
-                                "businessUnit":     self.userData.businessUnit
-                            };
-                            self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
-                                .then(data => {
-                                    if (data.data.message) {
-                                        self.messageDialogBoxService.show(self.getVariMessage(data.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
-                                    }
-                                });
-                        }
-                        self.saveDataCompleted(data.charManagement, self.domain.newRecord);
-                    }
-                }
-            });
-    }
+    //     this.charManagementFormViewService.saveOrUpdateCharManagement(params)
+    //         .then(data => {
+    //             if (data.message) {
+    //                 self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+    //             } else {
+    //                 if (data.charManagement) {
+    //                     if (self.domain.newRecord) {
+    //                         let uploadParams = {
+    //                             "charManagementPk": data.charManagement.gCharManagementPk,
+    //                             "fileName":         data.charManagement.fileName,
+    //                             "businessUnit":     self.userData.businessUnit
+    //                         };
+    //                         self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
+    //                             .then(data => {
+    //                                 if (data.data.message) {
+    //                                     self.messageDialogBoxService.show(self.getVariMessage(data.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+    //                                 }
+    //                                 self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+    //                                 self.domain.fileRef = null;
+    //                             });
+    //                     } else {
+    //                         self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+    //                     }
+    //                 }
+    //             }
+    //         });
+    // }
 
     dataModified() {
         this.domain.recordEdited = true;
@@ -1167,6 +1175,34 @@ class CharManagementFormViewController extends CharManagementController {
         this.charManagementRecord.supplier = supplierRowData.supplierNumber;
         if (supplierRowData && supplierRowData.siteCode) {
             this.charManagementRecord.siteCode = supplierRowData.siteCode;
+        }
+    }
+
+    loadData() {
+        let self = this;
+        this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
+        this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
+        if (!this.objectIsEmpty(this.charManagementRecord)) {
+            let params = {
+                "charManagementPk": this.charManagementRecord.gCharManagementPk,
+                "businessUnit":     this.charManagementRecord.businessUnit
+            };
+            this.dataService.getCharManagementDrawingFile(params)
+                .then(response => {
+                    if (response.message) {
+                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (response.data) {
+                            let fileName = self.extractReportFileNameFromHeader(response.headers('Content-Disposition'));
+                            if (fileName.endsWith("pdf")) {
+                                let typedarray = new Uint8Array(response.data);
+                                self.renderPdf(typedarray);
+                            } else {
+                                self.renderImage(window.URL.createObjectURL(response.data));
+                            }
+                        }
+                    }
+                });
         }
     }
 }

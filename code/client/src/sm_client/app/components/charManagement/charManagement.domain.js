@@ -1,4 +1,4 @@
-// LINT_TAG D161DA1223BE2A98AA23C6C4F23CF64E440AF2AAE27B4CCCDECC4E99C676DFC2
+// LINT_TAG 4DB229DCFC109586473F4AF614B992CDB367F08571AB0E6D6C7F2B4D81908BE
 'use strict';
 import $log from 'hlog';
 
@@ -15,10 +15,13 @@ class CharManagementDomain {
         this.fileRef = null;
         this.charManagementRecord = null;
         this.currentSelectedRecord = null;
+        this.originalSelectedRecord = null;
         this.currentRecordIndex = -1;
         this.newRecord = false;
         this.recordEdited = false;
         this.findFormLoaded = {};
+        this.isDeletingOrReactivating = false;
+        this.userHasEditAccess = true;
     }
 
     clear () {

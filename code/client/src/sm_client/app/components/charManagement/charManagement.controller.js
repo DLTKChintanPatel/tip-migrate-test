@@ -1,4 +1,4 @@
-// LINT_TAG 8AF3CDC2DEF2D5BE3E4BEF443472B48F2FD98F939884760EA727D4F08B26BA1
+// LINT_TAG E721408F7B7A2F5E27FB917EA6F694504110B29A123963DE85DD00A6E602DB24
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -69,7 +69,7 @@ class CharManagementController extends ComponentController {
             "fileName":         fileName,
             "businessUnit":     self.userData.businessUnit
         };
-
+        self.setOriginalSelectedRecord(self.domain.currentSelectedRecord);
         self.domain.currentSelectedRecord = angular.copy(self.charManagementRecord);
         self.domain.newRecord = true;
         self.domain.recordEdited = true;
@@ -87,7 +87,12 @@ class CharManagementController extends ComponentController {
             if (insertNewRecord) {
                 this.insertRecordIntoGrid(charManagementRecord);
             }
-            this.updateSelectedListRow(charManagementRecord);
+            if (this.domain.isDeletingOrReactivating) {
+                this.domain.isDeletingOrReactivating = false;
+                this.removeRecordFromList(charManagementRecord);
+            } else {
+                this.updateSelectedListRow(charManagementRecord);
+            }
         }
     }
 
@@ -135,13 +140,13 @@ class CharManagementController extends ComponentController {
         return this.domain.originalGridData;
     }
 
-    navigateToFormView (stateParams = {}, alternateBroadcastMessage = null) {
-        if (this.objectIsEmpty(stateParams) && this.$state.current.name.includes('app.charmanagement.charmanagementformview')) {
+    navigateToFormView (alternateBroadcastMessage = null) {
+        if (this.$state.current.name.includes('app.charmanagement.charmanagementformview')) {
             if (alternateBroadcastMessage) {
                 this.scope.$broadcast(alternateBroadcastMessage);
             }
         } else {
-            this.$state.go('app.charmanagement.charmanagementformview', stateParams);
+            this.$state.go('app.charmanagement.charmanagementformview');
         }
     }
 
@@ -149,8 +154,8 @@ class CharManagementController extends ComponentController {
         this.$state.go('app.charmanagement.charmanagementlist');
     }
 
-    cancelChanges() {
-        this.resetEditFlags();
+    navigateToQuery () {
+        this.$state.go('app.charmanagement.charmanagementquery');
     }
 
     allowPrev() {
@@ -161,46 +166,132 @@ class CharManagementController extends ComponentController {
         return (this.domain.charManagementListGridData && !this.domain.recordEdited && this.domain.currentRecordIndex < ( this.domain.charManagementListGridData.length - 1 ) );
     }
 
-    canCreateApqRecord() {
+    canCreateRecord() {
         return !this.domain.recordEdited && this.domain.userHasEditAccess;
     }
 
-    canDeleteApqRecord() {
+    canDeleteRecord() {
         return !this.domain.recordEdited && this.domain.userHasEditAccess && !this.objectIsEmpty(this.domain.currentSelectedRecord);
     }
 
     prevRecord() {
-        this.navigateApqRecord(-1);
+        this.navigateRecord(-1);
     }
 
     nextRecord() {
-        this.navigateApqRecord(1);
+        this.navigateRecord(1);
     }
 
     firstRecord() {
-        this.navigateApqRecord(0);
+        this.navigateRecord(0);
     }
 
     lastRecord() {
-        this.navigateApqRecord(this.domain.currentGridResults.length);
+        this.navigateRecord(this.domain.charManagementListGridData.length);
     }
 
-    navigateApqRecord(indexMove) {
-        if (this.domain.currentGridResults) {
-            if ( indexMove == 0 ) {
-                this.selectApqGridRow( 0 );
-            } else if ( indexMove >= this.domain.currentGridResults.length - 1 ) {
-                this.selectApqGridRow(this.domain.currentGridResults.length - 1);
+    navigateRecord(indexMove) {
+        if (this.domain.charManagementListGridData) {
+            if (indexMove == 0) {
+                this.selectGridRow(0);
+            } else if (indexMove >= this.domain.charManagementListGridData.length - 1) {
+                this.selectGridRow(this.domain.charManagementListGridData.length - 1);
             } else {
-                this.selectApqGridRow(this.domain.currentApqRecordIndex + indexMove);
+                this.selectGridRow(this.domain.currentRecordIndex + indexMove);
             }
         }
     }
 
-    selectApqGridRow(index) {
+    selectGridRow(index) {
         if (index > -1) {
             this.domain.currentRecordIndex = index;
             this.domain.currentSelectedRecord = this.domain.charManagementListGridData[this.domain.currentRecordIndex];
+            this.scope.$broadcast('RECORD_CHANGED');
+        }
+    }
+
+    saveRecord(record) {
+        let self = this;
+        let params = {
+            "charManagement": record,
+            "newRecord":      this.domain.newRecord,
+            "businessUnit":   this.userData.businessUnit
+        };
+
+        this.charManagementService.saveOrUpdateCharManagement(params)
+            .then(data => {
+                if (data.message) {
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.charManagement) {
+                        if (self.domain.newRecord) {
+                            let uploadParams = {
+                                "charManagementPk": data.charManagement.gCharManagementPk,
+                                "fileName":         data.charManagement.fileName,
+                                "businessUnit":     self.userData.businessUnit
+                            };
+                            self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
+                                .then(data => {
+                                    if (data.data.message) {
+                                        self.messageDialogBoxService.show(self.getVariMessage(data.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                                    }
+                                    self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+                                    self.domain.fileRef = null;
+                                });
+                        } else {
+                            self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+                        }
+                    }
+                }
+            });
+    }
+
+    setOriginalSelectedRecord(record) {
+        this.domain.originalSelectedRecord = angular.copy(record);
+    }
+
+    cancelChanges() {
+        this.resetEditFlags();
+        if (!this.objectIsEmpty(this.domain.originalSelectedRecord)) {
+            this.domain.currentSelectedRecord =  angular.copy(this.domain.originalSelectedRecord);
+            this.scope.$broadcast('RECORD_CHANGED');
+        } else {
+            this.navigateToList();
+        }
+    }
+
+    deleteOrRectivateRecord(deleting) {
+        let self = this;
+        let message = deleting ? "DELETE_RECORD_CONFIRM" : "REACTIVATE_CONFIRMATION_MESSAGE";
+        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            if (result == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                self.domain.isDeletingOrReactivating = true;
+                self.domain.currentSelectedRecord.rStatus = deleting ? "I" : "A";
+                self.saveRecord(self.domain.currentSelectedRecord);
+            }
+        });
+    }
+
+    removeRecordFromList(record) {
+        let index = this.domain.charManagementListGridData.findIndex(row => row.gCharManagementPk == record.gCharManagementPk);
+        if (index > -1) {
+            this.domain.charManagementListGridData.splice(index, 1);
+        }
+        index = this.domain.originalGridData.findIndex(row => row.gCharManagementPk == record.gCharManagementPk);
+        if (index > -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.charManagementListGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.currentRecordIndex = -1;
+            this.navigateToQuery();
+        } else {
+            this.currentRecordIndex = index - 1;
+            if (this.allowNext()) {
+                this.nextRecord();
+            } else {
+                this.firstRecord();
+            }
         }
     }
 }

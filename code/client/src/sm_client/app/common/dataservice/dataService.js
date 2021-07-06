@@ -1,4 +1,4 @@
-// LINT_TAG 5A5824639073D44FFE94A3E9BA03A41E5C0FF8DAA7243A78BCBF6F8785180928
+// LINT_TAG 3C23E0ABF704CCF5817E5B61EB0324B6AC304C7C22CAD89260A768AC25F5ADB5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10350,6 +10350,10 @@ class DataService {
 
     queryCharManagement(params) {
         return this.doPut('queryCharManagement', params);
+    }
+
+    getCharManagementDrawingFile(params) {
+        return this.doPut('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
