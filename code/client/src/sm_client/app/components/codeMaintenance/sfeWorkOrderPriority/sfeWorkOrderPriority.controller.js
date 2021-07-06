@@ -1,4 +1,4 @@
-// LINT_TAG 70BD4146E165D843C22B9E92CFCA194486F64403A388598C0E71E2EF3531ACC
+// LINT_TAG E81CC65ECAC761B1AD26F1D4E5D18708C39F429A1B4C831EE7F19E4B64290B75
 'use strict';
 
 import $log from 'hlog';
@@ -42,7 +42,12 @@ class SfeWorkOrderPriorityController extends ComponentController {
             this.domain.clear();
         }
 
-        this.readOnly = this.userData.menuAccessMap.SFEfrmSfeWorkOrderPriority828.accessType == 'E' ? false : true;
+        if ($stateParams && $stateParams.module != this.domain.fromModule) {
+            this.domain.fromModule = $stateParams.module;
+            this.readOnly = ($stateParams.accessType != 'E');
+        }
+
+        this.validateUnAuthorizedAccess("SFEfrmSfeWorkOrderPriority828");
     }
 
     prevRecord() {

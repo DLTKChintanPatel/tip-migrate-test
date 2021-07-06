@@ -1,4 +1,4 @@
-// LINT_TAG 4EBA1116F46636E70A4869D1AD922F67E0FB310F87C57999147F2D14AE8689B5
+// LINT_TAG B4CABA876AFFFA5F48BE3CDC226782EC1DAE35474A380E3796785B3D15152E4C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -80,6 +80,7 @@ class SpecificCriteriaController extends ComponentController {
             this.domain.headerData.customerNumber = this.userData.restrictCustomer;
         }
         this.setReadOnlyFlags();
+        this.validateUnAuthorizedAccess("IPfrmIpCriteria121");
     }
 
     getRequiredToolsGridList(record) {
