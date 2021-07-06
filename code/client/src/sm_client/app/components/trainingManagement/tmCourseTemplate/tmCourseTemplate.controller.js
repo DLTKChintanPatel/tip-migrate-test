@@ -1,4 +1,4 @@
-// LINT_TAG F7D66647B71D0645BB6B574F0B823D88D4A76C9AAB9A177116906FA3E17FBFF4
+// LINT_TAG 9AD035D3F4C36B8A85A3B93785F508F54CEE6F4950FC585034B46677DCE4B438
 
 'use strict';
 import $log from 'hlog';
@@ -87,7 +87,8 @@ class TmCourseTemplateController extends ComponentController {
 
     cancelData() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.currentSelectedRecord = Object.assign(this.domain.currentSelectedRecord, this.domain.originalRecord);
+            this.domain.currentSelectedRecord = this.domain.originalRecord && !this.objectIsEmpty(this.domain.originalRecord) ?
+                Object.assign(this.domain.currentSelectedRecord, this.domain.originalRecord) :  {};
             this.domain.recordEdited = false;
             this.domain.saveDataDisable = true;
             this.domain.newRecord = false;
@@ -127,6 +128,7 @@ class TmCourseTemplateController extends ComponentController {
                             this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                             this.domain.currentTmCourseTemplateGridResults.push(data.tmCourseTemplate);
                             this.domain.newRecord = false;
+                            this.setRecord(data.tmCourseTemplate);
                         } else {
                             this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmCourseTemplate;
                             this.domain.currentTmCourseTemplateGridResults[this.domain.currentRecordIndex] = data.tmCourseTemplate;
@@ -174,8 +176,16 @@ class TmCourseTemplateController extends ComponentController {
                         if ( data.message ) {
                             this.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord),
-                                1);
+                            this.domain.originalGridData.splice(this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord), 1);
+                            this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord), 1);
+                            let deletedRecordIndex = this.domain.currentTmCourseTemplateGridResults.indexOf(this.domain.currentSelectedRecord);
+                            this.domain.currentTmCourseTemplateGridResults.splice(deletedRecordIndex, 1);
+                            if (this.domain.currentTmCourseTemplateGridResults.length > 0) {
+                                this.domain.currentRecordIndex = deletedRecordIndex > 0 ? deletedRecordIndex - 1 : 0;
+                                this.setRecord(this.domain.currentTmCourseTemplateGridResults[this.domain.currentRecordIndex]);
+                            } else {
+                                this.setRecord({});
+                            }
                             this.domain.saveCancel();
                             this.$state.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
                         }
