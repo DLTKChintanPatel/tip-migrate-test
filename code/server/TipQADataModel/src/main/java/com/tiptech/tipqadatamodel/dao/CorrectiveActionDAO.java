@@ -1,4 +1,4 @@
-// LINT_TAG 276F0E1F57C5B98BD445CEF3D98B3E9B237F22A2878DDEF911DA469A6B4AF71
+// LINT_TAG A38A03AC9D0BE384AE2E0E59B71FDCA89FF64C5CFDEFB5021CC4BA5FB7324ABC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2113,11 +2113,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                sb.append(" AND ca.CA_LOCATION = (:caLocation) \n");
             }
         }
-        if(!isNullorEmpty(request.getFactoryCode())) {
-            if(request.getFactoryCode().contains("%") || request.getFactoryCode().contains("_")) {
-               sb.append(" AND ca.FACTORY_CODE LIKE (:caFactoryCode) \n"); 
+        if(!isNullorEmpty(request.getCaFactoryCode())) {
+            if(request.getCaFactoryCode().contains("%") || request.getCaFactoryCode().contains("_")) {
+               sb.append(" AND ca.CA_FACTORY_CODE LIKE (:caFactoryCode) \n");
             } else {
-               sb.append(" AND ca.FACTORY_CODE = (:caFactoryCode) \n");
+               sb.append(" AND ca.CA_FACTORY_CODE = (:caFactoryCode) \n");
             }
         }
         if(!isNullorEmpty(request.getCaProject())) {
@@ -2173,8 +2173,8 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(!isNullorEmpty(request.getCaLocation())) {
             query.setParameter("caLocation", request.getCaLocation());
         }
-        if(!isNullorEmpty(request.getFactoryCode())) {
-            query.setParameter("factoryCode", request.getFactoryCode());
+        if(!isNullorEmpty(request.getCaFactoryCode())) {
+            query.setParameter("caFactoryCode", request.getCaFactoryCode());
         }
         if(!isNullorEmpty(request.getCaProject())) {
             query.setParameter("caProject", request.getCaProject());
