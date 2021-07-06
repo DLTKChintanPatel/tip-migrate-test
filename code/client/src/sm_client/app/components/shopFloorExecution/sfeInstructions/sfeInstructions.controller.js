@@ -1,4 +1,4 @@
-// LINT_TAG 91CB0141FB7BD58205579877C0E11F34866E3712CFAB81B0E570401CA5DF847
+// LINT_TAG D7BD9B0413BC4B2D805243011915240CB2E1D970D581C0B4A78D68719CF19688
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -523,17 +523,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
             let self = this;
-            var fillElements = document.getElementsByClassName("customElement");
+            let fillElements = document.getElementsByClassName("customElement");
+            this.elementIdToCustomInstElemMap = {};
             for (var n = 0; n < fillElements.length; n++) {
                 if (fillElements[n].id != 0) {
-                    let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}">
+                    this.elementIdToCustomInstElemMap[fillElements[n].id] = this.customDataCaptureInstView.filter(elem => elem.elementId == fillElements[n].id);
+                    let html = angular.element(`<span ng-repeat="element in vm.elementIdToCustomInstElemMap['${fillElements[n].id}']">
                     <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element, true)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
-                    if (isNaN(fillElements[n].id)) {
-                        html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true">
-                        <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element, true)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
-                    }
                     let element = document.getElementById(fillElements[n].id);
                     element = angular.element(element);
                     element.append(html);
