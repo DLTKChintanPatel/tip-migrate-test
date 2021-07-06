@@ -2,15 +2,15 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 07/05/2021
+       date: 07/06/2021
     versions: '10.0.0.16'
        issue: TWJ-2884
-       desc: Remove SFE menu items which are using screens from IP
+       desc: Remove SFE Menu Items from AC_MENU_WEB which uses screens from IP module
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm210705a'
+select @filename = 'm210706a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
