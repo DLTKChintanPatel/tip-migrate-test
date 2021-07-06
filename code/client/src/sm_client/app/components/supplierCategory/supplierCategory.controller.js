@@ -1,4 +1,4 @@
-// LINT_TAG 7950AE3B00AF451E34CB525416148B33F1EC382A2E66F2825F7B29C58FFEC650
+// LINT_TAG ED493D7CEF0E162FB04E5B0D553E1BF6A40EC11892C9ACB8E4150071DD6DFECD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1727,14 +1727,16 @@ class SupplierCategoryController extends ComponentController {
         }
     }
 
-    openLoginIdFindForm(findFromData, selectedTab) {
+    openLoginIdFindForm(findFromData, selectedTab, tabElementId) {
         this.loginIdFindFromData = findFromData;
         this.selectedTab = selectedTab;
+        this.tabElementId = tabElementId;
 
         this.findFormLoaded.loginId = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this, false);
+            this.unhideBackgroundTab(tabElementId, selectedTab);
             angular.element('#loginIdQuery').on('hide.bs.modal', () => {
                 angular.element('#' + this.selectedTab).trigger('click');
                 angular.element('#loginIdQuery').on('hide.bs.modal', () => {
