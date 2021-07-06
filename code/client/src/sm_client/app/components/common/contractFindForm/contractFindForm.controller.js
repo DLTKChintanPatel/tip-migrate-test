@@ -1,25 +1,27 @@
-// LINT_TAG 692E351E5B96C64021CFAD1D54C08D59C0E389B2274FB1CB306A228652764723
+// LINT_TAG 8C2C8F9CD8432D8CFF287A1B846780A20F1E2673AA2252EDE2EAD1C399159ACB
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
-class ContractFindFormController {
-    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
-        this.timeout = $timeout;
-        this.name = 'contractFindForm';
+class ContractFindFormController extends ComponentController {
+    constructor($stateParams, $state, $q, $scope, dataService, $timeout) {
+        super( 'ContractFindFormController', dataService, $state, $q, $scope );
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
+        this.name = 'contractFindForm';
         this.contractListGridContainer = 'contractListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.initialize();
+        this.setup();
     }
 
-    initialize() {
+    setup() {
         $('#contractQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#contractQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#contractQuery').on('show.bs.modal', function () {

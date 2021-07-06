@@ -1,4 +1,4 @@
-// LINT_TAG EF35D0684F12ABAB95A20B4BA020B7F0B386BEB3AD7177AB8E2642300BF1D72B
+// LINT_TAG 1987D3CA8CA85D61C87E1C117CE4AC543C08B5E2D54B361D2EF4625CDA388E48
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -2362,7 +2362,7 @@ class TetsInspectionCreateController extends TestInspectController {
                     event.preventDefault();
                     cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.$state.go(super.getGoingToState());
+                        this.$state.go(super.getGoingToState(), super.getGoingToStateParams());
                     });
                 }
                 doLogout = false;

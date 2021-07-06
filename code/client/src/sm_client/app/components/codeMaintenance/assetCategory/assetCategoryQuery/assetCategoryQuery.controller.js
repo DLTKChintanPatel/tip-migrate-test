@@ -1,4 +1,4 @@
-// LINT_TAG 6A866FC919DEA406251C43315DB5B38C0BDE755F03F89823E81C8F607500EFBC
+// LINT_TAG 59C18ACBA64F68D566C2A21B0D24E8BCE205443CCDCF403FF48DD20FC01BDFEA
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller';
@@ -21,6 +21,7 @@ class AssetCategoryQueryController extends AssetCategoryController {
     clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData () {

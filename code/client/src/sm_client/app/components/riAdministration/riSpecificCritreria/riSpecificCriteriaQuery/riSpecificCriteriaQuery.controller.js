@@ -1,4 +1,4 @@
-// LINT_TAG 82BBFE6D534CDB4E40D92C23FA2B9D0D2468C8DA1FED3082DF590104C923312A
+// LINT_TAG C63DF60A7453F1883D2C2DF1DAAEAA89A9D1447E704DEE097AC29DE66002FE33
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -46,6 +46,8 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         }, this);
+
+        this.setReadOnlyFlags();
 
         this.initializeVariables();
         this.domain.setCurrentGridResults(this.domain.criteriaGridData);

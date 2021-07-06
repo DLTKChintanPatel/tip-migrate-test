@@ -1,4 +1,4 @@
-// LINT_TAG BAB08265011D2F9351C62005A681214142EE7A8F0FFFE9DA14EA3F7A68491757
+// LINT_TAG 41FFABEB63AE1AA82B82A978480D5EA16DA2F91F60FA6AE3F3A02758AB60CCC2
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -106,10 +106,6 @@ class NonconformanceController extends ComponentController {
             self.dataModified();
         });
 
-        if (this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'N') {
-            $state.go(this.$state.previousState.name);
-        }
-
         // Needed for NC Report
         this.reportTypeList = [];
         this.reportTypeDisable = false;
@@ -121,6 +117,7 @@ class NonconformanceController extends ComponentController {
         this.useSupEmailDisable = true;
         this.processReport.letters = [];
         this.initModals();
+        this.validateUnAuthorizedAccess('NCfrmNcProcess65');
     }
 
     getUserHasEditAccess(thisScope) {
