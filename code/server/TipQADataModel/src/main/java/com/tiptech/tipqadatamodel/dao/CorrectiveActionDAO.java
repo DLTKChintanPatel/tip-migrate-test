@@ -1,4 +1,4 @@
-// LINT_TAG A3EE80FC5D83A9B9205B0085380D73E728F05E5DBF2EAF3ED0343358D3019447
+// LINT_TAG 78FE00E0C6A677A3D273CD2A17E6BC29E2854FD8737C2256F4C7812637826DD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1954,6 +1954,23 @@ public class CorrectiveActionDAO extends BaseDAO {
                sb.append(" and ca.CA_PROGRAMCODE = :caProgramcode \n");
             }
         }
+        if (req.getCaLn() != null) {
+            sb.append(" and ca.CA_LN = :poLineNum \n");
+        }
+        if (!isNullorEmpty(req.getCaRecNum())) {
+            if (req.getCaRecNum().contains("%") || req.getCaRecNum().contains("_")) {
+                sb.append(" and ca.CA_REC_NUM Like :caRecNum \n");
+            } else {
+                sb.append(" and ca.CA_REC_NUM = :caRecNum \n");
+            }
+        }
+        if (!isNullorEmpty(req.getWorkCenter())) {
+            if (req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")) {
+                sb.append(" and ca.WORK_CENTER Like :workCenter \n");
+            } else {
+                sb.append(" and ca.WORK_CENTER = :workCenter \n");
+            }
+        }
         return sb;
     }
     
@@ -2006,6 +2023,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         if(!isNullorEmpty(req.getCaProgramcode())) {
             query.setParameter("caProgramcode", req.getCaProgramcode());
+        }
+        if (req.getCaLn() != null) {
+            query.setParameter("poLineNum", req.getCaLn());
+        }
+        if (!isNullorEmpty(req.getCaRecNum())) {
+            query.setParameter("caRecNum", req.getCaRecNum());
+        }
+        if (!isNullorEmpty(req.getWorkCenter())) {
+            query.setParameter("workCenter", req.getWorkCenter());
         }
         return sb;
     }
