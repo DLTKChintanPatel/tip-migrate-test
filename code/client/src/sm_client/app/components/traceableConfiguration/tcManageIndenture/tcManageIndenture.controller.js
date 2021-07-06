@@ -1,10 +1,12 @@
-// LINT_TAG F632E6CBBA21AB0876D56417FA29C6B989CB6B74835A56469F39C057380DAA14
+// LINT_TAG FF95557D0F472E9C838F407057DBC95400C61E2E6569182F0C3E3B87439A7FE3
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
 import { treeListDoubleClick, initTreeStateStoring, getTreeToolBarConfig, getTreeListInstance } from '../../treeList/treeList.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class TcManageIndentureController extends TraceableConfigurationController {
     constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
@@ -26,6 +28,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.pageWidth = "hide";
         this.showChartView = "true";
         this.nodeMap = {};
+
+        this.domain.allAttachmentBarSettings = [];
 
         // this.tcIndenturedGridContainer = "tcIndenturedGridContainer";
         this.tcIndenturedGridList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
@@ -68,6 +72,12 @@ class TcManageIndentureController extends TraceableConfigurationController {
             if (self.domain.isShopFloorTc) {
                 self.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
             }
+        });
+    }
+
+    clickOk () {
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.state.go('app.traceableconfiguration.tcdetail');
         });
     }
 
@@ -270,14 +280,13 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     printTraceableConfigReport(optionSelected) {
-        if(!optionSelected) {
+        if (!optionSelected) {
             angular.element('#travelerReportOptionModal').modal('show');
             return;
         }
         if (this.disablePrintButton()) {
             return;
         }
-        let self = this;
         let params = {
             "traceableIndenturedTreeView": this.tcIndenturedGridList,
             "upperLevelRecord":            this.traceableconfigurationdomain.tcSelectedRow,
@@ -292,31 +301,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
             "includeInstructions":         this.includeInstructions,
             "includeTimeCharges":          this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false
         };
-        this.dataService.traceableConfigurationPrintFunction(params)
-            .then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = this.extractReportFileNameFromHeader(contentDispositionHeader);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                // fileName = "traceableConfigReports/"+fileName;
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            });
-        // this.dataService.generateCSVForTraceableConfigReport(params).then(result => {
-        //     var contentDispositionHeader = result.headers('Content-Disposition');
-        //     var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-        //     var file = new Blob([ result.data ], { "type": 'text/csv' });
-        //     let dllink = document.createElement('a');
-        //     dllink.href = window.URL.createObjectURL(file);
-        //     // fileName = "traceableConfigReports/"+fileName;
-        //     dllink.setAttribute("download", fileName);
-        //     document.body.appendChild(dllink);
-        //     dllink.click();
-        //     document.body.removeChild(dllink);
-        // });
+        downloadFileFromServer('PUT', 'tc/traceableConfigurationPrintFunction', params, null, true);
     }
 
     updateLocalStorage() {

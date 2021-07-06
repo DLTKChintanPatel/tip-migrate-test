@@ -1,4 +1,4 @@
-// LINT_TAG 2EAB4A39862A11E1EBD0BC46AF984EB9BAAECAC6F78C604050E877026F194B48
+// LINT_TAG AA33DA2EAF64061F373AB3C75E82E0119E8639A4A2A51648D153DC7B7A78DD91
 'use strict';
 import $log from 'hlog';
 import StockRoomController from '../stockRoom.controller';
@@ -21,6 +21,7 @@ class StockRoomQueryController extends StockRoomController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
     queryData() {
         $log.info( 'queryData' );

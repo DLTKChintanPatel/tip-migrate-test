@@ -1,4 +1,4 @@
-// LINT_TAG BBD535980895AFBFF95DF8941330BE26119CDC1CC9B66989F45298F03B96F0EC
+// LINT_TAG 8F97F3965EFE795DFF6272EB9EB8C637DB96D14AA1A84CE59D057C8F9170AE65
 'use strict';
 
 class caIdentificationService {
@@ -137,7 +137,7 @@ class caIdentificationService {
                 "alignment":    'center',
                 "dataField":    'caAssociatedParts.partNumber',
                 "caption":      lang.PART_NUMBER,
-                "allowEditing": self.caRecord && self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess
+                "allowEditing": self.caRecord && self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess  && self.domain.relatedCaTypeAllowsEdit
             },
             {
                 "alignment":    'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 7915D3F1C8B8A225A41F76135BDC561BD2B0AD259D1B3F9B3E39A143FE1422CA
+// LINT_TAG 419721AAB3C6985EE72C35BA67C284CEBEF73A54B02C495DECC75B2848E3ADA7
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -6,6 +6,7 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 import { setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
 import moment from 'moment';
+
 class ViewAllocationsListController extends ViewAllocationsController {
     constructor ( viewAllocationsListService, dataService, $state, viewAllocationsDomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super( 'viewAllocationsList', dataService, viewAllocationsDomain, viewAllocationsListService, $state, $stateParams, $q, $scope, $timeout, $location );
@@ -509,7 +510,8 @@ class ViewAllocationsListController extends ViewAllocationsController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
         this.setupAttachBars(this.viewOverrideAttachSettings);
     }

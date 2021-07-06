@@ -1,4 +1,4 @@
-// LINT_TAG DD59008B6E4EA077978DAFB7146EDBF3B5A43ADBE33E76646FE0B77B3DAB6821
+// LINT_TAG CDA3BA86FD4861B18CE44237F0CCA815958938E6FFD4C90BC41272575B4FF4C8
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -57,6 +57,7 @@ class CorrectiveActionController extends ComponentController {
         this.domain.pwadminLoaded = this.getPwadmin();
         this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);
         this.setReassignButton();
+        this.setCaTypeAllowEdit(this);
 
         super.activate();
 
@@ -131,6 +132,15 @@ class CorrectiveActionController extends ComponentController {
                 });
             }
         }
+    }
+
+    setCaTypeAllowEdit(thisScope) {
+        this.domain.relatedCaTypeAllowsEdit = this.getCaTypeAllowEdit(thisScope);
+    }
+
+    getCaTypeAllowEdit(thisScope) {
+        return (!thisScope.domain.getCaRecord() || !thisScope.domain.getCaRecord().caType
+                    || thisScope.userData.allowDenyMap.CATypesEdit.includes(thisScope.domain.getCaRecord().caType));
     }
 
     /**Save screen to custom elements relation in database */
@@ -214,7 +224,8 @@ class CorrectiveActionController extends ComponentController {
             !this.domain.lockedByOther &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T'
             && ((this.domain.getCaType() && this.domain.getCaType().limitReassignToAuthor == "T")
-                ? this.userData.loginId == this.domain.getCaRecord().caInspector : true));
+                ? this.userData.loginId == this.domain.getCaRecord().caInspector : true)
+            && this.domain.relatedCaTypeAllowsEdit);
     }
 
     canReassign() {
@@ -227,7 +238,8 @@ class CorrectiveActionController extends ComponentController {
         !this.domain.lockedByOther &&
         this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T' &&
         ((this.domain.getCaType() && this.domain.getCaType().limitReassignToAuthor == "T")
-            ? this.userData.loginId == this.domain.getCaRecord().caInspector : true);
+            ? this.userData.loginId == this.domain.getCaRecord().caInspector : true)
+        && this.domain.relatedCaTypeAllowsEdit;
     }
 
     getPwadmin () {
@@ -617,6 +629,7 @@ class CorrectiveActionController extends ComponentController {
                     this.updateDomainData( data, scope );
                     this.domain.clearPreviousStateData();
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
+                    this.setCaTypeAllowEdit(this);
                 }
             } );
     }
@@ -829,7 +842,7 @@ class CorrectiveActionController extends ComponentController {
     saveOrCancelData () {
         let canSave = false;
         // users can save without being able to create a document
-        if ( this.domain.getCaRecord() && this.domain.userHasEditAccess && this.isEditingRecord() ) {
+        if ( this.domain.getCaRecord() && this.domain.userHasEditAccess && this.isEditingRecord() && this.domain.relatedCaTypeAllowsEdit ) {
             canSave = true;
         }
 

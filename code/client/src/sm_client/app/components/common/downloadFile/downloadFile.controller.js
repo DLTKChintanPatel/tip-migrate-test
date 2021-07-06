@@ -1,4 +1,4 @@
-// LINT_TAG 6B895FEC9C868A49D8A71FD69AE23E255CCC1895A14B1D57B88A8D965CD42117
+// LINT_TAG 69D27D181903AB198541EB2658F8C31BE2504D348E0C454767AF4F813A345B83
 'use strict';
 import $log from 'hlog';
 var controller = {};
@@ -27,11 +27,11 @@ class DownloadFileController {
         return vari && vari[0] && vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     }
 
-    downloadFileFromServer (method, name, fields, overrideFilename) {
+    downloadFileFromServer (method, name, fields, overrideFilename, preserveOnLogout) {
         if (!window.showDirectoryPicker || !this.isActivated()) {
             return this.downloadFileAsLegacy(method, name, fields, overrideFilename);
         } else {
-            return this.downloadFileToDirectory(method, name, fields, overrideFilename);
+            return this.downloadFileToDirectory(method, name, fields, overrideFilename, preserveOnLogout);
         }
     }
 
@@ -85,7 +85,7 @@ class DownloadFileController {
         return fieldArray.join('&');
     }
 
-    trySaveFileToDirectory(filename, data) {
+    trySaveFileToDirectory(filename, data, preserveOnLogout) {
         if (this.dataService.directoryHandle) {
             return this.saveFileToDirectory(filename, data);
         } else {
@@ -93,7 +93,7 @@ class DownloadFileController {
                 return directoryHandle.requestPermission({ "mode": 'readwrite' }).then(isGranted => {
                     if (isGranted == 'granted') {
                         this.dataService.directoryHandle = directoryHandle;
-                        return this.saveFileToDirectory(filename, data);
+                        return this.saveFileToDirectory(filename, data, preserveOnLogout);
                     }
                 }, () => {
                 });
@@ -119,7 +119,7 @@ class DownloadFileController {
         }
     }
 
-    downloadFileToDirectory (method, name, fields, overrideFilename) {
+    downloadFileToDirectory (method, name, fields, overrideFilename, preserveOnLogout) {
         let promise = null;
         if (method == 'POST') {
             this.dataService.updateRequests(false);
@@ -146,7 +146,7 @@ class DownloadFileController {
                 let filename = overrideFilename ? overrideFilename : this.getFilename(resp);
                 if (!this.checkFileAlreadyDownloaded(filename)) {
                     this.messageDialogBoxService.show(this.dataService.returnLanguage()[0].THE_FILE_WILL_BE_DOWNLOADED_FOR_VIEWING.replace('%1%', filename), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        return this.trySaveFileToDirectory(filename, resp.data).then(() => {
+                        return this.trySaveFileToDirectory(filename, resp.data, preserveOnLogout).then(() => {
                             return true;
                         });
                     });
@@ -226,7 +226,7 @@ class DownloadFileController {
         });
     }
 
-    saveFileToDirectory (filename, blob) {
+    saveFileToDirectory (filename, blob, preserveOnLogout) {
         return this.dataService.directoryHandle.getFileHandle(filename, { "create": true }).then(fileHandle => {
             return fileHandle.createWritable({ "keepExistingData": false }).then(stream => {
                 return stream.truncate(0).then(() => {
@@ -240,8 +240,10 @@ class DownloadFileController {
                                 };
                                 // Filtering savedFiles for if there is a name collision because we are only enforcing
                                 // uniqueness for edited files, not merely viewed files.
-                                this.dataService.savedFiles = this.dataService.savedFiles.filter(other => other.filename != thisFile.filename);
-                                this.dataService.savedFiles.push(thisFile);
+                                if (!preserveOnLogout) {
+                                    this.dataService.savedFiles = this.dataService.savedFiles.filter(other => other.filename != thisFile.filename);
+                                    this.dataService.savedFiles.push(thisFile);
+                                }
                             }, () => {
                             });
                         }, () => {
@@ -257,8 +259,8 @@ class DownloadFileController {
     }
 }
 
-export function downloadFileFromServer (method, name, fields, overrideFilename = null) {
-    return controller.downloadFileFromServer(method, name, fields, overrideFilename);
+export function downloadFileFromServer (method, name, fields, overrideFilename = null, preserveOnLogout = false) {
+    return controller.downloadFileFromServer(method, name, fields, overrideFilename, preserveOnLogout);
 }
 
 export function downloadFileAsDataFromServer (method, name, fields) {

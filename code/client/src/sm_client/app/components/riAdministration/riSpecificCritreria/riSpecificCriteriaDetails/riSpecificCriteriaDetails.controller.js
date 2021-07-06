@@ -1,4 +1,4 @@
-// LINT_TAG ABE05DA7F5DB08C3713978FABA92B6AF33BDABB4A810B1C4AAA6D47D78322EAC
+// LINT_TAG 8F70F55FFDD1E2121D064E55F764C5EB401CA20B26E4B1A51E9DDAB6F073E15D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1357,7 +1357,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                         let templtet = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
                         templtet += `class="form-control input-sm" `;
                         templtet += `ng-model="vm.customEditField.assetName" ng-disabled = "true"/>`;
-                        templtet += `</div><div class="col-sm-1 text-center">`;
+                        templtet += `</div><div ng-hide="vm.isScreenReadOnly" class="col-sm-1 text-center">`;
                         templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click = "vm.openSearchOnTypeFindForm('show')">`;
                         templtet += `</i></div>`;
                         container.append(self.$compile(templtet)(self.scope));

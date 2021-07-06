@@ -1,7 +1,8 @@
-// LINT_TAG 1F4459D6F0E4F0C10F51FDEA34A9E75F5D24DDB92B4423E1E06E789F2F53CFE4
+// LINT_TAG 81B43BFDC03A0DE6071398FEC010520BCE0340B990E92A6A64DA5D8FA5CB1335
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class EndUsePartModelController extends ComponentController {
     constructor(name, endUsePartModelService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -14,6 +15,7 @@ class EndUsePartModelController extends ComponentController {
         this.endUsePartModelService = endUsePartModelService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -160,8 +162,10 @@ class EndUsePartModelController extends ComponentController {
     }
 
     cancelChanges() {
-        this.clearDomainFlags();
-        this.segmentScope.$broadcast('CANCEL_END_USE_PART_MODEL_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.clearDomainFlags();
+            this.segmentScope.$broadcast('CANCEL_END_USE_PART_MODEL_CHANGES');
+        });
     }
 
     clearDomainFlags() {
@@ -171,7 +175,9 @@ class EndUsePartModelController extends ComponentController {
     }
 
     saveChanges() {
-        this.segmentScope.$broadcast('SAVE_END_USE_PART_MODEL_CHANGES');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.segmentScope.$broadcast('SAVE_END_USE_PART_MODEL_CHANGES');
+        });
     }
 
     recordIsEdited() {

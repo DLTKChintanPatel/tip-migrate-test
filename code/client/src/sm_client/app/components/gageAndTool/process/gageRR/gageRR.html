@@ -7,10 +7,10 @@
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
                 <div id="navBar">
-                    <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled='!vm.allowPrev()'><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled='!vm.allowPrev()'><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled='!vm.allowNext()'><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled='!vm.allowNext()'><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled='vm.domain.dataChanged  || vm.domain.viewOnly || vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled='vm.domain.dataChanged  || vm.domain.viewOnly || !vm.domain.selectedListRow || vm.domain.selectedListRow.gtRrHeaderPk == 0 || vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     <button class="btn" title="Save" ng-click="vm.saveDataToDb(false)" ng-disabled="!vm.domain.dataChanged || vm.domain.viewOnly" ><i class="glyphicon glyphicon-ok noMargin"></i></button>

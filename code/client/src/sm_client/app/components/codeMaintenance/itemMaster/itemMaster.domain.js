@@ -1,5 +1,5 @@
 
-// LINT_TAG EBE1F76A5E208992B7BF566EDA89976A690D09DF00F4DB046AE2529112C6D677
+// LINT_TAG 34A378504901C909BFB0C127B45FC2E5FB844CE4744A88A3E8FBBA6AE4183BA6
 'use strict';
 import $log from 'hlog';
 
@@ -32,6 +32,7 @@ class ItemMasterDomain {
 
         this.queryObj = {};
         this.accessType = "";
+        this.allAttachmentBarSettings = [];
         this.clearUpdateTcBomModalProperties();
     }
 

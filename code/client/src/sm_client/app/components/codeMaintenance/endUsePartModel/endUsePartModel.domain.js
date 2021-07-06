@@ -1,4 +1,4 @@
-// LINT_TAG 11574C2123BC024E77B4E2F1C57A55FE06418E96752560B6489044B2E6928D30
+// LINT_TAG 7AE7711CEA9BB6A71FFE4B2CF2244A3CDFE29165E4808FDC817E0F580C59C7AE
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class EndUsePartModelDomain {
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = 0;
         this.currentEndUsePartModelGridResults = [];
+        this.allAttachmentBarSettings = [];
     }
 
     dumpToLog () {

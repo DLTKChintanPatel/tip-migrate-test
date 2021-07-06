@@ -1,8 +1,9 @@
-// LINT_TAG 82D97CEFEE5D32A229FD3DD2CD180A38FC469DB17B293F3E3070D467184BCAEE
+// LINT_TAG CC8F20AC8A9E84983F921B9D5B4EFB73801EB67A9DC46CAF9B65BE978309236
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import moment from 'moment';
 import QRCode from 'qrcode';
 class InventoryMasterController extends ComponentController {
@@ -22,6 +23,7 @@ class InventoryMasterController extends ComponentController {
         this.domain.isImUpdating = false;
         this.domain.isImCreating = false;
         this.requalificationCommentText = '';
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
@@ -255,39 +257,45 @@ class InventoryMasterController extends ComponentController {
         self.changeStatus();
     }
 
+    cancelChangeStatus () {
+        cancelAttachmentBars([ this.changeStatusAttachmentSettings ]);
+    }
+
     changeStatus() {
-        const self = this;
-        const params = {
-            "inventory":      {},
-            "businessUnit":   self.userData.businessUnit,
-            "commentUpdated": true,
-            "commentText":    self.domain.changeStatusComment,
-            "isNew":          false
-        };
+        saveAttachmentBars([ this.changeStatusAttachmentSettings ]).then(() => {
+            const self = this;
+            const params = {
+                "inventory":      {},
+                "businessUnit":   self.userData.businessUnit,
+                "commentUpdated": true,
+                "commentText":    self.domain.changeStatusComment,
+                "isNew":          false
+            };
 
-        Object.assign(params.inventory, self.domain.currentSelectedIM);
-        params.inventory.dateRevised = new Date();
-        params.inventory.revision = self.domain.currentSelectedIM.revision + 1;
-        params.inventory.revisedBy = self.domain.statusChangedBy;
-        params.inventory.inventoryStatus = self.domain.inventoryStatus;
+            Object.assign(params.inventory, self.domain.currentSelectedIM);
+            params.inventory.dateRevised = new Date();
+            params.inventory.revision = self.domain.currentSelectedIM.revision + 1;
+            params.inventory.revisedBy = self.domain.statusChangedBy;
+            params.inventory.inventoryStatus = self.domain.inventoryStatus;
 
-        self.formateBeforeSaving(params);
+            self.formateBeforeSaving(params);
 
-        self.dataService.saveOrUpdateInventory(params)
-            .then((data) => {
-                Object.assign(self.domain.currentSelectedIM, data.data.inventory);
-                let index = self.domain.inventoryMasterListGridData.indexOf(self.domain.inventoryMasterListGridData[self.domain.currentIMIndex]);
-                if (index != -1) {
-                    self.domain.inventoryMasterListGridData[index] = self.domain.currentSelectedIM;
-                }
-                self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
-                this.domain.allInventoryStatusList.forEach(row => {
-                    if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
-                        self.domain.currentSelectedIM.statusType = row.status;
+            self.dataService.saveOrUpdateInventory(params)
+                .then((data) => {
+                    Object.assign(self.domain.currentSelectedIM, data.data.inventory);
+                    let index = self.domain.inventoryMasterListGridData.indexOf(self.domain.inventoryMasterListGridData[self.domain.currentIMIndex]);
+                    if (index != -1) {
+                        self.domain.inventoryMasterListGridData[index] = self.domain.currentSelectedIM;
                     }
+                    self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
+                    this.domain.allInventoryStatusList.forEach(row => {
+                        if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
+                            self.domain.currentSelectedIM.statusType = row.status;
+                        }
+                    });
+                    this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
                 });
-                this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
-            });
+        });
     }
 
     formateBeforeSaving(params) {
@@ -448,12 +456,16 @@ class InventoryMasterController extends ComponentController {
         return this.$state.current.name != "app.inventorymaster.inventory" || this.domain.recordEdited || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || !this.domain.currentSelectedIM.tcmInventoryPk || this.domain.pwAdmin.limitChangeInventoryStatusOnly  === 'T';
     }
     saveChanges() {
-        this.$scope.$broadcast('SAVE_CHANGES');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.$scope.$broadcast('SAVE_CHANGES');
+        });
     }
 
     cancelChanges() {
-        this.clearFlags();
-        this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.clearFlags();
+            this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+        });
     }
 
     clearFlags() {
@@ -525,78 +537,84 @@ class InventoryMasterController extends ComponentController {
         }
     }
 
+    cancelRequalification () {
+        cancelAttachmentBars([ this.requalificationAttachSettings ]);
+    }
+
     saveRequalification(checkCured = true, updateCured = false) {
-        const self = this;
-        const params = {
-            "requalificationRecord": {
-                "tcmInventoryPk":                 self.domain.currentSelectedIM.tcmInventoryPk,
-                "requalifiedBy":                  self.domain.requalifiedBy,
-                "dateOfRequalification":          self.domain.dateOfRequalification ? self.dateToFrmtDate(self.domain.dateOfRequalification) : "",
-                "authorizingDocument":            self.domain.authorizingDocument,
-                "currentShelfLifeExpirationDate": self.domain.currentSelectedIM.shelfLifeExpirationDate,
-                "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
-                "newShelfLifeExpirationDate":     self.domain.newShelfLifeExpirationDate,
-                "newShelfLifeWipExpirationDate":  self.domain.newShelfLifeWipExpirationDate,
-                "newRemainingRoomMinutes":        self.domain.newRemainingRoomMinutes,
-                "newLifeLimitExpDate":            self.domain.newLifeLimitExpDate,
-                "currentLifeLimitExpDate":        self.domain.currentSelectedIM.lifeLimitExpDate,
-                "commentsMtsn":                   0,
-                "rStatus":                        'A',
-                "businessUnit":                   self.userData.businessUnit,
-                "attachmentGrp":                  self.domain.requalificationAttachmentGrp
-            },
-            // "currentShelfLifeWipExpirationDate": self.domain.currentSelectedIM.shelfLifeWipExpirationDate,
-            "newShelfLifeWipExpirationDate": self.dateToFrmtDate(self.domain.newShelfLifeWipExpirationDate),
-            "commentText":                   self.requalificationCommentText,
-            "commentUpdated":                true,
-            "businessUnit":                  self.userData.businessUnit,
-            "rStatus":                       'A',
-            "checkCured":                    checkCured,
-            "updateCured":                   updateCured
-        };
+        saveAttachmentBars([ this.requalificationAttachSettings ]).then(() => {
+            const self = this;
+            const params = {
+                "requalificationRecord": {
+                    "tcmInventoryPk":                 self.domain.currentSelectedIM.tcmInventoryPk,
+                    "requalifiedBy":                  self.domain.requalifiedBy,
+                    "dateOfRequalification":          self.domain.dateOfRequalification ? self.dateToFrmtDate(self.domain.dateOfRequalification) : "",
+                    "authorizingDocument":            self.domain.authorizingDocument,
+                    "currentShelfLifeExpirationDate": self.domain.currentSelectedIM.shelfLifeExpirationDate,
+                    "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
+                    "newShelfLifeExpirationDate":     self.domain.newShelfLifeExpirationDate,
+                    "newShelfLifeWipExpirationDate":  self.domain.newShelfLifeWipExpirationDate,
+                    "newRemainingRoomMinutes":        self.domain.newRemainingRoomMinutes,
+                    "newLifeLimitExpDate":            self.domain.newLifeLimitExpDate,
+                    "currentLifeLimitExpDate":        self.domain.currentSelectedIM.lifeLimitExpDate,
+                    "commentsMtsn":                   0,
+                    "rStatus":                        'A',
+                    "businessUnit":                   self.userData.businessUnit,
+                    "attachmentGrp":                  self.domain.requalificationAttachmentGrp
+                },
+                // "currentShelfLifeWipExpirationDate": self.domain.currentSelectedIM.shelfLifeWipExpirationDate,
+                "newShelfLifeWipExpirationDate": self.dateToFrmtDate(self.domain.newShelfLifeWipExpirationDate),
+                "commentText":                   self.requalificationCommentText,
+                "commentUpdated":                true,
+                "businessUnit":                  self.userData.businessUnit,
+                "rStatus":                       'A',
+                "checkCured":                    checkCured,
+                "updateCured":                   updateCured
+            };
 
-        self.formatRequalificationRecord(params.requalificationRecord);
+            self.formatRequalificationRecord(params.requalificationRecord);
 
-        self.validateRequalificationData(params.requalificationRecord)
-            .then(validationData => {
-                if (validationData.data === true) {
-                    self.dataService.requalifyInventory(params)
-                        .then(data => {
-                            if (data.message === 'INVALID_LOGIN_ID') {
-                                let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
-                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                                angular.element('#requalifiedByInput').focus();
-                            } else if (data.message === 'ALLOCATED_MATERIAL_NOT_CURED_YES_NO') {
-                                self.warningMessageYesNoCancel = self.vari[0][data.message];
-                                angular.element("#warningMessYesNoCancel").modal("show");
-                            } else {
-                                angular.element('#requalification').modal('hide');
-                                const newRequalificationPerformed = self.domain.currentSelectedIM.requalificationPerformed + 1;
-                                self.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
-                                self.updateCurrentImAfterRequalification('shelfLifeExpirationDate', self.domain.newShelfLifeExpirationDate);
-                                self.updateCurrentImAfterRequalification('shelfLifeWipExpirationDate', self.domain.newShelfLifeWipExpirationDate);
-                                self.updateCurrentImAfterRequalification('remainingRoomMinutes', self.domain.newRemainingRoomMinutes);
-                                self.updateCurrentImAfterRequalification('lifeLimitExpDate', self.domain.newLifeLimitExpDate);
-                                self.updateCurrentImAfterRequalification('dateRevised', new Date());
-                                self.updateCurrentImAfterRequalification('revision', self.domain.currentSelectedIM.revision + 1);
-                                self.domain.clearRequalificationData();
-                                self.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
-                            }
-                        });
-                } else {
-                    if (validationData.warningMessage) {
-                        self.messageDialogBoxService.show(validationData.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            self.validateRequalificationData(params.requalificationRecord)
+                .then(validationData => {
+                    if (validationData.data === true) {
+                        self.dataService.requalifyInventory(params)
+                            .then(data => {
+                                if (data.message === 'INVALID_LOGIN_ID') {
+                                    let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
+                                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                    angular.element('#requalifiedByInput').focus();
+                                } else if (data.message === 'ALLOCATED_MATERIAL_NOT_CURED_YES_NO') {
+                                    self.warningMessageYesNoCancel = self.vari[0][data.message];
+                                    angular.element("#warningMessYesNoCancel").modal("show");
+                                } else {
+                                    angular.element('#requalification').modal('hide');
+                                    const newRequalificationPerformed = self.domain.currentSelectedIM.requalificationPerformed + 1;
+                                    self.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
+                                    self.updateCurrentImAfterRequalification('shelfLifeExpirationDate', self.domain.newShelfLifeExpirationDate);
+                                    self.updateCurrentImAfterRequalification('shelfLifeWipExpirationDate', self.domain.newShelfLifeWipExpirationDate);
+                                    self.updateCurrentImAfterRequalification('remainingRoomMinutes', self.domain.newRemainingRoomMinutes);
+                                    self.updateCurrentImAfterRequalification('lifeLimitExpDate', self.domain.newLifeLimitExpDate);
+                                    self.updateCurrentImAfterRequalification('dateRevised', new Date());
+                                    self.updateCurrentImAfterRequalification('revision', self.domain.currentSelectedIM.revision + 1);
+                                    self.domain.clearRequalificationData();
+                                    self.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+                                }
+                            });
+                    } else {
+                        if (validationData.warningMessage) {
+                            self.messageDialogBoxService.show(validationData.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.timeout(() => {
+                                    angular.element(validationData.focusElement).focus();
+                                }, 100);
+                            });
+                        } else {
                             this.timeout(() => {
                                 angular.element(validationData.focusElement).focus();
                             }, 100);
-                        });
-                    } else {
-                        this.timeout(() => {
-                            angular.element(validationData.focusElement).focus();
-                        }, 100);
+                        }
                     }
-                }
-            });
+                });
+        });
     }
 
     updateCurrentImAfterRequalification(key, value) {
