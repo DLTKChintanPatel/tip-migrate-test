@@ -1,4 +1,4 @@
-// LINT_TAG A06592448F888A97F50841305393CDDD6D2D3CF0948F85219A539B4B7DCB8C70
+// LINT_TAG 616582916D4D21CAD6893F4E119657C6497A7B8090D392AAEAABC5B8E5228269
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -25,6 +25,8 @@ class IpCommonCriteriaController extends ComponentController {
         }
 
         this.getIpSetup();
+
+        this.validateUnAuthorizedAccess("IPfrmIpCommCrit121");
     }
 
     getIpSetup () {

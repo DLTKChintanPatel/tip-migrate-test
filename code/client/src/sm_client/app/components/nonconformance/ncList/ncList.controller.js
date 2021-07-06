@@ -1,4 +1,4 @@
-// LINT_TAG 8F9675E56C8664419E7939321603BB6EEB2D7EA7AE18B7BA78A3C8C94E592B5C
+// LINT_TAG C5E8081185BFA5928D17EA1AE6CD37682D4D20F8C7607FF3A000AB67895B3114
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -68,7 +68,7 @@ class NcListController extends NonconformanceController {
             this.domain.externalDomain = null;
         }
 
-        if (this.domain.isShopFloorNc && this.domain.externalDomain) {
+        if (this.domain.isShopFloorNc && this.domain.externalDomain && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
             // this.loadNcListGrid( this.domain.query );
         }

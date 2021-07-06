@@ -1,4 +1,4 @@
-// LINT_TAG 609B81BDE98C63F3799A48C78804AF0F4AFD455A0B9A05BF2851467104662A5B
+// LINT_TAG 5104F62ABA4E52534D4DFED0473F698BACFA109FA37C1A3B09B4D3EE7BD23D32
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,7 @@ class PartGroupToCommonRelation extends ComponentController {
         }
 
         super.activate();
+        this.validateUnAuthorizedAccess("IPfrmIpPgrpToCrit121");
     }
 
     setRecord ( record, scope ) {
