@@ -1,16 +1,21 @@
-// LINT_TAG AF69973ADB6B15B047E9637E4A4768FE112B4F51F58938DD8F3F4C0ADACCFD7E
+// LINT_TAG C899662710B304190021500AE712D5958C496A05683043FAC3F88B0F5AE8B7D6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
+import com.tiptech.tipqadatamodel.dao.CharManagementDrawingDAO;
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
 import com.tiptech.tipqadatamodel.domain.GCharManagementDrawing;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.FileUtils;
+import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -18,6 +23,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.sql.Blob;
 import java.sql.SQLException;
+import static java.util.Objects.isNull;
 
 @Service(value = "CharManagementService")
 public class CharManagementService {
@@ -28,14 +34,26 @@ public class CharManagementService {
     private CharManagementDAO charManagementDAO;
 
     @Autowired
+    private CharManagementDrawingDAO charManagementDrawingDAO;
+
+    @Autowired
     private UserInfo userInfo;
 
     @Autowired
     private DateUtils dateUtils;
 
     public CharManagementSaveRequestDTO saveOrUpdateCharManagement (CharManagementSaveRequestDTO request) {
+        GCharManagement recordFromRequest = request.getCharManagement();
+        GCharManagement existingRecord = charManagementDAO.getCharManagementRecord(recordFromRequest.getDrawingNo(),
+                recordFromRequest.getDrawingRev(), recordFromRequest.getPartNumber(), recordFromRequest.getPartRevision(),
+                recordFromRequest.getBusinessUnit());
         if (request.getNewRecord()) {
-            GCharManagement newRecord = request.getCharManagement();
+            if (!isNull(existingRecord)) {
+                request.setMessage("DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS");
+                return request;
+            }
+            GCharManagement newRecord = new GCharManagement();
+            BeanUtils.copyProperties(recordFromRequest, newRecord);
             newRecord.setRevision(1L);
             newRecord.setrStatus("A");
             newRecord.setWhoModified(userInfo.getLoginId());
@@ -43,8 +61,18 @@ public class CharManagementService {
             charManagementDAO.saveOrUpdateCharManagement(newRecord);
             request.setCharManagement(charManagementDAO.getCharManagementRecord(newRecord.getDrawingNo(),
                     newRecord.getDrawingRev(), newRecord.getPartNumber(), newRecord.getPartRevision(), newRecord.getBusinessUnit()));
+        } else {
+            if (isNull(existingRecord)) {
+                request.setMessage("CHAR_MANAGEMENT_RECORD_NOT_FOUND");
+                return request;
+            }
+            BeanUtils.copyProperties(recordFromRequest, existingRecord);
+            existingRecord.setRevision(existingRecord.getRevision() + 1L);
+            existingRecord.setWhoModified(userInfo.getLoginId());
+            existingRecord.setDateModified(dateUtils.getCurrentDBDate());
+            charManagementDAO.saveOrUpdateCharManagement(existingRecord);
+            request.setCharManagement(existingRecord);
         }
-
         return request;
     }
 
@@ -61,7 +89,7 @@ public class CharManagementService {
             blob = new javax.sql.rowset.serial.SerialBlob( bytes );
         }
         newDrawing.setDrawingFile(blob);
-        charManagementDAO.saveObject(newDrawing);
+        charManagementDrawingDAO.saveObject(newDrawing);
     }
 
     public CharManagementQueryResponseDTO getCharManagementList (CharManagementQueryRequestDTO request) {
@@ -69,5 +97,13 @@ public class CharManagementService {
         response.setCharManagementList(charManagementDAO.getCharManagementList(request.getDrawingNo(), request.getDrawingRev(),
                 request.getPartNumber(), request.getrStatus(), request.getBusinessUnit()));
         return response;
+    }
+
+    public ReportResponseDTO getCharManagementDrawingFile (CharManagementDataRequestDTO request) throws SQLException {
+        GCharManagementDrawing drawing = charManagementDrawingDAO.getCharManagementDrawing(request.getCharManagementPk());
+        ReportResponseDTO resultDTO = new ReportResponseDTO();
+        resultDTO.setAttachment(FileUtils.convertBlobToBytesAndFreeBlob(drawing.getDrawingFile()));
+        resultDTO.setFilename(drawing.getFileName());
+        return resultDTO;
     }
 }
