@@ -115,7 +115,7 @@ public class DatabaseConnection {
         Arrays.sort(listOfFiles);
 
         if(!folder.exists()) {
-            throw new Exception("Directory Not Found");
+            throw new Exception("Directory Not Found: " + folderPath);
         }
         if(listOfFiles == null) {
             return;
@@ -273,7 +273,7 @@ public class DatabaseConnection {
                     break;
                 } else if(s.toLowerCase().contains("error")) {
                     Log.appendLog(file.getName() + "-" +s +": Error");
-                    throw new Exception("SQL error");
+                    throw new Exception("SQL Error at " + file.getName() + "-" +s);
                 } else if(s.toLowerCase().contains("execute")) {
                     Log.appendLog(file.getName() + ": Executing");
                 }
@@ -282,7 +282,7 @@ public class DatabaseConnection {
             while ((s = stdError.readLine()) != null) {
                 if(!s.isEmpty()) {
                     Log.appendLog(file.getName() + "-" +s +": Error");
-                    throw new Exception("SQL error");
+                    throw new Exception("SQL Error at " + file.getName() + "-" +s);
                 }
             }
             

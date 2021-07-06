@@ -1,4 +1,4 @@
-// LINT_TAG B31B0E73D6816DFA5051A400C040CCA9471D07277CA9399BABA5DDDD895CEE0E
+// LINT_TAG 64D89D814C9057B9DFA94A6F9B0C8132C961623426162FA0CA4B0EBF448C2B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -814,7 +815,7 @@ public class SupplierPerformanceService {
         
         long daysDiff = 0;
 
-        if(useWorkDays.equals("T")) {
+        if("T".equals(useWorkDays)) {
             daysDiff = gWorkDaysDAO.getNoOfWorkDays(dateDeadline, dateTarget, businessUnit);
         } else {
             Date sDate = DateUtils.truncate(dateDeadline);
@@ -962,6 +963,7 @@ public class SupplierPerformanceService {
                 }
                 if(!siteCodes.isEmpty()){
                     siteCodes.add("");
+                    Collections.sort(siteCodes);
                 }
                 response.setMessage("Supplier Name");
                 response.setSupplierName(gVendor.getVName());

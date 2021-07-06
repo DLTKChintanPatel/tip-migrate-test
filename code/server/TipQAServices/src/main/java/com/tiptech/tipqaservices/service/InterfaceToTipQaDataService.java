@@ -1,4 +1,4 @@
-// LINT_TAG AA6DCFF68EC79EB331855057B8AE853A9008EF399036362C28133F1A9F4C4878
+// LINT_TAG C6E4AED7DC79F01FB986B534B67A0CE21450455AE710AF5F151A6AE9B65A8F93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7244,12 +7244,12 @@ public class InterfaceToTipQaDataService {
 
                 if (!("T".equals(stgPersonnel.getTmAcRecord()))) {
                     //Should be A or B - Update ACIDS
-                    String logTrace = isNullorEmpty(stgPersonnel.getLoginid()) ? " Personnel Id " + stgPersonnel.getPersonnelId() :
+                    String acIdsIdentifier = isNullorEmpty(stgPersonnel.getLoginid()) ? " Personnel Id " + stgPersonnel.getPersonnelId() :
                             "login Id "+ stgPersonnel.getLoginid();
                     GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
                     if (businessUnitObject == null || isNullorEmpty(businessUnitObject.getSecurityGroupDefault())) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Unable to add the login record for : " + logTrace + " due to " +
+                                "Unable to add the login record for : " + acIdsIdentifier + " due to " +
                                         "incorrect setup. The business unit does have a default security group",
                                 logs);
                         savePersonnelOrAcids = false;

@@ -1,4 +1,4 @@
-// LINT_TAG C2812939A64CE994D474E64E06FF060F7F75961ADF06789B50EEA44AF0AACB5A
+// LINT_TAG 9F68A46B546164270302605BD7D8CA2691B879F58110BD14F6523FE7E90D5B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2461,6 +2461,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and ca.CA_PN = :partNumber\n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("_") || req.getProject().contains("%"))
+            {
+                sql.append("and am.PROJECT LIKE :project\n");
+            }
+            else{
+                sql.append("and am.PROJECT = :project\n");
+            }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getDateTo())){
             sql.append(" and am.DATE_STARTED < :dateTo \n");
@@ -2511,6 +2521,10 @@ public class AuditDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
             query.setParameter("partNumber", req.getPartNumber());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            query.setParameter("project", req.getProject());
         }
         
          query.setParameterList("businessUnitList", businessUnitList);
@@ -2886,6 +2900,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+           if(req.getProject().contains("_") || req.getProject().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+           }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
            if(req.getFactoryCode().contains("_") || req.getFactoryCode().contains("%"))
@@ -3021,6 +3045,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+           if(req.getProject().contains("_") || req.getProject().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+           }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
            if(req.getFactoryCode().contains("_") || req.getFactoryCode().contains("%"))
@@ -3099,6 +3133,10 @@ public class AuditDAO extends BaseDAO{
         if(req.getFromDate() != null){
             sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
         }
+
+        if(!StringHelper.isNullorEmpty(req.getExcludeSupplier())) {
+            sql.append(" and G_VENDOR.V_STATUS <> :vstatus \n");
+        }
         
         if(req.getGroupBy().equals("A")){
             sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
@@ -3122,7 +3160,10 @@ public class AuditDAO extends BaseDAO{
         }
         if(req.getFromDate() != null){
             query.setParameter("dateFrom", req.getFromDate());
-        }        
+        }
+        if (!StringHelper.isNullorEmpty(req.getExcludeSupplier())) {
+            query.setParameter("vstatus", req.getExcludeSupplier());
+        }
         List<Object[]> queryResponse = query.list();
         List<auditScheduleDataDTO> response = new ArrayList<>();
         for (Object item[] : queryResponse) {
@@ -3199,6 +3240,16 @@ public class AuditDAO extends BaseDAO{
            else{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("_") || req.getProject().contains("%"))
+            {
+                sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+            }
+            else{
+                sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+            }
         }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){

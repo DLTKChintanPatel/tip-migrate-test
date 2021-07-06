@@ -1,4 +1,4 @@
-// LINT_TAG 9E5BEA617FAD4514082967440D84C65F70B19D7A095F631E660B80B5FA8E90A2
+// LINT_TAG 2A8044CE59D8116B2F1DE1F7E5E62E26B40794CF74C2ABED925DD468E59E0ADC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -342,6 +342,7 @@ public class UserService {
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
+        userLoginResponseDTO.setPersonnelId(acIds.getPersonnelId());
         userLoginResponseDTO.setForcePasswordChange(acIds.getChgPwNextLogin());
         // only check if we don't already have to change pw
         if(!"T".equals(userLoginResponseDTO.getForcePasswordChange())

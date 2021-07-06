@@ -1,4 +1,4 @@
-// LINT_TAG 2E75DFF5104C691CAD5822E15F8BC9A62F954F06E771DD5DFCE7A70C7E16E3B3
+// LINT_TAG A38A03AC9D0BE384AE2E0E59B71FDCA89FF64C5CFDEFB5021CC4BA5FB7324ABC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1954,6 +1954,23 @@ public class CorrectiveActionDAO extends BaseDAO {
                sb.append(" and ca.CA_PROGRAMCODE = :caProgramcode \n");
             }
         }
+        if (req.getCaLn() != null) {
+            sb.append(" and ca.CA_LN = :poLineNum \n");
+        }
+        if (!isNullorEmpty(req.getCaRecNum())) {
+            if (req.getCaRecNum().contains("%") || req.getCaRecNum().contains("_")) {
+                sb.append(" and ca.CA_REC_NUM Like :caRecNum \n");
+            } else {
+                sb.append(" and ca.CA_REC_NUM = :caRecNum \n");
+            }
+        }
+        if (!isNullorEmpty(req.getWorkCenter())) {
+            if (req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")) {
+                sb.append(" and ca.WORK_CENTER Like :workCenter \n");
+            } else {
+                sb.append(" and ca.WORK_CENTER = :workCenter \n");
+            }
+        }
         return sb;
     }
     
@@ -2006,6 +2023,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         if(!isNullorEmpty(req.getCaProgramcode())) {
             query.setParameter("caProgramcode", req.getCaProgramcode());
+        }
+        if (req.getCaLn() != null) {
+            query.setParameter("poLineNum", req.getCaLn());
+        }
+        if (!isNullorEmpty(req.getCaRecNum())) {
+            query.setParameter("caRecNum", req.getCaRecNum());
+        }
+        if (!isNullorEmpty(req.getWorkCenter())) {
+            query.setParameter("workCenter", req.getWorkCenter());
         }
         return sb;
     }
@@ -2087,11 +2113,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                sb.append(" AND ca.CA_LOCATION = (:caLocation) \n");
             }
         }
-        if(!isNullorEmpty(request.getFactoryCode())) {
-            if(request.getFactoryCode().contains("%") || request.getFactoryCode().contains("_")) {
-               sb.append(" AND ca.FACTORY_CODE LIKE (:caFactoryCode) \n"); 
+        if(!isNullorEmpty(request.getCaFactoryCode())) {
+            if(request.getCaFactoryCode().contains("%") || request.getCaFactoryCode().contains("_")) {
+               sb.append(" AND ca.CA_FACTORY_CODE LIKE (:caFactoryCode) \n");
             } else {
-               sb.append(" AND ca.FACTORY_CODE = (:caFactoryCode) \n");
+               sb.append(" AND ca.CA_FACTORY_CODE = (:caFactoryCode) \n");
             }
         }
         if(!isNullorEmpty(request.getCaProject())) {
@@ -2147,8 +2173,8 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(!isNullorEmpty(request.getCaLocation())) {
             query.setParameter("caLocation", request.getCaLocation());
         }
-        if(!isNullorEmpty(request.getFactoryCode())) {
-            query.setParameter("factoryCode", request.getFactoryCode());
+        if(!isNullorEmpty(request.getCaFactoryCode())) {
+            query.setParameter("caFactoryCode", request.getCaFactoryCode());
         }
         if(!isNullorEmpty(request.getCaProject())) {
             query.setParameter("caProject", request.getCaProject());
@@ -2956,13 +2982,21 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND ");
                 sql.append(crit.getKey());
                 sql.append(" LIKE :");
-                sql.append(crit.getKey());
+                String key = crit.getKey();
+                if(key.contains(".")) {
+                    key = key.replace(".", "_");
+                }
+                sql.append(key);
                 sql.append("\n");
             } else {
                 sql.append("AND ");
                 sql.append(crit.getKey());
                 sql.append(" = :");
-                sql.append(crit.getKey());
+                String key = crit.getKey();
+                if(key.contains(".")) {
+                    key = key.replace(".", "_");
+                }
+                sql.append(key);
                 sql.append("\n");
             }
         }
@@ -2970,7 +3004,11 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("AND ");
             sql.append(numberCrit.getKey());
             sql.append(" = :");
-            sql.append(numberCrit.getKey());
+            String key = numberCrit.getKey();
+            if(key.contains(".")) {
+                key = key.replace(".", "_");
+            }
+            sql.append(key);
             sql.append("\n");
         }
         for (Map.Entry<String, List<String>> listCrit : qOptions.getLists().entrySet()) {
@@ -3000,10 +3038,18 @@ public class CorrectiveActionDAO extends BaseDAO {
             query.setParameterList("buList", buList);
         }
         for(Map.Entry<String, String> crit : qOptions.getCriteria().entrySet()) {
-            query.setParameter(crit.getKey(), crit.getValue());
+            String key = crit.getKey();
+            if(key.contains(".")) {
+                key = key.replace(".", "_");
+            }
+            query.setParameter(key, crit.getValue());
         }
         for(Map.Entry<String, Long> numberCrit : qOptions.getNumbers().entrySet()) {
-            query.setParameter(numberCrit.getKey(), numberCrit.getValue());
+            String key = numberCrit.getKey();
+            if(key.contains(".")) {
+                key = key.replace(".", "_");
+            }
+            query.setParameter(key, numberCrit.getValue());
         }
         for(Map.Entry<String, List<String>> listCrit : qOptions.getLists().entrySet()) {
             query.setParameterList(listCrit.getKey(), listCrit.getValue());
@@ -3751,7 +3797,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 	if(!isNullorEmpty(req.getCaProgramcode())) {
             sql.append(" AND  (CORRECT.CA_PROGRAMCODE = :caProgramCode) ");
         }
-	if(!isNullorEmpty(req.getCaPo())) {
+	if(!isNullorEmpty(req.getCaLocation())) {
             sql.append(" AND  (CORRECT.CA_LOCATION = :caLocation) ");
         }
 	if(!isNullorEmpty(req.getCustomerNumber())) {
@@ -3833,8 +3879,8 @@ public class CorrectiveActionDAO extends BaseDAO {
 	if(!isNullorEmpty(req.getCaProgramcode())) {
             query.setParameter("caProgramCode", req.getCaProgramcode());
         }
-	if(!isNullorEmpty(req.getCaPo())) {
-            query.setParameter("caLocation", req.getCaPo());
+	if(!isNullorEmpty(req.getCaLocation())) {
+            query.setParameter("caLocation", req.getCaLocation());
         }
 	if(!isNullorEmpty(req.getCustomerNumber())) {
             query.setParameter("customerNumber", req.getCustomerNumber());
