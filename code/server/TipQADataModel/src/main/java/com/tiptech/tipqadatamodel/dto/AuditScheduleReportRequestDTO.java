@@ -1,4 +1,4 @@
-// LINT_TAG 69076DCC2E25BE1A2AD856006CCCA712BBB7CC7335438FA640461FB80E12566F
+// LINT_TAG FC4BED8B1F303234EC07A66BD9B9737D64F07C0A12E8F3AE8AB596F5F699DB28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ public class AuditScheduleReportRequestDTO extends BaseRequestDTO{
     private String dateFrom;
     
     private List<String> auditStatus;
+    private String excludeSupplier;
 
     public List<String> getAuditStatus() {
         return auditStatus;
@@ -225,5 +226,12 @@ public class AuditScheduleReportRequestDTO extends BaseRequestDTO{
     public void setDateFrom(String dateFrom) {
         this.dateFrom = dateFrom;
     }
-    
+
+    public String getExcludeSupplier() {
+        return excludeSupplier;
+    }
+
+    public void setExcludeSupplier(String excludeSupplier) {
+        this.excludeSupplier = excludeSupplier;
+    }
 }

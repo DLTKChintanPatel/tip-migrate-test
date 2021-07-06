@@ -10731,6 +10731,7 @@ GENEALOGY_REPORT_LIST=Genealogy Report list
 FIND_AUDIT_OBJECTIVE_COMMENT=Find Audit Objective Comment
 PLEASE_ENTER_A_RECORD_STATUS_AND_CA_STATUS_BEFORE_CONTINUDRAWINGING = Please Enter a record status and CA Type before continuing
 INACTIVE_CATEGORY_EXIST=This SR Category type already exists in the history record. Do you wish to use the history data?
+SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION = Supplier, PO Number, Release Number and PO Line Number combination
 CHARECTERISTICS=Characteristics
 DESIGN_DRAWING_READER=Design Drawing Reader
 DRAWING_NO=Drawing No

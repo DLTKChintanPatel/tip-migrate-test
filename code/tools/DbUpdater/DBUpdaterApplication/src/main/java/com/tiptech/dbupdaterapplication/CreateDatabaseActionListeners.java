@@ -592,6 +592,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 DatabaseConnection.runSql(connection, "use master");
                 DatabaseConnection.runSql(connection, "alter database " + databaseName + " set single_user with rollback immediate");
                 DatabaseConnection.runSql(connection, "drop database " + databaseName);
+                isSuccess = true;
             } else {
                 ProcessBuilder processBuilder = new ProcessBuilder();
                 Process proc;
@@ -633,7 +634,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             }
         } catch (Exception ex) {
             isSuccess = false;
-            Log.appendLog("Error occurred while dropping database");
+            Log.appendLog("Error occurred while dropping database: " + ex.getMessage());
         }
         return isSuccess;
     }
