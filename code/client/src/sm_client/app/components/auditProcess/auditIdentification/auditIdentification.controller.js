@@ -1,4 +1,4 @@
-// LINT_TAG E027B99A7AD9D529C09D210D34C160CEEBD3835151CE8B58B40C26027A4EADF7
+// LINT_TAG 6CFFA2724B52F0DFE2F5CEF3282192B5061B47CA25B8A3C164C5E7F019E0993A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -168,6 +168,12 @@ class AuditIdentificationController extends AuditProcessController {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
+        $scope.$on('ESCAPE_PRESSED_MODAL_CLOSED', () => {
+            if (self.isFromPreview || self.isFromInitiate) {
+                self.cancelSetAuditParameters(self.isFromPreview);
             }
         });
     }
