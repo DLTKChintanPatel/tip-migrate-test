@@ -1,4 +1,4 @@
-// LINT_TAG E3417972E1F52C1960AA067369C0956A913FD8651D51277900364D8A76F72358
+// LINT_TAG BF8DE5CD2317DF127436A999BDECEEBE3C4D1B123DBCE3E5CF260D7A665EF0C9
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -87,6 +87,8 @@ class WorkInstructionDomain {
         this.moduleSetupCanEdit = false;
         this.canEditCurrentOperationStep = true;
         this.ipSetup = {};
+
+        this.specificInstructionAttachmentBarSettings = [];
     }
 
     clear () {
