@@ -1,4 +1,4 @@
-// LINT_TAG 3DCC5F1C4330F6294CB96047635BBA6266AB57B606A391735A1736A82F55E3FA
+// LINT_TAG 5A5824639073D44FFE94A3E9BA03A41E5C0FF8DAA7243A78BCBF6F8785180928
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10342,6 +10342,14 @@ class DataService {
 
     saveOrUpdateCharManagement(params) {
         return this.doPut('saveUpdateCharManagement', params);
+    }
+
+    updateCharManagementDrawing(file, additionalAttributes) {
+        return this.uploadFileMultipart('uploadCharManagementDrawing', file, additionalAttributes);
+    }
+
+    queryCharManagement(params) {
+        return this.doPut('queryCharManagement', params);
     }
 
     static factory($q, $http, restService) {

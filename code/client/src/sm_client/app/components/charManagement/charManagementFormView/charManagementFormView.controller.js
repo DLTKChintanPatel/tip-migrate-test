@@ -1,4 +1,4 @@
-// LINT_TAG C45F3102289D0B923CC497BCCD0E6514558412A9CF389EE534D62F4A1140A841
+// LINT_TAG 25A00846C0A0F88AFFAB8897E1B4C1930B9351644BBE60FBFD6A4F9AB10CFCCC
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -63,6 +63,7 @@ class CharManagementFormViewController extends CharManagementController {
         self.scope.$on('CREATE_NEW', () => {
             self.charManagementRecord = self.domain.currentSelectedRecord;
             self.loadFile(self);
+            self.initHeaderDrawer();
         });
 
         self.scope.$on('SAVE_RECORD', () => {
@@ -158,7 +159,15 @@ class CharManagementFormViewController extends CharManagementController {
         this.headerUiFields();
         this.assignUILayoutDataSources(this.charManageDrawerView);
         this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.charManageDrawerView ]);
-        this.charManagementRecord.uomTypeList = [ "Metric", "Imperial" ];
+        this.charManagementRecord.uomTypeList = [
+            {
+                "id":   "M",
+                "name": "Metric"
+            },
+            {
+                "id":   "I",
+                "name": "Imperial"
+            } ];
     }
 
     prepareEaselCanvas() {
@@ -821,6 +830,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
+                "ngClickEventName":  "openSupplierFindForm",
                 "bindValue":         "supplier",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
@@ -846,6 +856,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "customerNumber",
+                "ngClickEventName":  "openCustomerFindForm",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         30,
@@ -858,6 +869,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "manufacturer",
+                "ngClickEventName":  "openManufacturerFindForm",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         25,
@@ -870,6 +882,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "poNumber",
+                "ngClickEventName":  "insertPoNumber",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         20,
@@ -894,6 +907,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "operationCode",
+                "ngClickEventName":  "openOperationFindForm",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         15,
@@ -906,6 +920,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "stepOrder",
+                "ngClickEventName":  "openStepOrderFindForm",
                 "ngChangeEventName": "dataModified",
                 "integerLen":        10,
                 "floatLen":          0
@@ -918,6 +933,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "stepOrderSub",
+                "ngClickEventName":  "openStepOrderFindForm",
                 "ngChangeEventName": "dataModified",
                 "integerLen":        10,
                 "floatLen":          0
@@ -930,6 +946,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "processCode",
+                "ngClickEventName":  "openProcessCodeFindForm",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         20,
@@ -961,7 +978,7 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "units2",
-                "elementType":       "dropdown",
+                "elementType":       "dropdownExtended",
                 "displayLabelID":    "UOM_TYPE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -999,6 +1016,19 @@ class CharManagementFormViewController extends CharManagementController {
                     self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.charManagement) {
+                        if (self.domain.newRecord) {
+                            let uploadParams = {
+                                "charManagementPk": data.charManagement.gCharManagementPk,
+                                "fileName":         data.charManagement.fileName,
+                                "businessUnit":     self.userData.businessUnit
+                            };
+                            self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
+                                .then(data => {
+                                    if (data.data.message) {
+                                        self.messageDialogBoxService.show(self.getVariMessage(data.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                                    }
+                                });
+                        }
                         self.saveDataCompleted(data.charManagement, self.domain.newRecord);
                     }
                 }
@@ -1008,6 +1038,138 @@ class CharManagementFormViewController extends CharManagementController {
     dataModified() {
         this.domain.recordEdited = true;
     }
+
+    insertPartNumber() {
+        this.domain.findFormLoaded.partNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPartNumberFindForm(this, true);
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.charManagementRecord.partNumber = selectedRow[0].partNumber;
+            this.charManagementRecord.partRevision = selectedRow[0].partRevision;
+        }
+        this.dataModified();
+    }
+
+    openProcessCodeFindForm() {
+        this.domain.findFormLoaded.processCode = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#processCodeQuery').modal('show');
+            openProcessCodeFindForm(this);
+        }, 0);
+    }
+
+    processCodeFindFormGridClickOK(selectedRow) {
+        angular.element('#processCodeQuery').modal('hide');
+        this.charManagementRecord.processCode = selectedRow[0].processCode;
+        this.dataModified();
+    }
+
+    openStepOrderFindForm() {
+        this.domain.findFormLoaded.stepOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, null, this.charManagementRecord.operationCode);
+        }, 0);
+    }
+
+    stepOrderFindFormGridClickOK(selectedRow) {
+        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+            this.charManagementRecord.stepOrder = selectedRow[0].stepOrder;
+            this.charManagementRecord.operationCode = selectedRow[0].operationCode;
+            this.charManagementRecord.stepOrderSub = selectedRow[0].stepOrderSub;
+            this.dataModified();
+        }
+    }
+
+    openOperationFindForm() {
+        this.domain.findFormLoaded.operation = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {};
+            // findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
+            // findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
+            // findFormParams.factory = this.ncRecord.ncFactoryCode;
+            // findFormParams.workOrder = this.ncRecord.workOrder;
+            // findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
+            openOperationFindForm(this, findFormParams);
+            angular.element('#OperationFind').modal('show');
+        }, 0);
+    }
+
+    selectOperationFind(selectedRow) {
+        angular.element('#OperationFind').modal('hide');
+        if (selectedRow && selectedRow[0]) {
+            // if (selectedRow[0].appliesToNc == 'T') {
+            this.charManagementRecord.operationCode = selectedRow[0].operationCode;
+            this.dataModified();
+            // } else {
+            //     this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            // }
+        }
+    }
+
+    insertPoNumber() {
+        this.domain.findFormLoaded.poNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this, false);
+        }, 0);
+    }
+
+    poNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#poNumberQuery').modal('hide');
+        this.charManagementRecord.poNumber = selectedRow[0].poNumber;
+        this.charManagementRecord.poLine = selectedRow[0].poLine;
+        this.dataModified();
+    }
+
+    openManufacturerFindForm() {
+        this.domain.findFormLoaded.manufacturer = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#manufacturerQuery').modal('show');
+            openManufacturerFindForm(this);
+        }, 0);
+    }
+
+    manufacturerFindFormGridClickOK(selectedRow) {
+        angular.element('#manufacturerQuery').modal('hide');
+        this.charManagementRecord.manufacturer = selectedRow[0].manufacturer;
+    }
+
+    openCustomerFindForm() {
+        this.domain.findFormLoaded.customer = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
+        this.charManagementRecord.customerNumber = selectedRow[0].customer;
+        this.dataModified();
+    }
+
+    openSupplierFindForm() {
+        this.domain.findFormLoaded.supplier = true;
+        setTimeout(() => {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }, 0);
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) {
+        //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
+        this.dataModified();
+        this.charManagementRecord.supplier = supplierRowData.supplierNumber;
+        if (supplierRowData && supplierRowData.siteCode) {
+            this.charManagementRecord.siteCode = supplierRowData.siteCode;
+        }
+    }
 }
 
 export default CharManagementFormViewController;
+

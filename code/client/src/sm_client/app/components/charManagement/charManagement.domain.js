@@ -1,4 +1,4 @@
-// LINT_TAG 14753FD678D10255EE4A75FE3A4885E02A3A4AC857F1BA164926524333AA7F17
+// LINT_TAG D161DA1223BE2A98AA23C6C4F23CF64E440AF2AAE27B4CCCDECC4E99C676DFC2
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,7 @@ class CharManagementDomain {
         this.currentRecordIndex = -1;
         this.newRecord = false;
         this.recordEdited = false;
+        this.findFormLoaded = {};
     }
 
     clear () {

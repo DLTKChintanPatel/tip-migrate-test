@@ -60,4 +60,11 @@
     </div>
 </div>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.partNumber"></tippartnumberfindform>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.processCode"></tipprocesscodefindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.customer"></tipcustomerfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.operation"></tipoperationfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.poNumber"></tipponumberfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.supplier"></tipsupplierfindform>
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.manufacturer"></tipmanufacturerfindform>
+<tipsteporderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.stepOrder"></tipsteporderfindform>

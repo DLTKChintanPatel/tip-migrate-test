@@ -1,4 +1,4 @@
-// LINT_TAG 5245D93928C54578FAF750BDA0EAEB6967916BC1E1C272A17C97F99B2C5C0295
+// LINT_TAG 4D19C71AF2EA380B6BCE18DB60A6934F833C4C4EC8D9E746E47EE236926BC569
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -24,16 +24,23 @@ class CharManagementQueryController extends CharManagementController {
         });
     }
 
-    querySkipLotList() {
+    queryCharManagementList() {
         let params = {
-            "rStatus":       this.domain.active == true ? "A" : "I",
-            "businessUnit":  this.userData.businessUnit,
-            "drawing":       this.domain.queryData.drawing,
-            "drawingNumber": this.domain.queryData.drawingNumber,
-            "partNumber":    this.domain.queryData.partNumber
+            "rStatus":      this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "drawingNo":    this.domain.queryData.drawingNo,
+            "drawingRev":   this.domain.queryData.drawingRev,
+            "partNumber":   this.domain.queryData.partNumber
         };
 
-        //Query at endpoint
+        this.charManagementQueryService.queryCharManagement(params).then(data => {
+            if (data.message) {
+                self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.charManagementList ? data.charManagementList : [];
+                this.navigateToList();
+            }
+        });
     }
 
     clearQuery() {

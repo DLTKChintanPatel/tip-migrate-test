@@ -1,4 +1,4 @@
-// LINT_TAG F0694F4CD23868CF890FDA965042F005137A06E55E8D6DEDC2CDEC6DF42FEFD8
+// LINT_TAG 8AF3CDC2DEF2D5BE3E4BEF443472B48F2FD98F939884760EA727D4F08B26BA1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -56,7 +56,7 @@ class CharManagementController extends ComponentController {
     }
 
     initNewRecord(self, fileName) {
-        this.charManagementRecord = {
+        self.charManagementRecord = {
             "drawingNo":        "",
             "drawingRev":       "",
             "firstarticle":     "F",
@@ -70,7 +70,7 @@ class CharManagementController extends ComponentController {
             "businessUnit":     self.userData.businessUnit
         };
 
-        self.domain.currentSelectedRecord = self.charManagementRecord;
+        self.domain.currentSelectedRecord = angular.copy(self.charManagementRecord);
         self.domain.newRecord = true;
         self.domain.recordEdited = true;
         self.navigateToFormView({}, 'CREATE_NEW');
@@ -145,8 +145,63 @@ class CharManagementController extends ComponentController {
         }
     }
 
+    navigateToList () {
+        this.$state.go('app.charmanagement.charmanagementlist');
+    }
+
     cancelChanges() {
         this.resetEditFlags();
+    }
+
+    allowPrev() {
+        return (this.domain.charManagementListGridData && !this.domain.recordEdited && this.domain.currentRecordIndex > 0);
+    }
+
+    allowNext() {
+        return (this.domain.charManagementListGridData && !this.domain.recordEdited && this.domain.currentRecordIndex < ( this.domain.charManagementListGridData.length - 1 ) );
+    }
+
+    canCreateApqRecord() {
+        return !this.domain.recordEdited && this.domain.userHasEditAccess;
+    }
+
+    canDeleteApqRecord() {
+        return !this.domain.recordEdited && this.domain.userHasEditAccess && !this.objectIsEmpty(this.domain.currentSelectedRecord);
+    }
+
+    prevRecord() {
+        this.navigateApqRecord(-1);
+    }
+
+    nextRecord() {
+        this.navigateApqRecord(1);
+    }
+
+    firstRecord() {
+        this.navigateApqRecord(0);
+    }
+
+    lastRecord() {
+        this.navigateApqRecord(this.domain.currentGridResults.length);
+    }
+
+    navigateApqRecord(indexMove) {
+        if (this.domain.currentGridResults) {
+            if ( indexMove == 0 ) {
+                this.selectApqGridRow( 0 );
+            } else if ( indexMove >= this.domain.currentGridResults.length - 1 ) {
+                this.selectApqGridRow(this.domain.currentGridResults.length - 1);
+            } else {
+                this.selectApqGridRow(this.domain.currentApqRecordIndex + indexMove);
+            }
+        }
+    }
+
+    selectApqGridRow(index) {
+        if (index > -1) {
+            this.domain.currentRecordIndex = index;
+            this.domain.currentSelectedRecord = this.domain.charManagementListGridData[this.domain.currentRecordIndex];
+        }
     }
 }
 

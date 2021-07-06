@@ -74,15 +74,15 @@
                                     <div>
                                         <label>
                                             <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.charManagementRecord.firstarticle" ng-true-value="'T'" ng-false-value="'F'"
-                                            ng-change="vm.dataChanged()"  >
+                                            ng-change="vm.dataModified()"  >
                                             {{vm.vari[0].FIRST_ARTICLE}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-12">
                                     <div>
                                         <label>
-                                            <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.charManagementRecord.lotByLot" ng-true-value="'T'" ng-false-value="'F'"
-                                            ng-change="vm.dataChanged()">
+                                            <input type="checkbox" ng-disabled="vm.dataModified" ng-model="vm.charManagementRecord.lotByLot" ng-true-value="'T'" ng-false-value="'F'"
+                                            ng-change="vm.dataModified()">
                                             {{vm.vari[0].STANDARD_LOT}}</label>
                                     </div>
                                 </div>
@@ -92,7 +92,7 @@
                                     <div>
                                         <label>
                                             <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.charManagementRecord.periodicInsp" ng-true-value="'T'" ng-false-value="'F'"
-                                            ng-change="vm.dataChanged()">
+                                            ng-change="vm.dataModified()">
                                             {{vm.vari[0].PERIODIC_INSPECTION}}</label>
                                     </div>
                                 </div>
@@ -100,7 +100,7 @@
                                     <div>
                                         <label>
                                             <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.charManagementRecord.engineering" ng-true-value="'T'" ng-false-value="'F'"
-                                            ng-change="vm.dataChanged()">
+                                            ng-change="vm.dataModified()">
                                             {{vm.vari[0].ENGINEERING}}</label>
                                     </div>
                                 </div>
@@ -110,14 +110,14 @@
                                     <div>
                                         <label>
                                             <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.charManagementRecord.sourceInsp" ng-true-value="'T'" ng-false-value="'F'"
-                                            ng-change="vm.dataChanged()">{{vm.vari[0].SOURCE_INSPECTION}}</label>
+                                            ng-change="vm.dataModified()">{{vm.vari[0].SOURCE_INSPECTION}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-12">
                                     <div>
                                         <label>
                                             <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.charManagementRecord.appliesToCertify" ng-true-value="'T'" ng-false-value="'F'"
-                                            ng-change="vm.dataChanged()">{{vm.vari[0].CERTIFIED}}</label>
+                                            ng-change="vm.dataModified()">{{vm.vari[0].CERTIFIED}}</label>
                                     </div>
                                 </div>
                             </div>              
@@ -138,7 +138,7 @@
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-12">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                                    <input type="text" validate-number ng-model="vm.charManagementRecord.percentQty" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                    <input type="text" validate-number ng-model="vm.charManagementRecord.percentQty" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()"
                                     class="form-control"/>                
                                 </div>
                             </div>
@@ -150,7 +150,7 @@
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-12">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL }}</label>
-                                    <select class="form-control" ng-model="vm.charManagementRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
+                                    <select class="form-control" ng-model="vm.charManagementRecord.aql" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
                                     ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'"></select>
                                 </div>
                             </div> 
@@ -209,7 +209,7 @@
                                     <div class="row margin-btn-rows">
                                         <div class="col-sm-6">
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}">{{vm.vari[0].FREQUENCY_TYPE }}</label>
-                                            <select class="form-control" ng-model="vm.charManagementRecord.frequencyType" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.frequencyTypeDisable">
+                                            <select class="form-control" ng-model="vm.charManagementRecord.frequencyType" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly || vm.frequencyTypeDisable">
                                                 <option ng-repeat="select in vm.frequencyTypeList"value="{{select}}">{{select}}</option>
                                             </select>               
                                         </div> 
@@ -220,7 +220,7 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].PEICES_AND_LOTS}}">{{vm.vari[0].PEICES_AND_LOTS }}</label>
-                                            <select class="form-control" ng-model="vm.charManagementRecord.quantityType" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.quantityTypeDisable">
+                                            <select class="form-control" ng-model="vm.charManagementRecord.quantityType" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly || vm.quantityTypeDisable">
                                                 <option ng-repeat="select in vm.qtyTypeList"value="{{select}}">{{select}}</option>
                                             </select>               
                                         </div>
@@ -232,7 +232,7 @@
                                         <div class="col-sm-6">
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_EXPIRES}}">{{vm.vari[0].DATE_EXPIRES }}</label>
                                             <input type="date" ng-model="vm.dateExpires" ng-disabled="vm.isScreenReadOnly || vm.dateExpiresDisable" class="form-control"
-                                            ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()"/>                
+                                            ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataModified()"/>                
                                         </div>
                                     </div>       
                                 </div>
