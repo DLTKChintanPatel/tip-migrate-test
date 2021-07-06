@@ -1,4 +1,4 @@
-// LINT_TAG E17AA978E29D86FE64E42526C5925E9A109C872CF3D8031EE03F86851F471C60
+// LINT_TAG 9C90AC986BCAF87CFF0D907E0EF24F8BF6C867FF72201E17404616A8C213360F
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -188,7 +188,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                                 // },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    const currentCritCodes = this.amCommodityToCommonCritListGridData.map(crit => crit.critCode);
+                                    const currentCritCodes = this.amCommodityToCommonCritListGridData ? this.amCommodityToCommonCritListGridData.map(crit => crit.critCode) : "";
                                     if (currentCritCodes.includes(value)) {
                                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                                         angular.element('#commodityCritWarningModal').modal('show');
