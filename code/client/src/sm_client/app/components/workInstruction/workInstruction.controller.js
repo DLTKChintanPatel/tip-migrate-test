@@ -1,4 +1,4 @@
-// LINT_TAG E85502998E8D7C0A5353D87CDC0999F69AB10ACF07555A003C870CA53E9CCD0B
+// LINT_TAG 3C296C2F110607D42692FAAFCEDF4E9D8B494154274C3F8C701E96082A459E85
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -68,6 +68,7 @@ class WorkInstructionController extends ComponentController {
         } else {
             this.domain.screenIsViewOnly = true;
         }
+        this.validateUnAuthorizedAccess("SFEfrmSfeWorkInstructions822");
     }
 
     activate () {
