@@ -1,4 +1,4 @@
-// LINT_TAG 914BE725985901A222112CB2254973A50DC756B1C8A46F597381F334C31E9A16
+// LINT_TAG A63C09573CA51B63BD27A23289BD532F32B3D69C3A3550AA1E9CF4715B502D71
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -874,8 +874,7 @@ class maintainenceController extends configurationInterface {
                 }
                 break;
             case "Inventory":
-                saveRequest.stgSnTransactionsData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgLotTransactionsData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgInvTransactionData = toBeSavedOrUpdatedRows[0];
                 break;
             case "Personnel":
                 saveRequest.stgPersonnelData = toBeSavedOrUpdatedRows[0];
@@ -1376,14 +1375,8 @@ class maintainenceController extends configurationInterface {
                 }
                 break;
             case "Inventory":
-                if (parentGrid == 'snTransactions') {
-                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnTransactionsData ? agentGridData.stgSnTransactionsData : [];
-                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-                } else if (parentGrid == 'lotTransactions' && this.queryData.mrpType === "ORACLE") {
-                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgLotTransactionsData ? agentGridData.stgLotTransactionsData : [];
-                    return this.agentMaintenanceGrid[this.agentGrids[1].grid];
-                }
-                break;
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgInvTransactionData ? agentGridData.stgInvTransactionData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Receiver":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverData ? agentGridData.stgReceiverData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgSerialNumData ? agentGridData.stgSerialNumData : [];

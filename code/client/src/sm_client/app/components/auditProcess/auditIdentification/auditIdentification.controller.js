@@ -1,4 +1,4 @@
-// LINT_TAG 2192C6CD050769E7E691F2508826E56C290C05B4547C1F907F1CF6E4928EF463
+// LINT_TAG FEB2CCB20D34CA7C5EF4A61BE7A756C302CD6DE315B6B8D25C72460CA1FDFACD
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -503,6 +503,9 @@ class AuditIdentificationController extends AuditProcessController {
             });
         } else {
             this.auditIdentificationData.amRecord.siteCodeList = [];
+            if (!this.isNullOrEmptyString(siteCode)) {
+                this.auditIdentificationData.amRecord.siteCodeList.push(siteCode);
+            }
         }
     }
 
