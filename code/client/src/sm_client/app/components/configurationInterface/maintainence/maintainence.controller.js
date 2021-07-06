@@ -1,4 +1,4 @@
-// LINT_TAG A63C09573CA51B63BD27A23289BD532F32B3D69C3A3550AA1E9CF4715B502D71
+// LINT_TAG C406688907B0FF94FCC038885F2355C4C6F4D339769323D2DAE27974EB0F5F93
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -116,6 +116,15 @@ class maintainenceController extends configurationInterface {
                             agentClasses[i].forEach(column => {
                                 let columnJson = {};
                                 columnJson.alignment = 'center';
+                                if (column.columnName == 'VNumber') {
+                                    column.columnName = 'vnumber';
+                                }
+                                if (column.columnName == 'VName') {
+                                    column.columnName = 'vname';
+                                }
+                                if (column.columnName == 'VType') {
+                                    column.columnName = 'vtype';
+                                }
                                 columnJson.dataField = column.columnName;
                                 columnJson.dataType = column.dataType;
                                 // columnJson.caption = column.caption;
