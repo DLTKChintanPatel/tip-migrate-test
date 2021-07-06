@@ -1,4 +1,4 @@
-// LINT_TAG B5F48E0AE9CD033BA6976F8AC2B31BC9B9E041E0015E1BDEEC6D5104E29C996A
+// LINT_TAG 53D68B94F8A15BE1E7422084F8866367865B4B58ECFA4EA973DD8FE90B59A765
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2276,16 +2276,18 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
+        let supplierNumber = lodash.get(supplierRowData, "supplierNumber", "");
+        let vName = lodash.get(supplierRowData, "vName", "");
+
         if (this.isFromPreview || this.isFromInitiate) {
-            if (lodash.get(supplierRowData, "supplierNumber", null)) {
-                this.setParams.supplier = supplierRowData.supplierNumber;
-            }
+            this.setParams.supplier = supplierNumber;
             this.updateSiteCode();
             return;
         }
-        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-        this.auditIdentificationData.amRecord.supplier = supplierRowData.supplierNumber;
-        this.auditIdentificationData.amRecord.vname = supplierRowData.vName;
+
+        //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
+        this.auditIdentificationData.amRecord.supplier = supplierNumber;
+        this.auditIdentificationData.amRecord.vname = vName;
         this.dataUpdated();
     }
 
