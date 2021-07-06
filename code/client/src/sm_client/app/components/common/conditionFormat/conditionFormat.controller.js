@@ -1,4 +1,4 @@
-// LINT_TAG 8AEC09E22ABEF47438C711A3B22273E3C1DD14EF1FE0D2C93698AFDF10C0539
+// LINT_TAG D48C002450DE2E404B31223C3D9AE7EFD00E016C11044BF748887265C71A699
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -969,6 +969,12 @@ class ConditionFormatController extends ComponentController {
         this.currChanged = true;
     }
 
+    clearBindValueFromDataSource(element) {
+        if (element && element.dataSource && element.bindValue) {
+            delete element.dataSource[element.bindValue];
+        }
+    }
+
     newCriteriaRow(level, rindex) {
         var self = this;
         $log.info('newCriteriaRow:counter: ', this.counter);
@@ -989,6 +995,7 @@ class ConditionFormatController extends ComponentController {
         columnField.ngChangeEvent = (bindValue, id) => {
             self.onColumnChange(bindValue, id);
         };
+        this.clearBindValueFromDataSource(columnField);
         this.cfView.push(columnField);
 
         let operationField = {
@@ -1007,6 +1014,7 @@ class ConditionFormatController extends ComponentController {
         operationField.ngChangeEvent = (bindValue, id) => {
             self.onOperationChange(bindValue, id);
         };
+        this.clearBindValueFromDataSource(operationField);
         this.cfView.push(operationField);
 
         let criteriaField = {
@@ -1022,6 +1030,7 @@ class ConditionFormatController extends ComponentController {
             "displayLabelID": "BLANK",
             "width":          'col-xs-12 col-sm-6 col-md-3'
         };
+        this.clearBindValueFromDataSource(criteriaField);
         this.cfView.push(criteriaField);
 
         let row = {};
