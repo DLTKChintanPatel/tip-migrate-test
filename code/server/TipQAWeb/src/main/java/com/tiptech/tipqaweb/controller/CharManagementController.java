@@ -1,17 +1,24 @@
-// LINT_TAG D3C44292FEA111FECCEA904A911A7A2E30286BF284EE68F68B107076835EF235
+// LINT_TAG D400BBE7590C10C098AF35D1536C7C7054A068EE3F674503F77B24194E297E60
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import com.tiptech.tipqaservices.service.CharManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController(value = "CharManagementController")
 public class CharManagementController {
@@ -23,7 +30,7 @@ public class CharManagementController {
 
     @RequestMapping(value = "/saveUpdateCharManagement", method = RequestMethod.PUT)
     public @ResponseBody
-    CharManagementSaveRequestDTO getCaTypeList(@RequestBody CharManagementSaveRequestDTO request) {
+    CharManagementSaveRequestDTO saveOrUpdateCharManagement(@RequestBody CharManagementSaveRequestDTO request) {
         CharManagementSaveRequestDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -38,18 +45,34 @@ public class CharManagementController {
         return response;
     }
 
-//    @RequestMapping(value = "/dm/uploadDmDocument", method = RequestMethod.POST, consumes = {"multipart/form-data"})
-//    public CharManagementDrawingUploadRequestDTO uploadDmDocument(@RequestParam(name = "file", required = false) MultipartFile file,
-//                                                                  @RequestParam(name = "request", required = false) CharManagementDrawingUploadRequestDTO request) {
-//        CharManagementDrawingUploadRequestDTO response = null;
-//        try {
-////            response = charManagementService.uploadCharManagementDrawing(file, request);
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new CharManagementDrawingUploadRequestDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "/uploadCharManagementDrawing", method = RequestMethod.POST, consumes = {"multipart/form-data"})
+    public BaseDTO uploadDmDocument(@RequestParam(name = "file", required = false) MultipartFile file,
+                                    @ModelAttribute CharManagementDrawingUploadRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            charManagementService.uploadCharManagementDrawing(file, request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/queryCharManagement", method = RequestMethod.PUT)
+    public @ResponseBody
+    CharManagementQueryResponseDTO getCharManagementList(@RequestBody CharManagementQueryRequestDTO request) {
+        CharManagementQueryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getCharManagementList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CharManagementQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

@@ -1,14 +1,23 @@
-// LINT_TAG CFD4A747A00B5344DCED6C7AB4316FA28E06A7281A5CDC2EF566A79372AF7447
+// LINT_TAG AF69973ADB6B15B047E9637E4A4768FE112B4F51F58938DD8F3F4C0ADACCFD7E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
+import com.tiptech.tipqadatamodel.domain.GCharManagementDrawing;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.sql.Blob;
+import java.sql.SQLException;
 
 @Service(value = "CharManagementService")
 public class CharManagementService {
@@ -28,7 +37,7 @@ public class CharManagementService {
         if (request.getNewRecord()) {
             GCharManagement newRecord = request.getCharManagement();
             newRecord.setRevision(1L);
-            newRecord.setRStatus("A");
+            newRecord.setrStatus("A");
             newRecord.setWhoModified(userInfo.getLoginId());
             newRecord.setDateModified(dateUtils.getCurrentDBDate());
             charManagementDAO.saveOrUpdateCharManagement(newRecord);
@@ -37,5 +46,28 @@ public class CharManagementService {
         }
 
         return request;
+    }
+
+    public void uploadCharManagementDrawing(MultipartFile file, CharManagementDrawingUploadRequestDTO request) throws IOException, SQLException {
+        GCharManagementDrawing newDrawing = new GCharManagementDrawing();
+        newDrawing.setFileName(request.getFileName());
+        newDrawing.setgCharManagementPk(request.getCharManagementPk());
+        newDrawing.setBusinessUnit(request.getBusinessUnit());
+        newDrawing.setWhoModified(userInfo.getLoginId());
+        newDrawing.setDateModified(dateUtils.getCurrentDBDate());
+        byte[] bytes = file.getBytes();
+        Blob blob = null;
+        if (bytes != null) {
+            blob = new javax.sql.rowset.serial.SerialBlob( bytes );
+        }
+        newDrawing.setDrawingFile(blob);
+        charManagementDAO.saveObject(newDrawing);
+    }
+
+    public CharManagementQueryResponseDTO getCharManagementList (CharManagementQueryRequestDTO request) {
+        CharManagementQueryResponseDTO response = new CharManagementQueryResponseDTO();
+        response.setCharManagementList(charManagementDAO.getCharManagementList(request.getDrawingNo(), request.getDrawingRev(),
+                request.getPartNumber(), request.getrStatus(), request.getBusinessUnit()));
+        return response;
     }
 }

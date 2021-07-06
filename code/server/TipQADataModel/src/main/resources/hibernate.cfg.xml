@@ -932,6 +932,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/ImCustomData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSecToRskType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCharManagement.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GCharManagementHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCharManagementDrawing.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

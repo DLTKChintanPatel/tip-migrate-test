@@ -11,7 +11,7 @@
           <param name="sequence">G_CHAR_MANAGEMENT_SEQ</param>
       </generator>
     </id>
-    <property name="gCharManagementPk" type="string">
+    <property name="gCharManagementPk" type="long">
         <column name="G_CHAR_MANAGEMENT_PK" precision="10" scale="0">
           <comment>Pk for the corresponding Characteristic Management record.</comment>
       </column>

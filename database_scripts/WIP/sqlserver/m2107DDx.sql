@@ -76,7 +76,7 @@ Begin
 
     CREATE UNIQUE INDEX G_CHAR_MANAGEMENT001 ON G_CHAR_MANAGEMENT (DRAWING_NO, DRAWING_REV, PART_NUMBER, PART_REVISION, BUSINESS_UNIT);
 
-	end
+	end;
 
 	set @ex = dbo.tableExists('G_CHAR_MANAGEMENT_HIST');
 	if @ex < 1
@@ -129,12 +129,14 @@ Begin
 
     CREATE UNIQUE INDEX G_CHAR_MANAGEMENT_HIST001 ON G_CHAR_MANAGEMENT_HIST (DRAWING_NO, DRAWING_REV, PART_NUMBER, PART_REVISION, BUSINESS_UNIT, REVISION);
 
+  end;
+
 	set @ex = dbo.tableExists('G_CHAR_MANAGEMENT_DRAWING');
 	if @ex < 1
 	begin
       CREATE TABLE G_CHAR_MANAGEMENT_DRAWING (
         FILE_NAME nvarchar(255) NULL,
-        DRAWING_FILE varbinary NULL,
+        DRAWING_FILE varbinary(MAX) NULL,
         BUSINESS_UNIT nvarchar(3) NOT NULL,
         DATE_MODIFIED datetime NOT NULL,
         WHO_MODIFIED nvarchar(8) NOT NULL,
@@ -145,7 +147,7 @@ Begin
 
     CREATE UNIQUE INDEX G_CHAR_MANAGEMENT_DRAWING001 ON G_CHAR_MANAGEMENT_DRAWING (G_CHAR_MANAGEMENT_PK);
 
-	end
+	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

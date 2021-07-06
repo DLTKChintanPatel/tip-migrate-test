@@ -1,4 +1,4 @@
-// LINT_TAG C3ACA70384A46148434512795F218F89A00F5BE7D79714822064DA01FFC13C9D
+// LINT_TAG 32DF6B87393EC7C558884571441BB94D99CA4FDAF10AAF95C5A74D0C439DA259
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -53,7 +53,7 @@ public class GCharManagement  extends DomainBase {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
-    private String RStatus;
+    private String rStatus;
     private long revision;
     private String fileName;
 
@@ -361,12 +361,12 @@ public class GCharManagement  extends DomainBase {
         this.whoModified = whoModified;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getrStatus() {
+        return rStatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     public long getRevision() {
