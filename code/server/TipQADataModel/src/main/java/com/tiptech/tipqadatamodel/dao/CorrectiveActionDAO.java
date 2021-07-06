@@ -1,4 +1,4 @@
-// LINT_TAG 2E75DFF5104C691CAD5822E15F8BC9A62F954F06E771DD5DFCE7A70C7E16E3B3
+// LINT_TAG A3EE80FC5D83A9B9205B0085380D73E728F05E5DBF2EAF3ED0343358D3019447
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2956,13 +2956,21 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND ");
                 sql.append(crit.getKey());
                 sql.append(" LIKE :");
-                sql.append(crit.getKey());
+                String key = crit.getKey();
+                if(key.contains(".")) {
+                    key = key.replace(".", "_");
+                }
+                sql.append(key);
                 sql.append("\n");
             } else {
                 sql.append("AND ");
                 sql.append(crit.getKey());
                 sql.append(" = :");
-                sql.append(crit.getKey());
+                String key = crit.getKey();
+                if(key.contains(".")) {
+                    key = key.replace(".", "_");
+                }
+                sql.append(key);
                 sql.append("\n");
             }
         }
@@ -2970,7 +2978,11 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("AND ");
             sql.append(numberCrit.getKey());
             sql.append(" = :");
-            sql.append(numberCrit.getKey());
+            String key = numberCrit.getKey();
+            if(key.contains(".")) {
+                key = key.replace(".", "_");
+            }
+            sql.append(key);
             sql.append("\n");
         }
         for (Map.Entry<String, List<String>> listCrit : qOptions.getLists().entrySet()) {
@@ -3000,10 +3012,18 @@ public class CorrectiveActionDAO extends BaseDAO {
             query.setParameterList("buList", buList);
         }
         for(Map.Entry<String, String> crit : qOptions.getCriteria().entrySet()) {
-            query.setParameter(crit.getKey(), crit.getValue());
+            String key = crit.getKey();
+            if(key.contains(".")) {
+                key = key.replace(".", "_");
+            }
+            query.setParameter(key, crit.getValue());
         }
         for(Map.Entry<String, Long> numberCrit : qOptions.getNumbers().entrySet()) {
-            query.setParameter(numberCrit.getKey(), numberCrit.getValue());
+            String key = numberCrit.getKey();
+            if(key.contains(".")) {
+                key = key.replace(".", "_");
+            }
+            query.setParameter(key, numberCrit.getValue());
         }
         for(Map.Entry<String, List<String>> listCrit : qOptions.getLists().entrySet()) {
             query.setParameterList(listCrit.getKey(), listCrit.getValue());
