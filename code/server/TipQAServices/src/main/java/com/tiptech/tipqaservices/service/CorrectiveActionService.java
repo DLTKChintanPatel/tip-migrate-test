@@ -1,4 +1,4 @@
-// LINT_TAG 975E4C3C66321E6B21DEDCE8E2EB8F5A48E1D5D4346FBB91618A91B60FD1FB50
+// LINT_TAG 463D676E7571E0CEF765F7E318DBA2C6B115F66F422DF30DA2CAB1D1140C04
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3492,10 +3492,6 @@ public class CorrectiveActionService extends BaseDAO {
         temp = req.getCaWhoResp();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_WHO_RESP", temp);
-        }
-        temp = req.getCaRecNum();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
-            crit.put("CA_REC_NUM", temp);
         }
         temp = req.getCaPo();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
