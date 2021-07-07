@@ -1,4 +1,4 @@
-// LINT_TAG B92D7994DF52E91C89E3002EFD65820B16FA373D8F5099E29EBF5903347E17C1
+// LINT_TAG 6E82D8791E71396D259D3776957A2D852C07B73BCDF4E051B836E844E437728B
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -83,6 +83,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.setupAttachBars(this.specificAttachSettings);
         this.setupAttachBars(this.auditTrailVisibleAttachmentSettings);
         this.setupAttachBars(this.specificInstructionAuditTrailAttachmentSettings);
+        this.domain.specificInstructionAttachmentBarSettings = [
+            this.visibleAttachSettings,
+            this.specificAttachSettings
+        ];
         this.setSpecificInstructionData();
         this.initializeCustomVariable();
         var self = this;

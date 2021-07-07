@@ -1,4 +1,4 @@
-// LINT_TAG 914A4872E8FFDE18C09CBC0F57C856361D2B61A58F98B8530DA10868C3673037
+// LINT_TAG D67607C8D656D37B6FD7256D1963D2F6C70785775F574BD06F0017DC1145F120
 
 'use strict';
 
@@ -154,7 +154,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentTmCourseTemplateGridResults = self.mapSource.store()._array;
+                self.domain.currentTmCourseTemplateGridResults = self.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.mapSource.load()

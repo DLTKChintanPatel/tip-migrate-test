@@ -1,4 +1,4 @@
-// LINT_TAG DF1B60739FFA34A74B6F123F0D7C5D8828176FFA39B0DC79F0FD0624B89F07FC
+// LINT_TAG 8E0122017C92C57E6982F54192CA9AF68A646D0C3B6DBE0FD12F4678379CC5E7
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -23,6 +23,7 @@ class AssetStatusQueryController extends AssetStatusController {
     clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData () {

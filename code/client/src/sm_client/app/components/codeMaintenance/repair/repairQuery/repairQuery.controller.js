@@ -1,4 +1,4 @@
-// LINT_TAG A643C7B648209DA1540DD61203101329E16E190C8B798E7C57D6C08626A0A47E
+// LINT_TAG 1B3FD9CBC0984FB247F62DFB2DFE5D9498848851E6809002FBC7A8955609DCE
 'use strict';
 import $log from 'hlog';
 import RepairController from '../repair.controller';
@@ -23,6 +23,7 @@ class RepairQueryController extends RepairController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

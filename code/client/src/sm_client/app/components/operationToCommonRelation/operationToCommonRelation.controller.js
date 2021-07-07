@@ -1,4 +1,4 @@
-// LINT_TAG 8273BA5E8FEB865FD5F1ED94594E03FD1F72AD4C6EA77898889FA58090653DFE
+// LINT_TAG 959F4992AB26FABB8B98606A80192D22FD6F4F09C1C2326735982FD9CE29A81B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -24,6 +24,7 @@ class OperationToCommonRelationController extends ComponentController {
         }
 
         super.activate();
+        this.validateUnAuthorizedAccess("IPfrmIpOperationToCrit121");
     }
 
     setRecord ( record, scope ) {

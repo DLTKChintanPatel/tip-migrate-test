@@ -1,4 +1,4 @@
-// LINT_TAG 7EC08DAA53D6C810B9AC6B77FE52FDE6D25B3C75DAD54B69EC8C6060084A1790
+// LINT_TAG 11874DDB5B62CD58550C2DDD536708DF6255FCC161E357EC343E0FD308DAEA04
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -37,6 +37,7 @@ class ClauseToCommonRelation extends ComponentController {
                 this.springlogout();
             }
         } );
+        this.validateUnAuthorizedAccess("RIfrmClauseToCriteria70");
     }
 
     setRecord ( record, scope ) {

@@ -1,4 +1,4 @@
-// LINT_TAG D8876829BF5A2C197B8C8B88305AAC392ED4D0B86E384030E64E7A71B0DFB
+// LINT_TAG 6312B2C8D5A7506D3DC00FDB1D1FFE6DBEA21DB97CBADC38078A59A6BC4B4390
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -15,7 +15,7 @@ class FaiQueryController extends FaiController {
         this.$stateParams = $stateParams;
         $log.info( "FaiQuery Constructor" );
 
-        if (!this.$state.previousState.name.includes("app.shopfloorexecution.sfelist")) {
+        if (this.userData.moduleId != "SFE") {
             if (this.userData.menuAccessMap.IPfrmIpFirstReceipt121 && this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType == 'E') {
                 this.domain.userCanEdit = true;
             } else {
@@ -23,7 +23,7 @@ class FaiQueryController extends FaiController {
             }
         }
 
-        if (this.$state.previousState.name.includes("app.shopfloorexecution.sfelist")) {
+        if (this.userData.moduleId == "SFE") {
             if (this.userData.menuAccessMap.SFEfrmIpFirstReceipt827 && this.userData.menuAccessMap.SFEfrmIpFirstReceipt827.accessType == 'E') {
                 this.domain.userCanEdit = true;
             } else {

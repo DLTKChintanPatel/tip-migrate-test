@@ -1,4 +1,4 @@
-// LINT_TAG C4D0817D03E716129ACE5F7520D99C509967611DA0686DDFF022900744F3441
+// LINT_TAG 2358BBBE54C969F1E918608E56515D5A311719CB02B4EBCA88E0FE40A7C58A8D
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -23,6 +23,7 @@ class AssetLimitationQueryController extends AssetLimitationController {
     clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData () {

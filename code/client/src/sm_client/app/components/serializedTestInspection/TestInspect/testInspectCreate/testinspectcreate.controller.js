@@ -1,4 +1,4 @@
-// LINT_TAG EF35D0684F12ABAB95A20B4BA020B7F0B386BEB3AD7177AB8E2642300BF1D72B
+// LINT_TAG 87149DE358FD91A8D9543A8C1DAF842C3AFA125E8D7A448BC42EBEF7B7B535F1
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -2360,10 +2360,16 @@ class TetsInspectionCreateController extends TestInspectController {
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (!this.hasCanceledAttachmentBars) {
                     event.preventDefault();
+                    let goingToState = super.getGoingToState();
+                    let goingToStateParams = super.getGoingToStateParams();
                     cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.$state.go(super.getGoingToState());
+                        this.$state.go(goingToState, goingToStateParams);
                     });
+                } else {
+                    this.timeout(() => {
+                        this.hasCanceledAttachmentBars = false;
+                    }, 0);
                 }
                 doLogout = false;
 

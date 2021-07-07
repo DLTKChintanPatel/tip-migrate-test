@@ -1,4 +1,4 @@
-// LINT_TAG 25F4C904EAFB0411F711AE8165C301A0583AC196A532565FB8BA89220C071530
+// LINT_TAG 67E028DC7BFE07CAF49C8D7ADF186CDAFBAF99CA0BAB4D2DF432041C414985F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -42,6 +42,7 @@ class RiPriorityByPoLineNumberController extends ComponentController {
         });
 
         this.setAccess();
+        this.validateUnAuthorizedAccess("RIfrmRiPriorityPo23");
     }
 
     setAccess() {

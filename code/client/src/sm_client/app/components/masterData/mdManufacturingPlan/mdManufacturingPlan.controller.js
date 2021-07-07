@@ -1,10 +1,11 @@
-// LINT_TAG 1FF108B7C226F0923F8ED81A09D8B81640A38D23ABD3D3AEA9BAE30C1DAA83EC
+// LINT_TAG E080408F84A02B05A5967B255C59359CC6BD339BF9663E52CD27EDEEF00AB67
 'use strict';
 
 import masterDataController from '../masterData.controller';
 import { openWorkOrderFindForm } from './../../common/workOrderFindForm/workOrderFindForm.controller';
 import GridController from './../../grid/grid.controller';
 import { gridSelectAll, getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class MdManufacturingPlanController extends masterDataController {
     constructor(name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -21,6 +22,7 @@ class MdManufacturingPlanController extends masterDataController {
         this.routingAccessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N";
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
         this.hideRoutingTab = this.routingAccessType == "N";
+        this.domain.allAttachmentBarSettings = [];
 
         if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan")) {
             this.domain.clear();
@@ -61,6 +63,7 @@ class MdManufacturingPlanController extends masterDataController {
                 this.springlogout();
             }
         });
+        this.validateUnAuthorizedAccess("SFEfrmManufacturingPlan822");
     }
 
     loadPlanningTypeList() {
@@ -190,9 +193,11 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     cancelChanges() {
-        this.domain.clearFlags();
-        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-        this.scope.$broadcast('CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.clearFlags();
+            this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+            this.scope.$broadcast('CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES');
+        });
     }
 
     addNewRecord() {
@@ -224,7 +229,9 @@ class MdManufacturingPlanController extends masterDataController {
         } else if (!this.domain.currentSelectedRecord.partRevision) {
             this.showWarningMessage('PARTREV_REQUIRED', this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.scope.$broadcast('SAVE_MANUFACTURING_PLAN_RECORD_CHANGES');
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.scope.$broadcast('SAVE_MANUFACTURING_PLAN_RECORD_CHANGES');
+            });
         }
     }
 
@@ -378,31 +385,33 @@ class MdManufacturingPlanController extends masterDataController {
     cancelPlanRevision() {
         this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                let params = {
-                    "manufacturingPlan": this.domain.currentSelectedRecord,
-                    "businessUnit":      this.userData.businessUnit
-                };
+                cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    let params = {
+                        "manufacturingPlan": this.domain.currentSelectedRecord,
+                        "businessUnit":      this.userData.businessUnit
+                    };
 
-                this.mdManufacturingPlanService.cancelManufacturingPlanRevision(params).then(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.workOrderList) {
-                            let message = this.getVariMessage('ROUTE_FROM_PRIOR_PLAN_REVISION_APPLIED_WO').replace('%1%', data.workOrderList.join(', '));
-                            this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                        this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
-                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                        let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
-                        if (previousPlanIndex != -1) {
-                            this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
-                            this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                    this.mdManufacturingPlanService.cancelManufacturingPlanRevision(params).then(data => {
+                        if (data.message) {
+                            this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
-                            this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
+                            if (data.workOrderList) {
+                                let message = this.getVariMessage('ROUTE_FROM_PRIOR_PLAN_REVISION_APPLIED_WO').replace('%1%', data.workOrderList.join(', '));
+                                this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                            this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
+                            this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                            let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
+                            if (previousPlanIndex != -1) {
+                                this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                                this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                            } else {
+                                this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                                this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
+                            }
+                            this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
                         }
-                        this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
-                    }
+                    });
                 });
             }
         });

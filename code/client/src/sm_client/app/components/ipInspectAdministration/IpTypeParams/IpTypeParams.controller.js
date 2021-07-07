@@ -1,4 +1,4 @@
-// LINT_TAG 4A87D2E8C139494D21CD282F8F067F949E856A83568BA66EB398775D007E150
+// LINT_TAG 358D861AE93ABB61D17A26B7B1FE6700A8D10E5ABB36E5BF090A91102D9DDD51
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -475,9 +475,11 @@ class IpTypeParamsController extends ComponentController {
                 } else {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.$state.go(super.getGoingToState());
+                            this.$state.go(goingToState, goingToStateParams);
                         });
                     } else {
                         this.hasSavedAttachmentBars = false;

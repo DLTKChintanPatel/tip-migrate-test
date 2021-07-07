@@ -1,6 +1,7 @@
-// LINT_TAG 2192C6CD050769E7E691F2508826E56C290C05B4547C1F907F1CF6E4928EF463
+// LINT_TAG 6CFFA2724B52F0DFE2F5CEF3282192B5061B47CA25B8A3C164C5E7F019E0993A
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
@@ -59,6 +60,8 @@ class AuditIdentificationController extends AuditProcessController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.$state = $state;
+        this.isFromPreview = false;
+        this.isFromInitiate = false;
 
         this.openCommodityFindForm = openCommodityFindForm;
         this.assignVariables();
@@ -133,6 +136,7 @@ class AuditIdentificationController extends AuditProcessController {
         });
 
         $scope.$on('AM_INITIATE', () => {
+            self.isFromInitiate = true;
             self.openAuditSetParameters();
         });
 
@@ -164,6 +168,12 @@ class AuditIdentificationController extends AuditProcessController {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
+        $scope.$on('ESCAPE_PRESSED_MODAL_CLOSED', () => {
+            if (self.isFromPreview || self.isFromInitiate) {
+                self.cancelSetAuditParameters(self.isFromPreview);
             }
         });
     }
@@ -470,7 +480,9 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateSiteCode() {
         if (!this.domain.isAuditReadOnly) {
-            this.markRecordChanged();
+            if (!this.isFromPreview && !this.isFromInitiate) {
+                this.markRecordChanged();
+            }
             if (this.userData.restrictSupplier) {
                 this.auditIdentificationData.amRecord.siteCodeList = [];
                 let supplier = this.auditIdentificationData.amRecord.supplier;
@@ -478,6 +490,7 @@ class AuditIdentificationController extends AuditProcessController {
                     this.auditIdentificationData.amRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
                 }
                 this.auditIdentificationData.amRecord.siteCodeList.push("");
+                this.auditIdentificationData.amRecord.siteCode = "";
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -488,21 +501,47 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     validateSupplierAndGetSiteCodes() {
-        //Some how siteCode was getting cleared on this server request
+        // Somehow siteCode was getting cleared on this server request
         let siteCode = this.auditIdentificationData.amRecord.siteCode;
-        if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.supplier) {
+        // Handle Supplier validation and site code population for preview and nonpreview state
+        let supplier = "";
+        let shouldVerifySupplier = false;
+        if (!this.isFromPreview && !this.isFromInitiate && lodash.get(this, "auditIdentificationData.amRecord.supplier", null)) {
+            shouldVerifySupplier = true;
+            supplier = this.auditIdentificationData.amRecord.supplier;
+        } else if ((this.isFromPreview || this.isFromInitiate) && lodash.get(this, "setParams.supplier", null)) {
+            shouldVerifySupplier = true;
+            supplier = this.setParams.supplier;
+        }
+
+        if (shouldVerifySupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.auditIdentificationData.amRecord.supplier
+                "supplier":     supplier
             };
             this.auditIdentificationService.validateSupplier(params).then(data=>{
-                this.auditIdentificationData.amRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                this.auditIdentificationData.amRecord.vname = data.supplierName;
-                //assign back privious site code
-                this.auditIdentificationData.amRecord.siteCode = siteCode;
+                let currentSiteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                if (!this.isFromPreview && !this.isFromInitiate) {
+                    this.auditIdentificationData.amRecord.siteCodeList = currentSiteCodeList;
+                    this.auditIdentificationData.amRecord.vname = data.supplierName;
+                    // Assign back previous site code
+                    this.auditIdentificationData.amRecord.siteCode = siteCode;
+                } else {
+                    this.previewSiteCodeList = currentSiteCodeList;
+                    this.setParams.siteCode = "";
+                }
             });
+        } else if (this.isFromPreview || this.isFromInitiate) {
+            this.previewSiteCodeList = [];
+            this.setParams.siteCode = "";
         } else {
             this.auditIdentificationData.amRecord.siteCodeList = [];
+            if (!this.isNullOrEmptyString(siteCode)) {
+                this.auditIdentificationData.amRecord.siteCodeList.push(siteCode);
+            } else {
+                this.auditIdentificationData.amRecord.siteCode = "";
+            }
+            this.auditIdentificationData.amRecord.vname = "";
         }
     }
 
@@ -2244,17 +2283,20 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
-        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-        this.auditIdentificationData.amRecord.supplier = supplierRowData.supplierNumber;
-        this.auditIdentificationData.amRecord.vname = supplierRowData.vName;
-    }
+        let supplierNumber = lodash.get(supplierRowData, "supplierNumber", "");
+        let vName = lodash.get(supplierRowData, "vName", "");
 
-    // isNullOrEmpty(field){
-    //     if(field == '' || field == null || field == 0){
-    //         return true
-    //     }
-    //     return false
-    // }
+        if (this.isFromPreview || this.isFromInitiate) {
+            this.setParams.supplier = supplierNumber;
+            this.updateSiteCode();
+            return;
+        }
+
+        //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
+        this.auditIdentificationData.amRecord.supplier = supplierNumber;
+        this.auditIdentificationData.amRecord.vname = vName;
+        this.dataUpdated();
+    }
 
     updatedObjComment() {
         if (!this.domain.isAuditReadOnly) {
@@ -2376,6 +2418,8 @@ class AuditIdentificationController extends AuditProcessController {
             "factoryCode":  this.auditIdentificationData.amRecord.factoryCode
         };
 
+        this.previewSiteCodeList = this.auditIdentificationData.amRecord.siteCodeList;
+
         this.isSupplierReadOnly = false;
         if (this.setParams.supplier && this.setParams.supplier.trim() != "") {
             this.isSupplierReadOnly = true;
@@ -2444,13 +2488,17 @@ class AuditIdentificationController extends AuditProcessController {
         if (!isPreview) {
             this.unlockAudit();
         }
+        this.isFromPreview = false;
+        this.isFromInitiate = false;
     }
 
     clickOkSetAuditParameters(isPreview) {
         if (this.domain && this.domain.getAmType() && this.domain.getAmType().reqSupSiteCode == 'T' &&
             (!this.setParams.siteCode || !this.setParams.supplier)) {
-            this.warningMessage = this.vari[0]["SUPPLIER_SITECODE_REQ_ON_AM_INITIATE"];
-            angular.element('#warningMess').modal('show');
+            this.warningMessage = this.getVariMessage("SUPPLIER_SITECODE_REQ_ON_AM_INITIATE");
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.isFromPreview = false;
+            this.isFromInitiate = false;
             return;
         }
 
@@ -2501,6 +2549,7 @@ class AuditIdentificationController extends AuditProcessController {
                 }
             }
             this.isFromPreview = false;
+            this.isFromInitiate = false;
             if (!isPreview) {
                 this.unlockAudit();
             }

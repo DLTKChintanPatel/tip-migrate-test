@@ -1,4 +1,4 @@
-// LINT_TAG 4094A2525AE702EBB46E5BF0B60E2D585F4316365C988FF381CB80A24EF6409
+// LINT_TAG 1460F0D02F61962D0432FFC8535885E31F6DF3F8E0B0AE0B3530B545320CA705
 /**
  * Base controller class
  */
@@ -63,6 +63,7 @@ class ComponentController {
             $log.info("CAPTURED StateChange.");
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
+            self.goingToStateParams = toParams;
             self.buChanged = true;
             var api = fromState.name !== "" ? "" : "login";
             this.dataService.updateLoggedInUsers(api);
@@ -420,6 +421,11 @@ class ComponentController {
     getGoingToState() {
         return this.goingToState;
     }
+
+    getGoingToStateParams() {
+        return this.goingToStateParams;
+    }
+
     checkStates() {
         if (this.stateTransitionList.includes(this.leavingState) && this.stateToList.includes(this.goingToState)) {
             console.log("CONTAINS TRUE");
@@ -2365,7 +2371,9 @@ class ComponentController {
         if (accessType == "N") {
             let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": message });
+            return false;
         }
+        return true;
     }
 
     //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/

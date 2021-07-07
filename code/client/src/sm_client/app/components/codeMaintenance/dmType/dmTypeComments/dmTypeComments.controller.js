@@ -1,4 +1,4 @@
-// LINT_TAG 6B5DEB9609AED3F707F02CA89A701DAF163FD7C0D14227FA7C093BE19C2272EB
+// LINT_TAG 848BDFDA078E34461F3B920E739E7E275D3195353B2A5AAB6C889E335B8C4ECF
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -127,9 +127,11 @@ class dmTypeCommentsController extends dmTypeController {
                 } else {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.$state.go(super.getGoingToState());
+                            this.$state.go(goingToState, goingToStateParams);
                         });
                     }
                 }
