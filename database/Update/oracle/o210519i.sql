@@ -12,6 +12,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o210519i';
   res := update_begin_step(filename, '10.0.0.16');
@@ -45,6 +47,8 @@ BEGIN
 		'CREATE  UNIQUE INDEX RSK_TYPE_RPT_TYPE_REL001 ON RSK_TYPE_RPT_TYPE_REL (RSK_RPT_TYPE, RSK_TYPE, BUSINESS_UNIT)';
 	EXCEPTION
 	  WHEN object_exists THEN
+		NULL;
+	  WHEN column_not_exists THEN
 		NULL;
 	END;
 
