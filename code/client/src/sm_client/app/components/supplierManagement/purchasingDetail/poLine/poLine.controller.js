@@ -1,4 +1,4 @@
-// LINT_TAG 7391609E0476E23C3D412F297E7B0AA21F7D4D8E6DB91E520C92E8EFF5CD2089
+// LINT_TAG B1CE52BF9B2D3B006F18E1B4B51FA3C4EA8F7570E1B2BDF5AB53811F13BA691C
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -181,7 +181,8 @@ class PoLineController extends PurchasingDetailController {
         let self = this;
 
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0]);
+        let isShipmentReadOnly = (this.poLineService.currentPOLine.shipments.length == 0);
+        gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0], isShipmentReadOnly);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         let superCustomizeColumns = gridConfig['customizeColumns'];

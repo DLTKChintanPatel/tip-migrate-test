@@ -1,4 +1,4 @@
-// LINT_TAG 3B1E8CDC16A97036A97AC046B5EE44D2CB58B6CB6EFC822E3D46ED67827B03FE
+// LINT_TAG 4065F2984FA6BC7068E8A381E7EA99F86B7B0C2D5FA3E1AE759C63DF6E03AFAB
 'use strict';
 import $log from 'hlog';
 
@@ -357,7 +357,7 @@ class PurchasingDetailService {
         return params;
     }
 
-    getClausesGridColumns(lang) {
+    getClausesGridColumns(lang, isShipmentReadOnly) {
         let columns = [
             {
                 "alignment":    'center',
@@ -372,9 +372,10 @@ class PurchasingDetailService {
                 "caption":      lang.PO_LINE_NUMBER,
             },
             {
-                "alignment": 'center',
-                "dataField": 'shipmentNumber',
-                "caption":   lang.SHIPMENT_NUMBER,
+                "alignment":    'center',
+                "dataField":    'shipmentNumber',
+                "allowEditing": !isShipmentReadOnly,
+                "caption":      lang.SHIPMENT_NUMBER,
             },
             {
                 "alignment": 'center',
