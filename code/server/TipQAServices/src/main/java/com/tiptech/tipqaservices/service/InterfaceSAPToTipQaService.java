@@ -1,4 +1,4 @@
-// LINT_TAG 781F93A49026B27067056FDAB5863ED0BC2E934AF218DD646AAD131680963996
+// LINT_TAG 3F37B8142E81E2B6664D89CDE5B78A48600F691B33AEA16CAADE1CA3CECDF4F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -199,8 +199,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Autowired
     private StgLocationCodesDAO stgLocationCodesDAO;
 
-
-    private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceSAPToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.SAP);

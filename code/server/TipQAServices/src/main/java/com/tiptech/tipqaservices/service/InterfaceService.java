@@ -1,4 +1,4 @@
-// LINT_TAG E2716BF4DD36DC98B8487BD809AC1F22A42E23D7AFF308D5B47765B21FC31996
+// LINT_TAG B15D0831CD3E4A08CEC069AD3DE91B2BC6074CEFD00C69F2A00DD8B40459B4D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.HttpStatusCodeException;
 
 import javax.naming.NamingException;
 import java.io.IOException;
@@ -320,17 +321,19 @@ public class InterfaceService {
         InterfaceRestService restService = new InterfaceRestService();
         restService.addBasicAuthentication(request.getUsername(), request.getPassword());
         restService.setHttpServer(request.getWebServiceUrl());
+        HttpStatus statusCode = null;
         try {
             ResponseEntity<String> restResponse = restService.get(request.getTestUrl());
-            HttpStatus statusCode = restResponse.getStatusCode();
-            if(statusCode == HttpStatus.OK) {
-                response.setMessage("Connection Success!");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            } else {
-                response.setMessage(statusCode.getReasonPhrase());
-            }
-        } catch (Exception e) {
-            response.setMessage(e.toString());
+            statusCode = restResponse.getStatusCode();
+        } catch (HttpStatusCodeException ex) {
+            statusCode = ex.getStatusCode();
+        }
+        if(statusCode == HttpStatus.OK) {
+            response.setMessage("Connection Success!");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } else {
+            response.setMessage(statusCode.value()  +": " + statusCode.getReasonPhrase());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
