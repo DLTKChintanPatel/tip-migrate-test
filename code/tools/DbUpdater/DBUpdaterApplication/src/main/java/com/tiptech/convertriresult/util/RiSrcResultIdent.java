@@ -1,13 +1,15 @@
-// LINT_TAG 6689630ECF1CD8082CEE9F2ADD883AA0E936AD32BA286B6409941454E9E7D2E7
+// LINT_TAG 8A78906F73C760AF71230A68F68A949DF3BD4D9DE179FD4FCE7FF9C105567101
 package com.tiptech.convertriresult.util;
 
 public class RiSrcResultIdent {
     private long srcsn;
     private String businessUnit;
+    private long riSrcResultPk;
 
-    public RiSrcResultIdent(long srcsn, String businessUnit) {
+    public RiSrcResultIdent(long srcsn, String businessUnit, long riSrcResultPk) {
         this.srcsn = srcsn;
         this.businessUnit = businessUnit;
+        this.riSrcResultPk = riSrcResultPk;
     }
 
     public long getSrcsn() {
@@ -24,5 +26,13 @@ public class RiSrcResultIdent {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getRiSrcResultPk() {
+        return riSrcResultPk;
+    }
+
+    public void setRiSrcResultPk(long riSrcResultPk) {
+        this.riSrcResultPk = riSrcResultPk;
     }
 }

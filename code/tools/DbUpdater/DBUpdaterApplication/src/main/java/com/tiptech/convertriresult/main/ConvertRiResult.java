@@ -1,4 +1,4 @@
-// LINT_TAG 7783F02F0A496DC9C1F912BF43E0E7B1E3E301B3CC438CB0B3CBDA59ABA03716
+// LINT_TAG 20D76BBA5434C0F3C2C51D17B17F6FBA452C67CE279B0992CC6FB145C8F546DF
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.util.RiResultIdent;
@@ -282,7 +282,7 @@ public class ConvertRiResult {
             return new ArrayList<>();
         }
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT A.RISN, A.BUSINESS_UNIT \n");
+        sql.append("SELECT A.RISN, A.BUSINESS_UNIT, A.RI_RESULT_PK \n");
         sql.append("FROM RI_RESULT A \n");
         sql.append("INNER JOIN RI_RECORD B \n");
         sql.append("ON A.RISN = B.RISN AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
@@ -296,7 +296,8 @@ public class ConvertRiResult {
         List<Object[]> results = query.list();
         List<RiResultIdent> response = new ArrayList<>();
         for(Object[] result : results) {
-            response.add(new RiResultIdent(((Number)result[0]).longValue(), (String)result[1]));
+            response.add(new RiResultIdent(((Number)result[0]).longValue(), (String)result[1],
+                    ((Number)result[2]).longValue()));
         }
         return response;
     }
@@ -307,7 +308,7 @@ public class ConvertRiResult {
             return new ArrayList<>();
         }
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT A.SRCSN, A.BUSINESS_UNIT \n");
+        sql.append("SELECT A.SRCSN, A.BUSINESS_UNIT, A.RI_SRC_RESULT_PK \n");
         sql.append("FROM RI_SRC_RESULT A \n");
         sql.append("INNER JOIN RI_RECORD B \n");
         sql.append("ON A.SRCSN = B.RISN AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
@@ -321,7 +322,8 @@ public class ConvertRiResult {
         List<Object[]> results = query.list();
         List<RiSrcResultIdent> response = new ArrayList<>();
         for(Object[] result : results) {
-            response.add(new RiSrcResultIdent(((Number)result[0]).longValue(), (String)result[1]));
+            response.add(new RiSrcResultIdent(((Number)result[0]).longValue(), (String)result[1],
+                    ((Number)result[2]).longValue()));
         }
         return response;
     }
@@ -349,7 +351,7 @@ public class ConvertRiResult {
 
         // Iterate over the RI Result Audit map and process each list of RI Result Audit list.
         for(List<RiResultAudit> audits : riResultAuditMap.values()) {
-            processSingleRiResult(audits);
+            processSingleRiResult(audits, idents);
         }
 
         // Commit the conversion for processing a part of the RI Results for a given Business Unit.
@@ -379,7 +381,7 @@ public class ConvertRiResult {
 
         // Iterate over the RI Src Result Audit map and process each list of RI Src Result Audit list.
         for(List<RiSrcResultAudit> audits : riSrcResultAuditMap.values()) {
-            processSingleRiSrcResult(audits);
+            processSingleRiSrcResult(audits, idents);
         }
 
         // Commit the conversion for processing a part of the RI Results for a given Business Unit.
@@ -387,7 +389,7 @@ public class ConvertRiResult {
     }
 
     // Convert the result attachments of a single RI Result so they are all RI module-type attachments.
-    public void processSingleRiResult(List<RiResultAudit> audits) {
+    public void processSingleRiResult(List<RiResultAudit> audits, List<RiResultIdent> idents) {
         // Get the first RI Result Audit and check whether it has result attachments.
         RiResultAudit first = audits.get(0);
         if (first.getResultAttachmentGrp() != 0) {
@@ -448,12 +450,21 @@ public class ConvertRiResult {
                 session.save(newRiGrpToAttach);
             }
 
+            Long riResultPk = null;
+
+            // Check whether the last riResultPk corresponds to actual RI Result.
+            if (checkRiResultPk(last.getRiResultPk(), idents)) {
+                riResultPk = last.getRiResultPk();
+            } else if (checkRiResultPk(first.getRiResultPk(), idents)) {
+                riResultPk = first.getRiResultPk();
+            }
+
             // Update the RI Result and RI Result Audit records to reflect the changes made, including increasing
             // the revision.
-            if(!isNull(last.getRiResultPk())) {
+            if(!isNull(riResultPk)) {
                 RiResult result = new RiResult();
                 BeanUtils.copyProperties(last, result, new String[]{"riResultPk"});
-                result.setRiResultPk(last.getRiResultPk());
+                result.setRiResultPk(riResultPk);
                 result.setResultAttachmentGrp(newAttachmentGrp);
                 result.setRevision(result.getRevision() + 1);
                 session.update(result);
@@ -464,8 +475,18 @@ public class ConvertRiResult {
         }
     }
 
+    // Check whether an riResultPk is actually used
+    public boolean checkRiResultPk(Long riResultPk, List<RiResultIdent> idents) {
+        for(RiResultIdent ident : idents) {
+            if(((Long)ident.getRiResultPk()).equals(riResultPk)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Convert the result attachments of a single RI Src Result so they are all RI attachments.
-    public void processSingleRiSrcResult(List<RiSrcResultAudit> audits) {
+    public void processSingleRiSrcResult(List<RiSrcResultAudit> audits, List<RiSrcResultIdent> idents) {
         // Get the first RI Src Result Audit and check whether it has result attachments.
         RiSrcResultAudit first = audits.get(0);
         if (first.getResultAttachmentGrp() != 0) {
@@ -526,9 +547,18 @@ public class ConvertRiResult {
                 session.save(newRiGrpToAttach);
             }
 
-            // Update the RI Src Result and RI Src Result Audit records to reflect the changes made, including
-            // increasing the revision.
-            if(!isNull(last.getRiSrcResultPk())) {
+            Long riSrcResultPk = null;
+
+            // Check whether the last riSrcResultPk corresponds to an actual RI Src Result.
+            if (checkRiSrcResultPk(last.getRiSrcResultPk(), idents)) {
+                riSrcResultPk = last.getRiSrcResultPk();
+            } else if (checkRiSrcResultPk(first.getRiSrcResultPk(), idents)) {
+                riSrcResultPk = first.getRiSrcResultPk();
+            }
+
+            // Update the RI Src Result and RI Src Result Audit records to reflect the changes made, including increasing
+            // the revision.
+            if(!isNull(riSrcResultPk)) {
                 RiSrcResult result = new RiSrcResult();
                 BeanUtils.copyProperties(last, result, new String[]{"riSrcResultPk"});
                 result.setRiSrcResultPk(riSrcResultPk);
@@ -540,6 +570,16 @@ public class ConvertRiResult {
                 session.save(newAudit);
             }
         }
+    }
+
+    // Check whether an riSrcResultPk is actually used
+    public boolean checkRiSrcResultPk(Long riSrcResultPk, List<RiSrcResultIdent> idents) {
+        for(RiSrcResultIdent ident : idents) {
+            if(((Long)ident.getRiSrcResultPk()).equals(riSrcResultPk)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // Get the next ID for a given table name, field name, and Business Unit. Note that this must not use the main
