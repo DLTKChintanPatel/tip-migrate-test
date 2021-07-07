@@ -1,4 +1,4 @@
-// LINT_TAG 20D76BBA5434C0F3C2C51D17B17F6FBA452C67CE279B0992CC6FB145C8F546DF
+// LINT_TAG 3D86228A87121E79455C138DC74EE688000EFA3F7AD227BE84E3E212A740BB97
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.util.RiResultIdent;
@@ -561,7 +561,7 @@ public class ConvertRiResult {
             if(!isNull(riSrcResultPk)) {
                 RiSrcResult result = new RiSrcResult();
                 BeanUtils.copyProperties(last, result, new String[]{"riSrcResultPk"});
-                result.setRiSrcResultPk(last.getRiSrcResultPk());
+                result.setRiSrcResultPk(riSrcResultPk);
                 result.setResultAttachmentGrp(newAttachmentGrp);
                 result.setRevision(result.getRevision() + 1);
                 session.update(result);
