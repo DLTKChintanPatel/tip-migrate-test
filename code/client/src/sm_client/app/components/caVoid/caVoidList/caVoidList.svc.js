@@ -1,4 +1,4 @@
-// LINT_TAG 761C661BCDF53049E752357DA4FD6A149FA356F8C59918DC4C3C263DCA85ED20
+// LINT_TAG 2E8716F986F286A164BD924042104826499E5528B1E5846EB2F29FA67692A98F
 'use strict';
 
 class CaVoidListService {
@@ -24,14 +24,9 @@ class CaVoidListService {
                 caption: lang.NCNUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'caRecNum',
-                caption: lang.RECEIVER_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'caStatus',
-                caption: lang.STATUS
+                "alignment": 'center',
+                "dataField": 'caStatus',
+                "caption":   lang.STATUS
             },
             {
                 alignment: 'center',
