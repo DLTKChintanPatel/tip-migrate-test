@@ -1,4 +1,4 @@
-// LINT_TAG B0CAF99C681E73EA8A83568E9BE0C4AFCDC493D39F9D622BDA8EB90DADAE1436
+// LINT_TAG 21DC2F2A01D83ACDBF9299EC1E8DBA50D7B1327563E65E30F533DC1507650F8
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -147,8 +147,8 @@ class amToCaRelationReportController extends auditAdministrationController {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.record.supplier = selectedRow.supplierNumber;
         this.siteCodeList = [];
-        this.siteCodeList.push(selectedRow.siteCode);
-        if (this.siteCodeList.length > 0) {
+        if (selectedRow.siteCode) {
+            this.siteCodeList.push(selectedRow.siteCode);
             this.record.siteCode = this.siteCodeList[0];
         }
     }
