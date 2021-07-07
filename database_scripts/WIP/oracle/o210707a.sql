@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 07/06/2021
+       date: 07/07/2021
    versions: 10.0.0.16
       issue: TWJ-2751
        desc: Update Q_JOIN record for G_VENDOR_REPORT_SETUP table.
@@ -14,7 +14,7 @@ DECLARE
   res NUMBER;
   cnt NUMBER;
 BEGIN
-  filename := 'o210706b';
+  filename := 'o210707a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
