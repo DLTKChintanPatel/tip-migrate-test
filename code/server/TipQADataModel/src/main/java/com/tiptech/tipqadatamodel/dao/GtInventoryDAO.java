@@ -1,4 +1,4 @@
-// LINT_TAG B1E8E953760D9C84D6354CE87CAFD2CD8E7B497F13984D1F5B58D08A50E9B156
+// LINT_TAG 3DDECEF352FAAE37E352CE12040CF759E80B4951A45AD4171E6ACF12BA3970D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -182,6 +182,15 @@ public class GtInventoryDAO extends BaseDAO {
             }
         }
 
+        if(!isNullorEmpty(req.getStockRoomLocation())){
+            if(req.getStockRoomLocation().contains("%") || req.getStockRoomLocation().contains("_")){
+                sql.append("  AND M.LOCATION like :stockRoomLocation \n" );
+            }
+            else{
+                sql.append(" AND M.LOCATION = :stockRoomLocation \n" );
+            }
+        }
+
         sql.append(" ORDER BY M.TOOL_NUM ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -208,6 +217,10 @@ public class GtInventoryDAO extends BaseDAO {
 
         if(!isNullorEmpty(req.getSupplier())){
             query.setParameter("supplier", req.getSupplier());
+        }
+
+        if(!isNullorEmpty(req.getStockRoomLocation())){
+            query.setParameter("stockRoomLocation", req.getStockRoomLocation());
         }
 
         List<Object[]> queryResponse = query.list();

@@ -1,4 +1,4 @@
-// LINT_TAG F974998C39BE8AC7A1CC99809A498BE82212F9ED82FACE06E5BF249AA34118C7
+// LINT_TAG 343FC546579A3D14EDCAE1D6F018FC572324E4EEDE8791CFC671185703AB90BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class CaLateLetterRequestDTO extends BaseRequestDTO{
     private String caProgramcode;
     private boolean includeImage;
     private boolean actionLetter;
+    private String caFactoryCode;
 
     public String getCaSupplier() {
         return caSupplier;
@@ -146,5 +147,13 @@ public class CaLateLetterRequestDTO extends BaseRequestDTO{
 
     public void setActionLetter(boolean actionLetter) {
         this.actionLetter = actionLetter;
+    }
+
+    public String getCaFactoryCode() {
+        return caFactoryCode;
+    }
+
+    public void setCaFactoryCode(String caFactoryCode) {
+        this.caFactoryCode = caFactoryCode;
     }
 }
