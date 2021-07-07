@@ -1,4 +1,4 @@
-// LINT_TAG E1A3DBDA0950095FE8877F0F1C9AA42A20C55D8FD2127AE81FA727F39F28A91F
+// LINT_TAG 10B16B3462E778A35007EFBF02FFEA07FD7CCF2ED34F3A056AC4D35E0DEA9A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,6 +112,7 @@ import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateAllRecordAssetElementDataRequestDTO;
+import com.tiptech.tipqaservices.dto.WitnessCompletionResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
@@ -834,13 +835,13 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/saveWitnessTrans", method = RequestMethod.PUT)
-    public SuccessDTO saveSfeWitnessTrans(@RequestBody SFEWitnessTransSaveRequestDTO req) {
-        SuccessDTO response = new SuccessDTO();
+    public WitnessCompletionResponseDTO saveSfeWitnessTrans(@RequestBody SFEWitnessTransSaveRequestDTO req) {
+        WitnessCompletionResponseDTO response = new WitnessCompletionResponseDTO();
         try {
             response = shopFloorService.saveSfeWitnessTrans(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            response = new SuccessDTO();
+            response = new WitnessCompletionResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

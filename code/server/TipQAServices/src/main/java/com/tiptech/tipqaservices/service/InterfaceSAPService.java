@@ -1,4 +1,4 @@
-// LINT_TAG BF4B78229A4FF00AFC1682F56C0C13F68883B86475864E260E443D6D41D02C57
+// LINT_TAG 9D92DA7D74EA7E0AE3DF8FC76819763A9F0633EB0733C0FA5229549C8B200381
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -13,6 +13,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.text.SimpleDateFormat;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -21,6 +22,7 @@ import java.util.Map;
 public class InterfaceSAPService extends InterfaceERPService {
     final static Logger logger = LogManager.getLogger(InterfaceSAPService.class);
 
+    public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
 
     public InterfaceRestService getSAPRestService(AgentInfoDTO agentInfo) throws Exception{
@@ -86,7 +88,7 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = sapAgentServiceName.repairOrder + "?$filter= Werks eq '%plantCode%' %repairOrderType% and Aedat eq datetime'%lastRanDate%' &";
                 break;
             case RCEIVER_OUT:
-                agentUrl = "/etreceivercreateSet";
+                agentUrl = "etreceivercreateSet";
                 break;
             case WORK_ORDER_BOM:
                 agentUrl = sapAgentServiceName.workOrder + "?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavBOMWOAssociation&";
@@ -97,8 +99,14 @@ public class InterfaceSAPService extends InterfaceERPService {
             case WORK_ORDER_ROUTING:
                 agentUrl = sapAgentServiceName.workOrder + "?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
                 break;
+            case OPERATION:
+                agentUrl = "etoperationconfirmationSet";
+                break;
             default:
                 break;
+        }
+        if(agentUrl.endsWith("&")) {
+            agentUrl = agentUrl + "$format=json";
         }
         return agentUrl;
     }

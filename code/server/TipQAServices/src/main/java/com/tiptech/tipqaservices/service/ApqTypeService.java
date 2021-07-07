@@ -1,4 +1,4 @@
-// LINT_TAG 14A315944D772983B42E51C4F2F61343DA90366389B82FEEDF7E1CD6D02E0DAC
+// LINT_TAG 121E7288351FB979A31CA22582015BCA3883E7ABAAD4CD4266D71F48C460B799
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -87,9 +87,10 @@ public class ApqTypeService {
         List<String> apqTypesCreate = securityDAO.getUserAPQTypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
         //Update the allow deny map in userInfo
         allowDenyMap.put("APQTypesCreate", apqTypesCreate);
-
-        List<ApqType> apqTypes = apqTypeDAO.getApqTypeList(apqTypesCreate, request.getBusinessUnit());
-        response.setApqTypeList(apqTypes);
+        if(apqTypesCreate.size() > 0) {
+            List<ApqType> apqTypes = apqTypeDAO.getApqTypeList(apqTypesCreate, request.getBusinessUnit());
+            response.setApqTypeList(apqTypes);
+        }
         return response;
     }
 

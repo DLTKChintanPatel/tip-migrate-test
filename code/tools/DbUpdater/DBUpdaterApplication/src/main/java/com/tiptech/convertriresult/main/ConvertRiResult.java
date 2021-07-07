@@ -1,12 +1,13 @@
-// LINT_TAG 9AC335C5D8FD5602A22EAD0DC5A1EDBB227B24571D2E4142AEAF09A1C9E921F
+// LINT_TAG 7783F02F0A496DC9C1F912BF43E0E7B1E3E301B3CC438CB0B3CBDA59ABA03716
 package com.tiptech.convertriresult.main;
 
+import com.tiptech.convertriresult.util.RiResultIdent;
+import com.tiptech.convertriresult.util.RiSrcResultIdent;
 import com.tiptech.dbupdaterapplication.MainMenu;
 import com.tiptech.tipqadatamodel.domain.GCritAttach;
 import com.tiptech.tipqadatamodel.domain.GGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.RiCritAttach;
 import com.tiptech.tipqadatamodel.domain.RiGrpToAttach;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
@@ -37,10 +38,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
 public class ConvertRiResult {
+    // Size of block of RI Results or RI Src Results to process at one time
+    private static final int PART_SIZE = 500;
+
     private String dbType;
     private SessionFactory sessionFactory;
     private Session session;
@@ -74,20 +79,13 @@ public class ConvertRiResult {
         // Get all the Business Units that have DM Templates enabled.
         List<String> businessUnits = getBusinessUnits();
 
-        // Get all the RI Records with a date modified at or after the start date.
-        List<RiRecord> riRecords = getRiRecords(startDate);
-        Map<Pair<Long, String>, RiRecord> riRecordMap = new HashMap();
-        for(RiRecord riRecord : riRecords) {
-            riRecordMap.put(new ImmutablePair<>(riRecord.getRisn(), riRecord.getBusinessUnit()), riRecord);
-        }
-
         // Get all the RI Results for RI Records with a Date Modified at or after the start date which have Business
         // Units for which DM Templates are enabled.
-        List<RiResult> riResults = getRiResults(startDate, businessUnits);
+        List<RiResultIdent> riResults = getRiResultInfo(startDate, businessUnits);
 
         // Get all the RI Src Results for RI Records with a Date Modified at or after the start date which have
         // Business Units for which DM Templates are enabled.
-        List<RiSrcResult> riSrcResults = getRiSrcResults(startDate, businessUnits);
+        List<RiSrcResultIdent> riSrcResults = getRiSrcResultInfo(startDate, businessUnits);
 
         // Set the progress bar to start from zero with a maximum of the total number of RI Results and RI Src Results.
         MainMenu.initiateProgressBar(riResults.size() + riSrcResults.size());
@@ -95,46 +93,69 @@ public class ConvertRiResult {
         // Commit our transaction, because we will be starting a new transaction shortly.
         session.getTransaction().commit();
 
-        // Loop through all the RI Results to convert their result attachments.
-        for(RiResult riResult : riResults) {
-            // Start a transaction for converting the result attachments of a single RI Result.
-            session.beginTransaction();
-
-            // Get the RI Record corresponding to the RI Result.
-            RiRecord riRecord = riRecordMap.get(new ImmutablePair<>(riResult.getRisn(), riResult.getBusinessUnit()));
-
-            // If the RI Record exists, convert the result attachments of the RI Result.
-            if(!isNull(riRecord)) {
-                convertSingleRiResult(riRecord, riResult);
+        // Construct a map by business unit for all RiResultIdent objects
+        Map<String, List<RiResultIdent>> riResultMap = new HashMap<>();
+        for(RiResultIdent ident : riResults) {
+            List<RiResultIdent> identList = riResultMap.get(ident.getBusinessUnit());
+            if(!isNull(identList)) {
+                identList.add(ident);
+            } else {
+                identList = new ArrayList<>();
+                identList.add(ident);
+                riResultMap.put(ident.getBusinessUnit(), identList);
             }
-
-            // Commit the conversion of the result attachments of the RI Result.
-            session.getTransaction().commit();
-
-            // Advance the progress bar by one unit.
-            MainMenu.addToProgressBar(1);
         }
 
-        // Loop through all the RI Src Results to convert their result attachments.
-        for(RiSrcResult riSrcResult : riSrcResults) {
-            // Start a transaction for converting the result attachments of a single RI Src Result.
-            session.beginTransaction();
-
-            // Get the RI Record corresponding to the RI Src Result.
-            RiRecord riRecord = riRecordMap.get(new ImmutablePair<>(riSrcResult.getSrcsn(), riSrcResult.getBusinessUnit()));
-
-            // If the RI Record exists, convert the result attachments of the RI Src Result.
-            if(!isNull(riRecord)) {
-                convertSingleRiSrcResult(riRecord, riSrcResult);
+        // Construct a map by business unit for all RiSrcResultIdent objects
+        Map<String, List<RiSrcResultIdent>> riSrcResultMap = new HashMap<>();
+        for(RiSrcResultIdent ident : riSrcResults) {
+            List<RiSrcResultIdent> identList = riSrcResultMap.get(ident.getBusinessUnit());
+            if(!isNull(identList)) {
+                identList.add(ident);
+            } else {
+                identList = new ArrayList<>();
+                identList.add(ident);
+                riSrcResultMap.put(ident.getBusinessUnit(), identList);
             }
-
-            // Commit the conversion of the result attachments of the RI Result.
-            session.getTransaction().commit();
-
-            // Advance the progress bar by one unit.
-            MainMenu.addToProgressBar(1);
         }
 
+        // Loop through each Business Unit to convert their RI Results' result attachments
+        for(Map.Entry<String, List<RiResultIdent>> entry : riResultMap.entrySet()) {
+            List<RiResultIdent> idents = entry.getValue();
+            for(int i = 0; i < idents.size(); i += PART_SIZE) {
+                // Get a sublist of size PART_SIZE (unless not enough RI Results are available) to process
+                int endIndex = i + PART_SIZE;
+                if (endIndex > idents.size()) {
+                    endIndex = idents.size();
+                }
+                List<RiResultIdent> part = idents.subList(i, endIndex);
+
+                // Process the sublist
+                processRiResults(part, entry.getKey());
+
+                // Advance the progress bar
+                MainMenu.addToProgressBar(endIndex - i);
+            }
+        }
+
+        // Loop through each Business Unit to convert their RI Src Results' result attachments
+        for(Map.Entry<String, List<RiSrcResultIdent>> entry : riSrcResultMap.entrySet()) {
+            List<RiSrcResultIdent> idents = entry.getValue();
+            for(int i = 0; i < idents.size(); i += PART_SIZE) {
+                // Get a sublist of size PART_SIZE (unless not enough RI Src Results are available) to process
+                int endIndex = i + PART_SIZE;
+                if (endIndex > idents.size()) {
+                    endIndex = idents.size();
+                }
+                List<RiSrcResultIdent> part = idents.subList(i, endIndex);
+
+                // Process the sublist
+                processRiSrcResults(part, entry.getKey());
+
+                // Advance the progress bar
+                MainMenu.addToProgressBar(endIndex - i);
+            }
+        }
 
         // Start a new transaction for setting the database as having had RI Result attachments converted and commit it.
         session.beginTransaction();
@@ -255,63 +276,146 @@ public class ConvertRiResult {
         return query.list();
     }
 
-    // Convert the result attachments of a single RI Result so they are all RI attachments.
-    public void convertSingleRiResult(RiRecord riRecord, RiResult riResult) {
-        // Get all the RI Result Audits for an RI Result record. This is necessary because RI Result Audits are how we
-        // determine which attachments existed when the RI Result record was originally created versus which ones were
-        // added later.
-        List<RiResultAudit> riResultAudits = getRiResultAudits(riResult);
-        if(!riResultAudits.isEmpty()) {
-            // Get the first RI Result Audit and check whether it has result attachments.
-            RiResultAudit first = riResultAudits.get(0);
-            if (first.getResultAttachmentGrp() != 0) {
-                // As the first RI Result Audit does have result attachments, we know that these were created from DM
-                // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
+    // Get all relevant RI Result information after a starting date
+    public List<RiResultIdent> getRiResultInfo(Date startDate, List<String> businessUnits) {
+        if (businessUnits.isEmpty()) {
+            return new ArrayList<>();
+        }
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.RISN, A.BUSINESS_UNIT \n");
+        sql.append("FROM RI_RESULT A \n");
+        sql.append("INNER JOIN RI_RECORD B \n");
+        sql.append("ON A.RISN = B.RISN AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+        sql.append("WHERE B.DATE_MODIFIED >= :startDate \n");
+        sql.append("AND B.BUSINESS_UNIT IN (:businessUnits) \n");
+        sql.append("AND B.R_STATUS = 'A' \n");
+        sql.append("AND B.INSP_ORIGIN <> 'S'");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("startDate", startDate);
+        query.setParameterList("businessUnits", businessUnits);
+        List<Object[]> results = query.list();
+        List<RiResultIdent> response = new ArrayList<>();
+        for(Object[] result : results) {
+            response.add(new RiResultIdent(((Number)result[0]).longValue(), (String)result[1]));
+        }
+        return response;
+    }
 
-//                Log.appendLog("Converting Receiver Number: " + riRecord.getReceiverNum() + " RISN: " + riResult.getRisn() + " Crit Code: " + riResult.getCritCode() + " Business Unit: " + riResult.getBusinessUnit());
+    // Get all relevant RI Result information after a starting date
+    public List<RiSrcResultIdent> getRiSrcResultInfo(Date startDate, List<String> businessUnits) {
+        if (businessUnits.isEmpty()) {
+            return new ArrayList<>();
+        }
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.SRCSN, A.BUSINESS_UNIT \n");
+        sql.append("FROM RI_SRC_RESULT A \n");
+        sql.append("INNER JOIN RI_RECORD B \n");
+        sql.append("ON A.SRCSN = B.RISN AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+        sql.append("WHERE B.DATE_MODIFIED >= :startDate \n");
+        sql.append("AND B.BUSINESS_UNIT IN (:businessUnits) \n");
+        sql.append("AND B.R_STATUS = 'A' \n");
+        sql.append("AND B.INSP_ORIGIN = 'S'");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("startDate", startDate);
+        query.setParameterList("businessUnits", businessUnits);
+        List<Object[]> results = query.list();
+        List<RiSrcResultIdent> response = new ArrayList<>();
+        for(Object[] result : results) {
+            response.add(new RiSrcResultIdent(((Number)result[0]).longValue(), (String)result[1]));
+        }
+        return response;
+    }
 
-                // Get the G_CRIT_ATTACH records for the first RI Result Audit, which we are going to convert.
-                List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
+    // Process RI Results for a part of the RI Result list for a given Business Unit.
+    public void processRiResults(List<RiResultIdent> idents, String businessUnit) {
+        // Start a transaction for processing a part of the RI Results for a given Business Unit.
+        session.beginTransaction();
 
-                // Get the last RI Result Audit, which we will need to check to see whether it A) has attachments and
-                // B) has attachments that differ from those for the first RI Result Attachment.
-                RiResultAudit last = riResultAudits.get(riResultAudits.size() - 1);
+        // Get all the RI Result Audits, sorted by revision from lowest to highest, for the given RI Results.
+        List<RiResultAudit> riResultAudits = getRiResultAudits(idents, businessUnit);
 
-                // Get a new RI attachment group to put the G attachments into.
-                long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
+        // Create a map of RI Result Audits by risn and critSn.
+        Map<Pair<Long, Long>, List<RiResultAudit>> riResultAuditMap = new HashMap<>();
+        for(RiResultAudit audit : riResultAudits) {
+            List<RiResultAudit> audits = riResultAuditMap.get(new ImmutablePair<>(audit.getRisn(), audit.getCritSn()));
+            if(!isNull(audits)) {
+                audits.add(audit);
+            } else {
+                audits = new ArrayList<>();
+                audits.add(audit);
+                riResultAuditMap.put(new ImmutablePair<>(audit.getRisn(), audit.getCritSn()), audits);
+            }
+        }
 
-                // Check whether the last RI Result Audit has result attachments, and whether they differ from those for
-                // the first RI Result Audit. If this is true, we will need to query for these and create new RI_CRIT_ATTACH
-                // records for them new attachment group we just created.
-                if(last.getResultAttachmentGrp() != first.getResultAttachmentGrp() && last.getResultAttachmentGrp() != 0) {
-                    // Get the RI_CRIT_ATTACH records for the last RI Result Audit.
-                    List<RiCritAttach> riCritAttachs = getRiCritAttachs(last.getResultAttachmentGrp(), last.getBusinessUnit());
-                    // Recreate the RI attachments to have the new attachment group.
-                    for(RiCritAttach riCritAttach : riCritAttachs) {
-                        long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
-                        RiCritAttach newRiCritAttach = new RiCritAttach();
-                        String[] excluded = new String[]{"riCritAttachPk", "atSn", "atRev"};
-                        BeanUtils.copyProperties(riCritAttach, newRiCritAttach, excluded);
-                        newRiCritAttach.setAtSn(newAtSn);
-                        newRiCritAttach.setAtRev(0L);
-                        session.save(newRiCritAttach);
-                        RiGrpToAttach newRiGrpToAttach = new RiGrpToAttach();
-                        newRiGrpToAttach.setRStatus("A");
-                        newRiGrpToAttach.setAtSn(newAtSn);
-                        newRiGrpToAttach.setAtRev(0L);
-                        newRiGrpToAttach.setAttachmentGrp(newAttachmentGrp);
-                        newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
-                        session.save(newRiGrpToAttach);
-                    }
-                }
+        // Iterate over the RI Result Audit map and process each list of RI Result Audit list.
+        for(List<RiResultAudit> audits : riResultAuditMap.values()) {
+            processSingleRiResult(audits);
+        }
 
-                // Convert the existing G attachments for the first RI Result Audit into new RI attachments using the
-                // new attachment group we just created.
-                for(GCritAttach gCritAttach : gCritAttachs) {
+        // Commit the conversion for processing a part of the RI Results for a given Business Unit.
+        session.getTransaction().commit();
+    }
+
+    // Process RI Src Results for a part of the RI Src Result list for a given Business Unit.
+    public void processRiSrcResults(List<RiSrcResultIdent> idents, String businessUnit) {
+        // Start a transaction for processing a part of the RI Results for a given Business Unit.
+        session.beginTransaction();
+
+        // Get all the RI Src Result Audits, sorted by revision from lowest to highest, for the given RI Src Results.
+        List<RiSrcResultAudit> riSrcResultAudits = getRiSrcResultAudits(idents, businessUnit);
+
+        // Create a map of RI Src Result Audits by srcsn and critSn.
+        Map<Pair<Long, Long>, List<RiSrcResultAudit>> riSrcResultAuditMap = new HashMap<>();
+        for(RiSrcResultAudit audit : riSrcResultAudits) {
+            List<RiSrcResultAudit> audits = riSrcResultAuditMap.get(new ImmutablePair<>(audit.getSrcsn(), audit.getCritSn()));
+            if(!isNull(audits)) {
+                audits.add(audit);
+            } else {
+                audits = new ArrayList<>();
+                audits.add(audit);
+                riSrcResultAuditMap.put(new ImmutablePair<>(audit.getSrcsn(), audit.getCritSn()), audits);
+            }
+        }
+
+        // Iterate over the RI Src Result Audit map and process each list of RI Src Result Audit list.
+        for(List<RiSrcResultAudit> audits : riSrcResultAuditMap.values()) {
+            processSingleRiSrcResult(audits);
+        }
+
+        // Commit the conversion for processing a part of the RI Results for a given Business Unit.
+        session.getTransaction().commit();
+    }
+
+    // Convert the result attachments of a single RI Result so they are all RI module-type attachments.
+    public void processSingleRiResult(List<RiResultAudit> audits) {
+        // Get the first RI Result Audit and check whether it has result attachments.
+        RiResultAudit first = audits.get(0);
+        if (first.getResultAttachmentGrp() != 0) {
+            // As the first RI Result Audit does have result attachments, we know that these were created from DM
+            // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
+
+            // Get the G_CRIT_ATTACH records for the first RI Result Audit, which we are going to convert.
+            List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
+
+            // Get the last RI Result Audit, which we will need to check to see whether it A) has attachments and
+            // B) has attachments that differ from those for the first RI Result Attachment.
+            RiResultAudit last = audits.get(audits.size() - 1);
+
+            // Get a new RI attachment group to put the G attachments into.
+            long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
+
+            // Check whether the last RI Result Audit has result attachments, and whether they differ from those for
+            // the first RI Result Audit. If this is true, we will need to query for these and create new RI_CRIT_ATTACH
+            // records for them new attachment group we just created.
+            if(last.getResultAttachmentGrp() != first.getResultAttachmentGrp() && last.getResultAttachmentGrp() != 0) {
+                // Get the RI_CRIT_ATTACH records for the last RI Result Audit.
+                List<RiCritAttach> riCritAttachs = getRiCritAttachs(last.getResultAttachmentGrp(), last.getBusinessUnit());
+                // Recreate the RI attachments to have the new attachment group.
+                for(RiCritAttach riCritAttach : riCritAttachs) {
                     long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
                     RiCritAttach newRiCritAttach = new RiCritAttach();
-                    String[] excluded = new String[]{"gCritAttachPk", "atSn", "atRev"};
-                    BeanUtils.copyProperties(gCritAttach, newRiCritAttach, excluded);
+                    String[] excluded = new String[]{"riCritAttachPk", "atSn", "atRev"};
+                    BeanUtils.copyProperties(riCritAttach, newRiCritAttach, excluded);
                     newRiCritAttach.setAtSn(newAtSn);
                     newRiCritAttach.setAtRev(0L);
                     session.save(newRiCritAttach);
@@ -323,79 +427,73 @@ public class ConvertRiResult {
                     newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
                     session.save(newRiGrpToAttach);
                 }
+            }
 
-                // Update the RI Result and RI Result Audit records to reflect the changes made, including increasing
-                // the revision.
-                riResult.setResultAttachmentGrp(newAttachmentGrp);
-                riResult.setRevision(riResult.getRevision() + 1);
-                // riResult.setRevisionDate(now);
-                session.saveOrUpdate(riResult);
-                RiResultAudit newRiResultAudit = new RiResultAudit();
-                BeanUtils.copyProperties(riResult, newRiResultAudit);
-                session.save(newRiResultAudit);
-            } else {
-//                Log.appendLog("Skipping Receiver Number: " + riRecord.getReceiverNum() + " RISN: " + riResult.getRisn() + " Crit Code: " + riResult.getCritCode() + " Business Unit: " + riResult.getBusinessUnit());
+            // Convert the existing G attachments for the first RI Result Audit into new RI attachments using the
+            // new attachment group we just created.
+            for(GCritAttach gCritAttach : gCritAttachs) {
+                long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
+                RiCritAttach newRiCritAttach = new RiCritAttach();
+                String[] excluded = new String[]{"gCritAttachPk", "atSn", "atRev"};
+                BeanUtils.copyProperties(gCritAttach, newRiCritAttach, excluded);
+                newRiCritAttach.setAtSn(newAtSn);
+                newRiCritAttach.setAtRev(0L);
+                session.save(newRiCritAttach);
+                RiGrpToAttach newRiGrpToAttach = new RiGrpToAttach();
+                newRiGrpToAttach.setRStatus("A");
+                newRiGrpToAttach.setAtSn(newAtSn);
+                newRiGrpToAttach.setAtRev(0L);
+                newRiGrpToAttach.setAttachmentGrp(newAttachmentGrp);
+                newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
+                session.save(newRiGrpToAttach);
+            }
+
+            // Update the RI Result and RI Result Audit records to reflect the changes made, including increasing
+            // the revision.
+            if(!isNull(last.getRiResultPk())) {
+                RiResult result = new RiResult();
+                BeanUtils.copyProperties(last, result, new String[]{"riResultPk"});
+                result.setRiResultPk(last.getRiResultPk());
+                result.setResultAttachmentGrp(newAttachmentGrp);
+                result.setRevision(result.getRevision() + 1);
+                session.update(result);
+                RiResultAudit newAudit = new RiResultAudit();
+                BeanUtils.copyProperties(result, newAudit);
+                session.save(newAudit);
             }
         }
     }
 
     // Convert the result attachments of a single RI Src Result so they are all RI attachments.
-    public void convertSingleRiSrcResult(RiRecord riRecord, RiSrcResult riSrcResult) {
-        // Get all the RI Result Audits for an RI Src Result record. This is necessary because RI Result Audits are how
-        // we determine which attachments existed when the RI Src Result record was originally created versus which ones
-        // were added later.
-        List<RiSrcResultAudit> riSrcResultAudits = getRiSrcResultAudits(riSrcResult);
-        if(!riSrcResultAudits.isEmpty()) {
-            // Get the first RI Src Result Audit and check whether it has result attachments.
-            RiSrcResultAudit first = riSrcResultAudits.get(0);
-            if (first.getResultAttachmentGrp() != 0) {
-                // As the first RI Src Result Audit does have result attachments, we know that these were created from DM
-                // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
+    public void processSingleRiSrcResult(List<RiSrcResultAudit> audits) {
+        // Get the first RI Src Result Audit and check whether it has result attachments.
+        RiSrcResultAudit first = audits.get(0);
+        if (first.getResultAttachmentGrp() != 0) {
+            // As the first RI Src Result Audit does have result attachments, we know that these were created from DM
+            // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
 
-//                Log.appendLog("Converting Source Number: " + riRecord.getReceiverNum() + " Source SN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
+            // Get the G_CRIT_ATTACH records for the first RI Src Result Audit, which we are going to convert.
+            List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
 
-                // Get the G_CRIT_ATTACH records for the first RI Src Result Audit, which we are going to convert.
-                List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
+            // Get the last RI Src Result Audit, which we will need to check to see whether it A) has attachments and
+            // B) has attachments that differ from those for the first RI Src Result Attachment.
+            RiSrcResultAudit last = audits.get(audits.size() - 1);
 
-                // Get the last RI Src Result Audit, which we will need to check to see whether it A) has attachments and
-                // B) has attachments that differ from those for the first RI Src Result Attachment.
-                RiSrcResultAudit last = riSrcResultAudits.get(riSrcResultAudits.size() - 1);
+            // Get a new RI attachment group to put the G attachments into.
+            long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
 
-                // Get a new RI attachment group to put the G attachments into.
-                long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
-
-                // Check whether the last RI Src Result Audit has result attachments, and whether they differ from those
-                // for the first RI Src Result Audit. If this is true, we will need to query for these and create new
-                // RI_CRIT_ATTACH records for them new attachment group we just created.
-                if(last.getResultAttachmentGrp() != first.getResultAttachmentGrp() && last.getResultAttachmentGrp() != 0) {
-                    // Get the RI_CRIT_ATTACH records for the last RI Src Result Audit.
-                    List<RiCritAttach> riCritAttachs = getRiCritAttachs(last.getResultAttachmentGrp(), last.getBusinessUnit());
-                    // Recreate the RI attachments to have the new attachment group.
-                    for(RiCritAttach riCritAttach : riCritAttachs) {
-                        long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
-                        RiCritAttach newRiCritAttach = new RiCritAttach();
-                        String[] excluded = new String[]{"riCritAttachPk", "atSn", "atRev"};
-                        BeanUtils.copyProperties(riCritAttach, newRiCritAttach, excluded);
-                        newRiCritAttach.setAtSn(newAtSn);
-                        newRiCritAttach.setAtRev(0L);
-                        session.save(newRiCritAttach);
-                        RiGrpToAttach newRiGrpToAttach = new RiGrpToAttach();
-                        newRiGrpToAttach.setRStatus("A");
-                        newRiGrpToAttach.setAtSn(newAtSn);
-                        newRiGrpToAttach.setAtRev(0L);
-                        newRiGrpToAttach.setAttachmentGrp(newAttachmentGrp);
-                        newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
-                        session.save(newRiGrpToAttach);
-                    }
-                }
-
-                // Convert the existing G attachments for the first RI Src Result Audit into new RI attachments using the
-                // new attachment group we just created.
-                for(GCritAttach gCritAttach : gCritAttachs) {
+            // Check whether the last RI Src Result Audit has result attachments, and whether they differ from those
+            // for the first RI Src Result Audit. If this is true, we will need to query for these and create new
+            // RI_CRIT_ATTACH records for them new attachment group we just created.
+            if (last.getResultAttachmentGrp() != first.getResultAttachmentGrp() && last.getResultAttachmentGrp() != 0) {
+                // Get the RI_CRIT_ATTACH records for the last RI Src Result Audit.
+                List<RiCritAttach> riCritAttachs = getRiCritAttachs(last.getResultAttachmentGrp(), last.getBusinessUnit());
+                // Recreate the RI attachments to have the new attachment group.
+                for (RiCritAttach riCritAttach : riCritAttachs) {
                     long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
                     RiCritAttach newRiCritAttach = new RiCritAttach();
-                    String[] excluded = new String[]{"gCritAttachPk", "atSn", "atRev"};
-                    BeanUtils.copyProperties(gCritAttach, newRiCritAttach, excluded);
+                    String[] excluded = new String[]{"riCritAttachPk", "atSn", "atRev"};
+                    BeanUtils.copyProperties(riCritAttach, newRiCritAttach, excluded);
                     newRiCritAttach.setAtSn(newAtSn);
                     newRiCritAttach.setAtRev(0L);
                     session.save(newRiCritAttach);
@@ -407,18 +505,39 @@ public class ConvertRiResult {
                     newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
                     session.save(newRiGrpToAttach);
                 }
+            }
 
-                // Update the RI Src Result and RI Src Result Audit records to reflect the changes made, including
-                // increasing the revision.
-                riSrcResult.setResultAttachmentGrp(newAttachmentGrp);
-                riSrcResult.setRevision(riSrcResult.getRevision() + 1);
-                // riSrcResult.setRevisionDate(now);
-                session.saveOrUpdate(riSrcResult);
-                RiSrcResultAudit newRiSrcResultAudit = new RiSrcResultAudit();
-                BeanUtils.copyProperties(riSrcResult, newRiSrcResultAudit);
-                session.save(newRiSrcResultAudit);
-            } else {
-//                Log.appendLog("Skipping Source Number: " + riRecord.getReceiverNum() + " Source SN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
+            // Convert the existing G attachments for the first RI Src Result Audit into new RI attachments using the
+            // new attachment group we just created.
+            for (GCritAttach gCritAttach : gCritAttachs) {
+                long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
+                RiCritAttach newRiCritAttach = new RiCritAttach();
+                String[] excluded = new String[]{"gCritAttachPk", "atSn", "atRev"};
+                BeanUtils.copyProperties(gCritAttach, newRiCritAttach, excluded);
+                newRiCritAttach.setAtSn(newAtSn);
+                newRiCritAttach.setAtRev(0L);
+                session.save(newRiCritAttach);
+                RiGrpToAttach newRiGrpToAttach = new RiGrpToAttach();
+                newRiGrpToAttach.setRStatus("A");
+                newRiGrpToAttach.setAtSn(newAtSn);
+                newRiGrpToAttach.setAtRev(0L);
+                newRiGrpToAttach.setAttachmentGrp(newAttachmentGrp);
+                newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
+                session.save(newRiGrpToAttach);
+            }
+
+            // Update the RI Src Result and RI Src Result Audit records to reflect the changes made, including
+            // increasing the revision.
+            if(!isNull(last.getRiSrcResultPk())) {
+                RiSrcResult result = new RiSrcResult();
+                BeanUtils.copyProperties(last, result, new String[]{"riSrcResultPk"});
+                result.setRiSrcResultPk(last.getRiSrcResultPk());
+                result.setResultAttachmentGrp(newAttachmentGrp);
+                result.setRevision(result.getRevision() + 1);
+                session.update(result);
+                RiSrcResultAudit newAudit = new RiSrcResultAudit();
+                BeanUtils.copyProperties(result, newAudit);
+                session.save(newAudit);
             }
         }
     }
@@ -498,73 +617,31 @@ public class ConvertRiResult {
         return currentDate;
     }
 
-    // Get all the RI Records with a Date Modified at or after the specified start date.
-    private List<RiRecord> getRiRecords(Date startDate) {
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
-        Root<RiRecord> root = criteria.from(RiRecord.class);
-        List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.greaterThanOrEqualTo(root.get("dateModified"), startDate));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<RiRecord> response = session.createQuery(criteria).getResultList();
-        return response;
-    }
-
-    // Get all the RI Results for an RI Record with a Date Modified at or after the specified start date which are for
-    // one of the specified Business Units.
-    private List<RiResult> getRiResults(Date startDate, List<String> businessUnits) {
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<RiResult> criteria = builder.createQuery(RiResult.class);
-        Root<RiRecord> riRecordRoot = criteria.from(RiRecord.class);
-        Root<RiResult> riResultRoot = criteria.from(RiResult.class);
-        List<Predicate> predicates = new ArrayList<>(5);
-        predicates.add(builder.equal(riResultRoot.get("risn"), riRecordRoot.get("risn")));
-        predicates.add(builder.greaterThanOrEqualTo(riRecordRoot.get("dateModified"), startDate));
-        predicates.add(builder.notEqual(riRecordRoot.get("inspOrigin"), "S"));
-        predicates.add(builder.in(riRecordRoot.get("businessUnit")).value(businessUnits));
-        predicates.add(builder.equal(riResultRoot.get("businessUnit"), riRecordRoot.get("businessUnit")));
-        criteria.select(riResultRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<RiResult> response = session.createQuery(criteria).getResultList();
-        return response;
-    }
-
-    // Get all the RI Result Audits for a given RI Result object.
-    private List<RiResultAudit> getRiResultAudits(RiResult riResult) {
+    // Get all the RI Result Audits for a given list of RI Results. These are sorted in order of lowest revision to
+    // highest.
+    private List<RiResultAudit> getRiResultAudits(List<RiResultIdent> idents, String businessUnit) {
+        List<Long> risnList = idents.stream().map(ident -> ident.getRisn()).collect(Collectors.toList());
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiResultAudit> criteria = builder.createQuery(RiResultAudit.class);
         Root<RiResultAudit> root = criteria.from(RiResultAudit.class);
         List<Predicate> predicates = new ArrayList<>(1);
-        predicates.add(builder.equal(root.get("riResultPk"), riResult.getRiResultPk()));
+        predicates.add(builder.in(root.get("risn")).value(risnList));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("revision")));
         List<RiResultAudit> response = session.createQuery(criteria).getResultList();
         return response;
     }
 
-    // Get all the RI Src Results for an RI Record with a Date Modified at or after the specified start date which are
-    // for one of the specified Business Units.
-    private List<RiSrcResult> getRiSrcResults(Date startDate, List<String> businessUnits) {
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<RiSrcResult> criteria = builder.createQuery(RiSrcResult.class);
-        Root<RiRecord> riRecordRoot = criteria.from(RiRecord.class);
-        Root<RiSrcResult> riSrcResultRoot = criteria.from(RiSrcResult.class);
-        List<Predicate> predicates = new ArrayList<>(5);
-        predicates.add(builder.equal(riSrcResultRoot.get("srcsn"), riRecordRoot.get("risn")));
-        predicates.add(builder.greaterThanOrEqualTo(riRecordRoot.get("dateModified"), startDate));
-        predicates.add(builder.equal(riRecordRoot.get("inspOrigin"), "S"));
-        predicates.add(builder.in(riRecordRoot.get("businessUnit")).value(businessUnits));
-        predicates.add(builder.equal(riSrcResultRoot.get("businessUnit"), riRecordRoot.get("businessUnit")));
-        criteria.select(riSrcResultRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<RiSrcResult> response = session.createQuery(criteria).getResultList();
-        return response;
-    }
-
-    // Get all the RI Src Result Audits for a given RI Result object.
-    private List<RiSrcResultAudit> getRiSrcResultAudits(RiSrcResult riSrcResult) {
+    // Get all the RI Src Result Audits for a given list of RI Src Results. These are sorted in order of lowest revision
+    // to highest.
+    private List<RiSrcResultAudit> getRiSrcResultAudits(List<RiSrcResultIdent> idents, String businessUnit) {
+        List<Long> srcsnList = idents.stream().map(ident -> ident.getSrcsn()).collect(Collectors.toList());
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiSrcResultAudit> criteria = builder.createQuery(RiSrcResultAudit.class);
         Root<RiSrcResultAudit> root = criteria.from(RiSrcResultAudit.class);
         List<Predicate> predicates = new ArrayList<>(1);
-        predicates.add(builder.equal(root.get("riSrcResultPk"), riSrcResult.getRiSrcResultPk()));
+        predicates.add(builder.in(root.get("srcsn")).value(srcsnList));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("revision")));
         List<RiSrcResultAudit> response = session.createQuery(criteria).getResultList();
         return response;
