@@ -1,4 +1,4 @@
-// LINT_TAG 29E4EDAB65A3022934E84E54C184C3FB42AC509AF842647BE0FFDDE1FD25AF63
+// LINT_TAG 7A12AA9F727B539AFDFE256F2A46281BC2DB1B42E2B9DC9551FD02545ABD787F
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -234,16 +234,6 @@ class PoLineController extends PurchasingDetailController {
                 };
             }
 
-            if (e.parentType == 'dataRow' && e.dataField == 'releaseNumber') {
-                e.editorOptions.min = this.MIN_MEASUREMENT;
-                e.editorOptions.max = this.MAX_MEASUREMENT;
-            }
-
-            if (e.parentType == 'dataRow' && e.dataField == 'poLine') {
-                e.editorOptions.min = this.MIN_MEASUREMENT;
-                e.editorOptions.max = this.MAX_MEASUREMENT;
-            }
-
             if (e.parentType == 'dataRow' && e.dataField == 'shipmentNumber') {
                 e.editorOptions.min = this.MIN_MEASUREMENT;
                 e.editorOptions.max = this.MAX_MEASUREMENT;
@@ -274,6 +264,13 @@ class PoLineController extends PurchasingDetailController {
                     e.jQueryEvent.stopPropagation();
                 }
             }
+        };
+
+        gridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);
+            e.data.releaseNumber = this.poLineService.currentPOLine.releaseNumber;
+            e.data.poLine = this.poLineService.currentPOLine.poLine;
+            e.data.shipmentNumber = (this.poLineService.currentPOLine.shipments.length > 0) ? this.poLineService.currentPOLine.shipments[0].shipmentNumber : 1;
         };
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchasePOLineGenericName);
@@ -452,6 +449,14 @@ class PoLineController extends PurchasingDetailController {
         params.poNumber = po;
         params.masterBusinessUnit = dataGrid.cellValue(0, "origBusinessUnit");
         params.shipmentNum = dataGrid.cellValue(0, "shipmentNumber");
+        if (this.poLineService.currentPOLine.shipments.length > 0) {
+            const found = this.poLineService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
+            if (!found) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER;
+                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return ;
+            }
+        }
         self.poLineService.createClause(params).then(response => {
             if (response != null) {
                 if (response.message) {

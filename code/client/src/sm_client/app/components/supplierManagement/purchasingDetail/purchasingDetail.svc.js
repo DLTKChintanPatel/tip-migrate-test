@@ -1,4 +1,4 @@
-// LINT_TAG B1CA5EABEB0FC35087E449601DC3BDE73537F748EE546B83A2035621F6CD9AEC
+// LINT_TAG 3B1E8CDC16A97036A97AC046B5EE44D2CB58B6CB6EFC822E3D46ED67827B03FE
 'use strict';
 import $log from 'hlog';
 
@@ -360,14 +360,16 @@ class PurchasingDetailService {
     getClausesGridColumns(lang) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'releaseNumber',
-                "caption":   lang.RELEASE_NUM,
+                "alignment":    'center',
+                "dataField":    'releaseNumber',
+                "allowEditing": false,
+                "caption":      lang.RELEASE_NUM,
             },
             {
-                "alignment": 'center',
-                "dataField": 'poLine',
-                "caption":   lang.PO_LINE_NUMBER,
+                "alignment":    'center',
+                "dataField":    'poLine',
+                "allowEditing": false,
+                "caption":      lang.PO_LINE_NUMBER,
             },
             {
                 "alignment": 'center',
@@ -391,9 +393,10 @@ class PurchasingDetailService {
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT,
             },
             {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT,
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "allowEditing": false,
+                "caption":      lang.BUSINESS_UNIT,
             }
         ];
 
