@@ -10733,3 +10733,4 @@ PLEASE_ENTER_A_RECORD_STATUS_AND_CA_STATUS_BEFORE_CONTINUING = Please Enter a re
 INACTIVE_CATEGORY_EXIST=This SR Category type already exists in the history record. Do you wish to use the history data?
 SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION = Supplier, PO Number, Release Number and PO Line Number combination
 DUPLICATE_PO_NUMBER_LINE_COMBINATION=This PO Number and PO Line Number combination has already been added to the priority list
+PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED = Based on your Security Group parameters, processing a document of this NC Type to a state of closed is not allowed.\nPlease contact your System Administrator.

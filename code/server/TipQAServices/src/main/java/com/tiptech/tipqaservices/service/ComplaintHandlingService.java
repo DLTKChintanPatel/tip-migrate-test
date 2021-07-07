@@ -1,4 +1,4 @@
-// LINT_TAG C941322F5E46DEEF5272B15388BDA735CAB68D5CE2558C12717468EFD85A52D0
+// LINT_TAG DAB11880303E45D53DCAB3DD2727B6EBF9637D3BC9E3BE11495A99D09BECAB08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3970,6 +3970,11 @@ public class ComplaintHandlingService {
                 chTypeListToSave.add(oldChType);
             }
             validateChTypeAndAssignee(chType, businessUnit);
+            String message = validateChTypeNotificationTemplate(chType.getChTypeExt(), businessUnit);
+            if(!isNullorEmpty(message)) {
+                response.setMessage(message);
+                return response;
+            }
             if (request.isMemoTextEdited()) {
                 chType.setCommentsMtsn(memoService
                         .saveMemoHtml("CH", businessUnit, request.getMemoText(), chType.getCommentsMtsn()));
@@ -4000,6 +4005,22 @@ public class ComplaintHandlingService {
         updatedChType.getChTypeExt().setChType(null);
         response.setChType(updatedChType);
         return response;
+    }
+
+    public String validateChTypeNotificationTemplate(ChTypeExt chTypeExt, String businessUnit) {
+        String message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltWarnUser(), "CH", businessUnit);
+        if(!isNullorEmpty(message)) {
+            return message;
+        }
+        message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltEscalation(), "CH", businessUnit);
+        if(!isNullorEmpty(message)) {
+            return message;
+        }
+        message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltReassigned(), "CH", businessUnit);
+        if(!isNullorEmpty(message)) {
+            return message;
+        }
+        return "";
     }
     
     public BaseDTO deleteChType(ChTypeSaveUpdateRequestDTO request) throws SQLException {

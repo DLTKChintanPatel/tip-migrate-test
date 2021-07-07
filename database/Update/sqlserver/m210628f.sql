@@ -33,7 +33,7 @@ Begin
     end;
 
 	set @ex = dbo.columnExists('RSK_TYPE_RPT_TYPE_REL', 'RSK_RPT_TYPE');
-	if @ex < 1
+	if @ex > 0
 	begin
 	    ALTER TABLE RSK_TYPE_RPT_TYPE_REL DROP COLUMN RSK_RPT_TYPE;
 	end;
