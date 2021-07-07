@@ -1,9 +1,21 @@
-// LINT_TAG F8FFCEA5AD5A2BA0D7F57B96204541CD9FA07305677A9D9AB3247D414DF6F327
+// LINT_TAG F0BC0F42D288D14BB8207BC047CB585B133CEB34B70E5568AA17026194A177F1
 'use strict';
 
 class CharManagementFormViewService {
     constructor (dataService) {
         this.dataService = dataService;
+    }
+
+    validateSupplier(params) {
+        return this.dataService.getSupplierName(params).then(result => result.data);
+    }
+
+    getAqlSampleList(request) {
+        return this.dataService.getAqlSampleList(request).then(result => result.data);
+    }
+
+    getDescriptionListsData() {
+        return this.dataService.getDescriptionListsData().then(result => result.data);
     }
 
     static factory (dataService) {

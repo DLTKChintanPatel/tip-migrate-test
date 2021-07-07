@@ -1,4 +1,4 @@
-// LINT_TAG 95814F365FF51480508839E2AF5606848D765BDA4E0CB404B36D441499EFC1C6
+// LINT_TAG 79C3D85C180088EE0F97A2DAD809E491886C06961F3A3E344448571679CE6FBB
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -22,9 +22,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.charManagementDomain = charManagementDomain;
         this.dataService = dataService;
         this.loadData();
-        this.initEventListeners();
-        this.initBubble();
-        this.initHeaderDrawer();
+        this.initUi();
 
         let self = this;
 
@@ -75,6 +73,13 @@ class CharManagementFormViewController extends CharManagementController {
             self.loadData();
             self.initHeaderDrawer();
         });
+    }
+
+    initUi() {
+        this.initEventListeners();
+        this.initBubble();
+        this.initHeaderDrawer();
+        this.initDropDownLists();
     }
 
     initEventListeners() {
@@ -164,6 +169,9 @@ class CharManagementFormViewController extends CharManagementController {
         this.headerUiFields();
         this.assignUILayoutDataSources(this.charManageDrawerView);
         this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.charManageDrawerView ]);
+    }
+
+    initDropDownLists() {
         this.charManagementRecord.uomTypeList = [
             {
                 "id":   "M",
@@ -173,6 +181,32 @@ class CharManagementFormViewController extends CharManagementController {
                 "id":   "I",
                 "name": "Imperial"
             } ];
+        this.charManagementRecord.siteCodeList = [];
+        this.methodElementArrayList = [
+            {
+                "id":   "%",
+                "name": "%-Percent"
+            },
+            {
+                "id":   "1916",
+                "name": "1916 - MIL-STD 1916 Sampling Procedure"
+            },
+            {
+                "id":   "AUTO",
+                "name": "AUTO - Automatic Sampling Code"
+            },
+            {
+                "id":   "F",
+                "name": "F -Fixed Quantity"
+            },
+            {
+                "id":   "Z14",
+                "name": "Z14 - ANSI/ASQC Z1.4 Sampling Procedure"
+            } ];
+        this.getAqlSampleListByPlanCode();
+        this.loadDescriptionListsData();
+        this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
+        this.qtyTypeList = [ "", "P", "L" ];
     }
 
     prepareEaselCanvas() {
@@ -838,7 +872,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "ngClickEventName":  "openSupplierFindForm",
                 "bindValue":         "supplier",
                 "width":             "col-md-12",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "supplierUpdated",
                 "maxlength":         30,
             },
             {
@@ -1171,7 +1205,7 @@ class CharManagementFormViewController extends CharManagementController {
 
     supplierFindFormGridClickOK(supplierRowData) {
         //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
-        this.dataModified();
+        this.supplierUpdated();
         this.charManagementRecord.supplier = supplierRowData.supplierNumber;
         if (supplierRowData && supplierRowData.siteCode) {
             this.charManagementRecord.siteCode = supplierRowData.siteCode;
@@ -1203,6 +1237,119 @@ class CharManagementFormViewController extends CharManagementController {
                         }
                     }
                 });
+        }
+    }
+
+    supplierUpdated() {
+        this.charManagementRecord.siteCodeList = [];
+        if (this.userData.restrictSupplier) {
+            this.charManagementRecord.siteCodeList = this.charManagementRecord.supplier ? this.charManagementRecord.supplier : [];
+            this.charManagementRecord.siteCodeList.sort();
+        } else {
+            this.validateSupplierAndGetSiteCodes();
+        }
+        this.dataModified();
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        let self = this;
+        if (this.charManagementRecord && this.charManagementRecord.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.charManagementRecord.supplier
+            };
+            this.charManagementFormViewService.validateSupplier(params).then(data => {
+                self.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                self.charManagementRecord.siteCodeList.sort();
+            });
+        }
+    }
+
+    getAqlSampleListByPlanCode() {
+        let self = this;
+        if (this.charManagementRecord && this.charManagementRecord.planCode && this.charManagementRecord.businessUnit) {
+            let params = {
+                "businessUnit": this.charManagementRecord.businessUnit,
+                "planCode":     this.charManagementRecord.planCode
+            };
+            this.charManagementFormViewService.getAqlSampleList(params).then(data =>{
+                if (data.message) {
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let initAqlArrayList = [];
+                    for (let item of data.aqlSampleList) {
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
+                        }
+                    }
+                    let index = 0;
+                    this.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
+                }
+            } );
+        }
+    }
+
+    methodChanged() {
+        this.poplulateListsByPlanCode();
+        this.dataModified();
+    }
+
+    poplulateListsByPlanCode() {
+        this.getAqlSampleListByPlanCode();
+        let tempArray = this.levelList.filter(item => item.planCode == this.charManagementRecord.planCode);
+        this.levelElementArrayList = [];
+        this.generateElementArrayFromObjects(tempArray, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
+    }
+
+    loadDescriptionListsData() {
+        let self = this;
+        this.classCodeElementArrayList = [];
+        this.classCodeList = [];
+        this.levelList = [];
+        this.charManagementFormViewService.getDescriptionListsData().then(data =>{
+            if (data.message) {
+                self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.classCodeList = data.classCodeList;
+                self.levelList = data.inspectionLevelList;
+                self.generateElementArrayFromObjects( self.classCodeList, self.classCodeElementArrayList, "classification", "description" );
+                if (self.charManagementRecord && self.charManagementRecord.planCode) {
+                    self.poplulateListsByPlanCode();
+                }
+            }
+        } );
+    }
+
+    generateElementArrayFromObjects(objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true) {
+        if (objectArrayToBeConverted) {
+            if (fieldDesc) {
+                resultElementArrayList.length = 0;
+                if (includeBlank) {
+                    resultElementArrayList.push({ "value": '', "label": '' });
+                }
+                for (let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( {
+                        "value": objectArrayToBeConverted[i][fieldName],
+                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                    });
+                }
+                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
+            } else {
+                resultElementArrayList.length = 0;
+                if (includeBlank) {
+                    resultElementArrayList.push("");
+                }
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
+                    resultElementArrayList.push(objectArrayToBeConverted[i][fieldName]);
+                }
+                resultElementArrayList.sort();
+            }
         }
     }
 }
