@@ -1,4 +1,4 @@
-// LINT_TAG FAF80BDB9660E1CECAA122114011EF4D9DC818642023DA901DF7A2F95DCB2D75
+// LINT_TAG 8F6FEAD02B48C0AE1411BCBA270C31655BA312026B87131F82830D07918B6F7E
 'use strict';
 import $log from 'hlog';
 import ManufacturerSiteController from '../manufacturerSite.controller';
@@ -28,26 +28,23 @@ class ManufacturerSiteListController extends ManufacturerSiteController {
 
         let self = this;
 
-        this.manufacturerSiteListData = [];
-
         $scope.$on('MANUFACTURER_SITE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
         $scope.$on('DELETE_MANUFACTURER_SITE_RECORD', function (event, arg) {
-            self.manufacturerSiteListData = self.domain.originalGridData;
             self.loadData();
         });
         this.loadData();
     }
 
     loadData() {
-        if (this.domain.originalGridData) {
-            this.manufacturerSiteListData = this.domain.originalGridData;
+        if (this.domain.originalGridData.length > 0) {
+            this.domain.currentManufacturerSiteGridResults = this.domain.originalGridData;
         } else {
-            this.manufacturerSiteListData = [];
+            this.domain.currentManufacturerSiteGridResults = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.manufacturerSiteListData.slice(),
+            "store":    this.domain.currentManufacturerSiteGridResults.slice(),
             "paginate": false
         });
         this.manufacturerSiteGridConfig = this.getListGridConfig(this);
