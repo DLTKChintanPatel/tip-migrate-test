@@ -1,4 +1,4 @@
-// LINT_TAG 24103AF06579415798CD37B913FAB7E4DC390AE3BB09165712E387653A235A7C
+// LINT_TAG D076DF6DC4601C62E0748B492D66CE15E2092C6E2EA26F636D6392AB6697A460
 package com.tiptech.tipqaservices.service;
 
 
@@ -19,11 +19,12 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpStatusCodeException;
 
-import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.List;
 
@@ -46,8 +47,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
 //    @Autowired
 //    private GHostTransDeliverDAO gHostTransDeliverDAO;
-
-    private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-mm-dd");
 
     @Override
     Boolean processAgentReceiverOut(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -121,21 +120,24 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return response;
     }
 
+    private String convertToString(Object object) {
+        return object == null ? "" : object.toString();
+    }
+
     private JsonNode prepareJSONForOperationOut(GHostTrans gHostTrans) {
         ObjectMapper objectMapper = new ObjectMapper();
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
-        gHostTransJSONObject.put("QA_ORDER_NUMBER", gHostTrans.getQaOrderNumber());
-        gHostTransJSONObject.put("HOST_ORDER_NUMBER", gHostTrans.getHostOrderNumber());
-        gHostTransJSONObject.put("QTY_ACCEPTED", gHostTrans.getQtyAccepted());
-        gHostTransJSONObject.put("QTY_REJECTED", gHostTrans.getQtyRejected());
-        gHostTransJSONObject.put("QTY_SCRAP", gHostTrans.getQtyScrap());
-        gHostTransJSONObject.put("QTY_MRB", gHostTrans.getQtyMrb());
-        gHostTransJSONObject.put("DATE_COMPLETED", dateFormat.format(gHostTrans.getDateCompleted()));
-        gHostTransJSONObject.put("HOST_ORGANIZATION", gHostTrans.getHostOrganization());
-        gHostTransJSONObject.put("PERSONNEL_ID", gHostTrans.getPersonnelId());
-        gHostTransJSONObject.put("WAREHOUSE", gHostTrans.getWarehouse());
-        gHostTransJSONObject.put("STEP_ORDER", gHostTrans.getStepOrder());
-        gHostTransJSONObject.put("STEP_ORDER_SUB", gHostTrans.getStepOrderSub());
+        gHostTransJSONObject.put("QA_ORDER_NUMBER", convertToString(gHostTrans.getQaOrderNumber()));
+        gHostTransJSONObject.put("HOST_ORDER_NUMBER", convertToString(gHostTrans.getQaOrderNumber()));
+        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted()));
+       // gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected()));
+        gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap()));
+        gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb()));
+        gHostTransJSONObject.put("DATE_COMPLETED", convertToString(dateFormatter.format(gHostTrans.getDateCompleted())));
+        gHostTransJSONObject.put("PERSONNEL_ID", convertToString(gHostTrans.getPersonnelId()));
+        gHostTransJSONObject.put("WAREHOUSE", convertToString(gHostTrans.getHostOrganization()));
+        gHostTransJSONObject.put("STEP_ORDER", convertToString(gHostTrans.getStepOrder()));
+        gHostTransJSONObject.put("STEP_ORDER_SUB", convertToString(gHostTrans.getStepOrderSub()));
         return gHostTransJSONObject;
     }
 
@@ -159,9 +161,16 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Operation Out Record \n" + gHostTransJSONObject.toString() , logDTO.getLogs());
 
-                ResponseEntity<String> restResponse = restService.post(url, gHostTransJSONObject.toString());
-                HttpStatus responseStatus = restResponse.getStatusCode();
-                gHostTrans.setTranstat(responseStatus == HttpStatus.OK ? "C" : "E");
+                addRequestHeadersForOutboundAgent(restService, url);
+                HttpStatus responseStatus = null;
+                try {
+                    ResponseEntity<String> restResponse = restService.post(url, gHostTransJSONObject.toString());
+                    responseStatus = restResponse.getStatusCode();
+                } catch (HttpStatusCodeException ex) {
+                    responseStatus = ex.getStatusCode();
+                    gHostTrans.setErrorMsg(responseStatus.getReasonPhrase() + " " + ex.getMessage());
+                }
+                gHostTrans.setTranstat(responseStatus == HttpStatus.CREATED ? "C" : "E");
                 gHostTransDAO.saveOrUpdate(gHostTrans);
             }
         } catch (Exception ex) {
@@ -170,5 +179,32 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             completeAgentLogForAgent("Operation Out", logDTO);
         }
         return response;
+    }
+
+    private void addRequestHeadersForOutboundAgent(InterfaceRestService restService,  String url) {
+        HttpHeaders httpHeaders = null;
+        String CSRF_TOKEN_KEY = "x-csrf-token";
+        String COOKIE_KEY = "Cookie";
+        restService.removeHeader(COOKIE_KEY);
+        restService.removeHeader(CSRF_TOKEN_KEY);
+        restService.addHeader(CSRF_TOKEN_KEY, "fetch");
+        try {
+            ResponseEntity<String> responseEntity = restService.get(url);
+            httpHeaders = responseEntity.getHeaders();
+        } catch (HttpStatusCodeException ex) {
+            System.out.println(ex);
+            httpHeaders = ex.getResponseHeaders();
+        }
+        if (httpHeaders != null) {
+            String csrfToken = httpHeaders.getFirst(CSRF_TOKEN_KEY);
+            restService.removeHeader(CSRF_TOKEN_KEY);
+            restService.addHeader(CSRF_TOKEN_KEY, csrfToken);
+            List<String> cookies = httpHeaders.get("set-cookie");
+            if(cookies != null) {
+                for (String cookie : cookies) {
+                    restService.addHeader(COOKIE_KEY, cookie);
+                }
+            }
+        }
     }
 }
