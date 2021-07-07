@@ -1,4 +1,4 @@
-// LINT_TAG 8334C428A482DBAC56F2A35F13F151ADC7042754A07FD94E410879FEECD4257A
+// LINT_TAG E85AC5FAB4E8A1E810508EDEC3C679F19C4318502C371C0624E540289A07F9ED
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -136,9 +136,13 @@ class AdvProductQualityController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.apqTypeListGridData = data.apqTypeList;
+                if (data.apqTypeList && data.apqTypeList.length > 0) {
+                    this.showApqTypeModal();
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].NO_VALID_APQ_TYPES, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
         });
-        this.showApqTypeModal();
     }
 
     getApqTypeListGrid () {
