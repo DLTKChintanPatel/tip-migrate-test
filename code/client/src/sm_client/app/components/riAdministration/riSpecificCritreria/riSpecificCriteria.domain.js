@@ -1,4 +1,4 @@
-// LINT_TAG 58522F5DED988F92469EFBD88D16A05F567A90E967BF76671F68EA0FB7A66E6A
+// LINT_TAG 72AE1BCB6BC0FD0EF806009B2295EE7DE570300310938508D1FFD3160960ABBF
 'use strict';
 import $log from 'hlog';
 
@@ -30,6 +30,7 @@ class RiSpecificCriteriaDomain {
 
         this.queryObject = {};
         this.siteCodeList = [];
+        this.gridSettings = {};
     }
 
     clear () {
@@ -40,6 +41,7 @@ class RiSpecificCriteriaDomain {
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.segmentRecord = {};
+        this.gridSettings = {};
     }
 
     getSelectedListRow() {
