@@ -1,4 +1,4 @@
-// LINT_TAG 93A1BE53219269A2E05D7C3849445719D8D36EF88AECCDF50E1E86234B996048
+// LINT_TAG 4598F55F84228B828ACB91CDE1E77D030B2DF2D91CA8F95918B1134EF9ADF5BE
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -199,7 +199,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     clearGridSelection() {
         this.rispecificcriteriadomain.currentCritRecordIndex = -1;
         this.rispecificcriteriadomain.selectedListRow = null;
-        let dataGrid = getGridInstance(this.riCommonCriteriaListGridContainer);
+        let dataGrid = getGridInstance(this.riSpecificCriteriaListGridContainer);
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
