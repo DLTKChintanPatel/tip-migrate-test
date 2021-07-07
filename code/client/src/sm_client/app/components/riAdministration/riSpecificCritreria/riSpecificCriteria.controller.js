@@ -1,4 +1,4 @@
-// LINT_TAG 3D9FE4ADA15BABA8994155B74234C21B9513A152268D60528F3EADA18E0474D3
+// LINT_TAG 7BA82394DD482D79FC02C3DCA3FE1502E166EA11F679AF80684D7532788ECA4E
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -57,7 +57,9 @@ class RiSpecificCriteriaController extends ComponentController {
         this.lookupObj = {
             "partNumber":    "PART_NUMBER",
             "operationCode": "OPERATION_CODE",
-            "processCode":   "PROCESS_CODE"
+            "processCode":   "PROCESS_CODE",
+            "supplier":      "SUPPLIER",
+            "manufacturer":  "MANUFACTURER"
         };
 
         this.getRiPwAdmin();
