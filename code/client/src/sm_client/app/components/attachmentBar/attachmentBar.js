@@ -1,4 +1,4 @@
-// LINT_TAG AAF0BD752F906B3136CB64C66486D38AA1F01C055739BBD747D86B4948791E3A
+// LINT_TAG 93B4C3380F7391900B0ABF2F7FB8654549661F50984EEDB40FE47203B04C8FEA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1760,7 +1760,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 ;
             },
             function ( newValue, oldValue, scope_ ) {
-                if ( newValue ) {
+                if ( newValue && !angular.equals(newValue, oldValue) ) {
                     scope.settings.doUploadSavedFiles = scope.doUploadSavedFiles;
                     scope.settings.doCancelSavedFiles = scope.doCancelSavedFiles;
                     attachCtrl.getFiles( scope.settings );

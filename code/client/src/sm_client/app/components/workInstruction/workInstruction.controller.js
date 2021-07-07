@@ -1,4 +1,4 @@
-// LINT_TAG 3C296C2F110607D42692FAAFCEDF4E9D8B494154274C3F8C701E96082A459E85
+// LINT_TAG FA8984D9AEF53622BB78B62FB65BFE503737328FA6A6314E1CE70F0C9BDC87C2
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -28,6 +28,7 @@ class WorkInstructionController extends ComponentController {
         this.planApprovalTypes = [];
         this.scope = $scope;
         this.travelerReportSelectedSteps = [];
+
         if (this.displayDetail == null) {
             this.displayDetail = false;
         }
