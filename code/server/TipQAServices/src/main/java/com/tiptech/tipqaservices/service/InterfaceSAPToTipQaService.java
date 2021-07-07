@@ -1,4 +1,4 @@
-// LINT_TAG 6AE51DDD4BE72B596711E2CEEF889B2A536075D9516720EBDCAF0C0B7B592A61
+// LINT_TAG 781F93A49026B27067056FDAB5863ED0BC2E934AF218DD646AAD131680963996
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1987,7 +1987,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private void processSubAgentWorkOrderRouting (InterfaceAgentLogDTO logDTO) throws Exception {
         try {
             SAPOptions sapOptions = logDTO.getAgentInfo().getInterfaceOptions().sapOptions;
-            String [] plantCodes = sapOptions.workCenterAllowablePlants.split(";");
+            String [] plantCodes = sapOptions.workOrderAllowablePlants.split(";");
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(logDTO.getAgentInfo().getBusinessUnit(), "WO_ROUTING");
             Date lastRan = hostDateObj.getDateModified();
@@ -2085,7 +2085,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = false;
         try {
             SAPOptions sapOptions = logDTO.getAgentInfo().getInterfaceOptions().sapOptions;
-            String [] plantCodes = sapOptions.workCenterAllowablePlants.split(";");
+            String [] plantCodes = sapOptions.workOrderAllowablePlants.split(";");
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(logDTO.getAgentInfo().getBusinessUnit(), "WORK_ORDER_BOM");
             Date lastRan = hostDateObj.getDateModified();
@@ -2141,7 +2141,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Boolean response = false;
         try {
             SAPOptions sapOptions = logDTO.getAgentInfo().getInterfaceOptions().sapOptions;
-            String [] plantCodes = sapOptions.workCenterAllowablePlants.split(";");
+            String [] plantCodes = sapOptions.workOrderAllowablePlants.split(";");
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order PICKLIST");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(logDTO.getAgentInfo().getBusinessUnit(), "WO_PICK_LIST");
             Date lastRan = hostDateObj.getDateModified();

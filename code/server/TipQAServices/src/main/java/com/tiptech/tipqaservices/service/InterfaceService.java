@@ -1,4 +1,4 @@
-// LINT_TAG 58130F72A413194FEBA45212F5D88B324BAB45FD872CB97247C0BC0EED9AA64E
+// LINT_TAG E2716BF4DD36DC98B8487BD809AC1F22A42E23D7AFF308D5B47765B21FC31996
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2324,8 +2324,7 @@ public class InterfaceService {
                     }
                     break;
                 case "Inventory":
-                    objects.addAll(req.getSavedOrUpdatedObj().getStgSnTransactionsData());
-                    objects.addAll(req.getSavedOrUpdatedObj().getStgLotTransactionsData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgInvTransactionData());
                     break;
                 case "Personnel":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelData());

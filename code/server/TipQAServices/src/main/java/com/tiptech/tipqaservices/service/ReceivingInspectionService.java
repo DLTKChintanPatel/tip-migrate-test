@@ -1,4 +1,4 @@
-// LINT_TAG 1A74C0CD7D797AB450CC9A6FADD66A3A214652552EE8C23ED129ADEDF15F5CB4
+// LINT_TAG 1CD85D6134F9B9EB36D0EAA3A5739C28ADECD7AE1DD07033D06BC016E3034B31
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4693,6 +4693,14 @@ public class ReceivingInspectionService {
             if(!isNullorEmpty(request.getRiPriorityRecord().getProject()) && !isNullorEmpty(dto.getProject())
                     && request.getRiPriorityRecord().getProject().equals(dto.getProject())) {
                 response.setMessage("DUPLICATE_PROJECT_PRIORITY_RECORD");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            if(!isNullorEmpty(request.getRiPriorityRecord().getPoNumber()) && request.getRiPriorityRecord().getLineNumber() != null
+                && !isNullorEmpty(dto.getPoNumber()) && dto.getLineNumber() != null
+                    && request.getRiPriorityRecord().getPoNumber().equals(dto.getPoNumber())
+                    && request.getRiPriorityRecord().getLineNumber().equals(dto.getLineNumber())) {
+                response.setMessage("DUPLICATE_PO_NUMBER_LINE_COMBINATION");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
