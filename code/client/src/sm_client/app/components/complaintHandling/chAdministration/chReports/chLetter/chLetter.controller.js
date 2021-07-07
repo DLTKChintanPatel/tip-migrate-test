@@ -1,4 +1,4 @@
-// LINT_TAG CDBDC0CC09138E0B707AEB9926524A8419F8738590A0FE903E1E4CD9DF9D9986
+// LINT_TAG 7CE4166D247E8F18C3E3DCE33EDA10A39EBFD1C44378719F818163A5AAEE36D9
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -25,14 +25,12 @@ class chLetterController extends chReportsController {
             } else {
                 if (data.chLetterTypeList && data.chLetterTypeList.length > 0) {
                     this.letterTypes = data.chLetterTypeList;
-                    this.letterTypes.unshift({ "chLetterType": " " });
                 } else {
                     this.letterTypes = [];
                 }
             }
+            this.setupReport();
         });
-
-        this.setupReport();
     }
 
     clickShowName() {
@@ -45,6 +43,7 @@ class chLetterController extends chReportsController {
 
     setupReport() {
         this.chLetterType = null;
+        this.letterType = this.letterTypes ? this.letterTypes[0] : null;
         this.chNumber = null;
         this.includeGraphic = true;
         this.showName = false;

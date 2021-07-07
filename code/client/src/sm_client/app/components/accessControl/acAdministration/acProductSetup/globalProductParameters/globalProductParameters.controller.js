@@ -1,4 +1,4 @@
-// LINT_TAG 5E204FC456731A69E1C4A4A9AD2394728982E9FAD880AADA120AF64B5D91392A
+// LINT_TAG 75126190CD47C89CF9C74D8FB80C1891B0B4F3DC8731EA7970E30F751E26BA7E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -157,9 +157,11 @@ class GlobalProductParametersController extends ComponentController {
                 } else {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.$state.go(super.getGoingToState());
+                            this.$state.go(goingToState, goingToStateParams);
                         });
                     } else {
                         // this.hasSavedAttachmentBars = false;

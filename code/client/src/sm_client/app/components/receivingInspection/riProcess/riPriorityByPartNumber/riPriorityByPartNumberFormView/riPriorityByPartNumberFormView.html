@@ -17,7 +17,7 @@
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" list="partNumberMRUList" class="form-control" ng-model="vm.record.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
+                        <input type="text" list="partNumberMRUList" class="form-control required-field" ng-model="vm.record.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
                             ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'f0e4a8b7439262a450be3a70a9087bdd5ab7cf2ce00a7ffffb8079d4c1e5203c:1')" />
                             <datalist id="partNumberMRUList" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">

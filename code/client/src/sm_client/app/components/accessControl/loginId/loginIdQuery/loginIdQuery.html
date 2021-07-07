@@ -92,7 +92,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.domain.loginIdQuery.failedLogins"
+                <input type="text" validate-number integerLen="10" floatLen="0" oninput="makeValidFloatingPointData(this, this.getAttribute('integerLen'), this.getAttribute('floatLen'))" max="9999999999" min="0" class="form-control" ng-model="vm.domain.loginIdQuery.failedLogins"
                 ng-focus="vm.helpModalListener(vm.vari[0].FAILED_LOGIN_COUNT, 'User_Access_Control_GB', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:15')" >
             </div>
             <div style="border: 1px solid #e2e0e1; padding: 10px;">

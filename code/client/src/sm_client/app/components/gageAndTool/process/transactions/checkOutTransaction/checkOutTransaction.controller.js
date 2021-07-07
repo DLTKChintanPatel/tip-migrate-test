@@ -1,4 +1,4 @@
-// LINT_TAG E11BC3D53BB0E78A4A2FEA8F53180705FAC6B761B068E928FFF1DCF846BED313
+// LINT_TAG 6AC19722A4848ED72F42FD23F56F82BC721C07BC66F423F8C950C16815398B59
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -887,7 +887,7 @@ class CheckOutTransactionController extends ComponentController {
             "programCode":         this.vari[0].PROJECT_TO_PROGRAM_RELATION, // since only validation for program code is relation with project
             "supplier":            this.vari[0].SUPPLIER,
             "supplierAndSiteCode": this.vari[0].SUPPLIER_SITE_COMBINATION,
-            "supplierAndPoNum":    this.vari[0].SUPPLIER_PO_NUM_COMBINATION,
+            "supplierAndPoNum":    this.vari[0].SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION,
             "supplierToolManf":    this.vari[0].SUPPLIER_LIMITED_TO_TOOL_MANF,
             "customer":            this.vari[0].CUSTOMER,
             "owningContract":      this.vari[0].OWNING_CONTRACT,
