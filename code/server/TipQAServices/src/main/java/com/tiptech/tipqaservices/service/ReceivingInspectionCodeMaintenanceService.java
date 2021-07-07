@@ -1,4 +1,4 @@
-// LINT_TAG 8AFBEF0EEC20104B8B8A3A967F6A9B45FC58E61640240347DE28D35D777CF707
+// LINT_TAG 580CF043A9E67B2247BC96762A54C3912F40B500FD7935B48C21512B5C2C13B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -785,14 +785,14 @@ public class ReceivingInspectionCodeMaintenanceService {
         if ( isCreate ) {
         
             // Validate Supplier
-            ValidationType validationType = ValidationType.fromString( "T" );
+            ValidationType validationType = ValidationType.fromString( "N" );
             resultPair = validationService.validateSupplier( rec.getSupplier(), businessUnit, validationType);
             addThisFailure( fails, resultPair, validationType, "supplier", warningsAccepted );
             
             // Validate Manufacturer
-            validationType = ValidationType.fromString( "T" );
+            validationType = ValidationType.fromString( "N" );
             resultPair = validationService.validateManufacturer( rec.getManufacturer(), buList, validationType);
-            addThisFailure( fails, resultPair, validationType, "supplier", warningsAccepted );
+            addThisFailure( fails, resultPair, validationType, "manufacturer", warningsAccepted );
         
         }
         
@@ -2510,20 +2510,20 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     private void validateCommCritInput(CreateOrUpdateRICommonDTO request) throws Exception {
 
-        if(StringHelper.isNullorEmpty(request.getCriteriaCode())) {
+        if(isNullorEmpty(request.getCriteriaCode())) {
             throw new Exception("Criteria code input must be provided.");
         }
         if(request.getCriteriaCode().contains("%")) {
             throw new Exception("Criteria code input must not have invalid characters - %, ', ~.");
         }
-        if(StringHelper.isNullorEmpty(request.getBusinessUnit())) {
+        if(isNullorEmpty(request.getBusinessUnit())) {
             throw new Exception("Business Unit input must be provided.");
         }
-        if(StringHelper.isNullorEmpty(request.getrStatus())) {
+        if(isNullorEmpty(request.getrStatus())) {
             throw new Exception("Record Status must be provided. A - Create or update active record, I - delete request");
         }
         if(!"I".equals(request.getrStatus())) {
-            if(StringHelper.isNullorEmpty(request.getSamplingMethod())) {
+            if(isNullorEmpty(request.getSamplingMethod())) {
                 throw new Exception("Sampling Method must be provided");
             }
             if(request.getSamplingQtyOrPercent() == null && (!request.getrStatus().equals("I"))) {
@@ -2532,7 +2532,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if(request.getAqlLevel() == null && (!request.getSamplingMethod().equals("%"))) {
                 throw new Exception("AQL level must be specified for the given sampling method.");
             }
-            if(StringHelper.isNullorEmpty(request.getInspectionLevel()) && (!request.getSamplingMethod().equals("%"))) {
+            if(isNullorEmpty(request.getInspectionLevel()) && (!request.getSamplingMethod().equals("%"))) {
                 throw new Exception("Inspection level must be specified for the given sampling method.");
             }
             int minDecimalPrecision = request.getMinimumDecimalPrecision();
@@ -2616,7 +2616,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 //            commonCriteria.setCritCodeOrder(0L);
 //        }
         commonCriteria.setInstMtsn(0L);
-        if(!StringHelper.isNullorEmpty(request.getCriteriaInstruction())) {
+        if(!isNullorEmpty(request.getCriteriaInstruction())) {
             long mtsn = memosDAO.updateMemo("RI", request.getCriteriaInstruction(),
                     request.getBusinessUnit(),
                     commonCriteria.getInstMtsn() == null ? 0 : commonCriteria.getInstMtsn());
@@ -2701,20 +2701,20 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     private void validateSpecificCritInput(CreateOrUpdateRISpecificDTO request) throws Exception {
 
-        if(StringHelper.isNullorEmpty(request.getCriteriaCode())) {
+        if(isNullorEmpty(request.getCriteriaCode())) {
             throw new Exception("Criteria code input must be provided.");
         }
         if(request.getCriteriaCode().contains("%")) {
             throw new Exception("Criteria code input must not have invalid characters - %, ', ~.");
         }
-        if(StringHelper.isNullorEmpty(request.getBusinessUnit())) {
+        if(isNullorEmpty(request.getBusinessUnit())) {
             throw new Exception("Business Unit input must be provided.");
         }
-        if(StringHelper.isNullorEmpty(request.getrStatus())) {
+        if(isNullorEmpty(request.getrStatus())) {
             throw new Exception("Record Status must be provided. A - Create or update active record, I - delete request");
         }
         if(!"I".equals(request.getrStatus())) {
-            if(StringHelper.isNullorEmpty(request.getSamplingMethod())) {
+            if(isNullorEmpty(request.getSamplingMethod())) {
                 throw new Exception("Sampling Method must be provided");
             }
             if(request.getSamplingQtyOrPercent() == null && (!request.getrStatus().equals("I"))) {
@@ -2723,7 +2723,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if(request.getAqlLevel() == null && (!request.getSamplingMethod().equals("%"))) {
                 throw new Exception("AQL level must be specified for the given sampling method.");
             }
-            if(StringHelper.isNullorEmpty(request.getInspectionLevel()) && (!request.getSamplingMethod().equals("%"))) {
+            if(isNullorEmpty(request.getInspectionLevel()) && (!request.getSamplingMethod().equals("%"))) {
                 throw new Exception("Inspection level must be specified for the given sampling method.");
             }
             int minDecimalPrecision = request.getMinimumDecimalPrecision();
@@ -2797,7 +2797,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 //            specificCriteria.setCritCodeOrder(0L);
 //        }
         specificCriteria.setInstMtsn(0L);
-        if(!StringHelper.isNullorEmpty(request.getCriteriaInstruction())) {
+        if(!isNullorEmpty(request.getCriteriaInstruction())) {
             long mtsn = memosDAO.updateMemo("RI", request.getCriteriaInstruction(),
                     request.getBusinessUnit(),
                     specificCriteria.getInstMtsn() == null ? 0 : specificCriteria.getInstMtsn());
