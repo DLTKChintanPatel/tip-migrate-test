@@ -1,4 +1,4 @@
-// LINT_TAG 3D86228A87121E79455C138DC74EE688000EFA3F7AD227BE84E3E212A740BB97
+// LINT_TAG 7783F02F0A496DC9C1F912BF43E0E7B1E3E301B3CC438CB0B3CBDA59ABA03716
 package com.tiptech.convertriresult.main;
 
 import com.tiptech.convertriresult.util.RiResultIdent;
@@ -394,8 +394,6 @@ public class ConvertRiResult {
             // As the first RI Result Audit does have result attachments, we know that these were created from DM
             // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
 
-//                Log.appendLog("Converting Receiver Number: " + riRecord.getReceiverNum() + " RISN: " + riResult.getRisn() + " Crit Code: " + riResult.getCritCode() + " Business Unit: " + riResult.getBusinessUnit());
-
             // Get the G_CRIT_ATTACH records for the first RI Result Audit, which we are going to convert.
             List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
 
@@ -458,8 +456,7 @@ public class ConvertRiResult {
                 result.setRiResultPk(last.getRiResultPk());
                 result.setResultAttachmentGrp(newAttachmentGrp);
                 result.setRevision(result.getRevision() + 1);
-                // result.setRevisionDate(now);
-                session.saveOrUpdate(result);
+                session.update(result);
                 RiResultAudit newAudit = new RiResultAudit();
                 BeanUtils.copyProperties(result, newAudit);
                 session.save(newAudit);
@@ -474,8 +471,6 @@ public class ConvertRiResult {
         if (first.getResultAttachmentGrp() != 0) {
             // As the first RI Src Result Audit does have result attachments, we know that these were created from DM
             // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
-
-//                Log.appendLog("Converting Source Number: " + riRecord.getReceiverNum() + " Source SN: " + riSrcResult.getSrcsn() + " Crit Code: " + riSrcResult.getCritCode() + " Business Unit: " + riSrcResult.getBusinessUnit());
 
             // Get the G_CRIT_ATTACH records for the first RI Src Result Audit, which we are going to convert.
             List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
@@ -539,8 +534,7 @@ public class ConvertRiResult {
                 result.setRiSrcResultPk(riSrcResultPk);
                 result.setResultAttachmentGrp(newAttachmentGrp);
                 result.setRevision(result.getRevision() + 1);
-                // result.setRevisionDate(now);
-                session.saveOrUpdate(result);
+                session.update(result);
                 RiSrcResultAudit newAudit = new RiSrcResultAudit();
                 BeanUtils.copyProperties(result, newAudit);
                 session.save(newAudit);
