@@ -1,4 +1,4 @@
-// LINT_TAG E85AC5FAB4E8A1E810508EDEC3C679F19C4318502C371C0624E540289A07F9ED
+// LINT_TAG 8334C428A482DBAC56F2A35F13F151ADC7042754A07FD94E410879FEECD4257A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -96,7 +96,13 @@ class AdvProductQualityController extends ComponentController {
     }
 
     canProcessApqRecordOnClosureTab() {
-        return (this.getApqRecordToRead().apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T");
+        return (this.getApqRecordToRead().apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(this.getApqRecordToRead(), this.domain.getApqType()));
+    }
+
+    isClsAssignedToUser(apqRecord, apqType) {
+        return (apqType && apqType.restrictCls && apqType.restrictCls == "T" &&
+         apqRecord && apqRecord.apqWhoResp &&
+         !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, apqRecord.apqWhoResp, this.enums.MODULE_NAME.APQ));
     }
 
     saveOrCancelEnabled() {
@@ -1644,7 +1650,8 @@ class AdvProductQualityController extends ComponentController {
     canReassign() {
         return (
             this.domain.apqPwadmin && this.domain.apqPwadmin.alwReassign == 'T' &&
-            this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0
+            this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0 &&
+            !this.isEditingRecord()
         );
     }
 
@@ -1684,6 +1691,7 @@ class AdvProductQualityController extends ComponentController {
                     this.domain.setSelectedListRow(data.apqData.apqRecord);
                     this.domain.currentGridResults[this.domain.currentApqRecordIndex] = data.apqData.apqRecord;
                     this.domain.setHeaderInfo(data.apqData.apqRecord);
+                    this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
                 }
                 this.cancelReassignModal();
             });
