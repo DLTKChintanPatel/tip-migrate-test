@@ -1,4 +1,4 @@
-// LINT_TAG E722A081FF1287B63E24976E526D823C24CA578DF881DA1550879FDFC46AA70C
+// LINT_TAG 30762F1EEF581F63E74A1BF6581B732B419EA9D9C4617F900F685A1134D4323
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4433,18 +4433,18 @@ public class NotificationTemplateService {
     public String populateFieldsForApq(String text, ApqRecord apqRecord, boolean forSubject, String comments,
                                        TEmailOptions emailOptions, String formattedWhoResp, ApqTaskPlan taskPlanRecord) {
 
-//        if (text.contains(generateKeyForFields("Record Link"))) {
-//            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-//                String recordLink = " <baseUrl>?state=app.correctiveaction" +
-//                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
-//                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
-//                recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
-//                recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
-//                text = text.replace(generateKeyForFields("Record Link"), recordLink);
-//            } else {
-//                text = text.replace(generateKeyForFields("Record Link"), "");
-//            }
-//        }
+        if (text.contains(generateKeyForFields("Record Link"))) {
+            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
+                String recordLink = " <baseUrl>?state=app.correctiveaction" +
+                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
+                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
+                recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
+                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+            } else {
+                text = text.replace(generateKeyForFields("Record Link"), "");
+            }
+        }
         text = text.replace(generateKeyForFields("APQ Number"), apqRecord.getApqnumber());
         text = text.replace(generateKeyForFields("APQ Type"), apqRecord.getApqType());
         text = text.replace(generateKeyForFields("APQ Status"), apqRecord.getApqStatus());
