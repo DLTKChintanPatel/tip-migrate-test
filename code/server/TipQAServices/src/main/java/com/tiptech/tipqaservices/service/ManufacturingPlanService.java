@@ -1,4 +1,4 @@
-// LINT_TAG 75ABAE50181273AD3154F203BEAA84D4771623CB3776CAB0CC8A271073079C58
+// LINT_TAG 935736AE26B1A2064CA5C615BF04C2E186BAF95730971E1A3FC85E79BD9B17F0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3434,6 +3434,7 @@ public class ManufacturingPlanService {
         EnableCustomDataCaptureRequestDTO dataCapture = new EnableCustomDataCaptureRequestDTO(inst.getSnSpecInstructionsPk(), inst.getSpecInstRev(), "SNS", "specificInstructions", true, inst.getWhoModified(), inst.getBusinessUnit());
         List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
         CustomElementGetResponseDTO allElements = customDataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(origInst.getSnSpecInstructionsPk(), origInst.getSpecInstRev(), origInst.getBusinessUnit(), "SNS", "specificInstructions"));
+        boolean hasTimeLapseEventDataSegment = false;
         for(CustomElementDTO element : allElements.getElements()){
             ElementSpecificDataDTO spec = new ElementSpecificDataDTO();
             spec.setElementId(element.getElementId());
@@ -3442,11 +3443,23 @@ public class ManufacturingPlanService {
                 List<GUiAssetSpecData> assetSpecData = customElementDao.getGUiAssetSpecDataByCustomRecPkAndElementId(allElements.getCustomRecordDetail().getGUiCustomRecordsPk(), element.getElementId(),
                         "specificInstructions");
                 spec.setRecordAssetGroupsGrid(assetSpecData);
+            } else if ("timeLapseEvent".equals(element.getElementType())) {
+                hasTimeLapseEventDataSegment = true;
             }
             elementSpecData.add(spec);
         }
         dataCapture.setElementSpecData(elementSpecData);
         customDataCaptureService.updateRecordsToElementsRelation(dataCapture);
+
+        if (hasTimeLapseEventDataSegment) {
+            Map<Long, Long> previousModulePkToUpdatedModulePk = new HashMap<>();
+            previousModulePkToUpdatedModulePk.put(origInst.getSnSpecInstructionsPk(), inst.getSnSpecInstructionsPk());
+
+            List<Long> previousModulePks = new ArrayList<>();
+            previousModulePks.add(origInst.getSnSpecInstructionsPk());
+
+            customDataCaptureService.copyOperationTimeLapseDataFromPreviousRecToUpdatedRec(previousModulePkToUpdatedModulePk, previousModulePks);
+        }
     }
     
     public ManufacturingPlanAuditTrailResponseDTO getManufacturingPlanAuditList(ManufacturingPlanAuditTrailRequestDTO request) {

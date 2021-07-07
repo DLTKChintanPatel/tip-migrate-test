@@ -1,4 +1,4 @@
-// LINT_TAG E0126DD4C748D87F72E5C0CCAB062DC5D8D95BEB0BE33712A46FCFE538E80ACC
+// LINT_TAG 5F2237D8DD177AF9E2CAC64EC0D29621916AE4A6E10495D03C6022435281BFDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2809,7 +2809,7 @@ public class WorkOrderService {
                                                                 String routeCode,
                                                                 Long routeNumber,
                                                                 long stepOrder,
-                                                                long stepOrderSub) throws SQLException {
+                                                                long stepOrderSub, Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws SQLException {
         Date currentDBDate = dateUtils.getCurrentDBDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(workOrder.getBusinessUnit());
         List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
@@ -2897,6 +2897,8 @@ public class WorkOrderService {
                     "SNS",
                     "specificInstructions"));
 
+            boolean hasTimeLapseEventDataSegment = false;
+
             for (CustomElementDTO element : allElements.getElements()) {
                 ElementSpecificDataDTO spec = new ElementSpecificDataDTO();
                 spec.setElementId(element.getElementId());
@@ -2907,12 +2909,17 @@ public class WorkOrderService {
                             element.getElementId(),
                             "specificInstructions");
                     spec.setRecordAssetGroupsGrid(assetSpecData);
+                } else if ("timeLapseEvent".equals(element.getElementType())) {
+                    hasTimeLapseEventDataSegment = true;
                 }
                 dataSegments.add(spec);
             }
 
             instruction.setOperationCode(step.getOperationCode());
             instruction.setSpecInstSn(zNextIdStepSN.getNextId());
+            if (hasTimeLapseEventDataSegment) {
+                prevSpecInstPkToUpdatedSpecInstSn.put(instruction.getSnSpecInstructionsPk(), instruction.getSpecInstSn());
+            }
             instruction.setSnSpecInstructionsPk(0);
             instruction.setSpecInstRev(1);
             instruction.setPlanNumber(planNumber);
@@ -2954,7 +2961,7 @@ public class WorkOrderService {
         if(operation != null){
             GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(woOpStepResult, step);
-            cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null,stepOrder,subStepOrder);
+            cloneSpecInstToWorkOrderOrRouteForOperationStep(step, workOrder, operation, instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, stepOrder, subStepOrder, previousSpecInstPkToUpdateSpecInstSn);
 
             if((operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
