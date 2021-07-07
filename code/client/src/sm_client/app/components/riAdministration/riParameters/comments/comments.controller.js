@@ -1,4 +1,4 @@
-// LINT_TAG 4F0E43DEE4233C6B8F02F4BD65BAA75338A5E2849F278C8883DDD0880573965A
+// LINT_TAG F3BA35FD1781CC680558F829D67E5B3AB890F0291B1570EB84A6E34B47EAB6F2
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -133,9 +133,11 @@ class CommentsController extends RiParametersController {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
                         this.suppressSave = true;
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.$state.go(super.getGoingToState());
+                            this.$state.go(goingToState, goingToStateParams);
                         });
                     } else {
                         this.suppressSave = false;

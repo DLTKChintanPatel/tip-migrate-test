@@ -1,4 +1,4 @@
-// LINT_TAG 1D7585A4CA9A9C68C6FA9CF1DC49CDA039B039C557428804A312810C4697F1DD
+// LINT_TAG 59282CBCECA497F383964FBA70F32DB37C326DEC1A9BEDCE725EC2B108DEC4DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9,6 +9,7 @@ import { runClockOff } from '../../../common/sfeClock/sfeClock.controller';
 import SfeTestInspectController from '../sfetestinspect.controller';
 import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -41,6 +42,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.disableStartingSN = false;
         this.disOkButton = false;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.hasCanceledAttachmentBars = false;
 
         this.activate();
         // this.loadCustomElements();
@@ -178,6 +180,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
+        this.allAttachmentBarSettings = [
+            this.instructionAttachSettings,
+            this.resultAttachSettings,
+            this.standardRemarkAttachSettings
+        ];
     }
     initMiscProperties() {
         this.dataObject = {};
@@ -1038,17 +1045,19 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     pre2DoTestInspectComplete() {
-        if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
-            if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
-                this.warningMessage = this.validRtn.data.message;
-                this.warningMessOkEvent = this.doCreateNC;
-                angular.element('#warningMess').modal('show');
+        saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
+                if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
+                    this.warningMessage = this.validRtn.data.message;
+                    this.warningMessOkEvent = this.doCreateNC;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.doCreateNC();
+                }
             } else {
-                this.doCreateNC();
+                this.doTestInspectComplete();
             }
-        } else {
-            this.doTestInspectComplete();
-        }
+        });
     }
     clickGetSupplierFromReceiver() {
         this.setSupplierFromReceiver();
@@ -1198,9 +1207,27 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.setStandardButton(tempCode);
     }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
+        if (eventType == "stateChange") {
+            super.cleanup();
+            $log.info( "goingtostate=", super.getGoingToState() );
+            if (!this.hasCanceledAttachmentBars) {
+                event.preventDefault();
+                let goingToState = super.getGoingToState();
+                let goingToStateParams = super.getGoingToStateParams();
+                cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+                    this.hasCanceledAttachmentBars = true;
+                    this.$state.go(goingToState, goingToStateParams);
+                });
+            } else {
+                this.timeout(() => {
+                    this.hasCanceledAttachmentBars = false;
+                }, 0);
+            }
+            doLogout = false;
+        }
         if (eventType === "messageHandler") {
             super.cleanup();
         }
@@ -1219,6 +1246,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
         return doLogout;
     }
+
     saveTestInspect(params) {
         this.service.saveTestInspect(params).then(response => {
             this.domain.disableReverseFunction = true;

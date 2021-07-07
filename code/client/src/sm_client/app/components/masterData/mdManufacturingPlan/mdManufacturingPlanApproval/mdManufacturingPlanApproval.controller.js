@@ -1,4 +1,4 @@
-// LINT_TAG 1CD71677CC64D1C4EDE546C52E6D02085ADC5670F271A74CF0A8AF3B5CF5FEAA
+// LINT_TAG 4776B3F03BE46A2FA023BD9AA68899B4F5DA94B3504AF45D2058FE80E5614F11
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -11,6 +11,7 @@ import {
     gridDoubleClick
 } from './../../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class MdManufacturingPlanApprovalController extends MdManufacturingPlanController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanApprovalService, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -579,31 +580,35 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
     }
 
     saveComments() {
-        let params = {
-            "approvalDescription": this.memoTextModal,
-            "planItem":            this.planItem,
-            "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject : null,
-            "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject : null,
-            "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject : null,
-            "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject : null,
-            "businessUnit":        this.userData.businessUnit
-        };
+        saveAttachmentBars([ this.updatecommentsAttachSettings ]).then(() => {
+            let params = {
+                "approvalDescription": this.memoTextModal,
+                "planItem":            this.planItem,
+                "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject : null,
+                "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject : null,
+                "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject : null,
+                "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject : null,
+                "businessUnit":        this.userData.businessUnit
+            };
 
-        this.mdManufacturingPlanApprovalService.updateApprovalComment(params)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    angular.element('#approvalCommentsModel').modal('hide');
-                    this.$timeout(() => {
-                        this.memoText = this.memoTextModal;
-                    }, 0);
-                }
-            });
+            this.mdManufacturingPlanApprovalService.updateApprovalComment(params)
+                .then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        angular.element('#approvalCommentsModel').modal('hide');
+                        this.$timeout(() => {
+                            this.memoText = this.memoTextModal;
+                        }, 0);
+                    }
+                });
+        });
     }
 
     clearComments() {
-        this.memoTextModal = this.memoText;
+        cancelAttachmentBars([ this.updatecommentsAttachSettings ]).then(() => {
+            this.memoTextModal = this.memoText;
+        });
     }
 
     saveCommentAttachments(attachmentGrp) {
