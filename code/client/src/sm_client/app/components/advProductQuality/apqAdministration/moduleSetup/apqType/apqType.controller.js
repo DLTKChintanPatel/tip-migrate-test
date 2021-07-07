@@ -1,4 +1,4 @@
-// LINT_TAG E595B4BD4C8D3FF5061338F5AB003A971276AFB312525F63574F1B8BED17E943
+// LINT_TAG 2B8FAEA1B72EEAD6C36131CDBD32CAE7E2C3C6D6C30798D77BC25DF5F88736E8
 'use strict';
 
 import $log from 'hlog';
@@ -31,7 +31,8 @@ class ApqTypeController extends ComponentController {
     }
 
     setScreenReadOnly() {
-        if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E') {
+        if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E' &&
+            this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
             this.domain.isScreenReadOnly = this.domain.showHistory;
             this.domain.savedIsScreenReadOnly = false;
         } else {
@@ -43,6 +44,7 @@ class ApqTypeController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedRecordOriginalData = record;
         this.domain.currentSelectedRecord = angular.copy(record);
+        this.setScreenReadOnly();
         this.scope.$broadcast('APQ_TYPE_RECORD_CHANGED');
     }
 
