@@ -1,4 +1,4 @@
-// LINT_TAG 736A421AE834D68129875B00609BB7F1B2600F183C8E97C0A2EDEF5DB83D1BAE
+// LINT_TAG A625F13A16FCB73E73CCBD0A577281AE1C824EFE13781695D7D18EFD20827A2E
 'use strict';
 import $log from 'hlog';
 import ManufacturerSiteController from '../manufacturerSite.controller';
@@ -41,11 +41,11 @@ class ManufacturerSiteListController extends ManufacturerSiteController {
         if (!this.domain.originalGridData) {
             this.domain.originalGridData = [];
         }
-        this.domain.currentManufacturerSiteGridResults = this.domain.originalGridData;
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
+        this.domain.currentManufacturerSiteGridResults = this.mapSource.store()._array;
         this.manufacturerSiteGridConfig = this.getListGridConfig(this);
     }
 
