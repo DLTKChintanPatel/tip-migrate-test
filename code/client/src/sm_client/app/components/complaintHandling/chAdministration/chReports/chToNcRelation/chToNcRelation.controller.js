@@ -1,8 +1,9 @@
-// LINT_TAG 214153A5BA0054194057494702507E9350FF1CCA709C09E1F79300C6EE422B66
+// LINT_TAG A80275618756992BDB5E0617F283C35F3A3E2C1E6E5912FB5F879D46D8CFD432
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class chToNcRelationController extends chReportsController {
     constructor(chToNcRelationService, dataService, $state, chreportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -53,17 +54,7 @@ class chToNcRelationController extends chReportsController {
         params.businessUnit = this.userData.businessUnit;
         params.location = this.location;
         params.showSql = this.showSql;
-        this.dataService.getChToNcRelationReport(params).then( result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-        });
+        downloadFileFromServer('PUT', 'ch/getNcRelationReport', params);
     }
 
     updateMRUs () {

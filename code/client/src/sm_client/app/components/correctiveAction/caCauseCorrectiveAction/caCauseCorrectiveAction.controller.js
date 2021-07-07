@@ -1,4 +1,4 @@
-// LINT_TAG 1A1DDACD766E7AE28DE4387010CDA47FA2D1DC5DBF1A3628C36A75970A217629
+// LINT_TAG 6ADFFC98FF2E7E45280591AAAC22EF4AF5A96F49B39C42DEDD44626C05033C57
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -8,6 +8,7 @@ import GridController from '../../grid/grid.controller';
 import CorrectiveActionController from '../correctiveAction.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -411,6 +412,21 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.assignUILayoutDataSources( permanentView );
         this.assignUILayoutDataSources( adminDrawerView );
         this.assignUILayoutDataSources( popupView );
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.subTierSupplierView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.causeDescriptionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.correctiveActionDescView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.preventiveActionDescView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.rootCauseView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.humanFactorView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.firstPassYieldView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.permanentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     dataModified () {
@@ -1248,6 +1264,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.loadMemoTextForLetter();
         this.activateTaskPlanning();
         this.assingViewDataSources( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     updateMemosTextForLetter () {
@@ -1364,12 +1381,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         let today = new Date();
         this.caLineItem.rcaDefined === 'T' ? this.caLineItem.dateRcaDefined = this.dateToFrmtDate( today ) : this.caLineItem.dateRcaDefined = null;
         this.caLineItem.rcaDefined === 'T' ? this.caLineItem.rcaPerformedBy = this.userData.loginId : this.caLineItem.rcaPerformedBy = null;
+        this.dataModified();
     }
 
     setResetPcaDefined () {
         let today = new Date();
         this.caLineItem.pcaDefined === 'T' ? this.caLineItem.datePcaDefined = this.dateToFrmtDate( today ) : this.caLineItem.datePcaDefined = null;
         this.caLineItem.pcaDefined === 'T' ? this.caLineItem.pcaPerformedBy = this.userData.loginId : this.caLineItem.pcaPerformedBy = null;
+        this.dataModified();
     }
 
     updateCauseDescription () {
@@ -1468,6 +1487,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly ( disabled ) {
+        disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
         this.isStatusViewOnly = disabled;
         if (this.caRecord && this.caRecord.caStatus != "WCA" || this.domain.getCaPwadmin().allowProcWca !== "T") {
             disabled = true;
@@ -1843,7 +1863,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
+                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
                     let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev  == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls  == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCA" || canEditWithoutReverse);
@@ -1979,7 +1999,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         let params = {
             "currentLetter":  this.caLineItem.caLetter,
             "fromState":      this.$state.current.name,
-            "screenReadOnly": !this.domain.userHasEditAccess
+            "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit
         };
 
         if (this.isEditingRecord()) {
@@ -2027,6 +2047,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      'A'
         };
+        if (this.domain.caData && this.domain.caData.caTypes && this.domain.caData.caTypes.useCaToStdText === 'T') {
+            params1.module = 'CA';
+            params1.type = this.domain.caData.caTypes.type;
+        }
         this.caCauseCorrectiveActionService.getStandardTextList(params1).then(data1 => {
             if ( data1.message ) {
                 this.$state.go( 'error', { "data": data1.message } );
@@ -2156,12 +2180,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caLineItem = this.caData.calineCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caLineItem = this.caData.calineCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+                }
+            });
         }
     }
 

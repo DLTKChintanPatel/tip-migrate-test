@@ -1,4 +1,4 @@
-// LINT_TAG A362B4BE631EC911CE020EB680DFE05144A288334A4B5A75D3DEAD9FA409EF53
+// LINT_TAG 645A0D71A6442144FEDDFA1259CF81182A1F414E9556AB7790D07070E3FE52C
 'use strict';
 import $log from 'hlog';
 import TmPersonalToSkillRelationController from './tmPersonnelToSkillRelation.controller';
@@ -6,8 +6,8 @@ import TmPersonalToSkillRelationController from './tmPersonnelToSkillRelation.co
 //This controller is used by the tmSkillLevel directive.  It just passes the name to TmPersonalToSkillRelationController
 //Place any required functionality for tmSkillLevel state in TmClassSchedulingController, not here.
 class TmPersonalToSkillRelationStateController extends TmPersonalToSkillRelationController {
-    constructor(dataService, tmpersonneltoskillrelationdomain, tmpersonneltoskillrelationservice, $state, $stateParams, $q, $scope, $timeout) {
-        super('tmpersonneltoskillrelation', dataService, tmpersonneltoskillrelationdomain, tmpersonneltoskillrelationservice, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, tmpersonneltoskillrelationdomain, tmpersonneltoskillrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('tmpersonneltoskillrelation', dataService, tmpersonneltoskillrelationdomain, tmpersonneltoskillrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }

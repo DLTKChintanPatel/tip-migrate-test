@@ -1,10 +1,10 @@
-// LINT_TAG 74CF0896F31C9AEBCE30BCD7AD15004BBA3C765591CB8AE9621630407BB51527
+// LINT_TAG F9B2A055E96A8FB3BA25669921C9FEB40EB4BF04D4FA7FB96E7C83F74EF5D63D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class ProjectController extends ComponentController {
-    constructor(name, projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout) {
+    constructor(name, projectService, dataService, $state, projectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = projectDomain;
         this.Scope = $scope.vm;
@@ -12,6 +12,8 @@ class ProjectController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.projectService = projectService;
+        this.timeout = $timeout;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -113,7 +115,13 @@ class ProjectController extends ComponentController {
     }
 
     reactivateSelectedRecord() {
-        this.deleteSelectedRecord(true);
+        let warningMessage = this.getVariMessage('REACTIVATE_CONFIRMATION_MESSAGE');
+        warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROJECT_CODE'));
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSelectedRecord(true);
+            }
+        });
     }
 
     deleteSelectedRecord(reactivate) {
@@ -140,18 +148,22 @@ class ProjectController extends ComponentController {
     }
 
     removeFromGrid() {
-        this.domain.currentProjectGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(record => !angular.equals(record, this.domain.currentSelectedRecord));
-        if (this.domain.currentProjectGridResults.length == 0) {
-            this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = null;
-        } else if (this.domain.currentRecordIndex == this.domain.currentProjectGridResults.length) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentProjectGridResults[this.domain.currentRecordIndex]);
-        } else {
-            this.setRecord(this.domain.currentProjectGridResults[this.domain.currentRecordIndex]);
+        let index = this.domain.originalGridData.findIndex(row => row.project == this.domain.currentSelectedRecord.project && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
         }
-        this.segmentScope.$broadcast('DELETE_PROJECT_RECORD');
+        if (this.domain.currentProjectGridResults.length > 0) {
+            this.domain.currentProjectGridResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.currentProjectGridResults[this.domain.currentRecordIndex];
+            this.segmentScope.$broadcast('DELETE_PROJECT_RECORD');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.$state.go('app.codemaintenance.project.projectquery');
+        }
     }
 
     createNewProject() {

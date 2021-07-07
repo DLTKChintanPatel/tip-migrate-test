@@ -1,9 +1,9 @@
-// LINT_TAG DFFEF21552399F205077F9C528275E074E801E2B8AC06F92AA8FFC7CBFB3D90
+// LINT_TAG D683C46FF5A209AD822FCEE0E7831188F12ACA874D3E466E6D456F753B2AB534
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class ApqListController extends AdvProductQualityController {
     constructor ( apqListService, advProductQualityService, dataService, advProductQualityDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -119,11 +119,9 @@ class ApqListController extends AdvProductQualityController {
         };
 
         gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 8
+            "pageSize": 6
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -168,6 +166,8 @@ class ApqListController extends AdvProductQualityController {
                         }
                     }
                 }
+            } else {
+                self.setCurrentRecord({});
             }
         };
 
@@ -279,8 +279,8 @@ class ApqListController extends AdvProductQualityController {
     changeSelectedRow (preserve) {
         let dataGrid = getGridInstance( this.apqListGridContainer );
         if (dataGrid) {
-            if (dataGrid.pageSize() != 8) {
-                dataGrid.pageSize(8);
+            if (dataGrid.pageSize() != 6) {
+                dataGrid.pageSize(6);
             }
             if (this.domain.allSelectedApqListRows && this.domain.allSelectedApqListRows.length > 1) {
                 dataGrid.selectRows( this.domain.allSelectedApqListRows, preserve );

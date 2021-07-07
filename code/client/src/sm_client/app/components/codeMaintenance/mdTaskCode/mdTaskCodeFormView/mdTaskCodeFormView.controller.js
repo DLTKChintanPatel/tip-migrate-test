@@ -1,4 +1,4 @@
-// LINT_TAG B3BBBEF5DA3858A91208E87069AA34CC6A194F23248D9ACDAC68D17D8C849F63
+// LINT_TAG F7F875C878EF144733E26A27E67B58B929EDB3B963E01730BC393F5B2C460D76
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -51,6 +51,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         };
         this.mdTaskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
         this.setupAttachBars(this.mdTaskCodeAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.mdTaskCodeAttachSettings ];
     }
 
     getNewTaskCodeRecord() {

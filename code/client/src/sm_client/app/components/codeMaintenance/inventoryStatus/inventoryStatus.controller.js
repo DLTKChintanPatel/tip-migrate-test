@@ -1,4 +1,4 @@
-// LINT_TAG 8C618FB00685F202634004B7FD8398036A7AD08E9316DFE320014A5D22A04CB1
+// LINT_TAG 8EC8855A2C1EE119C31756842EE4BF9BF504E6798D65A4F21FC4884AD759127F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -61,6 +61,7 @@ class InventoryStatusController extends ComponentController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid(response);
+                $( "#deleteButton" ).blur();
             }
         });
     }

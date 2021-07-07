@@ -1,4 +1,4 @@
-// LINT_TAG 25F30EFED0C4636686EA96ECA82D52BCDA02C4C5C3C8811A1B22E4DE440C4DF
+// LINT_TAG 90B72021A257CD3150EF3BFB7D985E6370CE8F312402F82057415698EC88AE9E
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -62,7 +62,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
         this.gridcanedit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.clauseCodeAttachmentSettings = {
             "isViewOnly":          true,
-            "moduleType":          "NC",
+            "moduleType":          "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -192,7 +192,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                 }
                 e.component.byKey(e.selectedRowKeys[0]).then(keyData => {
                     let memoRequestDto = {
-                        "moduleType":   "NC",
+                        "moduleType":   "RI",
                         "rStatus":      "A",
                         "mtsn":         keyData.clauseMtsn,
                         "businessUnit": keyData.businessUnit

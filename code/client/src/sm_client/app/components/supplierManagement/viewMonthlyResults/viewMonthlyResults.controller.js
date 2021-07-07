@@ -1,4 +1,4 @@
-// LINT_TAG 196C1F5E3EE3D561F202CCAE14BDBE446A55DFBD7F645A96E1316931A762693F
+// LINT_TAG 5A6F245C7FC5D5B0AF858E631E00553374695395B7F131714D539F640F66B6F2
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -75,6 +75,14 @@ class ViewMonthlyResultsController extends SupplierManagementController {
             this.selectPOLine(this.service.sortedFilteredSupplierList[this.service.supplierIndex]);
             this.scope.$broadcast('SELECTED_SUPPLIER_CHANGED');
         }
+    }
+
+    allowPrev() {
+        return this.service.sortedFilteredSupplierList && this.service.sortedFilteredSupplierList.length > 1 &&  this.service.supplierIndex > 0;
+    }
+
+    allowNext() {
+        return this.service.sortedFilteredSupplierList && this.service.sortedFilteredSupplierList.length > 1 &&  this.service.supplierIndex < this.service.sortedFilteredSupplierList.length - 1;
     }
 }
 

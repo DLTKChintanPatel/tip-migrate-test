@@ -1,9 +1,9 @@
-// LINT_TAG 82E79BC62EFB54F8BC881E51F68BBEB650EA2EA5C2811DA174CE8844EA40557C
+// LINT_TAG 2B652EB19F44135B5258962C1A23689348C7EE09B20F90E22F90E2185420CF32
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, initGridStateStoring, getToolBarConfig, getAllSortOptions } from '../../../../../grid/grid.controller';
 
 class programToProjectRelationListController extends programToProjectRelationController {
     constructor(programToProjectRelationListService, dataService, $state, programtoprojectrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -16,7 +16,8 @@ class programToProjectRelationListController extends programToProjectRelationCon
         this.userData = this.dataService.getUser().getUserData();
 
         this.programtListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.PROGRAM_TO_PROJECT_LIST_GRID_CONTAINER;
+        this.programListGenericName = this.enums.PROGRAM_TO_PROJECT_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         var self = this;
@@ -42,14 +43,23 @@ class programToProjectRelationListController extends programToProjectRelationCon
     }
 
     activate() {
-        if (this.domain.programList) {
-            this.programtListGridData = this.domain.programList;
-        }
+        this.firstLoad = true;
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.programList.slice(),
+            "paginate": false
+        });
+        this.domain.programListGridData = this.domain.mapSource.store()._array.slice();
     }
 
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.selectedProgram, false);
+        dataGrid.selectRows(this.domain.selectedProgram, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.selectedProgram);
+        });
     }
 
     getListGridConfigs(self) {
@@ -60,28 +70,57 @@ class programToProjectRelationListController extends programToProjectRelationCon
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            e.component.beginUpdate();
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedProgram == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedProgramIndex = 0;
-                self.domain.selectedProgram = (self.domain.programList && self.domain.programList.length > 0) ? self.domain.programList[0] : {};
-                self.getProgramData(self.domain.selectedProgram, false);
-            } else {
-                // if (self.domain.programList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.programList.indexOf(self.domain.selectedProgram));
-                self.domain.selectedProgramIndex = self.domain.programList.indexOf(self.domain.selectedProgram);
-                self.domain.selectedProgram = self.domain.programList[self.domain.programList.indexOf(self.domain.selectedProgram)];
-                //}
+            if (self.domain.programList.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedProgram == null) {
+                        self.domain.selectedProgram = self.domain.programListGridData[0];
+                    }
+                    self.domain.selectedProgramIndex = self.domain.programListGridData.indexOf(self.domain.selectedProgram);
+                    if (self.domain.selectedProgramIndex >= 0) {
+                        self.updateGridRow();
+                        self.getProgramData(self.domain.selectedProgram);
+                    }
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.programListGridData = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.selectedProgramIndex = self.domain.programList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedProgram = self.domain.programList[self.domain.programList.indexOf(e.selectedRowsData[0])];
+            if (e.selectedRowsData.length > 0) {
+                self.domain.selectedProgram = e.selectedRowsData[0];
+                self.domain.selectedProgramIndex = self.domain.programListGridData.indexOf(e.selectedRowsData[0]);
+            }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -89,10 +128,15 @@ class programToProjectRelationListController extends programToProjectRelationCon
                 if (gridDoubleClick(e)) {
                     self.getProgramData(self.domain.selectedProgram, true);
                 } else {
-                    self.domain.selectedProgramIndex = self.domain.programList.indexOf(e.data);
+                    self.domain.selectedProgramIndex = self.domain.programListGridData.indexOf(e.data);
                     self.domain.selectedProgram = e.data;
                 }
             }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.programListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.programListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
@@ -116,6 +160,29 @@ class programToProjectRelationListController extends programToProjectRelationCon
             }
         ];
         return columns;
+    }
+
+    clearGridSelection() {
+        this.domain.selectedProgramIndex = -1;
+        this.domain.selectedProgram = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.selectedProgramIndex = this.domain.programListGridData.indexOf(this.domain.selectedProgram);
+        if (this.domain.selectedProgramIndex == -1) {
+            if (this.domain.programListGridData.length > 0) {
+                this.domain.selectedProgramIndex = 0;
+                this.domain.selectedProgram = this.domain.programListGridData[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F7959EAF82AAB95A65C8D69FF6AC3977C1F293B1F3AA1BA6CC1A896B56E4475C
+// LINT_TAG F3BA35FD1781CC680558F829D67E5B3AB890F0291B1570EB84A6E34B47EAB6F2
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -16,6 +16,7 @@ class CommentsController extends RiParametersController {
         this.riParametersService = riParametersService;
         this.timeout = $timeout;
         this.suppressSave = false;
+        this.hasSavedAttachmentBars = false;
         let self = this;
 
         this.getAttachmentSettings();
@@ -132,9 +133,11 @@ class CommentsController extends RiParametersController {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
                         this.suppressSave = true;
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.$state.go(super.getGoingToState());
+                            this.$state.go(goingToState, goingToStateParams);
                         });
                     } else {
                         this.suppressSave = false;

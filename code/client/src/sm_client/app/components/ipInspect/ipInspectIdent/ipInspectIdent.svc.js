@@ -1,4 +1,4 @@
-// LINT_TAG 2CF866BB3AAF38614B7A182E191ACF5F3E559808E3BCB9797B435E9E8E0A4B33
+// LINT_TAG 76F34441FA0EA50CF7639904B51E4A2EFA3D5D9F9742ACBC2C0DAA284CA7A096
 'use strict';
 import $log from 'hlog';
 
@@ -587,6 +587,10 @@ class ipInspectIdentService {
         ];
 
         return adminDrawerView;
+    }
+
+    getItemMaster ( params ) {
+        return this.dataService.getItemMaster( params ).then( result => result.data );
     }
 
     static factory ( dataService ) {

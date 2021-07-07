@@ -1,4 +1,4 @@
-// LINT_TAG E5E15BECC8DB086C93E384A75DB18C3E3AC87011199F81F1D98626FFDB0180F8
+// LINT_TAG FB38465B702F94F5DD2A732CA9F26BC9AF9396782CA37BDD33ABE5210A1E0832
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -59,74 +59,38 @@ class DefectToFactoryRelationController extends ComponentController {
     }
 
     //navigation
+
     prevRecord() {
-        if (this.domain.defectList && this.domain.defectList.length > 1 && this.domain.selectedDefectIndex > 0) {
-            this.domain.selectedDefectIndex--;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
-            this.getDefectData(this.domain.selectedDefect);
-        }
+        this.domain.selectedDefectIndex--;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedDefectIndex]);
     }
 
     nextRecord() {
-        if (this.domain.defectList && this.domain.defectList.length > 1 && this.domain.selectedDefectIndex < this.domain.defectList.length - 1) {
-            this.domain.selectedDefectIndex++;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
-            this.getDefectData(this.domain.selectedDefect);
-        }
+        this.domain.selectedDefectIndex++;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedDefectIndex]);
     }
 
     firstRecord() {
-        if (this.domain.defectList && this.domain.defectList.length > 1) {
-            this.domain.selectedDefectIndex = 0;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
-            this.getDefectData(this.domain.selectedDefect);
-        }
+        this.domain.selectedDefectIndex = 0;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedDefectIndex]);
     }
 
     lastRecord() {
-        if (this.domain.defectList && this.domain.defectList.length > 1) {
-            this.domain.selectedDefectIndex = this.domain.defectList.length - 1;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
-            this.getDefectData(this.domain.selectedDefect);
-        }
+        this.domain.selectedDefectIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord(this.domain.gridDataResults[this.domain.selectedDefectIndex]);
     }
 
-    allowFirst() {
-        let result = (this.domain.selectedDefectIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    setRecord(record) {
+        this.domain.selectedDefect = record;
+        this.getDefectData(this.domain.selectedDefect);
     }
 
-    allowPrev() {
-        let result = (this.domain.selectedDefectIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    allowPrev () {
+        return this.domain.gridDataResults && !this.domain.recordEdited && this.domain.selectedDefectIndex > 0;
     }
 
-    allowNext() {
-        let result = false;
-        if (this.domain.defectList) {
-            result = (this.domain.selectedDefectIndex < (this.domain.defectList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if (this.domain.defectList) {
-            result = (this.domain.selectedDefectIndex < (this.domain.defectList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+    allowNext () {
+        return this.domain.gridDataResults && !this.domain.recordEdited && this.domain.selectedDefectIndex < this.domain.gridDataResults.length - 1;
     }
 }
 export default DefectToFactoryRelationController;

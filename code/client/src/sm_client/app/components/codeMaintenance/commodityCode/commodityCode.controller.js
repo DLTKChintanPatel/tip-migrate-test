@@ -1,4 +1,4 @@
-// LINT_TAG 5B3C54547B5C15B0D3468F5E468EA501574E3FFAAEEB235B2BFB7F78D1EC81BC
+// LINT_TAG C02E49EA23423B1562520D8F8A24396588A2B4CE06CABA90776ECA12D4287989
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -203,7 +203,7 @@ class CommodityCodeController extends CodeMaintenanceController {
     }
 
     lastRecord() {
-        this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
+        this.domain.currentRecordIndex = this.domain.commodityCodeListGridResult.length - 1;
         this.setRecord(this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex]);
     }
 

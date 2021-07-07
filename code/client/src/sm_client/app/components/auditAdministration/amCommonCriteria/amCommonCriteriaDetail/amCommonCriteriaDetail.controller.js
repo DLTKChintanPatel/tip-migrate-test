@@ -1,10 +1,10 @@
-// LINT_TAG 7926795C3B4A38084F744E7189903E5E5D7CB7B4D833473F66C85B77431C0EE
+// LINT_TAG 6883D332BE7F7C4457835E993A36BECBD87913AA7202282880D386F060FDCC2E
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class AmCommonCriteriaListController extends AmCommonCriteriaController {
     constructor ( amCommonCriteriaDetailService, dataService, amcommoncriteriadomain, amCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -115,6 +115,11 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.instructionAttachSettings,
+            this.auditTextAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
@@ -406,8 +411,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.amCommonCriteriaHistoryListGridContainer, self.amCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.amCommonCriteriaHistoryListGridContainer, self.amCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
     }

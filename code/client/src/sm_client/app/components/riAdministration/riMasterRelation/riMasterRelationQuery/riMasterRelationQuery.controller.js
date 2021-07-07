@@ -1,4 +1,4 @@
-// LINT_TAG 6C65E116DB13A9CF0F0C01CAAA903E264CE3E4E2E2F9D72010B8FC0C1DE2825B
+// LINT_TAG 3FE8F57840A0B9196F534D7A3ECF8FBBE71DA20DC5E20439E09A11AC28F218B2
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -130,7 +130,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
         };
         this.riMasterRelationQueryService.getRiMasterRelationQueryResult(params).then(data =>{
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element("#riMasterRelationQueryWarningModal").modal("show");
             } else {
                 this.domain.clear();

@@ -1,4 +1,4 @@
-// LINT_TAG 69615F23E503D26FF5082D861DAF12D73AE2141543CEE6D3D16C0CBB36B8F935
+// LINT_TAG 3F1DEB72C1C2035EAF4F56B09034FF510E175C537830425D88876D6664A0E17E
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -60,7 +60,7 @@ class CommodityCodeListController extends CommodityCodeController {
 
             self.domain.commodityCodeListGridResult = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 && self.objectIsEmpty(self.domain.currentSelectedRecord)) {
+                if ( (keys.length == 0 && self.objectIsEmpty(self.domain.currentSelectedRecord) ) || self.domain.commodityCodeListGridResult.indexOf(self.domain.currentSelectedRecord) == -1 ) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                     self.domain.currentRecordIndex = 0;

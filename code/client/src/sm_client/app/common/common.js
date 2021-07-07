@@ -1,13 +1,14 @@
-// LINT_TAG C8C278791CC5E63E6CBC5DB21E357FAB64ABE57545F40CEE19CB6A698E092735
+// LINT_TAG C2B4A3F36B89719F023BE5B4D03FFEDDA917221C838065729DC966E031D4BACD
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
 import UserService from './user/user.svc';
 import './routerdebug/routerdebug.svc';
 import 'gsklee/ngStorage';
+import tipDateField from '../components/common/tipDateField/tipDateField';
 
 export default angular.module('app.common', [
-    'ConsoleLogger', 'ngStorage'
+    'ConsoleLogger', 'ngStorage', tipDateField.name
 ]).provider('restService', RestServiceProvider)
     .factory('dataService', DataService.factory)
     .factory('userService', UserService.factory)

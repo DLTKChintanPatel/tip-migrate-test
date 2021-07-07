@@ -1,4 +1,4 @@
-// LINT_TAG 6D9D8815430100944230873AE10672A28BA10B662820080CD516A05D942C19B2
+// LINT_TAG B9A5330E051ABF7FDF635264306150D236AC901226242B11E93938DDFA1D82C9
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -22,15 +22,15 @@ class WONotesController extends MasterDataController {
 
         $scope.$on( 'tip:logout', () => {
             $log.info("woNotes tip:logout");
-            self.removeOrAddListeners(false);
+            this.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
             if (doLogout) {
-                self.logout(true);
+                this.logout(true);
             } else {
-                self.springlogout();
+                this.springlogout();
             }
         });
 
@@ -46,14 +46,16 @@ class WONotesController extends MasterDataController {
             "viewingDoc":          false
         };
         this.setupAttachBars( this.workOrderAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.workOrderAttachSettings ];
+
         $scope.$on('WORK_ORDER_SAVE', (event, arg) => {
             this.saveWorkOrderNotesData();
         });
 
-        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
-            if (self.domain && self.domain.recordEdited) {
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            if (this.domain && this.domain.recordEdited) {
                 event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessWorkOrder').modal('show');
             }
         });

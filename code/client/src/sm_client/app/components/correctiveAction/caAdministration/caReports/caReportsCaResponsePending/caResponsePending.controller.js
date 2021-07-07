@@ -1,4 +1,4 @@
-// LINT_TAG 3A7CCCC6B8DE49B7A4A3E17DE2BD5C9E5768FAB1FB4662CE8CB0613306C9590B
+// LINT_TAG 811C55C9F5E2143BA6B4891D3CCA09F76AC095DBC80C430100D2BA5EE62751E5
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -16,6 +16,7 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class caResponsePendingController extends caReportsController {
     constructor(caResponsePendingService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -79,56 +80,46 @@ class caResponsePendingController extends caReportsController {
         //     return;
         // }
 
-        this.dataService.printCaResponsePending(params).then( result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            this.domain.downloadReportScope = undefined;
-            angular.element('#downloadCommentsModel').modal('hide');
-        });
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'ca/caResponsePending', params);
+        this.domain.downloadReportScope = undefined;
     }
 
-    constructDownloadForm() {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/pareto';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ca/pareto';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        if (this.addFieldsToDownloadForm(form)) {
-            document.body.appendChild(form);
+    //     if (this.addFieldsToDownloadForm(form)) {
+    //         document.body.appendChild(form);
 
-            return form;
-        } else {
-            return null;
-        }
-    }
+    //         return form;
+    //     } else {
+    //         return null;
+    //     }
+    // }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-        if (!params) {
-            return false;
-        }
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
+    //     if (!params) {
+    //         return false;
+    //     }
 
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-        return true;
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    //     return true;
+    // }
 
     warningClickOk() {
         angular.element("#warningMessCaPareto").modal("hide");

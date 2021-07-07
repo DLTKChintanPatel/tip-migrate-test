@@ -6,16 +6,16 @@ class RskTypeRelPotenialAreasOfImpactService {
         this.dataService = dataService;
     }
 
-    getRskTypePotenialAreasOfImpactList(params) {
-        return this.dataService.getRskTypeCauseCdRelList(params).then(result => result.data);
+    getRskTypePotentialAreasOfImpactList(params) {
+        return this.dataService.getRskTypePotentialAreasOfImpactList(params).then(result => result.data);
     }
 
-    updateSaveRskTypePotenialAreasOfImpactRelRecord(params) {
-        return this.dataService.updateSaveRskTypeCauseCdRelRecord(params).then(result => result.data);
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.dataService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(result => result.data);
     }
 
-    deleteRskTypePotenialAreasOfImpactRelRecord(params) {
-        return this.dataService.deleteRskTypeCauseCdRelRecord(params).then(result => result.data);
+    deleteRskTypePotentialAreasOfImpactRecord(params) {
+        return this.dataService.deleteRskTypePotentialAreasOfImpactRecord(params).then(result => result.data);
     }
 
     getGridColumns(lang) {
@@ -23,10 +23,16 @@ class RskTypeRelPotenialAreasOfImpactService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'potentialAreasOfImpact',
-                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT
+                "dataField": 'potentialAreasOfImpactName',
+                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT_NAME
+            },
+            {
+                "alignment":      'center',
+                "dataField":      'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":       'readonly'
             }
-
         ];
         return columns;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 5855EF874D691C73EB091466499F78338FAFE91F0E39873BE87C8315267FFEE7
+// LINT_TAG BE2D0F8818A4BE431C9FB0C57C527AE18E5EDD8AD3490C64AC8E127484FBA24
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -158,7 +158,7 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                                     'style': "text-transform: lowercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value.toLowerCase);
+                                    options.setValue(e.value.toLowerCase());
                                     self.domain.relationDataEdited = true;
                                 }
                             });

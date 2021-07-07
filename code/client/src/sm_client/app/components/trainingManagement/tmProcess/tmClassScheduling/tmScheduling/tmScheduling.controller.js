@@ -1,4 +1,4 @@
-// LINT_TAG 10F1B175ABBB1D5AE1F0A2F2E88E743F234A3C09BC6D6AA4C03C16F53AC8F67C
+// LINT_TAG A8277E11F2DBC8C61D3E686EC8F87890D5A3E5C060C15A6718692E320F5C1681
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -706,7 +706,8 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     allowEditingReasonForAbsence (e) {
         if (e.data && e.rowType == 'data' && e.column.dataField == 'reasonForAbsence') {
-            e.component.columnOption("reasonForAbsence", "allowEditing", e.data.attendance == 'A');
+            let hasEditAccess = this.domain.tmPwadmin && this.domain.tmPwadmin.editReasonForAbsence == 'T';
+            e.component.columnOption("reasonForAbsence", "allowEditing", ((e.data.attendance == 'A') && hasEditAccess));
         }
     }
 

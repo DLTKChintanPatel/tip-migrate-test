@@ -1,5 +1,5 @@
 
-// LINT_TAG 3946E6E584737E0F6257D78481A03BAE8EF8055FBD6F5F7FD4B1B13741FC3A59
+// LINT_TAG 34A378504901C909BFB0C127B45FC2E5FB844CE4744A88A3E8FBBA6AE4183BA6
 'use strict';
 import $log from 'hlog';
 
@@ -15,12 +15,13 @@ class ItemMasterDomain {
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
 
-        this.mapSource = [];
         this.itemMasterGridData = [];
         this.selectedListRow = null;
-        this.currentItemMasterRecordIndex = 0;
-        this.currentRecordIndex = 0;
+        this.currentItemMasterRecordIndex = -1;
+        this.currentRecordIndex = -1;
         this.currentGridResults = [];
+        this.itemMasterList = [];
+        this.gridSettings = {};
         this.headerDisable = false;
 
         this.modifiedItemMasterRecord = null;
@@ -31,7 +32,7 @@ class ItemMasterDomain {
 
         this.queryObj = {};
         this.accessType = "";
-        this.mapSource = {};
+        this.allAttachmentBarSettings = [];
         this.clearUpdateTcBomModalProperties();
     }
 
@@ -50,7 +51,8 @@ class ItemMasterDomain {
         this.mapSource = [];
         this.itemMasterGridData = [];
         this.selectedListRow = null;
-        this.currentItemMasterRecordIndex = 0;
+        this.currentItemMasterRecordIndex = -1;
+        this.gridSettings = {};
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
     }

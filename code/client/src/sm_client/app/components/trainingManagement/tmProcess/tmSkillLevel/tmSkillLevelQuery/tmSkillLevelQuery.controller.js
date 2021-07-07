@@ -1,4 +1,4 @@
-// LINT_TAG 65CD933ED4A3A3D046E81C33B3ACE060FE75FA344654D858EA613B0DF2909C89
+// LINT_TAG B83F9C613C13D528BAE4AAD9BAFBF212FC9AA79368CBF296E76E97DC9948FAFC
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -88,6 +88,7 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
                 this.domain.clear();
                 // this.domain.headerFlagsReset();
                 this.domain.tmSkillLevelGridData = data.gInspSkillLevel;
+                this.domain.currentGridResults = data.gInspSkillLevel;
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 this.$state.go( 'app.trainingmanagement.tmskilllevel.tmskilllevellist' );

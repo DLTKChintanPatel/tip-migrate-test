@@ -1,4 +1,4 @@
-// LINT_TAG 87E5F9CC253915B440E7080AFC63A763FAAD41B81AE2B68C10F9796557FF6682
+// LINT_TAG 91F9A6621397AA95C7B3AD272A0AD3393601930048923A516048FB4C3EC0A22A
 'use strict';
 import $log from 'hlog';
 import ViewDpmResultsController from '../viewDpmResults.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class ViewDpmResultsIpRecordController extends ViewDpmResultsController {
     constructor(viewDpmResultsIpRecordService, dataService, $state, viewdpmresultsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('viewDpmResultsIpRecord', dataService, viewdpmresultsdomain,viewDpmResultsIpRecordService, $state, $stateParams, $q, $scope, $timeout);
+        super('viewDpmResultsIpRecord', dataService, viewdpmresultsdomain, viewDpmResultsIpRecordService, $state, $stateParams, $q, $scope, $timeout);
 
         this.scope = $scope;
         this.location =  $location;
@@ -21,7 +21,7 @@ class ViewDpmResultsIpRecordController extends ViewDpmResultsController {
 
         this.viewDpmResultsIpRecordGridContainer = this.enums.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER;
         this.viewDpmResultsIpRecordGenericName = this.enums.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME;
-        this.viewDpmResultsIpRecord = []
+        this.viewDpmResultsIpRecord = [];
         this.gridCanEdit = false;
 
         var self = this;
@@ -49,28 +49,27 @@ class ViewDpmResultsIpRecordController extends ViewDpmResultsController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED', function(event,arg){
+        $scope.$on('RECORD_CHANGED', function(event, arg) {
             self.loadListData();
-         });
+        });
 
-        this.loadListData()
+        this.loadListData();
     }
 
-    loadListData(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.dpmSn > 0){
-            let params ={
-                dpmSn: this.domain.selectedListRow.dpmSn,
-                businessUnit: this.domain.selectedListRow.businessUnit
-            }
+    loadListData() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.dpmSn > 0) {
+            let params = {
+                "dpmSn":        this.domain.selectedListRow.dpmSn,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            };
             this.viewDpmResultsIpRecordService.getInspectionRecordsList(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#viewDpmResultsIpRecordWarningModal").modal("show");
-                }
-                else{
+                } else {
                     this.viewDpmResultsIpRecord = data.ipRecordList || [];
                 }
-            })
+            });
         }
     }
 
@@ -79,7 +78,7 @@ class ViewDpmResultsIpRecordController extends ViewDpmResultsController {
         gridConfig.columns = this.viewDpmResultsIpRecordService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'single' };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.export = {
             "enabled": true
         };
@@ -100,18 +99,14 @@ class ViewDpmResultsIpRecordController extends ViewDpmResultsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.viewDpmResultsIpRecordGridContainer, self.viewDpmResultsIpRecordGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.viewDpmResultsIpRecordGridContainer, self.viewDpmResultsIpRecordGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.viewDpmResultsIpRecord );
         };
         return gridConfig;
     }
-
-  
 }
 
 export default ViewDpmResultsIpRecordController;

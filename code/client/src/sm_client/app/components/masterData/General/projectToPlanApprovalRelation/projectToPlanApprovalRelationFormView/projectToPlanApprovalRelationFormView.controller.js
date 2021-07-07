@@ -1,4 +1,4 @@
-// LINT_TAG DC9889324651AF94D6C0573D50E75565C7BD3918BD8CB8DDD395085A66BE0503
+// LINT_TAG DFC2556A0C01C88E0A36FFEF1FED51A0985B79CDE5D8CA8479B10507B82045C
 'use strict';
 
 import $log from 'hlog';
@@ -39,11 +39,11 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
     }
 
     loadGridData() {
-        let notLoad = this.originalLoginIdApprovalGridData && this.domain.currentSelectedProjectCodeRecord
-            && this.originalLoginIdApprovalGridData.length > 0 && this.originalLoginIdApprovalGridData[0].project == this.domain.currentSelectedProjectCodeRecord.project;
+        let notLoad = this.originalLoginIdApprovalGridData && this.domain.currentSelectedRecord
+            && this.originalLoginIdApprovalGridData.length > 0 && this.originalLoginIdApprovalGridData[0].project == this.domain.currentSelectedRecord.project;
         if (!notLoad) {
             let params = {
-                "project":      this.domain.currentSelectedProjectCodeRecord.project,
+                "project":      this.domain.currentSelectedRecord.project,
                 "businessUnit": this.userData.businessUnit
             };
             this.service.getGdProjectToLoginList(params).then(result => {
@@ -231,7 +231,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                     selectedRows.forEach(element => {
                         if (element.loginId) {
                             let relationRecord = {
-                                "project":          self.domain.currentSelectedProjectCodeRecord.project,
+                                "project":          self.domain.currentSelectedRecord.project,
                                 "loginid":          element.loginId,
                                 "origBusinessUnit": element.businessUnit,
                                 "businessUnit":     element.businessUnit
@@ -295,7 +295,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "project":          this.domain.currentSelectedProjectCodeRecord.project,
+            "project":          this.domain.currentSelectedRecord.project,
             "loginid":          null,
             "businessUnit":     this.userData.businessUnit,
             "origBusinessUnit": this.userData.businessUnit

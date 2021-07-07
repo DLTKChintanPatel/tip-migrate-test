@@ -1,9 +1,10 @@
-// LINT_TAG 255F13A9E8AB621CCC7D70F778F75B28FD1F4F09FC883CCE5334F6DD587C1E79
+// LINT_TAG 970D701C099B6085DE5CC1226E3BAE403AA0F98201F62CFEF4EF5DC9C680238B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class ReceivingInspectionController extends ComponentController {
     constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, loadRiSetupData = true, notificationService) {
@@ -57,9 +58,10 @@ class ReceivingInspectionController extends ComponentController {
 
         this.loading = false;
         this.domain.isScreenReadOnly = true;
-        if (this.userData && this.userData.menuAccessMap["RIfrmRIInspect2"].accessType == 'E') {
+        if (this.userData && this.userData.menuAccessMap["RIfrmRIInspect2"] && this.userData.menuAccessMap["RIfrmRIInspect2"].accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         }
+        this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
 
         if (this.objectIsEmpty(this.domain.riSetup)) {
             if (loadRiSetupData) {
@@ -76,6 +78,7 @@ class ReceivingInspectionController extends ComponentController {
         }
 
         super.activate();
+        this.validateUnAuthorizedAccess("RIfrmRIInspect2");
     }
 
     // checkAssignTraceCodesActive() {
@@ -316,6 +319,7 @@ class ReceivingInspectionController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
+                    this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
@@ -323,6 +327,7 @@ class ReceivingInspectionController extends ComponentController {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
                             this.RIDrawerView.push(data.elements[i]);
+                            this.customDataDivArray.push(data.elements[i].id);
                         }
                     }
                 }
@@ -366,8 +371,13 @@ class ReceivingInspectionController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage( this.warningMessage );
                 } else {
-                    if ( data.customElementsData ) {
+                    if ( data.customElementsData && data.customElementsData.length > 0) {
                         this.assignCustomDataToElement( data.customElementsData );
+                    } else {
+                        //no custom data has been collected, try to flow data to matching segments from item master record
+                        if (!this.isNullOrEmpty(this.domain.currentSelectedRI.partNumber)) {
+                            this.handleFlowableCustomElementFromItemMaster(this.domain.currentSelectedRI.partNumber);
+                        }
                     }
                 }
             } );
@@ -375,7 +385,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.domain.lookUpUIElementById ) {
@@ -391,15 +401,23 @@ class ReceivingInspectionController extends ComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                    this.getMemoText( dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "RI" ).then( data => {
+                                        let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
                                         this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.domain.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.domain.customElementData[ dataFromDb[i].elementId ]);
+                                        this.domain.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? angular.copy(previousMemoText) : angular.copy(this.domain.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.domain.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
-                                    this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    if (isFromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "RI", this.userData.businessUnit).then(data => {
+                                            this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
                                 }
                                 break;
                             case 'number':
@@ -640,20 +658,9 @@ class ReceivingInspectionController extends ComponentController {
         }
     }
 
-    notAllowedInitForSrcInspRec() {
-        if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
-            if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus == "W"
-                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
-                return true;
-            }
-        }
-        return false;
-    }
-
     isReadOnlyInspectionRecord() {
         if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
-            if (this.domain.currentSelectedRI.inspOrigin == "S" && this.domain.currentSelectedRI.inspStatus != "W"
-                && this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
+            if (this.domain.currentSelectedRI.inspOrigin == "S" &&  this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
                 return true;
             }
         }
@@ -1109,13 +1116,11 @@ class ReceivingInspectionController extends ComponentController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let { form, allowPrint } = this.constructDownloadForm('RiReport');
-            if (allowPrint) {
-                form.submit();
+            let fields = this.prepParamsForReport();
+            if (fields.risnList && fields.risnList > 0) {
+                downloadFileFromServer('POST', 'ri/getRiReport', fields);
             }
-            document.body.removeChild(form);
         }
-        return;
     }
 
     validateRequestData() {
@@ -1126,43 +1131,43 @@ class ReceivingInspectionController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm(reportType) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "ri/get" + reportType;
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm(reportType) {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + "ri/get" + reportType;
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        let allowPrint = this.addFieldsToDownloadForm(form);
+    //     let allowPrint = this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return {
-            form,
-            allowPrint
-        };
-    }
+    //     return {
+    //         form,
+    //         allowPrint
+    //     };
+    // }
 
     emailReport() {
         openEmailReport(this, this.prepParamsForReport(), 'ReceivingInspectionRecordRequestDTO');
     }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-        return params && params.risnList && params.risnList.length;
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    //     return params && params.risnList && params.risnList.length;
+    // }
 
     prepParamsForReport() {
         let params = {
@@ -1336,6 +1341,26 @@ class ReceivingInspectionController extends ComponentController {
                 this.domain.riPwadmin = data.riPwadmin;
             }
         });
+    }
+
+    handleFlowableCustomElementFromItemMaster(partNumber) {
+        let params = {
+            "partNumber":                  partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
+        };
+        this.receivingInspectionIdentificationService.getItemMaster(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.itemMaster && data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                this.flowItemMasterCustomDataToRiRec(data.flowableCustomElements);
+            }
+        });
+    }
+
+    flowItemMasterCustomDataToRiRec(flowableCustomElementsData) {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2BA12191D308CFE54DBF2F948FFC46BA2BFC238C34FD7AD10F7FDC9E27CBA0C
+// LINT_TAG 241573F0CB7FB232256270173E84EE771C884EDC347ED96798E7963B9A298B22
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -140,7 +140,7 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'workOrder',
+                "dataField":    'workOrderCount',
                 "caption":      lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.workOrderCount);
@@ -614,6 +614,96 @@ class DashboardService {
                 }
             },
             {
+                "alignment":    'center',
+                "dataField":    'rskCount',
+                "caption":      lang.RSK,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.rskCount);
+                    if (options.data.rskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "RSK"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    950,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.riskmanagement.rsklist';
+                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'rskTaskCount',
+                "caption":      lang.RSK_TASKS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.rskTaskCount);
+                    if (options.data.rskTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "RSK"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    955,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        },
+                                        {
+                                            "columnValue":    1032,
+                                            "operationValue": "5"
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.riskmanagement.rsklist';
+                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
@@ -638,7 +728,7 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'workOrder',
+                "dataField":    'workOrderCount',
                 "caption":      lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.workOrderCount);
@@ -1122,6 +1212,92 @@ class DashboardService {
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
                                 params.menuAccessMap = 'APQfrmApqProcess1075';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'rskCount',
+                "caption":      lang.RSK,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.rskCount);
+                    if (options.data.rskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "RSK"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    950,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.riskmanagement.rsklist';
+                                params.menuAccessMap = 'RSKfrmApqProcess1114';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'rskTaskCount',
+                "caption":      lang.RSK_TASKS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.rskTaskCount);
+                    if (options.data.rskTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "RSK"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    955,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.riskmanagement.rsklist';
+                                params.menuAccessMap = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);

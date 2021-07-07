@@ -1,4 +1,4 @@
-// LINT_TAG B28446DD57F62E2C61BCF67A81F86DA0CFC02BFF64AB00D8DD7D2048146F55CC
+// LINT_TAG 41F93FCA49CD04502B781A5961C49234AD225D727623340FEA6E83ED886D2F56
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2696,11 +2696,12 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.chRecord, this.parentScope );
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 if ( this.isFromChUIConfig ) {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked );
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked && this.domain.relatedChTypeAllowsEdit);
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if ( userCanEdit ) {
@@ -2755,6 +2756,16 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 }
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.complaintView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.productInfoView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.productCommentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.problemDescriptionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     validatePartNum () {
@@ -3243,19 +3254,25 @@ class ChProductComplaintController extends ComplaintHandlingController {
         }
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         if ( this.chRecord ) {
             switch ( eventType ) {
                 case "stateChange":
-                    super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
-                    // this.saveData();
+
+                    if (event && this.domain.isChUpdating) {
+                        doLogout = false;
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        break;
+                    }
+
+                    super.cleanup();
                     if ( ( !super.getGoingToState().includes( "app.complainthandling" ) || super.getGoingToState().includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                         super.unlockCh( this.chRecord.chsn );
-                    } else {
-                        // this.updateMemosTextForLetter();
                     }
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
@@ -3527,25 +3544,33 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     loadPartNumberDetails() {
         let params1 = {
-            "partNumber":   this.chProductComplaint.product.partNumber,
-            "businessUnit": this.userData.businessUnit,
-            "RStatus":      'A'
+            "partNumber":                  this.chProductComplaint.product.partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
         };
         if (this.chProductComplaint.product.partNumber != null && this.chProductComplaint.product.partNumber != undefined && this.chProductComplaint.product.partNumber != "") {
-            this.chProductComplaintService.getItemMasterList(params1).then(data1 => {
+            this.chProductComplaintService.getItemMaster(params1).then(data1 => {
                 if (data1.message) {
                     this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                     angular.element('#warningMessChDiscrep').modal('show');
                 } else {
-                    if (data1.itemMasterList.length > 0) {
-                        let itemMaster = data1.itemMasterList[0];
+                    if (data1.itemMaster) {
+                        let itemMaster = data1.itemMaster;
                         this.chProductComplaint.product.partDescription = itemMaster.partDesc;
+                        if (data1.flowableCustomElements && data1.flowableCustomElements.length > 0) {
+                            this.flowItemMasterCustomDataToChRecord(data1.flowableCustomElements);
+                        }
                     }
                 }
             });
         } else {
             this.chProductComplaint.product.partDescription = "";
         }
+    }
+
+    flowItemMasterCustomDataToChRecord(flowableCustomElementsData) {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
     }
 
     viewLetterList() {

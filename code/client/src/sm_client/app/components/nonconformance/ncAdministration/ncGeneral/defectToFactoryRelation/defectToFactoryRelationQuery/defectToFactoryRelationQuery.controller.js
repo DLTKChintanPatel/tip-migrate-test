@@ -1,4 +1,4 @@
-// LINT_TAG 28CD4D1B771CABE8EFC0D7B34C1F374090B9D89CEC58AC2BD391424FB604D56
+// LINT_TAG 7E1EDB73162813A385501F8B5BCCD27B003E0C3F0C87558A0EC1E5B4ACDD780
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -33,27 +33,28 @@ class defectToFactoryRelationQueryController extends defectToFactoryRelationCont
 
     queryDefect() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            defectCode: this.queryData.defectCode ? this.queryData.defectCode.toUpperCase() : "",
-            defLongDesc: this.queryData.defLongDesc ? this.queryData.defLongDesc : "",
-        }
+            "businessUnit": this.userData.businessUnit,
+            "defectCode":   this.queryData.defectCode ? this.queryData.defectCode.toUpperCase() : "",
+            "defLongDesc":  this.queryData.defLongDesc ? this.queryData.defLongDesc : "",
+        };
         this.dataService.getDefectList(params)
             .then(data => {
                 $log.info('DefectList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalDefectWarningModal').modal('show');
-                }
-                else {
-                    this.domain.defectList = data.data.defectList;
+                } else {
+                    this.domain.originalGridData = data.data.defectList;
+                    this.domain.selectedDefectIndex = -1;
                     this.domain.selectedDefect = null;
+                    this.domain.gridSettings = {};
                     this.navigateToListTab();
                 }
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.defecttofactoryrelation.defecttofactoryrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.defecttofactoryrelation.defecttofactoryrelationlist');
     }
 
     //Find Form Start
@@ -71,7 +72,7 @@ class defectToFactoryRelationQueryController extends defectToFactoryRelationCont
 
     //Find Form End
 
-    clearDefect(){
+    clearDefect() {
         this.queryData = [];
     }
 }

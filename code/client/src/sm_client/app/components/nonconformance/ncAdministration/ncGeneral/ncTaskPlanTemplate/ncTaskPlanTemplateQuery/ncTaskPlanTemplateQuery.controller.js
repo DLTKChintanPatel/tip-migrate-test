@@ -1,4 +1,4 @@
-// LINT_TAG 38A6307571FE7DEEEACC56E089F66216343D8AFD2CFC2AA7A4C5F2F7D3731697
+// LINT_TAG 5411BCFE7777EF5D585D7E86586270D41411BE8097AC9948C03E9161A4632AE8
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -52,6 +52,7 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
                 } else {
                     this.domain.originalGridData = data.data.templateNameList;
                     this.domain.selectedTemplateName = null;
+                    this.domain.templateNameList = null;
                     this.navigateToListTab();
                 }
             });

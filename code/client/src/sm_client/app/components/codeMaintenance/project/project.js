@@ -1,4 +1,4 @@
-// LINT_TAG 8067B8DF70BF6F667F63F7AB2386592F750CCEA5A268E8C0D1823F8712BBA070
+// LINT_TAG D50D7F96933E3BEDD990A4D3411F46FC1717DE38AC89EE7C2F1BDE012882C039
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,26 +13,28 @@ import projectList from './projectList/projectList';
 import projectFormView from './projectFormView/projectFormView';
 import projectService from './project.svc';
 import projectDomain from './project.domain';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 let project = angular.module('projectCodeMaintenance', [
-        'ui.router',
-        'ui.bootstrap',
-        projectQuery.name,
-        projectList.name,
-        projectFormView.name
-    ])
+    'ui.router',
+    'ui.bootstrap',
+    projectQuery.name,
+    projectList.name,
+    projectFormView.name,
+    messageDialogBox.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.codemaintenance.project', {
-                abstract: true,
-                url: '/project',
-                template: '<project></project>'
+                "abstract": true,
+                "url":      '/project',
+                "template": '<project></project>'
             });
     })
     .directive('project', projectComponent)
     .factory('projectDomain', projectDomain.factory)
-    .factory('projectService', projectService.factory)
+    .factory('projectService', projectService.factory);
 export default project;

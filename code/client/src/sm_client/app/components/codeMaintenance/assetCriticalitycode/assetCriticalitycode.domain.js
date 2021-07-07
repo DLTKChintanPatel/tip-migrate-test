@@ -1,4 +1,4 @@
-// LINT_TAG F5268A159D2CE4DF5422014635E10BA7275C16C3FAE3659B93C0A36B71376EE5
+// LINT_TAG 7E73FA798D746B1AFCCBD437B7B70D877133716678A26F8E3AC94ED6766A33B1
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,6 @@ class AssetCriticalitycodeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.deleteOrReactivateDataFinished = false;
         //this.currentSelectedRecord = [];
     }
 

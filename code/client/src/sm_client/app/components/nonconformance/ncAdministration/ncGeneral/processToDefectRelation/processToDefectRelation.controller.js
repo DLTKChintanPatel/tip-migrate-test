@@ -1,4 +1,4 @@
-// LINT_TAG F5B3403594DEB6B5AB415546F1A849866CB6456B1C16BE41A9EC55DA6AA2A8C3
+// LINT_TAG C137EFE595C879807358143C2C04015D744EE8F0634409D38D4B818A8310FE56
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -60,73 +60,36 @@ class ProcessToDefectRelationController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.processList && this.domain.processList.length > 1 && this.domain.selectedProcessIndex > 0) {
-            this.domain.selectedProcessIndex--;
-            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex];
-            this.getProcessData(this.domain.selectedProcess);
-        }
+        this.domain.selectedProcessIndex--;
+        this.setRecord(this.domain.processListGridData[this.domain.selectedProcessIndex]);
     }
 
     nextRecord() {
-        if (this.domain.processList && this.domain.processList.length > 1 && this.domain.selectedProcessIndex < this.domain.processList.length - 1) {
-            this.domain.selectedProcessIndex++;
-            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex];
-            this.getProcessData(this.domain.selectedProcess);
-        }
+        this.domain.selectedProcessIndex++;
+        this.setRecord(this.domain.processListGridData[this.domain.selectedProcessIndex]);
     }
 
     firstRecord() {
-        if (this.domain.processList && this.domain.processList.length > 1) {
-            this.domain.selectedProcessIndex = 0;
-            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex];
-            this.getProcessData(this.domain.selectedProcess);
-        }
+        this.domain.selectedProcessIndex = 0;
+        this.setRecord(this.domain.processListGridData[this.domain.selectedProcessIndex]);
     }
 
     lastRecord() {
-        if (this.domain.processList && this.domain.processList.length > 1) {
-            this.domain.selectedProcessIndex = this.domain.processList.length - 1;
-            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex];
-            this.getProcessData(this.domain.selectedProcess);
-        }
+        this.domain.selectedProcessIndex = this.domain.processListGridData.length - 1;
+        this.setRecord(this.domain.processListGridData[this.domain.selectedProcessIndex]);
     }
 
-    allowFirst() {
-        let result = (this.domain.selectedProcessIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    setRecord(record) {
+        this.domain.selectedProcess = record;
+        this.getProcessData(record);
     }
 
     allowPrev() {
-        let result = (this.domain.selectedProcessIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+        return this.domain.processListGridData && !this.domain.recordEdited && this.domain.selectedProcessIndex > 0;
     }
 
     allowNext() {
-        let result = false;
-        if (this.domain.processList) {
-            result = (this.domain.selectedProcessIndex < (this.domain.processList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if (this.domain.processList) {
-            result = (this.domain.selectedProcessIndex < (this.domain.processList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+        return this.domain.processListGridData && this.domain.selectedProcessIndex < this.domain.processListGridData.length - 1 && !this.domain.recordEdited;
     }
 }
 export default ProcessToDefectRelationController;

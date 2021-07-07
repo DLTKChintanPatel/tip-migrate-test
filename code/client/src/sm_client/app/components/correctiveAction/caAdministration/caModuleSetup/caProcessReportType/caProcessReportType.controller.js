@@ -1,4 +1,4 @@
-// LINT_TAG D31BFA782CE25CDFF4A3D6A363C1425E3FB53BBEAB68DB6AB7381B023461571C
+// LINT_TAG 2042DEB2114E4100D8DADB921983A4A0A2ACB3821F96F2DF61BFCA9154263E73
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -254,6 +254,14 @@ class CaProcessReportTypeController extends ComponentController {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
+    }
+
+    allowPrev () {
+        return ( this.domain.caProcessReportTypeGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.caProcessReportTypeGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.caProcessReportTypeGridData.length - 1 ) ) ? true : false;
     }
 
     cleanup ( eventType, event ) {

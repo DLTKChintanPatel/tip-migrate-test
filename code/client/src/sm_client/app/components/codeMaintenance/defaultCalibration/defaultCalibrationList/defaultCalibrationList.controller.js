@@ -1,4 +1,4 @@
-// LINT_TAG 6E3AEE47B0D7324EAC104A33C68E2176106803857060339935EE0204C80B19D0
+// LINT_TAG 7AB8F96A51A21176AC3F144B22942630ED319E827FC11296752374EB3A8FCAC9
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -70,7 +70,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
 
     loadListData () {
         this.defaultCalibrationList = this.specificcalibrationdomain.criteriaGridData ? this.specificcalibrationdomain.criteriaGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.defaultCalibrationList );
 
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    this.defaultCalibrationList,
@@ -190,8 +189,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         gridConfig.stateStoring = initGridStateStoring( this, this.defaultCalibrationListGridContainer, this.defaultCalibrationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.defaultCalibrationListGridContainer, this.defaultCalibrationListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.defaultCalibrationList );
         };
         return gridConfig;
     }

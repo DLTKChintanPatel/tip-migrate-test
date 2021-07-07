@@ -10,8 +10,8 @@ class RskTypeRelApprovalGroupService {
         return this.dataService.getRskTypeApprGroupRelList(params).then(result => result.data);
     }
 
-    updateSaveCaApprGroupRelRecord(params) {
-        return this.dataService.updateSaveCaApprGroupRelRecord(params).then(result => result.data);
+    updateSaveRskApprGroupRelRecord(params) {
+        return this.dataService.updateSaveRskApprGroupRelRecord(params).then(result => result.data);
     }
 
     deleteRskTypeApprGroupRelRecord(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG 86926A3DD975439720D257D750B61195CEA529BBD8B0455C9691B89DADB35707
+// LINT_TAG 3D9758FE24D38EB274033B9BB55B2B08944636CBBA4BB7D9C37F9E7197A5646
 'use strict';
 import $log from 'hlog';
 import StockRoomLocationController from '../stockRoomLocation.controller';
@@ -25,6 +25,7 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {};
+        this.domain.active = true;
     }
 
     queryData() {

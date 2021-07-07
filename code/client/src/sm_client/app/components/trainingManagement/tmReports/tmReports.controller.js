@@ -1,4 +1,4 @@
-// LINT_TAG 45DD7616509B37FFA51F3FFF2DA00114018126F6E4ADD2CAA725F59708FE72FB
+// LINT_TAG C8673A95AB6797CEA02921DCEF3B94DD78A9C1BE39CB6964CFEBFEDE1E378585
 'use strict';
 
 import ComponentController from '../../components.controller';
@@ -40,18 +40,6 @@ class TmReportsController extends ComponentController {
                     this.domain.tmPwadmin = data.data.tmPwadmin;
                 }
             });
-    }
-
-    downloadReport(result) {
-        let contentDispositionHeader = result.headers('Content-Disposition');
-        let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-        let file = new Blob([ result.data ], { "type": 'octet/stream' });
-        let dllink = document.createElement('a');
-        dllink.href = window.URL.createObjectURL(file);
-        dllink.setAttribute("download", fileName);
-        document.body.appendChild(dllink);
-        dllink.click();
-        document.body.removeChild(dllink);
     }
 }
 

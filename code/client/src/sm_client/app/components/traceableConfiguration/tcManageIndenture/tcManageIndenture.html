@@ -55,7 +55,7 @@
 <!--            </li>-->
         </ul>
         <button class="btn btn-md btn-sm btn-default; pull-right" ng-disabled = "vm.disablePrintButton()" ng-click = "vm.printTraceableConfigReport()">{{vm.vari[0].PRINT}}</button>
-        <button class="btn btn-md btn-sm btn-default; pull-right" ui-sref="app.traceableconfiguration.tcdetail" >{{vm.vari[0].OK}}</button>
+        <button class="btn btn-md btn-sm btn-default; pull-right" ng-click="vm.clickOk()" >{{vm.vari[0].OK}}</button>
         <div class="row margin-btn-rows">
             <div class="{{vm.chartWidth}}">
                 <div class="white-bk">

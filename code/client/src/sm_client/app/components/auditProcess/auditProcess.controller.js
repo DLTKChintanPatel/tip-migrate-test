@@ -1,4 +1,4 @@
-// LINT_TAG 403DC71B0B561758F922A6DC4BFBBE25763ADDF6C484F727C5B6EBCBABAF97A4
+// LINT_TAG 6F0B072C45433623AFEFBEB30111F9725CB93A94CD00FD5A6B9D25828F257C19
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -6,6 +6,8 @@ import GridController from '../grid/grid.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport, openReportOption } from './../common/emailReport/emailReport.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class AuditProcessController extends ComponentController {
     constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -21,6 +23,7 @@ class AuditProcessController extends ComponentController {
         this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -109,6 +112,9 @@ class AuditProcessController extends ComponentController {
     }
 
     canDeleteAudit() {
+        if (this.domain.recordChanged) {
+            return true;
+        }
         if ((this.domain.isAuditReadOnly)) {
             return true;
         }
@@ -202,7 +208,7 @@ class AuditProcessController extends ComponentController {
 
     canEditAudits() {
         let allowScheduling = false;
-        if ((!this.domain.isAuditReadOnly) && (!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if (!this.domain.recordChanged && (!this.domain.isAuditReadOnly) && (!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             allowScheduling = true;
         }
         return allowScheduling;
@@ -228,7 +234,9 @@ class AuditProcessController extends ComponentController {
     }
 
     saveChanges() {
-        this.scope.$broadcast('AM_RECORD_SAVE');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('AM_RECORD_SAVE');
+        });
     }
 
     viewReactivateButton() {
@@ -795,15 +803,17 @@ class AuditProcessController extends ComponentController {
     }
 
     cancelChanges() {
-        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
-            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
-            this.scope.$broadcast('AM_RECORD_CHANGED');
-            this.unlockAudit();
-            this.clearRecordChanged();
-        } else {
-            this.clearRecordChanged();
-            this.$state.go('app.auditprocess.auditlist');
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
+                this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
+                this.scope.$broadcast('AM_RECORD_CHANGED');
+                this.unlockAudit();
+                this.clearRecordChanged();
+            } else {
+                this.clearRecordChanged();
+                this.$state.go('app.auditprocess.auditlist');
+            }
+        });
     }
 
     // showAuditTrail() {
@@ -831,10 +841,8 @@ class AuditProcessController extends ComponentController {
     }
 
     reportSelectChoice(choice) {
-        let form = this.constructDownloadForm();
         if (choice == 'download') {
-            form.submit();
-            document.body.removeChild(form);
+            downloadFileFromServer('POST', 'am/getReport', this.prepParamsForReport());
         } else if (choice == 'email') {
             openEmailReport(this, this.prepParamsForReport(), 'AmProcessReportDTO');
         }
@@ -852,33 +860,33 @@ class AuditProcessController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm() {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'am/getReport';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-        let params = this.prepParamsForReport();
-        this.addFieldsToDownloadForm(params, form);
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'am/getReport';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+    //     let params = this.prepParamsForReport();
+    //     this.addFieldsToDownloadForm(params, form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm(params, form) {
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    // addFieldsToDownloadForm(params, form) {
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};
@@ -1017,6 +1025,8 @@ class AuditProcessController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;

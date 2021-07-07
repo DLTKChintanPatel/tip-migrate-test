@@ -1,9 +1,9 @@
-// LINT_TAG F0AAA76D06681A61492F56C1290E4C7A8648DAB115B72A9CC624940B7F568B78
+// LINT_TAG 81D1EA3A61BA150941A6AFF424B7445B1A8858A1B8E9319B082E608BEA0F37A9
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
@@ -94,6 +94,7 @@ class LoginIdDetailsController extends LoginIdController {
             this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
         }
         this.domain.digitalSignatureAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
+        this.domain.allAttachmentBarSettings = [ this.domain.digitalSignatureAttachmentSettings ];
     }
 
     saveDigitalSignatureAttachment(attachmentGrp) {

@@ -1,4 +1,4 @@
-// LINT_TAG E62A57D855116A6053E8DDD45AE56243599634F38E47D7FD0D64B03FD891ACF2
+// LINT_TAG 758ECE34FB21486A99FE2E60DA3E3D3AF1AD5722EE17AC8DF37F2E895DF1FB1A
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -33,7 +33,7 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         this.commodityCodeListExpanded = true;
         this.partGroupListExpanded = false;
         this.clauseCodeListExpanded = false;
-        
+
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -109,8 +109,6 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCommodityRelListGridContainer, self.riCommonCommodityRelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riCommonCommodityRelListGridContainer, self.riCommonCommodityRelListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riCommonCommodityRelList );
         };
         return gridConfig;
     }
@@ -132,8 +130,6 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.riCommonPartGroupRelListGridContainer, self.riCommonPartGroupRelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riCommonPartGroupRelListGridContainer, self.riCommonPartGroupRelListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riCommonPartGroupRelList );
         };
         return gridConfig;
     }
@@ -155,8 +151,6 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.riCommonClauseRelListGridContainer, self.riCommonClauseRelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riCommonClauseRelListGridContainer, self.riCommonClauseRelListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riCommonClauseRelList );
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG CC5D155459E37AAF53A3F6F4E3CFD645B516FBB8C9D53ECEAE296A83D0B297A6
+// LINT_TAG 3220E1C5C2194B11C7EA5DA41085A17263F02487E3E0D043CE7C5990E870693D
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -124,6 +124,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
         this.setupAttachBars( this.exportLicenseFormViewAttachSettings );
         this.setupAttachBars( this.auditExportLicenseAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.exportLicenseFormViewAttachSettings,
+            this.auditExportLicenseAttachSettings
+        ];
 
         this.exportLicenseFormViewAttachSettings.businessUnit = ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) ? this.domain.currentSelectedRecord.businessUnit : this.exportLicenseFormViewAttachSettings.businessUnit;
         this.auditExportLicenseAttachSettings.businessUnit = (this.domain.currentSelectedRecord &&  this.domain.currentSelectedRecord.businessUnit ) ? this.domain.currentSelectedRecord.businessUnit : this.auditExportLicenseAttachSettings.businessUnit;
@@ -215,7 +219,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.auditUpperPartNumRelList = [];
         this.auditUpperPartNumRelListGridConfig = this.getAuditUpperPartNumRelListGridConfigs();
         this.auditLowerPartNumRelList = [];
-        this.auditLowerPartNumRelListGridConfig = this.getAuditLowerPartNumRelListGridConfigs();
+        this.auditLowerPartNumRelListGridConfig = this.getAuditLowerPartNumRelListGridConfigs(this);
 
         let params = {
             "elsn":         this.domain.currentSelectedRecord.elsn,
@@ -539,7 +543,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     //Audit Trail Upper Part Num Rel
-    getAuditLowerPartNumRelListGridConfigs() {
+    getAuditLowerPartNumRelListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getAuditLowerPartNumRelListColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;

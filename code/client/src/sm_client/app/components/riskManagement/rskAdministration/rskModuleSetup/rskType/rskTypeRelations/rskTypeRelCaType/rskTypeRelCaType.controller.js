@@ -26,8 +26,9 @@ class RskTypeRelCaTypeController extends RskTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.isAddingReportTypeRelation = true;
-        this.gridContainer = "rskTypeRelCaType";
-        this.rskTypeRelCaTypeListGenericName = this.enums.RSK_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME;
+        //this.gridContainer = "rskTypeRelCaType";
+        this.rskTypeRelCaTypeListgridContainer = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER;
+        this.rskTypeRelCaTypeListGenericName = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
         if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -43,7 +44,7 @@ class RskTypeRelCaTypeController extends RskTypeController {
         let params = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.rskTypeRelCaTypeService.getCaReportTypeList(params).then(data => {
+        this.rskTypeRelCaTypeService.getCaTypeCurrentList(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -232,8 +233,8 @@ class RskTypeRelCaTypeController extends RskTypeController {
             "businessUnit":              this.userData.businessUnit
         };
 
-        if (params.rskTypeReportTypeRelRecord.caRptType) {
-            this.rskTypeRelCaTypeService.updateSaveCaReportTypeRelRecord(params).then(data => {
+        if (params.rskTypeReportTypeRelRecord.caType) {
+            this.rskTypeRelCaTypeService.updateSaveRskTypeRelCaTypeRecord(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

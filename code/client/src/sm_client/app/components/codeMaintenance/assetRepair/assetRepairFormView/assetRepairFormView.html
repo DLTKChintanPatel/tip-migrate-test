@@ -32,8 +32,8 @@
     <div class="row">
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                <input type="text" ng-change="vm.recordEdited()" maxlength="20" ng-disabled="vm.isDisabled()" class="form-control" ng-model="vm.record.purchaseOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:3')" >
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
+                <input type="text" ng-change="vm.recordEdited()" maxlength="20" ng-disabled="vm.isDisabled()" class="form-control" ng-model="vm.record.purchaseOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_NUMBER', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:3')" >
                 <span ng-click="vm.openPoNumberFindForm()" ng-if="!vm.isDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>

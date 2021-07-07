@@ -1,8 +1,9 @@
-// LINT_TAG 27D06F9E998D9D44D1D52182765FDC3FA9AFB2A35ADE7DBD35F6ACB870C4CCAF
+// LINT_TAG 28FC6AC2CEAEE0D16F8730944D5FFE35563BDA6B9D34B2AF47702E70BF91CD42
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../trainingManagement.controller';
 import lodash from 'lodash';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class TmSetupController extends TrainingManagementController {
     constructor(tmsetupservice, dataService, $state, tmsetupdomain, $stateParams, $q, $scope) {
@@ -15,6 +16,7 @@ class TmSetupController extends TrainingManagementController {
         this.tmSetupService = tmsetupservice;
         this.vari = this.dataService.returnLanguage();
         this.$state = $state;
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -65,13 +67,15 @@ class TmSetupController extends TrainingManagementController {
     }
 
     cancelEdit() {
-        this.resetFlags();
-        if (this.domain.originalGridData.length > 0) {
-            this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
-            this.tmParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-        } else {
-            this.domain.currentSelectedRecord = {};
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.resetFlags();
+            if (this.domain.originalGridData.length > 0) {
+                this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
+                this.tmParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+            } else {
+                this.domain.currentSelectedRecord = {};
+            }
+        });
     }
 
     resetFlags() {
@@ -194,43 +198,45 @@ class TmSetupController extends TrainingManagementController {
     }
 
     saveDataToDb() {
-        if (this.domain.currentSelectedRecord) {
-            this.domain.currentSelectedRecord.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentsText);
-            let params = {
-                "tmSetupRecord": this.domain.currentSelectedRecord,
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
-            };
-            this.dataService.updateTmSetup(params).then(data =>{
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#tmParamsParentWarningModal").modal("show");
-                } else {
-                    if (data.data.tmSetupRecord) {
-                        this.resetFlags();
-                        if (this.domain.originalGridData.length > 0) {
-                            this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
-                            this.domain.currentSelectedRecord.isActive = "F";
-                            this.domain.originalGridData[0] = angular.copy(this.domain.currentSelectedRecord);
-                            data.data.tmSetupRecord.isActive = "T";
-                            this.domain.currentRecordIndex = 0;
-                            this.domain.currentSelectedRecord = {};
-                            this.domain.currentSelectedRecord = data.data.tmSetupRecord;
-                            this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-                            this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
-                            this.domain.originalGridData.splice(0, 0, this.domain.currentSelectedRecord);
-                        } else {
-                            this.domain.currentRecordIndex = 0;
-                            this.domain.currentSelectedRecord = {};
-                            this.domain.currentSelectedRecord = data.data.tmSetupRecord;
-                            this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-                            this.domain.originalGridData.push(this.domain.currentSelectedRecord);
-                            this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.currentSelectedRecord) {
+                this.domain.currentSelectedRecord.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentsText);
+                let params = {
+                    "tmSetupRecord": this.domain.currentSelectedRecord,
+                    "businessUnit":  this.domain.currentSelectedRecord.businessUnit
+                };
+                this.dataService.updateTmSetup(params).then(data =>{
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element("#tmParamsParentWarningModal").modal("show");
+                    } else {
+                        if (data.data.tmSetupRecord) {
+                            this.resetFlags();
+                            if (this.domain.originalGridData.length > 0) {
+                                this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
+                                this.domain.currentSelectedRecord.isActive = "F";
+                                this.domain.originalGridData[0] = angular.copy(this.domain.currentSelectedRecord);
+                                data.data.tmSetupRecord.isActive = "T";
+                                this.domain.currentRecordIndex = 0;
+                                this.domain.currentSelectedRecord = {};
+                                this.domain.currentSelectedRecord = data.data.tmSetupRecord;
+                                this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
+                                this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+                                this.domain.originalGridData.splice(0, 0, this.domain.currentSelectedRecord);
+                            } else {
+                                this.domain.currentRecordIndex = 0;
+                                this.domain.currentSelectedRecord = {};
+                                this.domain.currentSelectedRecord = data.data.tmSetupRecord;
+                                this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
+                                this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+                                this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+                            }
+                            this.$state.go( this.$state.current.name, {},  { "reload": this.$state.current.name } );
                         }
-                        this.$state.go( this.$state.current.name, {},  { "reload": this.$state.current.name } );
                     }
-                }
-            });
-        }
+                });
+            }
+        });
     }
 
     navToValidationTab() {

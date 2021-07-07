@@ -1,4 +1,4 @@
-// LINT_TAG 5058AD8E55AE3C02DD120584578BD5100FCC5214AF4ABFBEA823738BA4A56A6B
+// LINT_TAG 733FA3C6D95EB069F500490A5C79CCBAE53EF7B599F9662F6A3AA4B26F408C83
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1040,7 +1040,8 @@ class ncClosureController extends NonconformanceController {
                     this.setIsStatusViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
-                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ) {
+                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' ||
+                                this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1048,7 +1049,8 @@ class ncClosureController extends NonconformanceController {
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
-                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) {
+                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
+                                || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC || !this.domain.relatedNcTypeAllowsEdit) ) {
                             this.setScreenViewOnly();
                         }
                     } else {

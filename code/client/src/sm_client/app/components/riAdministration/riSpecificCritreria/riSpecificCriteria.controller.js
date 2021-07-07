@@ -1,4 +1,4 @@
-// LINT_TAG 6ED2AFED1BD1D3BC3FAE6E16219BFF59D5F4A5B2330850AD6135A2555B71C3C5
+// LINT_TAG 3D9FE4ADA15BABA8994155B74234C21B9513A152268D60528F3EADA18E0474D3
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -80,6 +80,8 @@ class RiSpecificCriteriaController extends ComponentController {
         this.isCritCreated = false;
 
         this.showError = false;
+
+        this.setReadOnlyFlags();
 
         super.activate();
     }
@@ -897,8 +899,6 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring(this, this.specCritWizListGridContainer, this.specCritWizListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.specCritWizListGridContainer, this.specCritWizListGenericName, this.gridConfigList, this.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.specCritWizList);
         };
         return gridConfig;
     }
@@ -910,8 +910,6 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring(this, this.newSpecCritGridContainer, this.newSpecCritGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.newSpecCritGridConfig);
         };
         return gridConfig;
     }
@@ -923,8 +921,6 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.height = 350;
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.prevSpecCritGridConfig);
         };
         return gridConfig;
     }
@@ -1513,6 +1509,12 @@ class RiSpecificCriteriaController extends ComponentController {
                     });
             }
         }
+    }
+
+    setReadOnlyFlags() {
+        this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
     }
 }
 

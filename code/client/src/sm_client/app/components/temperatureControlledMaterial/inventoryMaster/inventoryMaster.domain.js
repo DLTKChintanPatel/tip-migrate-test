@@ -1,4 +1,4 @@
-// LINT_TAG 9F36F73845073F056CD13C852741A16936D8DCC81132CEAFEEB606660BFBD5A4
+// LINT_TAG C4A25588E1C93928402BCC974CB3880A79EEC1056E81D8047711EED7F4D541CC
 'use strict';
 
 const AP = new WeakMap();
@@ -37,6 +37,7 @@ class InventoryMasterDomain {
         this.clearRequalificationData();
 
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
+        this.allAttachmentBarSettings = [];
     }
 
     clearRequalificationData() {

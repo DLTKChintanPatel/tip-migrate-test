@@ -1,4 +1,4 @@
-// LINT_TAG 80BD785FBE8C6B6D336E488B1511DAC8EE2F4F07CF6552F7790DB6C75F0319DC
+// LINT_TAG 585B950A3E182C8D5966E84BED2B91E4C15BE4D72CFF0D044EA8E9A82653F47D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,6 +38,7 @@ class RiCommonCriteriaController extends ComponentController {
         this.domain.allAttachmentBarSettings = [];
 
         super.activate();
+        this.validateUnAuthorizedAccess("RIfrmRICommCrit70");
     }
 
     getRiSetup () {
@@ -277,31 +278,40 @@ class RiCommonCriteriaController extends ComponentController {
                     }
                 } else {
                     self.fixDecimalPrecision(data.data.critRecord);
+                    let index = self.domain.criteriaGridData.findIndex(row => row.critCode == self.domain.selectedListRow.critCode && row.businessUnit == self.domain.selectedListRow.businessUnit);
                     if (params.isUpdating) {
+                        if (index != -1) {
+                            this.domain.criteriaGridData[index] = data.data.critRecord;
+                        }
                         self.domain.currentGridResults[self.domain.currentCritRecordIndex] = data.data.critRecord;
                     } else if (params.isCreating) {
-                        self.domain.criteriaGridData.push( data.data.critRecord );
-                        self.domain.currentCritRecordIndex = self.domain.criteriaGridData.length - 1;
+                        self.domain.criteriaGridData.push(data.data.critRecord);
+                        self.domain.currentGridResults.push(data.data.critRecord);
+                        self.domain.currentCritRecordIndex = self.domain.currentGridResults.length - 1;
                     } else if (params.isDeleting) {
-                        if ( self.domain.criteriaGridData && self.domain.criteriaGridData.length > 0 ) {
-                            let rowIndex = self.domain.criteriaGridData.indexOf( self.domain.selectedListRow );
-                            if ( rowIndex > -1 ) {
-                                self.domain.criteriaGridData.splice( rowIndex, 1 );
+                        if (index != -1) {
+                            self.domain.criteriaGridData.splice(index, 1);
+                        }
+                        if (self.domain.currentGridResults.length > 0) {
+                            self.domain.currentGridResults.splice(self.domain.currentCritRecordIndex, 1);
+                            if (self.domain.currentCritRecordIndex > 0) {
+                                self.domain.currentCritRecordIndex--;
                             }
                         }
-                        if (self.domain.currentGridResults && self.domain.currentGridResults.length > 0) {
-                            let rowIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
-                            if (rowIndex > -1) {
-                                self.domain.currentGridResults.splice(rowIndex, 1);
-                            }
+
+                        if (self.domain.criteriaGridData.length == 0) {
+                            self.domain.selectedListRow = null;
+                            self.domain.originalRecord = null;
+                            self.$state.go("app.ricommoncriteria.ricommoncriteriaquery");
                         }
-                        self.domain.selectedListRow = null;
-                        self.domain.originalRecord = null;
-                        self.$state.go("app.ricommoncriteria.ricommoncriterialist", {}, { "reload": 'app.ricommoncriteria.ricommoncriterialist' });
+
+                        self.setRecord(self.domain.currentGridResults[self.domain.currentCritRecordIndex], self.Scope);
+                        self.critCodeScope.$broadcast('DATA_DELETED');
+
                         return;
                     }
 
-                    self.setRecord( data.data.critRecord, self.Scope );
+                    self.setRecord(data.data.critRecord, self.Scope );
                 }
             });
         });

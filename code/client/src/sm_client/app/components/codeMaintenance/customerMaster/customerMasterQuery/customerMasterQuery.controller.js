@@ -1,4 +1,4 @@
-// LINT_TAG D23496BE29B7CD18D547381801E51BC84D906991AA5B62746093D5668CDF3350
+// LINT_TAG FEF7EC009B563D03AE167BCA151C7DD4B9A8FA4B6AE2F711E8FDDC1FE7C03E5C
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -46,6 +46,7 @@ class CustomerMasterQueryController extends CustomerMasterController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
@@ -70,9 +71,10 @@ class CustomerMasterQueryController extends CustomerMasterController {
                     this.scope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.customerListGridData = data.data.customerMasterQueryList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.originalGridData = data.data.customerMasterQueryList;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.gridSettings = {};
                     this.navToListTab();
                 }
             } );

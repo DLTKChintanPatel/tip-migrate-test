@@ -1,4 +1,4 @@
-// LINT_TAG B141F17FD403DD0386B848943F9ED67E1E2A24D3D31A99CDBE6DE845FEE0C01D
+// LINT_TAG B47A75EB52F82A11E88448CC9D527875EA0DA5FB36BC308832EC24F62822CEEB
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -78,6 +78,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         // };
 
         this.setupAttachBars( this.homeScreenCommentsAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.homeScreenCommentsAttachSettings ];
         this.homeScreenCommentsAttachSettings.businessUnit = this.domain.currentBuRecord.businessUnit;
         this.homeScreenCommentsAttachSettings.canInsertAttachment = this.domain.currentBuRecord.attachmentInsert == "T";
         this.homeScreenCommentsAttachSettings.canShowProprietary = this.domain.currentBuRecord.proprietaryAttachments == "T";

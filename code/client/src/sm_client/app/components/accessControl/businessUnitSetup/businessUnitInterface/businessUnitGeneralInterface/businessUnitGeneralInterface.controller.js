@@ -108,6 +108,15 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                     this.userData.interfaceProfileListForCurrentBU = angular.copy(this.interfaceProfiles);
                 }
                 if (this.interfaceProfiles) {
+                    this.interfaceProfiles = this.interfaceProfiles.map(row => {
+                        row.erpProperties = JSON.parse(row.erpPropertiesString);
+                        if (row.mrpType === 'SAP' && !row.erpProperties) {
+                            row.erpProperties = {
+                                "sapNamespace": "/TIP/TIPQADATA_SRV_01"
+                            };
+                        }
+                        return row;
+                    });
                     this.domain.hasOracleInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "ORACLE").length;
                     this.domain.hasDeltekInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "DELTEK").length;
                 }
@@ -169,8 +178,33 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         angular.element("#interfaceProfileModal").modal("show");
     }
 
+    validateSapProfile(data) {
+        let errorMessage = "";
+        if (!data.dbConnUrl) {
+            errorMessage = this.vari[0].PLEASE_ENTER_WEBSERVICE_URL + "<br>";
+        }
+        if (!data.erpProperties || !data.erpProperties.sapClientId) {
+            errorMessage += this.vari[0].PLEASE_ENTER_SAP_CLIENT_ID + "<br>";
+        }
+        if (!data.erpProperties || !data.erpProperties.sapNamespace) {
+            errorMessage += this.vari[0].PLEASE_ENTER_SAP_NAMESPACE;
+        }
+        return errorMessage;
+    }
+
     softWarningMessageClickYes() {
         let params = angular.copy(this.queryData);
+        if(params.mrpType === 'SAP') {
+            let errorMessage = this.validateSapProfile(params);
+            if(errorMessage) {
+                this.warningMessage = errorMessage;
+                angular.element("#interfaceProfileWarningModal").modal("show");
+                return;
+            }
+        }
+        if (params.erpProperties) {
+            params.erpPropertiesString = JSON.stringify(params.erpProperties);
+        }
         if (params.profileName) {
             params.deleteProfile = false;
             params.isCreating = this.isProfileEditable;
@@ -546,6 +580,15 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     onMrpChange() {
         this.geMrpVersions();
         this.changeInterfaceConfigurationLabel(this.queryData.mrpType);
+        this.setInterfaceProfileDefaultValues(this.queryData.mrpType);
+    }
+
+    setInterfaceProfileDefaultValues(mrpType) {
+        if (mrpType === 'SAP') {
+            this.queryData.erpProperties = {
+                'sapNamespace': "/TIP/TIPQADATA_SRV_01"
+            };
+        }
     }
 
     changeInterfaceConfigurationLabel(mrpType) {
@@ -565,7 +608,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "webServiceUrl": this.queryData.dbConnUrl,
             "username":      this.queryData.schemaName,
             "password":      this.queryData.schemaPassword,
-            "testUrl":       "TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '43' and Werks eq '0001' &$expand=NavItemPartNo&"
+            "testUrl":       "/sap/bc/ping?sap-client=" + this.queryData.erpProperties.sapClientId
         };
 
         this.dataService.testRestConnection(params).then(data => {

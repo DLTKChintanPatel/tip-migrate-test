@@ -1,4 +1,4 @@
-// LINT_TAG 914BE725985901A222112CB2254973A50DC756B1C8A46F597381F334C31E9A16
+// LINT_TAG C406688907B0FF94FCC038885F2355C4C6F4D339769323D2DAE27974EB0F5F93
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -116,6 +116,15 @@ class maintainenceController extends configurationInterface {
                             agentClasses[i].forEach(column => {
                                 let columnJson = {};
                                 columnJson.alignment = 'center';
+                                if (column.columnName == 'VNumber') {
+                                    column.columnName = 'vnumber';
+                                }
+                                if (column.columnName == 'VName') {
+                                    column.columnName = 'vname';
+                                }
+                                if (column.columnName == 'VType') {
+                                    column.columnName = 'vtype';
+                                }
                                 columnJson.dataField = column.columnName;
                                 columnJson.dataType = column.dataType;
                                 // columnJson.caption = column.caption;
@@ -400,7 +409,7 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM;
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     agent = {
                         "grid": "personnelBumJob"
                     };
@@ -874,13 +883,12 @@ class maintainenceController extends configurationInterface {
                 }
                 break;
             case "Inventory":
-                saveRequest.stgSnTransactionsData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgLotTransactionsData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgInvTransactionData = toBeSavedOrUpdatedRows[0];
                 break;
             case "Personnel":
                 saveRequest.stgPersonnelData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgPersonnelBumData = toBeSavedOrUpdatedRows[1];
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     saveRequest.stgPersonnelBumJobData = toBeSavedOrUpdatedRows[2];
                 }
                 break;
@@ -1362,7 +1370,7 @@ class maintainenceController extends configurationInterface {
             case "Personnel":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];
-                if (this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgPersonnelBumJobData ? agentGridData.stgPersonnelBumJobData : [];
                 }
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
@@ -1376,14 +1384,8 @@ class maintainenceController extends configurationInterface {
                 }
                 break;
             case "Inventory":
-                if (parentGrid == 'snTransactions') {
-                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnTransactionsData ? agentGridData.stgSnTransactionsData : [];
-                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-                } else if (parentGrid == 'lotTransactions' && this.queryData.mrpType === "ORACLE") {
-                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgLotTransactionsData ? agentGridData.stgLotTransactionsData : [];
-                    return this.agentMaintenanceGrid[this.agentGrids[1].grid];
-                }
-                break;
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgInvTransactionData ? agentGridData.stgInvTransactionData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Receiver":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverData ? agentGridData.stgReceiverData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgSerialNumData ? agentGridData.stgSerialNumData : [];

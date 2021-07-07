@@ -1,4 +1,4 @@
-// LINT_TAG 995AD8C5154744CB050024DB3C0FA0C3044A30505EE483BA121D8A98D767BA25
+// LINT_TAG E76CC811744DBE9E400E71D1DA0764B8D0587EFAA0D47D33D741044C867F5FD4
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,24 @@ class WorkOrderTypeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +42,7 @@ class WorkOrderTypeDomain {
 
     dumpToLog () {
         $log.info( 'WorkOrderTypeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new WorkOrderTypeDomain();

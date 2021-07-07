@@ -1,4 +1,4 @@
-// LINT_TAG 5C8E7E9BBF7D37326CE752FEA83C8B4D49532B491FF2D67AC89C6C088B366685
+// LINT_TAG 8FAC707BEBEF0440BE56FFF5D29C159B5B70918D757AE97DF36A7507CDD422DB
 'use strict';
 import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
@@ -65,9 +65,6 @@ class EndUsePartModelListController extends EndUsePartModelController {
         gridConfig.columns = self.endUsePartModelListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'infinite'
         };

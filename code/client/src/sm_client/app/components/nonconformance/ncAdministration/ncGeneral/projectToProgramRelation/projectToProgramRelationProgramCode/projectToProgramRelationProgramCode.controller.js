@@ -1,4 +1,4 @@
-// LINT_TAG 195680A20D994BA399C0A1D1F174F5FC9D9DFF5242D70B9E7BFA4051B52610ED
+// LINT_TAG E717B4F5BE35EAFB0B136941F72B0F8D2C7E896DA3C51106DA20C8207F8F646E
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -32,6 +32,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         }
 
         this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
         this.multiSelectProgramFindForm = false;
@@ -50,6 +51,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                 dataGrid.selectRows(self.selectedRelation, false);
             }
             self.relationDataEdited = false;
+            self.domain.recordEdited = false;
         });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
@@ -102,6 +104,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
     addProgramCodeRelation() {
         var self = this;
         this.relationDataEdited = true;
+        this.domain.recordEdited = true;
         this.relationNewRecord = true;
         let params = {
             "origBusinessUnit":     this.userData.businessUnit,
@@ -173,6 +176,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         }
 
         this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
     }
 
@@ -342,6 +346,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                                         options.data.programDesc = '';
                                     }
                                     self.relationDataEdited = true;
+                                    self.domain.recordEdited = true;
                                 },
                                 "onKeyDown": (e) => {
                                     if (e.event.keyCode == 9 || e.event.keyCode == 13) {
@@ -363,6 +368,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                                             options.data.programDesc = '';
                                         }
                                         self.relationDataEdited = true;
+                                        self.domain.recordEdited = true;
                                     }
                                 }
                             });
@@ -423,12 +429,14 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             this.ProgramGridkey.businessUnit = this.userData.businessUnit;
             this.ProgramGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
+            this.domain.recordEdited = true;
         }
     }
     //Find Form End
 
     saveProjectToProgramRel(data) {
         this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
 
         let params = {
@@ -495,6 +503,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                 } else {
                     if (this.multiSelectProgramFindForm) {
                         this.relationDataEdited = false;
+                        this.domain.recordEdited = false;
                         this.relationNewRecord = false;
                         this.multiSelectProgramFindForm = false;
                     }
@@ -508,6 +517,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
 
     setParamOnError() {
         this.relationDataEdited = true;
+        this.domain.recordEdited = true;
         this.relationNewRecord = true;
     }
     getCurrentDate() {

@@ -1,4 +1,4 @@
-// LINT_TAG E595B4BD4C8D3FF5061338F5AB003A971276AFB312525F63574F1B8BED17E943
+// LINT_TAG 628D05438BC51224D42E9E382AC86AC2CC26BE5F249366669BA8416ACD449BE5
 'use strict';
 
 import $log from 'hlog';
@@ -8,6 +8,7 @@ class ApqTypeController extends ComponentController {
     constructor(name, apqTypeService, dataService, $state, apqTypeDomain, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.scope = $scope;
+        this.useHistory = null;
         this.domain = apqTypeDomain;
         this.dataService = dataService;
         this.apqTypeService = apqTypeService;
@@ -140,14 +141,27 @@ class ApqTypeController extends ComponentController {
             "apqType":           this.domain.currentSelectedRecord,
             "isNew":             this.domain.newRecord,
             "isCommentsUpdated": this.domain.isCommentsUpdated,
-            "comments":          this.domain.comments
+            "comments":          this.domain.comments,
+            "useHistory":        this.useHistory
         };
         if (this.validateApqType(params)) {
             this.apqTypeService.saveOrUpdateApqType(params).then(data => {
-                if (data.message) {
+                if (data.message == "DUPLICATE_APQ_TYPE_USE_HISTORY") {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.useHistory = true;
+                            } else {
+                                this.useHistory = false;
+                            }
+                            this.saveChanges();
+                        });
+                } else if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.useHistory = null;
                     this.domain.currentSelectedRecordOriginalData = data.apqType;
                     this.prepareDataForUi(this.domain.currentSelectedRecordOriginalData);
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
@@ -160,7 +174,7 @@ class ApqTypeController extends ComponentController {
     }
 
     updateApqTypeGridData() {
-        if (this.domain.currentSelectedRecordOriginalData.typeRev > 1) {
+        if (!this.domain.newRecord) {
             if (this.domain.apqTypeGridOriginalData && this.domain.apqTypeGridOriginalData.length > 0) {
                 let rowIndex = this.domain.apqTypeGridOriginalData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
                 if (rowIndex != -1) {

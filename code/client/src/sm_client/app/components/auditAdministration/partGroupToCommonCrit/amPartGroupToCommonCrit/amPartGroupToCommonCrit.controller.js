@@ -1,4 +1,4 @@
-// LINT_TAG CCF8E94F0C3E3C0F0CEC4B0C0A73B30952F0D4572D86CFEBFA269A71CFEBD9EC
+// LINT_TAG C0FA14C87631992D133185670FA589D95EEBFFF2D8129B0765495955C6F4FDE8
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -186,13 +186,15 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                                 // },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    const currentCritCodes = self.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
-                                    if (currentCritCodes.includes(value)) {
-                                        self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                                        angular.element('#partGroupCritWarningModal').modal('show');
-                                    } else {
-                                        options.data.critCode = value;
-                                        self.relationDataEdited = true;
+                                    if (self.currentSelectedRecord.critCode != value) {
+                                        const currentCritCodes = self.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
+                                        if (currentCritCodes.includes(value)) {
+                                            self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                                            angular.element('#partGroupCritWarningModal').modal('show');
+                                        } else {
+                                            options.data.critCode = value;
+                                            self.relationDataEdited = true;
+                                        }
                                     }
                                 }
                             });

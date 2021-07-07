@@ -1,7 +1,8 @@
-// LINT_TAG D8A14836A4CBA08811D9F3A6783E70E11A88A911F060D29DF0B196B91D90B5B5
+// LINT_TAG 9EA2A45D2E72008D0A5443F9A9E1B3F671177E4A8994538F5609234E8E611B89
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class SnParamsCommentsController extends SnParamsController {
     constructor(snParamsCommentsService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -15,6 +16,7 @@ class SnParamsCommentsController extends SnParamsController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
+        this.hasSavedAttachmentBars = false;
 
         var self = this;
 
@@ -62,6 +64,7 @@ class SnParamsCommentsController extends SnParamsController {
         };
 
         this.setupAttachBars( this.snParamsAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.snParamsAttachmentSettings ];
     }
 
     loadSnSetupCommentsData() {
@@ -122,6 +125,16 @@ class SnParamsCommentsController extends SnParamsController {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snParamsCommentsWarningModal' ).modal( 'show' );
+                    } else {
+                        if (!this.hasSavedAttachmentBars) {
+                            event.preventDefault();
+                            let goingToState = super.getGoingToState();
+                            let goingToStateParams = super.getGoingToStateParams();
+                            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                this.hasSavedAttachmentBars = true;
+                                this.$state.go(goingToState, goingToStateParams);
+                            });
+                        }
                     }
                 }
                 doLogout = false;

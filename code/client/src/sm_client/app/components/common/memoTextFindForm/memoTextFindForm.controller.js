@@ -1,4 +1,4 @@
-// LINT_TAG 541370E015AFF4C86CB8FA4167403DA4914A2513802BEC527C5D48C0E20BA643
+// LINT_TAG 4EFC7510B0CFB8A53659A63A3A9D5BB168C1A91E257A54BE0990EF190962B985
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -225,6 +225,11 @@ export function openMemoTextFindForm(pageScope, type, addCheckBoxForText) {
     }
     angular.element('#mtffquery').trigger('click');
     parentScope = pageScope;
+    if (parentScope.name == 'auditIdentification') {
+        angular.element('#memoTextQueryStandardHeader').hide();
+    } else {
+        angular.element('#memoTextQueryAuditHeader').hide();
+    }
     moduleType = type;
     parentScope.setupAttachBars(memoFindFormAttachSettings);
 }

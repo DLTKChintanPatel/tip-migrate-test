@@ -1,4 +1,4 @@
-// LINT_TAG A14FB7BB447C90F6C4D9D0C8CF18C8C729AB17EE2420F2424DB30E8E02B9C7B2
+// LINT_TAG 550247A1D0BD681BAA7FD899D0322B22AE86C378445B7486021523FD3FCFE6AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -60,73 +60,36 @@ class ProjectToProgramRelationController extends ComponentController {
 
     //navigation
     prevRecord() {
-        if (this.domain.projectList && this.domain.projectList.length > 1 && this.domain.selectedProjectIndex > 0) {
-            this.domain.selectedProjectIndex--;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex];
-            this.getProjectData(this.domain.selectedProject);
-        }
+        this.domain.selectedProjectIndex--;
+        this.setRecord(this.domain.projectListGridData[this.domain.selectedProjectIndex]);
     }
 
     nextRecord() {
-        if (this.domain.projectList && this.domain.projectList.length > 1 && this.domain.selectedProjectIndex < this.domain.projectList.length - 1) {
-            this.domain.selectedProjectIndex++;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex];
-            this.getProjectData(this.domain.selectedProject);
-        }
+        this.domain.selectedProjectIndex++;
+        this.setRecord(this.domain.projectListGridData[this.domain.selectedProjectIndex]);
     }
 
     firstRecord() {
-        if (this.domain.projectList && this.domain.projectList.length > 1) {
-            this.domain.selectedProjectIndex = 0;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex];
-            this.getProjectData(this.domain.selectedProject);
-        }
+        this.domain.selectedProjectIndex = 0;
+        this.setRecord(this.domain.projectListGridData[this.domain.selectedProjectIndex]);
     }
 
     lastRecord() {
-        if (this.domain.projectList && this.domain.projectList.length > 1) {
-            this.domain.selectedProjectIndex = this.domain.projectList.length - 1;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex];
-            this.getProjectData(this.domain.selectedProject);
-        }
+        this.domain.selectedProjectIndex = this.domain.projectListGridData.length - 1;
+        this.setRecord(this.domain.projectListGridData[this.domain.selectedProjectIndex]);
     }
 
-    allowFirst() {
-        let result = (this.domain.selectedProjectIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+    setRecord(record) {
+        this.domain.selectedProject = record;
+        this.getProjectData(record);
     }
 
     allowPrev() {
-        let result = (this.domain.selectedProjectIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+        return this.domain.projectListGridData && this.domain.selectedProjectIndex > 0 && !this.domain.recordEdited;
     }
 
     allowNext() {
-        let result = false;
-        if (this.domain.projectList) {
-            result = (this.domain.selectedProjectIndex < (this.domain.projectList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if (this.domain.projectList) {
-            result = (this.domain.selectedProjectIndex < (this.domain.projectList.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+        return this.domain.projectListGridData && this.domain.selectedProjectIndex < this.domain.projectListGridData.length - 1  && !this.domain.recordEdited;
     }
 }
 export default ProjectToProgramRelationController;

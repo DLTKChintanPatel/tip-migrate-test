@@ -1,4 +1,4 @@
-// LINT_TAG 267D192ADB96291051735C4636124CDB4855001B11C832D83ADEFF3D86B6B45B
+// LINT_TAG FCC0A63C615B766E23F9C40C1B1E66D796139E566D5FFBE773E7A1A1E36904C7
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -10,6 +10,7 @@ import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindFor
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class auditScheduleReportController extends auditAdministrationController {
     constructor(auditScheduleReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
@@ -88,41 +89,38 @@ class auditScheduleReportController extends auditAdministrationController {
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+        downloadFileFromServer('POST', 'audit/auditScheduleReport', this.prepParamsForReport());
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'audit/auditScheduleReport';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'audit/auditScheduleReport';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
+    //     document.body.appendChild( form );
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForReport () {
         let status = [];
@@ -152,7 +150,7 @@ class auditScheduleReportController extends auditAdministrationController {
             "completedAudit":  this.record.completedAudit,
             "showInactive":    this.record.showInactive,
             "businessUnit":    this.userData.businessUnit,
-            "excludeSupplier": this.record.excludeSupplier,
+            "excludeSupplier": this.isNullOrUndefined(this.record.excludeSupplier) ? "" : this.record.excludeSupplier,
             "groupBy":         this.record.groupBy,
         };
 

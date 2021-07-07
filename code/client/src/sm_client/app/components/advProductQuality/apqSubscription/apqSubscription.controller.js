@@ -1,4 +1,4 @@
-// LINT_TAG 89693EC9C7E707502844EAD5AD985BEC39D559C23E33E0CF71A1772A524521C3
+// LINT_TAG 81D7B41DC97374B5B4759B176D7C36B33BF2EF1226D6234D66A2BA8D52F65102
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -69,8 +69,8 @@ class ApqSubscriptionController extends ComponentController {
         gridConfig.height = '350';
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": ((selfScope.parentInfo.allowSubscribeOwnLogin === 'T' ||
-                                selfScope.parentInfo.allowSubscribeAllLogin === 'T' ) && selfScope.parentInfo.userHasEditAccess)
+            "allowUpdating": selfScope.parentInfo.allowSubscribeOwnLogin === 'T' ||
+                                selfScope.parentInfo.allowSubscribeAllLogin === 'T'
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -359,7 +359,6 @@ class ApqSubscriptionController extends ComponentController {
     }
 
     canCreateApqSubscription() {
-        if (!selfScope.parentInfo.userHasEditAccess) return false;
         if (!this.apqSubscriptionModified) {
             if (selfScope.parentInfo.allowSubscribeAllLogin != 'T') {
                 for (let row of this.apqSubscriptionGridData) {
@@ -374,7 +373,6 @@ class ApqSubscriptionController extends ComponentController {
     }
 
     canDeleteApqSubscription() {
-        if (!selfScope.parentInfo.userHasEditAccess) return false;
         if (!this.apqSubscriptionModified) {
             let dataGrid = getGridInstance(this.apqSubscriptionGridContainer);
             if (dataGrid) {
@@ -426,7 +424,10 @@ class ApqSubscriptionController extends ComponentController {
         this.currentApqSubIndex = this.currentGridResults.findIndex(row => row.apqSubscriptionRelationPk === 0);
         setTimeout(() => {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.currentGridResults.length - 1), false);
-        }, 0);
+            if (selfScope.parentInfo.allowSubscribeAllLogin != 'T') {
+                this.getLoginIdAdditionalValues(apqSubscription.loginid);
+            }
+        }, 200);
     }
 
     saveApqSubscription() {
@@ -503,11 +504,7 @@ class ApqSubscriptionController extends ComponentController {
 
     apqSubscriptionClickOk() {
         if (this.apqSubscriptionModified) {
-            this.saveApqSubscription().then(data => {
-                if (data) {
-                    angular.element('#apqSubscriptionModal').modal('hide');
-                }
-            });
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             angular.element('#apqSubscriptionModal').modal('hide');
         }

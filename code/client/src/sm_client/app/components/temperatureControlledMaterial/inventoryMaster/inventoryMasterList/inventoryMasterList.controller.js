@@ -1,4 +1,4 @@
-// LINT_TAG 72EEAB3A1E11874929240876EC99CB56DEE74516123F699067FA930439644997
+// LINT_TAG 3EF3969E3989DADDE88FD8C847AD00D348546941093446538A0F6BB8D6AA4503
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -48,6 +48,7 @@ class InventoryMasterListController extends InventoryMasterController {
             "accessName":          '',
             "useDefault":          true,
             "loadFunction":        this.loadIMListGrid,
+            "clearFunction":       this.clearQuery,
             "autoLoad":            false,
             "ctx":                 this,
             "addCol":              this.domain.addCol,
@@ -131,6 +132,10 @@ class InventoryMasterListController extends InventoryMasterController {
                     }
                 }
             });
+    }
+
+    clearQuery() {
+        this.domain.containerOpened = undefined;
     }
 
     updateDateGridColumns(self) {

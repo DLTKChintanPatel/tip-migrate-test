@@ -1,4 +1,4 @@
-// LINT_TAG CEFB74605CC9FFC9C0A7638B22B93EFAB3E4073532CFD8FDF0127999F89C4197
+// LINT_TAG E233496B485CF8E9A91D704742BBE00C1B5F2A9B359D31094AB2C0D5667F818A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -11,6 +11,7 @@ import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFind
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 var inputElem = null;
 
@@ -1258,6 +1259,12 @@ class IpInspectInspectController extends IpInspectController {
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.faiAttachSettings,
+            this.instructionAttachSettings,
+            this.resultRemarksAttachSettings,
+            this.instructionEditAttachSettings
+        ];
     }
 
     zoomIn () {
@@ -1975,90 +1982,94 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     saveMultiRow ( rowData ) {
-        $log.info( 'saveMultiRow' );
+        return saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            $log.info( 'saveMultiRow' );
 
-        let saveInspectionRowRequestDTO = {
-            "ipsn":                this.inspectionData.ipRec.ipsn,
-            "businessUnit":        this.inspectionData.ipRec.businessUnit,
-            "isCompleting":        false,
-            "isSaving":            false,
-            "isCriteriaRowSaving": false,
-            "inspStatus":          this.inspectionData.ipRec.inspStatus,
-            "qtyAccepted":         this.inspectionData.ipRec.qtyAccepted,
-            "qtyRejected":         this.inspectionData.ipRec.qtyScrap,
-            "qtyMrb":              this.inspectionData.ipRec.qtyMrb,
-            "whoModified":         this.userData.loginId,
-            //dateModified: null,
-            "hostOrderNumber":     this.inspectionData.ipRec.hostOrganization,
-            "ipCrit":              [],
-            "serialNumbers":       this.inspectionData.serialList,
-            "inspBy":              this.inspectionData.ipRec.inspBy,
-            "isUpdatingOperation": true,
-        };
+            let saveInspectionRowRequestDTO = {
+                "ipsn":                this.inspectionData.ipRec.ipsn,
+                "businessUnit":        this.inspectionData.ipRec.businessUnit,
+                "isCompleting":        false,
+                "isSaving":            false,
+                "isCriteriaRowSaving": false,
+                "inspStatus":          this.inspectionData.ipRec.inspStatus,
+                "qtyAccepted":         this.inspectionData.ipRec.qtyAccepted,
+                "qtyRejected":         this.inspectionData.ipRec.qtyScrap,
+                "qtyMrb":              this.inspectionData.ipRec.qtyMrb,
+                "whoModified":         this.userData.loginId,
+                //dateModified: null,
+                "hostOrderNumber":     this.inspectionData.ipRec.hostOrganization,
+                "ipCrit":              [],
+                "serialNumbers":       this.inspectionData.serialList,
+                "inspBy":              this.inspectionData.ipRec.inspBy,
+                "isUpdatingOperation": true,
+            };
 
-        for ( let i = 0;i < rowData.length; i++ ) {
-            if ( rowData[i] ) {
-                var saveChecks = {
-                    "isNewCriteriaRow":             false,
-                    "isNewMeasurement":             false,
-                    "isTextRevised":                false,
-                    "isBlankInstRevised":           false,
-                    "isSuppressedCriteriaClearing": false
-                };
-                if ( !rowData[i].isNewCriteriaRow ) {
-                    rowData[i].isNewCriteriaRow = false;
-                }
-                if ( !rowData[i].isNewMeasurement ) {
-                    rowData[i].isNewMeasurement = false;
-                }
-                if ( !rowData[i].isTextRevised ) {
-                    rowData[i].isTextRevised = false;
-                }
-                if ( !rowData[i].isBlankInstRevised ) {
-                    rowData[i].isBlankInstRevised = false;
-                }
-                if ( !rowData[i].isSuppressedCriteriaClearing ) {
-                    rowData[i].isSuppressedCriteriaClearing = false;
-                }
+            for ( let i = 0;i < rowData.length; i++ ) {
+                if ( rowData[i] ) {
+                    var saveChecks = {
+                        "isNewCriteriaRow":             false,
+                        "isNewMeasurement":             false,
+                        "isTextRevised":                false,
+                        "isBlankInstRevised":           false,
+                        "isSuppressedCriteriaClearing": false
+                    };
+                    if ( !rowData[i].isNewCriteriaRow ) {
+                        rowData[i].isNewCriteriaRow = false;
+                    }
+                    if ( !rowData[i].isNewMeasurement ) {
+                        rowData[i].isNewMeasurement = false;
+                    }
+                    if ( !rowData[i].isTextRevised ) {
+                        rowData[i].isTextRevised = false;
+                    }
+                    if ( !rowData[i].isBlankInstRevised ) {
+                        rowData[i].isBlankInstRevised = false;
+                    }
+                    if ( !rowData[i].isSuppressedCriteriaClearing ) {
+                        rowData[i].isSuppressedCriteriaClearing = false;
+                    }
 
-                this.processResultsRemarks( rowData[i] );
+                    this.processResultsRemarks( rowData[i] );
 
-                saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+                    saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
-                rowData[i] = lodash.merge( {}, saveChecks, rowData[i] ); //set some defaults.
-                saveInspectionRowRequestDTO.ipCrit.push( rowData[i] );
+                    rowData[i] = lodash.merge( {}, saveChecks, rowData[i] ); //set some defaults.
+                    saveInspectionRowRequestDTO.ipCrit.push( rowData[i] );
+                }
+                $log.info( 'this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO );
+                //$log.info('this.rowDelta', this.rowDelta); //could be useful
             }
-            $log.info( 'this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO );
-            //$log.info('this.rowDelta', this.rowDelta); //could be useful
-        }
 
-        return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
-            if (result.message) {
-                let warningMessage = this.getVariMessage(result.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-                if (rowData) {
-                    if (angular.isArray(result.ipCrit)) {
-                        for (let i = 0; i < rowData.length; i++) {
-                            angular.merge(rowData[i], result.ipCrit[i]);
-                            angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+            return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
+                if (result.message) {
+                    let warningMessage = this.getVariMessage(result.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                    if (rowData) {
+                        if (angular.isArray(result.ipCrit)) {
+                            for (let i = 0; i < rowData.length; i++) {
+                                angular.merge(rowData[i], result.ipCrit[i]);
+                                angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+                            }
                         }
                     }
+                    this.domain.setFlagChange(false);
+                    this.resetSaveChecks();
+                    super.ipDataWasSaved();
+                    this.isInAutoAcceptMode = false;
                 }
-                this.domain.setFlagChange(false);
-                this.resetSaveChecks();
-                super.ipDataWasSaved();
-                this.isInAutoAcceptMode = false;
-            }
-        } );
+            } );
+        });
     }
 
     resetToOrig () {
-        $log.info( "resetToOrig" );
-        this.unlockIP( false );
-        this.setFlagChange( false );
-        this.getData();
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            $log.info( "resetToOrig" );
+            this.unlockIP( false );
+            this.setFlagChange( false );
+            this.getData();
+        });
     }
 
     recalculateRowOrder () {

@@ -1,4 +1,4 @@
-// LINT_TAG A141EFFAF8AE50E9ABF106C982990AB7C5D68F71F9D8D10E64E8F5E2BEB59124
+// LINT_TAG FD0FE66C245C0AE08282400C1BB8D46CFCC556A40A8C37332104F5BB8F00A411
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
@@ -25,6 +25,7 @@ class BinLocationQueryController extends BinLocationController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

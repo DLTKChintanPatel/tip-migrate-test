@@ -1,4 +1,4 @@
-// LINT_TAG D21C2C56C817CC24A4DEAB581C46A6EE9FD80DEAF8EB494411D846CA2B85C66B
+// LINT_TAG A646B2D76B8798C6D82CDB46EDDB73C344B3E87CFEB1272E8BD5EB90B04D9B7A
 'use strict';
 import $log from 'hlog';
 import ViewDpmResultsController from '../viewDpmResults.controller';
@@ -62,7 +62,6 @@ class ViewDpmResultsListController extends ViewDpmResultsController {
 
     loadListData() {
         this.viewDpmResultsList = this.domain.viewDpmResultsGridData ? this.domain.viewDpmResultsGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.viewDpmResultsList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.viewDpmResultsList,
@@ -182,8 +181,6 @@ class ViewDpmResultsListController extends ViewDpmResultsController {
         gridConfig.stateStoring = initGridStateStoring( self, self.viewDpmResultsListGridContainer, self.viewDpmResultsListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.viewDpmResultsListGridContainer, self.viewDpmResultsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.viewDpmResultsList );
         };
         return gridConfig;
     }

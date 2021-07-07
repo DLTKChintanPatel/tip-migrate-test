@@ -1,4 +1,4 @@
-// LINT_TAG 8FDF559FE8FFA266EC80B1D516AB5F3E2E18475E444268F4D2557B18A11CF07C
+// LINT_TAG ECDCA6FF97466B3B00CB996FEAAE30F2B38B7B739E196E48B743FD309060C264
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -37,13 +37,13 @@ class LetterDistributionQueryController extends LetterDistributionController {
 
     setDefaultQueryData() {
         this.domain.queryData = {
-            "active":               true,
-            "distributionName":     "",
-            "description":          "",
-            "supplier":             "",
-            "supplierType":         this.domain.supplierTypeList.length > 0
-                                    ? this.domain.supplierTypeList[0]
-                                    : "",
+            "active":           true,
+            "distributionName": "",
+            "description":      "",
+            "supplier":         "",
+            "supplierType":     this.domain.supplierTypeList.length > 0
+                ? this.domain.supplierTypeList[0]
+                : "",
             "srCategory":           "",
             "printGroup":           "",
             "mrpStatus":            "",
@@ -63,7 +63,7 @@ class LetterDistributionQueryController extends LetterDistributionController {
             "rStatus":          this.domain.queryData.active ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
             "distributionName": this.domain.queryData.distributionName,
-            "description":      this.domain.queryData.description,
+            "distributionDesc": this.domain.queryData.description,
             "supplier":         this.domain.queryData.supplier,
             "supplierType":     this.domain.queryData.supplierType.vendorType
                 ? this.domain.queryData.supplierType.vendorType

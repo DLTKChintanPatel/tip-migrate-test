@@ -1,4 +1,4 @@
-// LINT_TAG DD0BD6B304BB150B5FC30E51D6862F69C27B2A3B57E873FC872DAA8C000AE25C
+// LINT_TAG 1E1E8157CBC08689FB6C0366F10DADA8E512C723D3317364B4685A4DB4F302F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -270,8 +270,6 @@ class GtResultsController extends GtProcessController {
         gridConfig.stateStoring = initGridStateStoring(self, self.historyListGridContainer, self.historyListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.historyListGridContainer, self.historyListGenericName, self.gridConfigList, self.vari[0]);
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, self.historyList );
         };
         return gridConfig;
     }

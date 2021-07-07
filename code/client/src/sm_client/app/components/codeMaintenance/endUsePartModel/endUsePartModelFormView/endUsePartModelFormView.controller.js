@@ -1,9 +1,9 @@
-// LINT_TAG 50B96500D2DA2FC54CEFBBAF6256E1F51B6CA50AA9669CAFFCCA33B2656AD270
+// LINT_TAG BC93069152EE053B3A9C765804708171C2F7BBF8E4A64E3C0689D12C2EC891B6
 'use strict';
 import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
-import moment from 'moment'
-import lodash from 'lodash'
+import moment from 'moment';
+import lodash from 'lodash';
 
 class EndUsePartModelFormViewController extends EndUsePartModelController {
     constructor(endUsePartModelFormViewService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $location, $timeout, endUsePartModelService, messageDialogBoxService) {
@@ -62,24 +62,25 @@ class EndUsePartModelFormViewController extends EndUsePartModelController {
         });
     }
 
-    setMemoAndAttachment(){
+    setMemoAndAttachment() {
         this.getCommentsMemoText();
         this.getAttachmentSettings();
     }
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly": this.isFieldReadOnly(),
-            "moduleType": "G",
+            "isViewOnly":          this.isFieldReadOnly(),
+            "moduleType":          "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": lodash.get(this.record, 'businessUnit', ''),
-            "attachmentGrp": lodash.get(this.record, 'attachmentGrp', 0),
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
+            "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
+            "viewingDoc":          false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentsAttachSettings ];
     }
 
     commentsAttachmentSaveEvent(grp) {
@@ -98,8 +99,8 @@ class EndUsePartModelFormViewController extends EndUsePartModelController {
     }
 
     displayedStringForDateRevised() {
-        if(lodash.get(this.record, 'dateRevised', null)) {
-            return moment(this.record.dateRevised, 'MM/DD/YYYY HH:mm:ss').format('MM/DD/YYYY hh:mm:ss a')
+        if (lodash.get(this.record, 'dateRevised', null)) {
+            return moment(this.record.dateRevised, 'MM/DD/YYYY HH:mm:ss').format('MM/DD/YYYY hh:mm:ss a');
         }
         return null;
     }
@@ -113,7 +114,7 @@ class EndUsePartModelFormViewController extends EndUsePartModelController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    if(!self.memoLoading) {
+                    if (!self.memoLoading) {
                         self.commentsUpdated();
                     }
                 }
@@ -128,16 +129,16 @@ class EndUsePartModelFormViewController extends EndUsePartModelController {
         return editorConfig;
     }
 
-    setCommentsElement(memoHtml){
+    setCommentsElement(memoHtml) {
         this.commentsText = memoHtml;
         this.timeout(()=>{
             this.memoLoading = false;
-        },300);
+        }, 300);
     }
-    
+
     commentsUpdated() {
-       this.commentEdited = true;
-       this.valueChanged();
+        this.commentEdited = true;
+        this.valueChanged();
     }
 
     getCommentsMemoText() {
@@ -151,7 +152,7 @@ class EndUsePartModelFormViewController extends EndUsePartModelController {
         if (memoTextRequestDTO.mtsn != null && memoTextRequestDTO.mtsn != 0) {
             this.endUsePartModelFormViewService.getMemoText(memoTextRequestDTO).then(data => {
                 if (data.message) {
-                    this.showWarningMessage(data.message)
+                    this.showWarningMessage(data.message);
                 } else {
                     this.setCommentsElement(data.memoHtml);
                 }
@@ -170,7 +171,7 @@ class EndUsePartModelFormViewController extends EndUsePartModelController {
     }
 
     validationCheck() {
-        if(this.isNullOrEmpty(this.record.modelNumber)) {
+        if (this.isNullOrEmpty(this.record.modelNumber)) {
             this.showWarningMessage('PLEASE_ENTER_A_END_USE_PART_MODEL_BEFORE_CONTINUING');
             return true;
         }
@@ -186,10 +187,10 @@ class EndUsePartModelFormViewController extends EndUsePartModelController {
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus,
             },
-            "isNew":        this.domain.newRecord,
-            "businessUnit": this.userData.businessUnit,
-            commentEdited: this.commentEdited,
-            commentText: this.commentEdited ? this.commentsText: ''
+            "isNew":         this.domain.newRecord,
+            "businessUnit":  this.userData.businessUnit,
+            "commentEdited": this.commentEdited,
+            "commentText":   this.commentEdited ? this.commentsText : ''
         };
 
         this.endUsePartModelService.saveOrUpdateRecord(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG F93243E80E4F633A9EC0F84D85831FFD409D2681EE14044DD4EB2D0D24C693ED
+// LINT_TAG 6C9F5E0F6EE8106D0147EE3BC3ED1DFF21C150A98D307CD07D872C843C6C7786
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -23,13 +23,14 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.defectFactoryData && this.domain.defectFactoryData.length > 0) {
+        if (this.domain.defectFactoryData && this.domain.defectFactoryData.length > 0
+                && this.domain.defectFactoryData[0].defectCode == this.domain.selectedDefect.defectCode) {
             this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
         } else if (this.domain.selectedDefect) {
             this.loadDefectToFactoryData();
         }
 
-        this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
         this.multiSelectFactoryFindForm = false;
@@ -49,11 +50,11 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                 let dataGrid = getGridInstance(self.gridListContainer);
                 dataGrid.selectRows(self.selectedRelation, false);
             }
-            self.relationDataEdited = false;
+            self.domain.recordEdited = false;
         });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.relationDataEdited) {
+            if (self.domain.recordEdited) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#defectToFactoryRelWarningModal').modal('show');
@@ -100,7 +101,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
 
     addFactoryCodeRelation() {
         var self = this;
-        this.relationDataEdited = true;
+        this.domain.recordEdited = true;
         this.relationNewRecord = true;
         let params = {
             "origBusinessUnit": this.userData.businessUnit,
@@ -184,7 +185,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             this.defectToFactoryRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
         }
 
-        this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
     }
 
@@ -211,7 +212,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (self.relationDataEdited == false) {
+            if (self.domain.recordEdited == false) {
                 self.selectedRelationIndex = self.defectToFactoryRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.defectToFactoryRelationGridData[self.selectedRelationIndex];
             } else {
@@ -235,7 +236,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                 self.disableDeleteButton = false;
                 e.component.columnOption("factoryCode", "allowEditing", true);
             }
-            if (self.relationDataEdited == false) {
+            if (self.domain.recordEdited == false) {
                 self.newRec = self.defectToFactoryRelationGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes(self.newRec);
             } else {
@@ -247,7 +248,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.defectToFactoryRelationGridData.indexOf(e.data);
-            if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
+            if (self.domain.recordEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
             }
             self.oldRecord.gfctryDfctRelPk = e.data.gfctryDfctRelPk;
@@ -282,7 +283,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    self.relationDataEdited = true;
+                                    self.domain.recordEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
@@ -310,7 +311,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             //     e.editorOptions.onValueChanged = function (args) {
             //         $log.info('onValueChanged', args);
             //         e.row.data.factoryCode = args.value;
-            //         self.relationDataEdited = true;
+            //         self.domain.recordEdited = true;
             //     };
             // }
         };
@@ -350,14 +351,14 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.businessUnit = data[0].businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
-            this.relationDataEdited = true;
+            this.domain.recordEdited = true;
             this.relationNewRecord = true;
         }
     }
     //Find Form End
 
     saveDefectToFactoryRel(data) {
-        this.relationDataEdited = false;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
@@ -429,7 +430,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                     }
                 } else {
                     if (this.multiSelectFactoryFindForm) {
-                        this.relationDataEdited = false;
+                        this.domain.recordEdited = false;
                         this.relationNewRecord = false;
                         this.multiSelectFactoryFindForm = false;
                     }
@@ -441,7 +442,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
     }
 
     setParamOnError() {
-        this.relationDataEdited = true;
+        this.domain.recordEdited = true;
         this.relationNewRecord = true;
     }
 

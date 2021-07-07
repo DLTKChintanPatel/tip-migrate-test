@@ -9,6 +9,7 @@
                         ng-disabled="!vm.allowCheckIn()">{{vm.vari[0].CHECK_IN}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.undoCheckOut()"
                         ng-disabled="!vm.allowUndoCheckout()">{{vm.vari[0].UNDO_CHECK_OUT}}</button>
+                    <span ng-if="vm.useSecuredFileSystemAccess()"><label>{{vm.vari[0].PREFERRED_CHECK_OUT_DIRECTORY}}:</label> {{vm.domain.dmData.dmType.defaultDocPath}}</span>
                 </div>
                 <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isFromUIConfiguration" ng-click="vm.viewDocFamily()">{{vm.vari[0].VIEW_DOCUMENT_FAMILY}}</button>
@@ -122,6 +123,83 @@
     </div>
 </div>
 
+<!-- Check out modal -->
+<div class="modal" id="checkOutModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
+        </div>
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vm.vari[0].NOTE_DIRECTORY_PATH}}</div>
+                <div class="row">{{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
+                <div class="row" style="margin-left: 15px; margin-right: 15px;" ng-show="vm.domain.dmData.dmType.promptForCommentsStatus == 'T'">
+                    <div class="row">{{vm.vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <div id="agingCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                    </div>
+                </div>
+                <div class="row">{{vm.vari[0].NOTE_THE_PREFERRED_DIRECTORY_LOCATION_FOR_THIS_DM_TYPE}}:</div>
+                <div class="row"><input type="text" class="form-control" ng-model="vm.domain.dmData.dmType.defaultDocPath" ng-disabled="true"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.checkOutModalOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.checkOutModalCancel()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Check in modal -->
+<div class="modal" id="checkInModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
+        </div>
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vm.vari[0].CHECK_IN_MESSAGE}}</div>
+                <div class="row">{{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
+                <div class="row" style="margin-left: 15px; margin-right: 15px;" ng-show="vm.domain.dmData.dmType.promptForCommentsStatus == 'T'">
+                    <div class="row">{{vm.vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <div id="agingCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                    </div>
+                </div>
+                <div class="row">{{vm.vari[0].NOTE_THE_DM_DOCUMENT_IS_CHECKED_OUT_AT}}:</div>
+                <div class="row"><input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.checkedoutDocPath" ng-disabled="true"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.checkInModalOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.checkInModalCancel()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Undo check out modal -->
+<div class="modal" id="undoCheckOutModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
+        </div>
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vm.vari[0].CHECK_IN_MESSAGE}}</div>
+                <div class="row">{{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
+                <div class="row">{{vm.vari[0].NOTE_THE_DM_DOCUMENT_IS_CHECKED_OUT_AT}}:</div>
+                <div class="row"><input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.checkedoutDocPath" ng-disabled="true"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.undoCheckOutModalOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.undoCheckOutModalCancel()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- CDocument File Status Info -->
 <div class="modal" id="agingMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
@@ -156,10 +234,10 @@
             </div>
             <div class="modal-footer">
                 <label><input type="checkbox" ng-model="vm.domain.doNotWarnOnCheckout"> {{vm.vari[0].DO_NOT_SHOW_THIS_MESSAGE_AGAIN}}</label>
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.checkOutPrepare(true)">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.checkOutPrepareLegacy(true)">
                     <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.checkOutCancel()">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.checkOutCancelLegacy()">
                     <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
                 </button>
             </div>

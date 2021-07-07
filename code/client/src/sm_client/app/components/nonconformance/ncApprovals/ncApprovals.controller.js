@@ -1,4 +1,4 @@
-// LINT_TAG ACB4F7DDC4FA6997ACAF026266E8AF249411F5D4368FB2CF6A57EB12CAF11278
+// LINT_TAG F51A4ACDDF504CA943BE4D8E8C84DC1A22A37A10262C4DE3A6BFFB21BB4F3D5F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -175,6 +175,7 @@ class NcApprovalsController extends NonconformanceController {
 
         this.setupAttachBars( this.commentsAttachSettings );
         this.setupAttachBars( this.updatecommentsAttachSettings );
+        this.domain.allAttachmentBars = [ this.updatecommentsAttachSettings ];
     }
 
     allowAccess() {
@@ -338,25 +339,27 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     saveComments () {
-        let coRecordParams = angular.copy( this.ncRecord );
-        coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDateDetailed( coRecordParams.ncDateCreat ) : null;
-        // coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
-        let descriptionMemoReqDto = {
-            "ncsn":                this.ncRecord.ncsn,
-            "approvalDescription": this.ncData.descriptionText,
-            "approvalMtsn":        this.ncRecord.approvalMtsn,
-            "businessUnit":        this.userData.businessUnit,
-            "ncRecord":            coRecordParams
-        };
-        this.ncApprovalsService.updateApprovalComment( descriptionMemoReqDto )
-            .then( data => {
-                this.ncRecord = data.ncRecord;
-                this.domain.ncData.ncRecord = this.ncRecord;
-                super.unlockNc(this.ncRecord.ncsn);
-                this.previousComments = this.ncData.descriptionText;
-                this.previousMemoAttachemnt = this.ncRecord.attachGrpAppr;
-                angular.element( '#approvalCommentsModel' ).modal( 'hide' );
-            } );
+        saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
+            let coRecordParams = angular.copy( this.ncRecord );
+            coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDateDetailed( coRecordParams.ncDateCreat ) : null;
+            // coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
+            let descriptionMemoReqDto = {
+                "ncsn":                this.ncRecord.ncsn,
+                "approvalDescription": this.ncData.descriptionText,
+                "approvalMtsn":        this.ncRecord.approvalMtsn,
+                "businessUnit":        this.userData.businessUnit,
+                "ncRecord":            coRecordParams
+            };
+            this.ncApprovalsService.updateApprovalComment( descriptionMemoReqDto )
+                .then( data => {
+                    this.ncRecord = data.ncRecord;
+                    this.domain.ncData.ncRecord = this.ncRecord;
+                    super.unlockNc(this.ncRecord.ncsn);
+                    this.previousComments = this.ncData.descriptionText;
+                    this.previousMemoAttachemnt = this.ncRecord.attachGrpAppr;
+                    angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                } );
+        });
     }
     addRequirement () {
         super.lockNc(this.ncRecord.ncsn);
@@ -801,7 +804,7 @@ class NcApprovalsController extends NonconformanceController {
                                     window.localStorage.setItem('moduleName', 'NC');
                                     window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
                                     window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
-        
+
                                     window.open("../saml/login", '_blank');
                                     $('#newuserDetectMessage').modal('show');
                                 } else {
@@ -1289,8 +1292,10 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     clearComments() {
-        this.ncData.descriptionText = this.previousComments;
-        this.ncRecord.attachGrpAppr = this.previousMemoAttachemnt;
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.ncData.descriptionText = this.previousComments;
+            this.ncRecord.attachGrpAppr = this.previousMemoAttachemnt;
+        });
     }
 }
 export default NcApprovalsController;

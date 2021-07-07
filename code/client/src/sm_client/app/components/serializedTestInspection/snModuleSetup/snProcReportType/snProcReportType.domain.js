@@ -1,4 +1,4 @@
-// LINT_TAG 40493D1EA66932582A667A8ADB0535706AD295E76C64149FC8347759C0DA671A
+// LINT_TAG C0F8D7B6008E52CD58EA17E169A375E42BB44D20D76EEBD0DB4C82ECD97EFD14
 'use strict';
 import $log from 'hlog';
 
@@ -24,39 +24,41 @@ class SnProcReportTypeDomain {
         this.currentSnProcReportTypeRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.gridSettings = {};
     }
 
-    clear () {  
-        this.snProcReportTypeGridData = []
+    clear () {
+        this.snProcReportTypeGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentSnProcReportTypeRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
+        this.currentSnProcReportTypeRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        this.gridSettings = {};
     }
 
-    headerFlagsReset(){
+    headerFlagsReset() {
         this.partNumberDisabled = false;
         this.supplierSiteCodeDisabled = false;
         this.partFamilyDisabled = false;
         this.manufacturerDisabled = false;
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow(selectedListRow) {
         this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow
+        this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {

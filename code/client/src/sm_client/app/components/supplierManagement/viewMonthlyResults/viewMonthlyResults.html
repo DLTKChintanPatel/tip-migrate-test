@@ -26,10 +26,10 @@
             </div>
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="Last" ng-click="vm.moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers || !vm.allowPrev()" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers || !vm.allowPrev()" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers || !vm.allowNext()" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers || !vm.allowNext()" title="Last" ng-click="vm.moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
     </div>
     <div class="Header-drawable-wrapper">

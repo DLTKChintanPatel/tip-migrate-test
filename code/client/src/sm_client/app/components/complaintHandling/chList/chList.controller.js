@@ -1,4 +1,4 @@
-// LINT_TAG 912BE5E7050749E0951112FED011528FFDE5508441D6548BEBC1C07856509431
+// LINT_TAG 313E2F621062E2E4DFA76FCEBB1F4B9C6E9955E613D8A6BFD9CDEBBDB8E73C91
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -309,7 +309,7 @@ class ChListController extends ComplaintHandlingController {
             "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        //gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -342,6 +342,7 @@ class ChListController extends ComplaintHandlingController {
                     e.component.selectRowsByIndexes(0);
                     self.chRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.chRowData);
+                    this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
                     if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
                         $('#chDisposition').hide();
                     } else {
@@ -349,6 +350,7 @@ class ChListController extends ComplaintHandlingController {
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
+                    this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
                 }
 
                 if (self.mapSource) {
@@ -401,6 +403,7 @@ class ChListController extends ComplaintHandlingController {
             self.setPhysAcctButtons(e);
             self.domain.selectedRows = e.selectedRowsData;
             self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
+            self.setRecord((self.domain.getCurrentGridResults()[self.domain.currentChRecordIndex]), self.parentScope);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -514,6 +517,7 @@ class ChListController extends ComplaintHandlingController {
                         self.firstLoad = true;
                         self.domain.setSelectedListRow(null);
                         self.repaintGrid = true;
+
                         if (data.data.chList && data.data.chList.length == 1 && params.previewQuery != true) {
                             self.listGridSelect(data.data.chList[0], true);
                         }

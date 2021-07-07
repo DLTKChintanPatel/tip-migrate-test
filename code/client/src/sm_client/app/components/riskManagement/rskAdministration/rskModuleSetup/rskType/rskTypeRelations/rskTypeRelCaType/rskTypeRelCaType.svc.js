@@ -5,16 +5,17 @@ class RskTypeRelCaTypeService {
         this.dataService = dataService;
     }
 
-    getCaReportTypeList(params) {
-        return this.dataService.getCaReportTypeList(params).then(result => result.data);
+    getCaTypeCurrentList(params) {
+        return this.dataService.getCaTypeCurrentList(params).then(result => result.data);
     }
+
 
     getRskTypeReportTypeRelList(params) {
         return this.dataService.getRskTypeReportTypeRelList(params).then(result => result.data);
     }
 
-    updateSaveCaReportTypeRelRecord(params) {
-        return this.dataService.updateSaveCaReportTypeRelRecord(params).then(result => result.data);
+    updateSaveRskTypeRelCaTypeRecord(params) {
+        return this.dataService.updateSaveRskTypeRelCaTypeRecord(params).then(result => result.data);
     }
 
     deleteRskTypeReportTypeRelRecord(params) {
@@ -25,8 +26,15 @@ class RskTypeRelCaTypeService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'caRptType',
-                "caption":   lang.REPORT_SETUP_TYPE
+                "dataField": 'caType',
+                "caption":   lang.CA_TYPE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'riskImpact',
+                "caption":      lang.RISK_IMPACT,
+                "allowEditing": false
+
             },
             {
                 "alignment":    'center',
@@ -34,6 +42,17 @@ class RskTypeRelCaTypeService {
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption": lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             }
         ];
         return columns;

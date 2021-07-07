@@ -1,9 +1,9 @@
-// LINT_TAG DAE14F93C0CF2B884D3028144EF5417560BC9AC55F0F3F42433CBBDA5133CB77
+// LINT_TAG 20C0C21BC3DA4E8BCF07C653C871CD66FA84AB42861B9F91394BA5A788C618C3
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
 import GridController from './../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 

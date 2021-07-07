@@ -1,9 +1,9 @@
-// LINT_TAG A0FDE1688CAE8DD7B5584ED8C9E13E11DB68257FAB932845987B4085FB2B5C07
+// LINT_TAG 2FAAAC420D4E72D03AEE67B713F9F4D5C0249A2F178C63262E694579A196C24E
 'use strict';
 import $log from 'hlog';
 import MassDocReassignmentController from '../massDocReassignment.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../../grid/grid.controller';
 
 class MassDocReassignmentListController extends MassDocReassignmentController {
     constructor(massDocReassignmentListService, dataService, $state, massdocreassignmentdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -66,7 +66,6 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
 
     loadListData() {
         this.massDocReassignmentList = this.domain.massDocReassignmentGridData ? this.domain.massDocReassignmentGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.massDocReassignmentList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.massDocReassignmentList,
@@ -186,8 +185,6 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
         gridConfig.stateStoring = initGridStateStoring( self, self.massDocReassignmentListGridContainer, self.massDocReassignmentListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.massDocReassignmentListGridContainer, self.massDocReassignmentListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.massDocReassignmentList );
         };
         return gridConfig;
     }

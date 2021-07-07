@@ -1,9 +1,9 @@
-// LINT_TAG 8A31C1BC1F8782E75473629365BF1A0C819CE3440AA457179EF661AC9ACF9373
+// LINT_TAG C656C7AFF91280DC6714F9C6FAA1834B6BE97F61ECB7388797B58ADFAA763F0D
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
 
 class AmCommonCriteriaListController extends AmCommonCriteriaController {
     constructor ( amCommonCriteriaService, dataService, amcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -68,7 +68,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
 
     loadListData () {
         this.amCommonCriteriaList = this.domain.criteriaGridData ? this.domain.criteriaGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.amCommonCriteriaList );
 
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    this.amCommonCriteriaList,
@@ -187,8 +186,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( this, this.amCommonCriteriaListGridContainer, this.amCommonCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.amCommonCriteriaListGridContainer, this.amCommonCriteriaListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.amCommonCriteriaList );
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B9103339EDC4D22C424577CABE091F6EF6279E2EFDE90BFCFCE01DD01EE2239A
+// LINT_TAG 9EC8FE052C10C353EAE5FF61BDBCB29376FC225AE8B35BB1E50C8A428F77D4AE
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,24 @@ class CauseCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +42,7 @@ class CauseCodeDomain {
 
     dumpToLog () {
         $log.info( 'causeCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new CauseCodeDomain();

@@ -1,4 +1,4 @@
-// LINT_TAG F0FAF12A74DDF49BB59DE9057D166FC457B84833920946166C4E16148DE1C924
+// LINT_TAG 27CDE7DFEC9ABA522E577C8A12FEEEBBE6DE33B76DD8A9A54174882B1D797BEB
 'use strict';
 import $log from 'hlog';
 import DefectLocationController from '../defectLocation.controller';
@@ -25,6 +25,7 @@ class DefectLocationQueryController extends DefectLocationController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
@@ -50,8 +51,9 @@ class DefectLocationQueryController extends DefectLocationController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.defectRecordList;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

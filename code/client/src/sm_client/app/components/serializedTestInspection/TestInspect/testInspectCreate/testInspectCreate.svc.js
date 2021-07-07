@@ -1,4 +1,4 @@
-// LINT_TAG 38D7C8782F7F4C699717549AE85540A9C33328F417AA66E025C42F911D06E783
+// LINT_TAG 55B45A38ABEDC50CD88E71D271550A78B11278F423DCF75F1B4B7FD91F4F628E
 'use strict';
 
 class TestInspectCreateService {
@@ -232,7 +232,8 @@ class TestInspectCreateService {
                 "canShowProprietary":  false,
                 "businessUnit":        "",
                 "attachmentGrp":       0,
-                "viewingDoc":          false
+                "viewingDoc":          false,
+                "isNotLegacy":         true
             }
         };
     }

@@ -1,3 +1,4 @@
+// LINT_TAG 5FA34FE62A4BF798A644C6D07525F237DAF14092EE5495023043146000C8D61D
 'use strict';
 
 import ProjectToPlanApprovalRelationController from '../projectToPlanApprovalRelation.controller';
@@ -37,9 +38,9 @@ class ProjectToPlanApprovalRelationQueryController extends ProjectToPlanApproval
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.originalProjectCodeGridData = data.contractList;
-                this.domain.currentProjectCodeRecordIndex = 0;
-                this.domain.currentSelectedProjectCodeRecord = {};
+                this.domain.originalGridData = data.contractList;
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = {};
                 this.$state.go('app.masterdata.projecttoplanapprovalrelation.projecttoplanapprovalrelationlist');
             }
         });

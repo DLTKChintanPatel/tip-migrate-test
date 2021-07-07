@@ -5,19 +5,19 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!vm.domain.selectedDefect) || vm.relationDataEdited == true || vm.domain.screenIsViewOnly)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!vm.domain.selectedDefect) || vm.domain.recordEdited == true || vm.domain.screenIsViewOnly)"
                     ng-click="vm.addFactoryCodeRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!vm.domain.selectedDefect) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!vm.domain.selectedDefect) || vm.domain.recordEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
                     ng-click="vm.deleteFactoryCodeRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.recordEdited == false || vm.domain.screenIsViewOnly"
                     ng-click="vm.saveLocationDataRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.recordEdited == false || vm.domain.screenIsViewOnly"
                     ng-click="vm.rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

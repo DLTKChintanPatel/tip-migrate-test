@@ -1,4 +1,4 @@
-// LINT_TAG C8CFBA19F19DE2F4E98CFC53B3A4D56BFE56A3A47E822A68B7C6F612C7FC7961
+// LINT_TAG 44F9D9C91431B936F6A4DA4DA1DA6D8645F5E625D568FBF654EC64918501AEA3
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -6,6 +6,7 @@ import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
 import ComplaintHandlingController from '../complaintHandling.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ChIdentificationController extends ComplaintHandlingController {
     constructor(chIdentificationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService) {
@@ -1223,15 +1224,26 @@ class ChIdentificationController extends ComplaintHandlingController {
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.customerIdentificationView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.reportedByView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setAccess() {
         if (this.isFromChUIConfig) {
             this.setIsStatusViewOnly(true);
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && (this.domain.isChCreating || !this.chData.recordAlreadyLocked));
+            let userCanEdit = (this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus &&
+                    (this.domain.isChCreating || !this.chData.recordAlreadyLocked) && this.domain.relatedChTypeAllowsEdit);
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -2406,7 +2418,9 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+            });
         }
     }
 

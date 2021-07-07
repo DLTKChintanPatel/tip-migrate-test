@@ -1,4 +1,4 @@
-// LINT_TAG 4A77EEF87C2E8D26A5D261044599FD83EB85DB0D9B445BAA2B66D635290FAF4D
+// LINT_TAG CB3F9E15520572B9CA795D1B6F9CC97E563A2FFED91C69ACAB4CDF91CDFEBC7
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -38,11 +38,17 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
 
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.planCode && this.domain.currentSelectedRecord.businessUnit) {
             this.changeRecordTo(this.domain.currentSelectedRecord);
+        } else {
+            this.domain.originalSizeGridData = [];
+            this.domain.sampleMethodToSampleSizeListData = [];
+            this.domain.currentSizeRecordIndex = 0;
+            this.domain.currentSelectedSizeRecord = null;
+            this.domain.currentSampleMethodToSampleSizeGridResults = [];
         }
     }
 
     changeRecordTo(record) {
-        this.gridcanedit = !this.domain.screenReadOnly && record.tipDefault != 'T';
+        this.gridcanedit = !this.domain.screenReadOnly && (record && record.tipDefault && record.tipDefault != 'T');
         let params = {
             "planCode":     record.planCode,
             "businessUnit": record.businessUnit
@@ -257,7 +263,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
     }
 
     canAddSize() {
-        return !this.domain.screenReadOnly && this.domain.saveDataDisable && this.domain.currentSelectedRecord.tipDefault != 'T';
+        return !this.domain.screenReadOnly && this.domain.saveDataDisable && ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T');
     }
 
     canDeleteSize() {
@@ -265,7 +271,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
     }
 
     canSaveOrCancelSize() {
-        return !this.domain.screenReadOnly && !this.domain.saveDataDisable && this.domain.currentSelectedRecord.tipDefault != 'T' && this.domain.currentSelectedSizeRecord && this.domain.currentSelectedSizeRecord.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && !this.domain.saveDataDisable && ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tipDefault && this.domain.currentSelectedRecord.tipDefault != 'T') && this.domain.currentSelectedSizeRecord && this.domain.currentSelectedSizeRecord.businessUnit == this.userData.businessUnit;
     }
 
     allowNextSize() {

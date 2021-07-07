@@ -1,8 +1,9 @@
-// LINT_TAG FC3BE42EFCE57AD09F375C0EAE72DDB0C9180FC979ED0AAFC05CB3AB827BFFC1
+// LINT_TAG 99AD207F9C44C1D23207CA7A98C42AEC6E30E4577F6DA19AC7714BD862008F94
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class dmSecondaryDocumentController extends dmEvaluationController {
     constructor(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, notificationService) {
@@ -248,9 +249,9 @@ class dmSecondaryDocumentController extends dmEvaluationController {
     }
 
     downloadFile(data) {
-        let self = this;
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'downloadDMDocument';
+        // let self = this;
+        // this.API_BASE_URL = this.dataService.API_BASE_URL;
+        // var url = this.API_BASE_URL + 'downloadDMDocument';
         let downloadFileParams = {};
         downloadFileParams.dmsn = data.dmsn;
         downloadFileParams.docRev = data.docRev;
@@ -258,48 +259,49 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         downloadFileParams.businessUnit = data.businessUnit;
         downloadFileParams.useDmDocument = true;
         downloadFileParams._csrf = this.xsrf;
-        this.dataService.updateRequests(false); //Show load panel
-        return this.$http({
-            "method":  'POST',
-            "url":     url,
-            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filenameSecondary + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
-            "headers": {
-                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-                'Accept':       'text/html, */*'
-            },
-            "responseType": 'arraybuffer'
-        }).then(function (resp, status) {
-            self.dataService.updateReponses(false); //Hide load panel
-            let respData = resp.data;
-            let headers = new Headers();
+        return downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams);
+        // this.dataService.updateRequests(false); //Show load panel
+        // return this.$http({
+        //     "method":  'POST',
+        //     "url":     url,
+        //     "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filenameSecondary + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+        //     "headers": {
+        //         'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        //         'Accept':       'text/html, */*'
+        //     },
+        //     "responseType": 'arraybuffer'
+        // }).then(function (resp, status) {
+        //     self.dataService.updateReponses(false); //Hide load panel
+        //     let respData = resp.data;
+        //     let headers = new Headers();
 
-            var filename = headers['x-filename'];
-            var contentType = headers['content-type'];
+        //     var filename = headers['x-filename'];
+        //     var contentType = headers['content-type'];
 
-            var linkElement = document.createElement('a');
-            try {
-                var blob = new Blob([ respData ], { "type": contentType });
-                var downloadUrl = window.URL.createObjectURL(blob);
+        //     var linkElement = document.createElement('a');
+        //     try {
+        //         var blob = new Blob([ respData ], { "type": contentType });
+        //         var downloadUrl = window.URL.createObjectURL(blob);
 
-                linkElement.setAttribute('href', downloadUrl);
-                linkElement.setAttribute("download", data.filenameSecondary);
+        //         linkElement.setAttribute('href', downloadUrl);
+        //         linkElement.setAttribute("download", data.filenameSecondary);
 
-                var clickEvent = new MouseEvent("click", {
-                    "view":       window,
-                    "bubbles":    true,
-                    "cancelable": false
-                });
-                linkElement.dispatchEvent(clickEvent);
-            } catch (ex) {
-                console.log(ex);
-            }
-            return true;
-        },
-        function (response) {
-            self.dataService.updateReponses(false);
-            console.log('error');
-            return false;
-        });
+        //         var clickEvent = new MouseEvent("click", {
+        //             "view":       window,
+        //             "bubbles":    true,
+        //             "cancelable": false
+        //         });
+        //         linkElement.dispatchEvent(clickEvent);
+        //     } catch (ex) {
+        //         console.log(ex);
+        //     }
+        //     return true;
+        // },
+        // function (response) {
+        //     self.dataService.updateReponses(false);
+        //     console.log('error');
+        //     return false;
+        // });
     }
 
     cleanup(eventType, event) {

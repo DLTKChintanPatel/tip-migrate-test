@@ -1,4 +1,4 @@
-// LINT_TAG 1A7E806FA8EB26A2E6495283700B8BFD06BB4F4AD2DEB1FF400A0DF2FB61203F
+// LINT_TAG 906939FB4926BE8C5C86A64B44AEABFAEEA541EB7D785BCACF827E49666195B8
 'use strict';
 
 import $log from 'hlog';
@@ -9,8 +9,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 class IpMainListController extends IpMainController {
     constructor (ipMainListService, dataService, $state, ipMainDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('ipMainList', dataService, ipMainDomain, ipMainListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.gridContainer = this.enums.IP_LIST_GRID_CONTAINER;
-        this.ipListGenericName = this.enums.IP_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.IP_MAIN_LIST_GRID_CONTAINER;
+        this.ipListGenericName = this.enums.IP_MAIN_LIST_GRID_GENERIC_NAME;
         this.ipListService = ipMainListService;
         this.results = null;
         var self = this;

@@ -1,7 +1,8 @@
-// LINT_TAG 5BFF0319A65CF85DCFF2730D25FA5FD3EF81745C4F955CD32CB1968F288A13BE
+// LINT_TAG A124B4D090F5EC7B61D3FF08D6F4546490B0241660725ADD30F81BDE3D7EB6DB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class ChTypeController extends ComponentController {
     constructor(name, chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -12,6 +13,7 @@ class ChTypeController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.chTypeService = chTypeService;
+        this.domain.allAttachmentBarSettings = [];
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -174,25 +176,27 @@ class ChTypeController extends ComponentController {
     }
 
     saveChanges() {
-        this.domain.convertDataForServer(this.domain.currentSelectedRecord);
-        let params = {
-            "chType":         this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
-            "memoText":       this.domain.currentSelectedRecord.memoText,
-            "memoTextEdited": this.domain.memoTextEdited,
-        };
-        if (params.chType.chType && params.chType.chType != '') {
-            if ((!params.chType.dfltApprGrpWe && params.chType.dfltApprGrpWeCc) ||
-             (!params.chType.dfltApprGrpWca && params.chType.dfltApprGrpWcaCc) ||
-             (!params.chType.dfltApprGrpWcl && params.chType.dfltApprGrpWclCc)) {
-                let warningMessage = this.getVariMessage('CANNOT_ENTER_A_C_EMAIL_RECIPIENT_FOR_AUTO_ASSIGNING_WITHOUT_ALSO_HAVING_A_PRIMARY_ASSIGNEE');
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.convertDataForServer(this.domain.currentSelectedRecord);
+            let params = {
+                "chType":         this.domain.currentSelectedRecord,
+                "businessUnit":   this.userData.businessUnit,
+                "memoText":       this.domain.currentSelectedRecord.memoText,
+                "memoTextEdited": this.domain.memoTextEdited,
+            };
+            if (params.chType.chType && params.chType.chType != '') {
+                if ((!params.chType.dfltApprGrpWe && params.chType.dfltApprGrpWeCc) ||
+                (!params.chType.dfltApprGrpWca && params.chType.dfltApprGrpWcaCc) ||
+                (!params.chType.dfltApprGrpWcl && params.chType.dfltApprGrpWclCc)) {
+                    let warningMessage = this.getVariMessage('CANNOT_ENTER_A_C_EMAIL_RECIPIENT_FOR_AUTO_ASSIGNING_WITHOUT_ALSO_HAVING_A_PRIMARY_ASSIGNEE');
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.saveUpdateChType(params);
+                }
             } else {
-                this.saveUpdateChType(params);
+                this.messageDialogBoxService.show("Enter CH Type", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
-        } else {
-            this.messageDialogBoxService.show("Enter CH Type", this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
+        });
     }
 
     saveUpdateChType(params) {
@@ -235,9 +239,11 @@ class ChTypeController extends ComponentController {
     }
 
     cancelChanges() {
-        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-        this.domain.clearFlags();
-        this.Scope.$broadcast('CANCEL_CH_TYPE_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+            this.domain.clearFlags();
+            this.Scope.$broadcast('CANCEL_CH_TYPE_CHANGES');
+        });
     }
 
     getNewCHType() {
@@ -494,6 +500,15 @@ class ChTypeController extends ComponentController {
                         event.preventDefault();
                         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let stateGoingTo = super.getGoingToState();
+                        if (!this.hasSavedAttachmentBars) {
+                            event.preventDefault();
+                            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                this.hasSavedAttachmentBars = true;
+                                this.$state.go(stateGoingTo);
+                            });
+                        }
                     }
                     doLogout = false;
                 }

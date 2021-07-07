@@ -1,29 +1,25 @@
-// LINT_TAG 504E268F1C5D5510EB18EFE399EEB4C73B5139550CDBD06541A7E285C2315540
+// LINT_TAG 5D5E412862A52610F49EDA493DFDD0F440E70620E6E50C07FABC2947C2D386E7
 'use strict';
 
 import RskTypeController from '../../rskType.controller';
 import { openNotificationTemplateFindForm } from '../../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
-class rskNotificationController extends RskTypeController {
-    constructor(rskNotificationService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, rskTypeService, messageDialogBoxService) {
+class RskNotificationController extends RskTypeController {
+    constructor(rskNotificationService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, rskTypeService, messageDialogBoxService) {
         super("rskNotification", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.$state = $state;
-        this.timeout = $timeout;
         this.rskNotificationService = rskNotificationService;
     }
 
-    openNotificationTemplateFindForm(dataField) {
-        this.templateFindFormDataField = dataField;
-        openNotificationTemplateFindForm(this, 'CA');
+    openNotificationTemplateFindForm() {
+        openNotificationTemplateFindForm(this, 'RSK');
     }
 
     notificationTemplateGridClickOK(template) {
         if (template) {
-            this.domain.currentSelectedRecord.rskTypeExt[this.templateFindFormDataField] = template.description;
+            this.domain.currentSelectedRecord.notifiTempltReassigned = template.description;
             this.dataModified();
         }
     }
 }
 
-export default rskNotificationController;
+export default RskNotificationController;

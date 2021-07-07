@@ -1,4 +1,4 @@
-// LINT_TAG 7D2746C321BB0DC0988EF502397A4AD203B6A922EC196F20A483801F5CC6F36D
+// LINT_TAG ECC9873544883F545EB55853CCE5604E0B12D169E6CE373C8C67E323EB3BC03D
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -24,6 +24,7 @@ class CommodityCodeQueryController extends CommodityCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

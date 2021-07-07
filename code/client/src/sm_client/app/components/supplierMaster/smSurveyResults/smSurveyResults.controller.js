@@ -1,4 +1,4 @@
-// LINT_TAG 948763C94484192AE895206A87EA4F18CFD15CBCD8992D8BA5A52F816099CB5C
+// LINT_TAG F2D6A7AA3C45EC15B9AB56F9F26B449E4DCB88E8300F40C569648C4CF782B9A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,6 +7,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openSurveyApprovalFindForm } from '../../common/surveyApprovalFindForm/surveyApprovalFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmSurveyResultsController extends SupplierMasterController {
     constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, suppliercategorydomain) {
@@ -328,7 +329,7 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.criticalView = [
             {
                 "id":                "surveyLast",
-                "elementType":       "date",
+                "elementType":       "tipDate",
                 "displayLabelID":    "DATE_LAST_SURVEYED",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -372,7 +373,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             },
             {
                 "id":                "surveyNext",
-                "elementType":       "date",
+                "elementType":       "tipDate",
                 "displayLabelID":    "DATE_SURVEY_DUE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -385,7 +386,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             },
             {
                 "id":                "sfollowDue",
-                "elementType":       "date",
+                "elementType":       "tipDate",
                 "displayLabelID":    "DATE_FOLLOW_UP_DUE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -412,7 +413,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             },
             {
                 "id":                "sfollowDone",
-                "elementType":       "date",
+                "elementType":       "tipDate",
                 "displayLabelID":    "DATE_FOLLOW_UP_COMPLETED",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -533,7 +534,15 @@ class SmSurveyResultsController extends SupplierMasterController {
     }
 
     saveData() {
-        if (this.validateRequiredField()) {
+        if (!this.validateRequiredField()) {
+            this.drawRedBorders();
+            return;
+        }
+        this.validateApprovalClass().then(isValid => {
+            if (!isValid) {
+                return;
+            }
+
             let smRecordParams = angular.copy(this.smRecord);
             this.formatDateForDB(smRecordParams);
             smRecordParams.siteCode = this.domain.getCurrentSiteCode();
@@ -562,9 +571,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                     this.smRecord.isCommentsRevised = "F";
                     this.smRecord.isAttachmentRevised = "F";
                 });
-        } else {
-            this.drawRedBorders();
-        }
+        });
     }
 
     /**Validate required fields */
@@ -665,8 +672,16 @@ class SmSurveyResultsController extends SupplierMasterController {
                 }
                 this.loadCustomElementsData(this.smRecord);
                 this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.auditResultsView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     getSrSetupAndSaveConfiguration(categoryInfo) {
@@ -841,6 +856,30 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.dataModified();
     }
 
+    validateApprovalClass() {
+        let params = {
+            "appClass":     this.smRecord.appClass,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return this.smSurveyResultsService.findSurveyApprovalList(params).then(data =>{
+            let warningMessage = null;
+            if (data.message) {
+                warningMessage = data.message;
+            } else if (!data.surveyApprovalList || data.surveyApprovalList.length == 0) {
+                warningMessage = "PLEASE_ENTER_VALID_SURVEY_APPROVAL_CLASS";
+            }
+
+            if (!this.isNullOrEmptyString(warningMessage)) {
+                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                    this.doFocus("appClass");
+                });
+                return false;
+            }
+            return true;
+        });
+    }
+
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
@@ -861,10 +900,12 @@ class SmSurveyResultsController extends SupplierMasterController {
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        this.domain.dataEdited = false;
-                                        this.domain.isCreating = false;
-                                        this.cancelClick();
-                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.dataEdited = false;
+                                            this.domain.isCreating = false;
+                                            // this.cancelClick();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
                                     }
                                 }
                             });

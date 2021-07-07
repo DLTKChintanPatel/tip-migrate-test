@@ -1,14 +1,15 @@
-// LINT_TAG CD700C5F5DAE20D2F7EA3E9A3ED309853F73D27259F775D1888FA3DB60B6BA3C
+// LINT_TAG FADBFD0613C047DA222918F6E2CE0C35F67FA8AC45BD642EB9554C35A0516923
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SmQualitativeAnalysisController extends SupplierMasterController {
-    constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('smQualitativeAnalysis', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
-
+        this.scope = $scope;
         this.stateParams = $stateParams;
         this.stateName = $state.current.name;
         this.location =  $location;
@@ -16,6 +17,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.smQAContainer = 'smQAContainer';
         this.smQAAuditContainer = 'smQAAuditContainer';
         this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
+        this.messageDialogBoxService = messageDialogBoxService;
         if (this.vari) {
             this.smQAGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -27,6 +29,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         }
         this.smPwadmin = this.domain.getSmPwadmin();
         this.suppliermasterSelectedRow = this.domain.getSmRecord();
+        this.targetRow = null;
         if (!this.domain.accessMap.qic) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -103,7 +106,20 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.auditAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "SR",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
         super.setupAttachBars(this.commentAttachSettings);
+        super.setupAttachBars(this.auditAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.commentAttachSettings ];
     }
 
     loadQAData() {
@@ -246,8 +262,15 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             this.dataModified();
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-            this.getMemoAndAttachment();
+            this.targetRow = e.currentDeselectedRowKeys[0];
+            if (this.targetRow) {
+                saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    this.targetRow = null;
+                    this.getMemoAndAttachment();
+                });
+            } else {
+                this.getMemoAndAttachment();
+            }
         };
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smQAContainer, this.smQAGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smQAContainer, this.smQAGenericName, this.gridConfigList, this.vari[0]);
@@ -256,27 +279,29 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
     }
 
     saveData() {
-        // this.setMemoAndAttachment();
-        let params = {
-            "srQicRanksList": this.smQAGridData,
-            "businessUnit":   this.userData.businessUnit,
-            "srCategory":     this.suppliermasterSelectedRow.srCategory,
-            "supplierNumber": this.suppliermasterSelectedRow.supplier,
-            "siteCode":       this.siteCode
-        };
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            // this.setMemoAndAttachment();
+            let params = {
+                "srQicRanksList": this.smQAGridData,
+                "businessUnit":   this.userData.businessUnit,
+                "srCategory":     this.suppliermasterSelectedRow.srCategory,
+                "supplierNumber": this.suppliermasterSelectedRow.supplier,
+                "siteCode":       this.siteCode
+            };
 
-        this.smQAService.saveSmQICRanks(params).then(data =>{
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element('#warningMess').modal('show');
-            } else {
-                let result = this.calculateIndividualScore(data);
-                this.smQAGridData = result.srQICRanksList;
-                this.originalSmQAGridData = angular.copy( this.smQAGridData );
-                this.calculateTotalScore();
-                this.domain.dataEdited = false;
-                this.domain.recordEdited = false;
-            }
+            this.smQAService.saveSmQICRanks(params).then(data =>{
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    let result = this.calculateIndividualScore(data);
+                    this.smQAGridData = result.srQICRanksList;
+                    this.originalSmQAGridData = angular.copy( this.smQAGridData );
+                    this.calculateTotalScore();
+                    this.domain.dataEdited = false;
+                    this.domain.recordEdited = false;
+                }
+            });
         });
     }
 
@@ -291,9 +316,12 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
     }
 
     cancelData() {
-        this.smQAGridData = angular.copy(this.originalSmQAGridData);
-        this.domain.recordEdited = false;
-        dataGrid.refresh();
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.smQAGridData = angular.copy(this.originalSmQAGridData);
+            this.domain.recordEdited = false;
+            dataGrid.refresh();
+            this.scope.$apply();
+        });
     }
 
     getMemoAndAttachment() {
@@ -309,8 +337,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         let row = this.getSelectedRowAudit();
         if (row != null) {
             this.selectedRowAudit = row;
-            this.commentAttachSettings.attachmentGrp = this.selectedRowAudit.attachmentGrp;
-            // this.commentText = row.commentText;
+            this.auditAttachmentSettings.attachmentGrp = this.selectedRowAudit.attachmentGrp;
         }
     }
 
@@ -325,6 +352,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
 
     saveCommentAttachments(attachmentGrp) {
         let row = this.getSelectedRow();
+        if (this.targetRow) {
+            row = this.targetRow;
+        }
         if (row != null) {
             row.attachmentGrp = attachmentGrp;
         }
@@ -386,6 +416,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             return;
         }
         this.smQAAuditGridConfig = this.getAuditListGridConfig(this.vari);
+        this.auditAttachmentSettings.attachmentGrp = 0;
         let row = rows[0];
         let params = {};
         params.businessUnit = row.businessUnit;
@@ -404,6 +435,55 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 angular.element( '#auditModal' ).modal( 'show' );
             }
         });
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (this.domain.dataEdited || this.domain.recordEdited) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                            this.domain.dataEdited = false;
+                                            this.domain.recordEdited = false;
+                                            this.domain.isCreating = false;
+                                            // this.cancelClick();
+                                            this.$state.go(this.goingToStateWithoutSaving, {});
+                                        });
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

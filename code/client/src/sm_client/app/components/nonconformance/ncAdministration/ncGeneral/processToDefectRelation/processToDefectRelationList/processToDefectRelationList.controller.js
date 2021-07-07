@@ -1,9 +1,9 @@
-// LINT_TAG 73245736D18EFF02E4C9761A796CBCEB53160590E1C441D0EA4179C4D9C96C2A
+// LINT_TAG A995A948E3C79E81B24E238230A3919A63348362ED88450BE85F9D2F1E5334CE
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getAllSortOptions, initGridStateStoring, getToolBarConfig } from '../../../../../grid/grid.controller';
 
 class processToDefectRelationListController extends processToDefectRelationController {
     constructor(processToDefectRelationListService, dataService, $state, peocesstodefectrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -16,7 +16,8 @@ class processToDefectRelationListController extends processToDefectRelationContr
         this.userData = this.dataService.getUser().getUserData();
 
         this.processListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER;
+        this.processListGenericName = this.enums.PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         var self = this;
@@ -42,14 +43,23 @@ class processToDefectRelationListController extends processToDefectRelationContr
     }
 
     activate() {
-        if (this.domain.processList) {
-            this.processListGridData = this.domain.processList;
-        }
+        this.firstLoad = true;
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.processList.slice(),
+            "paginate": false
+        });
+        this.domain.processListGridData = this.domain.mapSource.store()._array.slice();
     }
 
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.domain.selectedProcess, false);
+        dataGrid.selectRows(this.domain.selectedProcess, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.selectedProcessIndex);
+        });
     }
 
     getListGridConfigs(self) {
@@ -60,28 +70,57 @@ class processToDefectRelationListController extends processToDefectRelationContr
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            e.component.beginUpdate();
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedProcess == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedProcessIndex = 0;
-                self.domain.selectedProcess = (self.domain.processList && self.domain.processList.length > 0) ? self.domain.processList[0] : {};
-                self.getProcessData(self.domain.selectedProcess, false);
-            } else {
-                // if (self.domain.processList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.processList.indexOf(self.domain.selectedProcess));
-                self.domain.selectedProcessIndex = self.domain.processList.indexOf(self.domain.selectedProcess);
-                self.domain.selectedProcess = self.domain.processList[self.domain.processList.indexOf(self.domain.selectedProcess)];
-                //}
+            if (self.domain.processList.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedProcess == null) {
+                        self.domain.selectedProcess = self.domain.processListGridData[0];
+                    }
+                    self.domain.selectedProcessIndex = self.domain.processListGridData.indexOf(self.domain.selectedProcess);
+                    if (self.domain.selectedProcessIndex >= 0) {
+                        self.updateGridRow();
+                        self.getProcessData(self.domain.selectedProcess);
+                    }
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.processListGridData = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedProcessIndex = self.domain.processList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedProcess = self.domain.processList[self.domain.processList.indexOf(e.selectedRowsData[0])];
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                self.domain.selectedProcess = e.selectedRowsData[0];
+                self.domain.selectedProcessIndex = self.domain.processListGridData.indexOf(e.selectedRowsData[0]);
+            }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -89,11 +128,17 @@ class processToDefectRelationListController extends processToDefectRelationContr
                 if (gridDoubleClick(e)) {
                     self.getProcessData(self.domain.selectedProcess, true);
                 } else {
-                    self.domain.selectedProcessIndex = self.domain.processList.indexOf(e.data);
+                    self.domain.selectedProcessIndex = self.domain.processListGridData.indexOf(e.data);
                     self.domain.selectedProcess = e.data;
                 }
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.processListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.processListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
         return gridConfig;
     }
 
@@ -116,6 +161,29 @@ class processToDefectRelationListController extends processToDefectRelationContr
             }
         ];
         return columns;
+    }
+
+    clearGridSelection() {
+        this.domain.selectedProcessIndex = -1;
+        this.domain.selectedProcess = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.selectedProcessIndex = this.domain.processListGridData.indexOf(this.domain.selectedProcess);
+        if (this.domain.selectedProcessIndex == -1) {
+            if (this.domain.processListGridData.length > 0) {
+                this.domain.selectedProcessIndex = 0;
+                this.domain.selectedProcess = this.domain.processListGridData[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
     }
 }
 

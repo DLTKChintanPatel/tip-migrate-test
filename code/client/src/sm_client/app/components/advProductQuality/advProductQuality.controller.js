@@ -1,4 +1,4 @@
-// LINT_TAG 4D25EF4CA440A585980A33BA86175424F05A846F99E32D1C03F5A31767475C8F
+// LINT_TAG 755BA30710C7E6F88AA05EE31BF2F79A8C5591E00B50B55AEDEF48C692EF630B
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -11,6 +11,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openApqStatusPresentationModal } from "./apqTaskPlan/apqStatusPresentationModal/apqStatusPresentationModal.controller";
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class AdvProductQualityController extends ComponentController {
     constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -406,19 +407,8 @@ class AdvProductQualityController extends ComponentController {
     }
 
     downloadReport (reportType) {
-        var params = this.prepParamsForReport();
-        this.advProductQualityService.downloadProcessReport(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            angular.element('#processReport').modal('hide');
-        });
+        angular.element('#processReport').modal('hide');
+        downloadFileFromServer('PUT', 'apq/apqProcessReport', this.prepParamsForReport());
     }
 
     prepParamsForReport() {
@@ -539,8 +529,7 @@ class AdvProductQualityController extends ComponentController {
         let params = {
             "apqsn":                  this.domain.getApqRecord().apqsn,
             "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin,
-            "userHasEditAccess":      this.domain.userHasEditAccess
+            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openApqSubscriptionPrompt(params);

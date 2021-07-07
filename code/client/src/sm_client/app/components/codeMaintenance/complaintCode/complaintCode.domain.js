@@ -1,3 +1,4 @@
+// LINT_TAG 88992FBB115FFA345C026BE887EFEBFD0C41BD17D3BB33BDA79DBDF9FC4DC408
 'use strict';
 import $log from 'hlog';
 
@@ -12,20 +13,24 @@ class complaintCodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -37,7 +42,7 @@ class complaintCodeDomain {
 
     dumpToLog () {
         $log.info( 'complaintCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new complaintCodeDomain();

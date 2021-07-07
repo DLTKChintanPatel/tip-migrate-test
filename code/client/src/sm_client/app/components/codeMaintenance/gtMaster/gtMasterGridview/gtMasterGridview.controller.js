@@ -1,11 +1,11 @@
-// LINT_TAG C91336E41B3FBBBF173CEF406B5232CF465BB369C542146B0697779955BB9AFD
+// LINT_TAG 39A1FE03C7FA4CCC331D40F96ECBAAF45DC8C6C11CDF5C46051CC91E4D097487
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
 import GridController from './../../../grid/grid.controller';
 import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
@@ -27,6 +27,9 @@ class GTMasterGridViewController extends GTMasterController {
         this.gridListConfig = this.getListGridConfigs(this);
         this.gtTypeList = [ '' ];
         this.stockroomList = [ '' ];
+        this.loadPivotGrid = true;
+        this.pivotGridContainer = this.enums.GT_MASTER_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GT_MASTER_LIST_PIVOT_GENERIC_NAME;
 
         this.getStockRoomLocation();
 
@@ -83,6 +86,10 @@ class GTMasterGridViewController extends GTMasterController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.domain.queryArg);
         });
+
+        this.timeout(() => {
+            this.setPivotGridConfig();
+        }, 100);
     }
 
     getStockRoomLocation () {
@@ -262,6 +269,22 @@ class GTMasterGridViewController extends GTMasterController {
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+
+            let mr = {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": () => {
+                        self.refreshList();
+                    }
+                }
+            };
+            e.toolbarOptions.items.push(mr);
+
+            // Add pivot grid button
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded, self.pivotGridContainer);
         };
         return gridConfig;
     }
@@ -289,6 +312,8 @@ class GTMasterGridViewController extends GTMasterController {
                     self.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessGTMasterQuery').modal('show');
                 } else {
+                    self.pivotGridConfig = {};
+                    self.loadPivotGrid = false;
                     this.loadGTAssetTransData(params);
                     self.domain.originalGridData = data.gtMasterResponseList;
                     for (let item of self.domain.originalGridData) {
@@ -318,6 +343,10 @@ class GTMasterGridViewController extends GTMasterController {
                     let dataGrid = getGridInstance(self.gridListContainer);
                     dataGrid.refresh();
                     this.populateGtMasterDescList();
+                    self.timeout(() => {
+                        self.loadPivotGrid = true;
+                        self.setPivotGridConfig();
+                    }, 100);
                 }
             });
         }
@@ -958,6 +987,28 @@ class GTMasterGridViewController extends GTMasterController {
         if (selectedRow && selectedRow[0].toolFamily) {
             this.massUpdateAssetFamily = selectedRow[0].toolFamily;
         }
+    }
+
+    refreshList() {
+        if (this.domain.lastQuery) {
+            this.loadGTMasterData(this.domain.lastQuery);
+        }
+    }
+
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.domain.originalGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        let columns = this.getListGridColumns(this.vari[0]);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.originalGridData, columns, []);
+        return additionalColumns;
     }
 }
 

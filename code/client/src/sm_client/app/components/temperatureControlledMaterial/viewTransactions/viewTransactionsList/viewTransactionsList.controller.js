@@ -1,4 +1,4 @@
-// LINT_TAG 5BB2D43CADB9E7C8F5C73D19B8E30EE2F4E3837EA73BE1DB72A5454B82DC9B97
+// LINT_TAG 3F58EDAEC264F26C28534ECE8B25E5C3E7A65D266CD3DEDF07975E22C3A5EE4F
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -7,6 +7,7 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 import JsBarcode from 'jsbarcode';
 //import 'html2pdf';
 import { setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 import moment from 'moment';
 class ViewTransactionsListController extends ViewTransactionsController {
     constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -540,38 +541,16 @@ class ViewTransactionsListController extends ViewTransactionsController {
             "transactionSn": this.domain.currentSelectedRecord.transactionSn,
             "businessUnit":  this.userData.businessUnit
         };
-        let that = this;
-        this.dataService.printTcmBondingMaterialInfo(params)
-            .then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'application/pdf' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            });
+        return downloadFileFromServer('PUT', 'label/printBondingMaterialLabel', params);
     }
 
     printLabel() {
-        var params = {
+        let params = {
             "businessUnit":  this.userData.businessUnit,
             "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk,
             "rStatus":       null,
         };
-        this.dataService.printMaterialLabel(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'application/pdf' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-        });
+        return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);
     }
 
     initViewOverrideAttachmentBar() {
@@ -584,7 +563,8 @@ class ViewTransactionsListController extends ViewTransactionsController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
         this.setupAttachBars(this.viewOverrideAttachSettings);
     }

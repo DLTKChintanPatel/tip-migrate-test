@@ -1,4 +1,4 @@
-// LINT_TAG 8A1F7BCA2E294CA87289D76387C2FA0FCC57F2DE01B44D287E19EB338B905406
+// LINT_TAG D0856FAC745684FF949C008A7B65C681887D0D844B813AEDD84458003170C52E
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -283,8 +283,6 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ipMasterRelationSamplingListGridContainer, self.ipMasterRelationSamplingListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ipMasterRelationSamplingListGridContainer, self.ipMasterRelationSamplingListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ipMasterRelationSamplingList );
         };
         return gridConfig;
     }
@@ -601,8 +599,6 @@ class IpMasterRelationSamplingController extends IpMasterRelationController {
         gridConfig.stateStoring = initGridStateStoring( self, self.samplingHistoryListGridContainer, self.samplingHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.samplingHistoryListGridContainer, self.samplingHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.samplingHistoryList );
         };
         return gridConfig;
     }

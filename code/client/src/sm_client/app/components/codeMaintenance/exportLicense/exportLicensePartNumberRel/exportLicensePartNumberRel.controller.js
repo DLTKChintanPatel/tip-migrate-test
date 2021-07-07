@@ -1,4 +1,4 @@
-// LINT_TAG 7F30B66B35904843DC07CAFEF222EDA123E14BD0327E0468CDED326130DD33A9
+// LINT_TAG ACA63D72FE3D84FF22391CE4BFBBC1914F3F868E28AF1461A11F1EE138AEEE55
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -295,8 +295,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig.stateStoring = initGridStateStoring( self, self.partNumberRelationListGridContainer, self.partNumberRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.partNumberRelationListGridContainer, self.partNumberRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.partNumberRelationList );
         };
         return gridConfig;
     }
@@ -817,8 +815,6 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig.stateStoring = initGridStateStoring( self, self.lowerPartNumberRelationListGridContainer, self.lowerPartNumberRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.lowerPartNumberRelationListGridContainer, self.lowerPartNumberRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.lowerPartNumberRelationList );
         };
         return gridConfig;
     }

@@ -1,19 +1,22 @@
-// LINT_TAG 58CD967BE6E582C2383745F58ED5FEF0CC49F07425683278D5B66ACC1E8E0972
+// LINT_TAG 9064560C2B978B537B2663383900413B75B8159B2DFAA84DCF67485189F22304
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class factoryToDefectRelationDomain{
-    constructor(){
+class factoryToDefectRelationDomain {
+    constructor() {
         AP.set( this, {} );
-        this.factoryCodeList = {};
+        this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.selectedFactoryIndex = -1;
+        this.selectedFactory = null;
+        this.recordEdited = false;
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

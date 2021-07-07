@@ -1,4 +1,4 @@
-// LINT_TAG 17A3234A96B7F2A056F04FC2C37FF16DC9D1348101E24A000E6AFD231DE173AE
+// LINT_TAG 9C7AE6FD760F1DE14C9FE83692D70CF5866D25397D2E705027AE9CB229360018
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class IpTypeParamsDomain {
         this.criteriaStatusList = [];
         this.currentRecordReportMemoFetched = false;
         this.currentRecordCommentMemoFetched = false;
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
@@ -33,6 +34,7 @@ class IpTypeParamsDomain {
         this.currentIpTypeParamsRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.allAttachmentBarSettings = [];
     }
 
     getSelectedListRow() {

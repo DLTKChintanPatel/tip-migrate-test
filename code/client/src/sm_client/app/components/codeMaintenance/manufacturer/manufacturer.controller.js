@@ -1,4 +1,4 @@
-// LINT_TAG 86CAD5367927A5A5DB175C502EA96106E88A4C07D5AFCFBFF2F77352806663D5
+// LINT_TAG 9D53E193B1708C3EEB140E23D909F56EDDE8794D8A49EBA0BF85FB18FC273B51
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -42,7 +42,7 @@ class ManufacturerController extends ComponentController {
         if (this.userData.menuAccessMap["MDfrmManufacturer953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-        this.issuingAgencyCodeOptions = [ 'D', 'LB', 'LD', 'LH', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
+        this.issuingAgencyCodeOptions = [ '', 'D', 'LB', 'LD', 'LH', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
     }
 
     prevRecord() {

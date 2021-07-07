@@ -1,4 +1,4 @@
-// LINT_TAG DAFDF048527E6E16364897C0B05FE5776BD8CCEB7E76A5C210A551FF73CAEA40
+// LINT_TAG 39D7E1EB15882F524471AAA00A52121FF8BBA972A63074E751F46052543FC731
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -190,7 +190,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false) &&
                 (this.segmentRecord.appliesToSR != 'T' || this.segmentRecord.appliesToSR == false) &&
-                (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false)
+                (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false) &&
                 (this.segmentRecord.appliesToRSK != 'T' || this.segmentRecord.appliesToRSK == false)) {
                 sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
             } else {
@@ -488,7 +488,7 @@ class DataSegmentDetailController extends DataSegmentController {
                  (this.segmentRecord.appliesToRI != 'F' && this.segmentRecord.appliesToRI != false) ||
                  (this.segmentRecord.appliesToSN != 'F' && this.segmentRecord.appliesToSN != false) ||
                  (this.segmentRecord.appliesToSR != 'F' && this.segmentRecord.appliesToSR != false) ||
-                 (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false)||
+                 (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false) ||
                  (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false));
     }
 

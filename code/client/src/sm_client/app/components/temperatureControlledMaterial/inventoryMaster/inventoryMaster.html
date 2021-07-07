@@ -14,7 +14,7 @@
                         ng-click="vm.openChangeStatusPrompt()">
                     {{vm.vari[0].CHANGE_STATUS}}
                 </button>
-                <button class="btn btn-md bg-primary" type="button" ng-click="vm.downloadReport('Label')" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">
+                <button class="btn btn-md bg-primary" type="button" ng-disabled="!vm.domain.inventoryMasterListGridData.length || !vm.domain.currentSelectedIM" ng-click="vm.downloadReport('Label')" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">
                     {{vm.vari[0].PRINT_LABEL}}
                 </button>
                 <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.disableCopyRecordBtn()" ng-click="vm.copyRecordBtnClicked()">
@@ -41,7 +41,7 @@
                         ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                         ng-click="vm.showAuditTrail('TCM', vm.domain.currentSelectedIM.tcmInventoryPk, vm.userData.businessUnit)">
                     <i class="fa fa-history"></i></button>
-                <button class="btn btn-primary"
+                <button class="btn btn-primary" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-if="vm.domain.currentSelectedIM.rStatus === 'I'"
                         ng-click="vm.deleteOrReactivateSelectedRecord('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
             </div>
@@ -99,7 +99,7 @@
                         <strong>Requalification</strong>
                     </div>
                     <div class="pull-right">
-                        <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
+                        <button type="button" class="btn-sm bg-primary" ng-click="vm.cancelRequalification()" data-dismiss="modal">{{vm.vari[0].CANCEL}}
                         </button>
                         <button type="button" ng-disabled="!vm.canEdit()" ng-click="vm.saveRequalification(true, false)" class="btn-sm bg-primary">
                             {{vm.vari[0].OK}}
@@ -221,7 +221,7 @@
                         <strong>Change Status</strong>
                     </div>
                     <div class="pull-right">
-                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.cancelChangeStatus()" data-dismiss="modal">{{vm.vari[0].CANCEL}}
                         </button>
                         <button type="button" class="btn btn-sm btn-primary" ng-click="vm.changeStatusClickOk()" >
                             {{vm.vari[0].OK}}
@@ -248,7 +248,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
-                            <select class="form-control" style="width:80%"
+                            <select class="form-control" style="width:80%" ng-disabled = "vm.domain.isScreenReadOnly"
                                 ng-model="vm.domain.inventoryStatus" ng-options="x for x in vm.domain.statusListForChangeStatus"
                                 >
                             </select>

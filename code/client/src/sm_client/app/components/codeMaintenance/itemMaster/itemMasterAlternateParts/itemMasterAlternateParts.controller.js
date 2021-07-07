@@ -1,4 +1,4 @@
-// LINT_TAG 881ABBD5A255D6093C50B9AC9ABB33102240EC1AEA76DAB44BEA886FBDF1F35
+// LINT_TAG 42CE10C7E0D4C89CCC6776DA919330FA2B75D9391961AFAA761D881292067847
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -154,8 +154,6 @@ class ItemMasterAlternateParts extends ItemMasterController {
         gridConfig.stateStoring = initGridStateStoring( self, self.alternatePartsListGridContainer, self.alternatePartsListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.alternatePartsListGridContainer, self.alternatePartsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.alternatePartsList );
         };
         return gridConfig;
     }

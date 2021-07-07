@@ -1,7 +1,8 @@
-// LINT_TAG 928A98A09104792EB44ED665229A24392015803A87004E8CEE6093C473B433D0
+// LINT_TAG E528E3E009E438439FCED07AC26FA49A4F3C0C62B850C734FE32F5F54E31DEAB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class MotdController extends ComponentController {
     // constructor(name, dataService, motdDomain, motdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -18,6 +19,7 @@ class MotdController extends ComponentController {
         this.motdService = motdService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.allAttachmentBarSettings = [];
 
         if (this.userData.menuAccessMap.ACfrmGMotd326.accessType == 'E') {
             this.domain.accessType = 'E';
@@ -229,13 +231,17 @@ class MotdController extends ComponentController {
     }
 
     saveChanges() {
-        this.scope.$broadcast('SAVE_MOTD_CHANGES');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('SAVE_MOTD_CHANGES');
+        });
     }
 
     cancelChanges() {
-        this.domain.selectedRow = angular.copy(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
-        this.clearDomainFlags();
-        this.scope.$broadcast('CANCEL_MOTD_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.selectedRow = angular.copy(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
+            this.clearDomainFlags();
+            this.scope.$broadcast('CANCEL_MOTD_CHANGES');
+        });
     }
 
     clearDomainFlags() {

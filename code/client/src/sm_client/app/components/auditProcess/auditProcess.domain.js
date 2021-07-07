@@ -1,4 +1,4 @@
-// LINT_TAG D306C2FD3E96EAFAC424013F320B68755AF73A0520780A48A1394399E0E3BE8E
+// LINT_TAG 3DA674D67CB2E86672F2077E216C3C3ADAE1004DEEFBFB7E447A7A5D0D7FBEF4
 'use strict';
 import $log from 'hlog';
 
@@ -43,6 +43,7 @@ class AuditProcessDomain {
         this.mapSource = [];
         // this.isAuditReadOnly = true;
         this.auditCriteriaAndDetails = null;
+        this.allAttachmentBarSettings = [];
     }
 
     setCurrentGridResults(results) {

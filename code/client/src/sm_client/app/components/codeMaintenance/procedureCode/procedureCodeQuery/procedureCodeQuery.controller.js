@@ -1,4 +1,4 @@
-// LINT_TAG 5F83E2A059683E0D5112717981303B38D1C207610664A78C64FECE633D211817
+// LINT_TAG 27ACC113D77588B53A00A69DD0C28CC96593BDD9D9049A572A73EBC4E3425410
 'use strict';
 import $log from 'hlog';
 import ProcedureCodeController from '../procedureCode.controller';
@@ -22,6 +22,7 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

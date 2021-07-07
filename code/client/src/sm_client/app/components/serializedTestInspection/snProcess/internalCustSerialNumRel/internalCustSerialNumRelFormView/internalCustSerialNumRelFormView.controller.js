@@ -1,4 +1,4 @@
-// LINT_TAG DA005E54CAA72ABF4F5D1750B4A92D9748E11A82222D87A13333CABDBCE4963E
+// LINT_TAG 273D06BB985314AEB6399B311CB2A48232DA15CEC51ADDC8F3C9560BC6AE547F
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -77,9 +77,11 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.snAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.snAttachmentSettings ];
     }
 
     loadCommentData() {
@@ -245,8 +247,6 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.historyListGridContainer, this.historyListGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.historyList );
         };
         return gridConfig;
     }

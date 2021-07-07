@@ -1,4 +1,4 @@
-// LINT_TAG 94E5ADDD9D1ED291E133432644A4D9BC5F9F2997CAADFA095C89BF85AE9FBB35
+// LINT_TAG CFDBC682DFF84096BBDF267C8C2AB99546453752608F436AF10B3E276D20E442
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -9,6 +9,7 @@ import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeF
 import { hideFirstPane, showFirstPane } from '../../splitter/splitter';
 import GridController, { getGridInstance } from '../../grid/grid.controller';
 import lodash from 'lodash';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SpecificInstructionController extends ComponentController {
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -23,6 +24,7 @@ class SpecificInstructionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.$scope = $scope;
+        this.domain.allAttachmentBarSettings = [];
         if (this.displayDetail == null) {
             this.displayDetail = true;
         }
@@ -207,14 +209,18 @@ class SpecificInstructionController extends ComponentController {
     }
 
     saveData() {
-        this.specificInstructionScope.$broadcast('SAVE_DATA');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.specificInstructionScope.$broadcast('SAVE_DATA');
+        });
     }
 
     cancelData() {
-        if (this.isInMfgPlanSpecificInstruction()) {
-            this.displayDetail = false;
-        }
-        this.specificInstructionScope.$broadcast('CANCEL_CHANGES');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.isInMfgPlanSpecificInstruction()) {
+                this.displayDetail = false;
+            }
+            this.specificInstructionScope.$broadcast('CANCEL_CHANGES');
+        });
     }
 
     openPartNumber() {
@@ -287,7 +293,7 @@ class SpecificInstructionController extends ComponentController {
     openOperationCodeDetails() {
         let state = null;
         let stateParams = null;
-        if(this.domain.selectedStep && this.domain.selectedStep.operationCode) {
+        if (this.domain.selectedStep && this.domain.selectedStep.operationCode) {
             stateParams = {
                 "accessType":    this.domain.accessType,
                 "operationCode": (this.domain.selectedStep ? this.domain.selectedStep.operationCode : null),

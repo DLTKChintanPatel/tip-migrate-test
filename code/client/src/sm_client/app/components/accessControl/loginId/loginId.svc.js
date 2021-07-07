@@ -1,4 +1,4 @@
-// LINT_TAG 2F34238CF2201EB632C90E613BFE4C8864074112D032D4B4CFD9FD5CCBA1AE1E
+// LINT_TAG 14986578F107932C4D20CC09C1E8227EEFB1134DFC2B2EFD6E34CC2A31709F4C
 'use strict';
 
 class LoginIdService {
@@ -12,6 +12,10 @@ class LoginIdService {
 
     getMemoText ( request ) {
         return this.dataService.getMemo( request ).then( result => result.data );
+    }
+
+    getLoginIdQueryResult(params) {
+        return this.dataService.getLoginIdQueryResult(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

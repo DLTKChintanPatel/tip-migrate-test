@@ -64,6 +64,7 @@ class MDCategoryCodeController extends ComponentController {
         record.appliesToCa = record.appliesToCa != null ? (record.appliesToCa ? "T" : "F") : "F";
         record.appliesToApq = record.appliesToApq != null ? (record.appliesToApq ? "T" : "F") : "F";
         record.appliesToFme = record.appliesToFme != null ? (record.appliesToFme ? "T" : "F") : "F";
+        record.appliesToRsk = record.appliesToRsk != null ? (record.appliesToRsk ? "T" : "F") : "F";
         record.RStatus = newStatus;
         let params = {
             "gCategory":    angular.copy(record),

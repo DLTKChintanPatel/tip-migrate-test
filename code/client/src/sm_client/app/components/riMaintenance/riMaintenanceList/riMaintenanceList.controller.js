@@ -1,4 +1,4 @@
-// LINT_TAG EC8527EC618F45CAEB3D374608278A183CDB0ABEE40B71B607C6641480FD87F
+// LINT_TAG 20A74BC5228999C1A5C0EE941C1F434FFE90F75F31DE1A2BB18BA7595CE777E0
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -9,7 +9,8 @@ import {
     initGridStateStoring,
     gridDoubleClick,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    getAllSortOptions
 } from '../../grid/grid.controller';
 
 class ReceivingInspectionListController extends RiMaintenanceController {
@@ -118,6 +119,8 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             "paginate": false
         });
         this.domain.currentRiMaintenanceGridResults = this.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     warningClickOk() {
@@ -163,6 +166,11 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                     self.domain.firstRILoad = false;
                     self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array.slice();
 
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+
                     let keys = e.component.getSelectedRowKeys();
                     if (keys.length == 0 && (self.domain.currentSelectedRI == null || angular.equals(self.domain.currentSelectedRI, {}))) {
                         self.domain.currentSelectedRI = self.domain.currentRiMaintenanceGridResults[0];
@@ -175,7 +183,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                 }
 
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let newSortOptions = getAllSortOptions(e.component);
 
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
@@ -187,17 +195,14 @@ class ReceivingInspectionListController extends RiMaintenanceController {
 
                     self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array.slice();
 
-                    if (self.filter || self.sortOptions) {
-                        self.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.currentRiMaintenanceGridResults = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
+                    self.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentRiMaintenanceGridResults = items;
                         self.setRecordAfterSortOrFilterChanged();
-                    }
+                    });
                 }
             }
+            self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };

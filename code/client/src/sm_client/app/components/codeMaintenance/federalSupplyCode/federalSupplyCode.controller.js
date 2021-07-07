@@ -1,4 +1,4 @@
-// LINT_TAG EF21E0F6FAA8C72BF1A710D4834AF7D94FF48538C84F10B7B3950DA91049C323
+// LINT_TAG 1DAEBC89EFDA600EB46AB8AA72A62F4E2A9A4E1A6EE7CE45BB359EB42D28752E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -171,7 +171,6 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.saveCancel();
-            this.domain.deleteOrReactivateDataFinished = true;
             this.navToQueryTab();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 12B086522F56B2B69FAD464626E1DDB2202B8AFA4ECBB0DBBA7BE9C0C33AB847
+// LINT_TAG 19E4D4152AA6F850AD3F2F5A4E2BF9CB6BEAA3615E64D2FF783BFAB9C8233C46
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -317,8 +317,6 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         gridConfig.stateStoring = initGridStateStoring( self, self.countryCodeRelationListGridContainer, self.countryCodeRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.countryCodeRelationListGridContainer, self.countryCodeRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.countryCodeRelationList );
         };
         return gridConfig;
     }

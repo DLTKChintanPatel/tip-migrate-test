@@ -1,4 +1,4 @@
-// LINT_TAG 91C5353A69B80758A681F2523E7977A4B13CBC43D67F218A8BB195FD90D3C020
+// LINT_TAG EEFAB575A6D841E58FAC59FCDA6B89203712E5F2A700DFD35116644BE0A99E93
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../assetCriticalitycode.controller';
@@ -18,20 +18,12 @@ class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-        if (this.domain.deleteOrReactivateDataFinished == true) {
-            this.showRecordsNotFoundWarning();
-        }
-    }
-
-    showRecordsNotFoundWarning() {
-        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        this.domain.deleteOrReactivateDataFinished = false;
     }
 
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
     test() {
         console.log('ButtonClcicked');

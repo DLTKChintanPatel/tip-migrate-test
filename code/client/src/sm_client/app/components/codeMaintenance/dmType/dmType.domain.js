@@ -1,4 +1,5 @@
-// LINT_TAG 196B78DE92F9F81CC90DD6F13593CC3BAB5EE9BC825774B911B816BD7D2E15FA
+
+// LINT_TAG 344B1CC0076693F6D2EE416D8271BE0A98FA00758A5FC839525EC58095C6288A
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -23,6 +24,7 @@ class dmTypeDomain {
         this.originalGridData = [];
         this.dmTypeListGridData = [];
         this.validNotificationTemplate = true;
+        this.allAttachmentBarSettings = [];
     }
 
     /**Call on new DM Type creation */
@@ -107,7 +109,7 @@ class dmTypeDomain {
             "editAuthorWoReverse":       "F",
             "editOwnerWoReverse":        "F",
             "editDocRevisionWoReverse":  "F",
-            "activeViewReleasedNoti":    "P",
+            "activeViewReleasedNoti":    "F",
             "dmTypeExt":                 {
                 "useEmailForDm":        userData.businessUnitObj.useEmailForDm,
                 "notiTempltWarnUser":   'Default DM Escalation Template',

@@ -1,4 +1,4 @@
-// LINT_TAG 8E7BFE500694513D145725B825EDC59C3D01A181E1645F1C47C0B76B1B76CF7D
+// LINT_TAG 8B67D75796FA221A9586BEAA3C17BB82C226B5C7938E832275A9DE39BF7F89ED
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -98,20 +98,20 @@ class SourceListController extends SourceInspectionController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            let defer = this.getSiIdentification(e.data, true);
-            defer.then(data => {
-                $log.info('Received Selected Row Data: ', data);
-                if (!data.message || data.messageType === 'INFO') {
-                    this.domain.currentSiRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSiRecordIndex];
-                    this.domain.setDomainData(data);
-                    this.siResultData = data;
-                    this.changeSelectedRow();
-                    this.domain.setResultData(this.siResultData);
-                    super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
-                    this.navigateBasedOnStatus(e.data, this.fromState);
-                }
-            });
+                let defer = this.getSiIdentification(e.data, true);
+                defer.then(data => {
+                    $log.info('Received Selected Row Data: ', data);
+                    if (!data.message || data.messageType === 'INFO') {
+                        this.domain.currentSiRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSiRecordIndex];
+                        this.domain.setDomainData(data);
+                        this.siResultData = data;
+                        this.changeSelectedRow();
+                        this.domain.setResultData(this.siResultData);
+                        super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
+                        this.navigateBasedOnStatus(e.data, this.fromState);
+                    }
+                });
             }
         };
         gridConfig.onRowRemoving = (e) => {

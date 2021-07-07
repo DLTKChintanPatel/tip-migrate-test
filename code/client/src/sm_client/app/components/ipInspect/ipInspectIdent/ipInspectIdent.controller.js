@@ -1,4 +1,4 @@
-// LINT_TAG ECCB02E1D6050B4EEB5671351AE1842D2BB34ABC285FF8BFB6E9AA8367EF0C67
+// LINT_TAG F682365AC7854D615554D942FED95485EBA0C2FB2D4AEDE00AE27C165FCE7C20
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -22,6 +22,7 @@ import { openLocationFindForm } from '../../common/locationFindForm/locationFind
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 import GridController from '../../grid/grid.controller';
 
@@ -34,6 +35,7 @@ class IpInspectIdentController extends IpInspectController {
         this.domain = ipinspectdomain;
         this.ipIdentService = ipInspectIdentService;
         this.timeout = $timeout;
+        this.messageDialogBoxService = messageDialogBoxService;
         $log.info( "ipInspectController-state: ", $state );
 
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
@@ -164,7 +166,9 @@ class IpInspectIdentController extends IpInspectController {
         this.domain.setFlagChange( false );
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
         if ( this.goingToStateWithoutSaving ) {
-            this.$state.go( this.goingToStateWithoutSaving, {} );
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go( this.goingToStateWithoutSaving, {} );
+            });
         }
     }
 
@@ -346,6 +350,7 @@ class IpInspectIdentController extends IpInspectController {
                         }
                     }
                     this.loadCustomElementsData();
+                    this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                     setTimeout(() => {
                         this.scope.$apply();
                     });
@@ -356,6 +361,12 @@ class IpInspectIdentController extends IpInspectController {
         if (!this.canEditIP()) {
             this.setScreenViewOnly();
         }
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     //**Draw red borders around required fields. */
@@ -433,6 +444,7 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":               "partNumber",
                 "ngClickEventName":        "openPartFind",
                 "ngChangeEventName":       "valChanged",
+                "ngBlurEventName":         "loadPartNumberDetails",
                 "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
@@ -1482,9 +1494,7 @@ class IpInspectIdentController extends IpInspectController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
-            this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
-            this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
-            this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
+            this.loadPartNumberDetails();
             this.valChanged();
         }
     }
@@ -2103,6 +2113,7 @@ class IpInspectIdentController extends IpInspectController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
+                    this.customDataDivArray = [];
                     if (data.data.elements && data.data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
@@ -2110,11 +2121,16 @@ class IpInspectIdentController extends IpInspectController {
                             data.data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.data.elements[i]);
                             this.adminDrawerView.push(data.data.elements[i]);
+                            this.customDataDivArray.push(data.data.elements[i].id);
                         }
                     }
                 }
             });
         }
+    }
+
+    dataModified() {
+        this.domain.setFlagChange(true);
     }
 }
 

@@ -20,7 +20,7 @@ let rskTaskPlan = angular.module('rskTaskPlan', [
     Grid.name
 ]).config(($stateProvider, $urlRouterProvider) => {
     $urlRouterProvider.otherwise('/');
-    $stateProvider.state('app.failuremodeeffects.rsktaskplan', {
+    $stateProvider.state('app.riskmanagement.rsktaskplan', {
         "url":      '/rsktaskplan',
         "template": '<rsktaskplan></rsktaskplan>'
     });

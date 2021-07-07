@@ -1,4 +1,4 @@
-// LINT_TAG 33E2B1561BEDB8F037303BB1D0BE27020D6C1F819EED64586F0BA23966AB8DEC
+// LINT_TAG CFD66E102E888140DC327E334C3C15C440514D37CCD7D93578C71C6F3D4B0EC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13,6 +13,8 @@ class ViewDpmResultsController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
+
+        this.validateUnAuthorizedAccess('SNfrmViewDPMResults5');
 
         var self = this;
 

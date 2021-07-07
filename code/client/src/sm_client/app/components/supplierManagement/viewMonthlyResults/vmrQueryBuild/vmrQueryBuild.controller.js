@@ -1,4 +1,4 @@
-// LINT_TAG BA0E1BC74FB0427E8E4CECFBF259269E46A90E98B2C92AD52C1371B7B742A575
+// LINT_TAG 98D72F0C41A87ADB6085F694775B183B28F055AF89FC1E271E00B468D92CEA2F
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
@@ -34,7 +34,7 @@ class VmrQueryBuildController extends ViewMonthlyResultsController {
     getSetupData() {
         let params = this.getParamBase();
 
-        this.supplierCategoryList = this.getSupplierCategoryList(params)
+        this.getSupplierCategoryList(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
@@ -45,7 +45,7 @@ class VmrQueryBuildController extends ViewMonthlyResultsController {
                 this.supplierCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });
 
-        this.supplierTypeList = this.getSupplierTypeList(params)
+        this.getSupplierTypeList(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {

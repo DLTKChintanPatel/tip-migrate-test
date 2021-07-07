@@ -1,4 +1,4 @@
-// LINT_TAG C80250C21045066CD8F9492601281ABE3C4AAFE5F69AE3E72BDF84625A063395
+// LINT_TAG 46B45760455D0E76659695984C5E2C9859668D695992AAF2AB734392FF32220D
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -48,10 +48,10 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             self.loadCommentData();
         }, this);
 
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if ( self.domain.saveDataDisable == false && self.isTheAppChangingState()) {
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            if (!this.domain.saveDataDisable) {
                 event.preventDefault();
-                self.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, self.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
 
@@ -70,30 +70,36 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
+        this.domain.allAttachmentBarSettings = [ this.commentAttachmentSetting ];
     }
 
     loadCommentData () {
         this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow ? this.domain.selectedListRow.attachmentGrp2 : 0;
-        if (this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0) {
-            let memoRequestDto = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         this.domain.selectedListRow.skillTrainMtsn,
-                "businessUnit": this.domain.selectedListRow.businessUnit
-            };
-            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.dataService.getMemo( memoRequestDto )
-                    .then( data => {
-                        this.trainingText = data.data.memoHtml;
-                    } );
+        if (this.domain.selectedListRow.isTrainingTextRevised != "T") {
+            if (this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0) {
+                let memoRequestDto = {
+                    "moduleType":   "G",
+                    "rStatus":      "A",
+                    "mtsn":         this.domain.selectedListRow.skillTrainMtsn,
+                    "businessUnit": this.domain.selectedListRow.businessUnit
+                };
+                if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                    this.dataService.getMemo( memoRequestDto )
+                        .then( data => {
+                            this.trainingText = data.data.memoHtml;
+                        } );
+                } else {
+                    this.trainingText  = "";
+                }
             } else {
-                this.trainingText  = "";
+                this.trainingText = "";
             }
         } else {
-            this.trainingText = "";
+            this.trainingText = this.domain.selectedListRow.trainingText;
         }
     }
 
@@ -334,8 +340,6 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         gridConfig.stateStoring = initGridStateStoring( self, self.applicableProcListGridContainer, self.applicableProcListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.applicableProcListGridContainer, self.applicableProcListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.applicableProcList );
         };
         return gridConfig;
     }
@@ -531,8 +535,6 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         gridConfig.stateStoring = initGridStateStoring( self, self.preqSkillsReqListGridContainer, self.preqSkillsReqListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.preqSkillsReqListGridContainer, self.preqSkillsReqListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.preqSkillsReqList );
         };
         return gridConfig;
     }
@@ -727,8 +729,6 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         gridConfig.stateStoring = initGridStateStoring( self, self.courseTempListGridContainer, self.courseTempListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.courseTempListGridContainer, self.courseTempListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.domain.courseTempList );
         };
         return gridConfig;
     }

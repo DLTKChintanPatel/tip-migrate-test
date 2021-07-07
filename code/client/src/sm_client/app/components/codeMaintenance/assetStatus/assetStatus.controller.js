@@ -1,4 +1,4 @@
-// LINT_TAG 94E73665F1F1BF4761854E215C460101EC10C115C4E013743848A3C4F44AB496
+// LINT_TAG 79F7251065101191FBB22A19AFFCD7C4819356CEA50EA22F53684A3EFB42094D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -155,10 +155,6 @@ class AssetStatusController extends CodeMaintenanceController {
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.originalGridData.splice(self.domain.currentRecordIndex, 1);
-                    if (self.domain.originalGridData.length == 0) {
-                        this.domain.deleteOrReactivateDataFinished = true;
-                        this.navToQueryTab();
-                    }
                     if (self.domain.originalGridData.length > 0) {
                         if (self.domain.currentRecordIndex == 0) {
                             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];

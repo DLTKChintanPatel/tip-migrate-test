@@ -1,11 +1,11 @@
-// LINT_TAG 2CCB7199A542DC95249E1EC793B1669AA66E156DD41D69C2D87B242FA40490E2
+// LINT_TAG CF7138ADE65B5C9534AD491D89EDBC9CA832FD607E2E02FBA4AD3F6973012D3A
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 
 class SupplierCommAdminController extends SupplierManagementController {
-    constructor(supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout) {
+    constructor(supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('supplierCommAdmin', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
@@ -13,6 +13,7 @@ class SupplierCommAdminController extends SupplierManagementController {
         this.supplierCommAdminService = supplierCommAdminService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnlyForAdmin = this.getIsScreenReadOnly();
+        this.messageDialogBoxService = messageDialogBoxService;
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -35,6 +36,15 @@ class SupplierCommAdminController extends SupplierManagementController {
         this.supplierCommAdminService.commAdminData.businessUnit = this.userData.businessUnit;
         this.supplierCommAdminService.letterSetupQmData.businessUnit = this.userData.businessUnit;
         this.navigateToHeader();
+    }
+
+    openDeleteConfirm() {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteLetterType();
+                }
+            });
     }
 
     deleteLetterType() {

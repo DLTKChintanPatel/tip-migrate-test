@@ -1,9 +1,9 @@
-// LINT_TAG 3EF26BB94C5310399CD77AEF52B8F9B479BB2915149619F5432829B5C74F3B2E
+// LINT_TAG F0895EB7DB07EAA38CF36DBED8586170C24F8F42973E6A4A17DAE4DB3F29D165
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
 
 class IpInspectListController extends IpInspectController {
@@ -32,6 +32,9 @@ class IpInspectListController extends IpInspectController {
         this.selectedPartOnHold = false;
         this.results = null;
         this.disabledMessage = null;
+        this.loadPivotGrid = true;
+        this.pivotGridContainer = this.enums.IP_INSPECT_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
 
         if (this.$stateParams.data) {
             this.passedQuery = this.$stateParams.data.params;
@@ -113,6 +116,9 @@ class IpInspectListController extends IpInspectController {
                 self.ipInspectListGridConfig = self.getListGridConfig( self.vari[0] );
                 self.getGridData();
             } );
+            this.timeout(() => {
+                this.setPivotGridConfig();
+            }, 100);
         }
 
         this.activate();
@@ -175,71 +181,6 @@ class IpInspectListController extends IpInspectController {
                 break;
         }
         return doLogout;
-    }
-
-    buildAdditionalGridColumns(self) {
-        if (!self) {
-            self = this;
-        }
-
-        let dataGrid = getGridInstance(self.gridContainer);
-
-        let addon;
-        if (self.domain.ipInspectListGridData && self.domain.ipInspectListGridData[0] && self.domain.ipInspectListGridData[0].additionalFields) {
-            addon = self.domain.ipInspectListGridData[0].additionalFields;
-        }
-
-        if (!addon) {
-            return;
-            // addon = [];
-        }
-
-        let columns = this.ipListService.getIpInspectListColumns(this.vari[0]);
-        let state = dataGrid.state();
-
-        // dataGrid.beginUpdate();
-
-        for (let i = 0; i < addon.length; i++) {
-            if (addon[i].displayName == 'IP_TRANSACT_SN') {
-                continue;
-            }
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            columns.push(column);
-        }
-
-        dataGrid.option("columns", columns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            if (addon[i].displayName == 'IP_TRANSACT_SN') {
-                continue;
-            }
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        // dataGrid.endUpdate();
     }
 
     getListGridConfig ( lang ) {
@@ -331,7 +272,25 @@ class IpInspectListController extends IpInspectController {
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gridContainer, this.ipListGenericName, this.gridConfigList, this.vari[0] );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, this, this.gridContainer, this.ipListGenericName, this.gridConfigList, this.vari[0] );
+
+            let mr = {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": () => {
+                        self.refreshList();
+                    }
+                }
+            };
+            e.toolbarOptions.items.push(mr);
+
+            // Add pivot grid button
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded, self.pivotGridContainer);
+        };
 
         return gridConfig;
     }
@@ -353,6 +312,8 @@ class IpInspectListController extends IpInspectController {
                         self.warningMessage = self.getVariMessage(data.message);
                         angular.element( '#warningMess' ).modal( 'show' );
                     } else {
+                        self.pivotGridConfig = {};
+                        self.loadPivotGrid = false;
                         self.domain.ipInspectListGridData = data.records;
                         self.domain.ipMapSource = new DevExpress.data.DataSource( {
                             "store":    self.domain.ipInspectListGridData,
@@ -363,6 +324,10 @@ class IpInspectListController extends IpInspectController {
                             self.domain.currentIpRecordIndex = 0;
                             self.firstLoad = true;
                         }
+                        self.timeout(() => {
+                            self.loadPivotGrid = true;
+                            self.setPivotGridConfig();
+                        }, 100);
                     }
                 } );
             }
@@ -406,20 +371,27 @@ class IpInspectListController extends IpInspectController {
                     if (data.message) {
                         self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                     }
+                    self.pivotGridConfig = {};
+                    self.loadPivotGrid = false;
                     self.domain.ipInspectListGridData = data.records;
                     self.domain.ipMapSource = new DevExpress.data.DataSource({
                         "store":    self.domain.ipInspectListGridData,
                         "paginate": false
                     });
                     if (self.domain.ipInspectListGridData.length > 0) {
-                        self.buildAdditionalGridColumns();
                         self.domain.ipSelectRow = null;
                         self.domain.currentIpRecordIndex = 0;
                         self.firstLoad = true;
                     }
+                    self.timeout(() => {
+                        self.loadPivotGrid = true;
+                        self.setPivotGridConfig();
+                    }, 100);
                 }
             });
         } else {
+            self.pivotGridConfig = {};
+            self.loadPivotGrid = false;
             self.domain.ipInspectListGridData = [];
             self.domain.ipMapSource = new DevExpress.data.DataSource({
                 "store":    self.domain.ipInspectListGridData,
@@ -428,6 +400,10 @@ class IpInspectListController extends IpInspectController {
             self.domain.ipSelectRow = null;
             self.domain.currentIpRecordIndex = 0;
             self.firstLoad = true;
+            self.timeout(() => {
+                self.loadPivotGrid = true;
+                self.setPivotGridConfig();
+            }, 100);
         }
     }
 
@@ -448,6 +424,28 @@ class IpInspectListController extends IpInspectController {
                 dataGrid.pageIndex(pageIndex);
             }
         }
+    }
+
+    refreshList() {
+        if (this.domain.lastQuery) {
+            this.loadIPListGrid(this.domain.lastQuery);
+        }
+    }
+
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.domain.ipInspectListGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        let columns = this.ipListService.getIpInspectListColumns(this.vari[0]);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.ipInspectListGridData, columns, [ 'IP_TRANSACT_SN' ]);
+        return additionalColumns;
     }
 }
 

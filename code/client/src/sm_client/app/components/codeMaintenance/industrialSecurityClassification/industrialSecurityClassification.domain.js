@@ -1,4 +1,4 @@
-// LINT_TAG 92A56C8C6E7B48E496F1F0A97888ABFF199A33C5063D7510C918B71EBA587538
+// LINT_TAG B4B4DDB7F6416CA8EDA241606ECC01BE6DF4CD427C4F3260F82B2C2832A22007
 'use strict';
 import $log from 'hlog';
 
@@ -20,7 +20,6 @@ class IndustrialSecurityClassificationDomain {
         this.currentSelectedRecord = [];
         this.originalGridDataResults = [];
         this.gridSettings = {};
-        this.deleteOrReactivateDataFinished = false;
     }
 
     createMapSource() {

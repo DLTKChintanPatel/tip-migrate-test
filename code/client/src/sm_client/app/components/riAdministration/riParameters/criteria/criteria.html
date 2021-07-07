@@ -196,7 +196,7 @@
                                     class="form-control" max-length="8" ng-model="vm.domain.currentSelectedRevision.approvalGroup"
                                     ng-change="vm.valueChanged()" sname="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA, 'Approval_Group', 'e548b7da7d11ee2be61401dea2916b19a26fdd0fa6ee406189af266848461fc1:21')"/>
-                                <span ng-hide="vm.isFieldDisabled()" ng-click="vm.openPersonApprovalGroupModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-hide="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-click="vm.openPersonApprovalGroupModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>

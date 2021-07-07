@@ -182,6 +182,25 @@
 
 </div>
 
+<!-- Pivot Grid Modal -->
+<tippivotgrid
+    pivotgridcontainer="vm.pivotGridConfig.pivotgridcontainer"
+    stategenericname="vm.pivotGridConfig.stategenericname"
+    pivotgridconfig="vm.pivotGridConfig.gridConfig"
+    pivotchartconfig="vm.pivotGridConfig.chartConfig"
+    pivotgridfieldchooser="vm.pivotGridConfig.fieldChooserOptions"
+    securitygroups= "vm.securityGroups"
+    savestate="vm.saveGridConfigOkClick"
+    savepivotconfig="vm.pivotGridConfig.savePivConfig"
+    deletestate="vm.onGridConfigDeleteClick"
+    deletepivotconfig="vm.pivotGridConfig.deletePivConfig"
+    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.pivotGridConfig.pivotgridcontainer]"
+    gridlayoutselect="vm.pivotGridConfig.gridLayoutSelectConfig"
+    lang= "vm.vari[0]"
+    pagescope= "vm"
+    ng-if= "vm.findFormLoaded.pivotGrid && vm.loadPivotGrid">
+</tippivotgrid>
+
 <tipcontractfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.contractFindForm" pagescope="vm"></tipcontractfindform>
 <tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
 <tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm" ></tippartnumberfindform>

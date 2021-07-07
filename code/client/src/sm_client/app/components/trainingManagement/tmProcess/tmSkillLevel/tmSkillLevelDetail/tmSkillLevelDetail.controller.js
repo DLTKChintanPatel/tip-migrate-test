@@ -1,4 +1,4 @@
-// LINT_TAG 8BF5E6A78FA4A5BBAAAC47A7904F2BB3981A917844E3A7F85B90FB3A4F19D718
+// LINT_TAG C1ED3241143700926B0F22961D8D8162177B7B007103F213BF3EC09A61B6B638
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -43,17 +43,16 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
             self.loadData();
         }, this);
 
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if ( self.domain.saveDataDisable == false && self.isTheAppChangingState()) {
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            if (!this.domain.saveDataDisable) {
                 event.preventDefault();
-                self.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, self.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
 
         this.initAttachmentBars();
         this.loadData();
     }
-
 
     initAttachmentBars () {
         this.commentAttachmentSetting = {
@@ -66,31 +65,37 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
+        this.domain.allAttachmentBarSettings = [ this.commentAttachmentSetting ];
     }
 
     loadCommentData () {
         if (this.domain && this.domain.selectedListRow) {
             this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
-            if (this.domain.selectedListRow && this.domain.selectedListRow.skillLevelMtsn > 0) {
-                let memoRequestDto = {
-                    "moduleType":   "G",
-                    "rStatus":      "A",
-                    "mtsn":         this.domain.selectedListRow.skillLevelMtsn,
-                    "businessUnit": this.domain.selectedListRow.businessUnit
-                };
-                if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                    this.dataService.getMemo( memoRequestDto )
-                        .then( data => {
-                            this.commentsText = data.data.memoHtml;
-                        } );
+            if (this.domain.selectedListRow.isCommentTextRevised != "T") {
+                if (this.domain.selectedListRow && this.domain.selectedListRow.skillLevelMtsn > 0) {
+                    let memoRequestDto = {
+                        "moduleType":   "G",
+                        "rStatus":      "A",
+                        "mtsn":         this.domain.selectedListRow.skillLevelMtsn,
+                        "businessUnit": this.domain.selectedListRow.businessUnit
+                    };
+                    if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                        this.dataService.getMemo( memoRequestDto )
+                            .then( data => {
+                                this.commentsText = data.data.memoHtml;
+                            } );
+                    } else {
+                        this.commentsText = "";
+                    }
                 } else {
                     this.commentsText = "";
                 }
             } else {
-                this.commentsText = "";
+                this.commentsText = this.domain.selectedListRow.commentText;
             }
         }
     }

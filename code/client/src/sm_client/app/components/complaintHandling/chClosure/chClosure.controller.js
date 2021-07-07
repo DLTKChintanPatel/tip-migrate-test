@@ -1,4 +1,4 @@
-// LINT_TAG D7054DCDFEF168DC6AFD5D831858394617ABA45FC06F84BD09AC3556588408E0
+// LINT_TAG 272D5D236B9A28E0AC76CBC282F7DDEB27AF8D5F86AA8DCECE64169FA4674784
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -883,7 +883,8 @@ class chClosureController extends ComplaintHandlingController {
                     this.setIsStatusViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
-                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.hasClosureTabEditAccess) {
+                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true
+                                || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -891,7 +892,8 @@ class chClosureController extends ComplaintHandlingController {
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
-                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) || !this.hasClosureTabEditAccess) {
+                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH )
+                                || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -932,8 +934,16 @@ class chClosureController extends ComplaintHandlingController {
                 $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);
                 // this.updateViews();
                 this.drawAsterisks();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     getDefaultContacts () {

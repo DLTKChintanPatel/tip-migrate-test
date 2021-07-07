@@ -1,4 +1,4 @@
-// LINT_TAG BFA61A13A559C96018544E251D0AAC1E1BF0EE5602F3C551C23DD00AA79F3094
+// LINT_TAG 13E39B3106AF8BF8A6055E1208C3DEDBC4BC1D7669EE6390AE258CA8E5287BE8
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -964,11 +964,13 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 super.setHeaderInfo( this.chRecord, this.parentScope );
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 if ( this.isFromChUIConfig ) {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked );
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked
+                                            && this.domain.relatedChTypeAllowsEdit );
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if ( userCanEdit ) {
@@ -1022,6 +1024,12 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                 // this.updateViews();
             } );
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 65D908D98DB5E0CADAE2BE989D85AD3BFFCF849EEC290E86719D0B2B129374BE
+// LINT_TAG 2B5BB5C3DDAE6422F687A40A0E4861AADDCB8BAE5A45A65D1FF39AFAAF4AEEA7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -68,23 +68,23 @@ class ViewMonthlyResultsService {
 
     getMonthlyResultsData() {
         let params = angular.merge(this.getParamBase(), this.resultsFilters);
-        if (this.supplier.length > 0) {
+        if (lodash.get(this, "supplier", null)) {
             params.supplier = [ this.supplier ];
         }
 
-        if (this.supplierType && this.supplierType.vendorType.length > 0) {
+        if (lodash.get(this, "supplierType.vendorType", null)) {
             params.supplierType = this.supplierType.vendorType;
         }
 
-        if (this.srCategory && this.srCategory.srCategory.length > 0) {
-            params.supplierCategory = this.srCategory.srCategory;
+        if (lodash.get(this, "supplierCategory.srCategory", null)) {
+            params.supplierCategory = this.supplierCategory.srCategory;
         }
 
-        if (this.parentSupplierId.length > 0) {
+        if (lodash.get(this, "parentSupplierId", null)) {
             params.parentSupplierId = this.parentSupplierId;
         }
 
-        if (this.surveyApprovalClass.length > 0) {
+        if (lodash.get(this, "surveyApprovalClass", null)) {
             params.surveyApprovalClass = this.surveyApprovalClass;
         }
 
@@ -131,6 +131,7 @@ class ViewMonthlyResultsService {
         // Search Parameters
         this.supplier = "";
         this.supplierType = "";
+        this.supplierCategory = "";
         this.parentSupplierId = "";
         this.surveyApprovalClass = "";
         this.resultsFilters.supplierName = "";

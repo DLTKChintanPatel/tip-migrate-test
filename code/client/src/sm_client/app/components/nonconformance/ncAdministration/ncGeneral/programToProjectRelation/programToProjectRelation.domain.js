@@ -1,17 +1,21 @@
-// LINT_TAG EE5C8EBD504DD9E366578C77FDEF7B42D856E94928637F3E920F6F0D988F9E99
+// LINT_TAG AA35FF442C8C97CF7F56C730AB415C605C9F7F6B897B18397D5F1875FE4CE789
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class programToProjectRelationDomain{
-    constructor(){
+class programToProjectRelationDomain {
+    constructor() {
         this.clear();
         this.screenIsViewOnly = false;
         this.contractList = {};
+        this.programList = [];
+        this.programListGridData = [];
+        this.gridSettings = {};
+        this.selectedProgramIndex = -1;
+        this.selectedProgram = null;
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
     }

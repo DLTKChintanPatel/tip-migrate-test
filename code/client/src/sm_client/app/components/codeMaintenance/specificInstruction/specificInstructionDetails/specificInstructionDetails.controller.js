@@ -1,4 +1,4 @@
-// LINT_TAG DEEBEEC80053091A5DA7FA4025742D1ACAC5BB3AECAA97A22D6A760275643683
+// LINT_TAG 120A7A937756AA91111F5DE736A11CD09F516023F2209FC124344285DC5AC89B
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -713,6 +713,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.setupAttachBars( this.specificInstructionAttachmentSettings );
         this.setupAttachBars( this.auditTrailVisibleAttachmentSettings );
         this.setupAttachBars( this.specificInstructionAuditTrailAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.visibleAttachmentSettings,
+            this.specificInstructionAttachmentSettings
+        ];
     }
 
     saveVisibleAttachment ( attachmentGrp ) {

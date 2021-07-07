@@ -1,4 +1,4 @@
-// LINT_TAG A67AEC55EE5ADDEE4F7664C6067CD4A07A28BD6E2825BAF66A952C325BA520B8
+// LINT_TAG 959F4992AB26FABB8B98606A80192D22FD6F4F09C1C2326735982FD9CE29A81B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -24,6 +24,7 @@ class OperationToCommonRelationController extends ComponentController {
         }
 
         super.activate();
+        this.validateUnAuthorizedAccess("IPfrmIpOperationToCrit121");
     }
 
     setRecord ( record, scope ) {
@@ -66,6 +67,10 @@ class OperationToCommonRelationController extends ComponentController {
             this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.length - 1;
             this.setRecord( this.domain.currentOperationToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
         }
+    }
+
+    navToRelTab() {
+        this.$state.go('app.operationtocommonrelation.operationtocommoncriteria');
     }
 }
 

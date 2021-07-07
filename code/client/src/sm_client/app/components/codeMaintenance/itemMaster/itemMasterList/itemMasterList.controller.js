@@ -1,9 +1,9 @@
-// LINT_TAG 430FE4C7716C088484270F5893D0890AF1EF604BD89DC6BEA96D027C7F728B87
+// LINT_TAG 3698215B5A4387C71421C17D1B4D84C8336148A3FB3D29BFA138939C3E697B53
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
@@ -25,12 +25,9 @@ class ItemMasterListController extends ItemMasterController {
 
         this.itemMasterListGridContainer = this.enums.ITEM_MASTER_LIST_GRID_CONTAINER;
         this.itemMasterListGenericName = this.enums.ITEM_MASTER_LIST_GENERIC_NAME;
-        this.itemMasterList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
-        this.firstLoad = true;
-        this.clickTimer = null;
         this.lastRowCLickedId = null;
         this.cotsItemArray = [ "", "T", "F" ];
 
@@ -65,20 +62,29 @@ class ItemMasterListController extends ItemMasterController {
 
         this.itemmasterdomain.createNewDisable = false;
         this.itemmasterdomain.deleteDisable = true;
+        this.activate();
         this.loadListData();
     }
 
+    activate() {
+        this.firstLoad = true;
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.itemmasterdomain.mapSource = new DevExpress.data.DataSource( {
+            "store":    this.itemmasterdomain.itemMasterGridData,
+            "paginate": false
+        } );
+        this.itemmasterdomain.itemMasterList = this.itemmasterdomain.mapSource.store()._array.slice();
+    }
+
     loadListData() {
-        this.itemMasterList = this.itemmasterdomain.itemMasterGridData ? this.itemmasterdomain.itemMasterGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig(this.itemMasterList, 'imListPivot', this, this.gridConfigList, 'imListPivotGeneric');
+        this.pivotGridConfig = updatePivotGridConfig(this.itemmasterdomain.itemMasterList, 'imListPivot', this, this.gridConfigList, 'imListPivotGeneric');
         this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'imListPivot', 'imListPivotGeneric');
         this.pivotGridConfig.pivotgridcontainer = "imListPivot";
         this.pivotGridConfig.stategenericname = 'imListPivotGeneric';
         let self_ = this;
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.itemMasterList,
-            "paginate": false
-        } );
         if (this.itemmasterdomain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
@@ -87,7 +93,7 @@ class ItemMasterListController extends ItemMasterController {
             if (this.itemmasterdomain.accessType != 'E') {
                 this.itemmasterdomain.createNewDisable = true;
                 this.itemmasterdomain.deleteDisable = true;
-            } else if (this.itemMasterList && this.itemMasterList.length > 0) {
+            } else if (this.itemmasterdomain.itemMasterList && this.itemmasterdomain.itemMasterList.length > 0) {
                 this.itemmasterdomain.createNewDisable = false;
                 this.itemmasterdomain.deleteDisable = false;
             }
@@ -95,13 +101,12 @@ class ItemMasterListController extends ItemMasterController {
             if (this.itemmasterdomain.accessType != 'E') {
                 this.itemmasterdomain.createNewDisable = true;
                 this.itemmasterdomain.deleteDisable = true;
-            } else if (this.itemMasterList && this.itemMasterList.length > 0) {
+            } else if (this.itemmasterdomain.itemMasterList && this.itemmasterdomain.itemMasterList.length > 0) {
                 this.itemmasterdomain.createNewDisable = false;
                 this.itemmasterdomain.deleteDisable = false;
             }
         }
     }
-
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
@@ -120,12 +125,11 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.groupPanel = {
             "visible": true
         },
-        /*gridConfig.scrolling = {
-            "mode": "infinite"
-        };*/
+        gridConfig.paging = {
+            "pageSize": 10
+        };
         gridConfig.selection = { "mode": 'multiple' },
-        gridConfig.height = 500;
-        gridConfig.pageSize = 10;
+        // gridConfig.height = 500;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -139,75 +143,56 @@ class ItemMasterListController extends ItemMasterController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
-
-            if ( this.itemmasterdomain.itemMasterGridData && this.itemmasterdomain.itemMasterGridData.length > 0 && this.firstLoad ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.itemMasterListGridContainer );
-                // let filter = dataGrid.getCombinedFilter();
-                // $log.info( 'filter', filter );
-                // let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.itemmasterdomain.getSelectedListRow();
-                // self.mapSource.filter( filter ? filter : null );
-                // self.mapSource.sort( sortOptions ? sortOptions : null );
-                self.itemmasterdomain.setCurrentGridResults( self.mapSource.store()._array );
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.itemMasterRow = e.component.getSelectedRowsData( 0 )[0];
-                    self.itemmasterdomain.setSelectedListRow( self.itemMasterRow );
-                    this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.currentGridResults.indexOf( self.itemMasterRow );
-                    self.updateHeaderInfo(self.itemMasterRow);
-                    this.storeCurrentBuDataInDomain(this.itemmasterdomain.selectedListRow);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+            if (self.itemmasterdomain.itemMasterGridData && self.itemmasterdomain.itemMasterGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    self.itemmasterdomain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.itemmasterdomain.gridSettings);
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.itemmasterdomain.selectedListRow == null) {
+                        self.itemmasterdomain.selectedListRow = self.itemmasterdomain.itemMasterList[0];
+                    }
+                    self.itemmasterdomain.currentItemMasterRecordIndex = self.itemmasterdomain.itemMasterList.indexOf(self.itemmasterdomain.selectedListRow);
+                    if (self.itemmasterdomain.currentItemMasterRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
                 }
-
-                // let self_ = this;
-                // if ( filter || sortOptions ) {
-                //     self_.mapSource.load()
-                //         .done( function ( items ) {
-                //             $log.info( 'My filtered datasource', items );
-                //             self_.itemmasterdomain.setCurrentGridResults( items );
-                //             if ( !self_.firstLoad ) {
-                //                 self_.itemmasterdomain.currentRecordIndex = 0;
-                //                 // self_.setRecord( ( self.itemmasterdomain.getCurrentGridResults()[self_.itemmasterdomain.currentRecordIndex] ), self.parentScope );
-                //                 self_.changeSelectedRow();
-                //                 self_.itemmasterdomain.createNewDisable = true
-                //             }
-                //             // else {
-                //             //     self_.firstLoad = false;
-                //             // }
-                //         } );
-                // }
-                // else {
-                //     self_.firstLoad = false;
-                // }
-
-                if ( self.repaintGrid ) { // grid isn't always loading showing all data
-                    self.repaintGrid = false;
-                    dataGrid.repaint();
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.itemmasterdomain.mapSource.filter(self.filter ? self.filter : null);
+                    self.itemmasterdomain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.itemmasterdomain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.itemmasterdomain.itemMasterList = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
                 }
             }
+            self.itemmasterdomain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
+            if (e.selectedRowsData.length > 0) {
+                self.itemmasterdomain.selectedListRow = e.selectedRowsData[0];
+                self.itemmasterdomain.currentItemMasterRecordIndex = self.itemmasterdomain.itemMasterList.indexOf(e.selectedRowsData[0]);
+            }
         };
         gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                self.loadClickedRowData(e, true);
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    self.loadClickedRowData(e, false);
-                }, 350);
-            }
-            this.lastRowCLickedId = e.rowIndex;
+                if (gridDoubleClick(e)) {
+                    self.navigateToDetailPage();
+                } else {
+                    self.itemmasterdomain.selectedListRow = e.data;
+                    self.itemmasterdomain.currentItemMasterRecordIndex = self.itemmasterdomain.itemMasterList.indexOf(e.data);
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -226,34 +211,36 @@ class ItemMasterListController extends ItemMasterController {
         return gridConfig;
     }
 
-    loadClickedRowData(e, isNavigate) {
-        this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.currentGridResults.indexOf( e.data );
-        this.itemmasterdomain.selectedListRow = this.itemmasterdomain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex];
-        if (this.itemmasterdomain.selectedListRow) {
-            this.changeSelectedRow();
-            if (isNavigate) {
-                this.navigateToDetailPage();
+    clearGridSelection() {
+        this.itemmasterdomain.currentItemMasterRecordIndex = -1;
+        this.itemmasterdomain.selectedListRow = null;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.itemMasterList.indexOf(this.itemmasterdomain.selectedListRow);
+        if (this.itemmasterdomain.currentItemMasterRecordIndex == -1) {
+            if (this.itemmasterdomain.itemMasterList.length > 0) {
+                this.itemmasterdomain.currentItemMasterRecordIndex = 0;
+                this.itemmasterdomain.selectedListRow = this.itemmasterdomain.itemMasterList[0];
+            } else {
+                this.clearGridSelection();
             }
         }
+        this.changeSelectedRow();
     }
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.itemMasterListGridContainer );
-        dataGrid.selectRows( this.itemmasterdomain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.itemmasterdomain.currentItemMasterRecordIndex );
+        dataGrid.selectRows( this.itemmasterdomain.selectedListRow, false ).then(() => {
+            this.scrollToSelectedListRow( dataGrid, this.itemmasterdomain.currentItemMasterRecordIndex );
+        });
         this.updateHeaderInfo(this.itemmasterdomain.selectedListRow);
         this.storeCurrentBuDataInDomain(this.itemmasterdomain.selectedListRow);
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
-        }
     }
 
     navigateToDetailPage() {
@@ -383,9 +370,9 @@ class ItemMasterListController extends ItemMasterController {
                     if (data.itemMasterList && data.itemMasterList.length > 0) {
                         this.firstLoad = true;
                         for (let i = 0;i < data.itemMasterList.length;i++) {
-                            this.domain.currentGridResults[gridGetRowIndexByKey(this.itemMasterListGridContainer, keys[i])] = data.itemMasterList[i];
+                            this.itemmasterdomain.currentGridResults[gridGetRowIndexByKey(this.itemMasterListGridContainer, keys[i])] = data.itemMasterList[i];
                         }
-                        this.itemmasterdomain.selectedListRow =  this.domain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex];
+                        this.itemmasterdomain.selectedListRow =  this.itemmasterdomain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex];
                     }
                 }
             });

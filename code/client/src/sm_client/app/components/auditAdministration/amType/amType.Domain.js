@@ -1,4 +1,4 @@
-// LINT_TAG FE3E8AB7ED1C16FB6FF0A8ECC4CEA3E2859A4C5BC6302B7AA6C614062DF8EB6A
+// LINT_TAG 7D7129368EBB7DEC9E0353145325A2717C4786E95464589FB836E570F5A9ED34
 'use strict';
 import $log from 'hlog';
 
@@ -31,6 +31,7 @@ class AmTypeDomain {
         this.showHistory = false;
         this.memoTextEdited = false;
         this.mapSource = {};
+        this.allAttachmentBarSettings = [];
     }
 
     updateAmTypeGridData() {

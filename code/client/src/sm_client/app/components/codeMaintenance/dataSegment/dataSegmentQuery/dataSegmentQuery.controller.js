@@ -1,4 +1,4 @@
-// LINT_TAG BB8316B71AD017C57C6C8835218CCB690E745ED6F8F9FB33A5096AD548EFF34F
+// LINT_TAG 301F251BBD073A57D7BA7A46D03B973DC8B9533B5D08CC798DDFB39BE892FB29
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -68,6 +68,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
+        this.domain.active = true;
     }
 
     performQuery() {

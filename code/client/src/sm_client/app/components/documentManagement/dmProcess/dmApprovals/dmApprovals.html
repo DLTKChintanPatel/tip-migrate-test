@@ -121,7 +121,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                <button type="button" class="btn btn-primary" ng-click="vm.cancelComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
                     <div class="fixed-length">{{vm.vari[0].CANCEL}}</div>
                 </button>
                 <button type="button" class="btn btn-primary" ng-click="vm.saveComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">

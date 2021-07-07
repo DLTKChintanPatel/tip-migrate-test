@@ -1,4 +1,4 @@
-// LINT_TAG 20EA3599597C26E6A6A6723B0527F3BFA8851D61D170C7EA4720F4E66CBBD71E
+// LINT_TAG 2CA820F9F62F5414F5C6D28E6EDCC8D64C3D1713814E7094923C89E62E856C51
 'use strict';
 
 class tcManageIndentureService {
@@ -16,6 +16,7 @@ class tcManageIndentureService {
 
     getIndentureGridColumns(lang) {
         let columns = [
+            //When Adding to this list please also add columns to snParamsTraceableConfigReport.controller
             {
                 "dataField": "partNumber",
                 "caption":   lang.PART_NUMBER,
@@ -499,6 +500,7 @@ class tcManageIndentureService {
                 "dataField": 'llWorkOrder',
                 "caption":   lang.LOWER_LEVEL_WORK_ORDER
             }
+            //When Adding to this list please also add columns to snParamsTraceableConfigReport.controller
         ];
         return columns;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D6E7616075530AA161B6AFF666284D941A881E0971C09C975C5E71B45B60BFC7
+// LINT_TAG 6E5DA5688505CAB7A70222D4055271CE3A6B703A6F0DD040FABFB3EB17ADD8BC
 'use strict';
 import $log from 'hlog';
 
@@ -529,6 +529,7 @@ class ipInspectInspectService {
                 "dataField":    'defectCode',
                 "caption":      lang.DEFECT_CODE,
                 "visible":      (ipType.allowDefectCode == 'T') ? true : false,
+                "allowEditing": (ipType.allowDefectCode == "T") ? true : false,
                 "cellTemplate": (container, options) => {
                     if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
                         container[0].innerText = options.data.defectCode ? thisScope.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";

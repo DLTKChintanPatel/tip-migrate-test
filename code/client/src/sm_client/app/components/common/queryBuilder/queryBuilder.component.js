@@ -1,4 +1,4 @@
-// LINT_TAG 60DEF7479067A0778E27C75B81CC9D7F7329D1EAE3002603E7C2895DEE6743B2
+// LINT_TAG 5C0D775655E35BD7488828115EFF82F5C697FF1EB8FA122125DED7643762795A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,12 +17,13 @@ let queryBuilderComponent = function() {
         "restrict":     'E',
         "controllerAs": 'vm',
         "scope":        {
-            'lang':         '=',
-            'pagescope':    '=',
-            'queryType':    '=',
-            'accessName':   '=',
-            'useDefault':   '=',
-            'loadFunction': '='
+            'lang':          '=',
+            'pagescope':     '=',
+            'queryType':     '=',
+            'accessName':    '=',
+            'useDefault':    '=',
+            'loadFunction':  '=',
+            'clearFunction': '='
         },
         "bindToController": true
     };

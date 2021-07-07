@@ -1,4 +1,4 @@
-// LINT_TAG 1C6D644B99DB2E91C8F74405B25998D2C3DB2FE8F4DAF3422938D3B2B1E71FE8
+// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -45,6 +45,7 @@ class DataService {
         this.directoryHandle = null;
         this.savedFiles = [];
         this.editedFiles = [];
+        this.checkedInFiles = [];
     }
 
     deleteFilesFromDirectory () {
@@ -53,6 +54,23 @@ class DataService {
         this.editedFiles = [];
         return Promise.all(savedFiles.map(item => {
             return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
+    }
+
+    registerCheckedInFile(directoryHandle, filename) {
+        this.checkedInFiles.push({
+            "directoryHandle": directoryHandle,
+            "filename":        filename
+        });
+    }
+
+    deleteCheckedInFiles () {
+        let checkedInFiles = this.checkedInFiles;
+        this.checkedInFiles = [];
+        return Promise.all(checkedInFiles.map(item => {
+            return item.directoryHandle.removeEntry(item.filename).then(() => {
             }, () => {
             });
         }));
@@ -2578,10 +2596,6 @@ class DataService {
         return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
     }
 
-    getRskTypeProcessCdRelList(params) {
-        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
-    }
-
     getCaTypeProcessCdRelList(params) {
         return this.doPut('ca/getCaTypeProcessCdRelList', params);
     }
@@ -2592,6 +2606,18 @@ class DataService {
 
     deleteCaTypeProcessCdRelRecord(params) {
         return this.doPut('ca/deleteCaTypeProcessCdRelRecord', params);
+    }
+
+    getRskTypeProcessCdRelList(params) {
+        return this.doPut('rsk/getRskTypeProcessCdRelList', params);
+    }
+
+    updateSaveRskTypeProcessCdRelRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypeProcessCdRelRecord', params);
+    }
+
+    deleteRskTypeProcessCdRelRecord(params) {
+        return this.doPut('rsk/deleteRskTypeProcessCdRelRecord', params);
     }
 
     getCaTypeStdLnRelList(params) {
@@ -9175,6 +9201,10 @@ class DataService {
         return this.doPut('ca/updateSaveCaReportTypeRelRecord', params);
     }
 
+    updateSaveRskTypeRelCaTypeRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypeRelCaTypeRecord', params);
+    }
+
     deleteCaTypeReportTypeRelRecord(params) {
         return this.doPut('ca/deleteCaTypeReportTypeRelRecord', params);
     }
@@ -9566,6 +9596,10 @@ class DataService {
         return this.doPut('saveOrUpdateFailureModeEffectsModule', params);
     }
 
+    saveOrUpdateRiskManagementModule(params) {
+        return this.doPut('saveOrUpdateRiskManagementModule', params);
+    }
+
     getSecGrpToApqTypeRelList(params) {
         return this.doPut("securityGroup/apqTypeRel/list", params);
     }
@@ -9574,8 +9608,20 @@ class DataService {
         return this.doPut("securityGroup/apqTypeRel/update", params);
     }
 
+    updateSecGrpToRskTypeRel(params) {
+        return this.doPut("securityGroup/rskTypeRel/update", params);
+    }
+
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
+    }
+
+    getRskTypeRelProcessReportList(params) {
+        return this.doPut('rsk/getRskTypeRelProcessReportList', params);
+    }
+
+    getRskTypeReportTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeReportTypeRelList', params);
     }
 
     updateSaveApqReportTypeRelRecord(params) {
@@ -9610,6 +9656,11 @@ class DataService {
         return this.doPut('apq/getApqVoidData', params);
     }
 
+
+    getRskVoidList(params) {
+        return this.doPut('rsk/getRskVoidData', params);
+    }
+
     voidApq(params) {
         return this.doPut('apq/voidApqDocument', params);
     }
@@ -9626,16 +9677,32 @@ class DataService {
         return this.doPut('apq/getApqProcessReportList', params);
     }
 
+    getRskProcessReportList(params) {
+        return this.doPut('rsk/getRskProcessReportList', params);
+    }
+
     updateSaveApqProcessReportRecord(params) {
         return this.doPut('apq/updateSaveApqProcessReportRecord', params);
+    }
+
+    updateSaveRskProcessReportRecord(params) {
+        return this.doPut('rsk/updateSaveRskProcessReportRecord', params);
     }
 
     deleteApqProcessReportRecord(params) {
         return this.doPut('apq/deleteApqProcessReportRecord', params);
     }
 
+    deleteRskProcessReportRecord(params) {
+        return this.doPut('rsk/deleteRskProcessReportRecord', params);
+    }
+
     getApqListForEscApq(params) {
         return this.doPut('apq/getApqListForEscApq', params);
+    }
+
+    getRskListForEscRsk(params) {
+        return this.doPut('rsk/getRskListForEscRsk', params);
     }
 
     getApqTypeListforCurrentBu(params) {
@@ -9794,6 +9861,10 @@ class DataService {
         return this.doPut('apq/createOrUpdate', params);
     }
 
+    saveOrUpdateRskRecord(params) {
+        return this.doPut('rsk/createOrUpdate', params);
+    }
+
     getApqTypesToCreate(params) {
         return this.doPut('apq/getApqTypesToCreate', params);
     }
@@ -9820,6 +9891,22 @@ class DataService {
 
     getApqTaskPlanList(params) {
         return this.doPut('apq/getApqTaskPlanList', params);
+    }
+
+    getRskTaskPlanList(params) {
+        return this.doPut('rsk/getRskTaskPlanList', params);
+    }
+
+    getRskTypePotentialAreasOfImpactList(params) {
+        return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
+    }
+
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
+    }
+
+    deleteRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
     }
 
     saveApqTaskPlans(params) {
@@ -9900,6 +9987,10 @@ class DataService {
 
     getApqTypeToRptTypeRelList(params) {
         return this.doPut('apq/getApqTypeToRptTypeRelList', params);
+    }
+
+    getRskTypeToCaTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeToCaTypeRelList', params);
     }
 
     downloadApqProcessReport(params) {
@@ -10072,9 +10163,9 @@ class DataService {
         return this.doPut('SFEDashboard/saveSfeOperator', params);
     }
 
-    saveOrUpdateRiskManagementModule(params) {
-        return this.doPut('saveriskmanagementmoduledata', params);
-    }
+    // saveOrUpdateRiskManagementModule(params) {
+    //     return this.doPut('saveriskmanagementmoduledata', params);
+    // }
 
     getSecGrpToRskTypeRelList(params) {
         return this.doPut("securityGroup/rskTypeRel/list", params);
@@ -10097,6 +10188,9 @@ class DataService {
     }
     getRskTypeListforCurrentBu(params) {
         return this.doPut('rsk/getRskTypeListForEscRsk', params);
+    }
+    getRskTypesToCreate(params) {
+        return this.doPut('rsk/getRskTypesToCreate', params);
     }
 
     lookupLotCode (params, hideLoadPanel = false) {
@@ -10237,6 +10331,14 @@ class DataService {
 
     getPartCertificationBySupplierRevision(params) {
         return this.doPut('sm/getPartCertificationBySupplierRevision', params);
+    }
+
+    getSavedCustomElementDataForItemMaster(params) {
+        return this.doPut('im/dataCapture/getSavedData', params);
+    }
+
+    saveImCustomElementData(params) {
+        return this.doPut("im/dataCapture/saveData", params);
     }
 
     static factory($q, $http, restService) {

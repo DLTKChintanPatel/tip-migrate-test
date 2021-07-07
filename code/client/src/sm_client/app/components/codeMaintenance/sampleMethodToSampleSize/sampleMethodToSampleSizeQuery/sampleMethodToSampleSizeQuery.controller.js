@@ -1,4 +1,4 @@
-// LINT_TAG E42DB4D64127EF665B8D5EBC2392D18DF73522F9E23222D867D0BD447A61001D
+// LINT_TAG B6EFE20AA5E672EFF23F26586FF3B54F09187C67BA71E0A94198129CE6A7500F
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -50,6 +50,7 @@ class SampleMethodToSampleSizeQueryController extends SampleMethodToSampleSizeCo
             } else {
                 this.domain.originalGridData = data.sampleMethodList;
                 this.domain.sampleMethodListData = angular.copy(this.domain.originalGridData);
+                this.domain.currentSampleMethodGridResults = this.domain.sampleMethodListData;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = null;
                 this.$state.go('app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizelist');

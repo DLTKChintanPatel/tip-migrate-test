@@ -1,4 +1,4 @@
-// LINT_TAG F9B5A27E69F74507B9F1DDC3CDEFC3F3966B8CA90239366BB290335050E45CE
+// LINT_TAG D242C8B504A360678859D6AA71FC0B14DE32F28F1C649276F755CCCB3CB39870
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -276,8 +276,6 @@ class dmTypeApprovalGroupController extends dmTypeController {
         gridConfig.stateStoring = initGridStateStoring( self, self.approvalGroupDMTypeListGridContainer, self.approvalGroupDMTypeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.approvalGroupDMTypeListGridContainer, self.approvalGroupDMTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.approvalGroupDMTypeList );
         };
         return gridConfig;
     }

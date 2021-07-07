@@ -1,4 +1,4 @@
-// LINT_TAG 9620D74D2298D810587466DF51431B704EDEFF43A8DD98B12A46141120A2CD36
+// LINT_TAG C7D7A990AE5376E3FD623DAFD2E2D3C102F04BAF19CC4B6A19529A3B2514CA4
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -9,7 +9,9 @@ import {
     gridDoubleClick,
     getQueryConfig,
     getToolBarConfig,
-    initGridStateStoring
+    initGridStateStoring,
+    activatePivotGrid,
+    updatePivotGridConfig
 }
     from '../../../grid/grid.controller';
 import {
@@ -25,8 +27,8 @@ import {
     openWorkCenterFindForm
 } from "../../../common/workCenterFind/workCenterFind.controller";
 class loginIdListController extends LoginIdController {
-    constructor(loginIdListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('loginidlist', dataService, loginIdDomain, loginIdListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(loginIdService, loginIdListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginidlist', dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -36,6 +38,8 @@ class loginIdListController extends LoginIdController {
         this.loginIdListGenericName = this.enums.ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME;
         let self = this;
         this.loginIdListGridCanEdit = false; //This grid cannot be edited now since there is no save code.
+        this.pivotGridContainer = this.enums.ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_GENERIC_NAME;
         this.loadData();
 
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
@@ -71,6 +75,9 @@ class loginIdListController extends LoginIdController {
             this.loginIdGridData = [];
         }
         this.loginIdListGridConfig = this.listGetGridConfig(this);
+        this.timeout(() => {
+            this.setPivotGridConfig();
+        }, 100);
     }
 
     listGetGridConfig(self) {
@@ -183,6 +190,23 @@ class loginIdListController extends LoginIdController {
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdListGridContainer, self.loginIdListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.loginIdListGridContainer, self.loginIdListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+
+            let mr = {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": () => {
+                        self.refreshList();
+                    }
+                }
+            };
+            e.toolbarOptions.items.push(mr);
+
+            // Add pivot grid button
+            self.findFormLoaded = {};
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded, self.pivotGridContainer);
         };
 
         return gridConfig;
@@ -307,6 +331,21 @@ class loginIdListController extends LoginIdController {
         }).catch(err => {
             this.clearMassUpdate();
         });
+    }
+
+    setPivotGridConfig() {
+        let columns = this.loginIdListService.getListGridColumns(this.vari[0]);
+        this.pivotGridConfig = updatePivotGridConfig(this.domain.loginIdGridData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    refreshList() {
+        if (this.domain.savedQuery) {
+            this.domain.gridRefreshClicked = true;
+            this.performQuery(this.domain.savedQuery);
+        }
     }
 }
 

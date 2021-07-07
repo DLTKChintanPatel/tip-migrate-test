@@ -1,10 +1,11 @@
-// LINT_TAG 4324D40992ECC1EA0DA50C110B4C130F742B888B583258AB0ADE43F36A366781
+// LINT_TAG 6A25016762C4E7289C5F98B4E14D7A7732CF6E99848B667852218E9D701EE05C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openSupplierMasterAuditTrail } from './supplierMasterAuditTrail/supplierMasterAuditTrail.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class SupplierMasterController extends ComponentController {
     constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout) {
@@ -21,6 +22,7 @@ class SupplierMasterController extends ComponentController {
         }
         this.$state = $state;
         this.findFormLoaded = {};
+        this.domain.allAttachmentBarSettings = [];
         this.userData = this.dataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.buildAccessMap();
@@ -296,17 +298,21 @@ class SupplierMasterController extends ComponentController {
     }
 
     saveChanges() {
-        this.scope.$broadcast('SR_RECORD_SAVE');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('SR_RECORD_SAVE');
+        });
     }
 
     cancelChanges() {
-        this.domain.dataEdited = false;
-        this.domain.isCreating = false;
-        if (this.domain.supplierSelected) {
-            this.scope.$broadcast('SR_RECORD_CANCEL');
-        } else {
-            this.$state.go("app.suppliermaster.supplierquery");
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.dataEdited = false;
+            this.domain.isCreating = false;
+            if (this.domain.supplierSelected) {
+                this.scope.$broadcast('SR_RECORD_CANCEL');
+            } else {
+                this.$state.go("app.suppliermaster.supplierquery");
+            }
+        });
     }
 
     hasPrevSup() {
@@ -462,6 +468,8 @@ class SupplierMasterController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -763,8 +771,8 @@ class SupplierMasterController extends ComponentController {
     }
 
     isAuditHistoryDisabled() {
-        const supplier = this.domain.getCurrentSupplier()
-        return !supplier || !supplier.supplier || !this.domain.getCurrentSiteCode()
+        const supplier = this.domain.getCurrentSupplier();
+        return !supplier || !supplier.supplier || !this.domain.getCurrentSiteCode();
     }
 
     openAuditTrail() {

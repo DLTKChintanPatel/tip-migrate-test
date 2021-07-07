@@ -1,4 +1,4 @@
-// LINT_TAG 80A8E217424EC32AF1421A567CD3CE5509DFC1CF241A0C8FECC131C1D58E250F
+// LINT_TAG B9FFF35774F3220E80963CEDF85506A3A9430FD671269A1190DBAEFC50C74510
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -66,6 +66,7 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
         };
 
         this.setupAttachBars( this.ipTypeAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.ipTypeAttachmentSettings ];
     }
 
     loadIpSetupCommentsData() {

@@ -1,9 +1,10 @@
-// LINT_TAG 3CBD10EF15BE9B4B9B675E485E31B462A515E860BA1495303B7E3C1DE7AB45D
+// LINT_TAG 32B8A2D245BCE22A35046A424BDFB828C2887484B7821ABCFA1DD2C8B85F99C3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class CaClosureController extends CorrectiveActionController {
     constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -490,7 +491,7 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
-        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
+        let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig() || !this.domain.relatedCaTypeAllowsEdit;
         this.closureAttachSettings = {
             "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
@@ -524,6 +525,14 @@ class CaClosureController extends CorrectiveActionController {
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( teamRecognitionView );
         this.assignUILayoutDataSources( d7EffectivenessView);
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.teamRecognitionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.d7EffectivenessView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
@@ -608,6 +617,9 @@ class CaClosureController extends CorrectiveActionController {
 
     saveCAData() {
         return new Promise( (resolve, reject) => {
+            //if auto processing flags are not resetting properly. setting default to false as closure does not have follow  up editability.
+            this.caRecord.isFollowupTextRevised = "F";
+            this.caRecord.isFollowupAttachmentRevised = "F";
             let coRecordParams = angular.copy( this.caRecord );
             coRecordParams.correct = angular.copy(this.caRecord);
             this.formatDatesDB ( coRecordParams );
@@ -756,6 +768,7 @@ class CaClosureController extends CorrectiveActionController {
             }, 100);
         }
         this.assingViewDataSources( this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView);
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     updateMemosTextForLetter () {
@@ -874,6 +887,7 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly ( disabled ) {
+        disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
         this.isCaViewOnly = disabled;
         if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin().allowProcWcl != "T") {
             disabled = true;
@@ -1133,7 +1147,7 @@ class CaClosureController extends CorrectiveActionController {
                         }
                     });
                 }
-                let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
+                let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
                 let canEditWithoutReverse = this.caRecord && this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                 this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse);
@@ -1207,7 +1221,7 @@ class CaClosureController extends CorrectiveActionController {
             this.lookUpUIElementById["effectivenessText"].isReadOnly = true;
             this.lookUpUIElementById["closureComment"].isReadOnly = true;
         }
-        if (this.isFromCaUIConfig) {
+        if (this.isFromCaUIConfig || !this.domain.relatedCaTypeAllowsEdit ) {
             this.lookUpUIElementById["effectVerified"].isReadOnly = true;
             this.lookUpUIElementById["teamRecognized"].isReadOnly = true;
             this.lookUpUIElementById["dateEffectivenessDue"].isReadOnly = true;
@@ -1360,12 +1374,14 @@ class CaClosureController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+                }
+            });
         }
     }
 

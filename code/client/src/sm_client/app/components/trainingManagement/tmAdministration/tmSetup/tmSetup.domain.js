@@ -1,4 +1,4 @@
-// LINT_TAG 6FB60B94AEABF807A3EFD5323CA129C83FB48A57BA675249080496EC7738EC1D
+// LINT_TAG 9330F4091B68799641EFE6881934AF7DA6D27C920887778CBB68138F4F188CE
 'use strict';
 import $log from 'hlog';
 
@@ -17,12 +17,14 @@ class TmSetupDomain {
         this.currentRecordIndex = 0;
         this.recordNotEditing = true;
         this.firstLoad = true;
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
         this.currentSelectedRecord = null;
         this.originalRecord = null;
         this.currentRecordIndex = 0;
+        this.allAttachmentBarSettings = [];
     }
 
     getSelectedListRow() {

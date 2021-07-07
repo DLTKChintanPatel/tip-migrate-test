@@ -1,4 +1,4 @@
-// LINT_TAG 51A70E664272BC39468D87EF28D48C420EBD8193B398D79868445ADA6E17A603
+// LINT_TAG A061950DF64F292791CDB0F311DDECD6B331A822FDD9DE8608B776D66AFB047A
 'use strict';
 import $log from 'hlog';
 
@@ -91,8 +91,8 @@ class chProductComplaintService {
         return this.dataService.checkModifyChline(request).then(result => result.data);
     }
 
-    getItemMasterList ( params ) {
-        return this.dataService.getItemMasterList( params ).then( result => result.data );
+    getItemMaster ( params ) {
+        return this.dataService.getItemMaster( params ).then( result => result.data );
     }
 
     getWorkOrder ( params ) {

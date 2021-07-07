@@ -44,7 +44,7 @@ class RskProcessReportTypeController extends ComponentController {
 
     setIsReadOnlyValue() {
         //TODO: add menu access parameters
-        if (this.userData.menuAccessMap.RSKfrmRskPrcessReport1080 && this.userData.menuAccessMap.RSKfrmRskPrcessReport1080.accessType == 'E') {
+        if (this.userData.menuAccessMap.RSKfrmRskProcessReportType1124 && this.userData.menuAccessMap.RSKfrmRskProcessReportType1124.accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;

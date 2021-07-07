@@ -23,6 +23,26 @@
     </div>
 </div>
 
+<!-- Pivot Grid Modal -->
+<tippivotgrid
+    pivotgridcontainer="vm.pivotGridConfig.pivotgridcontainer"
+    stategenericname="vm.pivotGridConfig.stategenericname"
+    pivotgridconfig="vm.pivotGridConfig.gridConfig"
+    pivotchartconfig="vm.pivotGridConfig.chartConfig"
+    pivotgridfieldchooser="vm.pivotGridConfig.fieldChooserOptions"
+    securitygroups= "vm.securityGroups"
+    savestate="vm.saveGridConfigOkClick"
+    savepivotconfig="vm.pivotGridConfig.savePivConfig"
+    deletestate="vm.onGridConfigDeleteClick"
+    deletepivotconfig="vm.pivotGridConfig.deletePivConfig"
+    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.pivotGridConfig.pivotgridcontainer]"
+    gridlayoutselect="vm.pivotGridConfig.gridLayoutSelectConfig"
+    lang= "vm.vari[0]"
+    pagescope= "vm"
+    gridcanedit="vm.vm.gridcanedit"
+    ng-if= "vm.domain.findFormLoaded.pivotGrid && vm.loadPivotGrid">
+</tippivotgrid>
+
 <!-- <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 
 <tipcopymultincform lang='vm.vari[0]' pagescope='vm'></tipcopymultincform> -->

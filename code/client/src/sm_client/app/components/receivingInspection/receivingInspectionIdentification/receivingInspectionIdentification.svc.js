@@ -1,4 +1,4 @@
-// LINT_TAG FB73F1A568CC7BB79B5CA69608AF0639369381B1FD2D34D04F9F366DA108EE44
+// LINT_TAG A505482CDB691266DF51E348D78D4181C985A39DDE84AF5782A65C31632C678F
 'use strict';
 
 class ReceivingInspectionIdentificationService {
@@ -45,6 +45,10 @@ class ReceivingInspectionIdentificationService {
             },
         ];
         return columns;
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
     }
 
     static factory(dataService) {

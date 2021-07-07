@@ -1,4 +1,4 @@
-// LINT_TAG 477A8D23222EB67AC6AF9353FD55CAC769FC063D48DC20C03E8E29231146544
+// LINT_TAG DA44121467C824208517A9F1BE6C9F7B15A943FC4403DACF31FB15782D1AE8AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +17,7 @@ class documentManagementController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.allAttachmentBarSettings = [];
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }

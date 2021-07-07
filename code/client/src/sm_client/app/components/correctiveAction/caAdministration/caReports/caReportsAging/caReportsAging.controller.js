@@ -1,4 +1,4 @@
-// LINT_TAG 7CD8A27DB27DF355A65EBFBFD99BFD03EDF107ECEBE6D61C67F39963FB573689
+// LINT_TAG 28F461D612166E00A7C68E1F3A24CD821638A3C94B16A70C8A049F60C2305969
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -14,6 +14,7 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class caReportsAgingController extends caReportsController {
     constructor(caReportsAgingService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -58,8 +59,13 @@ class caReportsAgingController extends caReportsController {
     }
 
     chooseDownloadReportType() {
-        this.domain.downloadReportScope = this;
-        angular.element('#downloadCommentsModel').modal('show');
+        if (this.record.caStatus && this.record.caStatus.length > 0 && this.record.caType && this.record.caType.length > 0) {
+            this.domain.downloadReportScope = this;
+            angular.element('#downloadCommentsModel').modal('show');
+        } else {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_CA_STATUS_BEFORE_CONTINUING;
+            angular.element("#warningMessCaAging").modal("show");
+        }
     }
 
     downloadReport() {
@@ -68,50 +74,46 @@ class caReportsAgingController extends caReportsController {
     }
 
     performDownloadReport () {
-        let form = this.constructDownloadForm();
-        if (form) {
-            form.submit();
-            document.body.removeChild( form );
-        }
-        this.domain.downloadReportScope = undefined;
         angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('POST', 'ca/agingReport', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/agingReport';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ca/agingReport';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        if (this.addFieldsToDownloadForm( form )) {
-            document.body.appendChild( form );
+    //     if (this.addFieldsToDownloadForm( form )) {
+    //         document.body.appendChild( form );
 
-            return form;
-        } else {
-            return null;
-        }
-    }
+    //         return form;
+    //     } else {
+    //         return null;
+    //     }
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-        if (!params) {
-            return false;
-        }
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
+    //     if (!params) {
+    //         return false;
+    //     }
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-        return true;
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    //     return true;
+    // }
 
     warningClickOk() {
         angular.element("#warningMessCaAging").modal("hide");

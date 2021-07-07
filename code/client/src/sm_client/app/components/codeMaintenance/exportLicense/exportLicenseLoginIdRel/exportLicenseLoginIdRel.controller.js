@@ -1,4 +1,4 @@
-// LINT_TAG BC2829ED2099011796D82FF60526399B7DFBB8992E85D3AAE2694359CB4BEA70
+// LINT_TAG 86A8CB5D38D1353ED864900A0855112EA2C8648B5A86EB84EFD7ACF70157923
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -308,8 +308,6 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         // gridConfig.stateStoring = initGridStateStoring( self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName );
         // gridConfig.onToolbarPreparing = ( e ) => {
         //     getToolBarConfig( e, self, self.loginIdRelationListGridContainer, self.loginIdRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-        //     //Add pivot grid button
-        //     activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.loginIdRelationList );
         // };
         return gridConfig;
     }

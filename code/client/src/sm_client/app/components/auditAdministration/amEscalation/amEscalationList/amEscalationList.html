@@ -28,11 +28,26 @@
         <div class="row">
             <div class="col-md-3">
                 <label >{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>&nbsp;
-                <input type="date" class="form-control" ng-model="vm.domain.fromQuery" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:2')">
+                <tip-date-field 
+                    type="date" 
+                    class="margin-btn-rows" 
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    show-message-in-modal="true"
+                    ng-model="vm.domain.fromQuery" 
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:2')">
+                </tip-date-field>
             </div>
             <div class="col-md-3">
                 <label>&nbsp;</label>
-                <input type="date" class="form-control" ng-model="vm.domain.toQuery">
+                <tip-date-field 
+                    type="date" 
+                    class="margin-btn-rows" 
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    show-message-in-modal="true"
+                    ng-model="vm.domain.toQuery">
+                </tip-date-field>
             </div>
         </div>
     </div>

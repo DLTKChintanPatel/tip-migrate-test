@@ -1,4 +1,4 @@
-// LINT_TAG 224A277CA7FA9D874262211FD293D72BF213596C7781CB9F248A208170129706
+// LINT_TAG BA3B20FEB42261B1D7D57D5BDBB42C2042CC78742980FA72706CB1ACC95FDB2F
 
 'use strict';
 import $log from 'hlog';
@@ -70,6 +70,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         };
 
         this.setupAttachBars( this.coursePurposeAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.coursePurposeAttachmentSettings ];
     }
 
     loadInstructionMemoText () {

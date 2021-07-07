@@ -1,8 +1,9 @@
-// LINT_TAG 86D4B98260CF88B0CAA6CA25D63DAF0206F974A3C712D8F1553C0E3FFF25351F
+// LINT_TAG A05169020DCCBA4EC6F7F75D6ADFB0805A39E7F686FF1E37019E789F697A1335
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
 import { openStandardDispositionFindForm } from '../../../../../common/standardDispositionFindForm/standardDispositionFindForm.controller';
+import { openDispositionCodeFindForm, showModalOfDispositionCodeFindForm } from '../../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
 
 class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
     constructor(ncTypeSetupCodeUsageGeneralService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
@@ -159,6 +160,18 @@ class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
                 }
             }
         });
+    }
+
+    openDispositionCodeFindForm() {
+        showModalOfDispositionCodeFindForm();
+        openDispositionCodeFindForm(this, false);
+    }
+
+    dispositionCodeFindFormGridClickOK(dispositionCodeRowData) {
+        if (dispositionCodeRowData) {
+            this.domain.ncType.dfltDispMngDispCode = dispositionCodeRowData.disCode;
+            this.dataModified();
+        }
     }
 }
 

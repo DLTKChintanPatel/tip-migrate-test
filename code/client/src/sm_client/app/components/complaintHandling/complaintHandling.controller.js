@@ -1,4 +1,4 @@
-// LINT_TAG BD123FBAEABE1A11565108A4707BBDB9B4E4D7B38CAB99F40EF49A84A2A1CDC1
+// LINT_TAG 4A62A928D708874417F8B9AE5D04567DB103DF5B83812188A8BAE0EF225004B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13,6 +13,8 @@ import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSeg
 import * as dx from 'DevExpress/dist/js/dx.all';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class ComplaintHandlingController extends ComponentController {
     constructor(name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService ) {
@@ -69,6 +71,7 @@ class ComplaintHandlingController extends ComponentController {
         this.chSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
+        this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -85,6 +88,7 @@ class ComplaintHandlingController extends ComponentController {
         this.domain.isChCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType(this);
+        this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
 
         let menuMap = this.userData.menuAccessMap;
         this.domain.userCanViewProduct = menuMap.CHtsProduct503 && (menuMap.CHtsProduct503.accessType == 'E' || menuMap.CHtsProduct503.accessType == 'V');
@@ -116,6 +120,11 @@ class ComplaintHandlingController extends ComponentController {
 
     getUserHasEditAccess(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CHfrmChProcess502) && thisScope.userData.menuAccessMap.CHfrmChProcess502.accessType == 'E');
+    }
+
+    getChTypeAllowEdit(thisScope) {
+        return (!thisScope.domain.chData || !thisScope.domain.chData.chRecord
+                    || thisScope.userData.allowDenyMap.CHTypesEdit.includes(thisScope.domain.chData.chRecord.chType));
     }
 
     //Set the header information
@@ -161,7 +170,7 @@ class ComplaintHandlingController extends ComponentController {
 
     setReassignButton() {
         this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS'
-        && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T");
+        && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit);
     }
 
     getPwadmin() {
@@ -240,7 +249,8 @@ class ComplaintHandlingController extends ComponentController {
     getCh(row) {
         if (row) {
             if (!row.isChViewOnly) {
-                row.isChViewOnly = (!this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.CH)) ? true : false;
+                row.isChViewOnly = (!this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.CH)) ? true : false
+                                        || !this.domain.relatedChTypeAllowsEdit;
                 // ((this.userData.menuAccessMap.CHfrmChProcess502 && this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
@@ -643,26 +653,13 @@ class ComplaintHandlingController extends ComponentController {
 
     getProcessReport() {
         this.processParams.businessUnit = this.userData.businessUnit;
-        this.dataService.getChProcessReport(this.processParams).then( result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-        });
+        downloadFileFromServer('PUT', 'ch/getProcessReport', this.processParams);
     }
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild(form);
+            downloadFileFromServer('POST', 'ch/getReport', this.prepParamsForReport());
         }
-        return;
     }
 
     validateRequestData() {
@@ -677,35 +674,35 @@ class ComplaintHandlingController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm() {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ch/getReport';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm() {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ch/getReport';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm(form);
+    //     this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
 
-            form.appendChild(hiddenField);
-        });
-    }
+    //         form.appendChild(hiddenField);
+    //     });
+    // }
 
     prepParamsForReport() {
         let params = {};
@@ -811,7 +808,8 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     allowSubscription() {
-        return  this.domain.userHasEditAccess && this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+        return  this.domain.userHasEditAccess && this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T')
+                    && this.domain.relatedChTypeAllowsEdit;
     }
 
     allowNcCreate() {
@@ -823,7 +821,8 @@ class ComplaintHandlingController extends ComponentController {
                 !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
-                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint')) {
+                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
+                this.domain.relatedChTypeAllowsEdit) {
             result = true;
         }
         return result;
@@ -838,7 +837,8 @@ class ComplaintHandlingController extends ComponentController {
                 !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
-                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false);
+                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false &&
+                this.domain.relatedChTypeAllowsEdit);
     }
 
     allowModifyKeyData() {
@@ -878,19 +878,21 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     cancelChanges() {
-        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
-            this.domain.isChUpdating = false;
-            this.domain.isChCreating = false;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope);
-            if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
-                this.unlockCh(this.domain.chData.chRecord.chsn);
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
+                this.domain.isChUpdating = false;
+                this.domain.isChCreating = false;
+                this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope);
+                if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
+                    this.unlockCh(this.domain.chData.chRecord.chsn);
+                }
+            } else {
+                this.domain.clear();
+                this.domain.isChUpdating = false;
+                this.domain.isChCreating = false;
+                this.navigateToPage('chlist');
             }
-        } else {
-            this.domain.clear();
-            this.domain.isChUpdating = false;
-            this.domain.isChCreating = false;
-            this.navigateToPage('chlist');
-        }
+        });
     }
 
     prevRecord() {
@@ -930,15 +932,20 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     saveData() {
-        this.scope.$broadcast('CH_RECORD_SAVE');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('CH_RECORD_SAVE');
+        });
     }
 
     process() {
-        this.scope.$broadcast('CH_RECORD_PROCESS');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('CH_RECORD_PROCESS');
+        });
     }
 
     setRecord(record, scope) {
         if (record) {
+            this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
             this.domain.setSelectedListRow(record);
             this.setReassignButton();
 
@@ -957,6 +964,7 @@ class ComplaintHandlingController extends ComponentController {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setChData(data.data);
                         this.setHeaderInfo(data.data.chRecord, scope);
+                        this.domain.setChType(data.data.chRecord.chType);
                         this.chscope.$broadcast('CH_RECORD_CHANGED');
                     }
                 });
@@ -1450,10 +1458,13 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     chSubscriptionClickOk() {
-        this.chSubscriptionSaveSuccessAction = () => {
-            angular.element('#chSubscriptionModal').modal('hide');
-        };
-        this.saveChSubscription();
+        if (this.canCancelChSubscription()) {
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.chSubscriptionSaveSuccessAction = () => {
+                angular.element('#chSubscriptionModal').modal('hide');
+            };
+        }
     }
 
     chSubscriptionClickCancel() {
@@ -2372,6 +2383,8 @@ class ComplaintHandlingController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -2420,6 +2433,7 @@ class ComplaintHandlingController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 } else {
+                    this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
@@ -2427,6 +2441,7 @@ class ComplaintHandlingController extends ComponentController {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.CHDrawerView.push(data.elements[i]);
+                            this.customDataDivArray.push(data.elements[i].id);
                         }
                     }
                 }
@@ -2469,7 +2484,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement(dataFromDb) {
+    assignCustomDataToElement(dataFromDb, moduleName, isFromOtherModule) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let key in this.lookUpUIElementById) {
@@ -2484,15 +2499,23 @@ class ComplaintHandlingController extends ComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
-                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                    this.getMemoText(dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "CH").then(data => {
+                                        let previousMemoText = this.customElementData[dataFromDb[i].elementId];
                                         this.customElementData[dataFromDb[i].elementId] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[dataFromDb[i].elementId]);
+                                        this.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? angular.copy(previousMemoText) : angular.copy(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
                                     this.customElementData[dataFromDb[i].elementId] = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    if (isFromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "CH", this.userData.businessUnit).then(data => {
+                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
                                 }
                                 break;
                             case 'number':
@@ -2514,21 +2537,6 @@ class ComplaintHandlingController extends ComponentController {
                 }
             }
         }
-    }
-
-    /**Return memotext for mtsn*/
-    getMemoTextByMtsn(mtsn) {
-        let chParams = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'CH',
-            "rStatus":      'A',
-            "mtsn":         mtsn
-        };
-        return this.dataService.getMemoText(chParams).then(data => {
-            if (data.data) {
-                return data.data;
-            }
-        });
     }
 
     /**Save custom element data in DB*/

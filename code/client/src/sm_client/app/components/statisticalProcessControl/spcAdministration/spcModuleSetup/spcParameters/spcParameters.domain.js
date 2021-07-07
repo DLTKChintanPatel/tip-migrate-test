@@ -1,4 +1,4 @@
-// LINT_TAG 708E143AB3C0B18E102FA008D92DCC8198B34951129475584CD359F38A6506CE
+// LINT_TAG 7FEB8B4DFE77C92CC5866BA51E59D2DB51721AD228170A307AAD324F175A4B57
 'use strict';
 import $log from 'hlog';
 
@@ -12,24 +12,17 @@ class SpcParametersCodeDomain {
         AP.set( this, {} );
         this.creatingNewRecord = false;
         this.currentSelectedRecord = {};
-        this.currentRecordIndex = 0;
-        this.gridData = [];
+        this.currentRecordIndex = -1;
+        this.originalGridData = [];
         this.gridDataResults = [];
-        this.firstLoad = true;
-        this.mapSource = {};
         this.readOnly = false;
-    }
-
-    createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.gridData.slice(),
-            paginate: false
-        });
+        this.gridSettings = {};
+        this.mapSourceGridData = [];
     }
 
     dumpToLog () {
         $log.info( 'spcParametersCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new SpcParametersCodeDomain();

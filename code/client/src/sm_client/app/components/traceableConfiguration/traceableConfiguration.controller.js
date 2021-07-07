@@ -1,4 +1,4 @@
-// LINT_TAG 9CBF32F96CFB59A7DFCE836766242C35AC27E7194C534B1C0E3B046F7CCBA47A
+// LINT_TAG 6C699034283114E79028ED7B8304BDF0F35A8130F9D8603179F143DB7AE6EFA7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -16,6 +16,7 @@ class TraceableConfigurationController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.traceableConfigurationService = traceableconfigurationservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );

@@ -1,4 +1,4 @@
-// LINT_TAG 6A89D7592E6FB8AD0A5E8BCEF614CFF207056D4A8B52BA47D24AF75F91409572
+// LINT_TAG 1FC7528AC6181F7DA9E7561E081F7AC2007BD2A612575E399DA0FAEE6BE19AEA
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -107,8 +107,6 @@ class RiMasterRelationSkipLotController extends RiMasterRelationController {
         gridConfig.stateStoring = initGridStateStoring( self, self.skipLotHistoryListGridContainer, self.skipLotHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.skipLotHistoryListGridContainer, self.skipLotHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.skipLotHistoryList );
         };
         return gridConfig;
     }

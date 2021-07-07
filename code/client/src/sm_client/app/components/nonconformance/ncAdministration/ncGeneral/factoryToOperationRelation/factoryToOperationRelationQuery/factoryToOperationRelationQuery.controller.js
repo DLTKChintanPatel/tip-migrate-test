@@ -1,4 +1,4 @@
-// LINT_TAG 43598F9E1F9712B74733515973E7444DD21D470CFE83E4ECCDFB47C6BA15E3A4
+// LINT_TAG BF2D6341F2F3DFFDA999E0323897087FF7255450FEB100D6D454C6764E8DBDEE
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -33,27 +33,28 @@ class factoryToOperationRelationQueryController extends factoryToOperationRelati
 
     queryFactory() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            factoryCode: this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
-            factoryDesc: this.queryData.factoryDesc ? this.queryData.factoryDesc : "",
-        }
+            "businessUnit": this.userData.businessUnit,
+            "factoryCode":  this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
+            "factoryDesc":  this.queryData.factoryDesc ? this.queryData.factoryDesc : "",
+        };
         this.dataService.getNcFactoryList(params)
             .then(data => {
                 $log.info('FactoryList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalFactoryWarningModal').modal('show');
-                }
-                else {
-                    this.domain.factoryList = data.data.factoryList;
+                } else {
+                    this.domain.originalGridData = data.data.factoryList;
+                    this.domain.selectedFactoryIndex = -1;
                     this.domain.selectedFactory = null;
+                    this.domain.gridSettings = {};
                     this.navigateToListTab();
                 }
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.factorytooperationrelation.factorytooperationrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.factorytooperationrelation.factorytooperationrelationlist');
     }
 
     //Find Form Start
@@ -70,7 +71,7 @@ class factoryToOperationRelationQueryController extends factoryToOperationRelati
 
     //Find Form End
 
-    clearFactory(){
+    clearFactory() {
         this.queryData = [];
     }
 }

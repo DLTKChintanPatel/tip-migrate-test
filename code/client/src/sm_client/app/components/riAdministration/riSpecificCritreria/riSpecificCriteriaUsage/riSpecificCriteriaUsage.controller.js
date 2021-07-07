@@ -1,4 +1,4 @@
-// LINT_TAG 23605E6EF1D4E08CBD444BFAB22213BCD21C3FBC802E2602488E64ACA08F844F
+// LINT_TAG DC91663E36AB319776537781BFE35D7D83749160A552FBB6B1565FAC06E907DF
 'use strict';
 import $log from 'hlog';
 import RiSpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -115,8 +115,6 @@ class RiSpecificCriteriaUsageController extends RiSpecificCriteriaController {
         gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaUsageGridContainer, self.specificCriteriaUsageGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.specificCriteriaUsageGridContainer, self.specificCriteriaUsageGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.specificCriteriaUsage );
         };
         return gridConfig;
     }

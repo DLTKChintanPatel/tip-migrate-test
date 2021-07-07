@@ -1,4 +1,4 @@
-// LINT_TAG 5EFEECED6CE562BB0987C5F8A5A35DE8A5D9B4256D3479DEFA68465C74E955F6
+// LINT_TAG 7C71932F3B4E84894BB52643A23A226D7EDE47C80AE1C273249E4E35EC29EA42
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,6 +44,8 @@ class DMTaskPlanTemplateController extends ComponentController {
             this.domain.screenReadOnly = ($stateParams.accessType != 'E');
             this.setDefaultFieldValues();
         }
+
+        this.domain.fromModule == "DM" ? this.validateUnAuthorizedAccess("DMfrmGTaskPlanTemplates657") : this.validateUnAuthorizedAccess('APQfrmApqTaskPlanTemplates1079');
     }
 
     setDefaultFieldValues() {
@@ -129,6 +131,17 @@ class DMTaskPlanTemplateController extends ComponentController {
 
     showWarningMessage(message) {
         this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_PLAN_TEMPLATE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSelectedRecord();
+                }
+            });
     }
 
     reactivateSelectedRecord() {

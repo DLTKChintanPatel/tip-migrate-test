@@ -1,4 +1,4 @@
-// LINT_TAG FBE4D9F098C909C8AD1C0EE6D958A6E312077DDD3029E8B03DC888B93EEF2676
+// LINT_TAG 59D6750385BB8B2B66DED886124DDA377FB96E83555126B28CB8F7E834122FFD
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -192,6 +192,7 @@ class securityGroupListController extends LoginIdController {
                     self.securityGroupRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.securityGroupRowData) {
                         this.currentSelectedSecurityGroupRecord = self.securityGroupRowData;
+                        this.currentRecordIndex = self.domain.securityGroupGridData.indexOf(self.currentSelectedSecurityGroupRecord);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

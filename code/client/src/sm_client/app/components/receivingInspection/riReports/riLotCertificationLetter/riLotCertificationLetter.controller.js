@@ -1,9 +1,10 @@
-// LINT_TAG E5084490E873AAD9D365ACAFA4778E64E28C9F72A492227E8432D5B72AD2C6D2
+// LINT_TAG 4FAF47EDD569DD46A89B122439E79D60EF5C36D6EC40085563D1017036EBAFC0
 'use strict';
 import $log from 'hlog';
 
 import ComponentController from '../../../components.controller';
 import { openReceiverFindForm } from '../../../common/receiverFindForm/receiverFindForm.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class RiLotCertificationLetterController extends ComponentController {
     constructor(dataService, riLotCertificationLetterService, riLotCertificationLetterDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
@@ -81,22 +82,7 @@ class RiLotCertificationLetterController extends ComponentController {
     }
 
     getRiLotCertificationLetterReport() {
-        this.dataService.getRiLotCertificationLetterReport(this.lotCertLetterReportParam).then( result => {
-            let message = result.headers('Warning');
-            if (message) {
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let contentDispositionHeader = result.headers('Content-Disposition');
-                let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                let file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            }
-        });
+        downloadFileFromServer('PUT', 'ri/getRiLotCertificationLetterReport', this.lotCertLetterReportParam);
     }
 
     clearFields() {

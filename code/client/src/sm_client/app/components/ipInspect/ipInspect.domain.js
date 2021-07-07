@@ -1,4 +1,4 @@
-// LINT_TAG F3A08C4B09C771792FC21728EE38DE9086F6B6E815695660590AC2FBB248ED3A
+// LINT_TAG 5E70DB66029088E75931FE996D1A0067F5619A1BD0EF414F721219D7924823CA
 'use strict';
 import $log from 'hlog';
 
@@ -25,7 +25,7 @@ class IpInspectDomain {
         this.ncHoldStatusWorkflow = false;
         this.validationMap = new Map();
         this.processCodeByOperationStep = null;
-
+        this.allAttachmentBarSettings = [];
         this.displayLabelID = {
             "workOrder":         'WORK_ORDER',
             "ncRecNum":          'RECEIVER_NUMBER',
@@ -60,6 +60,7 @@ class IpInspectDomain {
         this.clearMemoText();
         this.clearQueryCheckBoxData();
         this.processCodeByOperationStep = null;
+        this.allAttachmentBarSettings = [];
     }
 
     clearQueryCheckBoxData() {

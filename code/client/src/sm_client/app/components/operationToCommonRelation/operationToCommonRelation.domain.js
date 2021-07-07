@@ -1,4 +1,4 @@
-// LINT_TAG 1F2AA793384AABAFF299EC47A9BF474CC76B070147A92FAF2A2F30E29EF5F107
+// LINT_TAG BDD6D487CE4AE355B0554DCFEEF8EC175FB77F7C4FE40431FF7D1404490E80B5
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class OperationToCommonRelationDomain {
         this.mapSource = [];
         this.memoMap = new Map();
         this.queryObject = {};
+        this.gridSettings = {};
     }
 
     clear () {

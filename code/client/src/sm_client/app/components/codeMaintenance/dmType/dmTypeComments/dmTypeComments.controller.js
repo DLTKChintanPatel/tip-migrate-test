@@ -1,7 +1,8 @@
-// LINT_TAG 81E65964C307645AC80E86FE6E575156C2B4FD990C8801F34EB4F2B8825249AD
+// LINT_TAG 848BDFDA078E34461F3B920E739E7E275D3195353B2A5AAB6C889E335B8C4ECF
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class dmTypeCommentsController extends dmTypeController {
     constructor(dmTypeCommentsService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -17,6 +18,7 @@ class dmTypeCommentsController extends dmTypeController {
         this.initAttachmentBars();
         this.loadCommentData(this.domain.dmType);
         let self = this;
+        this.hasSavedAttachmentBars = false;
 
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -74,6 +76,7 @@ class dmTypeCommentsController extends dmTypeController {
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
+        this.domain.allAttachmentBarSettings = [ this.commentAttachmentSetting ];
     }
 
     loadCommentData (dmType) {
@@ -121,6 +124,16 @@ class dmTypeCommentsController extends dmTypeController {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#commentWarningMess' ).modal( 'show' );
+                } else {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(goingToState, goingToStateParams);
+                        });
+                    }
                 }
                 doLogout = false;
 

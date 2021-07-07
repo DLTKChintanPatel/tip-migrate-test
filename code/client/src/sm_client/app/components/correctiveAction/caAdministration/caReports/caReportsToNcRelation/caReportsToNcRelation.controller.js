@@ -1,9 +1,10 @@
-// LINT_TAG 750F26C57298FC4FA0EF8628885AD713079E2A2535644EE3C282E75731A8611E
+// LINT_TAG 9AD35A22136F42D004F95736E88AD342B08655F412C2CE3D04CB3F8457250A85
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class CaReportsToNcRelationController extends caReportsController {
     constructor(CaReportsToNcRelationService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -60,20 +61,9 @@ class CaReportsToNcRelationController extends caReportsController {
     }
 
     downloadReport() {
-        let params = this.prepParamsForReport();
-        this.dataService.printCaToNc(params).then( result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            this.domain.downloadReportScope = undefined;
-            angular.element('#downloadCommentsModel').modal('hide');
-        });
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'ca/CAtoNCRelation', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     openLocationFindForm() {

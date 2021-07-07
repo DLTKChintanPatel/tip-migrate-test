@@ -1,3 +1,4 @@
+// LINT_TAG 89CC215A3392E38F9122F637A026000F434EC75EF6EBC6C47EA354CE6BDC6829
 'use strict';
 
 const AP = new WeakMap();
@@ -6,27 +7,21 @@ class ProjectToPlanApprovalRelationDomain {
     constructor() {
         AP.set(this, {});
         this.projectCodeList = {};
-        this.originalProjectCodeGridData = [];
-        this.currentProjectCodeRecordIndex = 0;
-        this.currentSelectedProjectCodeRecord = {};
+        this.originalGridData = [];
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = {};
         this.screenIsViewOnly = false;
         this.relationDataEdited = false;
         this.queryData = {
-            active: true
+            "active": true
         };
+        this.mapSource = [];
+        this.gridSettings = {};
+        this.projectGridResult = [];
     }
 
     clear() {
         AP.set(this, {});
-    }
-
-    recordDeleted() {
-        let index = this.originalProjectCodeGridData.indexOf(this.currentSelectedProjectCodeRecord);
-        this.originalProjectCodeGridData.splice(index, 1);
-        this.currentSelectedProjectCodeRecord = this.originalProjectCodeGridData.length > 0 ? this.originalProjectCodeGridData[0] : {};
-        this.currentProjectCodeRecordIndex = this.currentSelectedProjectCodeRecord.length > 0 ? 0 : -1;
-
-        console.log('ok deleted');
     }
 
     static factory() {

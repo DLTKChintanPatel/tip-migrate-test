@@ -1,4 +1,4 @@
-// LINT_TAG 292112851780BAE887345958C5846BE580CABE1A6AD8A7520757E9942E2B472B
+// LINT_TAG D0E808F1F1CB75DDCE89FC1CB4B73588C7221522684A50FD0EA37060853264E6
 'use strict';
 import $log from 'hlog';
 
@@ -26,11 +26,15 @@ class PlanningApprovalTypeFormViewService {
     getGridColumns(lang) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'asmntOrder',
-                "caption":      lang.ASSIGN_ORDER,
-                'dataType':     'number',
-                "allowEditing": true
+                "alignment":     'center',
+                "dataField":     'asmntOrder',
+                "caption":       lang.ASSIGN_ORDER,
+                'dataType':      'number',
+                "allowEditing":  true,
+                "editorOptions": {
+                    "min": -9999999999,
+                    "max": 9999999999
+                }
             },
             {
                 "alignment":    'center',

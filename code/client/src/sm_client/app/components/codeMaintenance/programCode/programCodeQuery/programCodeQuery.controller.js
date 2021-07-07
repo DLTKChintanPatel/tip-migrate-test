@@ -1,4 +1,4 @@
-// LINT_TAG 9469D18D7F1678B86E8F09B4312D3CDC34C477FC47555C9467E45F5EE9A5FB66
+// LINT_TAG 15B447100B3D44A625087A7D204DE7010D8564E4ACAE820DA2731C2791AC3FC2
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller';
@@ -23,6 +23,7 @@ class ProgramCodeQueryController extends ProgramCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
@@ -44,8 +45,9 @@ class ProgramCodeQueryController extends ProgramCodeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.programCodes;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

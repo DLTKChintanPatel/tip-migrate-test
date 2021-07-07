@@ -1,6 +1,7 @@
-// LINT_TAG C27CADBEB2A67B5E0555A317389C86A2E36916CC56362B6156E687324DB3DA46
+// LINT_TAG 3FEFA2C28F0B07418A08319667EC5E6E41A17958B3B6E525A94D1D9765CEFA64
 'use strict';
 import ComponentController from './../../components.controller';
+import $log from 'hlog';
 
 class KeywordController extends ComponentController {
     constructor(name, dataService, $state, $stateParams, $q, $scope, keywordDomain, keywordService, $timeout, messageDialogBoxService) {

@@ -1,4 +1,4 @@
-// LINT_TAG D38547B6F56A3DD7CE0B414AD689DC664249DAF6FE802D2947CF9C3CF425E4EE
+// LINT_TAG 1B3FD9CBC0984FB247F62DFB2DFE5D9498848851E6809002FBC7A8955609DCE
 'use strict';
 import $log from 'hlog';
 import RepairController from '../repair.controller';
@@ -18,20 +18,12 @@ class RepairQueryController extends RepairController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-        if (this.domain.deleteOrReactivateDataFinished == true) {
-            this.showRecordsNotFoundWarning();
-        }
-    }
-
-    showRecordsNotFoundWarning() {
-        let warningMessage = this.getVariMessage('NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING');
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        this.domain.deleteOrReactivateDataFinished = false;
     }
 
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

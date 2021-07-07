@@ -1,4 +1,4 @@
-// LINT_TAG D8C8B91FAF1C284E8BAC222AB7DA406C86645EA7DCCE9BDE9A8147FC63FFE7E
+// LINT_TAG A2B73FEE748B13D7856D523BFFABA6AA1E711ADE0CCD5B018A1070E80514865A
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -327,8 +327,6 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         gridConfig.stateStoring = initGridStateStoring( self, self.approvalGroupNcTypeListGridContainer, self.approvalGroupNcTypeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.approvalGroupNcTypeListGridContainer, self.approvalGroupNcTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.approvalGroupNcTypeList );
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3AC7A9AE04C4008134743B7642F79934C3C1D0DC7AE58689EA29A2E88F5F96CF
+// LINT_TAG 9BCEFA732F6F5833119F25EBFF90328BE93B3208C38DE0B58FAE5F68BD4BDFFF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -35,6 +35,10 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
         this.riAssigneeGridContainer = this.enums.RECEIVING_INSPECTION_LIST_ASSIGN_CONTAINER;
 
+        this.pivotGridContainer = this.enums.RI_INSPECT_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.RI_INSPECT_LIST_PIVOT_GENERIC_NAME;
+
+        this.loadPivotGrid = true;
         this.savedQuery = null;
 
         let self = this;
@@ -79,6 +83,10 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         });
 
         this.domain.firstRILoad = true;
+
+        this.timeout(() => {
+            this.setPivotGridConfig();
+        }, 100);
     }
 
     checkEscape(e) {
@@ -203,6 +211,8 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 if (this.passedQuery) {
                     this.passedQuery = null;
                 }
+                self.pivotGridConfig = {};
+                self.loadPivotGrid = false;
                 self.domain.clear();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DevExpress.data.DataSource({
@@ -220,6 +230,10 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     self.changeSelectedRow();
                     self.initializeRiIdentificationFields();
                 }
+                self.timeout(() => {
+                    self.loadPivotGrid = true;
+                    self.setPivotGridConfig();
+                }, 100);
             }
         });
     }
@@ -339,71 +353,6 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         }
     }
 
-    buildAdditionalGridColumns(self) {
-        if (!self) {
-            self = this;
-        }
-
-        let dataGrid = getGridInstance(self.receivingInspectionGridContainer);
-
-        let addon;
-        if (self.domain.receivingInspectionListData && self.domain.receivingInspectionListData[0] && self.domain.receivingInspectionListData[0].additionalFields) {
-            addon = self.domain.receivingInspectionListData[0].additionalFields;
-        }
-
-        if (!addon) {
-            return;
-            // addon = [];
-        }
-
-        let columns = self.receivingInspectionListService.getListGridColumns(self.vari[0]);
-        let state = dataGrid.state();
-
-        // dataGrid.beginUpdate();
-
-        for (let i = 0; i < addon.length; i++) {
-            if (addon[i].displayName == 'RI_TRANSACT_SN') {
-                continue;
-            }
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
-            let type = "string";
-            if (addon[i].name.includes("DATE")) {
-                type = "datetime";
-            } else if (addon[i].name.includes("NUMBER")) {
-                type = "number";
-            }
-            let column = {
-                "name":      name,
-                "alignment": 'center',
-                "dataField": field,
-                "dataType":  type,
-                "caption":   display
-            };
-            columns.push(column);
-        }
-
-        dataGrid.option("columns", columns);
-
-        dataGrid.state(state);
-
-        for (let i = 0; i < addon.length; i++) {
-            if (addon[i].displayName == 'RI_TRANSACT_SN') {
-                continue;
-            }
-            let name = "AD-" + addon[i].displayName;
-            let field = "additionalFields[" + i + "].customValue";
-
-            let colopt = dataGrid.columnOption(name);
-            if (colopt) {
-                let index = colopt.index;
-                dataGrid.columnOption(index, 'dataField', field);
-            }
-        }
-        // dataGrid.endUpdate();
-    }
-
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.receivingInspectionListService.getListGridColumns(self.vari[0]);
@@ -456,6 +405,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                         self.changeSelectedRow();
                         self.initializeRiIdentificationFields();
                     }
+                    self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
                 }
 
                 let newFilter = e.component.getCombinedFilter();
@@ -489,7 +439,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.receivingInspectionGridContainer, self.receivingInspectionGenericName, self.gridConfigList, self.vari[0]);
             let mr = {
-                "location": "before",
+                "location": "after",
                 "widget":   "dxButton",
                 "options":  {
                     "hint":    self.vari[0].REFRESH,
@@ -500,7 +450,11 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 },
                 "style": "padding-bottom: 6px"
             };
-            e.toolbarOptions.items.unshift(mr);
+            e.toolbarOptions.items.push(mr);
+
+            // Add pivot grid button
+            self.findFormLoaded = {};
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded, self.pivotGridContainer);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -528,6 +482,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 self.domain.allSelectedListRows = e.selectedRowsData;
                 self.domain.currentSelectedRI = e.selectedRowsData[0];
                 self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
             } else {
                 self.clearGridSelection();
             }
@@ -600,7 +555,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 }
             });
         }
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord;
     }
 
     formatDate(riRecord) {
@@ -627,11 +582,13 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     canReProcessForAutomation() {
-        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && this.domain.riPwAdmin && this.domain.riPwAdmin.allowReprocessAutomation == 'T' && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
+        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && this.domain.riPwAdmin && this.domain.riPwAdmin.allowReprocessAutomation == 'T'
+                    && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T'
+                            || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T') && !this.domain.readOnlyRiRecord);
     }
 
     canMassReassign() {
-        return (this.domain.riPwAdmin && this.domain.riPwAdmin.allowMassUpdateRi == 'T' && !this.domain.isScreenReadOnly);
+        return (this.domain.riPwAdmin && this.domain.riPwAdmin.allowMassUpdateRi == 'T' && !this.domain.isScreenReadOnly && !this.domain.readOnlyRiRecord);
     }
 
     reprocessForAutomation() {
@@ -792,6 +749,22 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         }
         this.changeSelectedRow();
         this.initializeRiIdentificationFields();
+    }
+
+    setPivotGridConfig() {
+        let columns = this.buildAdditionalGridColumns();
+        this.pivotGridConfig = updatePivotGridConfig(this.domain.receivingInspectionListData, this.pivotGridContainer, this, this.gridConfigList, this.pivotGridGenericName, columns);
+        this.pivotGridConfig.stateStoring = initGridStateStoring(this, this.pivotGridContainer, this.pivotGridGenericName);
+        this.pivotGridConfig.pivotgridcontainer = this.pivotGridContainer;
+        this.pivotGridConfig.stategenericname = this.pivotGridGenericName;
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
+        let columns = this.receivingInspectionListService.getListGridColumns(this.vari[0]);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.receivingInspectionListData, columns, [ 'RI_TRANSACT_SN' ]);
+        return additionalColumns;
     }
 }
 

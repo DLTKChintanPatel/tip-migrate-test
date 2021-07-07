@@ -1,4 +1,4 @@
-// LINT_TAG 830F4FEFAA794454D1D2B1FE15C86F1234444D1C04DEE0169DF245A26BFED73A
+// LINT_TAG AC16EE9492D815A7402DD045B9B9B973DB4FBF0C8A45071BF58F0E40B1EF5D3C
 'use strict';
 
 import ComponentController from '../../../components.controller';
@@ -47,54 +47,54 @@ class ProjectToPlanApprovalRelationController extends ComponentController {
     }
 
     prevRecord() {
-        let currentRecordIndex = this.domain.originalProjectCodeGridData.indexOf(this.domain.currentSelectedProjectCodeRecord);
-        if (this.domain.originalProjectCodeGridData && this.domain.originalProjectCodeGridData.length > 1 && currentRecordIndex > 0) {
+        let currentRecordIndex = this.domain.projectGridResult.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.projectGridResult && this.domain.projectGridResult.length > 1 && currentRecordIndex > 0) {
             currentRecordIndex--;
-            this.domain.currentProjectCodeRecordIndex = currentRecordIndex;
+            this.domain.currentRecordIndex = currentRecordIndex;
             this.setRecord();
         }
     }
 
     nextRecord() {
-        let currentRecordIndex = this.domain.originalProjectCodeGridData.indexOf(this.domain.currentSelectedProjectCodeRecord);
-        if (this.domain.originalProjectCodeGridData && this.domain.originalProjectCodeGridData.length > 1 && currentRecordIndex < this.domain.originalProjectCodeGridData.length - 1) {
+        let currentRecordIndex = this.domain.projectGridResult.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.projectGridResult && this.domain.projectGridResult.length > 1 && currentRecordIndex < this.domain.projectGridResult.length - 1) {
             currentRecordIndex++;
-            this.domain.currentProjectCodeRecordIndex = currentRecordIndex;
+            this.domain.currentRecordIndex = currentRecordIndex;
             this.setRecord();
         }
     }
 
     firstRecord() {
-        let currentRecordIndex = this.domain.originalProjectCodeGridData.indexOf(this.domain.currentSelectedProjectCodeRecord);
-        if (this.domain.originalProjectCodeGridData && this.domain.originalProjectCodeGridData.length > 1) {
+        let currentRecordIndex = this.domain.projectGridResult.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.projectGridResult && this.domain.projectGridResult.length > 1) {
             currentRecordIndex = 0;
-            this.domain.currentProjectCodeRecordIndex = currentRecordIndex;
+            this.domain.currentRecordIndex = currentRecordIndex;
             this.setRecord();
         }
     }
 
     lastRecord() {
-        let currentRecordIndex = this.domain.originalProjectCodeGridData.indexOf(this.domain.currentSelectedProjectCodeRecord);
-        if (this.domain.originalProjectCodeGridData && this.domain.originalProjectCodeGridData.length > 1) {
-            currentRecordIndex = this.domain.originalProjectCodeGridData.length - 1;
-            this.domain.currentProjectCodeRecordIndex = currentRecordIndex;
+        let currentRecordIndex = this.domain.projectGridResult.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.projectGridResult && this.domain.projectGridResult.length > 1) {
+            currentRecordIndex = this.domain.projectGridResult.length - 1;
+            this.domain.currentRecordIndex = currentRecordIndex;
             this.setRecord();
         }
     }
 
     setRecord() {
-        this.domain.currentSelectedProjectCodeRecord = this.domain.originalProjectCodeGridData[this.domain.currentProjectCodeRecordIndex];
+        this.domain.currentSelectedRecord = this.domain.projectGridResult[this.domain.currentRecordIndex];
         this.scope.$broadcast('PROJECT_CODE_RECORD_CHANGED');
     }
 
     allowNext() {
-        let currentRecordIndex = this.domain.originalProjectCodeGridData.indexOf(this.domain.currentSelectedProjectCodeRecord);
-        return !this.domain.relationDataEdited && this.domain.originalProjectCodeGridData.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.originalProjectCodeGridData.length - 1;
+        let currentRecordIndex = this.domain.projectGridResult.indexOf(this.domain.currentSelectedRecord);
+        return !this.domain.relationDataEdited && this.domain.projectGridResult.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.projectGridResult.length - 1;
     }
 
     allowPrev() {
-        let currentRecordIndex = this.domain.originalProjectCodeGridData.indexOf(this.domain.currentSelectedProjectCodeRecord);
-        return !this.domain.relationDataEdited && this.domain.originalProjectCodeGridData.length && currentRecordIndex != -1 && currentRecordIndex;
+        let currentRecordIndex = this.domain.projectGridResult.indexOf(this.domain.currentSelectedRecord);
+        return !this.domain.relationDataEdited && this.domain.projectGridResult.length && currentRecordIndex != -1 && currentRecordIndex;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CDCC320B092950A7E9D034386F60CBEA89EBCF54773066239E9246A232A4E036
+// LINT_TAG F4102B3A5EFEA1A7FCBEFDB117654877D22D799ABE783F42C8FDB0B8447F526F
 'use strict';
 
 class itemMasterPartNumberService {
@@ -16,6 +16,22 @@ class itemMasterPartNumberService {
 
     getCommodityCode(request) {
         return this.dataService.getCommodityList(request).then(result => result.data);
+    }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    getSavedCustomElementDataForIm ( request ) {
+        return this.dataService.getSavedCustomElementDataForItemMaster( request ).then( result => result.data );
+    }
+
+    saveImCustomElementData ( request ) {
+        return this.dataService.saveImCustomElementData( request ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
 
     static factory ( dataService ) {

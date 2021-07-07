@@ -1,4 +1,4 @@
-// LINT_TAG 18B91264D45361E8F8FCFE24733272CB416A0FD2D380E7286C8ADC99B81F0E86
+// LINT_TAG E39691568622C944F7C2F637B60209130DC5E5A9E4015B9BD535D3B5684AA354
 'use strict';
 import $log from 'hlog';
 
@@ -43,6 +43,8 @@ class AmCommonCriteriaDomain {
         };
 
         this.locus = 'IP';
+
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
@@ -53,6 +55,7 @@ class AmCommonCriteriaDomain {
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.headerData = {};
+        this.allAttachmentBarSettings = [];
     }
 
     getSelectedListRow () {

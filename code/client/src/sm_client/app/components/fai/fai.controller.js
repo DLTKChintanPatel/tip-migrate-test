@@ -1,7 +1,8 @@
-// LINT_TAG 77FCBBDC340FE7750E6E06409A75A461876976FDECA98C132E01CFF7A7C6804C
+// LINT_TAG C4AAECAFFAB19021B6AF62043FADD24F2824EA0C35AAB2ECD8B896D5D7405D41
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class FaiController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -15,6 +16,7 @@ class FaiController extends ComponentController {
 
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -96,7 +98,7 @@ class FaiController extends ComponentController {
 
     canDeleteFai () {
         if ( this.$state.current.name != 'app.fai.faiquery' && this.domain.userCanEdit &&
-                this.domain.selectedRow && !this.domain.isNewRecord ) {
+                this.domain.selectedRow && !this.domain.isNewRecord && !this.domain.currentModified ) {
             return true;
         } else {
             return false;
@@ -162,14 +164,16 @@ class FaiController extends ComponentController {
     }
 
     cancelFaiChanges () {
-        $log.info( "cancelFaiChanges" );
-        if ( !this.domain.selectedRow ) {
-            this.domain.currentModified = false;
-            this.domain.isNewRecord = false;
-            this.$state.go( 'app.fai.faiquery' );
-        } else {
-            this.scope.$broadcast( 'FAI_RECORD_CHANGED' );
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            $log.info( "cancelFaiChanges" );
+            if ( !this.domain.selectedRow ) {
+                this.domain.currentModified = false;
+                this.domain.isNewRecord = false;
+                this.$state.go( 'app.fai.faiquery' );
+            } else {
+                this.scope.$broadcast( 'FAI_RECORD_CHANGED' );
+            }
+        });
     }
 
     createFaiButton () {
@@ -235,7 +239,9 @@ class FaiController extends ComponentController {
     }
 
     saveFaiChanges () {
-        this.scope.$broadcast( 'FAI_SAVE_RECORD' );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( 'FAI_SAVE_RECORD' );
+        });
     }
 
     downloadReport () {

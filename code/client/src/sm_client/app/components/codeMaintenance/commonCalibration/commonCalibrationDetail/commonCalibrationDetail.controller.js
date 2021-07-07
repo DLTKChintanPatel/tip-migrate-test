@@ -1,4 +1,4 @@
-// LINT_TAG DEC47C9A6C919A9C5B7661078639A4B68864B77D0D9F3E8755ACC64756F2AB83
+// LINT_TAG 24739325AF827E1525643546A1136371FE4B544357A0CF84E2D117946799E9F8
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -995,8 +995,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
         gridConfig.stateStoring = initGridStateStoring(self, self.commonCalibrationListGridContainer, self.commonCalibrationListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.commonCalibrationListGridContainer, self.commonCalibrationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-            //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
         };
         return gridConfig;
     }

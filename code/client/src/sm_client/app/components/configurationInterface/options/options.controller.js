@@ -1,4 +1,4 @@
-// LINT_TAG 1D1C0F632568AB0460902293B761078A9CCE62277FE1E8873AD44E092FFE1461
+// LINT_TAG 622FB9EF68811699CA2BB43974C15B048F3BBFA4C6B481D0B7231C44EFC173F7
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -61,6 +61,7 @@ class optionsController extends configurationInterface {
                 if (this.queryData.mrpType == 'SAP') {
                     this.interfaceAgentOptionsData.commodityLanguage = this.interfaceAgentOptionsData.commodityLanguage || "E";
                     this.interfaceAgentOptionsData.itemMasterLanguage = this.interfaceAgentOptionsData.itemMasterLanguage || "E";
+                    this.interfaceAgentOptionsData.allowablePersonnelType = this.interfaceAgentOptionsData.allowablePersonnelType || "P";
                 }
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {

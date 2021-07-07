@@ -32,34 +32,33 @@
 
         function openTab(evt, idName, specificTab) {
             console.log(evt, idName);
-            var i, tabcontent, tablinks;
-            if(specificTab) {
-                tabcontent = document.getElementsByClassName(specificTab);
-            } else {
-                tabcontent = document.getElementsByClassName("tabcontent");
+            if (!document.getElementById(idName + "Tab") || !document.getElementById(idName + "Tab").className.includes("disabled")) {
+                var i, tabcontent, tablinks;
+                if(specificTab) {
+                    tabcontent = document.getElementsByClassName(specificTab);
+                } else {
+                    tabcontent = document.getElementsByClassName("tabcontent");
+                }
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].style.display = "none";
+                }
+                tablinks = document.getElementsByClassName("tablinks");
+                for (i = 0; i < tablinks.length; i++) {
+                    tablinks[i].className = tablinks[i].className.replace(" active", "");
+                    tablinks[i].className = tablinks[i].className.replace("active", "");
+                    tablinks[i].style.height = "";
+                }
+                document.getElementById(idName).style.display = "block";
+
+                // if(!evt.currentTarget){
+                $("#" + idName + "Tab").css("height", "40px");
+                $("#" + idName + "Tab").addClass("active");
+                // }
+                // else{
+                evt.target.style.height = "40px";
+                evt.currentTarget.className += " active";
+                // }
             }
-            for (i = 0; i < tabcontent.length; i++) {
-                tabcontent[i].style.display = "none";
-            }
-            tablinks = document.getElementsByClassName("tablinks");
-            for (i = 0; i < tablinks.length; i++) {
-                tablinks[i].className = tablinks[i].className.replace(" active", "");
-                tablinks[i].className = tablinks[i].className.replace("active", "");
-                tablinks[i].style.height = "";
-            }
-            document.getElementById(idName).style.display = "block";
-
-            // if(!evt.currentTarget){
-            $("#" + idName + "Tab").css("height", "40px");
-            $("#" + idName + "Tab").addClass("active");
-            // }
-            // else{
-            evt.target.style.height = "40px";
-            evt.currentTarget.className += " active";
-            // }
-
-
-
         }
 
     </script>
@@ -758,6 +757,9 @@ j
 
 <!--Modal Help-->
 <tiphelpform lang="vm.vari[0]" pagescope="vm"></tiphelpform>
+
+<!--Download File-->
+<tipdownloadfile lang="vm.vari[0]" pagescope="vm"></tipdownloadfile>
 
 <script>
  $('.panel-collapse').on('show.bs.collapse', function () {

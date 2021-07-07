@@ -1,4 +1,4 @@
-// LINT_TAG B8DECD682A5004A795289B38F005A7333BE14615F236D9D21F1FFFF27E0B233B
+// LINT_TAG 10273663C83D4638FE8DBAF2845789DFDDCAB88F2DCBD09C5B0F1001A38E30F2
 'use strict';
 
 class AmTypeListService {
@@ -17,6 +17,11 @@ class AmTypeListService {
             "alignment": 'center',
             "dataField": 'typeDesc',
             "caption":   lang.DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'typeOrder',
+            "caption":   lang.DISPLAY_ORDER
         },
         {
             "alignment": 'center',

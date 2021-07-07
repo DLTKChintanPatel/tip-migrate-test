@@ -1,4 +1,4 @@
-// LINT_TAG C347321D81030D967009E3662F6F9C38AF71AABBFC71CECB6CD67C8891936B38
+// LINT_TAG A3068DB63922D298DC4146043C620B8ED91D9CDBB509E236DD645BF269426344
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -71,13 +71,16 @@ class SupplierStatusController extends CodeMaintenanceController {
                         this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.domain.currentSelectedRecord = data.srValidStatus;
-                        if ( this.domain.newRecord == true ) {
-                            this.domain.originalGridData.push( data.srValidStatus );
-                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                        } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.srValidStatus;
+                        let srStatus = data.srValidStatus;
+                        let index = this.domain.originalGridData.findIndex(supplierStatus =>
+                            this.domain.currentSelectedRecord.supplierStatus == supplierStatus.supplierStatus &&
+                                            this.domain.currentSelectedRecord.businessUnit == supplierStatus.businessUnit);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, srStatus);
                         }
+                        this.domain.mapSourceGridData[this.domain.currentRecordIndex] = srStatus;
+                        this.domain.currentSelectedRecord = srStatus;
+
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
                     }
@@ -110,13 +113,10 @@ class SupplierStatusController extends CodeMaintenanceController {
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
+                    let srStatus = data.srValidStatus;
                     this.domain.currentSelectedRecord = data.srValidStatus;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.srValidStatus );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.srValidStatus;
-                    }
+                    this.domain.originalGridData.push(srStatus);
+                    this.domain.mapSourceGridData.push(srStatus);
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -167,14 +167,8 @@ class SupplierStatusController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                 if (this.domain.originalGridData.length > 0) {
-                    if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    } else {
-                        this.domain.currentRecordIndex--;
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    }
+                    this.removeFromGrid();
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('DELETE_DATA');
                 } else {
@@ -202,14 +196,8 @@ class SupplierStatusController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                 if (this.domain.originalGridData.length > 0) {
-                    if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    } else {
-                        this.domain.currentRecordIndex--;
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    }
+                    this.removeFromGrid();
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('DELETE_DATA');
                 } else {
@@ -221,32 +209,45 @@ class SupplierStatusController extends CodeMaintenanceController {
         });
     }
 
-    prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+    removeFromGrid() {
+        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        if (index != -1) {
+            this.domain.originalGridData.splice(index, 1);
         }
+        if (this.domain.mapSourceGridData.length > 0) {
+            this.domain.mapSourceGridData.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedRecord = this.domain.mapSourceGridData[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('DELETE_DATA');
+        }
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.saveCancel();
+            this.navToQueryTab();
+        }
+    }
+
+    prevRecord() {
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.mapSourceGridData.length - 1;
+        this.setRecord(this.domain.mapSourceGridData[this.domain.currentRecordIndex]);
     }
 
     setRecord(record) {
@@ -255,11 +256,11 @@ class SupplierStatusController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return this.domain.mapSourceGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return this.domain.mapSourceGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.mapSourceGridData.length - 1;
     }
 
     navToListTab() {

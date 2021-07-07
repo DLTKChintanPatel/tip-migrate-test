@@ -1,4 +1,4 @@
-// LINT_TAG 43328B8ADFF0CF98E3903DE7B08962AC45047D91ECCA9B73F78F6170F0D26A68
+// LINT_TAG 563BA9E7A61FA098554B21B202EEC4CE1DFD86205A67E7F674D83AEBE48F63EE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -776,8 +776,6 @@ class RiDefaultCriteriaController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring(self, self.riDefaultCriteriaHistoryListGridContainer, self.riDefaultCriteriaHistoryListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.riDefaultCriteriaHistoryListGridContainer, self.riDefaultCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false);
-            //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.riDefaultCriteriaHistoryList);
         };
         return gridConfig;
     }

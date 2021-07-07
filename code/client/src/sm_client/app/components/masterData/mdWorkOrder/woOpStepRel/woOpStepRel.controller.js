@@ -1,4 +1,4 @@
-// LINT_TAG E844553A8B942DA43D06E60CF839B59F92FB2C4F13874E5EE99E3F693CAF93C8
+// LINT_TAG 3F7C2EECE8E0E652E8484EB40E3BA28CC009BE96DD1BA71CAC57A7BE8BB55982
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -11,6 +11,7 @@ import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/pro
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class WOOpStepRelController extends MasterDataController {
     constructor(woOpStepRelService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
@@ -82,6 +83,7 @@ class WOOpStepRelController extends MasterDataController {
         };
 
         this.setupAttachBars(this.stepOrderAttachSettings);
+        this.domain.allAttachmentBarSettings = [ this.stepOrderAttachSettings ];
 
         $scope.$on('tip:logout', () => {
             $log.info("woOpStepRel tip:logout");
@@ -191,6 +193,7 @@ class WOOpStepRelController extends MasterDataController {
         this.selectedStep = params;
         this.newRec = this.selectedStepIndex;
         this.operationNotes = "";
+        this.stepOrderAttachSettings.attachmentGrp = 0;
         let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedStepIndex);
     }
@@ -241,10 +244,14 @@ class WOOpStepRelController extends MasterDataController {
 
     saveStepRelation() {
         if (this.RowValidation(this.selectedStep) == true) {
-            this.newRec = this.selectedStepIndex;
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.timeout(() => {
+                    this.newRec = this.selectedStepIndex;
 
-            //needed for only sending over edited records moving record edited and new rec checks to this method
-            this.updateSaveStepsList(this.selectedStep);
+                    //needed for only sending over edited records moving record edited and new rec checks to this method
+                    this.updateSaveStepsList(this.selectedStep);
+                }, 0);
+            });
         }
     }
 
@@ -270,31 +277,35 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     rowCancelChanges() {
-        if (this.opNewRecord == true) {
-            this.opStepListGridData.splice(this.selectedStepIndex, 1);
-            if (this.opStepListGridData.length > 0) {
-                if (this.selectedStepIndex == 0) {
-                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.timeout(() => {
+                if (this.opNewRecord == true) {
+                    this.opStepListGridData.splice(this.selectedStepIndex, 1);
+                    if (this.opStepListGridData.length > 0) {
+                        if (this.selectedStepIndex == 0) {
+                            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        } else {
+                            this.selectedStepIndex--;
+                            this.newRec = this.selectedStepIndex;
+                            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        }
+                        let dataGrid = getGridInstance(this.workOrderStepGridContainer);
+                        dataGrid.selectRows(this.selectedStep, false);
+                        this.getOperationNotesData(this.selectedStep);
+                    } else {
+                        this.stepOrderAttachSettings.attachmentGrp = 0;
+                        this.operationNotes = "";
+                    }
                 } else {
-                    this.selectedStepIndex--;
-                    this.newRec = this.selectedStepIndex;
-                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                    this.selectedStep = this.selectedStepCopy;
+                    this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+                    this.getOperationNotesData(this.selectedStep);
                 }
-                let dataGrid = getGridInstance(this.workOrderStepGridContainer);
-                dataGrid.selectRows(this.selectedStep, false);
-                this.getOperationNotesData(this.selectedStep);
-            } else {
-                this.stepOrderAttachSettings.attachmentGrp = 0;
-                this.operationNotes = "";
-            }
-        } else {
-            this.selectedStep = this.selectedStepCopy;
-            this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
-            this.getOperationNotesData(this.selectedStep);
-        }
 
-        this.opRecordedEdited = false;
-        this.opNewRecord = false;
+                this.opRecordedEdited = false;
+                this.opNewRecord = false;
+            }, 0);
+        });
     }
 
     deleteStepRelation() {

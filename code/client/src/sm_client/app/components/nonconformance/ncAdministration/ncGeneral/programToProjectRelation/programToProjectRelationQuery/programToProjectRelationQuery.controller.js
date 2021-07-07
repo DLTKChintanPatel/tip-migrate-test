@@ -1,4 +1,4 @@
-// LINT_TAG CE57E134F8BB94C28E5F836E76B6F8215769E0F92B3A64A790D94C3DB91F47A0
+// LINT_TAG 41E64F17300490C2304F261CF918DA1FB03ADF4CF1513DA1D3C1DE51FA19AB6F
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -33,28 +33,29 @@ class programToProjectRelationQueryController extends programToProjectRelationCo
 
     queryProgram() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            programCode: this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
-            programDesc:  "",
-            useProgramMrbAppr: null,
-        }
+            "businessUnit":      this.userData.businessUnit,
+            "programCode":       this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
+            "programDesc":       "",
+            "useProgramMrbAppr": null,
+        };
         this.dataService.getNCProgramList(params)
             .then(data => {
                 $log.info('ProgramList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProgramWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.programList = data.data.programList;
                     this.domain.selectedProgram = null;
+                    this.domain.selectedProgramIndex = -1;
+                    this.domain.gridSettings = {};
                     this.navigateToListTab();
                 }
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.programtoprojectrelation.programtoprojectrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.programtoprojectrelation.programtoprojectrelationlist');
     }
 
     //Find Form Start

@@ -1,54 +1,57 @@
-// LINT_TAG 613D1A4487FBE7A0A4ACAF18BB14AC2DC15F0526CBE60E22A29F0D5B4992A828
+// LINT_TAG 8E399318524B649D9C44E91A32ACD0977FBC6E6BEB244E5145306C626EF156CF
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class ClauseToCommonRelationDomain {
     constructor () {
-        AP.set( this, {} );
+        this.clear();
         this.mapSource = [];
         this.memoMap = new Map();
     }
 
     clear () {
         AP.set( this, {} );
+        this.queryData = {
+            "active": true
+        };
     }
 
     dumpToLog () {
         $log.info( 'riClauseToCommonRelationDomain', AP.get( this ) );
     }
 
-    setClauseList(data){
+    setClauseList(data) {
         this.clauseList = data;
     }
 
-    getClauseList(){
-        return this.clauseList
+    getClauseList() {
+        return this.clauseList;
     }
 
-    setCurrentClauseCodeData(data){
+    setCurrentClauseCodeData(data) {
         this.currentRecordIndex = this.clauseListForUI.findIndex(clause => clause.clauseCode === data.clauseCode);
-        this.currentClauseCodeData = data
+        this.currentClauseCodeData = data;
     }
 
-    getCurrentClauseCodeData(){
-        return this.currentClauseCodeData
+    getCurrentClauseCodeData() {
+        return this.currentClauseCodeData;
     }
 
-    getClauseListForUI(){
-        return this.clauseListForUI
+    getClauseListForUI() {
+        return this.clauseListForUI;
     }
 
-    setClauseListForUI(data){
-        this.clauseListForUI = data
+    setClauseListForUI(data) {
+        this.clauseListForUI = data;
     }
-    
-    clearClauseToCommCritDomain(){
-        this.clauseList = []
-        this.currentClauseCodeData ={};
-        this.currentClauseRecordIndex = 0
-        this.clauseListForUI =[]
-        this.clauseGridState = {}
+
+    clearClauseToCommCritDomain() {
+        this.clauseList = [];
+        this.currentClauseCodeData = {};
+        this.currentClauseRecordIndex = 0;
+        this.clauseListForUI = [];
+        this.clauseGridState = {};
     }
 
     static factory () {

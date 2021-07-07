@@ -1,9 +1,10 @@
-// LINT_TAG F7E2B951D345487AD1F279381E9C38E84FDCBF404947C3A023DD3EB2679FF6AB
+// LINT_TAG B839527D6B4D85DC455FB67DCE9AD8DDE5919BE10B8A50E70E3B9F677A246DD5
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class TcManageIndentureConfigController extends TcManageIndentureController {
     constructor (tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -61,7 +62,8 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
     loadUi() {
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView ];        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView ];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assingViewDataSources(this.snRelation, this.securityControlled, this.detailView);
     }
 
@@ -72,31 +74,35 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
     }
 
     saveSerialNumRel() {
-        let params = {
-            "gSerialAssign": this.manageIndenturedConfig,
-            "memoText":      this.memoText.text,
-            "memoEdited":    this.memoTextEdited
-        };
-        params.gSerialAssign.whoModified = this.userData.loginId;
-        this.dataService.updateGSerialAssign(params)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element('#warningMessageTcDetail').modal('show');
-                } else {
-                    this.manageIndenturedConfig  = data.data.serialAssign;
-                    this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = this.manageIndenturedConfig;
-                    this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = data.data.serialAssign;
-                    this.traceableconfigurationdomain.manageIndenturedMemoText = this.memoText;
-                    this.memoTextEdited = false;
-                    this.loadUi();
-                }
-            });
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let params = {
+                "gSerialAssign": this.manageIndenturedConfig,
+                "memoText":      this.memoText.text,
+                "memoEdited":    this.memoTextEdited
+            };
+            params.gSerialAssign.whoModified = this.userData.loginId;
+            this.dataService.updateGSerialAssign(params)
+                .then(data => {
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        angular.element('#warningMessageTcDetail').modal('show');
+                    } else {
+                        this.manageIndenturedConfig  = data.data.serialAssign;
+                        this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = this.manageIndenturedConfig;
+                        this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = data.data.serialAssign;
+                        this.traceableconfigurationdomain.manageIndenturedMemoText = this.memoText;
+                        this.memoTextEdited = false;
+                        this.loadUi();
+                    }
+                });
+        });
     }
 
     cancelSerialNumRel() {
-        this.manageIndenturedConfig = this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation;
-        this.loadUi();
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.manageIndenturedConfig = this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation;
+            this.loadUi();
+        });
     }
 
     //length is erroring out in super
@@ -118,6 +124,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
             "viewingDoc":          false
         };
         this.setupAttachBars( this.serialAssignAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.serialAssignAttachSettings ];
     }
 
     serialAssignAttachments(attachmentGrp) {

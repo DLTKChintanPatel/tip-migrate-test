@@ -1,19 +1,19 @@
 // LINT_TAG 21B363D29A4D8EC380AF85C2FCDEF59190A84EF9A8A8895277516B9B3518653F
 'use strict';
 import $log from 'hlog';
-import SnParamsController from '../snParams.controller';
-import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
-import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
+import SnParamsController from '../../snParams.controller';
+import { openOperationFindForm } from '../../../../../common/operationFindForm/operationFindForm.controller';
+import { openNotificationTemplateFindForm } from '../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
-class SnParamsTraceableConfigController extends SnParamsController {
-    constructor(snParamsTraceableConfigService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('snParamsTraceableConfig', dataService, snparamsdomain, snParamsTraceableConfigService, $state, $stateParams, $q, $scope, $timeout, $location);
+class SnParamsTraceableConfigDetailsController extends SnParamsController {
+    constructor(snParamsTraceableConfigDetailsService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('snParamsTraceableConfigDetails', dataService, snparamsdomain, snParamsTraceableConfigDetailsService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
         this.domain = snparamsdomain;
-        this.snParamsTraceableConfigService = snParamsTraceableConfigService;
+        this.snParamsTraceableConfigDetailsService = snParamsTraceableConfigDetailsService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
@@ -52,10 +52,6 @@ class SnParamsTraceableConfigController extends SnParamsController {
                 self.springlogout();
             }
         });
-
-        $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-        } );
 
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
@@ -118,4 +114,4 @@ class SnParamsTraceableConfigController extends SnParamsController {
     }
 }
 
-export default SnParamsTraceableConfigController;
+export default SnParamsTraceableConfigDetailsController;

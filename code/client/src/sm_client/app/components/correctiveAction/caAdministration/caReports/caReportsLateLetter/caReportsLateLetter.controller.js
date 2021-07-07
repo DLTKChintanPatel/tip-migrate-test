@@ -1,4 +1,4 @@
-// LINT_TAG 4B32246605D55808D67C7DA014EC07D1ED9D44CA7F86151930579088D3725A4
+// LINT_TAG 4DE4FF7CDFD005CE07256261053CF0624595C61962544DC8B866ED68C2B40AF3
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -10,6 +10,7 @@ import { openProjectFindForm } from '../../../../common/projectFindForm/projectF
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class caReportsLateLetterController extends caReportsController {
     constructor(caReportsLateLetterService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -54,41 +55,38 @@ class caReportsLateLetterController extends caReportsController {
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+        downloadFileFromServer('POST', 'ca/lateLetter', this.prepParamsForReport());
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/lateLetter';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ca/lateLetter';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
+    //     document.body.appendChild( form );
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     updateMRUs () {
         if (this.record.caPn) {
@@ -114,7 +112,7 @@ class caReportsLateLetterController extends caReportsController {
     prepParamsForReport () {
         let params = {
             "caType":        this.record.caType != undefined ? this.record.caType : "",
-            "caNumber":      this.record.caNumber != undefined ? this.record.caNumber : "",
+            "canumber":      this.record.caNumber != undefined ? this.record.caNumber : "",
             "siteCode":      this.record.siteCode != undefined ? this.record.siteCode : "",
             "caPn":          this.record.caPn != undefined ? this.record.caPn : "",
             "caLocation":    this.record.caLocation != undefined ? this.record.caLocation : "",
@@ -128,6 +126,7 @@ class caReportsLateLetterController extends caReportsController {
             "actionLetter":  this.record.actionLetter == 'T' ? true : false,
             "includeImage":  this.record.includeImage,
             "businessUnit":  this.userData.businessUnit,
+            "caSupPn":       this.record.caSupPn ? this.record.caSupPn : ""
         };
 
         return params;

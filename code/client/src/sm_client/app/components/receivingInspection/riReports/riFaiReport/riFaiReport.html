@@ -70,20 +70,40 @@
                 <label class="pull-right">{{vm.vari[0].SITE_CODE}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <select  class="form-control"  ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-model="vm.params.siteCode" ng-options="x.siteCode for x in vm.siteCodeList" >  
+                <select  class="form-control"  ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-model="vm.params.siteCode" ng-options="x.siteCode for x in vm.siteCodeList"/>  
             </div>
         </div>
-        <div class="row">
+        <div class="row margin-btn-rows">
             <div class="col-md-4 col-xs-6">
                 <label class="pull-right">{{vm.vari[0].DATE_FAI}}</label>
             </div>
             <div class="col-md-4 col-xs-6">
-                <input class="form-control"  type="date" max="9999-12-31" ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-model="vm.firstDateFrom">
-                <label>{{vm.vari[0].TO}}</label>
-                <input class="form-control"  type="date" max="9999-12-31" ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-model="vm.firstDateTo">
+                <label>{{vm.vari[0].FROM}}</label>
+                <tip-date-field 
+                    input-id="firstDateFrom" 
+                    class-name="form-control" 
+                    class="margin-btn-rows"
+                    type="date" 
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    show-message-in-modal="true"
+                    ng-attr-title="{{vm.vari[0].DATE_FAI}}" 
+                    ng-model="vm.firstDateFrom" ></tip-date-field>
+                
+                <label class="margin-btn-rows">{{vm.vari[0].TO}}</label>
+                <tip-date-field 
+                    input-id="firstDateTo" 
+                    class-name="form-control" 
+                    class="margin-btn-rows"
+                    type="date" 
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    show-message-in-modal="true"
+                    ng-attr-title="{{vm.vari[0].DATE_FAI}}" 
+                    ng-model="vm.firstDateTo" ></tip-date-field>
             </div>
         </div>
-        <div class="row">
+        <div class="row margin-btn-rows">
             <div class="col-md-4 col-xs-6">
                 <label class="pull-right">{{vm.vari[0].SERIAL_NUMBER}}</label>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 5B53C8FB4C2B818B7563498883ECBA8D4B750036751C5D4FB8667426FAC7895C
+// LINT_TAG D67607C8D656D37B6FD7256D1963D2F6C70785775F574BD06F0017DC1145F120
 
 'use strict';
 
@@ -86,6 +86,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
             } else {
                 self.domain.clear();
                 self.domain.tmCourseTemplateListData = data.courseTemplates;
+                self.domain.currentTmCourseTemplateGridResults = data.courseTemplates;
                 self.domain.originalGridData = angular.copy(data.courseTemplates);
 
                 if (data.courseTemplates.length) {
@@ -153,7 +154,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentTmCourseTemplateGridResults = self.mapSource.store()._array;
+                self.domain.currentTmCourseTemplateGridResults = self.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.mapSource.load()

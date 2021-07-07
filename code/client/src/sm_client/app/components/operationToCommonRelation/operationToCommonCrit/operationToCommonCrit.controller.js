@@ -1,4 +1,4 @@
-// LINT_TAG 8D75502DF9CE6220BD9651BC527910D0AECCA6DC7E5421C17F0AE031E33B3F7B
+// LINT_TAG C9053267FD3C96CF062CE675376BC259B8C420EA6E2D383367807E41A980AB35
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -116,9 +116,8 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
-            let dataGrid = getGridInstance(this.operationToCommonCritListGridContainer);
+            let keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = self.currentSelectedRecord;
-            let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
             } else if (lastSelectedRow) {
@@ -192,16 +191,10 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
+                                    let value = e.value ? e.value.toUpperCase() : '';
+                                    value = (value.length > 8) ? value.substring(0, 8) : value;
+                                    options.setValue(value);
                                     self.relationDataEdited = true;
-                                },
-                                "onFocusOut": (e) => {
-                                    let value = e.component.option('value') ? e.component.option('value').toUpperCase() : '';
-                                    if (options.data.warehouse != value && (options.data.warehouse != null && value != "")) {
-                                        options.data.warehouse = value;
-                                        self.relationDataEdited = true;
-                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
@@ -256,7 +249,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                 row.cancel = false;
             }
             if (row.column && row.column.dataField && (row.column.dataField == 'revisedBy' || row.column.dataField == 'dateRevised' || row.column.dataField == 'originatingBusinessUnit' ||
-            row.column.dataField == 'businessUnit' || row.column.dataField == 'description')) {
+            row.column.dataField == 'businessUnit' || row.column.dataField == 'critDesc')) {
                 row.cancel = true;
             }
         };

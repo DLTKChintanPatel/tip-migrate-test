@@ -1,4 +1,4 @@
-// LINT_TAG CB650B5B32F5EC261355499969C7339D6CBCDB6C8DD898777EE01520A62D09B6
+// LINT_TAG 1582E39BEAD60B6A0340156F4B50227C3C70E70B8C27220017CA2061BC14182A
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -137,7 +137,8 @@ class ItemMasterControl extends ItemMasterController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.itemHoldAttachSettings = {
@@ -150,6 +151,7 @@ class ItemMasterControl extends ItemMasterController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "isNotLegacy":         true
         };
 
         this.setupAttachBars( this.itemHoldAuditAttachSettings );
@@ -219,8 +221,6 @@ class ItemMasterControl extends ItemMasterController {
         gridConfig.stateStoring = initGridStateStoring( self, self.itemMasterControlListGridContainer, self.itemMasterControlListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.itemMasterControlListGridContainer, self.itemMasterControlListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.itemMasterControlList );
         };
         return gridConfig;
     }
@@ -362,8 +362,6 @@ class ItemMasterControl extends ItemMasterController {
         gridConfig.stateStoring = initGridStateStoring( self, self.itemMasterControlAuditListGridContainer, self.itemMasterControlAuditListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.itemMasterControlAuditListGridContainer, self.itemMasterControlAuditListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.itemMasterControlAuditList );
         };
         return gridConfig;
     }

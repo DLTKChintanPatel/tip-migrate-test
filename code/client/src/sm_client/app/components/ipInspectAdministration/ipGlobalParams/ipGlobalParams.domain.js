@@ -1,4 +1,4 @@
-// LINT_TAG E195DBBB3911D693B7F96D06D32914713A48A73E40DC0BB61FE3CC4C230D72B7
+// LINT_TAG 5F1E508D3ED0FB1962CCD7E743D8B8A6986693CCD4DEBCD3ED6BAA1C62D3BF31
 'use strict';
 import $log from 'hlog';
 
@@ -10,52 +10,54 @@ class IpGlobalParamsDomain {
         this.saveDataDisable = true;
         this.dataChanged = false;
         this.isDefaultListsLoaded = false;
-        this.isAqlListDataLoaded = false
+        this.isAqlListDataLoaded = false;
         this.screenEditable = false;
 
-        this.mapSource = [];  
+        this.mapSource = [];
         this.globalParamsGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
         this.currentIpGlobalParamsRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {
-        this.mapSource = [];  
-        this.globalParamsGridData = []
+        this.mapSource = [];
+        this.globalParamsGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentIpGlobalParamsRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
+        this.currentIpGlobalParamsRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        this.allAttachmentBarSettings = [];
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow(selectedListRow) {
         this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow
+        this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {
         $log.info( 'ipGlobalParamsDomain ', SC.get( this ) );
     }
 
-    setScreenAccess(){
+    setScreenAccess() {
         let isEditable = true;
-        if(!this.selectedListRow || !this.screenEditable || this.accessType != 'E'){
+        if (!this.selectedListRow || !this.screenEditable || this.accessType != 'E') {
             isEditable = false;
         }
         return isEditable;

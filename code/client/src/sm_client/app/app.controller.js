@@ -1,4 +1,4 @@
-// LINT_TAG 1B631CE0B98F44FBC416F74A4968092C6475096E06EF0FCCB6DD07B2533BF4D6
+// LINT_TAG C2F718B3B775FC0BD6BB4F62D0EA801542503554CEFB4892DA40655558E9FD7A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1173,8 +1173,10 @@ class AppController extends ComponentController {
         this.actuallyLogout = (deleteFiles) => {
             if (deleteFiles) {
                 dataService.deleteFilesFromDirectory().then(() => {
-                    this.$scope.$parent.$broadcast("tip:logout", "logout");
-                    console.log("app.controller logout invoked");
+                    dataService.deleteCheckedInFiles().then(() => {
+                        this.$scope.$parent.$broadcast("tip:logout", "logout");
+                        console.log("app.controller logout invoked");
+                    });
                 });
             } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
@@ -2312,18 +2314,20 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
                                         "name":       lang.COMMODITY_TO_COMMON_RELATION,
                                         "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
                                         "parentName": "app.ipcommoditytocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827 ? this.userData.menuAccessMap.SFEfrmIpCommodityToCriteria827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121 ? this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121.accessType : "N",
+                                        "module":     "SFE"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCommCrit827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpCommCrit121'),
                                         "name":       lang.COMMON_CRITERIA,
                                         "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
                                         "parentName": "app.ipcommoncriteria",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCommCrit827 ? this.userData.menuAccessMap.SFEfrmIpCommCrit827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCommCrit121 ? this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType : "N",
+                                        "module":     "SFE"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmIpFirstReceipt827'),
@@ -2333,25 +2337,28 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpFirstReceipt827 ? this.userData.menuAccessMap.SFEfrmIpFirstReceipt827.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpOperationToCrit827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpOperationToCrit121'),
                                         "name":       lang.OPERATION_COMMON_RELATION,
                                         "url":        "app.operationtocommonrelation.operationtocommonquery",
                                         "parentName": "app.operationtocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpOperationToCrit827 ? this.userData.menuAccessMap.SFEfrmIpOperationToCrit827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpOperationToCrit121 ? this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType : "N",
+                                        "module":     "SFE"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpPgrpToCrit827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpPgrpToCrit121'),
                                         "name":       lang.PART_GROUP_TO_COMMON_RELATION,
                                         "url":        "app.partgrouptocommonrelation.partgrouptocommonquery",
                                         "parentName": "app.partgrouptocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpPgrpToCrit827 ? this.userData.menuAccessMap.SFEfrmIpPgrpToCrit827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 ? this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType : "N",
+                                        "module":     "SFE"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpProcessToCrit827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpProcessToCrit121'),
                                         "name":       lang.PROCESS_TO_COMMON_RELATION,
                                         "url":        "app.processtocommonrelation.processtocommonquery",
                                         "parentName": "app.processtocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpProcessToCrit827 ? this.userData.menuAccessMap.SFEfrmIpProcessToCrit827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpProcessToCrit121 ? this.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType : "N",
+                                        "module":     "SFE"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmGRouting827'),
@@ -2361,11 +2368,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGRouting827 ? this.userData.menuAccessMap.SFEfrmGRouting827.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmIpCriteria827'),
+                                        "isVisible":  this.userCanViewPage('IPfrmIpCriteria121'),
                                         "name":       lang.SPECIFIC_CRITERIA,
                                         "url":        "app.specificcriteria.specificcriteriaquery",
                                         "parentName": "app.specificcriteria",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpCriteria827 ? this.userData.menuAccessMap.SFEfrmIpCriteria827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N",
+                                        "module":     "SFE"
 
                                     },
                                     {
@@ -2740,7 +2748,8 @@ class AppController extends ComponentController {
                                 "name":       lang.PART_GROUP_TO_COMMON_RELATION,
                                 "url":        "app.ripartgrouptocommonrelation.ripartgroupquery",
                                 "parentName": "app.ripartgrouptocommonrelation",
-                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiPgrpToCrit70 ? this.userData.menuAccessMap.RIfrmRiPgrpToCrit70.accessType : "N"
+                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiPgrpToCrit70 ? this.userData.menuAccessMap.RIfrmRiPgrpToCrit70.accessType : "N",
+                                "module":     "RI"
                             },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmRiRecord70'),
@@ -2964,14 +2973,16 @@ class AppController extends ComponentController {
                                         "name":       lang.COMMODITY_TO_COMMON_RELATION,
                                         "url":        "app.ipcommoditytocommonrelation.commoditytocommonquery",
                                         "parentName": "app.ipcommoditytocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121 ? this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121 ? this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121.accessType : "N",
+                                        "module":     "IP"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpCommCrit121'),
                                         "name":       lang.COMMON_CRITERIA,
                                         "url":        "app.ipcommoncriteria.ipcommoncriteriaquery",
                                         "parentName": "app.ipcommoncriteria",
-                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCommCrit121 ? this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCommCrit121 ? this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType : "N",
+                                        "module":     "IP"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpDefaultCriteria121'),
@@ -3012,7 +3023,8 @@ class AppController extends ComponentController {
                                         "name":       lang.OPERATION_COMMON_RELATION,
                                         "url":        "app.operationtocommonrelation.operationtocommonquery",
                                         "parentName": "app.operationtocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpOperationToCrit121 ? this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpOperationToCrit121 ? this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType : "N",
+                                        "module":     "IP"
 
                                     },
                                     {
@@ -3020,21 +3032,24 @@ class AppController extends ComponentController {
                                         "name":       lang.PART_GROUP_TO_COMMON_RELATION,
                                         "url":        "app.partgrouptocommonrelation.partgrouptocommonquery",
                                         "parentName": "app.partgrouptocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 ? this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 ? this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType : "N",
+                                        "module":     "IP"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpProcessToCrit121'),
                                         "name":       lang.PROCESS_TO_COMMON_RELATION,
                                         "url":        "app.processtocommonrelation.processtocommonquery",
                                         "parentName": "app.processtocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpProcessToCrit121 ? this.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpProcessToCrit121 ? this.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType : "N",
+                                        "module":     "IP"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpCriteria121'),
                                         "name":       lang.SPECIFIC_CRITERIA,
                                         "url":        "app.specificcriteria.specificcriteriaquery",
                                         "parentName": "app.specificcriteria",
-                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N",
+                                        "module":     "IP"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpSkipLot121'),
@@ -4140,8 +4155,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmRskPotentialAreasOfImpact1119'),
                                         "name":       lang.POTENTIAL_AREAS_OF_IMPACT,
-                                        "url":        "app.operationcode.operationcodequery",
-                                        "parentName": "app.operationcode",
+                                        "url":        "app.codemaintenance.potentialareasofimpact.potentialareasofimpactquery",
+                                        "parentName": "app.codemaintenance.potentialareasofimpact",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact1119 ? this.userData.menuAccessMap.RSKfrmRskPotentialAreasOfImpact1119.accessType : "N"
                                     }
                                 ]
@@ -5109,14 +5124,16 @@ class AppController extends ComponentController {
                                         "name":       lang.PROCESS_TO_COMMON_RELATION,
                                         "url":        "app.amprocesstocommonrelation.amprocessquery",
                                         "parentName": "app.amprocesstocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.AMfrmAmProcToCrit389 ? this.userData.menuAccessMap.AMfrmAmProcToCrit389.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.AMfrmAmProcToCrit389 ? this.userData.menuAccessMap.AMfrmAmProcToCrit389.accessType : "N",
+                                        "module":     "AM"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('AMfrmAmPgrpToCrit389'),
                                         "name":       lang.PART_GROUP_TO_COMMON_RELATION,
                                         "url":        "app.ampartgrouptocommonrelation.ampartgroupquery",
                                         "parentName": "app.ampartgrouptocommonrelation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.AMfrmAmPgrpToCrit389 ? this.userData.menuAccessMap.AMfrmAmPgrpToCrit389.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.AMfrmAmPgrpToCrit389 ? this.userData.menuAccessMap.AMfrmAmPgrpToCrit389.accessType : "N",
+                                        "module":     "AM"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('AMfrmAmCriteria389'),

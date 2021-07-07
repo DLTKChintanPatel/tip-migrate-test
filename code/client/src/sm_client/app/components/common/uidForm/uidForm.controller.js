@@ -1,4 +1,4 @@
-// LINT_TAG 74739EFAF6874E3CE6DC8EC25CAB9CD6E3E420701C548B0E64FC88848A9E1835
+// LINT_TAG AFB46B40FEF1E34B4597B75364357D09E42D2A6EDDE00CCDA073676B02792766
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -6,6 +6,7 @@ import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 import { openSupplierFindForm } from '../supplierFindForm/supplierFindForm.controller';
 import { openCustomerFindForm } from '../customerFindForm/customerFindForm.controller';
 import supplierFindForm from '../supplierFindForm/supplierFindForm';
+import { downloadFileFromServer } from '../downloadFile/downloadFile.controller';
 import Enums from '../enums';
 
 var parentScope = {};
@@ -187,41 +188,38 @@ class UidFormController {
     }
 
     downloadLabel () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+        downloadFileFromServer('POST', 'generateUidLabel', this.prepParamsForLabel());
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'generateUidLabel';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'generateUidLabel';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
+    //     document.body.appendChild( form );
 
-        return form;
-    }
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForLabel();
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForLabel();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     extractEnterpriseIdentifier (rawUid) {
         let uidDelimiter = '\x1D';

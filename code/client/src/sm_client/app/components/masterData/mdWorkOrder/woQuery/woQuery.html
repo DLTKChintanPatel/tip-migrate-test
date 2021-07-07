@@ -413,7 +413,7 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="alternate">{{vm.vari[0].ALTERNATE}}</label>
-                    <input id="alternate" class="form-control input-sm" ng-model="vm.dataObject.alternate"
+                    <input id="alternate" maxlength = "60" class="form-control input-sm" ng-model="vm.dataObject.alternate"
                            capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:52')" >
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">

@@ -1,4 +1,4 @@
-// LINT_TAG 4FE93819C263830475A2115DF0792A47484262C4793A6A5ADFCC72E565D2ED71
+// LINT_TAG C7B892D3120A12BBB8A7E4136B3A7248E6FD03BE720AD46D2A9F68E840AA33A8
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,8 @@ import ComponentController from '../../../components.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
+import moment from 'moment';
 
 class RiFaiReportController extends ComponentController {
     constructor(dataService, riFaiReportService, riFaiReportDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -40,6 +42,17 @@ class RiFaiReportController extends ComponentController {
         });
     }
 
+    validateFaiDateRange() {
+        if (this.firstDateFrom && this.firstDateTo && moment(this.firstDateFrom).isAfter(this.firstDateTo)) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    $('#firstDateFrom').trigger('focus');
+                });
+            return false;
+        }
+        return true;
+    }
+
     runReport() {
         // validate
         if ( this.params.risn || this.params.partNumber || this.params.partRevision || this.firstDateFrom || this.firstDateTo ||
@@ -51,31 +64,16 @@ class RiFaiReportController extends ComponentController {
             if (this.firstDateTo) {
                 this.params.firstDateTo = this.dateToFrmtDate(this.firstDateTo);
             }
-
-            this.getFaiReport();
+            if (this.validateFaiDateRange()) {
+                this.getFaiReport();
+            }
         } else {
             this.messageDialogBoxService.show("RPT_GEN_AT_LEAST_ONE", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     getFaiReport() {
-        let self = this;
-        this.dataService.getRiFaiReport(this.params).then( result => {
-            let message = result.headers('Warning');
-            if (message) {
-                self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            }
-        });
+        downloadFileFromServer('PUT', 'ri/getFaiReport', this.params);
     }
 
     clearFields() {

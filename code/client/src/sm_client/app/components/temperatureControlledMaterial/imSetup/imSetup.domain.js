@@ -1,4 +1,4 @@
-// LINT_TAG 4B8623D82B5761C3A2D412004D13DD74BC140DEF5DED624A4F1E01A0A5D83AF5
+// LINT_TAG A18B1C4DD2BC7FEF0EA14AB7C717F03AED4EFA4682C7F5595FAA1F3B8C744A72
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,7 @@ class ImSetupDomain {
         this.lastSelectedRecord = {};
         this.currentImSetupGridResults = [];
         this.mtsnMap = {};
+        this.allAttachmentBarSettings = [];
     }
 
     getDefaultSetup() {

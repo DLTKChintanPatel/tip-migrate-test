@@ -1,4 +1,4 @@
-// LINT_TAG 37D24248F689F742240FBF047ED1DD7C20AE40EEA8E4E905B7D30D611594F974
+// LINT_TAG 7BA6618904DA2D0800E7F0A2B52AFA4BB8223A7FA1EDDCCD09EB0CA20F1D990A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -10,6 +10,7 @@ import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 import { openFmeSubscriptionPrompt } from './fmeSubscription/fmeSubscription.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class FailureModeEffectsController extends ComponentController {
     constructor ( name, dataService, failureModeEffectsDomain, failureModeEffectsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -419,19 +420,8 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     downloadReport (reportType) {
-        var params = this.prepParamsForReport();
-        this.failureModeEffectsService.downloadProcessReport(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            angular.element('#processReport').modal('hide');
-        });
+        angular.element('#processReport').modal('hide');
+        downloadFileFromServer('PUT', 'fme/fmeProcessReport', this.prepParamsForReport());
     }
 
     prepParamsForReport() {

@@ -1,4 +1,4 @@
-// LINT_TAG ED5E9980982037E1EE88203ED6FA628972DBDA1605216209A7DFCC34AFD57D33
+// LINT_TAG 8AE0C79FA8A8C3D4259AF49411630F56DEF18C03C5F17CCD619EF09B334220B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2358,7 +2358,8 @@ class NcIdentificationController extends NonconformanceController {
         if (this.isFromNcUIConfig) {
             this.setIsStatusViewOnly(true);
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && (this.domain.isNcCreating || !this.ncData.recordAlreadyLocked));
+            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus &&
+                                    (this.domain.isNcCreating || !this.ncData.recordAlreadyLocked) && this.domain.relatedNcTypeAllowsEdit);
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -3287,7 +3288,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "LOT_QUANTITY"
+            "helpdoc_key":             "LOT_QUANTITY",
+            "integerLen":              10,
+            "floatLen":                4
         },
         {
             "id":                      "ncQtyInsp",
@@ -3306,7 +3309,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "INSPECTION_QUANTITY"
+            "helpdoc_key":             "INSPECTION_QUANTITY",
+            "integerLen":              10,
+            "floatLen":                4
         },
         {
             "id":                      "ncQtyNc",
@@ -3325,7 +3330,9 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": false,
             "numMinValue":             0,
             "ngBlurEventName":         "positiveValue",
-            "helpdoc_key":             "QUANTITY_NONCONFORMING"
+            "helpdoc_key":             "QUANTITY_NONCONFORMING",
+            "integerLen":              10,
+            "floatLen":                4
         },
         {
             "id":                      "ncPnCost",
@@ -4005,7 +4012,9 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncFailChainLvl",
             "ngChangeEventName": "dataModified",
-            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL"
+            "helpdoc_key":       "NC_FAILURE_CHAIN_LVL",
+            "integerLen":        10,
+            "floatLen":          0
         },
         {
             "id":                      "modLinkFrom",
@@ -4158,7 +4167,7 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.serialTracebilityBtn();
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
-        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess);
+        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess && this.domain.relatedNcTypeAllowsEdit);
     }
 
     serialTracebilityBtn() {
@@ -5174,7 +5183,7 @@ class NcIdentificationController extends NonconformanceController {
         }, 0);
     }
 
-    partInfoFromItemMaster(rec, modlink) {
+    partInfoFromItemMaster(rec, modlink, flowableCustomElements) {
         //dont fill buyer if coming from RI and buyer is already entered
         if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
             this.ncRecord.ncBuyer = rec.partBuyer;
@@ -5206,6 +5215,14 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.partExtendedCost = null;
         }
         this.serialPattern = rec.patternNumber ? rec.patternNumber : "";
+        if (flowableCustomElements && flowableCustomElements.length > 0) {
+            this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
+        }
+    }
+
+    flowItemMasterCustomDataToNcRec(flowableCustomElementsData) {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, false, "G", true);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -6713,12 +6730,13 @@ class NcIdentificationController extends NonconformanceController {
             if (this.ncRecord.ncPn) {
                 this.partNumberQueryData = [];
                 let params = {
-                    "partNumber":   this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
-                    "businessUnit": this.userData.businessUnit
+                    "partNumber":                  this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
+                    "businessUnit":                this.userData.businessUnit,
+                    "fetchFlowableCustomElements": true
                 };
                 this.dataService.getItemMaster( params ).then( data =>{
                     if (data.data.itemMaster) {
-                        this.partInfoFromItemMaster(data.data.itemMaster);
+                        this.partInfoFromItemMaster(data.data.itemMaster, null, data.data.flowableCustomElements);
                     }
                 } );
             } else {

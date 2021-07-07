@@ -1,4 +1,4 @@
-// LINT_TAG 76BC81501E6B36F4E61F84DF63C4EB9633C2943B42CB5EE1E3D9FA375EC6E57F
+// LINT_TAG D75B68C49D88F4E7978749AD868CA243AE25FFDD8472469A54CB57AE401D6F7B
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -64,7 +64,6 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
 
     loadListData() {
         this.riMasterRelationList = this.domain.riMasterRelGridData ? this.domain.riMasterRelGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.riMasterRelationList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.riMasterRelationList,
@@ -184,8 +183,6 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
         gridConfig.stateStoring = initGridStateStoring( self, self.riMasterRelationListGridContainer, self.riMasterRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riMasterRelationListGridContainer, self.riMasterRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riMasterRelationList );
         };
         return gridConfig;
     }

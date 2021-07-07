@@ -20,7 +20,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-                <input type="text" id="repairAssetNumber" class="form-control" ng-model="vm.record.toolNum" ng-blur="vm.validateAssetNumber()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number')"><span ng-click="vm.openToolNumberFindForm()"
+                <input type="text" id="repairAssetNumber" class="form-control" ng-model="vm.record.toolNum" ng-blur="vm.validateAssetNumber()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number')"><span ng-click="vm.openToolNumberFindForm('toolNum')"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i></span>
             </div>
@@ -81,7 +81,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE}}">{{vm.vari[0].REPAIR_CODE}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.record.repairCode" id="repairCode"
+                <input type="text" class="form-control" ng-model="vm.record.repairCode" id="repairCode"
                 ng-focus="vm.helpModalListener(vm.vari[0].REPAIR_CODE, 'Repair_Code', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:7')" >
             </div>
         </div>
@@ -140,7 +140,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACED_BY_TOOLNUM}}">{{vm.vari[0].REPLACED_BY_TOOL_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.replaceByToolNum" capitalize="true" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].REPLACED_BY_TOOL_NUMBER, 'Replaced_By_Tool_Number', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:13')" >
-                <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <span ng-click="vm.openToolNumberFindForm('replaceByToolNum')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>

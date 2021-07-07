@@ -1,4 +1,4 @@
-// LINT_TAG 1EED4BABF2142E7B9B1F8E9656EA4F74880A8D33525E7E81AF67570BE4CFD1FF
+// LINT_TAG DF717668D3DC69A6822348CACDCEC2A9D35D624228431800772C061DB2D0FC8D
 'use strict';
 import $log from 'hlog';
 
@@ -369,8 +369,6 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring( this, this.specCalCopyWizListGridContainer, this.specCalCopyWizListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.specCalCopyWizListGridContainer, this.specCalCopyWizListGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.critListGridData );
         };
         return gridConfig;
     }
@@ -535,8 +533,6 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring( this, this.specCalCopyWizCurrSelectGridContainer, this.specCalCopyWizCurrSelectGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.specCalCopyWizCurrSelectGridContainer, this.specCalCopyWizCurrSelectGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.critListGridData );
         };
         return gridConfig;
     }
@@ -567,8 +563,6 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         gridConfig.stateStoring = initGridStateStoring( this, this.specCalCopyWizPrevDataGridContainer, this.specCalCopyWizPrevDataGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.specCalCopyWizPrevDataGridContainer, this.specCalCopyWizPrevDataGenericName, this.gridConfigList, this.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.critListGridData );
         };
         return gridConfig;
     }

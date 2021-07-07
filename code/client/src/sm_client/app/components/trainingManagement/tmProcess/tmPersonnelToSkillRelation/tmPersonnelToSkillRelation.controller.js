@@ -1,11 +1,11 @@
-// LINT_TAG A0EE359C832412168B79282022A2195E605A17D1B1D67C9B81775E237988C63C
+// LINT_TAG 957FD8306DA6691E25740CA83459F7C6B05F02307A880A1C84ADB23FE341DFC5
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 
 class TmPersonnelToSkillRelationController extends ComponentController {
-    constructor ( name, dataService, tmpersonneltoskillrelationdomain, tmpersonneltoskillrelationservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, tmpersonneltoskillrelationdomain, tmpersonneltoskillrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = tmpersonneltoskillrelationdomain;
         if (!this.domain.startMs) {
@@ -17,7 +17,9 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.tmpersonneltoskillrelationservice = tmpersonneltoskillrelationservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -130,11 +132,11 @@ class TmPersonnelToSkillRelationController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex > 0 ) ? true : false;
+        return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+        return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     isTmSkillRelationByPersonnelViewOnly() {
@@ -165,8 +167,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
 
     checkIfUnsavedDataAvailable() {
         if (this.domain.dataChanged) {
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element( "#tmPersonnelToSkillRelParentWarningModal" ).modal( "show" );
+            this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;

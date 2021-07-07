@@ -233,6 +233,9 @@ class RskTypeDomain {
             "paginate": false
         });
     }
+    dumpToLog () {
+        $log.info( 'rskTypeDomain ', AP.get( this ) );
+    }
 
     static factory() {
         return new RskTypeDomain();

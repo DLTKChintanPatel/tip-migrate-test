@@ -1,4 +1,4 @@
-// LINT_TAG 4B456F5D0628D1D07F98F010CD54A82457692D4D9B091013AC5EB2F52FFFC681
+// LINT_TAG C46B0DE5B3A2827C50232F4C45FEDE221E08F946ECBFE115CE3A81ED8D327621
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -79,6 +79,11 @@ class DmTypeActivationController extends DmTypeController {
 
         this.loadData();
     }
+
+    useSecuredFileSystemAccess () {
+        return this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+    }
+
     lookupAssignedTo() {
         $log.info("lookupAssignedTo");
         openLoginIdFindForm(this, false);

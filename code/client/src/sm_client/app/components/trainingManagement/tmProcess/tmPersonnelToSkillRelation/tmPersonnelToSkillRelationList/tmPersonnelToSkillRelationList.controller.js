@@ -1,4 +1,4 @@
-// LINT_TAG B1B2D4A0C9837FA06158F9BD2FBBEC2C28C05CC6D446782A24D4C13B13181289
+// LINT_TAG D37F8395C3D78BDB0557DCDC420352FC590C6002F70AD252EB75795DF48F4E7E
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
 class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelController {
-    constructor(tmPersonnelToSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('tmPersonnelToSkillRelationList', dataService, tmpersonneltoskillrelationdomain, tmPersonnelToSkillRelationListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(tmPersonnelToSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('tmPersonnelToSkillRelationList', dataService, tmpersonneltoskillrelationdomain, tmPersonnelToSkillRelationListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.scope = $scope;
         this.location = $location;
@@ -90,7 +90,6 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
 
     loadListData() {
         this.tmPersonnelToSkillRelationList = this.domain.tmPersonnelToSkillRelGridData ? this.domain.tmPersonnelToSkillRelGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.tmPersonnelToSkillRelationList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.tmPersonnelToSkillRelationList,
@@ -229,8 +228,6 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         gridConfig.stateStoring = initGridStateStoring( self, self.tmPersonnelToSkillRelationListGridContainer, self.tmPersonnelToSkillRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.tmPersonnelToSkillRelationListGridContainer, self.tmPersonnelToSkillRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton, gridConfig.columns );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.tmPersonnelToSkillRelationList );
         };
         return gridConfig;
     }

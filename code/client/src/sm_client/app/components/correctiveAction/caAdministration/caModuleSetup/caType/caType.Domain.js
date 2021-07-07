@@ -1,4 +1,4 @@
-// LINT_TAG EAEE7A2C4E3FAAFC79E51A59BD38D486712D7D4C912606BEEF67E3B91033C5F4
+// LINT_TAG AF9D3F0F9C56641A3CBA2C93F53C3423F8159AF2B9DA3BB6287F3A64F37879E8
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class CaTypeDomain {
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
         this.currentRecordIndex = 0;
+        this.allAttachmentBarSettings = [];
         this.currentSelectedRecord = {
             "caTypeExt": {
                 "notiTempltWarnUser":      'Default CA Escalation Template',

@@ -1,3 +1,4 @@
+// LINT_TAG 62679DBFAEE998B772388B23228668E48285A8539CD922123629970D68868975
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +22,8 @@ class FaiDomain {
 
         this.ipTypes = [];
         this.opCodeRequired = false;
+
+        this.allAttachmentBarSettings = [];
 
         $log.info( "FaiDomain" );
     }

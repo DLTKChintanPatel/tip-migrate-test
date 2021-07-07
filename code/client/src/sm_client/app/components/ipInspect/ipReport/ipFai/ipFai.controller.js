@@ -1,4 +1,4 @@
-// LINT_TAG CD2F2AD5B56E4B55176760FA32E3AD52830CA76C5EEC7D8756DA6B730262892B
+// LINT_TAG 48F52D3214A8CD4469836318549D735FE3B6298A8987C22FB2A6A3515BBA836
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,7 @@ import ComponentController from '../../../components.controller';
 
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class IpFaiController extends ComponentController {
     constructor(ipFaiService, dataService, $state, ipFaiDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -58,23 +59,7 @@ class IpFaiController extends ComponentController {
     }
 
     getFaiReport() {
-        let self = this;
-        this.dataService.getIpFaiReport(this.params).then( result => {
-            let message = result.headers('Warning');
-            if (message) {
-                self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let contentDispositionHeader = result.headers('Content-Disposition');
-                let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                let file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-            }
-        });
+        downloadFileFromServer('PUT', 'ip/getFaiReport', this.params);
     }
 
     clearFields() {

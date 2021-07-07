@@ -1,9 +1,9 @@
-// LINT_TAG 5335F14EF0460C54AD302F852A81B686C1B233041A4CDBDE0C027E46743C442E
+// LINT_TAG 650DCCF413A9CF7112CAEC951DACE1FE7F932A7C2AD155A4069882A70D22559D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkShiftFindForm } from '../../../common/workShiftFindForm/workShiftFindForm.controller';

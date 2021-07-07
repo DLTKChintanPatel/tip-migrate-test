@@ -31,7 +31,7 @@
                                 <div class="row">
                                     <div class="col-md-5">
                                         <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved == 'T'">
-                                            <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwApproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_APPROVED}} </button>
+                                            <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwApproveInsp != 'T' || vm.domain.riSetup.reqApprPriorComplete != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_APPROVED}} </button>
                                         </div>
                                         <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T'">
                                             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwUnapproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_UNAPPROVED}} </button>

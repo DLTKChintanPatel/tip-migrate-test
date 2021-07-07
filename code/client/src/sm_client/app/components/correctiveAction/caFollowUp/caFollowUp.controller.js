@@ -1,4 +1,4 @@
-// LINT_TAG 85A32942195C722D02AE9B7D1B9921232591E0E22139DC4FEB17F5D78D9AF0A9
+// LINT_TAG E481387635DF943B5E1BCDD089A10D2A82201ECDC30814F3925196C8195B8F05
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class CaFollowUpController extends CorrectiveActionController {
     constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -246,6 +247,16 @@ class CaFollowUpController extends CorrectiveActionController {
         this.assignUILayoutDataSources( d6PermanentCorrectiveView );
         this.assignUILayoutDataSources( adminDrawerView );
         this.assignUILayoutDataSources( popupView );
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.followUpView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.reinspectionResultView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.effectivityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.d6PermanentCorrectiveView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     defaultUiFields () {
@@ -743,6 +754,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.loadMemoText();
         this.resetMemoTextFlags();
         this.assingViewDataSources( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView );
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     validateRequiredFields () {
@@ -886,6 +898,7 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly ( disabled ) {
+        disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
         this.isStatusViewOnly = disabled;
         if (this.caRecord && this.caRecord.caStatus != "WFL" || this.domain.getCaPwadmin().allowProcWfl !== "T") {
             disabled = true;
@@ -984,7 +997,7 @@ class CaFollowUpController extends CorrectiveActionController {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
+                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
                     let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                     (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WFL" || canEditWithoutReverse);
@@ -1322,7 +1335,7 @@ class CaFollowUpController extends CorrectiveActionController {
     openTaskPlanning () {
         let params = {
             "fromState":      this.$state.current.name,
-            "screenReadOnly": !this.domain.userHasEditAccess
+            "screenReadOnly": !this.domain.userHasEditAccess  || !this.domain.relatedCaTypeAllowsEdit
         };
         this.$state.go( 'app.correctiveaction.cataskplan', params );
     }
@@ -1363,6 +1376,10 @@ class CaFollowUpController extends CorrectiveActionController {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      'A'
         };
+        if (this.domain.caData && this.domain.caData.caTypes && this.domain.caData.caTypes.useCaToStdText === 'T') {
+            params1.module = 'CA';
+            params1.type = this.domain.caData.caTypes.type;
+        }
         this.caFollowUpService.getStandardTextList(params1).then(data1 => {
             if ( data1.message ) {
                 this.$state.go( 'error', { "data": data1.message } );
@@ -1497,12 +1514,14 @@ class CaFollowUpController extends CorrectiveActionController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-            if (this.caRecord) {
-                this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
-            }
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+                if (this.caRecord) {
+                    this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+                }
+            });
         }
     }
 

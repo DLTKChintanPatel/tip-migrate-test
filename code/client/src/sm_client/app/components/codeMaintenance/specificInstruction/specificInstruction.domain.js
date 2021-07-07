@@ -1,5 +1,5 @@
 
-// LINT_TAG 505EF7E1875B7FDD7F693C12DCD5F23EB69C6C6B1E232EA14F52715357B65722
+// LINT_TAG 68C494F193B3CF4D54AC666FE189810D346F95A50B8395EF938270FD1B8A97CE
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -35,6 +35,7 @@ class SpecificInstructionDomain {
         this.syncOperationStepSelection = false;
         this.operationStepsLoaded = false;
         this.isListCreatedOutsideOfPlan = false;
+        this.allAttachmentBarSettings = [];
     }
 
     clearDomain() {

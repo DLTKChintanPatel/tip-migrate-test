@@ -1,4 +1,4 @@
-// LINT_TAG 311E7BD8A26A03DC145477762D9B6438F23F18CF4E96B6AE0E86E3DA5DB1585C
+// LINT_TAG 6512F4ACE0CB6C543E1C0B3F466E5D3396A5078AB1B8F8CDB98F30A747B595D7
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -7,8 +7,6 @@ import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    activatePivotGrid,
-    updatePivotGridConfig,
     gridDoubleClick
 } from './../../../grid/grid.controller';
 

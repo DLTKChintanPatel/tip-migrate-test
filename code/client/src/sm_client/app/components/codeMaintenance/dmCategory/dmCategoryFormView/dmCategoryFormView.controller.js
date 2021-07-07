@@ -1,4 +1,4 @@
-// LINT_TAG FF3E1E76585292D6E9304D19A219754DF2F04AE2B24145B8C87F0D308B584FD5
+// LINT_TAG A76B3D6071B00E13E84A26078CE2BDCF09D2ECD0CE39EC2F688D5069AFAF45B5
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -355,6 +355,18 @@ class DMCategoryFormViewController extends DMCategoryController {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.getListGridColumns(this.vari[0]);
 
+        //Setup the data items
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+
+            //On Editing mode, disable the filter/sort/grouping
+            $log.info('onContentReady', e);
+            let grid = getGridInstance(self.gridParameters.containerName);
+            let visibleItems = grid.getDataSource().items();
+            self.visibleItems = visibleItems;
+        };
+
         //Add custom Columns
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -364,30 +376,38 @@ class DMCategoryFormViewController extends DMCategoryController {
             }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'approvalGroup') {
-                    col.editCellTemplate = (container, options) => {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.approvalGroup) {
+                            container.append(`${options.data.approvalGroup} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
-                            .appendTo(container)
+                            .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          self.customEditField.approvalGroup,
+                                "value":          options.data.approvalGroup,
                                 "onValueChanged": (e) => {
-                                    self.customEditField.approvalGroup = e.value;
-                                    self.gridValueChanged('approvalGroup', self.customEditField.approvalGroup);
+                                    options.setValue(e.value);
+                                    self.gridValueChanged('approvalGroup', e.value);
                                 }
                             });
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                        style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click = "vm.openFindForm(${options.rowIndex})">`;
+                        template += `<i class="fa fa-ellipsis-v pull-right" 
+                            style="position: relative;pointer-events: auto;cursor: pointer;margin-top: -20px; width: 20.57px; height: 0px; padding-right: 6px" ng-click="vm.openFindForm(${options.rowIndex})">`;
                         template += `</i>`;
-                        container.append(self.$compile(template)(self.scope));
+                        cellElement.append(self.$compile(template)(self.scope));
                     };
                 }
             });
         };
 
         //***Editing Start
-        gridConfig['editing'] = {
-            "mode": 'row',
-        };
+        // gridConfig['editing'] = {
+        //     "mode": 'row',
+        // };
 
         gridConfig.onInitNewRow = (e) => {
             //Default values
@@ -415,15 +435,15 @@ class DMCategoryFormViewController extends DMCategoryController {
 
         //For Accept/Cancel Button enable***
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == "approvalGroup") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.approvalGroup = args.value;
-                    self.gridValueChanged('approvalGroup', args.value);
-                };
-                e.editorOptions.onKeyDown = function (args) {
-                    self.gridKeyDown('approvalGroup', args);
-                };
-            }
+            // if (e.dataField == "approvalGroup") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         e.row.data.approvalGroup = args.value;
+            //         self.gridValueChanged('approvalGroup', args.value);
+            //     };
+            //     e.editorOptions.onKeyDown = function (args) {
+            //         self.gridKeyDown('approvalGroup', args);
+            //     };
+            // }
             if (e.dataField == "asmntOrder") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
@@ -489,18 +509,6 @@ class DMCategoryFormViewController extends DMCategoryController {
             }
         };
         //**End */
-
-        //Setup the data items
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
-
-            //On Editing mode, disable the filter/sort/grouping
-            $log.info('onContentReady', e);
-            let grid = getGridInstance(self.gridParameters.containerName);
-            let visibleItems = grid.getDataSource().items();
-            self.visibleItems = visibleItems;
-        };
 
         return gridConfig;
     }

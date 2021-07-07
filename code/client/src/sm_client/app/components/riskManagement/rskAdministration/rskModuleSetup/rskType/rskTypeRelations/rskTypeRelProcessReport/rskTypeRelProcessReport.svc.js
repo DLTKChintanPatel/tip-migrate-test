@@ -6,8 +6,8 @@ class RskTypeRelProcessReportService {
         this.dataService = dataService;
     }
 
-    getRskTypeProcessCdRelList(params) {
-        return this.dataService.getRskTypeProcessCdRelList(params).then(result => result.data);
+    getRskTypeRelProcessReportList (params) {
+        return this.dataService.getRskTypeRelProcessReportList (params).then(result => result.data);
     }
 
     updateSaveRskTypeProcessCdRelRecord(params) {
@@ -22,22 +22,26 @@ class RskTypeRelProcessReportService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'processCode',
-                caption: lang.PROCESS_CODE
+                dataField: 'reportSetupType',
+                caption: lang.REPORT_SETUP_TYPE
             },
             {
                 alignment: 'center',
-                dataField: 'processDesc',
-                caption: lang.DESCRIPTION,
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
                 allowEditing: false,
                 cssClass:     'readonly'
             },
             {
                 alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption: lang.DATE_REVISED,
+                dataType: 'date'
             }
         ]
         return columns;

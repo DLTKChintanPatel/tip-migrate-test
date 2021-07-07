@@ -1,4 +1,4 @@
-// LINT_TAG 9220ECFC6A053A07691D2727EE300E132536D8E3CBC4289CE3B2E8AE59D03F67
+// LINT_TAG 1460F0D02F61962D0432FFC8535885E31F6DF3F8E0B0AE0B3530B545320CA705
 /**
  * Base controller class
  */
@@ -16,6 +16,7 @@ import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
 var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
+const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 class ComponentController {
     constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
@@ -62,6 +63,7 @@ class ComponentController {
             $log.info("CAPTURED StateChange.");
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
+            self.goingToStateParams = toParams;
             self.buChanged = true;
             var api = fromState.name !== "" ? "" : "login";
             this.dataService.updateLoggedInUsers(api);
@@ -419,6 +421,11 @@ class ComponentController {
     getGoingToState() {
         return this.goingToState;
     }
+
+    getGoingToStateParams() {
+        return this.goingToStateParams;
+    }
+
     checkStates() {
         if (this.stateTransitionList.includes(this.leavingState) && this.stateToList.includes(this.goingToState)) {
             console.log("CONTAINS TRUE");
@@ -1524,6 +1531,17 @@ class ComponentController {
         });
     }
 
+    closeAuditTrail() {
+        if (this.auditTrailGridContainers) {
+            this.auditTrailGridContainers.forEach(gridContainer => {
+                let gridInstance = getGridInstance(gridContainer);
+                if (gridInstance) {
+                    gridInstance.hideColumnChooser();
+                }
+            });
+        }
+    }
+
     getAllAuditTrails(moduleName, moduleParam, businessUnit) {
         if (!businessUnit) {
             businessUnit = this.userData.businessUnit;
@@ -2353,7 +2371,9 @@ class ComponentController {
         if (accessType == "N") {
             let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": message });
+            return false;
         }
+        return true;
     }
 
     //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/
@@ -2595,8 +2615,137 @@ class ComponentController {
 
     doFocus(focusId) {
         if (focusId) {
-            $('#' + focusId).focus();
+            document.getElementById(focusId).focus();
         }
+    }
+
+    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore) {
+        if (!fieldsToIgnore) {
+            fieldsToIgnore = [];
+        }
+
+        let addon;
+        if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
+            addon = gridDataList[0].additionalFields;
+        }
+
+        if (!addon) {
+            return [];
+        }
+
+        let state = dataGrid.state();
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            gridColumns.push(column);
+        }
+
+        dataGrid.option("columns", gridColumns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            if (fieldsToIgnore.includes(addon[i].displayName)) {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        return gridColumns;
+    }
+
+    getJasperSupportedToolbarItems(toolbar) {
+        let supportedItems = [];
+        if (!this.isNullOrUndefined(toolbar)) {
+            let allItems = toolbar.items;
+            supportedItems = allItems.filter(item => this.isSupportedItem(item));
+            supportedItems = this.removeConsecutiveDuplicateItems(supportedItems);
+        }
+        return supportedItems;
+    }
+
+    isSupportedItem(item) {
+        return !NOT_SUPPORTED_FORMATS_FOR_JASPER.has(item) && item.formatName != "header";
+    }
+
+    removeConsecutiveDuplicateItems(supportedItems) {
+        return supportedItems.filter((item, index, arr) => {
+            return index === 0 || item !== arr[index - 1];
+        });
+    }
+
+    getMemoText( mtsn, moduleName ) {
+        let deferred = this.$q.defer();
+        if (mtsn && moduleName) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "moduleType":   moduleName,
+                "rStatus":      'A',
+                "mtsn":         mtsn
+            };
+            this.dataService.getMemoText( params ).then( data => {
+                if ( data.data ) {
+                    deferred.resolve(data.data);
+                } else {
+                    deferred.resolve({});
+                }
+            } );
+        } else {
+            deferred.resolve({});
+        }
+        return deferred.promise;
+    }
+
+    copyAttachmentFromSourceModuleToDestModule(srcModule, srcBusinessUnit, srcAttachmentGroup, destModule, destBusinessUnit) {
+        let deferred = this.$q.defer();
+        if ( srcModule && destModule && srcAttachmentGroup && srcBusinessUnit && destBusinessUnit ) {
+            var copyAttachmentsDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = srcModule;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = srcBusinessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = srcAttachmentGroup;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = destModule;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = destBusinessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+
+            this.dataService.copyAttachments( copyAttachmentsDTO )
+                .then( result => {
+                    deferred.resolve(result.data);
+                } );
+        } else {
+            return deferred.resolve(0);
+        }
+        return deferred.promise;
     }
 }
 

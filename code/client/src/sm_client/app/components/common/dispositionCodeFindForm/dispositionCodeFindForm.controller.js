@@ -1,4 +1,4 @@
-// LINT_TAG C07C49D94B24F07528DBD711E986190BC1085E727DD5612D4F3E52C4AF417DBD
+// LINT_TAG 9AFA78A99D66526E3C6E6A57C27EBBADA7AEFECDEA48B77CF3601F701F1B57F6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -238,6 +238,10 @@ export function openDispositionCodeFindForm(pageScope, selectionModeMultiple) {
     } else {
         multiSelect = false;
     }
+}
+
+export function showModalOfDispositionCodeFindForm() {
+    angular.element('#dispositionCodeQuery').modal('show');
 }
 
 export default DispositionCodeFindFormController;

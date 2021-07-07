@@ -1,7 +1,8 @@
-// LINT_TAG 74A39C7C87A62AC1C8F18450AC193D1882FEC4377175357477662DA33EFDAE1
+// LINT_TAG CB2A7D093BA9CEC9485C6042CDC5FC5F8A9AA2A333F82A7E7530F79A074C9047
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class AmTypeCommentsController extends AmTypeController {
     constructor(dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
@@ -13,6 +14,8 @@ class AmTypeCommentsController extends AmTypeController {
         this.domain = amTypeDomain;
         this.parentScope = $scope.$parent.$parent;
         this.amTypeService = amTypeService;
+        this.suppressSave = false;
+        this.hasSavedAttachmentBars = false;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeComments tip:logout" );
@@ -54,6 +57,7 @@ class AmTypeCommentsController extends AmTypeController {
         };
 
         this.setupAttachBars( this.commentsAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.commentsAttachSettings ];
     }
 
     /**
@@ -71,8 +75,10 @@ class AmTypeCommentsController extends AmTypeController {
 
     commentAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
-        this.domain.memoTextEdited = true;
-        this.dataChanged();
+        if (!this.suppressSave) {
+            this.domain.memoTextEdited = true;
+            this.dataChanged();
+        }
     }
 
     commentChanged() {
@@ -81,6 +87,7 @@ class AmTypeCommentsController extends AmTypeController {
     }
 
     loadCommentsMemoText () {
+        this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -131,6 +138,43 @@ class AmTypeCommentsController extends AmTypeController {
             "disabled": 'vm.isScreenReadOnly'
         };
         return editorConfig;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (!this.hasSavedAttachmentBars) {
+                    event.preventDefault();
+                    this.suppressSave = true;
+                    let goingToState = super.getGoingToState();
+                    let goingToStateParams = super.getGoingToStateParams();
+                    saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        this.hasSavedAttachmentBars = true;
+                        this.$state.go(goingToState, goingToStateParams);
+                    });
+                } else {
+                    this.suppressSave = false;
+                    this.hasSavedAttachmentBars = false;
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

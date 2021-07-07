@@ -1,4 +1,4 @@
-// LINT_TAG 87E5F9CC253915B440E7080AFC63A763FAAD41B81AE2B68C10F9796557FF6682
+// LINT_TAG EDFA384A8D213EA576FC70B20597F56BD541F5841C0F7AB8CB621F89CD2FC782
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class SerialNumAssignmentsTransController extends SerialNumAssignmentsController {
     constructor(serialNumAssignmentsTransService, dataService, $state, serialnumassignmentsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('serialNumAssignmentsTrans', dataService, serialnumassignmentsdomain,serialNumAssignmentsTransService, $state, $stateParams, $q, $scope, $timeout);
+        super('serialNumAssignmentsTrans', dataService, serialnumassignmentsdomain, serialNumAssignmentsTransService, $state, $stateParams, $q, $scope, $timeout);
 
         this.scope = $scope;
         this.location =  $location;
@@ -21,7 +21,7 @@ class SerialNumAssignmentsTransController extends SerialNumAssignmentsController
 
         this.serialNumAssignmentsTransGridContainer = this.enums.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER;
         this.serialNumAssignmentsTransGenericName = this.enums.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME;
-        this.serialNumAssignmentsTrans = []
+        this.serialNumAssignmentsTrans = [];
         this.gridCanEdit = false;
 
         var self = this;
@@ -49,29 +49,28 @@ class SerialNumAssignmentsTransController extends SerialNumAssignmentsController
             } );
         }
 
-        $scope.$on('RECORD_CHANGED', function(event,arg){
+        $scope.$on('RECORD_CHANGED', function(event, arg) {
             self.loadListData();
-         });
+        });
 
-        this.loadListData()
+        this.loadListData();
     }
 
-    loadListData(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.serialnum && this.domain.selectedListRow.partNumber){
-            let params ={
-                serialNumber: this.domain.selectedListRow.serialnum,
-                businessUnit: this.domain.selectedListRow.businessUnit,
-                partNumber: this.domain.selectedListRow.partNumber
-            }
+    loadListData() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.serialnum && this.domain.selectedListRow.partNumber) {
+            let params = {
+                "serialNumber": this.domain.selectedListRow.serialnum,
+                "businessUnit": this.domain.selectedListRow.businessUnit,
+                "partNumber":   this.domain.selectedListRow.partNumber
+            };
             this.serialNumAssignmentsTransService.getSnTransactionsList(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#serialNumAssignmentsTransWarningModal").modal("show");
-                }
-                else{
+                } else {
                     this.serialNumAssignmentsTrans = data.snTransHistList || [];
                 }
-            })
+            });
         }
     }
 
@@ -80,7 +79,7 @@ class SerialNumAssignmentsTransController extends SerialNumAssignmentsController
         gridConfig.columns = this.serialNumAssignmentsTransService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'single' };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.export = {
             "enabled": true
         };
@@ -101,18 +100,14 @@ class SerialNumAssignmentsTransController extends SerialNumAssignmentsController
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.serialNumAssignmentsTransGridContainer, self.serialNumAssignmentsTransGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.serialNumAssignmentsTransGridContainer, self.serialNumAssignmentsTransGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.serialNumAssignmentsTrans );
         };
         return gridConfig;
     }
-
-  
 }
 
 export default SerialNumAssignmentsTransController;

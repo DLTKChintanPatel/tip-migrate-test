@@ -1,4 +1,4 @@
-// LINT_TAG FA64F47F1C6BE8F367582F9964BC1CD8999570BBEF8BC722B3BA74635CE1D5F3
+// LINT_TAG 8FCC55527901917AE1F3ACDAF1DD58DE08A9489D350BF512E2210694F0415F99
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,24 @@ class PartGroupDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = null;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

@@ -126,7 +126,7 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].SR_CATEGORY}}">
                             <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].SR_CATEGORY}}</label>
-                            <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.domain.isSrSetupReadOnly" ng-disabled="!vm.domain.isCategoryCreating" ng-model="vm.srCategory" ng-change="vm.updateField()" name="generalSrCategory" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SR_CATEGORY, 'SR_Category', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:1')">
+                            <input type="text"  id="generalSrCategory" class="form-control" capitalize="true" ng-readonly="vm.domain.isSrSetupReadOnly" ng-disabled="!vm.domain.isCategoryCreating" ng-model="vm.srCategory" ng-change="vm.updateField()" ng-blur="vm.domain.isCategoryCreating && vm.checkSupplierCategoryName()" ng-keyup="$event.keyCode == 13 && vm.domain.isCategoryCreating && vm.element.ngEnterEvent()" name="generalSrCategory" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SR_CATEGORY, 'SR_Category', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:1')">
                         </div>
                         <div class="row ">
                         <div class="col-xs-12">

@@ -1,4 +1,4 @@
-// LINT_TAG D09DD4C3FB58993FDA9DD36FD7FD05B9F53E60199D641DE2AB1D8F9A32E32CA4
+// LINT_TAG CDA3BA86FD4861B18CE44237F0CCA815958938E6FFD4C90BC41272575B4FF4C8
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -7,6 +7,8 @@ import ComponentController from '../components.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridDoubleClick, initGridStateStoring } from '../grid/grid.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService) {
@@ -36,6 +38,7 @@ class CorrectiveActionController extends ComponentController {
         this.caSubscriptionModifiedRow = null;
         this.caSubscriptionSavedRow = null;
         this.caTypeListGridData = [];
+        this.allAttachmentBarSettings = [];
         this.okAction = () => {
             angular.element('#warningMessCa').modal('hide');
         };
@@ -54,6 +57,7 @@ class CorrectiveActionController extends ComponentController {
         this.domain.pwadminLoaded = this.getPwadmin();
         this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);
         this.setReassignButton();
+        this.setCaTypeAllowEdit(this);
 
         super.activate();
 
@@ -128,6 +132,15 @@ class CorrectiveActionController extends ComponentController {
                 });
             }
         }
+    }
+
+    setCaTypeAllowEdit(thisScope) {
+        this.domain.relatedCaTypeAllowsEdit = this.getCaTypeAllowEdit(thisScope);
+    }
+
+    getCaTypeAllowEdit(thisScope) {
+        return (!thisScope.domain.getCaRecord() || !thisScope.domain.getCaRecord().caType
+                    || thisScope.userData.allowDenyMap.CATypesEdit.includes(thisScope.domain.getCaRecord().caType));
     }
 
     /**Save screen to custom elements relation in database */
@@ -211,7 +224,8 @@ class CorrectiveActionController extends ComponentController {
             !this.domain.lockedByOther &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T'
             && ((this.domain.getCaType() && this.domain.getCaType().limitReassignToAuthor == "T")
-                ? this.userData.loginId == this.domain.getCaRecord().caInspector : true));
+                ? this.userData.loginId == this.domain.getCaRecord().caInspector : true)
+            && this.domain.relatedCaTypeAllowsEdit);
     }
 
     canReassign() {
@@ -224,7 +238,8 @@ class CorrectiveActionController extends ComponentController {
         !this.domain.lockedByOther &&
         this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T' &&
         ((this.domain.getCaType() && this.domain.getCaType().limitReassignToAuthor == "T")
-            ? this.userData.loginId == this.domain.getCaRecord().caInspector : true);
+            ? this.userData.loginId == this.domain.getCaRecord().caInspector : true)
+        && this.domain.relatedCaTypeAllowsEdit;
     }
 
     getPwadmin () {
@@ -614,6 +629,7 @@ class CorrectiveActionController extends ComponentController {
                     this.updateDomainData( data, scope );
                     this.domain.clearPreviousStateData();
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
+                    this.setCaTypeAllowEdit(this);
                 }
             } );
     }
@@ -826,7 +842,7 @@ class CorrectiveActionController extends ComponentController {
     saveOrCancelData () {
         let canSave = false;
         // users can save without being able to create a document
-        if ( this.domain.getCaRecord() && this.domain.userHasEditAccess && this.isEditingRecord() ) {
+        if ( this.domain.getCaRecord() && this.domain.userHasEditAccess && this.isEditingRecord() && this.domain.relatedCaTypeAllowsEdit ) {
             canSave = true;
         }
 
@@ -855,30 +871,36 @@ class CorrectiveActionController extends ComponentController {
     }
 
     cancelChanges () {
-        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
-            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
-                this.unlockCa(this.domain.getCaRecord().casn);
-            }
-            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-        } else {
-            this.domain.clear();
-            // this.domain.setCAList( {} );
-            this.domain.setCaData( {} );
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
+                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                    this.unlockCa(this.domain.getCaRecord().casn);
+                }
+                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
+            } else {
+                this.domain.clear();
+                // this.domain.setCAList( {} );
+                this.domain.setCaData( {} );
+                this.domain.setIsCaCreating( false );
+                this.domain.setIsCaUpdating( false );
 
-            this.$state.go( 'app.correctiveaction.calist' );
-        }
+                this.$state.go( 'app.correctiveaction.calist' );
+            }
+        });
     }
 
     saveChanges () {
-        this.scope.$broadcast( 'CA_RECORD_SAVE' );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( 'CA_RECORD_SAVE' );
+        });
     }
 
     process () {
-        this.scope.$broadcast( 'CA_RECORD_PROCESS' );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( 'CA_RECORD_PROCESS' );
+        });
     }
 
     createCorrectiveAction () {
@@ -1026,11 +1048,8 @@ class CorrectiveActionController extends ComponentController {
 
     downloadReport () {
         if ( this.validateRequestData() ) {
-            let form = this.constructDownloadForm();
-            form.submit();
-            document.body.removeChild( form );
+            downloadFileFromServer('POST', 'ca/getReport', this.prepParamsForReport());
         }
-        return;
     }
 
     emailReport() {
@@ -1126,35 +1145,35 @@ class CorrectiveActionController extends ComponentController {
         this.setHeaderInfo( caRecord, this.Scope);
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/getReport';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
+    // constructDownloadForm () {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + 'ca/getReport';
+    //     var form = document.createElement( "form" );
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+    //     this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild( form );
-        //this.processReport.reportOption = "selectedCurCa";
-        return form;
-    }
+    //     document.body.appendChild( form );
+    //     //this.processReport.reportOption = "selectedCurCa";
+    //     return form;
+    // }
 
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
+    // addFieldsToDownloadForm ( form ) {
+    //     let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+    //     Object.keys( params ).forEach( function ( key ) {
+    //         var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+    //         var hiddenField = document.createElement( "input" );
+    //         hiddenField.setAttribute( "type", "hidden" );
+    //         hiddenField.setAttribute( "name", key );
+    //         hiddenField.setAttribute( "value", value );
 
-            form.appendChild( hiddenField );
-        } );
-    }
+    //         form.appendChild( hiddenField );
+    //     } );
+    // }
 
     prepParamsForReport () {
         let params = {};
@@ -1450,12 +1469,15 @@ class CorrectiveActionController extends ComponentController {
     }
 
     caSubscriptionClickOk () {
-        this.caSubscriptionSaveSuccessAction = () => {
-            this.timeout(() => {
-                angular.element('#caSubscriptionCloseButton').trigger('click');
-            }, 0);
-        };
-        this.saveCaSubscription();
+        if (this.canSaveCaSubscription()) {
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.caSubscriptionSaveSuccessAction = () => {
+                this.timeout(() => {
+                    angular.element('#caSubscriptionCloseButton').trigger('click');
+                }, 0);
+            };
+        }
     }
 
     caSubscriptionClickCancel () {
@@ -2157,8 +2179,8 @@ class CorrectiveActionController extends ComponentController {
                                     } else {
                                         if (isfromOtherModule) {
                                             this.getMemoTextByMtsnFromOtheModule( dataFromDb[i].textMtsn, moduleName).then( data => {
-                                                customElementData[ dataFromDb[i].elementId ] = data.text;
                                                 this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[ dataFromDb[i].elementId ]);
+                                                customElementData[ dataFromDb[i].elementId ] = data.text;
                                             });
                                         } else {
                                             this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
@@ -2172,7 +2194,14 @@ class CorrectiveActionController extends ComponentController {
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     if ( !validationOnly ) {
-                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        if (isfromOtherModule) {
+                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                "CA", this.userData.businessUnit).then(data => {
+                                                this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                            });
+                                        } else {
+                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        }
                                     }
                                 }
                                 break;
@@ -2622,6 +2651,7 @@ class CorrectiveActionController extends ComponentController {
                     }
                     this.domain.caProcessTypeList = tempCaProcessTypeList;
                     if (this.domain.caTypeToCaProcessReportList == null || this.domain.caTypeToCaProcessReportList.length < 1) {
+                        params.type = this.domain.caData.caTypes.type;
                         this.dataService.getCaTypeReportTypeRelList(params).then(data => {
                             console.log(data);
                             if (data.data.message) {

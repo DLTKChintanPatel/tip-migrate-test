@@ -1,4 +1,4 @@
-// LINT_TAG 82929717662CC71CE4AF47EF4A0DDBE33860E2F47E20918F5E8BCAB855E57512
+// LINT_TAG 52BC4DB74D85130867A24E9E0A6C0E73896050A3C4B9BCFEF19A4C6122CC74B
 'use strict';
 import $log from 'hlog';
 import SupplierStatusController from '../supplierStatus.controller';
@@ -49,8 +49,9 @@ class SupplierStatusQueryController extends SupplierStatusController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.supplierStatusCodes;
-                    this.domain.currentRecordIndex = null;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
                     this.navToListTab();
                 }
             } );

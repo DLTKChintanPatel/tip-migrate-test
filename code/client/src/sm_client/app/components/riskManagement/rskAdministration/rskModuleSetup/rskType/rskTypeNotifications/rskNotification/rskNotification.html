@@ -6,10 +6,9 @@
                     <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.rskTypeExt.notiTempltReassigned"
-                        ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltReassigned')"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '361e6d76da9775ac1b0eb131f173fa41497b9d128d97f76de73ba25a57c6bd45:0')" />
-                    <span ng-click="vm.openNotificationTemplateFindForm('notiTempltReassigned')"
+                    <input id="notifiTempltReassigned" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.notifiTempltReassigned"
+                        ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.domain.validateNotificationTemplate('notifiTempltReassigned')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
+                    <span ng-click="vm.openNotificationTemplateFindForm()"
                         ng-hide="vm.domain.isScreenReadOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -17,11 +16,8 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_RSK_REASSIGNMENTS}}">
-                        <input type="checkbox"  ng-model="vm.domain.currentSelectedRecord.rskTypeExt.useEmailForRsk"
-                        ng-true-value="'T'" ng-false-value="'F'"
-                        ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAILS_WITH_RSK_REASSIGNMENTS, 'Send_Email_with_RSK_reassignments', '361e6d76da9775ac1b0eb131f173fa41497b9d128d97f76de73ba25a57c6bd45:1')"/>
+                    <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.useEmailForRsk" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />
+                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
                         {{vm.vari[0].SEND_EMAILS_WITH_RSK_REASSIGNMENTS}}
                     </label>
                 </div>
@@ -29,4 +25,5 @@
         </div>
     </div>
 </div>
+
 <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>

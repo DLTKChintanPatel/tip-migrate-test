@@ -1,7 +1,8 @@
-// LINT_TAG 9EB90E2231C6EA94AFFB48D7B6C272EDA116F1ABEF7FC49AA04DB08719E8E7B3
+// LINT_TAG F805C9AE6A2D6A776B918E3959C10F41582CCA744C297EF6CFC6FA2D17CAF006
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class MDTaskCodeController extends CodeMaintenanceController {
     constructor(name, dataService, mdTaskCodeDomain, mdTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -15,6 +16,7 @@ class MDTaskCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.mdTaskCodeService = mdTaskCodeService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -187,8 +189,10 @@ class MDTaskCodeController extends CodeMaintenanceController {
     }
 
     cancelChanges() {
-        this.clearFlags();
-        this.Scope.$broadcast('RECORD_CHANGED');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.clearFlags();
+            this.Scope.$broadcast('RECORD_CHANGED');
+        });
     }
 
     clearFlags() {
@@ -197,7 +201,9 @@ class MDTaskCodeController extends CodeMaintenanceController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_CHANGES');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.Scope.$broadcast('SAVE_CHANGES');
+        });
     }
 
     dataModified() {

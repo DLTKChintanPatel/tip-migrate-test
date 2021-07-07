@@ -1,9 +1,10 @@
-// LINT_TAG B9C9476757C9D4F6487046D619EABCC927B79560F8E3EEA57E6512985F9197EC
+// LINT_TAG 893CE315FA67A713B12408D890A7052ABF116272E07AEEC1A7C689ABC74BC35F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
 import GridController from './../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ExportLicenseController extends ComponentController {
     constructor(name, dataService, exportlicensedomain, exportlicenseservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -19,6 +20,7 @@ class ExportLicenseController extends ComponentController {
         this.exportLicenseService = exportlicenseservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.allAttachmentBarSettings = [];
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -86,64 +88,66 @@ class ExportLicenseController extends ComponentController {
     }
 
     saveData() {
-        this.scope.$broadcast('UPDATE_DATE_FIELDS_IN_REQUEST');
-        if (this.validateCreatingData()) {
-            let params = {
-                "exportLicenseRecord":    this.domain.currentSelectedRecord,
-                "exportLicenseRelations": this.domain.exportLicenseRelations,
-                "loginId":                this.userData.loginId,
-                "isNew":                  this.domain.currentSelectedRecord.acExportLicensePk == 0 ? true : false,
-                "isDeleting":             this.isDeleting,
-                "isReactivate":           this.domain.reactivationInProgress,
-                "isCommentUpdating":      this.domain.currentSelectedRecord.isCommentUpdating,
-                "commentText":            this.domain.currentSelectedRecord.memoText
-            };
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast('UPDATE_DATE_FIELDS_IN_REQUEST');
+            if (this.validateCreatingData()) {
+                let params = {
+                    "exportLicenseRecord":    this.domain.currentSelectedRecord,
+                    "exportLicenseRelations": this.domain.exportLicenseRelations,
+                    "loginId":                this.userData.loginId,
+                    "isNew":                  this.domain.currentSelectedRecord.acExportLicensePk == 0 ? true : false,
+                    "isDeleting":             this.isDeleting,
+                    "isReactivate":           this.domain.reactivationInProgress,
+                    "isCommentUpdating":      this.domain.currentSelectedRecord.isCommentUpdating,
+                    "commentText":            this.domain.currentSelectedRecord.memoText
+                };
 
-            this.dataService.saveUpdateExportLicenseData(params)
-                .then(data => {
-                    $log.info('saveUpdateExportLicenseData: ', data);
-                    if (data.data.message) {
-                        if (data.data.message == "RECORD_NOT_FOUND") {
-                            this.warningMessage = this.vari[0].RECORD_NOT_FOUND;
-                            angular.element('#elWarningModal').modal('show');
-                        } else if (data.data.message == "EL_LOGIN_IDS_IS_INVALID") {
-                            this.warningMessage = this.vari[0].EL_LOGIN_IDS_IS_INVALID;
-                            this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
-                            angular.element('#elWarningModal').modal('show');
-                        } else if (data.data.message == "EL_PART_NUMBERS_IS_INVALID") {
-                            this.warningMessage = this.vari[0].EL_PART_NUMBERS_IS_INVALID;
-                            this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
-                            angular.element('#elWarningModal').modal('show');
-                        } else if (data.data.message == "EL_COUNTRY_CODES_IS_INVALID") {
-                            this.warningMessage = this.vari[0].EL_COUNTRY_CODES_IS_INVALID;
-                            this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
-                            angular.element('#elWarningModal').modal('show');
-                        } else if (data.data.message == "INVALID_EXPORT_CLASSIFICATION_US") {
-                            this.warningMessage = this.vari[0].INVALID_EXPORT_CLASSIFICATION_US;
-                            this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
-                            angular.element('#elWarningModal').modal('show');
-                        } else if (data.data.message == "INVALID_EXPORT_CLASSIFICATION_UK") {
-                            this.warningMessage = this.vari[0].INVALID_EXPORT_CLASSIFICATION_UK;
-                            this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
-                            angular.element('#elWarningModal').modal('show');
+                this.dataService.saveUpdateExportLicenseData(params)
+                    .then(data => {
+                        $log.info('saveUpdateExportLicenseData: ', data);
+                        if (data.data.message) {
+                            if (data.data.message == "RECORD_NOT_FOUND") {
+                                this.warningMessage = this.vari[0].RECORD_NOT_FOUND;
+                                angular.element('#elWarningModal').modal('show');
+                            } else if (data.data.message == "EL_LOGIN_IDS_IS_INVALID") {
+                                this.warningMessage = this.vari[0].EL_LOGIN_IDS_IS_INVALID;
+                                this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                                angular.element('#elWarningModal').modal('show');
+                            } else if (data.data.message == "EL_PART_NUMBERS_IS_INVALID") {
+                                this.warningMessage = this.vari[0].EL_PART_NUMBERS_IS_INVALID;
+                                this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                                angular.element('#elWarningModal').modal('show');
+                            } else if (data.data.message == "EL_COUNTRY_CODES_IS_INVALID") {
+                                this.warningMessage = this.vari[0].EL_COUNTRY_CODES_IS_INVALID;
+                                this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                                angular.element('#elWarningModal').modal('show');
+                            } else if (data.data.message == "INVALID_EXPORT_CLASSIFICATION_US") {
+                                this.warningMessage = this.vari[0].INVALID_EXPORT_CLASSIFICATION_US;
+                                this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                                angular.element('#elWarningModal').modal('show');
+                            } else if (data.data.message == "INVALID_EXPORT_CLASSIFICATION_UK") {
+                                this.warningMessage = this.vari[0].INVALID_EXPORT_CLASSIFICATION_UK;
+                                this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                                angular.element('#elWarningModal').modal('show');
+                            } else {
+                                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                                angular.element('#elWarningModal').modal('show');
+                            }
+                            this.isDeleting = false;
                         } else {
-                            this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                            angular.element('#elWarningModal').modal('show');
+                            this.domain.currentSelectedRecord = data.data.exportLicenseRecord;
+                            this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
+                            this.domain.orignialExportLicenseRelations = angular.copy(this.domain.exportLicenseRelations);
+                            this.domain.currentSelectedRecord.isCommentUpdating = false;
+                            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+                            this.updateExportLicenseGridList(params, data.data);
+                            this.resetNavFlags();
+                            this.scope.$broadcast('RELOAD_DATA');
+                            this.isDeleting = false;
                         }
-                        this.isDeleting = false;
-                    } else {
-                        this.domain.currentSelectedRecord = data.data.exportLicenseRecord;
-                        this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
-                        this.domain.orignialExportLicenseRelations = angular.copy(this.domain.exportLicenseRelations);
-                        this.domain.currentSelectedRecord.isCommentUpdating = false;
-                        this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
-                        this.updateExportLicenseGridList(params, data.data);
-                        this.resetNavFlags();
-                        this.scope.$broadcast('RELOAD_DATA');
-                        this.isDeleting = false;
-                    }
-                });
-        }
+                    });
+            }
+        });
     }
 
     validateCreatingData() {
@@ -196,12 +200,14 @@ class ExportLicenseController extends ComponentController {
     }
 
     cancelData() {
-        if (this.domain.currentSelectedRecord) {
-            this.domain.currentSelectedRecord.isCommentUpdating = false;
-        }
-        this.domain.recordEdited = false;
-        this.resetNavFlags();
-        this.scope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.currentSelectedRecord) {
+                this.domain.currentSelectedRecord.isCommentUpdating = false;
+            }
+            this.domain.recordEdited = false;
+            this.resetNavFlags();
+            this.scope.$broadcast('CANCEL_DATA');
+        });
     }
 
     resetNavFlags() {

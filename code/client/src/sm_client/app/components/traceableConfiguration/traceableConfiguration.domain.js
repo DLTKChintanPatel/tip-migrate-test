@@ -1,4 +1,4 @@
-// LINT_TAG 9ED5C708055466A6DDEE33CA7F4B0E32C34C358CE73A471761E5A130F71492AF
+// LINT_TAG 7636A2516BC76DABFB24BACFEBDFEFDDEAAA2DDB00CDB7D907F51174967CA0DF
 'use strict';
 import $log from 'hlog';
 
@@ -24,6 +24,7 @@ class TraceableConfigurationDomain {
         this.allSelectedListRows = [];
         this.tcListLoadedFromSFE = false;
         this.listRefreshForDetail = false;
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {

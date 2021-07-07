@@ -1,4 +1,4 @@
-// LINT_TAG A01D10D537111DFD6EAF5B045BE9181D2C701134D597667AD2713281AD5971EC
+// LINT_TAG 92232F816A718FF48A8AF7C16CD952778DFD0A11597220CB15CEB3DF7FEFEDD0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -99,6 +99,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     setRecord(record) {
         this.domain.currentSelectedRI = record;
+        this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
         this.segmentScope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
     }
 
@@ -119,11 +120,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     canSave() {
-        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited && !this.domain.readOnlyRiRecord;
     }
 
     canCancel() {
-        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited && !this.domain.readOnlyRiRecord;
     }
 
     canDownload() {
@@ -145,7 +146,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     saveChanges() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        let promise = this.$q.resolve([]);
+        if (!this.$state.current.name.includes('receivinginspectioncriteria')) {
+            promise = saveAttachmentBars(this.domain.allAttachmentBarSettings);
+        }
+        promise.then(() => {
             let Promises = [];
             let preventCancelChanges = false;
             if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
@@ -1477,7 +1482,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // Reverse Function
 
     canReverse() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.getInspStatus() != 'W';
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI
+                    && this.domain.currentSelectedRI.risn && this.getInspStatus() != 'W' && !this.domain.readOnlyRiRecord;
     }
 
     clickReverseButton() {

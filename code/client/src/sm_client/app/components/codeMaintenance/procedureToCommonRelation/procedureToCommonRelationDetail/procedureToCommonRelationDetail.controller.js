@@ -1,4 +1,4 @@
-// LINT_TAG 66A143DB1D3B8F53FBA3C366391A0391BFB8A20AC27FA89DFB00D152613D68E0
+// LINT_TAG 356960A80E0A76B7DD097A92AF6F0393B04E303EC78063D46FDD7AAA7D4E07AC
 'use strict';
 import $log from 'hlog';
 import ProcedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -941,8 +941,6 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
         gridConfig.stateStoring = initGridStateStoring( self, self.procedureToCommonRelationListGridContainer, self.procedureToCommonRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.procedureToCommonRelationListGridContainer, self.procedureToCommonRelationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
     }

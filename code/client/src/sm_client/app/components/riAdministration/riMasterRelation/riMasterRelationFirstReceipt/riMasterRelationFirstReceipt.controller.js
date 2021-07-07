@@ -1,4 +1,4 @@
-// LINT_TAG F40FFD7B2EFFCA6B1D120354EF949EB2B367C212927DBC848C8CF89D60EE43DC
+// LINT_TAG 436EE2E360A9A7EA50B44C1FF7B127AF9039D38B3F2F94D14EC704DE456B7B09
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -11,7 +11,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class RiMasterRelationFirstReceiptController extends RiMasterRelationController {
     constructor(riMasterRelationFirstReceiptService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riMasterRelationFirstReceipt', dataService, rimasterrelationdomain,riMasterRelationFirstReceiptService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('riMasterRelationFirstReceipt', dataService, rimasterrelationdomain, riMasterRelationFirstReceiptService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -61,37 +61,34 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
         }
     }
 
-    loadData(){
-        if(this.domain.selectedListRow){
+    loadData() {
+        if (this.domain.selectedListRow) {
             this.domain.selectedListRow.firstDate = this.frmtDateToDate(this.domain.selectedListRow.firstDate);
             this.frstRcptDateMod = this.dateToFrmtDateDetailed(this.domain.selectedListRow.frstRcptDateMod);
         }
-        
     }
 
-    getFirstReceiptAuditList(){
-        let params ={
-            partNumber: this.domain.selectedListRow.partNumber,
-            partRevision: this.domain.selectedListRow.partRevision,
-            supplier: this.domain.selectedListRow.supplier,
-            siteCode: this.domain.selectedListRow.siteCode,
-            manufacturer: this.domain.selectedListRow.manufacturer,
-            businessUnit: this.domain.selectedListRow.businessUnit
-        }
+    getFirstReceiptAuditList() {
+        let params = {
+            "partNumber":   this.domain.selectedListRow.partNumber,
+            "partRevision": this.domain.selectedListRow.partRevision,
+            "supplier":     this.domain.selectedListRow.supplier,
+            "siteCode":     this.domain.selectedListRow.siteCode,
+            "manufacturer": this.domain.selectedListRow.manufacturer,
+            "businessUnit": this.domain.selectedListRow.businessUnit
+        };
         this.riMasterRelationFirstReceiptService.getRiFirstReceiptHistoryList(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("riMasterRelationFirstReceiptWarningModal").modal("show");
-            }
-            else{
+            } else {
                 this.firstReceiptHistoryListGridConfig = this.firstReceiptHistoryListGetGridConfig(this);
                 this.firstReceiptHistoryList = data.riFirstRcptHistList ? data.riFirstRcptHistList : [];
                 angular.element("#firstReceiptAuditModal").modal("show");
             }
-        })
+        });
     }
 
-    
     firstReceiptHistoryListGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.riMasterRelationFirstReceiptService.getFirstReceiptHistoryColumnsList( this.vari[0] );
@@ -117,7 +114,7 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -128,8 +125,6 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
         gridConfig.stateStoring = initGridStateStoring( self, self.firstReceiptHistoryListGridContainer, self.firstReceiptHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.firstReceiptHistoryListGridContainer, self.firstReceiptHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.firstReceiptHistoryList );
         };
         return gridConfig;
     }
@@ -137,8 +132,6 @@ class RiMasterRelationFirstReceiptController extends RiMasterRelationController 
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
     }
-
-    
 }
 
 export default RiMasterRelationFirstReceiptController;

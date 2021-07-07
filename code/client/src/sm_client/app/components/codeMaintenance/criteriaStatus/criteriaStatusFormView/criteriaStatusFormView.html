@@ -150,7 +150,7 @@
                         <input type="text" class="form-control" ng-model="vm.record.revision" ng-change="vm.dataModified()" readonly name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:19')" />
                     </div>
-                    <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail()">{{ vm.vari[0].AUDIT_TRAIL}}</i></button>
+                    <button class="btn btn-primary" ng-disabled = "!vm.domain.originalGridData.length || !vm.domain.currentSelectedRecord" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail()">{{ vm.vari[0].AUDIT_TRAIL}}</i></button>
                 </div>
             </fieldset>
         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 5BD6BA2A8518D32726B1262293B01FF320D29DBD7C005BE944A4B4381222A2FA
+// LINT_TAG 493C90FF93F1D81E90EB18A10AB46A3289D717059CBC4E1F0F4503503173E4FC
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -14,7 +14,7 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
         this.ipGlobalParamsCommentsService = ipGlobalParamsCommentsService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
         this.parentScope = $scope.$parent.$parent.vm;
 
         var self = this;
@@ -62,17 +62,18 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
         };
 
         this.setupAttachBars( this.ipSetupAttachmentSettings );
+        this.domain.allAttachmentBarSettings = [ this.ipSetupAttachmentSettings ];
     }
 
-    loadIpSetupCommentsData(){
-        if(this.domain.selectedListRow){
-            $('#ipSetupComments').attr('contenteditable',this.domain.setScreenAccess());
-            this.ipSetupAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp
+    loadIpSetupCommentsData() {
+        if (this.domain.selectedListRow) {
+            $('#ipSetupComments').attr('contenteditable', this.domain.setScreenAccess());
+            this.ipSetupAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.ipSetupAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto = {
-                "moduleType": "IP",
-                "rStatus": "A",
-                "mtsn": this.domain.selectedListRow.commentsMtsn,
+                "moduleType":   "IP",
+                "rStatus":      "A",
+                "mtsn":         this.domain.selectedListRow.commentsMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -82,38 +83,35 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.ipSetupComments = data.memoHtml;
                             $("#ipSetupComments").html(this.ipSetupComments);
-                            this.domain.selectedListRow.commentsText = this.ipSetupComments
-                        }
-                        else{
+                            this.domain.selectedListRow.commentsText = this.ipSetupComments;
+                        } else {
                             this.ipSetupComments = "";
                         }
                     });
-            }
-            else{
+            } else {
                 this.ipSetupComments = "";
             }
-        }
-        else{
-            $('#ipSetupComments').attr('contenteditable',false);
+        } else {
+            $('#ipSetupComments').attr('contenteditable', false);
         }
     }
 
-    ipSetupAttachmentSaveEvent(attachmentGrp){
+    ipSetupAttachmentSaveEvent(attachmentGrp) {
         this.domain.selectedListRow.attachmentGrp = attachmentGrp;
-        this.dataChanged()
+        this.dataChanged();
     }
 
-    commentChanged(){
+    commentChanged() {
         this.domain.selectedListRow.commentText = this.ipSetupComments;
         this.domain.selectedListRow.isCommentRevised = "T";
-        this.dataChanged()
+        this.dataChanged();
     }
 
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
-     }
+    }
 
-     getEditorConfig() {
+    getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
@@ -135,7 +133,6 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
         };
         return editorConfig;
     }
-  
 }
 
 export default IpGlobalParamsCommentsController;
