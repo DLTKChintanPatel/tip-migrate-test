@@ -1,4 +1,4 @@
-// LINT_TAG 32DF6B87393EC7C558884571441BB94D99CA4FDAF10AAF95C5A74D0C439DA259
+// LINT_TAG E43A0E72FC51697B286446FCD7D21178A47282D6A8E9F15D42374DDAAE1D6749
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -56,6 +56,7 @@ public class GCharManagement  extends DomainBase {
     private String rStatus;
     private long revision;
     private String fileName;
+    private String isComplete;
 
     public long getgCharManagementPk() {
         return gCharManagementPk;
@@ -383,6 +384,14 @@ public class GCharManagement  extends DomainBase {
 
     public void setFileName(String fileName) {
         this.fileName = fileName;
+    }
+
+    public String getIsComplete() {
+        return isComplete;
+    }
+
+    public void setIsComplete(String isComplete) {
+        this.isComplete = isComplete;
     }
 }
 

@@ -99,34 +99,34 @@
       </column>
     </property>
     <property name="firstarticle" type="string">
-      <column length="1" name="FIRSTARTICLE" not-null="true">
+      <column length="1" name="FIRSTARTICLE" not-null="true" default="'F'">
         <comment>First Article: The first time material with a unique part number/supplier combination is received.</comment>
       </column>
     </property>
     <property name="engineering" type="string">
-      <column length="1" name="ENGINEERING" not-null="true">
+      <column length="1" name="ENGINEERING" not-null="true" default="'F'">
         <comment>Engineering: A selection option to denote a type of inspection desired by the user that is different than First Article, Lot by Lot, Periodic or Rework
                 inspections.</comment>
       </column>
     </property>
     <property name="lotByLot" type="string">
-      <column length="1" name="LOT_BY_LOT" not-null="true">
+      <column length="1" name="LOT_BY_LOT" not-null="true" default="'F'">
         <comment>Standard Lot: Standard Lot inspections type.</comment>
       </column>
     </property>
     <property name="periodicInsp" type="string">
-      <column length="1" name="PERIODIC_INSP" not-null="true">
+      <column length="1" name="PERIODIC_INSP" not-null="true" default="'F'">
         <comment>Flag (True/False) to denote where the criteria applies to Periodic Inspections</comment>
       </column>
     </property>
     <property name="appliesToCertify" type="string">
-      <column length="1" name="APPLIES_TO_CERTIFY" not-null="true">
+      <column length="1" name="APPLIES_TO_CERTIFY" not-null="true" default="'F'">
           <comment>Applies to Certified: When true, this parameter indicates the criteria being developed or maintained applies to certified suppliers as well as any
               other</comment>
       </column>
     </property>
     <property name="sourceInsp" type="string">
-      <column length="1" name="SOURCE_INSP" not-null="true">
+      <column length="1" name="SOURCE_INSP" not-null="true" default="'F'">
           <comment>Flag (True/False) to denote where the criteria applies to Source Inspections</comment>
       </column>
     </property>
@@ -138,7 +138,7 @@
       </column>
     </property>
     <property name="percentQty" type="java.lang.Long">
-      <column name="PERCENT_QTY" precision="10" scale="0">
+      <column name="PERCENT_QTY" precision="10" scale="0" default="100">
         <comment>Quantity / Percent: Displays fixed or percent quantity for sample method</comment>
       </column>
     </property>
@@ -219,11 +219,16 @@
           <comment>Revision: Numerical revision of the document.</comment>
       </column>
     </property>
-      <property name="fileName" type="string">
-          <column length="255" name="FILE_NAME" not-null="true">
-              <comment>File Name: Name of the file of the drawing.</comment>
-          </column>
-      </property>
+    <property name="fileName" type="string">
+      <column length="255" name="FILE_NAME" not-null="true">
+          <comment>File Name: Name of the file of the drawing.</comment>
+      </column>
+    </property>
+    <property name="isComplete" type="string">
+      <column length="1" name="IS_COMPLETE" not-null="true" default="'F'">
+          <comment>Is Complete: A flag that denotes if the record is completed or not.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

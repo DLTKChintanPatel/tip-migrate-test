@@ -10744,3 +10744,4 @@ STOP_MANUAL=Stop Manual
 STOP_SCAN=Stop Scan
 UOM_TYPE=UoM Type
 DRAWING_REV=Drawing Rev
+DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS = A Duplicate Charecteristics Management Record already exists in the database. Please re-enter.

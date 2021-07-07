@@ -1,4 +1,4 @@
-// LINT_TAG C899662710B304190021500AE712D5958C496A05683043FAC3F88B0F5AE8B7D6
+// LINT_TAG 77A7A1DA500AE5EE24B9FDB7F68ADAB2E9B0AAA9F0D17F67FA6679972544B867
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
@@ -62,8 +62,8 @@ public class CharManagementService {
             request.setCharManagement(charManagementDAO.getCharManagementRecord(newRecord.getDrawingNo(),
                     newRecord.getDrawingRev(), newRecord.getPartNumber(), newRecord.getPartRevision(), newRecord.getBusinessUnit()));
         } else {
-            if (isNull(existingRecord)) {
-                request.setMessage("CHAR_MANAGEMENT_RECORD_NOT_FOUND");
+            if (!isNull(existingRecord) && existingRecord.getgCharManagementPk() != recordFromRequest.getgCharManagementPk()) {
+                request.setMessage("DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS");
                 return request;
             }
             BeanUtils.copyProperties(recordFromRequest, existingRecord);
