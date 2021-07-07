@@ -1,4 +1,4 @@
-// LINT_TAG 7BA82394DD482D79FC02C3DCA3FE1502E166EA11F679AF80684D7532788ECA4E
+// LINT_TAG 1ADD9720B18E60E58B6FE6579ED8CE3AB4C7DBC6E17357C0AA0DD3DD5C79C7D2
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -390,6 +390,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
         this.domain.headerData = {};
+        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
         cancelAttachmentBars(this.attachmentBarsToSave);
         this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
@@ -477,7 +478,7 @@ class RiSpecificCriteriaController extends ComponentController {
                     self.domain.selectedListRow = null;
                     self.domain.modifiedCritRecord = null;
                     self.updateHeaderInfo();
-                    self.$state.go("app.rispecificcriteria.rispecificcriterialist");
+                    self.$state.go("app.rispecificcriteria.rispecificcriterialist", {}, { "reload": 'app.rispecificcriteria.rispecificcriterialist' });
                 }
             });
         }
@@ -510,7 +511,7 @@ class RiSpecificCriteriaController extends ComponentController {
                     this.domain.selectedListRow = null;
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
-                    this.$state.go("app.rispecificcriteria.rispecificcriterialist");
+                    this.$state.go("app.rispecificcriteria.rispecificcriterialist", {}, { "reload": 'app.rispecificcriteria.rispecificcriterialist' });
                 }
             });
         }
@@ -545,10 +546,15 @@ class RiSpecificCriteriaController extends ComponentController {
                     }
                 } else {
                     isSuccess = true;
+                    let modifiedRowIndex = this.domain.criteriaGridData.findIndex(row => row.riCriteriaPk == this.domain.modifiedCritRecord.riCriteriaPk);
                     // this.domain.modifiedCritRecord = null;
                     if (params.isUpdating) {
+                        if (modifiedRowIndex > -1) {
+                            this.domain.criteriaGridData[modifiedRowIndex] = data.data.critRecord;
+                        }
                         this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                     } else {
+                        this.domain.criteriaGridData.push(data.data.critRecord);
                         this.domain.currentGridResults.push(data.data.critRecord);
                         this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                         // this.domain.criteriaGridData.push( data.data.critRecord );
@@ -1517,6 +1523,14 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
         this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
         this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
+    }
+
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 }
 
