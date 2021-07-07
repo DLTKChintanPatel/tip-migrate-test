@@ -405,7 +405,7 @@
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                         <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].OVERRIDE_COMMENTS}}">{{vm.vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
                         <textarea  class="form-control" rows="6" ng-model="vm.overrideComments" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-change="vm.updateResultText()" ng-class="{'required-field': vm.drawRedBorder}"></textarea>
-                        <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
+                        <attachmentbar class="dropdown" settings="vm.skillLevelResultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
             </div>
@@ -453,7 +453,7 @@
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                         <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].OVERRIDE_COMMENTS}}">{{vm.vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
                         <textarea  class="form-control" rows="6" ng-model="vm.overrideComments" ng-disabled="!vm.supervisorAuthenticateSuccess"  ng-class="{'required-field': vm.drawRedBorder}"></textarea>
-                        <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
+                        <attachmentbar class="dropdown" settings="vm.dataSegmentResultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
             </div>
@@ -628,12 +628,12 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <!-- <li id="customElementsTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType != 'S' && vm.enableCustomDataCapture"  role="presentation" class="tablinks" onclick="openTab(event, 'customElements')"> -->
-                    <li id="customElementsTab" ng-if="vm.enableCustomDataCapture"  role="presentation" class="tablinks" ng-click="vm.dataCollectionClicked()" onclick="openTab(event, 'customElements')">
+                    <li id="customElementsTab" ng-if="vm.enableCustomDataCapture"  role="presentation" class="tablinks" ng-click="vm.dataCollectionClicked()" ng-class="{'disabled': vm.isOperationNotesEdited}" onclick="openTab(event, 'customElements')">
                         <a id="mtffresult" ng-attr-title="{{vm.vari[0].DATA_COLLECTION}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].DATA_COLLECTION}}
                         </a>
                     </li>
-                    <li id="operationNotesTab" role="presentation" class="tablinks active" onclick="openTab(event, 'operationNotes')">
+                    <li id="operationNotesTab" role="presentation" class="tablinks active" ng-class="{'disabled': vm.unsavedChangesInDataCollectionTab()}" onclick="openTab(event, 'operationNotes')">
                         <a id="mtffopnote" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].SFE_OPERATION_NOTES}}
                         </a>
@@ -652,7 +652,7 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.orderQty == 1 || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps"
+                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.orderQty == 1 || vm.isCustomElementEdited || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps"
                              ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
@@ -927,7 +927,7 @@
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style='display:inline-block; margin-left:10px'>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveOperationData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getOperationNotesData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelOperationData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <br/>

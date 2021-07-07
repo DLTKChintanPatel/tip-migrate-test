@@ -1,8 +1,9 @@
-// LINT_TAG D7BD9B0413BC4B2D805243011915240CB2E1D970D581C0B4A78D68719CF19688
+// LINT_TAG E3CCDEE5A94D5416B6D40113A218FCD5D0FB69D8534FD198619FD832236DFB7B
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, gridRefresh, initGridStateStoring } from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import lodash from 'lodash';
 
 class SfeInstructionsController extends ShopFloorExecutionController {
@@ -21,6 +22,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.$compile = $compile;
         this.$scope = $scope;
 
+        this.allAttachmentBarSettings = [];
         this.instructionData = null;
         this.domain.fullScreenDisable = false;
         this.instructionAttachSettings = {
@@ -264,6 +266,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     buildCustomDataElements() {
         this.setSpecificInstructions();
+        this.allAttachmentBarSettings = [];
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
             || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
         if (this.customDataCaptureInstView != null) {
@@ -325,6 +328,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings(true);
+                    this.allAttachmentBarSettings.push(element.attachmentSettings);
                     element.attachmentSaveEvent = () => {
                         this.customeElementDataInstUpdated();
                         if (!this.customElementInstData[element.id]) {
@@ -1033,9 +1037,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     saveInstCustomElementsData() {
-        let dataToSaveOperationLevel = this.createCustomElementDataDto();
-        this.customElementInstSaveData = dataToSaveOperationLevel;
-        this.validateCustomElementsInstData(dataToSaveOperationLevel);
+        saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            let dataToSaveOperationLevel = this.createCustomElementDataDto();
+            this.customElementInstSaveData = dataToSaveOperationLevel;
+            this.validateCustomElementsInstData(dataToSaveOperationLevel);
+        });
     }
 
     validateCustomElementsInstData(dataToSave) {
@@ -1105,8 +1111,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     } else {
                         //this.startOperationIfNotStarted();
                         // this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
-                        this.setSpecificInstructions();
-                        this.getSavedElementsInstData();
+                        //this.setSpecificInstructions();
+                        //this.getSavedElementsInstData();
                         this.isCustomElementEdited = false;
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
@@ -1535,20 +1541,24 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     setRecordInstDataCapture(transHistSn) {
-        let promise1 = this.loadCustomElements();
-        this.recordIsViewOnly = (transHistSn == 0) ? this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps : true;
-        this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
-        Promise.all([ promise1 ]).then(data1 => {
-            this.getSavedElementsInstData(transHistSn);
-            this.loadUILayout();
+        saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            let promise1 = this.loadCustomElements();
+            this.recordIsViewOnly = (transHistSn == 0) ? this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps : true;
+            this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
+            Promise.all([ promise1 ]).then(data1 => {
+                this.getSavedElementsInstData(transHistSn);
+                this.loadUILayout();
+            });
         });
     }
 
     cancelInstCustomElementsData() {
-        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-            this.domain.customElementsUpdated = false;
-            this.setSpecificInstructions();
-            this.getSavedElementsInstData();
+        cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                this.domain.customElementsUpdated = false;
+                this.setSpecificInstructions();
+                this.getSavedElementsInstData();
+            });
         });
     }
 
@@ -2067,9 +2077,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     cancelCustomDataChanges(customCalcElement) {
-        this.customDataCalcGridData[customCalcElement.id] = angular.copy(this.currentCustomGrid[customCalcElement.id]);
-        this.editCustomDataRow[customCalcElement.id] = false;
-        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.customDataCalcGridData[customCalcElement.id] = angular.copy(this.currentCustomGrid[customCalcElement.id]);
+            this.editCustomDataRow[customCalcElement.id] = false;
+            this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
+        });
     }
 
     saveCustomDataChanges(customCalcElement) {

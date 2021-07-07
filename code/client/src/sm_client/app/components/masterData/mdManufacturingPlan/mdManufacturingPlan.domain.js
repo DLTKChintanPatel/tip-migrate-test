@@ -1,4 +1,4 @@
-// LINT_TAG BB079CDA2134C584F6BD2E73D48A6676752BA8CAA023061D23B207482F6D2C03
+// LINT_TAG DD7D9A88E8C0564A3EB15AB4D4929A140F951E593A7BE634271252DC959D08CA
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -33,6 +33,7 @@ class MdManufacturingPlanDomain {
 
         this.summeryChanges = [];
         this.selectedRouteStepForNavigationPurpose = null;
+        this.allAttachmentBarSettings = [];
     }
 
     ifMfgPlanLatest() {
