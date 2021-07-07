@@ -1,4 +1,4 @@
-// LINT_TAG 7A12AA9F727B539AFDFE256F2A46281BC2DB1B42E2B9DC9551FD02545ABD787F
+// LINT_TAG 7391609E0476E23C3D412F297E7B0AA21F7D4D8E6DB91E520C92E8EFF5CD2089
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -270,7 +270,16 @@ class PoLineController extends PurchasingDetailController {
             $log.info('onInitNewRow', e);
             e.data.releaseNumber = this.poLineService.currentPOLine.releaseNumber;
             e.data.poLine = this.poLineService.currentPOLine.poLine;
-            e.data.shipmentNumber = (this.poLineService.currentPOLine.shipments.length > 0) ? this.poLineService.currentPOLine.shipments[0].shipmentNumber : 1;
+            e.data.shipmentNumber = (this.poLineService.currentPOLine.shipments.length > 0) ? this.poLineService.currentPOLine.shipments[0].shipmentNumber : 0;
+        };
+
+        gridConfig['onEditingStart'] = (e) => {
+            $log.info('onEditingStart', e);
+            if (e.column && e.column.dataField == 'shipmentNumber') {
+                if (this.poLineService.currentPOLine.shipments.length == 0) {
+                    e.cancel = true;
+                }
+            }
         };
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchasePOLineGenericName);
@@ -450,7 +459,7 @@ class PoLineController extends PurchasingDetailController {
         params.masterBusinessUnit = dataGrid.cellValue(0, "origBusinessUnit");
         params.shipmentNum = dataGrid.cellValue(0, "shipmentNumber");
         if (this.poLineService.currentPOLine.shipments.length > 0) {
-            const found = this.poLineService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
+            let found = this.poLineService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
             if (!found) {
                 let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER;
                 this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
