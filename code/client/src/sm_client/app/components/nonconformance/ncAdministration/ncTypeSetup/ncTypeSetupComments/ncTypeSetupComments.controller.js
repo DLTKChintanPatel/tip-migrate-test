@@ -1,4 +1,4 @@
-// LINT_TAG 35C4067DB269F766A26FBDE3128934AD794C3E92F3013550FA67FE46ABA43130
+// LINT_TAG 5C1927D7B7D3C1385AF9CAB292E486EAD30D01A3043D0107EBFE76E98A120752
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -122,9 +122,11 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
                         this.suppressSave = true;
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.$state.go(super.getGoingToState());
+                            this.$state.go(goingToState, goingToStateParams);
                         });
                     } else {
                         this.suppressSave = false;

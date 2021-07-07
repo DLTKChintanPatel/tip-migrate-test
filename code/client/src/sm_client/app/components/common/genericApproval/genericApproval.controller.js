@@ -1,10 +1,11 @@
-// LINT_TAG 83F6B6FE87957DEB3C9CD607D25413E37056CDD8BA131FB829A591439DEC1A61
+// LINT_TAG BE87FA41ED4926C398B38CD8A5ACC575E7347E9770BA05213CA267A786D2CF0E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../components/grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import ComponentController from '../../../components/components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class GaApprovalsController extends ComponentController {
     constructor(dataService, gaApprovalsService, $state, $stateParams, $q, $scope, $compile, $location, messageDialogBoxService, $timeout) {
@@ -448,8 +449,8 @@ class GaApprovalsController extends ComponentController {
                             this.nextStatus = status;
                             angular.element('#changeApprovalModel').modal('show');
                         } else {
-                            let message = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;;
-                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            let message = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
                 }
@@ -626,31 +627,35 @@ class GaApprovalsController extends ComponentController {
     }
 
     saveComments () {
-        let params = {
-            "approvalDescription": this.memoTextModal,
-            "planItem":            this.planItem,
-            "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject : null,
-            "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject : null,
-            "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject : null,
-            "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject : null,
-            "businessUnit":        this.userData.businessUnit
-        };
+        saveAttachmentBars([ this.updatecommentsAttachSettings ]).then(() => {
+            let params = {
+                "approvalDescription": this.memoTextModal,
+                "planItem":            this.planItem,
+                "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject : null,
+                "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject : null,
+                "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject : null,
+                "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject : null,
+                "businessUnit":        this.userData.businessUnit
+            };
 
-        this.gaApprovalsService.updateApprovalComment( params )
-            .then( data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    angular.element( '#approvalCommentsModel' ).modal( 'hide' );
-                    this.$timeout(() => {
-                        this.memoText = this.memoTextModal;
-                    }, 0);
-                }
-            } );
+            this.gaApprovalsService.updateApprovalComment( params )
+                .then( data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                        this.$timeout(() => {
+                            this.memoText = this.memoTextModal;
+                        }, 0);
+                    }
+                } );
+        });
     }
 
     clearComments() {
-        this.memoTextModal = this.memoText;
+        cancelAttachmentBars([ this.updatecommentsAttachSettings ]).then(() => {
+            this.memoTextModal = this.memoText;
+        });
     }
 
     saveCommentAttachments ( attachmentGrp ) {

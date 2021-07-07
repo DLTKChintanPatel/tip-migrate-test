@@ -1,4 +1,4 @@
-// LINT_TAG 7F207CDB036F6992B928775789E487D7BF70EF0F6711A0F65AFA256BE2CE3401
+// LINT_TAG 9D246DEDD84B803E4C0A447B84771EBB394F6965F7AF3873C3A846C5B334D3BC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -938,9 +938,11 @@ class LoginIdController extends ComponentController {
                 } else if (this.$state.current.name == 'app.accesscontrol.loginid.loginiddetails') {
                     if (!this.hasSavedAttachmentBars) {
                         event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
                         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.$state.go(super.getGoingToState());
+                            this.$state.go(goingToState, goingToStateParams);
                         });
                     } else {
                         // this.hasSavedAttachmentBars = false;
