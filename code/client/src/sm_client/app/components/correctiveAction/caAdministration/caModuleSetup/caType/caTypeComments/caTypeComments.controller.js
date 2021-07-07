@@ -1,4 +1,4 @@
-// LINT_TAG 84D5226A5BF9BF1DB64855793E63F6983D5E8F423D6DC390F72CF8F5AFFC1B12
+// LINT_TAG B35F8C711676A5A3FC194AD6C72BB88C995D0AE142E4909677C8E79E964B4D64
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -113,9 +113,11 @@ class CaTypeCommentsController extends CaTypeController {
                 if (!this.hasSavedAttachmentBars) {
                     event.preventDefault();
                     this.suppressSave = true;
+                    let goingToState = super.getGoingToState();
+                    let goingToStateParams = super.getGoingToStateParams();
                     saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                         this.hasSavedAttachmentBars = true;
-                        this.$state.go(super.getGoingToState());
+                        this.$state.go(goingToState, goingToStateParams);
                     });
                 } else {
                     this.suppressSave = false;
