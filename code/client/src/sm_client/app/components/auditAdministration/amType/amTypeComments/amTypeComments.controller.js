@@ -1,4 +1,4 @@
-// LINT_TAG 94EEB5520DDA784559B908CA2C24B140C48E3DC95F99F74F60F8553000610043
+// LINT_TAG CB2A7D093BA9CEC9485C6042CDC5FC5F8A9AA2A333F82A7E7530F79A074C9047
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -150,9 +150,11 @@ class AmTypeCommentsController extends AmTypeController {
                 if (!this.hasSavedAttachmentBars) {
                     event.preventDefault();
                     this.suppressSave = true;
+                    let goingToState = super.getGoingToState();
+                    let goingToStateParams = super.getGoingToStateParams();
                     saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                         this.hasSavedAttachmentBars = true;
-                        this.$state.go(super.getGoingToState());
+                        this.$state.go(goingToState, goingToStateParams);
                     });
                 } else {
                     this.suppressSave = false;

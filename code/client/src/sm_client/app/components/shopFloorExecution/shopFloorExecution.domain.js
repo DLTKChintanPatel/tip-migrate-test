@@ -1,4 +1,4 @@
-// LINT_TAG 72661BF612A0A13AB657A5B7A1132D62546F725CA84B80A565DA9D242B7AF52B
+// LINT_TAG 1857EA8621F99A533CF56E1EB989450FA730CDC6DE98B1C3292FAF234FD8DB2D
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -101,6 +101,7 @@ class ShopFloorExecutionDomain {
         this.isNcSerialized = false;
         this.highestLetter = '';
         this.woNotificationSet = {};
+        this.customElementAttachmentBarSettings = [];
     }
 
     clearData () {
