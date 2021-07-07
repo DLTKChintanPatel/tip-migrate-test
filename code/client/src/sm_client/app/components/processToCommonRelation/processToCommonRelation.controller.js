@@ -1,4 +1,4 @@
-// LINT_TAG 19B5D229261D7AB22BFA586B250A6855D9C60B5D03A38341C9DC9F79F03863A3
+// LINT_TAG 8DAEE4AF51BC0B1E764C14CAC84C7B01A995C2360204ECF1D571B6F0BB739FF5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,7 @@ class ProcessToCommonRelation extends ComponentController {
         }
 
         super.activate();
+        this.validateUnAuthorizedAccess("IPfrmIpProcessToCrit121");
     }
 
     setRecord ( record, scope ) {

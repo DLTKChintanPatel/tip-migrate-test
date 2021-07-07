@@ -1,4 +1,4 @@
-// LINT_TAG D4D635B97FE452447BA01F56E924E664A7429EC1CB21981508B02050F4EB0AF8
+// LINT_TAG D139F3B9E54B43ABD3BD9840A16BF1ECFFCA7A85B422A0086291FE59C74B4E4F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -42,6 +42,7 @@ class RiPriorityByPartNumberController extends ComponentController {
         });
 
         this.setAccess();
+        this.validateUnAuthorizedAccess("RIfrmRiPriorityPart23");
     }
 
     setAccess() {

@@ -1,4 +1,4 @@
-// LINT_TAG DC699125EB650FB3B543AFDBE47F678B86918B37150D585DCACCF47687626429
+// LINT_TAG 2A1AF6AC70B6B6D9B3F01BF6EDA0AC2DFD207848B95ABF3D1053610EC3724E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components.controller';
@@ -41,6 +41,7 @@ class RiPriorityByInspectionController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.validateUnAuthorizedAccess("RIfrmPriorityReceiver23");
     }
 
     // save data

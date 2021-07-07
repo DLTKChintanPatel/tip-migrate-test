@@ -1,4 +1,4 @@
-// LINT_TAG 2BDBDD635C4B71D95C7E0D50A7E8A2F56337ACDC9043FA92C417C2D899A76666
+// LINT_TAG 48610A32B8FEAA63FFADB4EB56373CFD24602D17788736FC4963D132B5ECBD89
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -66,10 +66,11 @@ class AssetRepairQueryController extends AssetRepairController {
 
     poNumberFindFormGridClickOK(rows) {
         angular.element('#poNumberQuery').modal('hide');
-        this.record.poNumber = rows[0].poNumber;
+        this.record.purchaseOrder = rows[0].poNumber;
     }
 
-    openToolNumberFindForm() {
+    openToolNumberFindForm(tyoeOfAssetNum) {
+        this.tyoeOfAssetNum = tyoeOfAssetNum;
         angular.element('#assetNumberQuery').modal('show');
         let gtData = {
             "readOnly":      this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T',
@@ -82,7 +83,7 @@ class AssetRepairQueryController extends AssetRepairController {
 
     assetNumberFindFormGridClickOK(rows, multi) {
         angular.element('#assetNumberQuery').modal('hide');
-        this.record.toolNum = rows[0].toolNum;
+        this.record[this.tyoeOfAssetNum] = rows[0].toolNum;
     }
 
     warningMessOkClick() {

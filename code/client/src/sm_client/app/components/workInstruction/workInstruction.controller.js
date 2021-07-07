@@ -1,4 +1,4 @@
-// LINT_TAG E85502998E8D7C0A5353D87CDC0999F69AB10ACF07555A003C870CA53E9CCD0B
+// LINT_TAG FA8984D9AEF53622BB78B62FB65BFE503737328FA6A6314E1CE70F0C9BDC87C2
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -28,6 +28,7 @@ class WorkInstructionController extends ComponentController {
         this.planApprovalTypes = [];
         this.scope = $scope;
         this.travelerReportSelectedSteps = [];
+
         if (this.displayDetail == null) {
             this.displayDetail = false;
         }
@@ -68,6 +69,7 @@ class WorkInstructionController extends ComponentController {
         } else {
             this.domain.screenIsViewOnly = true;
         }
+        this.validateUnAuthorizedAccess("SFEfrmSfeWorkInstructions822");
     }
 
     activate () {
