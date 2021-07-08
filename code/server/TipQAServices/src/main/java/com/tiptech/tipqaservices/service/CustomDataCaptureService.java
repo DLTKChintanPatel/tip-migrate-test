@@ -1,4 +1,4 @@
-// LINT_TAG F609DD620388198F5E05FB06CB9499B1281A1641D0EA884A401F61D727B28D0B
+// LINT_TAG EF9C0687B4B2165FEF6BC3C1AACC58A469BA25ACB7B7F1FEFF80F82E17E2B8BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3005,7 +3005,10 @@ public class CustomDataCaptureService {
         ItemMasterCustomDataGetResponseDTO response = new ItemMasterCustomDataGetResponseDTO();
         if(request.getElementIdList() != null && !request.getElementIdList().isEmpty()) {
             List<Long> elementIdList = request.getElementIdList();
-            List<ImCustomData> savedData = customElementDao.getImCustomElementData(request.getModuleSn(), request.getScreenName(), elementIdList, request.getBusinessUnit());
+            List<ImCustomData> savedData = new ArrayList<>();
+            if(!elementIdList.isEmpty()) {
+                savedData = customElementDao.getImCustomElementData(request.getModuleSn(), request.getScreenName(), elementIdList, request.getBusinessUnit());
+            }
             response.setCustomElementsData(savedData);
         }
         return response;

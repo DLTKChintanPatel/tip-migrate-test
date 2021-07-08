@@ -1,4 +1,4 @@
-// LINT_TAG E994FC09BACC6FCEED4C41A3C4DEE78A4B3EF45B5EDA6D553ED442AB821CC645
+// LINT_TAG 8A944631FE9CD4498E523DBD97ABB246FBF8A34BFE176D468B79AD5945D6F8CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,6 +148,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
+import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.validator.EmailValidator;
@@ -374,6 +375,9 @@ public class ValidationService {
 
     @Autowired
     private DefectLocationDAO defectLocationDAO;
+    
+    @Autowired
+    private NotificationTemplateDAO notificationTemplateDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -3606,5 +3610,12 @@ public class ValidationService {
     public static boolean isValidEmailAddress(String emailAddress) {
         EmailValidator validator = EmailValidator.getInstance();
         return validator.isValid(emailAddress);
+    }
+
+    public String validateNotificationTemplate (String description, String moduleType, String businessUnit) {
+        if (isNull(notificationTemplateDAO.getNotificationTemplate(description, moduleType, businessUnitService.getBusinessUnitList(businessUnit)))) {
+            return "INVALID_NOTIFICATION_TEMPLATE";
+        }
+        return "";
     }
 }
