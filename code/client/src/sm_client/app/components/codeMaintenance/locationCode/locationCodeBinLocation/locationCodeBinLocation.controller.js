@@ -1,4 +1,4 @@
-// LINT_TAG 472A96BCA97199EA970C570F30E876AE3395A8D1CC28E968BCFAD03A8A2ABA9F
+// LINT_TAG 1130B364C505867B5B8815DA1B4EEC4D652F34EF38FC6C4DDFF913152D816385
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -89,6 +89,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
+            superOnContentReady(e);
             let dataGrid = getGridInstance( self.locationCodeBinLocationListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
 
@@ -278,10 +279,10 @@ class LocationCodeBinLocationController extends LocationCodeController {
                     let locList = [];
                     locList.push(keyData);
                     let params = {
-                        "isDeleting": false,
-                        "locationCode": this.domain.currentSelectedRecord,
+                        "isDeleting":     false,
+                        "locationCode":   this.domain.currentSelectedRecord,
                         "locToBinLocRel": locList,
-                        "businessUnit": this.userData.businessUnit
+                        "businessUnit":   this.userData.businessUnit
                     };
                     let repeatCount = 0;
                     for (var i = 0; i < this.locationCodeBinLocationListData.length; i++) {
