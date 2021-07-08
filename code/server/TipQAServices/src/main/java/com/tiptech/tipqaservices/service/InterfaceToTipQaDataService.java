@@ -5148,59 +5148,58 @@ public class InterfaceToTipQaDataService {
                             stgPoLineItem.getDateMrpNeeded().getTime()));
                     riPoLineShipment.setDateOrgPromised(stgPoLineItem.getDateOrgPromised() == null ? null : new Date(
                             stgPoLineItem.getDateOrgPromised().getTime()));
-                    if ("A".equals(riPoLineItem.getRStatus())) {
-                        if ("D".equals(stgPoLineItem.getTransType()) && !newRecord) {
-                            riPoLineItem.setRStatus("I");
-                        }
-
-                        String purchaseText = stgPoLineItem.getPurchaseText();
-                        String purchaseHeaderText = stgPoLineItem.getPurchaseHeaderText();
-
-                        ZNextId zNextIdForPurchaseHeader = itemDAO.getNext("RI_MEMO_TEXT", businessUnit, "MTSN");
-                        long mtsn = zNextIdForPurchaseHeader.getNextId();
-                        mtsn = memosDAO.updateMemo("RI", isNull(purchaseHeaderText) ? null : purchaseHeaderText,
-                                businessUnit, mtsn);
-                        riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
-                        stgPoLineItem.setPurchHeaderNotesMtsn(mtsn);
-
-                        ZNextId zNextIdForPurchaseNotes = itemDAO.getNext("RI_MEMO_TEXT", businessUnit, "MTSN");
-                        mtsn = zNextIdForPurchaseNotes.getNextId();
-                        mtsn = memosDAO.updateMemo("RI", isNull(purchaseText) ? null : purchaseText, businessUnit,
-                                mtsn);
-                        riPoLineItem.setPurchNotesMtsn(mtsn);
-
-
-                        riPoLineItem.setHostLastImportDate(stgPoLineItem.getHostLastImportDate());
-                        riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
-                        riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
-
-                        riPoLineItem.setDateModified(dateUtils.getCurrentDBDate());
-                        riPoLineItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        riPoLineItem.setTranstat(stgPoLineItem.getTransType());
-
-                        applyOverwriteSettings(logId, agentInfo, stgPoLineItem, riPoLineItem, newRecord,
-                                new HashMap<>(), null);
-
-                        riPoLineItem.setRevision(newRecord ? 1L : riPoLineItem.getRevision() + 1);
-                        if (isNull(riPoLineItem.getReleaseNum())) {
-                            riPoLineItem.setReleaseNum(0L);
-                            stgPoLineItem.setReleaseNum(0L);
-                        }
-
-                        Boolean saveResult = true;
-                        try {
-                            riPoLineItemDAO.saveOrUpdateWithTransacation(riPoLineItem);
-                            riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newShipment);
-                        } catch (Exception ex) {
-                            saveResult = false;
-                            errorMessage = ex.getMessage();
-                            logger.error(ex);
-                        }
-
-                        stgPoLineItem.setrStatus(saveResult ? "C" : "E");
-                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoLineItem);
-                        stgPoLineDAO.savePoLine(stgPoLineItem, false, logId, agentInfo, logs);
+                    riPoLineItem.setRStatus("A");
+                    if ("D".equals(stgPoLineItem.getTransType()) && !newRecord) {
+                        riPoLineItem.setRStatus("I");
                     }
+
+                    String purchaseText = stgPoLineItem.getPurchaseText();
+                    String purchaseHeaderText = stgPoLineItem.getPurchaseHeaderText();
+
+                    ZNextId zNextIdForPurchaseHeader = itemDAO.getNext("RI_MEMO_TEXT", businessUnit, "MTSN");
+                    long mtsn = zNextIdForPurchaseHeader.getNextId();
+                    mtsn = memosDAO.updateMemo("RI", isNull(purchaseHeaderText) ? null : purchaseHeaderText,
+                            businessUnit, mtsn);
+                    riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+                    stgPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+
+                    ZNextId zNextIdForPurchaseNotes = itemDAO.getNext("RI_MEMO_TEXT", businessUnit, "MTSN");
+                    mtsn = zNextIdForPurchaseNotes.getNextId();
+                    mtsn = memosDAO.updateMemo("RI", isNull(purchaseText) ? null : purchaseText, businessUnit,
+                            mtsn);
+                    riPoLineItem.setPurchNotesMtsn(mtsn);
+
+
+                    riPoLineItem.setHostLastImportDate(stgPoLineItem.getHostLastImportDate());
+                    riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
+                    riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
+
+                    riPoLineItem.setDateModified(dateUtils.getCurrentDBDate());
+                    riPoLineItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    riPoLineItem.setTranstat(stgPoLineItem.getTransType());
+
+                    applyOverwriteSettings(logId, agentInfo, stgPoLineItem, riPoLineItem, newRecord,
+                            new HashMap<>(), null);
+
+                    riPoLineItem.setRevision(newRecord ? 1L : riPoLineItem.getRevision() + 1);
+                    if (isNull(riPoLineItem.getReleaseNum())) {
+                        riPoLineItem.setReleaseNum(0L);
+                        stgPoLineItem.setReleaseNum(0L);
+                    }
+
+                    Boolean saveResult = true;
+                    try {
+                        riPoLineItemDAO.saveOrUpdateWithTransacation(riPoLineItem);
+                        riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newShipment);
+                    } catch (Exception ex) {
+                        saveResult = false;
+                        errorMessage = ex.getMessage();
+                        logger.error(ex);
+                    }
+
+                    stgPoLineItem.setrStatus(saveResult ? "C" : "E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoLineItem);
+                    stgPoLineDAO.savePoLine(stgPoLineItem, false, logId, agentInfo, logs);
                 }
             } finally {
                 agentLog.pushAgentLog(logs, true);
