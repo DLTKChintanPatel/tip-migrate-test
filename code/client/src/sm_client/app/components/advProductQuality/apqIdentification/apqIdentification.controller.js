@@ -1,4 +1,4 @@
-// LINT_TAG F76A02E27E7252E884D238852ACCA90CDD0C198ABBC48206CAFE037CB14224C5
+// LINT_TAG 5B4B518B8E260C06E91265DC9FFB9A38D21A3393C5BA81B137E6904F68569522
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -29,6 +29,17 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.apqIdentificationService = apqIdentificationService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.findFormLoaded = {};
+
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("apqsn"))  {
+            let apqsn = url.searchParams.get("apqsn");
+            if (apqsn) {
+                this.apqsn = apqsn;
+            }
+        } else {
+            this.apqsn = $stateParams.apqsn;
+        }
+
         this.stateName = $state.current.name;
         this.isFromUIConfig = false;
         let self = this;
@@ -339,11 +350,37 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     initializeApqIdentificationFields() {
+        if (this.apqsn) {
+            let params = {
+                "apqsn":        this.apqsn,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.advProductQualityService.getApqData(params)
+                .then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        if (data) {
+                            this.domain.setApqData(data);
+                            this.domain.setApqRecord({ ...this.domain.getApqRecord(), ...this.domain.getApqRecordAdditionalInfo() });
+                            this.formatStringToDate(this.domain.getApqRecord());
+                            this.resetApqRecordTextAttachmentEditFlags(this.domain.getApqRecord());
+                            this.domain.setHeaderInfo(this.domain.getApqRecord());
+                            if (data.isApqViewOnly) {
+                                this.makeScreenViewOnly();
+                            }
         this.getApqRecordForIdentification();
+                            this.initializeUILayout();
+                        }
+                    }
+                });
+        } else {
+            this.getApqRecordForIdentification();
         if (this.domain.isApqCreating) {
             this.setDefaultValues();
         }
         this.initializeUILayout();
+    }
     }
 
     setDefaultValues() {
