@@ -556,6 +556,6 @@
     </div>
 </div>
 
-<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
-<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
-<tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>
+<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipInventoryItemNumberFindForm"></tipinventoryitemnumberfindform>
+<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipAssetNumberFindForm"></tipassetnumberfindform>
+<tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipAssetFamilyFindForm"></tipassetfamilyfindform>
