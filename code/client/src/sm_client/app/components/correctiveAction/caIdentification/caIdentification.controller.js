@@ -1,4 +1,4 @@
-// LINT_TAG 9688FAA529E3D064BD25EF5323A6717B9D5ADEE620ADEB0CB21F5A6564E8A67D
+// LINT_TAG 594C403BD168C503B2365EC6E1CD7E52D98C4AC67CA46CAC99EE63F2A1363EF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2676,7 +2676,9 @@ class CaIdentificationController extends CorrectiveActionController {
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        angular.element('#warnOnUnSavedData').modal('show');
+                        this.timeout(() => {
+                            angular.element('#warnOnUnSavedData').modal('show');
+                        }, 0);
                         break;
                     } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
                         this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
