@@ -1,4 +1,4 @@
-// LINT_TAG 387AA8A552B1CECDAF8BE6A1EE6EF48D540E75A1B6229FD3D8F108FF29CB038C
+// LINT_TAG 9A643467BDF2AD5BEA986D48F515A3FEE1304CA98F47FEBEA9D1C84BB1DD9454
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,7 +47,9 @@ class LoginIdFindFormController {
     }
 
     findLoginIdCodes() {
-        angular.element('#findlogResult').trigger('click');
+        this.timeout(() => {
+            angular.element('#findlogResult').trigger('click');
+        }, 200);
         this.loginIdListGridData = [];
         let params = {
             "loginId":          this.findForm.loginId,
@@ -191,9 +193,11 @@ class LoginIdFindFormController {
     }
 
     clickLoginIdOkFunction() {
-        let dataGrid = getGridInstance(this.loginIdListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.loginIdFindFormGridClickOK(selectedRows);
+        this.timeout(() => {
+            let dataGrid = getGridInstance(this.loginIdListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            parentScope.loginIdFindFormGridClickOK(selectedRows);
+        }, 200);
     }
 
     loginIdGridClickCancel() {
@@ -252,6 +256,25 @@ class LoginIdFindFormController {
                 "drilldownType":  type
             };
             showInfoDrilldown( this, caption, params );
+        }
+    }
+
+    generateHtmlElementIdName(id) {
+        return '#' + id;
+    }
+
+    unhideBackgroundTab(tabElementId) {
+        let tabElement = angular.element(this.generateHtmlElementIdName(tabElementId));
+        tabElement.css({
+            'display': 'block'
+        });
+    }
+
+    displayBackGroundTab() {
+        if (parentScope && parentScope.tabElementId) {
+            this.timeout(() => {
+                this.unhideBackgroundTab(parentScope.tabElementId);
+            }, 10);
         }
     }
 }
