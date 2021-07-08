@@ -1717,14 +1717,16 @@ class SupplierCategoryController extends ComponentController {
         }
     }
 
-    openLoginIdFindForm(findFromData, selectedTab) {
+    openLoginIdFindForm(findFromData, selectedTab, tabElementId) {
         this.loginIdFindFromData = findFromData;
         this.selectedTab = selectedTab;
+        this.tabElementId = tabElementId;
 
         this.findFormLoaded.loginId = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this, false);
+            this.unhideBackgroundTab(tabElementId, selectedTab);
             angular.element('#loginIdQuery').on('hide.bs.modal', () => {
                 angular.element('#' + this.selectedTab).trigger('click');
                 angular.element('#loginIdQuery').on('hide.bs.modal', () => {
