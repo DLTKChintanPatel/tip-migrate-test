@@ -1,4 +1,4 @@
-// LINT_TAG 4DB229DCFC109586473F4AF614B992CDB367F08571AB0E6D6C7F2B4D81908BE
+// LINT_TAG AFF7B5A87BA7703EA75FC2B76FC9676876E6D0D35C1314BF085584B4021FC58A
 'use strict';
 import $log from 'hlog';
 
@@ -22,6 +22,8 @@ class CharManagementDomain {
         this.findFormLoaded = {};
         this.isDeletingOrReactivating = false;
         this.userHasEditAccess = true;
+        this.bubbleList = [];
+        this.updatedBubbleList = [];
     }
 
     clear () {

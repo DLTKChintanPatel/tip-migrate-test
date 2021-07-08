@@ -1,4 +1,4 @@
-// LINT_TAG F0BC0F42D288D14BB8207BC047CB585B133CEB34B70E5568AA17026194A177F1
+// LINT_TAG 4AC529461B81BCD26AA61D1FD836BD27F66EA5885C277C964600FEAFD4174CB5
 'use strict';
 
 class CharManagementFormViewService {
@@ -16,6 +16,10 @@ class CharManagementFormViewService {
 
     getDescriptionListsData() {
         return this.dataService.getDescriptionListsData().then(result => result.data);
+    }
+
+    getCharManagementBubbles(params) {
+        return this.dataService.getCharManagementBubbles(params).then(result => result.data);
     }
 
     static factory (dataService) {

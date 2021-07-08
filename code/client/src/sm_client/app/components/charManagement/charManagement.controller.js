@@ -1,4 +1,4 @@
-// LINT_TAG E721408F7B7A2F5E27FB917EA6F694504110B29A123963DE85DD00A6E602DB24
+// LINT_TAG B400D7ED393511E39F44D28F2D3AE8BB3080A49F3B3D804BFD6E89EE31C3A648
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -65,7 +65,9 @@ class CharManagementController extends ComponentController {
             "periodicInsp":     "F",
             "appliesToCertify": "F",
             "sourceInsp":       "F",
+            "isComplete":       "F",
             "periodType":       "N",
+            "rStatus":          "A",
             "fileName":         fileName,
             "businessUnit":     self.userData.businessUnit
         };
@@ -215,7 +217,8 @@ class CharManagementController extends ComponentController {
         let params = {
             "charManagement": record,
             "newRecord":      this.domain.newRecord,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit":   this.userData.businessUnit,
+            "bubbles":        this.domain.updatedBubbleList
         };
 
         this.charManagementService.saveOrUpdateCharManagement(params)
@@ -237,6 +240,8 @@ class CharManagementController extends ComponentController {
                                     }
                                     self.saveDataCompleted(data.charManagement, self.domain.newRecord);
                                     self.domain.fileRef = null;
+                                    self.domain.updatedBubbleList = [];
+                                    self.domain.bubbleList = data.bubbles ? data.bubbles : [];
                                 });
                         } else {
                             self.saveDataCompleted(data.charManagement, self.domain.newRecord);
@@ -251,13 +256,14 @@ class CharManagementController extends ComponentController {
     }
 
     cancelChanges() {
-        this.resetEditFlags();
-        if (!this.objectIsEmpty(this.domain.originalSelectedRecord)) {
+        if (this.domain.newRecord) {
+            this.domain.currentSelectedRecord = null;
+            this.navigateToQuery();
+        } else {
             this.domain.currentSelectedRecord =  angular.copy(this.domain.originalSelectedRecord);
             this.scope.$broadcast('RECORD_CHANGED');
-        } else {
-            this.navigateToList();
         }
+        this.resetEditFlags();
     }
 
     deleteOrRectivateRecord(deleting) {

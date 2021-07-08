@@ -1,4 +1,4 @@
-// LINT_TAG 3C23E0ABF704CCF5817E5B61EB0324B6AC304C7C22CAD89260A768AC25F5ADB5
+// LINT_TAG 8E98B0D4300786E0FA9870C105522CC0270F55B20576644B12D1E59D456041D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10354,6 +10354,10 @@ class DataService {
 
     getCharManagementDrawingFile(params) {
         return this.doPut('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getCharManagementBubbles(params) {
+        return this.doPut('getCharManagementBubbles', params);
     }
 
     static factory($q, $http, restService) {
