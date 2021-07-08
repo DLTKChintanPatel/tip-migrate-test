@@ -1,4 +1,4 @@
-// LINT_TAG DFC2556A0C01C88E0A36FFEF1FED51A0985B79CDE5D8CA8479B10507B82045C
+// LINT_TAG 1FF86D00216D8FB56654076D4CF52658160F606E8F0ADBB9DC3C41AA9582AB1F
 'use strict';
 
 import $log from 'hlog';
@@ -75,9 +75,10 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
-
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            superOnContentReady(e);
             if (self.originalLoginIdApprovalGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelation;
