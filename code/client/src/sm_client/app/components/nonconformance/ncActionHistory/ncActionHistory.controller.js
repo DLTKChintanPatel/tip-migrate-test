@@ -1,4 +1,4 @@
-// LINT_TAG 5D5FBE4DE25838B8DA646453A5D42880F2D59434E21D86E839EC5C645824165
+// LINT_TAG AD296B9FD2EE54AFF676DA65617F3E90CCB9513F87F7F9F91CCCC96FD83D2F80
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -121,8 +121,10 @@ class NcActionHistoryController extends NonconformanceController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             let self = this;
             var keys = e.component.getSelectedRowKeys();
             if ( !keys.length ) {
