@@ -1,4 +1,4 @@
-// LINT_TAG 4099919AAB4573EFC89774E51BB3EEAB91A81A81CB88D4CA08271454D16C144
+// LINT_TAG F9D49539644062CBA42F0CF46912C6D82F06BE0D5F7EDF2CC58CCB147973BC7E
 'use strict';
 import $log from 'hlog';
 
@@ -162,7 +162,7 @@ class supplierQueryService {
             {
                 "alignment": 'center',
                 "dataField": 'supplierType',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.SUPPLIER_TYPE
             },
             {
@@ -174,49 +174,49 @@ class supplierQueryService {
             {
                 "alignment": 'center',
                 "dataField": 'lastMonthRated',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.LAST_MONTH_RATED
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastYearRated',
-                "dataType": 'number',
+                "dataType":  'number',
                 "caption":   lang.LAST_YEAR_RATED
             },
             {
                 "alignment": 'center',
                 "dataField": 'previousYearPOTotal',
-                "dataType": 'number',
+                "dataType":  'number',
                 "caption":   lang.PREVIOUS_YEAR_PO_TOTAL
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToFRACAS',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.APPLIES_TO_FRACAS
             },
             {
                 "alignment": 'center',
                 "dataField": 'qualityContact',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.QUALITY_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'qualityContactPhone',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.QUALITY_CONTACT_PHONE
             },
             {
                 "alignment": 'center',
                 "dataField": 'qualityContactEmail',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.QUALITY_CONTACT_EMAIL
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierLimitedToToolManufacturing',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING
             },
             {
@@ -234,25 +234,25 @@ class supplierQueryService {
             {
                 "alignment": 'center',
                 "dataField": 'surveyType',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.SURVEY_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'surveyApprovedClass',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.SURVEY_APPROVED_CLASS
             },
             {
                 "alignment": 'center',
                 "dataField": 'surveyRequired',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.SURVEY_REQUIRED
             },
             {
                 "alignment": 'center',
                 "dataField": 'surveyBy',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.SURVEY_BY
             },
             {
@@ -264,7 +264,7 @@ class supplierQueryService {
             {
                 "alignment": 'center',
                 "dataField": 'ratingLetterContactFirstName',
-                "dataType": 'string',
+                "dataType":  'string',
                 "caption":   lang.RATING_LETTER_CONTACT_FIRST_NAME
             },
             {
@@ -565,6 +565,12 @@ class supplierQueryService {
                 "dataField": 'dateLastSurveyed',
                 "dataType":  'date',
                 "caption":   lang.DATE_LAST_SURVEYED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'printGroup',
+                "dataType":  'string',
+                "caption":   lang.PRINT_GROUP
             }
         ];
         return columns;

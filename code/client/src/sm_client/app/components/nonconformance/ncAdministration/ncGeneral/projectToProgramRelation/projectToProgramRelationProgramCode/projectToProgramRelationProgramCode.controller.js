@@ -1,4 +1,4 @@
-// LINT_TAG E717B4F5BE35EAFB0B136941F72B0F8D2C7E896DA3C51106DA20C8207F8F646E
+// LINT_TAG A7FA3DB1B1B0C4D7F87C7BA26A78563F38F86819A64815A17ADC69505CBFCDE6
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -190,8 +190,10 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             "mode":          'cell',
             "allowUpdating": !this.domain.screenIsViewOnly,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             let dataGrid = e.component;
             var keys = dataGrid.getSelectedRowKeys();
             let lastSelectedRow = self.selectedRelation;
