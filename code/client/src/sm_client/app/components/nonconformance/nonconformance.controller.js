@@ -1,10 +1,11 @@
-// LINT_TAG 33211E417FB91D86630838335AFF01ED92CE78E38A4039BD087222EBDCED5037
+// LINT_TAG 62A56F36153AB4AE26C3DD06DC28DE8CC606D973A5C02495EA7DCAAB08A4F054
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, gridDoubleClick, initGridStateStoring, gridGetSelectedRowsDataAll, getToolBarConfig } from '../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, initGridStateStoring,
+    gridGetSelectedRowsDataAll, getToolBarConfig, gridSaveEditData } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
@@ -2330,55 +2331,57 @@ class NonconformanceController extends ComponentController {
 
     saveNcSubscription() {
         if (this.canSaveNcSubscription()) {
-            if (this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk === 0) {
-                let params = {
-                    "relation": {
-                        "ncSubscriptionRelationPk": 0,
-                        "ncsn":                     this.ncSubscriptionModifiedRow.ncsn,
-                        "loginid":                  this.ncSubscriptionModifiedRow.loginId,
-                        "businessUnit":             this.ncSubscriptionModifiedRow.businessUnit,
-                        "subscriptionIdent":        this.ncSubscriptionModifiedRow.subscriptionIdent
-                    },
-                    "businessUnit": this.userData.businessUnit
-                };
-                return this.nonconformanceservice.saveNcSubscriptionRelation(params).then(data => {
-                    if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessNc').modal('show');
-                        return false;
-                    } else {
-                        let ncsn = this.ncSubscriptionModifiedRow.ncsn;
-                        let loginId = this.ncSubscriptionModifiedRow.loginId;
-                        let businessUnit = this.ncSubscriptionModifiedRow.businessUnit;
-                        this.ncSubscriptionModified = false;
-                        this.ncSubscriptionModifiedRow = null;
-                        this.ncSubscriptionSavedRow = null;
-                        return this.getNcSubscription(ncsn, loginId, businessUnit);
-                    }
-                });
-            } else {
-                let params = {
-                    "ncSubscriptionRelationPk": this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk,
-                    "loginId":                  this.ncSubscriptionModifiedRow.loginId,
-                    "subscriptionIdent":        this.ncSubscriptionModifiedRow.subscriptionIdent,
-                    "businessUnit":             this.userData.businessUnit
-                };
-                return this.nonconformanceservice.updateNcSubscriptionRelation(params).then(data => {
-                    if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessNc').modal('show');
-                        return false;
-                    } else {
-                        let ncsn = this.ncSubscriptionModifiedRow.ncsn;
-                        let loginId = this.ncSubscriptionModifiedRow.loginId;
-                        let businessUnit = this.ncSubscriptionModifiedRow.businessUnit;
-                        this.ncSubscriptionModified = false;
-                        this.ncSubscriptionModifiedRow = null;
-                        this.ncSubscriptionSavedRow = null;
-                        return this.getNcSubscription(ncsn, loginId, businessUnit);
-                    }
-                });
-            }
+            gridSaveEditData(this.ncSubscriptionGridContainer).then(() => {
+                if (this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk === 0) {
+                    let params = {
+                        "relation": {
+                            "ncSubscriptionRelationPk": 0,
+                            "ncsn":                     this.ncSubscriptionModifiedRow.ncsn,
+                            "loginid":                  this.ncSubscriptionModifiedRow.loginId,
+                            "businessUnit":             this.ncSubscriptionModifiedRow.businessUnit,
+                            "subscriptionIdent":        this.ncSubscriptionModifiedRow.subscriptionIdent
+                        },
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    return this.nonconformanceservice.saveNcSubscriptionRelation(params).then(data => {
+                        if (data.message) {
+                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            angular.element('#warningMessNc').modal('show');
+                            return false;
+                        } else {
+                            let ncsn = this.ncSubscriptionModifiedRow.ncsn;
+                            let loginId = this.ncSubscriptionModifiedRow.loginId;
+                            let businessUnit = this.ncSubscriptionModifiedRow.businessUnit;
+                            this.ncSubscriptionModified = false;
+                            this.ncSubscriptionModifiedRow = null;
+                            this.ncSubscriptionSavedRow = null;
+                            return this.getNcSubscription(ncsn, loginId, businessUnit);
+                        }
+                    });
+                } else {
+                    let params = {
+                        "ncSubscriptionRelationPk": this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk,
+                        "loginId":                  this.ncSubscriptionModifiedRow.loginId,
+                        "subscriptionIdent":        this.ncSubscriptionModifiedRow.subscriptionIdent,
+                        "businessUnit":             this.userData.businessUnit
+                    };
+                    return this.nonconformanceservice.updateNcSubscriptionRelation(params).then(data => {
+                        if (data.message) {
+                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            angular.element('#warningMessNc').modal('show');
+                            return false;
+                        } else {
+                            let ncsn = this.ncSubscriptionModifiedRow.ncsn;
+                            let loginId = this.ncSubscriptionModifiedRow.loginId;
+                            let businessUnit = this.ncSubscriptionModifiedRow.businessUnit;
+                            this.ncSubscriptionModified = false;
+                            this.ncSubscriptionModifiedRow = null;
+                            this.ncSubscriptionSavedRow = null;
+                            return this.getNcSubscription(ncsn, loginId, businessUnit);
+                        }
+                    });
+                }
+            });
         } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.loginId) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
             this.okAction = () => {
