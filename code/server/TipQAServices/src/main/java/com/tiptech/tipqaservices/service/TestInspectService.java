@@ -1,4 +1,4 @@
-// LINT_TAG DD974787D79BEE36BCB0D43860B2372C4679EB9411418070A8485F5F97F3B18C
+// LINT_TAG 9195C77CDCAA3BC9B0C131C0E93874E4EE9C33F976BF20876E963EDF72FCCD27
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -810,38 +810,52 @@ public class TestInspectService {
         TraceElementStatusUpdateDeleteRequestDTO response = new TraceElementStatusUpdateDeleteRequestDTO();
         SnTransCurr requestData = request.getSnTransCurr();
         SnTransCurr snTransCurrRec = null;
+        boolean canSave = true;
         long snTransCurrPk = 0;
         if(request.isIsDeleting()) {
             snTransCurrRec = snProcDAO.getSnTransCurrRec(requestData.getBusinessUnit(), requestData.getSnsn());
             snProcDAO.deleteSnTransCurrRecord(snTransCurrRec);
-        } else if(request.isIsUpdating()) {
+        } else {
             snTransCurrRec = snProcDAO.getSnTransCurrRec(requestData.getBusinessUnit(), requestData.getSnsn());
             if(!isNull(snTransCurrRec)) {
                 snTransCurrPk = snTransCurrRec.getSnTransCurrPk();
             } else {
-                response.setMessage("SN_TRANS_CURR_NOT_FOUND");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                return response;
+                if(request.isIsUpdating()) {
+                    response.setMessage("SN_TRANS_CURR_NOT_FOUND");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
             }
         }
 
-        if(snTransCurrRec != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()) {
+        if(isNullorEmpty(request.getMessage()) && !request.isIsDeleting()) {
 
-            if(snTransCurrPk != 0) {
+            if(snTransCurrRec != null && snTransCurrPk != 0) {
                 snTransCurrRec.setSnTransCurrPk(snTransCurrPk);
             }
 
             String[] excluded = {"snTransCurrPk"};
             if(request.isIsUpdating()) {
                 String[] excludedProperties = {"snTransCurrPk"};
-                boolean canSave = (PropertyHelper.isModified(snTransCurrRec, requestData, false, excludedProperties));
-                if(canSave) {
-                    BeanUtils.copyProperties(requestData, snTransCurrRec, excluded);
-                    snProcDAO.saveSnTransCurr(snTransCurrRec, null, userInfo.getLoginId());
-                } else {
+                canSave = (PropertyHelper.isModified(snTransCurrRec, requestData, false, excludedProperties));
+                if(!canSave) {
                     response.setMessage("NO_CHANGES_MADE");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
+            } else {
+                snTransCurrRec = snProcDAO.getSnTranCurrRecord(requestData.getPartNumber(), requestData.getSerialnum(), requestData.getBusinessUnit());
+                if(isNull(snTransCurrRec)) {
+                    snTransCurrRec = new SnTransCurr();
+                } else {
+                    response.setMessage("PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+
+            if(canSave) {
+                BeanUtils.copyProperties(requestData, snTransCurrRec, excluded);
+                snProcDAO.saveSnTransCurr(snTransCurrRec, null, userInfo.getLoginId());
             }
             response.setSnTransCurr(snTransCurrRec);
         }

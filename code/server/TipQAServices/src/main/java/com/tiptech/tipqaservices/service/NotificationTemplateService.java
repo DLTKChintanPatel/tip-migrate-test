@@ -1,4 +1,4 @@
-// LINT_TAG 30762F1EEF581F63E74A1BF6581B732B419EA9D9C4617F900F685A1134D4323
+// LINT_TAG E0D8F7472A9F70219CD1749E5457DA9047302104565C5A1AF5FAEC6E99DAB79A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4435,8 +4435,8 @@ public class NotificationTemplateService {
 
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-                String recordLink = " <baseUrl>?state=app.correctiveaction" +
-                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
+                String recordLink = " <baseUrl>?state=app.advproductquality" +
+                        ".apqidentification&apqsn=<apqsn>&businessUnit=<businessUnit> ";
                 recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
                 recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
                 recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
