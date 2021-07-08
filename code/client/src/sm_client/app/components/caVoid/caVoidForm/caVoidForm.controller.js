@@ -1,4 +1,4 @@
-// LINT_TAG EF9C6C5EF5F2E0C8EE287A4863AFC828D1749AB8B8E58741E39EF9225BE659DF
+// LINT_TAG 89388985DE845E38BA992A3FEB972C402C2BCBFA18A76AEA1AFCE8AA3961429B
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -157,20 +157,6 @@ class caVoidFormController extends caVoidController {
                 "maxlength":      50,
                 "bindValue":      "workOrder",
                 "helpdoc_key":    "WORK_ORDER"
-            },
-            {
-                "id":             "caRecNum",
-                "elementType":    "input",
-                "displayLabelID": "RECEIVER_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "query",
-                "maxlength":      50,
-                "bindValue":      "caRecNum",
-                "helpdoc_key":    "RECEIVER_NUMBER"
             },
             {
                 "id":             "caSummary",

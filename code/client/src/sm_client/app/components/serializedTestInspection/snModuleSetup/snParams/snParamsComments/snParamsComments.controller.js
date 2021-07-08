@@ -1,4 +1,4 @@
-// LINT_TAG 4B2423B6C6B4CE3BC48BCE3FE05CE14F3C8ABE415E761F7037AFF64D82947CA8
+// LINT_TAG 9EA2A45D2E72008D0A5443F9A9E1B3F671177E4A8994538F5609234E8E611B89
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -128,9 +128,11 @@ class SnParamsCommentsController extends SnParamsController {
                     } else {
                         if (!this.hasSavedAttachmentBars) {
                             event.preventDefault();
+                            let goingToState = super.getGoingToState();
+                            let goingToStateParams = super.getGoingToStateParams();
                             saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.$state.go(super.getGoingToState());
+                                this.$state.go(goingToState, goingToStateParams);
                             });
                         }
                     }

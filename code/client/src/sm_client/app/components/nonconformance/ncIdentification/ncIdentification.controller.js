@@ -1,4 +1,4 @@
-// LINT_TAG 8AE0C79FA8A8C3D4259AF49411630F56DEF18C03C5F17CCD619EF09B334220B9
+// LINT_TAG E30C0098CD09A38FF69E85032CC8940A041E133CD9D802DACE6A2E9AD2B8F470
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3011,7 +3011,9 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key":             "RELEASE_NUMBER"
+            "helpdoc_key":             "RELEASE_NUMBER",
+            "integerLen":              10,
+            "floatLen":                0
         },
         {
             "id":                      "ncSupplier",

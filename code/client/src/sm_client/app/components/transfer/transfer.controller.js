@@ -1,4 +1,4 @@
-// LINT_TAG 6F41FAFA000849DF3F02C86FF53B33A374CB69FAD8374B4F95CF8535F9F128AE
+// LINT_TAG 1F39B935A8EFCC79202B201C4472B12B9E131652F5E923D74663738A6C1EC34E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -318,6 +318,20 @@ class TransferController extends ComponentController {
                     }
                 }
             }
+
+            //This is for redirecting to APQ identification from other app
+            if (this.userData.menuAccessMap.APQfrmApqProcess1075 && url && url.searchParams) {
+                let state = url.searchParams.get("state");
+                if (state && state.includes("app.advproductquality")) {
+                    let params = {
+                        "apqsn": url.searchParams.get("apqsn")
+                    };
+                    if (state !== "" && params.apqsn !== "") {
+                        this.$state.go(state, params, { "inherit": false });
+                        return;
+                    }
+                }
+            }
         }
         if (this.userData.dmViewerOnly) {
             this.$state.go('app.documentviewer.documentviewerquery');
@@ -616,7 +630,7 @@ class TransferController extends ComponentController {
                     }
                 }
             } );
-        }
+    }
 
     dmUpdateAppr() {
         let params = {
