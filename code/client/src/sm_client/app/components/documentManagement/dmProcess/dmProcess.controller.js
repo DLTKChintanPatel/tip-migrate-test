@@ -1,4 +1,4 @@
-// LINT_TAG 1D9025DE90650C796DBAD7867A56ACB9EF107EE9DCFB8D105CB50803497491D2
+// LINT_TAG 85B66EBEA17675DDEA6E14FA0B9921FAC865A128ACB96586564391821F556CF5
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -11,6 +11,7 @@ import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.cont
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class dmProcessController extends ComponentController {
     constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, notificationService) {
@@ -1055,6 +1056,19 @@ class dmProcessController extends ComponentController {
                         this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
                         this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
                         angular.element("#warningMessDm").modal("show");
+                    }
+
+                    // updating dmList grid
+                    let index = this.domain.dmResults.findIndex(obj => obj.dmsn === this.domain.dmData.dmRecord.dmsn);
+                    if (index >= 0) {
+                        this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], this.domain.dmData.dmRecord);
+                    }
+                    let currentGridResult = this.domain.getCurrentGridResults();
+                    index = currentGridResult.findIndex(obj => obj.dmsn === this.domain.dmData.dmRecord.dmsn);
+                    if (index >= 0) {
+                        currentGridResult[index] = lodash.merge(currentGridResult[index], this.domain.dmData.dmRecord);
+                        this.domain.currentDmRecordIndex = index;
+                        this.domain.selectedListRow = currentGridResult[index];
                     }
 
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
