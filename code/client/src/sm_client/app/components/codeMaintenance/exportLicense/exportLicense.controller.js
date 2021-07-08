@@ -1,4 +1,4 @@
-// LINT_TAG 893CE315FA67A713B12408D890A7052ABF116272E07AEEC1A7C689ABC74BC35F
+// LINT_TAG 237127A6173C9DC5C7275641F570FD700ECA8A34306041F24CA1003FDE7DED5F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -150,6 +150,10 @@ class ExportLicenseController extends ComponentController {
         });
     }
 
+    isValidExpLicenceExpireDate(prepareDate, expireDate) {
+        return !prepareDate || !expireDate || !(prepareDate > expireDate);
+    }
+
     validateCreatingData() {
         let isValid = true;
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.acExportLicensePk == 0 && !this.domain.currentSelectedRecord.exportLicense) {
@@ -157,8 +161,17 @@ class ExportLicenseController extends ComponentController {
         }
 
         if (!isValid) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_EXPORT_LICENSE;
-            angular.element('#elWarningModal').modal('show');
+            let warningMessage = this.vari[0].PLEASE_ENTER_EXPORT_LICENSE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return isValid;
+        }
+
+        if (this.domain.currentSelectedRecord && !this.isValidExpLicenceExpireDate(this.domain.currentSelectedRecord.exportDatePrepared,
+            this.domain.currentSelectedRecord.exportDateValid)) {
+            isValid = false;
+            let warningMessage = this.getVariMessage("EXPORT_LICENSE_PREPARE_EXPIRE_WARN");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return isValid;
         }
 
         var duplicateParts = this.getDuplicateParts();
