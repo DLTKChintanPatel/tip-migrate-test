@@ -393,31 +393,60 @@ public class ConvertRiResult {
         // Get the first RI Result Audit and check whether it has result attachments.
         RiResultAudit first = audits.get(0);
         if (first.getResultAttachmentGrp() != 0) {
-            // As the first RI Result Audit does have result attachments, we know that these were created from DM
-            // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
-
-            // Get the G_CRIT_ATTACH records for the first RI Result Audit, which we are going to convert.
-            List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
-
             // Get the last RI Result Audit, which we will need to check to see whether it A) has attachments and
             // B) has attachments that differ from those for the first RI Result Attachment.
             RiResultAudit last = audits.get(audits.size() - 1);
 
-            // Get a new RI attachment group to put the G attachments into.
-            long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
+            Long riResultPk = null;
 
-            // Check whether the last RI Result Audit has result attachments, and whether they differ from those for
-            // the first RI Result Audit. If this is true, we will need to query for these and create new RI_CRIT_ATTACH
-            // records for them new attachment group we just created.
-            if(last.getResultAttachmentGrp() != first.getResultAttachmentGrp() && last.getResultAttachmentGrp() != 0) {
-                // Get the RI_CRIT_ATTACH records for the last RI Result Audit.
-                List<RiCritAttach> riCritAttachs = getRiCritAttachs(last.getResultAttachmentGrp(), last.getBusinessUnit());
-                // Recreate the RI attachments to have the new attachment group.
-                for(RiCritAttach riCritAttach : riCritAttachs) {
+            // Check whether the last riResultPk corresponds to actual RI Result.
+            if (checkRiResultPk(last.getRiResultPk(), idents)) {
+                riResultPk = last.getRiResultPk();
+            } else if (checkRiResultPk(first.getRiResultPk(), idents)) {
+                riResultPk = first.getRiResultPk();
+            }
+
+            if(!isNull(riResultPk)) {
+                // As the first RI Result Audit does have result attachments, we know that these were created from DM
+                // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
+                // Get the G_CRIT_ATTACH records for the first RI Result Audit, which we are going to convert.
+                List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
+
+                // Get a new RI attachment group to put the G attachments into.
+                long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
+
+                // Check whether the last RI Result Audit has result attachments, and whether they differ from those for
+                // the first RI Result Audit. If this is true, we will need to query for these and create new RI_CRIT_ATTACH
+                // records for them new attachment group we just created.
+                if(last.getResultAttachmentGrp() != first.getResultAttachmentGrp() && last.getResultAttachmentGrp() != 0) {
+                    // Get the RI_CRIT_ATTACH records for the last RI Result Audit.
+                    List<RiCritAttach> riCritAttachs = getRiCritAttachs(last.getResultAttachmentGrp(), last.getBusinessUnit());
+                    // Recreate the RI attachments to have the new attachment group.
+                    for(RiCritAttach riCritAttach : riCritAttachs) {
+                        long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
+                        RiCritAttach newRiCritAttach = new RiCritAttach();
+                        String[] excluded = new String[]{"riCritAttachPk", "atSn", "atRev"};
+                        BeanUtils.copyProperties(riCritAttach, newRiCritAttach, excluded);
+                        newRiCritAttach.setAtSn(newAtSn);
+                        newRiCritAttach.setAtRev(0L);
+                        session.save(newRiCritAttach);
+                        RiGrpToAttach newRiGrpToAttach = new RiGrpToAttach();
+                        newRiGrpToAttach.setRStatus("A");
+                        newRiGrpToAttach.setAtSn(newAtSn);
+                        newRiGrpToAttach.setAtRev(0L);
+                        newRiGrpToAttach.setAttachmentGrp(newAttachmentGrp);
+                        newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
+                        session.save(newRiGrpToAttach);
+                    }
+                }
+
+                // Convert the existing G attachments for the first RI Result Audit into new RI attachments using the
+                // new attachment group we just created.
+                for(GCritAttach gCritAttach : gCritAttachs) {
                     long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
                     RiCritAttach newRiCritAttach = new RiCritAttach();
-                    String[] excluded = new String[]{"riCritAttachPk", "atSn", "atRev"};
-                    BeanUtils.copyProperties(riCritAttach, newRiCritAttach, excluded);
+                    String[] excluded = new String[]{"gCritAttachPk", "atSn", "atRev"};
+                    BeanUtils.copyProperties(gCritAttach, newRiCritAttach, excluded);
                     newRiCritAttach.setAtSn(newAtSn);
                     newRiCritAttach.setAtRev(0L);
                     session.save(newRiCritAttach);
@@ -429,39 +458,9 @@ public class ConvertRiResult {
                     newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
                     session.save(newRiGrpToAttach);
                 }
-            }
 
-            // Convert the existing G attachments for the first RI Result Audit into new RI attachments using the
-            // new attachment group we just created.
-            for(GCritAttach gCritAttach : gCritAttachs) {
-                long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
-                RiCritAttach newRiCritAttach = new RiCritAttach();
-                String[] excluded = new String[]{"gCritAttachPk", "atSn", "atRev"};
-                BeanUtils.copyProperties(gCritAttach, newRiCritAttach, excluded);
-                newRiCritAttach.setAtSn(newAtSn);
-                newRiCritAttach.setAtRev(0L);
-                session.save(newRiCritAttach);
-                RiGrpToAttach newRiGrpToAttach = new RiGrpToAttach();
-                newRiGrpToAttach.setRStatus("A");
-                newRiGrpToAttach.setAtSn(newAtSn);
-                newRiGrpToAttach.setAtRev(0L);
-                newRiGrpToAttach.setAttachmentGrp(newAttachmentGrp);
-                newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
-                session.save(newRiGrpToAttach);
-            }
-
-            Long riResultPk = null;
-
-            // Check whether the last riResultPk corresponds to actual RI Result.
-            if (checkRiResultPk(last.getRiResultPk(), idents)) {
-                riResultPk = last.getRiResultPk();
-            } else if (checkRiResultPk(first.getRiResultPk(), idents)) {
-                riResultPk = first.getRiResultPk();
-            }
-
-            // Update the RI Result and RI Result Audit records to reflect the changes made, including increasing
-            // the revision.
-            if(!isNull(riResultPk)) {
+                // Update the RI Result and RI Result Audit records to reflect the changes made, including increasing
+                // the revision.
                 RiResult result = new RiResult();
                 BeanUtils.copyProperties(last, result, new String[]{"riResultPk"});
                 result.setRiResultPk(riResultPk);
@@ -490,31 +489,59 @@ public class ConvertRiResult {
         // Get the first RI Src Result Audit and check whether it has result attachments.
         RiSrcResultAudit first = audits.get(0);
         if (first.getResultAttachmentGrp() != 0) {
-            // As the first RI Src Result Audit does have result attachments, we know that these were created from DM
-            // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
-
-            // Get the G_CRIT_ATTACH records for the first RI Src Result Audit, which we are going to convert.
-            List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
-
             // Get the last RI Src Result Audit, which we will need to check to see whether it A) has attachments and
             // B) has attachments that differ from those for the first RI Src Result Attachment.
             RiSrcResultAudit last = audits.get(audits.size() - 1);
 
-            // Get a new RI attachment group to put the G attachments into.
-            long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
+            Long riSrcResultPk = null;
+            // Check whether the last riSrcResultPk corresponds to an actual RI Src Result.
+            if (checkRiSrcResultPk(last.getRiSrcResultPk(), idents)) {
+                riSrcResultPk = last.getRiSrcResultPk();
+            } else if (checkRiSrcResultPk(first.getRiSrcResultPk(), idents)) {
+                riSrcResultPk = first.getRiSrcResultPk();
+            }
 
-            // Check whether the last RI Src Result Audit has result attachments, and whether they differ from those
-            // for the first RI Src Result Audit. If this is true, we will need to query for these and create new
-            // RI_CRIT_ATTACH records for them new attachment group we just created.
-            if (last.getResultAttachmentGrp() != first.getResultAttachmentGrp() && last.getResultAttachmentGrp() != 0) {
-                // Get the RI_CRIT_ATTACH records for the last RI Src Result Audit.
-                List<RiCritAttach> riCritAttachs = getRiCritAttachs(last.getResultAttachmentGrp(), last.getBusinessUnit());
-                // Recreate the RI attachments to have the new attachment group.
-                for (RiCritAttach riCritAttach : riCritAttachs) {
+            if(!isNull(riSrcResultPk)) {
+                // As the first RI Src Result Audit does have result attachments, we know that these were created from DM
+                // Templates attached to the RI Criteria or Common Criteria, and thus we know that we can convert them.
+                // Get the G_CRIT_ATTACH records for the first RI Src Result Audit, which we are going to convert.
+                List<GCritAttach> gCritAttachs = getGCritAttachs(first.getResultAttachmentGrp(), first.getBusinessUnit());
+
+                // Get a new RI attachment group to put the G attachments into.
+                long newAttachmentGrp = getNextId("RI_GRP_TO_ATTACH", "ATTACHMENT_GRP", first.getBusinessUnit());
+
+                // Check whether the last RI Src Result Audit has result attachments, and whether they differ from those
+                // for the first RI Src Result Audit. If this is true, we will need to query for these and create new
+                // RI_CRIT_ATTACH records for them new attachment group we just created.
+                if (last.getResultAttachmentGrp() != first.getResultAttachmentGrp() && last.getResultAttachmentGrp() != 0) {
+                    // Get the RI_CRIT_ATTACH records for the last RI Src Result Audit.
+                    List<RiCritAttach> riCritAttachs = getRiCritAttachs(last.getResultAttachmentGrp(), last.getBusinessUnit());
+                    // Recreate the RI attachments to have the new attachment group.
+                    for (RiCritAttach riCritAttach : riCritAttachs) {
+                        long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
+                        RiCritAttach newRiCritAttach = new RiCritAttach();
+                        String[] excluded = new String[]{"riCritAttachPk", "atSn", "atRev"};
+                        BeanUtils.copyProperties(riCritAttach, newRiCritAttach, excluded);
+                        newRiCritAttach.setAtSn(newAtSn);
+                        newRiCritAttach.setAtRev(0L);
+                        session.save(newRiCritAttach);
+                        RiGrpToAttach newRiGrpToAttach = new RiGrpToAttach();
+                        newRiGrpToAttach.setRStatus("A");
+                        newRiGrpToAttach.setAtSn(newAtSn);
+                        newRiGrpToAttach.setAtRev(0L);
+                        newRiGrpToAttach.setAttachmentGrp(newAttachmentGrp);
+                        newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
+                        session.save(newRiGrpToAttach);
+                    }
+                }
+
+                // Convert the existing G attachments for the first RI Src Result Audit into new RI attachments using the
+                // new attachment group we just created.
+                for (GCritAttach gCritAttach : gCritAttachs) {
                     long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
                     RiCritAttach newRiCritAttach = new RiCritAttach();
-                    String[] excluded = new String[]{"riCritAttachPk", "atSn", "atRev"};
-                    BeanUtils.copyProperties(riCritAttach, newRiCritAttach, excluded);
+                    String[] excluded = new String[]{"gCritAttachPk", "atSn", "atRev"};
+                    BeanUtils.copyProperties(gCritAttach, newRiCritAttach, excluded);
                     newRiCritAttach.setAtSn(newAtSn);
                     newRiCritAttach.setAtRev(0L);
                     session.save(newRiCritAttach);
@@ -526,39 +553,10 @@ public class ConvertRiResult {
                     newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
                     session.save(newRiGrpToAttach);
                 }
-            }
 
-            // Convert the existing G attachments for the first RI Src Result Audit into new RI attachments using the
-            // new attachment group we just created.
-            for (GCritAttach gCritAttach : gCritAttachs) {
-                long newAtSn = getNextId("RI_CRIT_ATTACH", "ATTACHMENT", first.getBusinessUnit());
-                RiCritAttach newRiCritAttach = new RiCritAttach();
-                String[] excluded = new String[]{"gCritAttachPk", "atSn", "atRev"};
-                BeanUtils.copyProperties(gCritAttach, newRiCritAttach, excluded);
-                newRiCritAttach.setAtSn(newAtSn);
-                newRiCritAttach.setAtRev(0L);
-                session.save(newRiCritAttach);
-                RiGrpToAttach newRiGrpToAttach = new RiGrpToAttach();
-                newRiGrpToAttach.setRStatus("A");
-                newRiGrpToAttach.setAtSn(newAtSn);
-                newRiGrpToAttach.setAtRev(0L);
-                newRiGrpToAttach.setAttachmentGrp(newAttachmentGrp);
-                newRiGrpToAttach.setBusinessUnit(first.getBusinessUnit());
-                session.save(newRiGrpToAttach);
-            }
 
-            Long riSrcResultPk = null;
-
-            // Check whether the last riSrcResultPk corresponds to an actual RI Src Result.
-            if (checkRiSrcResultPk(last.getRiSrcResultPk(), idents)) {
-                riSrcResultPk = last.getRiSrcResultPk();
-            } else if (checkRiSrcResultPk(first.getRiSrcResultPk(), idents)) {
-                riSrcResultPk = first.getRiSrcResultPk();
-            }
-
-            // Update the RI Src Result and RI Src Result Audit records to reflect the changes made, including increasing
-            // the revision.
-            if(!isNull(riSrcResultPk)) {
+                // Update the RI Src Result and RI Src Result Audit records to reflect the changes made, including increasing
+                // the revision.
                 RiSrcResult result = new RiSrcResult();
                 BeanUtils.copyProperties(last, result, new String[]{"riSrcResultPk"});
                 result.setRiSrcResultPk(riSrcResultPk);
