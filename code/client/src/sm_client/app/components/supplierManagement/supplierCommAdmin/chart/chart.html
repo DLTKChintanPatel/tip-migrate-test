@@ -4,11 +4,11 @@
             <div class="col-sm-6">
                 <label class="pull-right" >
                     {{vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART}}
-                    <input type="checkbox" id="showDelPerformChart" ng-disabled="vm.chartService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.chartService.commAdminData.showDelvryChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART, 'Show_Delivery_Perf_Chart', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:0')">
+                    <input type="checkbox" id="showDelPerformChart" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.showDelvryChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART, 'Show_Delivery_Perf_Chart', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:0')">
                 </label>
             </div>
             <div class="col-sm-3">
-                <select type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showDelvryChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='delPerformChart' ng-model="vm.chartService.commAdminData.periodsDelvryChart"
+                <select type="text" class="form-control input-sm" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showDelvryChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='delPerformChart' ng-model="vm.supplierCommAdminService.commAdminData.periodsDelvryChart"
                     ng-options="temp for temp in vm.availablePeriods" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART, 'Show_Delivery_Perf_Chart', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:1')"></select>
             </div>
             <div class="col-sm-3"></div>
@@ -18,16 +18,16 @@
                     </label>
             </div>
             <div class="col-sm-5">
-                <input type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showDelvryChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id="performChartLabel" ng-model="vm.chartService.commAdminData.prfmChartAvgLbl" ng-change="vm.updateField()" name="performChartLabel" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERFORMANCE_CHART_LABEL, 'Performance_Chart_Label', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:2')">
+                <input type="text" class="form-control input-sm" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showDelvryChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id="performChartLabel" ng-model="vm.supplierCommAdminService.commAdminData.prfmChartAvgLbl" ng-change="vm.updateField()" name="performChartLabel" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERFORMANCE_CHART_LABEL, 'Performance_Chart_Label', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:2')">
                 </div>
             <div class="col-sm-6">
                 <label class="pull-right" >
                     {{vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART}}
-                    <input type="checkbox" id="showQualPerformChart" ng-disabled="vm.chartService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.chartService.commAdminData.showQualityChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART, 'Show_Quality_Perf_Chart', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:3')">
+                    <input type="checkbox" id="showQualPerformChart" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.showQualityChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART, 'Show_Quality_Perf_Chart', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:3')">
                 </label>
             </div>
             <div class="col-sm-3">
-                <select type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showQualityChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='qualPerformChart' ng-model="vm.chartService.commAdminData.periodsQualityChart"
+                <select type="text" class="form-control input-sm" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showQualityChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='qualPerformChart' ng-model="vm.supplierCommAdminService.commAdminData.periodsQualityChart"
                     ng-options="temp for temp in vm.availablePeriods" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART, 'Show_Quality_Perf_Chart', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:4')"></select>
             </div>
             <div class="col-sm-12" style="padding: 5px;"> 
@@ -38,7 +38,7 @@
         </div>
             <div class="col-sm-12">
                     <label class="pull-right">
-                        <input type="checkbox" id="useAsDefaltLetter" ng-disabled="vm.chartService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.chartService.commAdminData.useAsPortalDefault" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].USE_AS_DEFAULT_MONTHLY_LETTER_TYPE, 'Use_as_Default_Monthly', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:5')" >
+                        <input type="checkbox" id="useAsDefaltLetter" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.useAsPortalDefault" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].USE_AS_DEFAULT_MONTHLY_LETTER_TYPE, 'Use_as_Default_Monthly', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:5')" >
                         {{vm.vari[0].USE_AS_DEFAULT_MONTHLY_LETTER_TYPE}}
                     </label>
                 </div> 

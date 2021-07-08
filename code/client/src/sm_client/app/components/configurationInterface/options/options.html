@@ -1145,6 +1145,57 @@
                 </div>
             </div>
         </div>
+        <div ng-if="vm.queryData.agentType == 'ReceiverOut'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RECEIVER_OUT}}">{{vm.vari[0].RECEIVER_OUT}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.receiverOut" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div ng-if="vm.queryData.agentType == 'MaterialTransactions'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MATERIAL_TRANSACTION}}">{{vm.vari[0].MATERIAL_TRANSACTION}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.materialTransaction" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div ng-if="vm.queryData.agentType == 'Operation'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION}}">{{vm.vari[0].OPERATION}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVICE_NAME}}">{{vm.vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.sapAgentServiceNames.operationOut" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>

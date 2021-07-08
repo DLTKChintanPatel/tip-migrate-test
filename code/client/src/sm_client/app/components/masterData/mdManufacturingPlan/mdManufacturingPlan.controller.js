@@ -1,4 +1,4 @@
-// LINT_TAG E080408F84A02B05A5967B255C59359CC6BD339BF9663E52CD27EDEEF00AB67
+// LINT_TAG BF9123EA2850A7A81D37C610ED740FCA34E2B05D62F69D0B14650FC9C9DA3670
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -18,7 +18,6 @@ class MdManufacturingPlanController extends masterDataController {
         this.userData = this.dataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
         this.vari = this.dataService.returnLanguage();
-        this.operationCodeAccessType = this.userData.menuAccessMap.MDfrmOperation953 ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N";
         this.routingAccessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N";
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
         this.hideRoutingTab = this.routingAccessType == "N";

@@ -1,4 +1,4 @@
-// LINT_TAG 41FFABEB63AE1AA82B82A978480D5EA16DA2F91F60FA6AE3F3A02758AB60CCC2
+// LINT_TAG 33211E417FB91D86630838335AFF01ED92CE78E38A4039BD087222EBDCED5037
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -74,7 +74,6 @@ class NonconformanceController extends ComponentController {
         this.okAction = () => {
             angular.element('#warningMessNc').modal('hide');
         };
-        this.ncSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
         this.domain.allAttachmentBarSettings = [];
@@ -1798,9 +1797,7 @@ class NonconformanceController extends ComponentController {
         if (this.canSaveNcSubscription()) {
             this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.ncSubscriptionSaveSuccessAction = () => {
-                angular.element('#ncSubscriptionModal').modal('hide');
-            };
+            angular.element('#ncSubscriptionModal').modal('hide');
         }
     }
 
@@ -2356,13 +2353,7 @@ class NonconformanceController extends ComponentController {
                         this.ncSubscriptionModified = false;
                         this.ncSubscriptionModifiedRow = null;
                         this.ncSubscriptionSavedRow = null;
-                        if (this.ncSubscriptionSaveSuccessAction) {
-                            this.ncSubscriptionSaveSuccessAction();
-                            this.ncSubscriptionSaveSuccessAction = null;
-                        } else {
-                            return this.getNcSubscription(ncsn, loginId, businessUnit);
-                        }
-                        return true;
+                        return this.getNcSubscription(ncsn, loginId, businessUnit);
                     }
                 });
             } else {
@@ -2384,19 +2375,12 @@ class NonconformanceController extends ComponentController {
                         this.ncSubscriptionModified = false;
                         this.ncSubscriptionModifiedRow = null;
                         this.ncSubscriptionSavedRow = null;
-                        if (this.ncSubscriptionSaveSuccessAction) {
-                            this.ncSubscriptionSaveSuccessAction();
-                            this.ncSubscriptionSaveSuccessAction = null;
-                        } else {
-                            return this.getNcSubscription(ncsn, loginId, businessUnit);
-                        }
-                        return true;
+                        return this.getNcSubscription(ncsn, loginId, businessUnit);
                     }
                 });
             }
         } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.loginId) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
-            this.ncSubscriptionSaveSuccessAction = null;
             this.okAction = () => {
                 let rows = this.getFilteredNcSubscriptionData();
                 angular.element('#warningMessNc').modal('hide');
@@ -2410,11 +2394,6 @@ class NonconformanceController extends ComponentController {
             angular.element('#warningMessNc').modal('show');
             return Promise.resolve(false);
         } else {
-            if (this.ncSubscriptionSaveSuccessAction) {
-                this.ncSubscriptionSaveSuccessAction();
-                this.ncSubscriptionSaveSuccessAction = null;
-                return Promise.resolve(false);
-            }
             return Promise.resolve(true);
         }
     }

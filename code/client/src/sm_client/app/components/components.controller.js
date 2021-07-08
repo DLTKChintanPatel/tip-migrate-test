@@ -1,4 +1,4 @@
-// LINT_TAG 1460F0D02F61962D0432FFC8535885E31F6DF3F8E0B0AE0B3530B545320CA705
+// LINT_TAG 5C7D4454AB6025947031B1653A5F9F52F599262BFB5D02FB637C8324D00C83
 /**
  * Base controller class
  */
@@ -2746,6 +2746,22 @@ class ComponentController {
             return deferred.resolve(0);
         }
         return deferred.promise;
+    }
+
+    //This Method is used to generate ID
+    generateHtmlElementIdName(id) {
+        return '#' + id;
+    }
+
+    //When findform is open form such a screen where background tab is not implemented as Component.
+    //Then tab of opened findform closes the tab of the background. So, to keep background tab opened we are displaying that particular element by using this method.
+    unhideBackgroundTab(tabElementId) {
+        let tabElement = angular.element(this.generateHtmlElementIdName(tabElementId));
+        setTimeout(() => {
+            tabElement.css({
+                'display': 'block'
+            });
+        }, 0);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F2D45BF364C71C51E7524CDEBAA13259818C00F221CE21BF92256200471DC1D0
+// LINT_TAG 6FF9E2917AD1F9234CF88CC8A50971762F6700535DBB9271C340F55D0306BBAA
 'use strict';
 
 import $log from 'hlog';
@@ -10,7 +10,8 @@ import {
     initGridStateStoring,
     activatePivotGrid,
     updatePivotGridConfig,
-    gridDoubleClick
+    gridDoubleClick,
+    getAllSortOptions
 } from './../../../grid/grid.controller';
 
 class SfeWorkOrderPriorityListController extends SfeWorkOrderPriorityController {
@@ -25,9 +26,9 @@ class SfeWorkOrderPriorityListController extends SfeWorkOrderPriorityController 
         this.sfeWorkOrderPriorityGridGenericName = this.enums.SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME;
         let self = this;
         this.sfeWorkOrderPriorityGridData = [];
+        this.timeout = $timeout;
 
         $scope.$on('SFE_WORK_ORDER_PRIORITY_RECORD_CHANGED', function (event, arg) {
-            self.loadData();
             self.changeSelectedRow();
         });
 
@@ -37,11 +38,6 @@ class SfeWorkOrderPriorityListController extends SfeWorkOrderPriorityController 
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-        });
-
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.originalGridData.slice(),
-            "paginate": false
         });
         this.loadData();
     }
@@ -53,11 +49,27 @@ class SfeWorkOrderPriorityListController extends SfeWorkOrderPriorityController 
             this.sfeWorkOrderPriorityGridData = [];
         }
         this.sfeWorkOrderPriorityGridConfig = this.getListGridConfig(this);
+        this.firstLoad = true;
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
+        this.domain.currentSfeWorkOrderPriorityGridResults = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.sfeWorkOrderPriorityGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.timeout(() => {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 100);
+        });
     }
 
     getListGridConfig(self) {
@@ -69,7 +81,11 @@ class SfeWorkOrderPriorityListController extends SfeWorkOrderPriorityController 
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": "virtual"
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -79,50 +95,41 @@ class SfeWorkOrderPriorityListController extends SfeWorkOrderPriorityController 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.sfeWorkOrderPriorityGridContainer);
 
-            if (this.domain.originalGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                let lastSelectedRow = self.domain.currentSelectedRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes(0);
-                    self.sfeWorkOrderPriorityRowData = e.component.getSelectedRowsData()[0];
-                    if (self.sfeWorkOrderPriorityRowData) {
-                        this.domain.currentSelectedRecord = self.sfeWorkOrderPriorityRowData;
+            if (self.domain.originalGridData && self.domain.originalGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
                     }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
+                        self.domain.currentSelectedRecord = self.domain.currentSfeWorkOrderPriorityGridResults[0];
+                    }
+                    self.domain.currentRecordIndex = self.domain.currentSfeWorkOrderPriorityGridResults.indexOf(self.domain.currentSelectedRecord);
+                    if (self.domain.currentRecordIndex > -1) {
+                        self.changeSelectedRow();
+                    }
                 }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.currentSfeWorkOrderPriorityGridResults = self.mapSource.store()._array;
-
-                if (filter || sortOptions) {
-                    self.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self.domain.currentSfeWorkOrderPriorityGridResults = items;
-                            if (!self.domain.firstLoad) {
-                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if (newCurrentRecordIndex === -1) {
-                                    self.domain.currentRecordIndex = 0;
-                                    self.setRecord(self.domain.currentSfeWorkOrderPriorityGridResults[self.domain.currentRecordIndex]);
-                                    self.changeSelectedRow();
-                                } else {
-                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
-                                }
-                            } else {
-                                self.domain.firstLoad = false;
-                            }
-                        });
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentSfeWorkOrderPriorityGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
                 }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.sfeWorkOrderPriorityGridContainer, self.sfeWorkOrderPriorityGridGenericName);
@@ -137,13 +144,36 @@ class SfeWorkOrderPriorityListController extends SfeWorkOrderPriorityController 
                     this.$state.go('app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.domain.currentRecordIndex = this.domain.currentSfeWorkOrderPriorityGridResults.indexOf(e.data);
                     this.changeSelectedRow();
                 }
             }
         };
 
         return gridConfig;
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.sfeWorkOrderPriorityGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.currentSfeWorkOrderPriorityGridResults.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.currentSfeWorkOrderPriorityGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.currentSfeWorkOrderPriorityGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
     }
 }
 
