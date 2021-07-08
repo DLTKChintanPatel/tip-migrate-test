@@ -1,4 +1,4 @@
-// LINT_TAG 9EB90E2231C6EA94AFFB48D7B6C272EDA116F1ABEF7FC49AA04DB08719E8E7B3
+// LINT_TAG 12E192B616AF1881D658D3BEF90F63DD9564F0AE953615884AF3D4A5314DEB33
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -113,7 +113,7 @@ class MDTaskCodeController extends CodeMaintenanceController {
     }
 
     disableReactivate() {
-        return this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+        return !(this.userData.menuAccessMap.MDfrmGTaskCodes953 && this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     setRecord(record) {
