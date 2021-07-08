@@ -1,4 +1,4 @@
-// LINT_TAG 6ADB4A25D9F8B22B5B6EF3650E012C27C34BA71EC36153A6AB9B8E8F0A831B8B
+// LINT_TAG B5B503182EE4CFB0CB0E85ABB50F1A3BB8A36D468C088EC69D1585804EA1E1BC
 'use strict';
 import $log from 'hlog';
 import gtTypeSetupController from '../gtType.controller';
@@ -82,9 +82,7 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
     getHistoryGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        // gridConfig.columns = this.gtTypeHistoryService.getGtTypeHistoryListGridColumns(this.vari[0]);
         gridConfig.columns = this.gtTypeHistoryService.getGTTypeHistoryListGridColumns(this.vari[0]);
-        //gridConfig.columns = this.gtTypeListService.getGTTypeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -98,10 +96,10 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
         };
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
-        //let superOnContentReady = gridConfig.onContentReady;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            //superOnContentReady(e);
+            superOnContentReady(e);
             let dataGrid = e.component;
             if (this.gtTypeHistoryList.length > 0) {
                 let keys = dataGrid.getSelectedRowKeys();
@@ -118,9 +116,9 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.gtTypeListGridContainer, self.gtTypeListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.gtTypeHistoryListGridContainer, self.gtTypeHistoryListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gtTypeListGridContainer, self.gtTypeListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.gtTypeHistoryListGridContainer, self.gtTypeHistoryListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

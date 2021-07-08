@@ -1,4 +1,4 @@
-// LINT_TAG 21B363D29A4D8EC380AF85C2FCDEF59190A84EF9A8A8895277516B9B3518653F
+// LINT_TAG 4AEA34EE4DE19E352108C613BFDEBEF0E3D82812146FD4ABD9E14B6828CE931A
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../../snParams.controller';
@@ -68,6 +68,7 @@ class SnParamsTraceableConfigDetailsController extends SnParamsController {
     selectOperationFind (selectedRows) {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.defaultOpcodeConfig = selectedRows[0].operationCode;
+            this.dataChanged();
         }
     }
 

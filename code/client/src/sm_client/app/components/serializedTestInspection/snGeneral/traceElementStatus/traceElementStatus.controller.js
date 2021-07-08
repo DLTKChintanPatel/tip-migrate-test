@@ -1,7 +1,6 @@
-// LINT_TAG A0A6004948ADDACFD9BBF0B2D40438F40426E9FF23134FF7EBD8AB1FFF2B997D
+// LINT_TAG D9B70241323DD9B8B5A86B0D34D98602DCB019FF1F2A16191B04A57C9796A544
 'use strict';
 import $log from 'hlog';
-//import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
@@ -49,15 +48,13 @@ class TraceElementStatusController extends ComponentController {
     }
 
     setRecord(record, scope, doBroadcast = true) {
-        // this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-        // this.domain.recordCreationInProcess = false;
+        this.domain.recordCreationInProcess = false;
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;
         this.domain.createNewDisable =  false;
         this.domain.saveDataDisable = true;
-        // this.domain.headerDisable = false;
         if (doBroadcast) {
             this.parentScope.$broadcast('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
         }
@@ -140,6 +137,9 @@ class TraceElementStatusController extends ComponentController {
                 "isUpdating":   !isDeleting && this.domain.selectedListRow.snTransCurrPk > 0 ? true : false,
                 "isDeleting":   isDeleting ? true : false,
             };
+            if (!params.isUpdating && !params.isDeleting && !this.validateData()) {
+                return;
+            }
             this.dataService.updateDelTraceElementStatus( params ).then( data =>{
                 $log.info( "saveDataToDb result: ", data );
                 if ( data.data.message ) {
@@ -183,57 +183,54 @@ class TraceElementStatusController extends ComponentController {
         }
     }
 
-    // createNewRecord(){
-    //     this.domain.recordCreationInProcess = true;
-    //     this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
-    //     this.domain.createNewDisable = true
-    //     this.domain.deleteDisable = true
+    validateData() {
+        if (!this.domain.selectedListRow.serialnum) {
+            this.warningMessage = this.vari[0].PLEASE_SERIALNUM;
+            angular.element("#traceElementStatusParentWarningModal").modal("show");
+            return false;
+        } else if (!this.domain.selectedListRow.partNumber) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_PART_NUMBER_BEFORE_CONTINUING;
+            angular.element("#traceElementStatusParentWarningModal").modal("show");
+            return false;
+        }
+        return true;
+    }
 
-    //     this.domain.selectedListRow = {};
-    //     this.domain.selectedListRow.snDevHistRptPk = 0;
-    //     this.domain.selectedListRow.isTextRevised = "F";
-    //     this.domain.selectedListRow.snRptType = "";
-    //     this.domain.selectedListRow.snRptTypeOrder = null;
-    //     this.domain.selectedListRow.listNc = "F";
-    //     this.domain.selectedListRow.listLinkedCa = "F";
-    //     this.domain.selectedListRow.listRiSummary = "F";
-    //     this.domain.selectedListRow.listIpSummary = "F";
-    //     this.domain.selectedListRow.listTiSummary = "F";
-    //     this.domain.selectedListRow.useDevHistOnly = "F";
-    //     this.domain.selectedListRow.showDevHistApproval = "F";
-    //     this.domain.selectedListRow.addPageFooter = "F";
-    //     this.domain.selectedListRow.pageFooterMtsn = 0;
-    //     this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
+    createNewRecord() {
+        this.domain.recordCreationInProcess = true;
+        this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
 
-    //     // this.$state.go( "app.snprocreporttype.snprocreporttypegeneral", {},  { "reload": 'app.snprocreporttype.snprocreporttypegeneral' } );
-    // }
+        this.domain.selectedListRow = {};
+        this.domain.selectedListRow.snDevHistRptPk = 0;
+        this.domain.selectedListRow.isTextRevised = "F";
+        this.domain.selectedListRow.snRptType = "";
+        this.domain.selectedListRow.snRptTypeOrder = null;
+        this.domain.selectedListRow.listNc = "F";
+        this.domain.selectedListRow.listLinkedCa = "F";
+        this.domain.selectedListRow.listRiSummary = "F";
+        this.domain.selectedListRow.listIpSummary = "F";
+        this.domain.selectedListRow.listTiSummary = "F";
+        this.domain.selectedListRow.useDevHistOnly = "F";
+        this.domain.selectedListRow.showDevHistApproval = "F";
+        this.domain.selectedListRow.addPageFooter = "F";
+        this.domain.selectedListRow.pageFooterMtsn = 0;
+        this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
+
+        this.$state.go( "app.traceelementstatus.traceelementstatusformview", {},  { "reload": 'app.traceelementstatus.traceelementstatusformview' } );
+        this.domain.dataChanged = true;
+    }
 
     cancelEdit () {
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.dataChanged = false;
-        // this.domain.recordCreationInProcess = false;
+        this.domain.recordCreationInProcess = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
         this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
-
-    // validateData(){
-    //     let isValid = true;
-    //     this.warningMessage = "";
-    //     if(!this.domain.selectedListRow.snRptType){
-    //         this.warningMessage = this.vari[0].PLEASE_ENTER_SN_REPORT_SETUP_TYPE;
-    //     }
-    //     else if(!this.domain.selectedListRow.snRptTypeOrder){
-    //         this.warningMessage = this.vari[0].PLEASE_ENTER_A_DISAPLAY_ORDER;
-    //     }
-
-    //     if(this.warningMessage){
-    //         isValid = false;
-    //         angular.element( "#traceElementStatusParentWarningModal" ).modal( "show" );
-    //     }
-    //     return isValid;
-    // }
 
     dataModified() {
         if (!this.isTraceElementStatusViewOnly() ) {

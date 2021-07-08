@@ -1,4 +1,4 @@
-// LINT_TAG A3F995F19D20442FD18E8AA28D3997758585E9D978DC338D77C3284D3F03DB44
+// LINT_TAG D23AA21FD18943A71D8CDAE259C262F628F1493DF97037262FB1F1E72406C19B
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -44,6 +44,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.mdManufacturingPlanAuditTrailListGenericName = this.enums.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_GENERIC_NAME;
         this.mdManufacturingPlanAuditTrailListGridData = [];
         this.queryButton = false;
+        this.hasSavedAttachmentBars = false;
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -113,6 +114,10 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.initializeChangeCommentsAttachmentBar();
         this.loadManufacturingPlanComments('#planComments');
         this.initializePlanCommentsAttachmentBar();
+        this.domain.allAttachmentBarSettings = [
+            this.changeCommentsAttachmentSettings,
+            this.planCommentsAttachmentSettings
+        ];
     }
 
     initializeChangeCommentsAttachmentBar() {

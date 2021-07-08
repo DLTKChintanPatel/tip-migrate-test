@@ -1,4 +1,4 @@
-// LINT_TAG 7BFB348022C2265FBBCCB8734DB9B19D6C2AFECCE8F230EE92F15F0EE0EF4571
+// LINT_TAG 88BD9C0C1DEE2CA6CB770BC2FC7B0CD0C6EF7F425E0C64A6679DC192A8E0E516
 'use strict';
 
 class Enums {
@@ -11,6 +11,7 @@ class Enums {
         this.MODULE_NAME.CH = 'CH';
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
+        this.MODULE_NAME.APQ = 'APQ';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
@@ -1755,6 +1756,10 @@ class Enums {
         // RSK Type Relation Process Report Grid
         this.RSK_TYPE_REL_PROCESS_REPORT_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";
         this.RSK_TYPE_REL_PROCESS_REPORT_GENERIC_NAME = "rskTypeRelProcessReportGenericName";
+
+        //GT Type History Grid
+        this.GT_TYPE_HISTORY_LIST_GRID_CONTAINER = "gtTypeHistoryListGridContainer";
+        this.GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "gtTypeHistoryListGenericName";
     }
 }
 

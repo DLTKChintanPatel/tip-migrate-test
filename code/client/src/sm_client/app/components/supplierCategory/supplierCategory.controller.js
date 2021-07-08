@@ -1,4 +1,4 @@
-// LINT_TAG ED493D7CEF0E162FB04E5B0D553E1BF6A40EC11892C9ACB8E4150071DD6DFECD
+// LINT_TAG E73B9D3E0D80BE007D8F98D7F7F7B4627EE566BC8177C2050CF665A7485F3C0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1473,18 +1473,8 @@ class SupplierCategoryController extends ComponentController {
         this.qualitativeTotal(this.qicWeightsData);
     }
 
-    onDefaultContact1Change() {
-        this.isSrCategroyUpdated = true;
-        //this.isSrCategoryDefaultLoginUpdated = true;
-    }
-
     onDefaultContact1Blur() {
         this.validateInternalContact("defaultInternalContact1");
-    }
-
-    onDefaultContact2Change() {
-        this.isSrCategroyUpdated = true;
-        //this.isSrCategoryDefaultApprovalGroupUpdated = true;
     }
 
     onDefaultContact2Blur() {
@@ -1749,6 +1739,7 @@ class SupplierCategoryController extends ComponentController {
         angular.element("#loginIdQuery").modal("hide");
         if (selectedRowsData && selectedRowsData.length > 0) {
             this[this.loginIdFindFromData] = selectedRowsData[0].loginId;
+            this.updateField();
         }
 
         angular.element('#' + this.selectedTab).trigger('click');

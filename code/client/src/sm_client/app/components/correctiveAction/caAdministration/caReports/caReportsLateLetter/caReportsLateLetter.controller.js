@@ -1,4 +1,4 @@
-// LINT_TAG BC815B5056D94000B8AB47AC2AAD171CB7DAAB5693BC0AE8A05ED5D824D090FB
+// LINT_TAG 4DE4FF7CDFD005CE07256261053CF0624595C61962544DC8B866ED68C2B40AF3
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -112,7 +112,7 @@ class caReportsLateLetterController extends caReportsController {
     prepParamsForReport () {
         let params = {
             "caType":        this.record.caType != undefined ? this.record.caType : "",
-            "caNumber":      this.record.caNumber != undefined ? this.record.caNumber : "",
+            "canumber":      this.record.caNumber != undefined ? this.record.caNumber : "",
             "siteCode":      this.record.siteCode != undefined ? this.record.siteCode : "",
             "caPn":          this.record.caPn != undefined ? this.record.caPn : "",
             "caLocation":    this.record.caLocation != undefined ? this.record.caLocation : "",
@@ -126,6 +126,7 @@ class caReportsLateLetterController extends caReportsController {
             "actionLetter":  this.record.actionLetter == 'T' ? true : false,
             "includeImage":  this.record.includeImage,
             "businessUnit":  this.userData.businessUnit,
+            "caSupPn":       this.record.caSupPn ? this.record.caSupPn : ""
         };
 
         return params;
