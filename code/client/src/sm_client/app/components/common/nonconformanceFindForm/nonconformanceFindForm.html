@@ -233,17 +233,17 @@
     </div>
 </div>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ></tipworkorderfindform>
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm' ></tipsupplierfindform>
-<tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ></tipreceiverfindform>
-<tipcommodityfindform lang='vm.vari[0]' pagescope='vm'></tipcommodityfindform>
-<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
-<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
-<tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
-<tipworkcenterfind lang='vm.vari[0]' pagescope='vm' ></tipworkcenterfind>
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
-<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
-<tipprogramfindform lang='vm.vari[0]' pagescope='vm' ></tipprogramfindform>
-<tippartcriticalityfindform lang='vm.vari[0]' pagescope='vm'></tippartcriticalityfindform>
-<tipproductgroupfindform lang='vm.vari[0]' pagescope='vm'></tipproductgroupfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipPartNumberFindForm"></tippartnumberfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipWorkOrderFindForm" ></tipworkorderfindform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipSupplierFindForm" ></tipsupplierfindform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipReceiverFindForm" ></tipreceiverfindform>
+<tipcommodityfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipCommodityFindForm"></tipcommodityfindform>
+<tipfactoryfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipFactoryFindForm"></tipfactoryfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipLocationFindForm"></tiplocationfindform>
+<tipcustomerfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipCustomerFindForm"></tipcustomerfindform>
+<tipworkcenterfind lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipWorkCenterFindForm" ></tipworkcenterfind>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipProcessCodeFindForm"></tipprocesscodefindform>
+<tipprojectfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipProjectFindForm"></tipprojectfindform>
+<tipprogramfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipProgramFindForm" ></tipprogramfindform>
+<tippartcriticalityfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipPartCriticalityFindForm"></tippartcriticalityfindform>
+<tipproductgroupfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipProductGroupFindForm"></tipproductgroupfindform>
