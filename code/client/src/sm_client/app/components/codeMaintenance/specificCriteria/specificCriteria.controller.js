@@ -1,4 +1,4 @@
-// LINT_TAG B4CABA876AFFFA5F48BE3CDC226782EC1DAE35474A380E3796785B3D15152E4C
+// LINT_TAG A5CAA4A040F5F94D8AD09B4F27813C2179EFE46CEFB0C0597FD4E555E69928DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -421,6 +421,7 @@ class SpecificCriteriaController extends ComponentController {
             this.domain.recordCreationInProcess = false;
             this.domain.headerDisable = false;
             this.domain.headerData = {};
+            this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
             if (this.userData.restrictCustomer) {
                 this.domain.headerData.customerNumber = this.userData.restrictCustomer;
             }
@@ -504,7 +505,7 @@ class SpecificCriteriaController extends ComponentController {
                     self.domain.selectedListRow = null;
                     self.domain.modifiedCritRecord = null;
                     self.updateHeaderInfo();
-                    self.$state.go("app.specificcriteria.specificcriterialist");
+                    self.$state.go("app.specificcriteria.specificcriterialist", {}, { "reload": 'app.specificcriteria.specificcriterialist' });
                 }
             });
         }
@@ -539,9 +540,14 @@ class SpecificCriteriaController extends ComponentController {
                 } else {
                     // this.domain.modifiedCritRecord = null;
                     isSuccess = true;
+                    let modifiedRowIndex = this.domain.criteriaGridData.findIndex(row => row.ipCriteriaPk == this.domain.modifiedCritRecord.ipCriteriaPk);
                     if ( params.isUpdating ) {
+                        if (modifiedRowIndex > -1) {
+                            this.domain.criteriaGridData[modifiedRowIndex] = data.data.critRecord;
+                        }
                         this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                     } else {
+                        this.domain.criteriaGridData.push(data.data.critRecord);
                         this.domain.currentGridResults.push( data.data.critRecord );
                         this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                         // this.domain.criteriaGridData.push( data.data.critRecord );
@@ -1463,6 +1469,14 @@ class SpecificCriteriaController extends ComponentController {
                     });
             }
         }
+    }
+
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 }
 
