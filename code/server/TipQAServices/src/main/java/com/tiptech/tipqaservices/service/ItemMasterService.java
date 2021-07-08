@@ -1,4 +1,4 @@
-// LINT_TAG 623A57104641C874262BDA124A7F202120E666659046217655CEA8503235878B
+// LINT_TAG 1657EE16FBB22471365564B4B3AF2DD51EB6FB6E67B1215CB6A083D75E003C8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,7 +156,10 @@ public class ItemMasterService {
     public List<ImCustomData> getFlowableItemMasterCustomElementData(long gitemMasterPk, String businessUnit) throws Exception {
         List<CustomElementDTO> flowableElements = getFlowableElementsFromItemMasterUiConfig(gitemMasterPk, businessUnit);
         List<Long> flowableElementIds = flowableElements.stream().map(record -> record.getElementId()).collect(Collectors.toList());
-        List<ImCustomData> savedFlowableCustomElementData = customElementDAO.getImCustomElementData(gitemMasterPk, "itemMasterPartNumber", flowableElementIds, businessUnit);
+        List<ImCustomData> savedFlowableCustomElementData = new ArrayList<>();
+        if(!flowableElementIds.isEmpty()) {
+             savedFlowableCustomElementData = customElementDAO.getImCustomElementData(gitemMasterPk, "itemMasterPartNumber", flowableElementIds, businessUnit);
+        }
         return savedFlowableCustomElementData;
     }
 
