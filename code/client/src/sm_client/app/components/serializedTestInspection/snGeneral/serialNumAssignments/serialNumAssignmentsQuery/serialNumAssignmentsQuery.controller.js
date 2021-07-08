@@ -1,4 +1,4 @@
-// LINT_TAG 88F42B0E500D3FFE2489AE494C35C348DD834C4110F4773155DDBBCEBDE61FBA
+// LINT_TAG 87132670F35210914F9B401B3E83803B264A6C1F8763A1FADD3367A9701D592
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -18,6 +18,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         super('serialNumAssignmentsQuery', dataService, serialnumassignmentsdomain, serialNumAssignmentsQueryService, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location =  $location;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.domain = serialnumassignmentsdomain;
         this.serialNumAssignmentsQueryService = serialNumAssignmentsQueryService;
@@ -28,6 +29,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.findFormLoaded = {};
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -140,8 +142,11 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
     }
 
     openModelNumberFindFormModal() {
-        angular.element("#modelNumberQuery").modal("show");
-        openModelNumberFindForm(this);
+        this.findFormLoaded.tipModelNumberFindForm = true;
+        this.timeout(() => {
+            angular.element("#modelNumberQuery").modal("show");
+            openModelNumberFindForm(this);
+        }, 0);
     }
 
     modelNumberFindFormGridClickOK(selectedListRow) {
@@ -185,11 +190,14 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
     }
 
     openOperationFindFormModal() {
-        angular.element("#OperationFind").modal("show");
-        let params = {
-            "appliesTo": []
-        };
-        openOperationFindForm(this, params, false);
+        this.findFormLoaded.tipOperationFindForm = true;
+        this.timeout(() => {
+            angular.element("#OperationFind").modal("show");
+            let params = {
+                "appliesTo": []
+            };
+            openOperationFindForm(this, params, false);
+        }, 0);
     }
 
     selectOperationFind(selectedListRows) {
@@ -199,8 +207,11 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
     }
 
     openLocationFindFormModal() {
-        angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, { "moduleType": "SN" }, false);
+        this.findFormLoaded.tipLocationFindForm = true;
+        this.timeout(() => {
+            angular.element("#locationQuery").modal("show");
+            openLocationFindForm(this, { "moduleType": "SN" }, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRows) {
@@ -211,8 +222,11 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
     }
 
     openSerialAssignFindFormModal() {
-        angular.element("#serialAssignQuery").modal("show");
-        openSerialAssignFindForm(this, null, null);
+        this.findFormLoaded.tipSerialAssignFindForm = true;
+        this.timeout(() => {
+            angular.element("#serialAssignQuery").modal("show");
+            openSerialAssignFindForm(this, null, null);
+        }, 0);
     }
 
     serialAssignFindFormGridClickOK(selectedListRow) {
@@ -223,8 +237,11 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
     }
 
     openProjectFindFormModal() {
-        angular.element("#projectQuery").modal("show");
-        openProjectFindForm(this, {}, false, false);
+        this.findFormLoaded.tipProjectFindForm = true;
+        this.timeout(() => {
+            angular.element("#projectQuery").modal("show");
+            openProjectFindForm(this, {}, false, false);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRows) {
@@ -249,8 +266,11 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
     }
 
     openContractFindFormModal() {
-        angular.element("#contractQuery").modal("show");
-        openContractFindForm(this, false);
+        this.findFormLoaded.tipContractFindForm = true;
+        this.timeout(() => {
+            angular.element("#contractQuery").modal("show");
+            openContractFindForm(this, false);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRows) {
@@ -262,8 +282,11 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
     }
 
     openCustomerFindFormModal() {
-        angular.element("#customerQuery").modal("show");
-        openCustomerFindForm(this);
+        this.findFormLoaded.tipCustomerFindForm = true;
+        this.timeout(() => {
+            angular.element("#customerQuery").modal("show");
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRows) {
@@ -274,8 +297,11 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
     }
 
     openLoginIdFindFormModal () {
-        angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this, false);
+        this.findFormLoaded.tipLoginIdFindForm = true;
+        this.timeout(() => {
+            angular.element("#loginIdQuery").modal("show");
+            openLoginIdFindForm(this, false);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK (selectedRowData) {
