@@ -1,4 +1,4 @@
-// LINT_TAG CDA3BA86FD4861B18CE44237F0CCA815958938E6FFD4C90BC41272575B4FF4C8
+// LINT_TAG 5308B8DD64F91186170F51AB7A430272EF6F1A2611F4E690DE66C42379FFCB1F
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -49,7 +49,6 @@ class CorrectiveActionController extends ComponentController {
             "headerImage":             true,
             "businessUnit":            this.userData.businessUnit
         };
-        this.caSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
         this.vari = this.dataService.returnLanguage();
@@ -1472,11 +1471,9 @@ class CorrectiveActionController extends ComponentController {
         if (this.canSaveCaSubscription()) {
             this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.caSubscriptionSaveSuccessAction = () => {
-                this.timeout(() => {
-                    angular.element('#caSubscriptionCloseButton').trigger('click');
-                }, 0);
-            };
+            this.timeout(() => {
+                angular.element('#caSubscriptionCloseButton').trigger('click');
+            }, 0);
         }
     }
 
@@ -1916,15 +1913,10 @@ class CorrectiveActionController extends ComponentController {
                         this.caSubscriptionModified = false;
                         this.caSubscriptionModifiedRow = null;
                         this.caSubscriptionSavedRow = null;
-                        if (this.caSubscriptionSaveSuccessAction) {
-                            this.caSubscriptionSaveSuccessAction();
-                            this.caSubscriptionSaveSuccessAction = null;
-                        } else {
-                            this.getCaSubscription(casn, loginId, businessUnit);
-                            if (this.addCaSubTemplate) {
-                                this.addCaSubTemplate = false;
-                                this.insertNewCaSubscriptionTemplate();
-                            }
+                        this.getCaSubscription(casn, loginId, businessUnit);
+                        if (this.addCaSubTemplate) {
+                            this.addCaSubTemplate = false;
+                            this.insertNewCaSubscriptionTemplate();
                         }
                     }
                 });
@@ -1948,22 +1940,16 @@ class CorrectiveActionController extends ComponentController {
                         this.caSubscriptionModified = false;
                         this.caSubscriptionModifiedRow = null;
                         this.caSubscriptionSavedRow = null;
-                        if (this.caSubscriptionSaveSuccessAction) {
-                            this.caSubscriptionSaveSuccessAction();
-                            this.caSubscriptionSaveSuccessAction = null;
-                        } else {
-                            this.getCaSubscription(casn, loginId, businessUnit);
-                            if (this.addCaSubTemplate) {
-                                this.addCaSubTemplate = false;
-                                this.insertNewCaSubscriptionTemplate();
-                            }
+                        this.getCaSubscription(casn, loginId, businessUnit);
+                        if (this.addCaSubTemplate) {
+                            this.addCaSubTemplate = false;
+                            this.insertNewCaSubscriptionTemplate();
                         }
                     }
                 });
             }
         } else if (this.caSubscriptionModified && !this.caSubscriptionModifiedRow.loginId) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
-            this.caSubscriptionSaveSuccessAction = null;
             this.okAction = () => {
                 let rows = this.getFilteredCaSubscriptionData();
                 angular.element('#warningMessCa').modal('hide');
@@ -1977,11 +1963,6 @@ class CorrectiveActionController extends ComponentController {
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.getFocusOnEditedLoginId();
             });
-        } else {
-            if (this.caSubscriptionSaveSuccessAction) {
-                this.caSubscriptionSaveSuccessAction();
-                this.caSubscriptionSaveSuccessAction = null;
-            }
         }
     }
 
