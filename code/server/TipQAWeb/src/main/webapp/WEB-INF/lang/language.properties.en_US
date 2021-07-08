@@ -10736,3 +10736,4 @@ PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED = Based on your Security Group pa
 DUPLICATE_TEMPLATE_NAME = A duplicate Active Task Plan Template Name already exists in the database. Please re-enter.SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION = Supplier, PO Number, Release Number and PO Line Number combination
 NO_VALID_APQ_TYPES=There are no APQ Types available to select from.
 ALLOW_USER_TO_VIEW_DISPOSITION_TAB_PRIOR_TO_THE_STATUS_OF_WCL=Allow user to view Disposition Tab prior to the status of WCL
+EXPORT_LICENSE_PREPARE_EXPIRE_WARN = The Date prepared should be less than or equal to License Valid Till.
