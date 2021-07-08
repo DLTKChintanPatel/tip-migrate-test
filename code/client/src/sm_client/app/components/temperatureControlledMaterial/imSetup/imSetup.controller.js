@@ -1,5 +1,5 @@
 
-// LINT_TAG 63E185D267A63C9C4EEAED601A84359D7A49202D14A85F08D5CF95580CD0666F
+// LINT_TAG A1D0F0669E6B1DA2A33CBE233C983B8A0712382CDA3858C632E84695A02AFFBE
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -138,7 +138,7 @@ class ImSetupController extends ComponentController {
 
     createNewImSetup() {
         let maxRevision = this.domain.revisionHistoryData[0] ? this.domain.revisionHistoryData[0].revision : 0;
-        this.domain.lastSelectedRecord = this.domain.currentSelectedRecord;
+        this.domain.lastSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
         if (maxRevision > 0 && this.domain.currentSelectedRecord.revision < maxRevision) {
             this.messageDialogBoxService.show(this.getVariMessage('SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(res => {
@@ -150,14 +150,12 @@ class ImSetupController extends ComponentController {
                 });
         } else if (maxRevision == 0) {
             this.domain.currentSelectedRecord = this.domain.getDefaultSetup();
-            this.domain.currentSelectedRecord.matlAllocProjectValidate = true;
             this.domain.currentSelectedRecord.commentsMtsn = 0;
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.startNewSetup();
         } else {
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.domain.currentSelectedRecord.matlAllocProjectValidate = true;
             this.domain.currentSelectedRecord.commentsMtsn = 0;
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
