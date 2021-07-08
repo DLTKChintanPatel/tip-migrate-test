@@ -151,6 +151,51 @@ Begin
 
 	end;
 
+	set @ex = dbo.tableExists('G_CHAR_MNGMNT_BUBBLES');
+	if @ex < 1
+	begin
+      CREATE TABLE G_CHAR_MNGMNT_BUBBLES (
+        BUBBLE_NO numeric(10,0) NOT NULL,
+        BUBBLE_LOCATION nvarchar(MAX),
+        BUBBLE_STATE nvarchar(1) NULL,
+        BUBBLE_TEXT nvarchar(255) NULL,
+        BUBBLE_TYPE nvarchar(1) NULL,
+        BUSINESS_UNIT nvarchar(3) NOT NULL,
+        DATE_MODIFIED datetime NOT NULL,
+        WHO_MODIFIED nvarchar(8) NOT NULL,
+        REVISION numeric(10,0) NOT NULL,
+	      R_STATUS nvarchar(1) NOT NULL,
+        G_CHAR_MANAGEMENT_PK numeric(10,0) NOT NULL,
+        G_CHAR_MNGMNT_BUBBLES_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+        CONSTRAINT G_CHAR_MNGMNT_BUBBLES_PK PRIMARY KEY (G_CHAR_MNGMNT_BUBBLES_PK)
+      );
+
+	end;
+
+	set @ex = dbo.tableExists('G_CHAR_MNGMNT_BUBBLES_HIST');
+	if @ex < 1
+	begin
+      CREATE TABLE G_CHAR_MNGMNT_BUBBLES_HIST (
+        BUBBLE_NO numeric(10,0) NOT NULL,
+        BUBBLE_LOCATION nvarchar(MAX),
+        BUBBLE_STATE nvarchar(1) NULL,
+        BUBBLE_TEXT nvarchar(255) NULL,
+        BUBBLE_TYPE nvarchar(1) NULL,
+        BUSINESS_UNIT nvarchar(3) NOT NULL,
+        DATE_MODIFIED datetime NOT NULL,
+        WHO_MODIFIED nvarchar(8) NOT NULL,
+        REVISION numeric(10,0) NOT NULL,
+	      R_STATUS nvarchar(1) NOT NULL,
+        G_CHAR_MANAGEMENT_PK numeric(10,0) NOT NULL,
+        G_CHAR_MNGMNT_BUBBLES_PK numeric(10,0) NOT NULL,
+        G_CHAR_MNGMNT_BUBBLES_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
+        CONSTRAINT G_CHAR_MNGMNT_BUBBLES_HIST_PK PRIMARY KEY (G_CHAR_MNGMNT_BUBBLES_HIST_PK)
+      );
+
+      CREATE UNIQUE INDEX G_CHAR_MNGMNT_BUBBLES_HIST001 ON G_CHAR_MNGMNT_BUBBLES_HIST (G_CHAR_MNGMNT_BUBBLES_PK, REVISION);
+
+	end;
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

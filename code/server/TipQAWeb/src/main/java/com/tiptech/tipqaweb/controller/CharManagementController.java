@@ -1,8 +1,9 @@
-// LINT_TAG DF1EC67BBBFD67BF2749F7323DBA154F002BCDA39851B3B7E58083AD83C23681
+// LINT_TAG 299B3870638FA86585BD8AA11D2DE3582B34C808E7A768A5BAE6884E1DFA94E1
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CharManagementBubblesDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
@@ -98,6 +99,21 @@ public class CharManagementController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getCharManagementBubbles", method = RequestMethod.PUT)
+    public CharManagementBubblesDTO getCharManagementBubbleList(@RequestBody CharManagementDataRequestDTO request) {
+        CharManagementBubblesDTO response = new CharManagementBubblesDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getCharManagementBubbleList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
