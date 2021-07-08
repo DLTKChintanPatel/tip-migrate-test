@@ -92,7 +92,7 @@
                     {{vm.vari[0].APPROVALS}}
                 </a>
             </li>
-            <li id="dmRelease" role="presentation" ui-sref-active="active">
+            <li id="dmRelease" role="presentation" ui-sref-active="active" ng-if="vm.userData.menuAccessMap.DMtsRelease659">
                 <a id="tab_4" ng-attr-title="{{vm.vari[0].RELEASE}}" class="inner_tab wrap-lablel" ui-sref="app.documentmanagement.dmprocess.dmrelease"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].RELEASE}}
