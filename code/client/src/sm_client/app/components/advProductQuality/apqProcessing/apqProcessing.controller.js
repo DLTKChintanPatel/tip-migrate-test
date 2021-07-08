@@ -1,4 +1,4 @@
-// LINT_TAG ECF8FDB4729CDC9F1F7CAAC7F6F1B194027076849523B5C917D5E6C6502CB20D
+// LINT_TAG C4F425781E79D466D3C7E371D34EED7D34C0FE9202DE780C18228CE53E3E798B
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -333,12 +333,12 @@ class ApqProcessingController extends AdvProductQualityController {
             {
                 "id":       'Green',
                 "name":     'Green',
-                "disabled": this.domain.getApqType().scheduleAutomation == "A"
+                "disabled": this.domain.getApqType() && this.domain.getApqType().scheduleAutomation == "A"
             },
             {
                 "id":       'Red',
                 "name":     'Red',
-                "disabled": this.domain.getApqType().scheduleAutomation == "A"
+                "disabled": this.domain.getApqType() && this.domain.getApqType().scheduleAutomation == "A"
             },
             {
                 "id":       'Suspended',
