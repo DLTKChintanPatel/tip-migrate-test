@@ -1,4 +1,4 @@
-// LINT_TAG F036E660C63AD8BDF183C4C7C1DD13C7B99EEBD5DF9827A79BF040E7DE5DAD5A
+// LINT_TAG 9A643467BDF2AD5BEA986D48F515A3FEE1304CA98F47FEBEA9D1C84BB1DD9454
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,7 +47,7 @@ class LoginIdFindFormController {
     }
 
     findLoginIdCodes() {
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#findlogResult').trigger('click');
         }, 200);
         this.loginIdListGridData = [];
@@ -259,12 +259,12 @@ class LoginIdFindFormController {
         }
     }
 
-    getElementIdName(id) {
+    generateHtmlElementIdName(id) {
         return '#' + id;
     }
 
     unhideBackgroundTab(tabElementId) {
-        let tabElement = angular.element(this.getElementIdName(tabElementId));
+        let tabElement = angular.element(this.generateHtmlElementIdName(tabElementId));
         tabElement.css({
             'display': 'block'
         });
