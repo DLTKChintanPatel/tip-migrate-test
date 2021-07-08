@@ -1,4 +1,4 @@
-// LINT_TAG 29E4EDAB65A3022934E84E54C184C3FB42AC509AF842647BE0FFDDE1FD25AF63
+// LINT_TAG B1CE52BF9B2D3B006F18E1B4B51FA3C4EA8F7570E1B2BDF5AB53811F13BA691C
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -181,7 +181,8 @@ class PoLineController extends PurchasingDetailController {
         let self = this;
 
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0]);
+        let isShipmentReadOnly = (this.poLineService.currentPOLine.shipments.length == 0);
+        gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0], isShipmentReadOnly);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         let superCustomizeColumns = gridConfig['customizeColumns'];
@@ -234,16 +235,6 @@ class PoLineController extends PurchasingDetailController {
                 };
             }
 
-            if (e.parentType == 'dataRow' && e.dataField == 'releaseNumber') {
-                e.editorOptions.min = this.MIN_MEASUREMENT;
-                e.editorOptions.max = this.MAX_MEASUREMENT;
-            }
-
-            if (e.parentType == 'dataRow' && e.dataField == 'poLine') {
-                e.editorOptions.min = this.MIN_MEASUREMENT;
-                e.editorOptions.max = this.MAX_MEASUREMENT;
-            }
-
             if (e.parentType == 'dataRow' && e.dataField == 'shipmentNumber') {
                 e.editorOptions.min = this.MIN_MEASUREMENT;
                 e.editorOptions.max = this.MAX_MEASUREMENT;
@@ -272,6 +263,22 @@ class PoLineController extends PurchasingDetailController {
                     index++;
                     e.component.selectRowsByIndexes([ index ]);
                     e.jQueryEvent.stopPropagation();
+                }
+            }
+        };
+
+        gridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);
+            e.data.releaseNumber = this.poLineService.currentPOLine.releaseNumber;
+            e.data.poLine = this.poLineService.currentPOLine.poLine;
+            e.data.shipmentNumber = (this.poLineService.currentPOLine.shipments.length > 0) ? this.poLineService.currentPOLine.shipments[0].shipmentNumber : 0;
+        };
+
+        gridConfig['onEditingStart'] = (e) => {
+            $log.info('onEditingStart', e);
+            if (e.column && e.column.dataField == 'shipmentNumber') {
+                if (this.poLineService.currentPOLine.shipments.length == 0) {
+                    e.cancel = true;
                 }
             }
         };
@@ -452,6 +459,14 @@ class PoLineController extends PurchasingDetailController {
         params.poNumber = po;
         params.masterBusinessUnit = dataGrid.cellValue(0, "origBusinessUnit");
         params.shipmentNum = dataGrid.cellValue(0, "shipmentNumber");
+        if (this.poLineService.currentPOLine.shipments.length > 0) {
+            let found = this.poLineService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
+            if (!found) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER;
+                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return ;
+            }
+        }
         self.poLineService.createClause(params).then(response => {
             if (response != null) {
                 if (response.message) {

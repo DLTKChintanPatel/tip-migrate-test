@@ -1,4 +1,4 @@
-// LINT_TAG F6EAF4316C3C3D757DB416D2C81EFE67529F987F5BF12778FAEADC0D6B92A646
+// LINT_TAG 36E6222F0402363F1D08C385A9A1E2696E767A36535064A9DEDD851568FD32D2
 'use strict';
 import ImSetupController from '../imSetup.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
@@ -111,9 +111,10 @@ class CommentsController extends ImSetupController {
                 } else if (!this.hasSavedAttachmentBars) {
                     event.preventDefault();
                     let goingToState = super.getGoingToState();
+                    let goingToStateParams = super.getGoingToStateParams();
                     saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                         this.hasSavedAttachmentBars = true;
-                        this.$state.go(goingToState);
+                        this.$state.go(goingToState, goingToStateParams);
                     });
                 }
                 doLogout = false;

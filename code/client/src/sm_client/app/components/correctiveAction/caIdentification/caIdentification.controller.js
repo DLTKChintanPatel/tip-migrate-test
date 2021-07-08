@@ -1,4 +1,4 @@
-// LINT_TAG E050A096F217267E17D423704089380D53189619960F105D64565ED4CD026CB9
+// LINT_TAG 9688FAA529E3D064BD25EF5323A6717B9D5ADEE620ADEB0CB21F5A6564E8A67D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1322,7 +1322,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "dropdownselection":       "fracasIdentifierList",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
@@ -2371,7 +2371,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     enableDisableFields() {
         if (this.caType) {
-            let caRevsStat = this.caRecord ? this.caRecord.caStatus.match(/^(WA|WCL|CLS)$/) : false;
+            let caRevsStat = this.caRecord && this.caRecord.caStatus ? this.caRecord.caStatus.match(/^(WA|WCL|CLS)$/) : false;
             this.setElementState("caBuyer", this.caType.lockBuyerFld, this.caType.buyerValidate, "F");
             this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", this.caType.editProjContWoReverse);
             this.setElementState("caDateCreat", this.caType.lockDateCreated, "O", "F");

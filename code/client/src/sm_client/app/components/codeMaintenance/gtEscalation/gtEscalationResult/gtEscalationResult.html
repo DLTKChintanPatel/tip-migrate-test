@@ -11,7 +11,7 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.escCalibDate" ng-change="vm.escalationUpdated()" ng-disabled="vm.domain.screenIsViewOnly" max="9999-12-31"  ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
+                    <input type="date" class="form-control" ng-model="vm.escCalibDate" ng-change="vm.escalationUpdated()" ng-disabled="vm.domain.screenIsViewOnly || !vm.domain.selectedEscalation" max="9999-12-31"  ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
                 </div>
             </div>
             <div class="row">
@@ -19,8 +19,8 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_CALIBRATION_ESCALATION_ID}}">{{vm.vari[0].LAST_CALIBRATION_ESCALATION_ID}}</label>
                     <div class="col-sm-12 input-group add-on has-feedback">
                         <input type="text" class="form-control" ng-model="vm.escCalibLoginid" maxlength="8" ng-change="vm.escalationUpdated()" ng-blur="vm.validateEscalationId(vm.escCalibLoginid)"
-                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].LAST_ESCALATION_ID, 'Last_Calibration_Escalation_ID')">
-                        <span ng-click="vm.openLoginIdFindFormCalib()" ng-hide="vm.domain.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
+                            ng-disabled="vm.domain.screenIsViewOnly || !vm.domain.selectedEscalation" name="none" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].LAST_ESCALATION_ID, 'Last_Calibration_Escalation_ID')">
+                        <span ng-click="vm.openLoginIdFindFormCalib()" ng-hide="vm.domain.screenIsViewOnly || !vm.domain.selectedEscalation" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.drilldownEscalationCalibLoginId()">
@@ -32,7 +32,7 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.escTransDate" ng-change="vm.escalationUpdated()" ng-disabled="vm.domain.screenIsViewOnly" max="9999-12-31">
+                    <input type="date" class="form-control" ng-model="vm.escTransDate" ng-change="vm.escalationUpdated()" ng-disabled="vm.domain.screenIsViewOnly || !vm.domain.selectedEscalation" max="9999-12-31">
                 </div>
             </div>
             <div class="row">
@@ -40,8 +40,8 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_TRANSACTION_ESCALATION_ID}}">{{vm.vari[0].LAST_TRANSACTION_ESCALATION_ID}}</label>
                     <div class="col-sm-12 input-group add-on has-feedback">
                         <input type="text" class="form-control" ng-model="vm.escTransLoginid" maxlength="8" ng-change="vm.escalationUpdated()" ng-blur="vm.validateEscalationId(vm.escTransLoginid)"
-                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID')">
-                        <span ng-click="vm.openLoginIdFindFormTrans()" ng-hide="vm.domain.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
+                            ng-disabled="vm.domain.screenIsViewOnly || !vm.domain.selectedEscalation" name="none" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID')">
+                        <span ng-click="vm.openLoginIdFindFormTrans()" ng-hide="vm.domain.screenIsViewOnly || !vm.domain.selectedEscalation" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.drilldownEscalationTransLoginId()">
