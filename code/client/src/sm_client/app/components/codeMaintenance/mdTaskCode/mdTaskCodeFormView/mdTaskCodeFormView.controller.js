@@ -1,4 +1,4 @@
-// LINT_TAG F7F875C878EF144733E26A27E67B58B929EDB3B963E01730BC393F5B2C460D76
+// LINT_TAG 316C270348BA9730D84FABDCAC7B693AD4B301292789999427E4C048603ED4FA
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -77,7 +77,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
             this.record.header = this.record.header == 'T' ? true : false;
             this.record.riskAssesmentRequired = this.record.riskAssesmentRequired == 'T' ? true : false;
             this.record.alwScheduleStatImpactApq = this.record.alwScheduleStatImpactApq == 'T' ? true : false;
-            if (this.userData.menuAccessMap.MDfrmGTaskCodes953 && this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.record.rstatus != "I" && this.userData.menuAccessMap.MDfrmGTaskCodes953 && this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;

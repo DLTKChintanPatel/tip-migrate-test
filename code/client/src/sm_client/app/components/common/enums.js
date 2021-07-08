@@ -1,4 +1,4 @@
-// LINT_TAG E83A7BBBB6C7E89D66C0FD10E737D01E7B410B528EF4F5498C740820AF3C86B7
+// LINT_TAG 88BD9C0C1DEE2CA6CB770BC2FC7B0CD0C6EF7F425E0C64A6679DC192A8E0E516
 'use strict';
 
 class Enums {
@@ -11,6 +11,7 @@ class Enums {
         this.MODULE_NAME.CH = 'CH';
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
+        this.MODULE_NAME.APQ = 'APQ';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
