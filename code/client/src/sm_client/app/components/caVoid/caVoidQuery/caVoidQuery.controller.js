@@ -1,4 +1,4 @@
-// LINT_TAG 14AE181EBB4340BE21E6BB28685FED2F8E120D13935D817C1C0EFC41ADB2F7ED
+// LINT_TAG 9FBC959BC79BE7451E7EC74EBA21217405F4FA9AE8CA131A71B468BDB850723A
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
@@ -6,7 +6,6 @@ import CaVoidController from '../caVoid.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
@@ -130,21 +129,6 @@ class CaVoidQueryController extends CaVoidController {
                 "maxlength":        10,
                 "ngClickEventName": "lookupAssignedTo",
                 "helpdoc_key":      "ASSIGNED_TO"
-            },
-            {
-                "id":               "caRecNum",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "RECEIVER_NUMBER",
-                "showLabel":        true,
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "query",
-                "bindValue":        "caRecNum",
-                "maxlength":        50,
-                "ngClickEventName": "lookupReceiver",
-                "helpdoc_key":      "RECEIVER_NUMBER"
             },
             {
                 "id":             "caPo",
@@ -319,16 +303,6 @@ class CaVoidQueryController extends CaVoidController {
     partNumberFindFormGridClickOK(rows) {
         angular.element('#partNumberQuery').modal('hide');
         this.query.caPn = rows[0].partNumber;
-    }
-
-    lookupReceiver() {
-        $log.info("lookupReceiver");
-        openReceiverFindForm(this);
-        angular.element('#receiverQuery').modal('show');
-    }
-    receiverFindFormGridClickOK(row) {
-        angular.element('#receiverQuery').modal('hide');
-        this.query.caRecNum = row.receiverNum;
     }
 
     lookupSupplier() {
