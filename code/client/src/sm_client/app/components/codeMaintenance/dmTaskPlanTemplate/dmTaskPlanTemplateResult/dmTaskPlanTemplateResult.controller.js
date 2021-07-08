@@ -1,4 +1,4 @@
-// LINT_TAG CDB9DDCA0CB5500585618FADA37882F2CA4DDCAE32C7E0031BCFB640176EF4C4
+// LINT_TAG 68CE79DE8C602F371EC2C48DA90D5DBFED14B589FCB22C32BF2361C3E2EE2D0C
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -148,7 +148,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     loadAttachmentSettings() {
         this.taskCodeAttachSettings = {
-            "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.recordEdited  || this.domain.screenReadOnly || this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit,
+            "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.currentSelectedRecord.rstatus != 'A'  || this.domain.recordEdited  || this.domain.screenReadOnly || this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -364,7 +364,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -382,7 +382,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                     self.refreshDataGrid();
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
@@ -398,7 +398,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -416,7 +416,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                     this.refreshDataGrid();
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
@@ -441,15 +441,15 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     canInsert() {
-        return !this.domain.screenReadOnly && !this.domain.relationRecordEdited && !this.domain.recordEdited && !this.objectIsEmpty(this.domain.currentSelectedRecord);
+        return !this.domain.screenReadOnly && !this.domain.relationRecordEdited && !this.domain.recordEdited && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.rstatus == 'A';
     }
 
     canDelete() {
-        return !this.domain.screenReadOnly && !this.domain.relationRecordEdited && !this.domain.recordEdited && this.domain.currentSelectedRelation && this.domain.currentSelectedRelation.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && !this.domain.relationRecordEdited && !this.domain.recordEdited && this.domain.currentSelectedRelation && this.domain.currentSelectedRelation.businessUnit == this.userData.businessUnit && this.domain.currentSelectedRecord.rstatus == 'A';
     }
 
     canEditMemo() {
-        return !this.domain.screenReadOnly && !this.domain.recordEdited && this.domain.currentSelectedRelation && this.domain.currentSelectedRelation.businessUnit == this.userData.businessUnit;
+        return !this.domain.screenReadOnly && !this.domain.recordEdited && this.domain.currentSelectedRelation && this.domain.currentSelectedRelation.businessUnit == this.userData.businessUnit && this.domain.currentSelectedRecord.rstatus == 'A';
     }
 
     updateText() {
