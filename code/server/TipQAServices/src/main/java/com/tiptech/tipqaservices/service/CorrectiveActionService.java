@@ -1032,8 +1032,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaTaskPlanDTO> responseList = new ArrayList<>();
         List<CaTaskPlanDTO> caTaskPlans = request.getCaTaskPlans();
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CaTypeHistDTO caTypeHistObj = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCasn(), request.getLetters());
 
@@ -3500,8 +3499,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO voidCorrectiveAction(CaVoidDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHist caTypeDetail = caTypeDAO.getCaType(businessUnitList, req.getTypeRev(), req.getCaType());
         String caStatus = req.getCaStatus();
         boolean allowVoid = true;
