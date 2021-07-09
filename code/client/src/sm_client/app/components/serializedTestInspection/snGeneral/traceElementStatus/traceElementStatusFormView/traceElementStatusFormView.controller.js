@@ -1,4 +1,4 @@
-// LINT_TAG B54859A7938C026FA67F85A8DB6C0E7125BE3AB50E001081E56243E696C88161
+// LINT_TAG 20B7D1E1C7823D070AA3D40D29F9FD866098B2698C9E027CA4A89B8DDB34766E
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -16,6 +16,7 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         super('traceElementStatusFormView', dataService, traceelementstatusdomain, traceElementStatusFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
         this.domain = traceelementstatusdomain;
@@ -29,6 +30,7 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         this.historyList = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.findFormLoaded = {};
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -65,7 +67,10 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
     }
 
     openPartNumberFindFormModal() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.tipPartNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRows) {
@@ -77,8 +82,11 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
     }
 
     openWorkOrderFindFormModal() {
-        angular.element("#WorkOrderFind").modal("show");
-        openWorkOrderFindForm(this, null, null);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.timeout(() => {
+            angular.element("#WorkOrderFind").modal("show");
+            openWorkOrderFindForm(this, null, null);
+        }, 0);
     }
 
     selectWorkOrderFind(selectedListRow) {
@@ -90,12 +98,15 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
     }
 
     openOperationFindFormModal(fld) {
-        this.fldType = fld;
-        angular.element("#OperationFind").modal("show");
-        let params = {
-            "appliesTo": []
-        };
-        openOperationFindForm(this, params, false);
+        this.findFormLoaded.tipOperationFindForm = true;
+        this.timeout(() => {
+            this.fldType = fld;
+            angular.element("#OperationFind").modal("show");
+            let params = {
+                "appliesTo": []
+            };
+            openOperationFindForm(this, params, false);
+        }, 0);
     }
 
     selectOperationFind(selectedListRows) {
@@ -110,7 +121,10 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
     }
 
     openFactoryFindFormModal() {
-        openFactoryFindForm(this);
+        this.findFormLoaded.tipFactoryFindForm = true;
+        this.timeout(() => {
+            openFactoryFindForm(this);
+        }, 0);
     }
 
     factoryFindFormGridClickOK(selectedRows) {
@@ -122,8 +136,11 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
     }
 
     openLocationFindFormModal() {
-        angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, { "moduleType": "SN" }, false);
+        this.findFormLoaded.tipLocationFindForm = true;
+        this.timeout(() => {
+            angular.element("#locationQuery").modal("show");
+            openLocationFindForm(this, { "moduleType": "SN" }, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRows) {
@@ -135,7 +152,10 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
     }
 
     openWorkCenterFindFormModal() {
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.tipWorkCenterFind = true;
+        this.timeout(() => {
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(selectedListRow) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8BB281BAC4F47305CED3F4427E9577B221BFAC42C60B07EBDDFBC4F86765C33F
+// LINT_TAG AD52FEA73B4C7C42104AB49295DC03078291DDFAA5ECB553755A0056F0D112C
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -184,8 +184,10 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
             "mode":          'cell',
             "allowUpdating": true,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.gridListContainer);
             var keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = self.selectedRelation;

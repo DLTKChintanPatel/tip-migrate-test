@@ -1,9 +1,9 @@
-// LINT_TAG 37CFFA4795A3F03DFBDB6770D227A3B4A43DDDC65D28433FA845B1499FC9A2C7
+// LINT_TAG FFA41E2AA64F69657716E03CE12A72943DBB924C28F59A5674733DC4E09E1998
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 
 class SpecificCriteriaListController extends SpecificCriteriaController {
     constructor(specificCriteriaListService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService) {
@@ -112,17 +112,23 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     loadListData() {
         this.specificCriteriaList = this.specificcriteriadomain.criteriaGridData ? this.specificcriteriadomain.criteriaGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.specificCriteriaList );
-        let self_ = this;
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.specificCriteriaList,
-            "paginate": false
-        } );
         if (this.specificcriteriadomain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
             this.specificcriteriadomain.newQueryExecuted = false;
             this.specificcriteriadomain.currentRecordIndex = 0;
         }
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.specificcriteriadomain.mapSource = new DevExpress.data.DataSource( {
+            "store":    this.specificcriteriadomain.criteriaGridData.slice(),
+            "paginate": false
+        } );
+        this.specificcriteriadomain.currentGridResults = this.specificcriteriadomain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     listGetGridConfig ( self ) {
@@ -134,13 +140,13 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -150,64 +156,60 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
 
-            if ( this.specificcriteriadomain.criteriaGridData && this.specificcriteriadomain.criteriaGridData.length > 0 /* && this.firstLoad */ ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.specificCriteriaListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.specificcriteriadomain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.critRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.specificcriteriadomain.setSelectedListRow( self.critRowData );
-                    this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.criteriaGridData.indexOf( self.critRowData );
-                    self.updateHeaderInfo(self.critRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
+            if (self.specificcriteriadomain.criteriaGridData && self.specificcriteriadomain.criteriaGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!angular.equals(self.specificcriteriadomain.gridSettings, {})) {
+                        self.specificcriteriadomain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.specificcriteriadomain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.specificcriteriadomain.selectedListRow == null) {
+                        self.specificcriteriadomain.selectedListRow = self.specificcriteriadomain.currentGridResults[0];
+                    }
+                    self.specificcriteriadomain.currentCritRecordIndex = self.specificcriteriadomain.currentGridResults.indexOf(self.specificcriteriadomain.selectedListRow);
+                    if (self.specificcriteriadomain.currentCritRecordIndex > -1) {
+                        self.changeSelectedRow();
+                    }
                 }
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                self.specificcriteriadomain.setCurrentGridResults( self.mapSource.store()._array );
-
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.specificcriteriadomain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.specificcriteriadomain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.specificcriteriadomain.getCurrentGridResults()[self_.specificcriteriadomain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                // self_.specificcriteriadomain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.specificcriteriadomain.mapSource.filter(self.filter ? self.filter : null);
+                    self.specificcriteriadomain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.specificcriteriadomain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.specificcriteriadomain.currentGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
                 }
-
-                // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-                //     self.loadSelectedListRow( self.domain.selectedListRow );
-                // }
-
                 if ( self.repaintGrid ) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
-                    dataGrid.repaint();
+                    let dataGrid = getGridInstance(self.riSpecificCriteriaListGridContainer);
+                    if (dataGrid) {
+                        dataGrid.repaint();
+                    }
                 }
             }
+            self.specificcriteriadomain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
+            if (e.selectedRowsData.length > 0) {
+                self.specificcriteriadomain.selectedListRow = e.selectedRowsData[0];
+                self.specificcriteriadomain.currentCritRecordIndex = self.specificcriteriadomain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -235,20 +237,35 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.specificCriteriaListGridContainer );
-        dataGrid.selectRows( this.specificcriteriadomain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.specificcriteriadomain.currentCritRecordIndex );
+        dataGrid.selectRows(this.specificcriteriadomain.selectedListRow, false).then(() => {
+            this.timeout(() => {
+                this.scrollToSelectedListRow(dataGrid, this.specificcriteriadomain.currentCritRecordIndex);
+            }, 100);
+        });
         this.updateHeaderInfo(this.specificcriteriadomain.selectedListRow);
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
+    clearGridSelection() {
+        this.specificcriteriadomain.currentCritRecordIndex = -1;
+        this.specificcriteriadomain.selectedListRow = null;
+        let dataGrid = getGridInstance(this.specificCriteriaListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf(this.specificcriteriadomain.selectedListRow);
+        if (this.specificcriteriadomain.currentCritRecordIndex == -1) {
+            if (this.specificcriteriadomain.currentGridResults.length > 0) {
+                this.specificcriteriadomain.currentCritRecordIndex = 0;
+                this.specificcriteriadomain.selectedListRow = this.specificcriteriadomain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
             }
         }
+        this.changeSelectedRow();
     }
 
     // Below Code is related to IP Spec Crit in SFE Work Instruction

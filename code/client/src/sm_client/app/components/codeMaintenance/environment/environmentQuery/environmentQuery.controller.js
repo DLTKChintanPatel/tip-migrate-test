@@ -1,4 +1,4 @@
-// LINT_TAG D8F25B5CD8075320487D13E05EDBD0E6BC3B087FBA5174E43F884F52133E349C
+// LINT_TAG 7662C41FC63B55BC20E80E6895EA236A9442C3ADF699D297035F8F976B8B2052
 'use strict';
 import $log from 'hlog';
 import EnvironmentController from '../environment.controller';
@@ -15,6 +15,7 @@ class EnvironmentQueryController extends EnvironmentController {
         this.environmentService = environmentService;
         if (!this.$state.previousState.name.includes("app.codemaintenance.environment")) {
             this.domain.clear();
+            this.domain.showReactivate = false;
         }
     }
 
@@ -45,6 +46,7 @@ class EnvironmentQueryController extends EnvironmentController {
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.showReactivate = !this.domain.active;
                     this.$state.go('app.codemaintenance.environment.environmentlist');
                 }
             });

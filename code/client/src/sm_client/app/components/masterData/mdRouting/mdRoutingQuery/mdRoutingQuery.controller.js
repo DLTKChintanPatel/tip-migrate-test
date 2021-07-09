@@ -1,4 +1,4 @@
-// LINT_TAG 481CE132CBBD605A108BCEBBB0FB110662F8988AEC8A49770CEBB1D7CEABB547
+// LINT_TAG AE6DC454B6A626579AF371ED511C7906AD794ED2DF5536DD94CA1618C469B11
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -23,6 +23,8 @@ class mdRoutingQueryController extends mdRoutingController {
         this.vari = this.dataService.returnLanguage();
         this.queryData = [];
         this.active = true;
+        this.timeout = $timeout;
+        this.findFormLoaded = {};
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -125,8 +127,11 @@ class mdRoutingQueryController extends mdRoutingController {
     }
 
     openNcNumber() {
-        angular.element('#nonconformanceQuery').modal('show');
-        openNonconformanceFindForm(this);
+        this.findFormLoaded.tipNonconformanceFindForm = true;
+        this.timeout(() => {
+            angular.element('#nonconformanceQuery').modal('show');
+            openNonconformanceFindForm(this);
+        }, 0);
     }
 
     nonconformanceFindFormGridClickOK(rowData) {
@@ -135,12 +140,15 @@ class mdRoutingQueryController extends mdRoutingController {
     }
 
     openOperation() {
-        var params = {
-            "appliesTo":      [ "APPLIES_TO_ROUTING" ],
-            "nullPlanNumber": true
-        };
-        angular.element('#OperationFind').modal('show');
-        openOperationFindForm(this, params);
+        this.findFormLoaded.tipOperationFindForm = true;
+        this.timeout(() => {
+            var params = {
+                "appliesTo":      [ "APPLIES_TO_ROUTING" ],
+                "nullPlanNumber": true
+            };
+            angular.element('#OperationFind').modal('show');
+            openOperationFindForm(this, params);
+        }, 0);
     }
 
     selectOperationFind(rowData) {
@@ -149,8 +157,11 @@ class mdRoutingQueryController extends mdRoutingController {
     }
 
     openWorkCenter() {
-        angular.element('#workCenterQuery').modal('show');
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.tipWorkCenterFind = true;
+        this.timeout(() => {
+            angular.element('#workCenterQuery').modal('show');
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(rowData) {
@@ -160,8 +171,11 @@ class mdRoutingQueryController extends mdRoutingController {
     }
 
     openDepartmentCode() {
-        angular.element('#departmentQuery').modal('show');
-        openDepartmentFindForm(this);
+        this.findFormLoaded.tipDepartmentFindForm = true;
+        this.timeout(() => {
+            angular.element('#departmentQuery').modal('show');
+            openDepartmentFindForm(this);
+        }, 0);
     }
 
     departmentFindFormGridClickOK(rowData) {
@@ -170,8 +184,11 @@ class mdRoutingQueryController extends mdRoutingController {
     }
 
     openProcessCode() {
-        angular.element('#processCodeQuery').modal('show');
-        openProcessCodeFindForm(this);
+        this.findFormLoaded.tipProcessCodeFindForm =  true;
+        this.timeout(() => {
+            angular.element('#processCodeQuery').modal('show');
+            openProcessCodeFindForm(this);
+        }, 0);
     }
 
     processCodeFindFormGridClickOK(rowData) {
@@ -180,17 +197,24 @@ class mdRoutingQueryController extends mdRoutingController {
     }
 
     openAssetNumberFindForm() {
-        angular.element( '#assetNumberQuery' ).modal( 'show' );
-        openAssetNumberFindForm( this );
+        this.findFormLoaded.tipAssetNumberFindForm = true;
+        this.timeout(() => {
+            angular.element( '#assetNumberQuery' ).modal( 'show' );
+            openAssetNumberFindForm( this );
+        }, 0);
     }
+
     assetNumberFindFormGridClickOK(data) {
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
         this.queryData.toolNumber = data[0].toolNum;
     }
 
     findSkillLevel() {
-        openSkillLevelFindForm(this);
-        angular.element("#skillLevelQuery").modal("show");
+        this.findFormLoaded.tipSkillLevelFindForm = true;
+        this.timeout(() => {
+            openSkillLevelFindForm(this);
+            angular.element("#skillLevelQuery").modal("show");
+        }, 0);
     }
 
     skillLevelFindFormGridClickOK(result) {

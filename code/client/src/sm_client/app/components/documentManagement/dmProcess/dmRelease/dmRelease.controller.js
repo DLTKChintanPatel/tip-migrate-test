@@ -1,4 +1,4 @@
-// LINT_TAG FC2EDA5D38D496904DA27BB872FA09411F345A14131AB9B65F3B52343A503A49
+// LINT_TAG 327FEA02B290AE89AB1A3AD816DDBB1BBE681A7EBB6B824A753EE0997C20869D
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -289,6 +289,17 @@ class dmReleaseController extends dmProcessController {
                 } else {
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.data.dmDocument;
+                    let index = this.domain.dmResults.findIndex(obj => obj.dmsn === this.domain.dmData.dmRecord.dmsn);
+                    if (index >= 0) {
+                        this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], this.domain.dmData.dmRecord);
+                    }
+                    let currentGridResult = this.domain.getCurrentGridResults();
+                    index = currentGridResult.findIndex(obj => obj.dmsn === this.domain.dmData.dmRecord.dmsn);
+                    if (index >= 0) {
+                        currentGridResult[index] = lodash.merge(currentGridResult[index], this.domain.dmData.dmRecord);
+                        this.domain.currentDmRecordIndex = index;
+                        this.domain.selectedListRow = currentGridResult[index];
+                    }
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
                         this.$state.go("app.documentmanagement.dmapprovals");
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {

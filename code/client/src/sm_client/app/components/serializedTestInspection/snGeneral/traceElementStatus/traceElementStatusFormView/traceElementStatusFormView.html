@@ -291,12 +291,12 @@
     </div>
 </div>
 
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
-<tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
-<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
-<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
-<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
-<tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
+<tippartnumberfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipPartNumberFindForm"></tippartnumberfindform>
+<tipoperationfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipOperationFindForm"></tipoperationfindform>
+<tipworkorderfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipWorkOrderFindForm"></tipworkorderfindform>
+<tipfactoryfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipFactoryFindForm"></tipfactoryfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipLocationFindForm"></tiplocationfindform>
+<tipworkcenterfind lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipWorkCenterFind"></tipworkcenterfind>
 
 <!-- Warning Modal -->
 <div class="modal" id="traceElementStatusFormViewWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

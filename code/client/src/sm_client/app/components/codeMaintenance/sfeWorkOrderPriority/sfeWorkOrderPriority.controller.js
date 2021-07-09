@@ -1,4 +1,4 @@
-// LINT_TAG E81CC65ECAC761B1AD26F1D4E5D18708C39F429A1B4C831EE7F19E4B64290B75
+// LINT_TAG 18723C53B9C0075AEDAE5F72259E88012748AE6D6BFF2BCD80D9B026D453B93D
 'use strict';
 
 import $log from 'hlog';
@@ -185,6 +185,14 @@ class SfeWorkOrderPriorityController extends ComponentController {
     openSaveCancelWarningModal() {
         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    allowPrev() {
+        return this.domain.currentSfeWorkOrderPriorityGridResults && this.domain.currentSfeWorkOrderPriorityGridResults.length && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.currentSfeWorkOrderPriorityGridResults && this.domain.currentSfeWorkOrderPriorityGridResults.length && this.domain.currentRecordIndex < (this.domain.currentSfeWorkOrderPriorityGridResults.length - 1);
     }
 }
 

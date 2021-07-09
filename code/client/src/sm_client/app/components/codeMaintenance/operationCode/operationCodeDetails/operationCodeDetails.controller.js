@@ -1,4 +1,4 @@
-// LINT_TAG 255F620AC467242ABE18789C30A994DBD17E84AFA54C05B433CD0891633F6631
+// LINT_TAG FCEED85ABCA2A25565BE7CC4E932E3CFE91A144B4F940411995434939B5DE66A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -20,6 +20,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationCodeAuditTrailListGridData = [];
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.createNewDisable = false;
+        this.findFormLoaded = {};
         // this.openWorkOrderListGridConfig ={}
         // this.routeCodeTemplateListGridConfig ={}
 
@@ -27,6 +28,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         let self1 = this;
 
         this.$compile = $compile;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.toolNumberBtnDisable = {
             "add":    true,
@@ -426,11 +428,17 @@ class OperationCodeDetailsController extends OperationCodeController {
     openSearchOnTypeFindForm(showOrHide) {
         if (showOrHide == "hideOkay") {
             if (this.searchOnAssetType == "assetNumber") {
-                angular.element("#assetNumberQuery").modal("show");
-                openAssetNumberFindForm(this, false);
+                this.findFormLoaded.tipAssetNumberFindForm = true;
+                this.timeout(() => {
+                    angular.element("#assetNumberQuery").modal("show");
+                    openAssetNumberFindForm(this, false);
+                }, 0);
             } else {
-                angular.element("#assetFamilyQuery").modal("show");
-                openAssetFamilyFindForm(this, true);
+                this.findFormLoaded.tipAssetFamilyFindForm = true;
+                this.timeout(() => {
+                    angular.element("#assetFamilyQuery").modal("show");
+                    openAssetFamilyFindForm(this, true);
+                }, 0);
             }
 
             angular.element('#assetTypeModal').modal('hide');
@@ -639,11 +647,14 @@ class OperationCodeDetailsController extends OperationCodeController {
                 } );
             }
         } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
-            let formParams = {
-                "isFromMfgPlan":   this.isFromMfgPlan,
-                "operationRecord": operationRecord
-            };
-            openOperationUpdateForm(this, formParams);
+            this.findFormLoaded.tipOperationUpdateForm = true;
+            this.timeout(() => {
+                let formParams = {
+                    "isFromMfgPlan":   this.isFromMfgPlan,
+                    "operationRecord": operationRecord
+                };
+                openOperationUpdateForm(this, formParams);
+            }, 0);
         }
     }
 
@@ -722,8 +733,11 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     openRouteCode () {
-        angular.element( "#routeCodeQuery" ).modal( "show" );
-        openRouteCodeFindForm( this );
+        this.findFormLoaded.tipRouteCodeFindForm = true;
+        this.timeout(() => {
+            angular.element( "#routeCodeQuery" ).modal( "show" );
+            openRouteCodeFindForm( this );
+        }, 0);
     }
 
     routeCodeFindFormGridClickOK ( routeCodeSelectedRow ) {
@@ -796,7 +810,10 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     openApprovalGroupFindForm() {
-        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+        this.findFormLoaded.tipReassigneeFindForm = true;
+        this.timeout(() => {
+            openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+        }, 0);
     }
 
     approvalGroupClickOk(data) {
