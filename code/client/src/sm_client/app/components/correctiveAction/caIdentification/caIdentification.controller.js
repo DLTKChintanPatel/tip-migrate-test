@@ -1,4 +1,4 @@
-// LINT_TAG 9688FAA529E3D064BD25EF5323A6717B9D5ADEE620ADEB0CB21F5A6564E8A67D
+// LINT_TAG 5EE7A0850C398CF746B67E6F3E735415A376AC526578CEA7DA18598C2BFBCC1B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3042,6 +3042,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.productSubgroup = rec.productSubgroup;
             this.caRecord.caEndItemSn = rec.endingSerialNumber;
             this.caRecord.caDrawNum = rec.drawingNumber;
+            this.caRecord.caPnCost = rec.partStdCost;
         }
         if (flowableCustomElements && flowableCustomElements.length > 0) {
             flowableCustomElements = flowableCustomElements.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
