@@ -1,4 +1,4 @@
-// LINT_TAG DF7E303218F84C37EA3A5C6AB0B0306EAE2A222665504AD19487C1B9B4FB9A34
+// LINT_TAG AA439E3FBBE96CB3D460F2F1DB5E9D276555C34B5F4AB28FABD8A0819D6BB5D7
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -152,12 +152,15 @@ class ChTypeRelCaTypeController extends ChTypeController {
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            e.editorOptions.onValueChanged = function (args) {
-                if ( e.dataField == "caType" ) {
-                    e.row.data.caType = args.value;
-                    self.populateCaTypeDesc(args.value, e);
-                }
-            };
+            if (e.row && e.row.rowType == 'data') {
+                e.editorOptions.onValueChanged = function (args) {
+                    if ( e.dataField == "caType" ) {
+                        self.domain.relationDataEdited = true;
+                        e.row.data.caType = args.value;
+                        self.populateCaTypeDesc(args.value, e);
+                    }
+                };
+            }
         };
 
         gridConfig.onRowUpdated = (row) => {
