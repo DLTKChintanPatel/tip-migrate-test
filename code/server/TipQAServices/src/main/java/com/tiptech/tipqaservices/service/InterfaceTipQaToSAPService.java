@@ -1,4 +1,4 @@
-// LINT_TAG DA5D10B1820D41ECE4DFDDA7A0247C932CCBC14F505F91C35D620DCE8C34332C
+// LINT_TAG DBF1FCA59A2CD9CF404A367F39F941840C557E7FA535DB1EDFD5E13966D4E6D1
 package com.tiptech.tipqaservices.service;
 
 
@@ -99,10 +99,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         try {
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent");
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            if(isNullorEmpty(sapOptions.receiverAllowablePlants)) { //todo. using temporary agent option filter
-                agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Out filter 'Plant Code' is empty");
-                return false;
-            }
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT, sapOptions.sapAgentServiceNames);
