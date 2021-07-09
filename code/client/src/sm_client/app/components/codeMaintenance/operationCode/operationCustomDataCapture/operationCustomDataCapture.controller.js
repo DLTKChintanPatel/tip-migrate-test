@@ -1,4 +1,4 @@
-// LINT_TAG EE3FBD6C48C674967EA5ACA18E86C0331D02B1620C25FBBF40CFABA18556C750
+// LINT_TAG 17D42AA144D6774DFEEE7AA89FD713D7F13AADD8A98B0E8B417291F921BC0591
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -98,7 +98,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "stepOrder":                 attributes[i].stepOrder,
                 "subStepOrder":              attributes[i].subStepOrder,
                 "opCodeRevision":            this.customRecordRev,
-                "modulePk":                  this.operationRecord.goperationPk,
             };
             operationTimeLapseDataList.push(operationTimeLapseObj);
         }
@@ -1199,8 +1198,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         let params = {
             "gOperationPk": gOperationPk,
             "gUiElementPk": gUiElementPk,
-            "modulePk":     gOperationPk
+            "businessUnit": this.userData.businessUnit
         };
+
+        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+        }
 
         return this.dataService.getOperationTimeLapseData(params).then(data => {
             if (data.data.message) {

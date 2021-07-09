@@ -1,4 +1,4 @@
-// LINT_TAG E1F03D17A8C979843FE299BE6D7ACFB3A25EAA21BC186776B10DD6524917D7D0
+// LINT_TAG 3005E6AA7FD10012F22E2042E7C5C48FF99AB4CAF511DA011C0C610D08812FEF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13150,8 +13150,8 @@ class ShopFloorExecutionController extends ComponentController {
 
                             //Refresh time lapse data element to have datetime row fields populated correctly for shop data modal
                             //when batch are automatically created for singlw qty work order
-                            if (this.orderQty && this.orderQty == 1 && this.timeLapseGridFetchInfon && this.timeLapseGridFetchInfo.screenName === "shopData") {
-                                this.fetchTimeLapseGridInfoAndUpdateView(this.timeLapseGridFetchInfo, this.timeLapseGridFetchInfo.timeLapseElemIdx, groupManagementInfo);
+                            if (this.orderQty && this.orderQty == 1 && this.domain.timeLapseGridFetchInfo && this.domain.timeLapseGridFetchInfo.screenName === "shopData") {
+                                this.fetchTimeLapseGridInfoAndUpdateView(this.domain.timeLapseGridFetchInfo, this.domain.timeLapseGridFetchInfo.timeLapseElemIdx, groupManagementInfo);
                             }
                         }
                     }
@@ -15921,7 +15921,8 @@ class ShopFloorExecutionController extends ComponentController {
                             "opCodeRevision": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision : groupManagementInfo.opcodeRevision,
                             "workOrder":      this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
                             "snsn":           minStepSn,
-                            "screenName":     "specificInstructions"
+                            "screenName":     "specificInstructions",
+                            "modulePk":       instructionData.instructionData[this.domain.showSpecInstIdx].snSpecInstructionsPk
                         };
                         this.shopFloorExecutionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
                             if (data.message) {
@@ -17509,16 +17510,17 @@ class ShopFloorExecutionController extends ComponentController {
         ];
     }
 
-    setTimeLapseRowsInfo(timeLapseElement, screenName, timeLapseElemIdx) {
+    setTimeLapseRowsInfo(timeLapseElement, screenName, timeLapseElemIdx, modulePk) {
         if (timeLapseElement) {
             this.domain.timeLapseGridFetchInfo = {
                 "businessUnit":     this.userData.businessUnit,
-                "gOperationPk":     this.domain.currentOperationInfo.operation.goperationPk,
+                "gOperationPk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
                 "gUiElementPk":     timeLapseElement.guiElementsPk,
                 "opCodeRevision":   this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                 "workOrder":        this.domain.selectedWorkOrderData.workOrder,
                 "screenName":       screenName,
-                "timeLapseElemIdx": timeLapseElemIdx
+                "timeLapseElemIdx": timeLapseElemIdx,
+                "modulePk":         modulePk
             };
         } else {
             this.domain.timeLapseGridFetchInfo = null;

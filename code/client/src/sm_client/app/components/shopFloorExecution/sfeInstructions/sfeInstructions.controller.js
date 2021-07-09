@@ -1,4 +1,4 @@
-// LINT_TAG E3CCDEE5A94D5416B6D40113A218FCD5D0FB69D8534FD198619FD832236DFB7B
+// LINT_TAG A5B5272C155BA05699373CEC823CB99EDF0EBAD0BA20127D9345E3B7E1D42166
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -242,7 +242,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
             this.customDataCaptureInstView = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData : [];
             let timeLapseElement = this.customDataCaptureInstView.find(element => element.elementType === 'timeLapseEvent');
-            this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement));
+            this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement), this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk);
             this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
 
             // Set ModuleFk and ModuleRev
@@ -371,7 +371,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             "opCodeRevision": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                             "workOrder":      this.domain.selectedWorkOrderData.workOrder,
                             "snsn":           minStepSn,
-                            "screenName":     "specificInstructions"
+                            "screenName":     "specificInstructions",
+                            "modulePk":       this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk
                         };
                         this.instructionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
                             // if (data.message) {

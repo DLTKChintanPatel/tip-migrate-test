@@ -1,4 +1,4 @@
-// LINT_TAG DE923A2BD61A3A6DCA9DE021BCE411B62FD2ABED1DE7C50AE4429B6DBD296FEA
+// LINT_TAG C4A34AAA9ED720D75269161D88E150B693ADB59AC6DD85871EBFFB7BB756C9C1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1853,8 +1853,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let params = {
             "gOperationPk": gOperationPk,
             "gUiElementPk": gUiElementPk,
-            "modulePk":     specInstPk
+            "modulePk":     specInstPk,
+            "businessUnit": this.userData.businessUnit
         };
+
+        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            //To update time lapse rows' operation code collection pk with cloned operations' pk
+            params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+        }
 
         return this.dataService.getOperationTimeLapseData(params).then(data => {
             if (data.data.message) {

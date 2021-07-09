@@ -1,4 +1,4 @@
-// LINT_TAG 6E82D8791E71396D259D3776957A2D852C07B73BCDF4E051B836E844E437728B
+// LINT_TAG 915766EE77498DBA27BE6DFEBB26411FA94E01A0210ED580F3C94018054A5470
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -726,7 +726,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         let params = {
             "gOperationPk": gOperationPk,
             "gUiElementPk": gUiElementPk,
-            "modulePk":     specInstPk
+            "modulePk":     specInstPk,
+            "planNumber":   this.domain.workInstructions.specificInstructionsHeader.planNumber,
+            "planRevision": this.domain.workInstructions.specificInstructionsHeader.planRevision,
+            "businessUnit": this.userData.businessUnit
         };
 
         return this.dataService.getOperationTimeLapseData(params).then(data => {
