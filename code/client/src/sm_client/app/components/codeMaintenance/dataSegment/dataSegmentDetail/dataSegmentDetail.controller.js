@@ -1,4 +1,4 @@
-// LINT_TAG 39D7E1EB15882F524471AAA00A52121FF8BBA972A63074E751F46052543FC731
+// LINT_TAG 8EE2B75C23B88C817E48C1AA1B936581D1D3282653231A23BEE4255899FCCC94
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -14,6 +14,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.dataSegmentDetailService = dataSegmentDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -39,6 +40,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE };
         this.methodDesc = '';
         this.initializedAppliesTo = false;
+        this.findFormLoaded = {};
         super.activate();
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.redirectToState = $stateParams.redirectToState;
@@ -1103,7 +1105,10 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     openInventoryItemNumberFindForm() {
-        openInventoryItemNumberFindForm(this);
+        this.findFormLoaded.tipInventoryItemNumberFindForm = true;
+        this.timeout(() => {
+            openInventoryItemNumberFindForm(this);
+        }, 0);
     }
 
     selectInventoryItemNumberFind(data) {
@@ -1765,9 +1770,12 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     openAssetFamilyFindForm (rowId) {
-        this.updatedRecordAssetRowIndex = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
-        angular.element( '#assetFamilyQuery' ).modal( 'show' );
-        openAssetFamilyFindForm(this);
+        this.findFormLoaded.tipAssetFamilyFindForm = true;
+        this.timeout(() => {
+            this.updatedRecordAssetRowIndex = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
+            angular.element( '#assetFamilyQuery' ).modal( 'show' );
+            openAssetFamilyFindForm(this);
+        }, 0);
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
@@ -1781,9 +1789,12 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     openAssetNumberFindForm(rowId) {
-        this.updatedRecordAssetRowIndex = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
-        angular.element( '#assetNumberQuery' ).modal( 'show' );
-        openAssetNumberFindForm(this);
+        this.findFormLoaded.tipAssetNumberFindForm = true;
+        this.timeout(() => {
+            this.updatedRecordAssetRowIndex = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
+            angular.element( '#assetNumberQuery' ).modal( 'show' );
+            openAssetNumberFindForm(this);
+        }, 0);
     }
 
     assetNumberFindFormGridClickOK(rows) {

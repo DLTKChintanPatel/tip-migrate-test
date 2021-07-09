@@ -329,7 +329,7 @@
 </div>
 
  <!-- Search Asset Type Modal -->
- <div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+ <div class="modal" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header" style="white-space:pre-line;">
@@ -367,7 +367,7 @@
 </div>
     
 <!-- Warning Modal -->
-<div class="modal2" id="operationCodeDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="operationCodeDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
@@ -381,14 +381,14 @@
 </div>
 
 <!-- Operation update form -->
-<tipoperationupdateform lang='vm.vari[0]' pagescope='vm'></tipoperationupdateform>
+<tipoperationupdateform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipOperationUpdateForm"></tipoperationupdateform>
 
 <!-- Route Code Level model -->
-<tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
-<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
-<tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>
+<tiproutecodefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipRouteCodeFindForm"></tiproutecodefindform>
+<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipAssetNumberFindForm"></tipassetnumberfindform>
+<tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipAssetFamilyFindForm"></tipassetfamilyfindform>
 
 <!-- Approval Group find form -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipReassigneeFindForm"></tipreassigneefindform>
 
     

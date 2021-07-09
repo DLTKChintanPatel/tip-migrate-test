@@ -1,4 +1,4 @@
-// LINT_TAG 6D19E695A2271B4D8EF774DE73925DE5EEEEE5F22949C6E4254EEE1839603E8D
+// LINT_TAG EF2C1F8E9507149070D3FD23372CDDC9F1CB494F4253485FBDEAA6EE9A2BA780
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -191,8 +191,10 @@ class SmListController extends SupplierMasterController {
             });
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             this.gridInstance = getGridInstance(this.smPartCertificationGridContainer);
             e.component.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
             if (!this.isSkipLotEnabled) {
