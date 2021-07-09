@@ -1,4 +1,4 @@
-// LINT_TAG D076DF6DC4601C62E0748B492D66CE15E2092C6E2EA26F636D6392AB6697A460
+// LINT_TAG DBF1FCA59A2CD9CF404A367F39F941840C557E7FA535DB1EDFD5E13966D4E6D1
 package com.tiptech.tipqaservices.service;
 
 
@@ -14,16 +14,17 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 
@@ -44,16 +45,19 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     @Autowired
     private GHostTransDispDAO gHostTransDispDAO;
 
+    private  ObjectMapper objectMapper = new ObjectMapper();
+
     private JsonNode prepareGHostTransJSONForReceiverOut(GHostTrans gHostTrans) {
-        ObjectMapper objectMapper = new ObjectMapper();
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
         gHostTransJSONObject.put("QA_ORDER_NUMBER", convertToString(gHostTrans.getQaOrderNumber()));
         gHostTransJSONObject.put("HOST_ORDER_NUMBER", convertToString(gHostTrans.getHostOrderNumber()));
-        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted()));
-        gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected()));
-        gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap()));
-        gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb()));
-        gHostTransJSONObject.put("DATE_COMPLETED", gHostTrans.getDateCompleted() == null ? "" : dateFormatter.format(gHostTrans.getDateCompleted()));
+        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted() == null ? BigDecimal.ZERO : gHostTrans.getQtyAccepted()));
+        gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected() == null ? BigDecimal.ZERO : gHostTrans.getQtyRejected()));
+        gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap() == null ? BigDecimal.ZERO : gHostTrans.getQtyScrap()));
+        gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb() == null ? BigDecimal.ZERO : gHostTrans.getQtyMrb()));
+        if(gHostTrans.getDateCompleted() != null) {
+            gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(gHostTrans.getDateCompleted()));
+        }
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
         gHostTransJSONObject.put("INSP_ID", convertToString(gHostTrans.getInspId()));
         gHostTransJSONObject.put("INSP_BY", convertToString(gHostTrans.getInspBy()));
@@ -66,8 +70,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("REASON_CD_REJECT", convertToString(gHostTrans.getReasonCdReject()));
         gHostTransJSONObject.put("REASON_CD_SCRAP", convertToString(gHostTrans.getReasonCdScrap()));
         gHostTransJSONObject.put("WAREHOUSE", convertToString(gHostTrans.getWarehouse()));
-        gHostTransJSONObject.put("QTY_DESTROYED", convertToString(gHostTrans.getQtyDestroyed()));
-        gHostTransJSONObject.put("ORIG_LOT_QTY", convertToString(gHostTrans.getOrigLotQty()));
+        gHostTransJSONObject.put("QTY_DESTROYED", convertToString(gHostTrans.getQtyDestroyed() == null ? BigDecimal.ZERO : gHostTrans.getQtyDestroyed()));
+        gHostTransJSONObject.put("ORIG_LOT_QTY", convertToString(gHostTrans.getOrigLotQty() == null ? BigDecimal.ZERO : gHostTrans.getOrigLotQty()));
         gHostTransJSONObject.put("PART_NUMBER", convertToString(gHostTrans.getPartNumber()));
         gHostTransJSONObject.put("INVENTORY_UOM", convertToString(gHostTrans.getInventoryUom()));
         gHostTransJSONObject.put("LOCATION_SCRAP", convertToString(gHostTrans.getLocationScrap()));
@@ -81,10 +85,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     }
 
     private JsonNode prepareGHostTransDispJSONForReceiverOut (ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp) {
-        gHostTransJSONObject.put("SERIAL_NUMSERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
+        gHostTransJSONObject.put("SERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
         gHostTransJSONObject.put("LOT_CODE", convertToString(gHostTransDisp.getLotCode()));
         gHostTransJSONObject.put("DISPOSITION", convertToString(gHostTransDisp.getDisposition()));
-        gHostTransJSONObject.put("QUANTITY", convertToString(gHostTransDisp.getQuantity()));
         gHostTransJSONObject.put("SHELF_LIFE_EXPIRE", convertToString(gHostTransDisp.getShelfLifeExpire()));
         return gHostTransJSONObject;
     }
@@ -96,10 +99,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         try {
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent");
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            if(isNullorEmpty(sapOptions.receiverAllowablePlants)) { //todo. using temporary agent option filter
-                agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Out filter 'Plant Code' is empty");
-                return false;
-            }
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT, sapOptions.sapAgentServiceNames);
@@ -107,6 +106,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("RI"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
                 JsonNode gHostTransJSONObject = prepareGHostTransJSONForReceiverOut(gHostTrans);
+
                 String errorMsg = "";
                 List<GHostTransDisp> gHostTransDispList = gHostTransDispDAO.getGHostTransDispByGHostTrans(gHostTrans);
                 if(gHostTransDispList.isEmpty()) {
@@ -119,20 +119,23 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     logger.debug(gHostTransJSONObject.toString());
                     agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver Out Record \n" + receiverOutJson.toString() , logDTO.getLogs());
 
-                    String transStat = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO);
-                    gHostTransDisp.setTranstat(transStat);
+                    Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, receiverOutJson, logDTO);
+                    gHostTransDisp.setTranstat(responseStatus.getLeft());
+                    errorMsg = responseStatus.getRight();
                     if(gHostTransDisp.getGHostTransDispPk() > 0) {
                         gHostTransDAO.saveOrUpdate(gHostTransDisp);
                     }
                 }
 
                 gHostTrans.setTranstat(isNullorEmpty(errorMsg) ?  "C" : "E" );
+                gHostTrans.setErrorMsg(errorMsg);
                 gHostTransDAO.saveOrUpdate(gHostTrans);
 
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentReceiverOut", logDTO);
         } finally {
+            agentLog.pushAgentLog(logDTO.getLogs(), true);
             completeAgentLogForAgent("Receiver Out", logDTO);
         }
 
@@ -144,7 +147,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     }
 
     private JsonNode prepareJSONForOperationOut(GHostTrans gHostTrans) {
-        ObjectMapper objectMapper = new ObjectMapper();
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
         gHostTransJSONObject.put("QA_ORDER_NUMBER", convertToString(gHostTrans.getQaOrderNumber()));
         gHostTransJSONObject.put("HOST_ORDER_NUMBER", convertToString(gHostTrans.getQaOrderNumber()));
@@ -152,7 +154,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected()));
         gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap()));
         gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb()));
-        gHostTransJSONObject.put("DATE_COMPLETED", convertToString(dateFormatter.format(gHostTrans.getDateCompleted())));
+        if(gHostTrans.getDateCompleted() != null) {
+            gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(gHostTrans.getDateCompleted()));
+        }
         gHostTransJSONObject.put("PERSONNEL_ID", convertToString(gHostTrans.getPersonnelId()));
         gHostTransJSONObject.put("WAREHOUSE", convertToString(gHostTrans.getHostOrganization()));
         gHostTransJSONObject.put("STEP_ORDER", convertToString(gHostTrans.getStepOrder()));
@@ -177,28 +181,31 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 logger.debug("Operation Out Record :");
                 logger.debug(gHostTransJSONObject.toString());
                 agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Operation Out Record \n" + gHostTransJSONObject.toString() , logDTO.getLogs());
+                        "Operation Out Record \n" + gHostTransJSONObject.toString(), logDTO.getLogs());
 
-                String transStat = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO);
-                gHostTrans.setTranstat(transStat);
+                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, gHostTransJSONObject, logDTO);
+                gHostTrans.setTranstat(responseStatus.getLeft());
+                gHostTrans.setErrorMsg(responseStatus.getRight());
                 gHostTransDAO.saveOrUpdate(gHostTrans);
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentOperation", logDTO);
         } finally {
+            agentLog.pushAgentLog(logDTO.getLogs(), true);
             completeAgentLogForAgent("Operation Out", logDTO);
         }
         return response;
     }
 
     private JsonNode prepareGHostTransJSONForMaterialTransaction(GHostTrans gHostTrans) {
-        ObjectMapper objectMapper = new ObjectMapper();
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
-        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted()));
-        gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected()));
-        gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap()));
-        gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb()));
-        gHostTransJSONObject.put("DATE_COMPLETED", gHostTrans.getDateCompleted() == null ? "" : dateFormatter.format(gHostTrans.getDateCompleted()));
+        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted() == null ? BigDecimal.ZERO : gHostTrans.getQtyAccepted()));
+        gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected() == null ? BigDecimal.ZERO : gHostTrans.getQtyRejected()));
+        gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap() == null ? BigDecimal.ZERO : gHostTrans.getQtyScrap()));
+        gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb() == null ? BigDecimal.ZERO : gHostTrans.getQtyMrb()));
+        if(gHostTrans.getDateCompleted() != null) {
+            gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(gHostTrans.getDateCompleted()));
+        }
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
         gHostTransJSONObject.put("INSP_ID", convertToString(gHostTrans.getInspId()));
         gHostTransJSONObject.put("INSP_BY", convertToString(gHostTrans.getInspBy()));
@@ -209,8 +216,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("REASON_CD_REJECT", convertToString(gHostTrans.getReasonCdReject()));
         gHostTransJSONObject.put("REASON_CD_SCRAP", convertToString(gHostTrans.getReasonCdScrap()));
         gHostTransJSONObject.put("WAREHOUSE", convertToString(gHostTrans.getWarehouse()));
-        gHostTransJSONObject.put("QTY_DESTROYED", convertToString(gHostTrans.getQtyDestroyed()));
-        gHostTransJSONObject.put("ORIG_LOT_QTY", convertToString(gHostTrans.getOrigLotQty()));
+        gHostTransJSONObject.put("QTY_DESTROYED", convertToString(gHostTrans.getQtyDestroyed() == null ? BigDecimal.ZERO : gHostTrans.getQtyDestroyed()));
+        gHostTransJSONObject.put("ORIG_LOT_QTY", convertToString(gHostTrans.getOrigLotQty() == null ? BigDecimal.ZERO : gHostTrans.getOrigLotQty()));
         gHostTransJSONObject.put("PART_NUMBER", convertToString(gHostTrans.getPartNumber()));
         gHostTransJSONObject.put("INVENTORY_UOM", convertToString(gHostTrans.getInventoryUom()));
         gHostTransJSONObject.put("LOCATION_SCRAP", convertToString(gHostTrans.getLocationScrap()));
@@ -223,12 +230,10 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         return gHostTransJSONObject;
     }
 
-    private JsonNode prepareGHostTransDispJSONForMetarialTransction(ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp) {
-        gHostTransJSONObject.put("SERIAL_NUMSERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
+    private JsonNode prepareGHostTransDispJSONForMaterialTransction(ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp) {
+        gHostTransJSONObject.put("SERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
         gHostTransJSONObject.put("LOT_CODE", convertToString(gHostTransDisp.getLotCode()));
         gHostTransJSONObject.put("DISPOSITION", convertToString(gHostTransDisp.getDisposition()));
-        gHostTransJSONObject.put("QUANTITY", convertToString(gHostTransDisp.getQuantity()));
-        gHostTransJSONObject.put("SHELF_LIFE_EXPIRE", convertToString(gHostTransDisp.getShelfLifeExpire()));
         return gHostTransJSONObject;
     }
 
@@ -255,38 +260,59 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                     continue;
                 }
 
-                JsonNode materialTransactionJSON = prepareGHostTransDispJSONForMetarialTransction((ObjectNode) gHostTransJSONObject, gHostTransDisp);
+                JsonNode materialTransactionJSON = prepareGHostTransDispJSONForMaterialTransction((ObjectNode) gHostTransJSONObject, gHostTransDisp);
                 logger.debug("Material Transaction Record :");
                 logger.debug(gHostTransJSONObject.toString());
                 agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Material TransactionRecord \n" + materialTransactionJSON.toString() , logDTO.getLogs());
 
-                String tranStat = sendPostRequestForOutboundAgents(restService, url, materialTransactionJSON, logDTO);
-                gHostTrans.setTranstat(tranStat);
+                Pair<String, String> responseStatus = sendPostRequestForOutboundAgents(restService, url, materialTransactionJSON, logDTO);
+                gHostTrans.setTranstat(responseStatus.getLeft());
+                gHostTrans.setErrorMsg(responseStatus.getRight());
                 gHostTransDAO.saveOrUpdate(gHostTrans);
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToSAPService.processAgentMaterialTransactions", logDTO);
         } finally {
+            agentLog.pushAgentLog(logDTO.getLogs(), true);
             completeAgentLogForAgent("Material Transaction", logDTO);
         }
         return response;
     }
 
-    private String sendPostRequestForOutboundAgents(InterfaceRestService restService, String url, JsonNode jsonNode, InterfaceAgentLogDTO logDTO) throws Exception{
+    private Pair<String, String> sendPostRequestForOutboundAgents(InterfaceRestService restService, String url, JsonNode jsonNode, InterfaceAgentLogDTO logDTO) throws Exception{
         addRequestHeadersForOutboundAgent(restService, url);
-        HttpStatus httpStatus = null;
+        String STATUS_KEY = "Status";
+        String MESSAGE_KEY = "Msg";
         String responseStatus = null;
+        String errorMessage = null;
         try {
             ResponseEntity<String> restResponse = restService.post(url, jsonNode.toString());
-            responseStatus = "C"; //parseXML
+            JsonNode response = objectMapper.readTree(restResponse.getBody()).get("d");
+            if(!response.has(STATUS_KEY)) {
+                STATUS_KEY = STATUS_KEY.toUpperCase();
+                MESSAGE_KEY = MESSAGE_KEY.toUpperCase();
+            }
+            responseStatus = response.get(MESSAGE_KEY).asText();
+            if(!"S".equals(responseStatus)) {
+                errorMessage = response.get(STATUS_KEY).asText();
+            } else {
+                responseStatus = "C";
+            }
         } catch (HttpStatusCodeException ex) {
-            httpStatus = ex.getStatusCode();
-            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : " +
-                    httpStatus.getReasonPhrase(), logDTO);
+            errorMessage = objectMapper.readTree(ex.getResponseBodyAsString()).get("error").get("message").get("value").asText();
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : "
+                   + errorMessage, logDTO);
             responseStatus = "E";
+        } catch (Exception ex) {
+            errorMessage = ex.getMessage();
+            responseStatus = "E";
+            logExceptionForAgent(ex, "InterfaceTipQaToSAPService.sendPostRequestForOutboundAgents : ", logDTO);
         }
-        return responseStatus;
+        if(!isNullorEmpty(errorMessage)) {
+            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Agent Error :" + errorMessage);
+        }
+        return new Pair<>(responseStatus, errorMessage);
     }
 
     private void addRequestHeadersForOutboundAgent(InterfaceRestService restService, String url) {
@@ -299,9 +325,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         try {
             ResponseEntity<String> responseEntity = restService.get(url);
             httpHeaders = responseEntity.getHeaders();
-        } catch (HttpStatusCodeException ex) {
-            System.out.println(ex);
-            httpHeaders = ex.getResponseHeaders();
+        } catch (Exception ex) {
+           logger.error("Error: InterfaceTipQaToSAPService.addRequestHeadersForOutboundAgent", ex);
+            throw ex;
         }
         if (httpHeaders != null) {
             String csrfToken = httpHeaders.getFirst(CSRF_TOKEN_KEY);
