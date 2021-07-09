@@ -10739,3 +10739,4 @@ ALLOW_USER_TO_VIEW_DISPOSITION_TAB_PRIOR_TO_THE_STATUS_OF_WCL=Allow user to view
 RECEIVER_OUT = Receiver Out
 MATERIAL_TRANSACTION = Material Transaction
 REVISION_WHERE_THE_DOCUMENT_WAS_ASSOCIATED_TO_SUPPLIER = Revision Where the document was associated to Supplier
+PROCESSING_CA_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED = Based on your Security Group parameters, processing a document of this CA Type to a state of closed is not allowed.\nPlease contact your System Administrator.
