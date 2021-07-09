@@ -1,4 +1,4 @@
-// LINT_TAG 405C134EE8576DA8AB2098D828FD9E53F3602D370A91449AC055E530F90EEB5C
+// LINT_TAG F9736BD90B64E4693F4DCD3AA42B76248ECC9659799257C8AF411A80E6E34550
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -280,7 +280,7 @@ public class SupplierMasterDAO {
         }
 
         sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n"); //70
-        sql.append(", G_VENDOR_REPORT_SETUP.LETTER_GROUP \n"); //71
+        sql.append(", gvrs.LETTER_GROUP \n"); //71
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -307,6 +307,8 @@ public class SupplierMasterDAO {
         }
         sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
         sql.append(" and vrqm.RATING_TYPE = 'S' \n");
+
+        sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP gvrs on gvrs.SUPPLIER = vr.V_NUMBER and  gvrs.BUSINESS_UNIT = vr.BUSINESS_UNIT AND gvrs.SITE_CODE = G_VENDOR_SITES.SITE_CODE  \n");
 
         sql.append(" LEFT JOIN G_VENDOR_SURVEY G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
@@ -450,7 +452,7 @@ public class SupplierMasterDAO {
             supplier.setDateLastSurveyed((item[startIndexForAdditionalFields] != null) ? (Date) item[startIndexForAdditionalFields] : null);
             startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
 
-            supplier.setPrintGroup((item[startIndexForAdditionalFields] != null) ? (String) item[startIndexForAdditionalFields] : null);
+            supplier.setPrintGroup((String) item[startIndexForAdditionalFields]);
             startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
             
             // additional fields?
