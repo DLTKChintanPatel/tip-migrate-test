@@ -45,6 +45,10 @@
 		<field name="caSummary" class="java.lang.String"/>
 	</subDataset>
 	<parameter name="ItemDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="companyLogo" class="java.awt.Image"/>
+	<parameter name="showGraphicHeader" class="java.lang.String">
+		<defaultValueExpression><![CDATA["F"]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -52,7 +56,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<pageHeader>
-		<band height="25" splitType="Prevent">
+		<band height="35" splitType="Prevent">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="207" y="0" width="342" height="20" backcolor="#A1A1A1" uuid="69f0974d-874a-4a7a-b930-1c099f38c31a"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
@@ -60,6 +64,14 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Corrective Action Process Listing Report"]]></textFieldExpression>
 			</textField>
+			<image>
+				<reportElement x="1" y="1" width="180" height="30" uuid="34fd3699-a299-481c-a829-2dc1a0939507">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showGraphicHeader}))]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
+			</image>
 		</band>
 	</pageHeader>
 	<detail>
