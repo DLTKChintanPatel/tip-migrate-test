@@ -1,4 +1,4 @@
-// LINT_TAG 9D92DA7D74EA7E0AE3DF8FC76819763A9F0633EB0733C0FA5229549C8B200381
+// LINT_TAG C50B75B0D892EBAD652E9B66C384A146DEB89B0918BA359B8CBAAED3717B2778
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -88,7 +88,7 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = sapAgentServiceName.repairOrder + "?$filter= Werks eq '%plantCode%' %repairOrderType% and Aedat eq datetime'%lastRanDate%' &";
                 break;
             case RCEIVER_OUT:
-                agentUrl = "etreceivercreateSet";
+                agentUrl = sapAgentServiceName.receiverOut;
                 break;
             case WORK_ORDER_BOM:
                 agentUrl = sapAgentServiceName.workOrder + "?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavBOMWOAssociation&";
@@ -100,8 +100,10 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = sapAgentServiceName.workOrder + "?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
                 break;
             case OPERATION:
-                agentUrl = "etoperationconfirmationSet";
+                agentUrl = sapAgentServiceName.operationOut;
                 break;
+            case MATERIAL_TRANSACTIONS:
+                agentUrl = sapAgentServiceName.materialTransaction;
             default:
                 break;
         }

@@ -1558,7 +1558,6 @@ AUDIT_MANAGEMENT_RESULTS_TAB_REMARKS=Audit Management Results Tab Remarks
 GT_MASTER_MISSING_GT_CAL_AGENT=GT Master missing for Calibration Asset Number
 CONFIRM_DISCARD_ASSET_RECORDS_TO_BE_COPIED=Are you sure you want to discard all assets listed to be copied?
 FIND_ASSET_NUMBER=Find Asset Number
-ALLOW_USER_TO_VIEW_DISPOSITON_TAB_PRIOR_TO_THE_STATUS_OF_WCL=Allow user to view Dispositon Tab prior to the status of WCL
 NEW_ARTICLE=New Article
 SLD_WD_DISPCODE=WD - Disposition Code
 PLEASE_ENTER_VALID_EMAIL_STRING=Please Enter Valid Email String
@@ -10736,3 +10735,6 @@ DUPLICATE_PO_NUMBER_LINE_COMBINATION=This PO Number and PO Line Number combinati
 PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED = Based on your Security Group parameters, processing a document of this NC Type to a state of closed is not allowed.\nPlease contact your System Administrator.
 DUPLICATE_TEMPLATE_NAME = A duplicate Active Task Plan Template Name already exists in the database. Please re-enter.SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION = Supplier, PO Number, Release Number and PO Line Number combination
 NO_VALID_APQ_TYPES=There are no APQ Types available to select from.
+ALLOW_USER_TO_VIEW_DISPOSITION_TAB_PRIOR_TO_THE_STATUS_OF_WCL=Allow user to view Disposition Tab prior to the status of WCL
+RECEIVER_OUT = Receiver Out
+MATERIAL_TRANSACTION = Material Transaction

@@ -89,6 +89,7 @@
 	<field name="workSupervisor" class="java.lang.String"/>
 	<field name="partGroup" class="java.lang.String"/>
 	<field name="dateCompleted" class="java.util.Date"/>
+	<field name="orderDate" class="java.util.Date"/>
 	<field name="operationCode" class="java.lang.String"/>
 	<field name="partDesc" class="java.lang.String"/>
 	<field name="typeRev" class="java.lang.Long"/>
@@ -822,7 +823,7 @@
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{orderDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="303" y="236" width="79" height="20" uuid="b9ce7b33-d1fe-4766-8996-4d02c19ebc0a"/>
