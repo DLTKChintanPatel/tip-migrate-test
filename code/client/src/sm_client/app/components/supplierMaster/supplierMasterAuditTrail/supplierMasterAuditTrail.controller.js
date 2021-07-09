@@ -1,4 +1,4 @@
-// LINT_TAG CDEEF8E23B599BDDC2212303E8CC962E3D62643E4D5F874CB652D7205890922B
+// LINT_TAG 74292B7BCE53250FE644B23CFD782831CA8E706B8CD8FB5BD483BD51B31C7AC6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,6 +26,7 @@ const TAB_NAME = {
     "STATUS_UPDATE":        "statusUpdate",
 };
 const DATE_TIME_FORMAT_FOR_GRID = "MM/dd/yyyy hh:mm:ss a";
+const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER = 'N/A';
 
 class SupplierMasterAuditTrailController {
     constructor($scope, $compile, $timeout, dataService, messageDialogBoxService, $http) {
@@ -470,11 +471,20 @@ class SupplierMasterAuditTrailController {
                 columns = [];
                 break;
         }
-        columns.push({
+        const supplierRevisionColumn = {
             "alignment": 'center',
             "dataField": 'supplierRevision',
-            "caption":   this.vari[0].REVISION_LAST_UPDATED
-        });
+            "caption":   tabName == TAB_NAME.ASSOCIATED_DOCUMENTS ?
+                this.vari[0].REVISION_WHERE_THE_DOCUMENT_WAS_ASSOCIATED_TO_SUPPLIER : this.vari[0].REVISION_LAST_UPDATED,
+        };
+        if (tabName == TAB_NAME.ASSOCIATED_DOCUMENTS) {
+            supplierRevisionColumn.calculateDisplayValue = (rowData) => {
+                return (rowData && rowData.supplierRevision) ?
+                    rowData.supplierRevision :
+                    SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER;
+            };
+        }
+        columns.push(supplierRevisionColumn);
         return columns;
     }
 
