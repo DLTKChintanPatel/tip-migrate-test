@@ -1,4 +1,4 @@
-// LINT_TAG EC20CB3A76AA844FFE198C82D09CE934188B462F29EBFA93EF27A60D4D171D0D
+// LINT_TAG 4F0408F98C315E4A248B24658BA860299A901A8BF500458009B39A092B2D4F17
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -385,13 +385,14 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     this.getTaskCodeNotesData(this.selectedTaskCode);
                 }
             } else {
-                this.selectedTaskCode = this.selectedTaskCodeCopy;
-                this.templateTaskCodeGridData[this.selectedTaskCodeIndex] = this.selectedTaskCodeCopy;
+                this.selectedTaskCode = angular.copy(this.selectedTaskCodeCopy);
+                this.templateTaskCodeGridData[this.selectedTaskCodeIndex] = this.selectedTaskCode;
                 this.getTaskCodeNotesData(this.selectedTaskCode);
             }
 
             this.domain.taskCodeDataEdited = false;
             this.templateNameNewRecord = false;
+            this.Scope.$apply();
         });
     }
 
@@ -457,7 +458,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             } else {
                 e.cancel = true;
             }
-            self.selectedTaskCodeCopy = angular.copy(self.selectedTaskCode);
+            if (this.domain.taskCodeDataEdited == false) {
+                self.selectedTaskCodeCopy = angular.copy(self.selectedTaskCode);
+            }
         };
 
         gridConfig.onEditingStart = (e) => {
@@ -627,7 +630,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     this.LocationGridkey.attachGrpTaskPlan = taskCodeRowData.attachGrpTaskPlan;
                     this.LocationGridkey.businessUnit = taskCodeRowData.businessUnit;
                     this.domain.taskCodeDataEdited = true;
-                    this.templateNameNewRecord = true;
                 }
             }
         });
@@ -670,7 +672,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             this.LocationGridkey.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
             this.LocationGridkey.businessUnit = data[0].businessUnit;
             this.domain.taskCodeDataEdited = true;
-            this.templateNameNewRecord = true;
         }
     }
 
@@ -762,9 +763,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 if (result.data.message == "ENTER_VALID_TASK_CODE") {
                     this.warningMessage = this.vari[0].ENTER_VALID_TASK_CODE;
                     angular.element('#taskCodeDataWarningModal').modal('show');
-                    if (this.oldRecord.ncTaskPlanTemplateLowPk != 0) {
-                        this.loadTaskCodeTemplateData();
-                    }
                 } else {
                     this.warningMessage = this.vari[0][result.data.message] || result.data.message;
                     angular.element('#taskCodeDataWarningModal').modal('show');
