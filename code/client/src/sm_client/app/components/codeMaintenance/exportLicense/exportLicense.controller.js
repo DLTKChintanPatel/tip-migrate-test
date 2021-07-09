@@ -1,4 +1,4 @@
-// LINT_TAG 237127A6173C9DC5C7275641F570FD700ECA8A34306041F24CA1003FDE7DED5F
+// LINT_TAG 1FD774EB54816B76CFFDB2A42EAF9CB3335D21C93CB03CAECE1DE02BFBBEE62E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -161,7 +161,7 @@ class ExportLicenseController extends ComponentController {
         }
 
         if (!isValid) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_EXPORT_LICENSE;
+            let warningMessage = this.getVariMessage("PLEASE_ENTER_EXPORT_LICENSE");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return isValid;
         }
