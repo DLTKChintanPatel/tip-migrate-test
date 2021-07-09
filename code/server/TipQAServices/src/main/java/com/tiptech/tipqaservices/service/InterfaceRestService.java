@@ -1,4 +1,4 @@
-// LINT_TAG 630D670E965E0DEA8AC804A9BAB1A58B16FC06ABE8BB8C88FF260F37DBA57776
+// LINT_TAG 20EDD24291DEA06223CB03801750F3BFEF22E6C882D7377A490BF0AFEE84DC7D
 package com.tiptech.tipqaservices.service;
 
 import org.springframework.http.HttpEntity;
@@ -19,19 +19,23 @@ public class InterfaceRestService {
         restTemplate = new RestTemplate();
         httpHeaders = new HttpHeaders();
         httpHeaders.add("Content-Type", MediaType.APPLICATION_JSON);
-        httpHeaders.add("Accept", "*/*");
+        httpHeaders.add("Accept", MediaType.APPLICATION_JSON);
     }
 
     public void setHttpServer(String httpServer) {
         this.httpServer = httpServer;
     }
 
-    public void addHeader(String headerName, String headerValue) {
-        httpHeaders.add(headerName, headerValue);
+    public void addHeader(String headerKey, String headerValue) {
+        httpHeaders.add(headerKey, headerValue);
     }
 
-    public void removeHeader(String headerName) {
-        httpHeaders.remove(headerName);
+    public void setHeader(String headerKey, String headerValue) {
+        httpHeaders.set(headerKey, headerValue);
+    }
+
+    public void removeHeader(String headerKey) {
+        httpHeaders.remove(headerKey);
     }
 
     public void addBasicAuthentication(String username, String password) {
