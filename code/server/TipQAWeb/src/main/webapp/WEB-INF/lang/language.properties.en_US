@@ -10738,3 +10738,5 @@ NO_VALID_APQ_TYPES=There are no APQ Types available to select from.
 ALLOW_USER_TO_VIEW_DISPOSITION_TAB_PRIOR_TO_THE_STATUS_OF_WCL=Allow user to view Disposition Tab prior to the status of WCL
 RECEIVER_OUT = Receiver Out
 MATERIAL_TRANSACTION = Material Transaction
+REVISION_WHERE_THE_DOCUMENT_WAS_ASSOCIATED_TO_SUPPLIER = Revision Where the document was associated to SupplierEXPORT_LICENSE_PREPARE_EXPIRE_WARN = The Date prepared should be less than or equal to License Valid Till.
+EXPORT_LICENSE_PREPARE_EXPIRE_WARN = The Date prepared should be less than or equal to License Valid Till.
