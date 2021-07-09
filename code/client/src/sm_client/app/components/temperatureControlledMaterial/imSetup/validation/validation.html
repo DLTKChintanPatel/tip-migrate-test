@@ -54,7 +54,7 @@
 				<div class="col-sm-6">
 					<span>
 						<input type="text" class="form-control" ng-disabled="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRecord.matlOverConsNotifTemplate" name="none" autocomplete="off"
-						ng-focus="vm.helpModalListener(vm.vari[0].MATERIAL_OVER_CONSUMPTION_NOTIFICATION_TEMPLATE, 'Material_Over_Consumption_Notification_Template')">
+						maxlength="100" ng-focus="vm.helpModalListener(vm.vari[0].MATERIAL_OVER_CONSUMPTION_NOTIFICATION_TEMPLATE, 'Material_Over_Consumption_Notification_Template')">
 						<span ng-hide="vm.isFieldReadOnly()" ng-click="vm.openNotificationTemplateFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 					</span>
 				</div>

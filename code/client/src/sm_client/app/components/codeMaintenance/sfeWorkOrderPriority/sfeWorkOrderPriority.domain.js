@@ -1,4 +1,4 @@
-// LINT_TAG 5BC5E1D5346FB5A36CDCBEC520164726D8534BE3B8613BD3017EBFD4E074251E
+// LINT_TAG DDDA9AA4D8C758A20CFDDBBFE305332BDFB9FECDADBA9F8270BF3ADD73CCB137
 'use strict';
 
 import $log from 'hlog';
@@ -24,13 +24,7 @@ class SfeWorkOrderPriorityDomain {
             "active": true
         };
         this.mapSource = {};
-    }
-
-    createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.originalGridData.slice(),
-            "paginate": false
-        });
+        this.gridSettings = {};
     }
 
     dumpToLog() {

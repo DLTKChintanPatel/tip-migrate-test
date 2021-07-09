@@ -1,4 +1,4 @@
-// LINT_TAG F8A0DC637FE448C20AB75EAF7BF1D9C36ED9D4AA38860BD2E684867E0271ECE2
+// LINT_TAG F5AA8C5358D12C9140F70FBC883B3712A3BAEBEE0D31970317664BCB5773EA71
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -87,7 +87,7 @@ class ApqClosureController extends AdvProductQualityController {
     }
 
     isClosureViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isApqStatusWCL();
+        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isApqStatusWCL() || this.isClsAssignedToUser(this.domain.getApqRecord(), this.domain.getApqType());
     }
 
     isApqStatusWCL() {
@@ -373,7 +373,7 @@ class ApqClosureController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "dateModified",
@@ -389,7 +389,7 @@ class ApqClosureController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "apqDocumentCompleted",
@@ -405,7 +405,7 @@ class ApqClosureController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "APQP_DOCUMENT_COMPLETE"
+                "helpdoc_key":             "APQP_DOCUMENT_COMPLETE"
             },
             {
                 "id":                      "closureComment",
@@ -426,7 +426,7 @@ class ApqClosureController extends AdvProductQualityController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CLOSURE_COMMENTS"
+                "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
         if (this.isViewOnlyUIConfig()) {
