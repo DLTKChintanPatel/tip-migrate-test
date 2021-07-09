@@ -1,4 +1,4 @@
-// LINT_TAG 1490542719D990B8EC8521641F405E1942A15A97252D6297C5E551DD18BBD69D
+// LINT_TAG 25A0CC4E7C994F4917C8DB8BE26687A2A4279716AB457583B08E33821870EF3D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,13 +28,18 @@ class TipDateFieldController {
         this.setReadOnlyAttribute(this.dateBoxConfiguration);
         this.setCss(this.dateBoxConfiguration);
         this.setInputId(this.dateBoxConfiguration);
+        this.sanitizeNgModel();
         lodash.merge(this.dateBoxConfiguration, this.configuration);
     }
 
-    setReadOnlyAttribute(configuration) {
-        if (this.readonly) {
-            lodash.set(configuration, 'bindingOptions.readOnly', 'vm.readonly');
+    sanitizeNgModel() {
+        if (this.ngModel != undefined && this.ngModel != null && typeof this.ngModel == 'string' && this.ngModel == '') {
+            this.ngModel = null;
         }
+    }
+
+    setReadOnlyAttribute(configuration) {
+        lodash.set(configuration, 'bindingOptions.readOnly', 'vm.readonly');
     }
 
     getOutOfRangeMessageOfComponent(component) {
@@ -58,6 +63,7 @@ class TipDateFieldController {
 
         const validate = (e, callback) => {
             this.$timeout(() => {
+                this.sanitizeNgModel();
                 if (!e.component.option('isValid')) {
                     const message = this.getOutOfRangeMessageOfComponent(e.component);
                     if (this.showMessageInModal && message) {

@@ -179,7 +179,7 @@
                             <div class="col-md-3 col-sm-6">
                                 <div class="equal-margin">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GRADE_PARAMETERS}}" >{{vm.vari[0].GRADE_PARAMETERS}}</label>
-                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_PARAMETERS, 'Grade_Parameters', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:17')">
+                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_PARAMETERS, 'Grade_Parameters', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:17')">
                                 </div>
                             </div>
                         </div>

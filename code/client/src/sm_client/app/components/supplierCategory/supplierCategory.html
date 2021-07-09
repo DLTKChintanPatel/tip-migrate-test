@@ -176,10 +176,10 @@
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT}}</label>
                             <div class="row">
                                 <div class="col-xs-12">
-                                    <input type="text" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly" ng-model="vm.defaultInternalContact1" ng-change="vm.onDefaultContact1Change()" ng-blur="vm.onDefaultContact1Blur()" name="none" autocomplete="off"
+                                    <input type="text" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly" ng-model="vm.defaultInternalContact1" ng-change="vm.updateField()" ng-blur="vm.onDefaultContact1Blur()" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL_CONTACT, 'INTERNAL_CONTACT', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:8')"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 75px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact1, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                                    <span ng-hide = "vm.domain.isSrSetupReadOnly" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact1', 'genTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span ng-hide = "vm.domain.isSrSetupReadOnly" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact1', 'genTab', 'general')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -187,10 +187,10 @@
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT2}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT2}}</label>
                             <div class="row">
                                 <div class="col-xs-12">
-                                    <input type="text" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly" ng-model="vm.defaultInternalContact2" ng-change="vm.onDefaultContact2Change()" ng-blur="vm.onDefaultContact2Blur()" name="none" autocomplete="off"
+                                    <input type="text" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly" ng-model="vm.defaultInternalContact2" ng-change="vm.updateField()" ng-blur="vm.onDefaultContact2Blur()" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL_CONTACT2, 'INTERNAL_CONTACT2', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:9')"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 75px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact2, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                                    <span class="form-control-feedback" ng-hide = "vm.domain.isSrSetupReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact2', 'genTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span class="form-control-feedback" ng-hide = "vm.domain.isSrSetupReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact2', 'genTab', 'general')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -719,7 +719,7 @@
                         <div class="row">
                             <div class="col-xs-12">
                                 <input type="text" class="form-control" ng-model="vm.ratingAlertUser" maxlength="8" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EMAIL_RECIPIENT_LOGINID, 'Login_ID', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:86')"/>
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isSrSetupReadOnly" ng-click="!vm.domain.isSrSetupReadOnly && vm.openLoginIdFindForm('ratingAlertUser', 'rptTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isSrSetupReadOnly" ng-click="!vm.domain.isSrSetupReadOnly && vm.openLoginIdFindForm('ratingAlertUser', 'rptTab', 'reporting')"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>

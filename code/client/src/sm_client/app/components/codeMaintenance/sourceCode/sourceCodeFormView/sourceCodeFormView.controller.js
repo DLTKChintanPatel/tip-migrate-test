@@ -1,4 +1,4 @@
-// LINT_TAG 11456B083EA21C5F0D9377AD2F202F7596BD5E662BC3D7E3C6FA79DB8F1EAF86
+// LINT_TAG BA32F03B7383EC9C5E58F4D4A94B36945BA7C7BB8C14C1EB7CF4BFF4886D461E
 'use strict';
 import $log from 'hlog';
 import SourceCodeController from '../sourceCode.controller';
@@ -31,7 +31,7 @@ class SourceCodeFormViewController extends SourceCodeController {
     }
 
     isFieldReadOnly() {
-        return this.domain.screenReadOnly ||
+        return this.domain.isScreenReadOnly ||
             (this.domain.newRecord == false &&
                 (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
                     this.domain.currentSelectedRecord.rstatus != 'A' ||
@@ -100,6 +100,7 @@ class SourceCodeFormViewController extends SourceCodeController {
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
                 }
+                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(this.domain.currentSelectedRecord);
                 this.domain.createMapSource();
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();

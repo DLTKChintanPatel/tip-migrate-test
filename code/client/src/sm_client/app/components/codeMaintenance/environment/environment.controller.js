@@ -1,4 +1,4 @@
-// LINT_TAG 52CC2E236C7603409DA0F98D6CB5F459DD4DECD93FBFE86BF6E5F619636F1F0B
+// LINT_TAG 8CF5CF919AC8FC7671548017C072632E1168A62B2C54A4B348841E25E0BC6558
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -100,7 +100,7 @@ class EnvironmentController extends ComponentController {
     }
 
     allowNext() {
-        return this.domain.saveDataDisable && this.domain.currentEnvironmentGridResults.length && this.domain.currentRecordIndex != this.domain.currentEnvironmentGridResults.length - 1;
+        return this.domain.saveDataDisable && this.domain.currentEnvironmentGridResults.length && this.domain.currentSelectedRecord && this.domain.currentRecordIndex != this.domain.currentEnvironmentGridResults.length - 1;
     }
 
     allowPrev() {

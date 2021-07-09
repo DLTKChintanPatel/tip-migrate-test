@@ -1,4 +1,4 @@
-// LINT_TAG A201D112DF9B78E720048CA06B27CAFFA9CDC9C0D7A617AEB1ECA6E5F8B1408B
+// LINT_TAG 45E2C860F86C612D1A7067ECABD36ABD8273CB4B954B7E16F0098C78C7CB7D7B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -30,6 +30,7 @@ class NonconformanceFindFormController {
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.findFormLoaded = {};
         this.initialize();
     }
 
@@ -285,79 +286,115 @@ class NonconformanceFindFormController {
     }
 
     queryPartNumber() {
-        this.handleQuery('partNumberQuery');
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.tipPartNumberFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('partNumberQuery');
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     queryReveiverNumber() {
-        this.handleQuery('receiverQuery');
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            angular.element('#receiverQuery').modal('show');
+        this.findFormLoaded.tipReceiverFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('receiverQuery');
             openReceiverFindForm(this);
         }, 0);
     }
 
     queryWorkOrder() {
-        this.handleQuery('WorkOrderQuery');
-        openWorkOrderFindForm(this, true);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('WorkOrderQuery');
+            openWorkOrderFindForm(this, true);
+        }, 0);
     }
 
     querySupplier() {
-        this.handleQuery('supplierQuery');
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            angular.element('#supplierQuery').modal('show');
+        this.findFormLoaded.tipSupplierFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('supplierQuery');
             openSupplierFindForm(this);
         }, 0);
     }
 
     queryFactoryCode() {
-        this.handleQuery('factoryQuery');
-        openFactoryFindForm(this);
+        this.findFormLoaded.tipFactoryFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('factoryQuery');
+            openFactoryFindForm(this);
+        }, 0);
     }
 
     queryCommodityCode() {
-        this.handleQuery('commodityQuery');
-        openCommodityFindForm(this);
+        this.findFormLoaded.tipCommodityFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('commodityQuery');
+            openCommodityFindForm(this);
+        }, 0);
     }
 
     queryLocationCode() {
-        this.handleQuery('locationQuery');
-        openLocationFindForm(this);
+        this.findFormLoaded.tipLocationFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('locationQuery');
+            openLocationFindForm(this);
+        }, 0);
     }
 
     queryCustomer() {
-        this.handleQuery('customerQuery');
-        openCustomerFindForm(this);
+        this.findFormLoaded.tipCustomerFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('customerQuery');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     queryProcessCode() {
-        this.handleQuery('processCodeQuery');
-        openProcessCodeFindForm(this);
+        this.findFormLoaded.tipProcessCodeFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('processCodeQuery');
+            openProcessCodeFindForm(this);
+        }, 0);
     }
 
     queryWorkCenter() {
-        this.handleQuery('workCenterQuery');
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.tipWorkCenterFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('workCenterQuery');
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     queryProgramCode() {
-        this.handleQuery('programQuery');
-        openProgramFindForm(this, null);
+        this.findFormLoaded.tipProgramFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('programQuery');
+            openProgramFindForm(this, null);
+        }, 0);
     }
 
     queryProject() {
-        this.handleQuery('projectQuery');
-        openProjectFindForm(this);
+        this.findFormLoaded.tipProjectFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('projectQuery');
+            openProjectFindForm(this);
+        }, 0);
     }
 
     queryPartCriticalityCode() {
-        this.handleQuery('partCriticalityQuery');
-        openPartCriticalityFindForm(this);
+        this.findFormLoaded.tipPartCriticalityFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('partCriticalityQuery');
+            openPartCriticalityFindForm(this);
+        }, 0);
     }
 
     queryProductGroup() {
-        this.handleQuery('productGroupQuery');
-        openProductGroupFindForm(this);
+        this.findFormLoaded.tipProductGroupFindForm = true;
+        this.timeout(() => {
+            this.handleQuery('productGroupQuery');
+            openProductGroupFindForm(this);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK (rowsData) {
@@ -529,15 +566,15 @@ class NonconformanceFindFormController {
 
     handleOK(id) {
         angular.element(`#${id}`).modal('hide');
-        setTimeout(() => {
-            angular.element('#nonconformanceQueryTab').modal('show');
+        this.timeout(() => {
+            //            angular.element('#nonconformanceQueryTab').modal('show');
             angular.element('#findNonconformanceQueryTab').trigger('click');
         }, 1);
     }
 
     handleCancel(id) {
         angular.element(`#${id}`).modal('hide');
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#nonconformanceQueryTab').modal('hide');
             angular.element('#findNonconformanceQueryTab').trigger('click');
         }, 1);

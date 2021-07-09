@@ -333,15 +333,15 @@
     </div>
 </div>
 
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
-<tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
-<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
-<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
-<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
-<tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
-<tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
-<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
+<tippartnumberfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipPartNumberFindForm"></tippartnumberfindform>
+<tipoperationfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipOperationFindForm"></tipoperationfindform>
+<tipworkorderfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipWorkOrderFindForm"></tipworkorderfindform>
+<tipfactoryfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipFactoryFindForm"></tipfactoryfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipLocationFindForm"></tiplocationfindform>
+<tipworkcenterfind lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipWorkCenterFind"></tipworkcenterfind>
+<tipreassigneefindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipReassigneeFindForm"></tipreassigneefindform>
+<tiproutecodefindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipRouteCodeFindForm"></tiproutecodefindform>
+<tipprojectfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipProjectFindForm"></tipprojectfindform>
 
 <!-- Warning Modal -->
 <div class="modal" id="warningMessTraceElementStatusQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

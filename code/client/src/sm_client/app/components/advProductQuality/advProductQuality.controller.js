@@ -1,4 +1,4 @@
-// LINT_TAG 755BA30710C7E6F88AA05EE31BF2F79A8C5591E00B50B55AEDEF48C692EF630B
+// LINT_TAG BB6CEA0AA06549D4ADE85569E6B7BAE76963E6FF20A559D5DE8A5AD9E97AA288
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -98,7 +98,13 @@ class AdvProductQualityController extends ComponentController {
     }
 
     canProcessApqRecordOnClosureTab() {
-        return (this.getApqRecordToRead().apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T");
+        return (this.getApqRecordToRead().apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(this.getApqRecordToRead(), this.domain.getApqType()));
+    }
+
+    isClsAssignedToUser(apqRecord, apqType) {
+        return (apqType && apqType.restrictCls && apqType.restrictCls == "T" &&
+         apqRecord && apqRecord.apqWhoResp &&
+         !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, apqRecord.apqWhoResp, this.enums.MODULE_NAME.APQ));
     }
 
     saveOrCancelEnabled() {
@@ -130,9 +136,13 @@ class AdvProductQualityController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.apqTypeListGridData = data.apqTypeList;
+                if (data.apqTypeList && data.apqTypeList.length > 0) {
+                    this.showApqTypeModal();
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].NO_VALID_APQ_TYPES, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
         });
-        this.showApqTypeModal();
     }
 
     getApqTypeListGrid () {
@@ -1618,7 +1628,15 @@ class AdvProductQualityController extends ComponentController {
     canReassign() {
         return (
             this.domain.apqPwadmin && this.domain.apqPwadmin.alwReassign == 'T' &&
-            this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0
+            this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0 &&
+            !this.isEditingRecord() && this.isReassignAuthorOnly()
+        );
+    }
+
+    isReassignAuthorOnly() {
+        return (
+            this.domain.getApqType() && this.domain.getApqType().limitReassignToAuthor && ( this.domain.getApqType().limitReassignToAuthor != "T" ||
+             (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getApqRecord().apqInspector, this.enums.MODULE_NAME.APQ)) )
         );
     }
 
@@ -1658,6 +1676,7 @@ class AdvProductQualityController extends ComponentController {
                     this.domain.setSelectedListRow(data.apqData.apqRecord);
                     this.domain.currentGridResults[this.domain.currentApqRecordIndex] = data.apqData.apqRecord;
                     this.domain.setHeaderInfo(data.apqData.apqRecord);
+                    this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
                 }
                 this.cancelReassignModal();
             });

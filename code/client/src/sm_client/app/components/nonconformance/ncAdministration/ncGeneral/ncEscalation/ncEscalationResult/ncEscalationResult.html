@@ -28,7 +28,7 @@
                     <div class="col-sm-12 input-group add-on has-feedback">
                         <input type="text" class="form-control" ng-model="vm.lastEscLoginid" maxlength="8" ng-change="vm.escalationUpdated()" ng-disabled="vm.domain.screenIsViewOnly"
                         name="none" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].LAST_ESC_ID, 'Last_Escalation_ID', '4cc1b9716a15526010d84416f94552380a6a3b1c3c3a0d30a12df8b4eacf12bd:3')" >
-                        <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-click="!vm.domain.screenIsViewOnly && vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.drilldownEscalationId()"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>

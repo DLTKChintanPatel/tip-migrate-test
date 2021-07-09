@@ -203,10 +203,10 @@
     </div>
 </div>
 
-<tipnonconformancefindform lang="vm.lang" pagescope="vm"></tipnonconformancefindform>
-<tipoperationfindform lang="vm.lang" pagescope="vm"></tipoperationfindform>
-<tipworkcenterfind lang="vm.lang" pagescope="vm"></tipworkcenterfind>
-<tipdepartmentfindform lang="vm.lang" pagescope="vm"></tipdepartmentfindform>
-<tipprocesscodefindform lang="vm.lang" pagescope="vm"></tipprocesscodefindform>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
-<tipskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipskilllevelfindform>
+<tipnonconformancefindform lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.tipNonconformanceFindForm"></tipnonconformancefindform>
+<tipoperationfindform lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.tipOperationFindForm"></tipoperationfindform>
+<tipworkcenterfind lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.tipWorkCenterFind"></tipworkcenterfind>
+<tipdepartmentfindform lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.tipDepartmentFindForm"></tipdepartmentfindform>
+<tipprocesscodefindform lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.tipProcessCodeFindForm"></tipprocesscodefindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipAssetNumberFindForm"></tipassetnumberfindform>
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipSkillLevelFindForm"></tipskilllevelfindform>

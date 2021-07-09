@@ -1,4 +1,4 @@
-// LINT_TAG 4A62A928D708874417F8B9AE5D04567DB103DF5B83812188A8BAE0EF225004B5
+// LINT_TAG BCB7E6A479DD5D0138FD29D735A19FFE0C959EE0750CCFFBA3C682F231A56737
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -68,7 +68,6 @@ class ComplaintHandlingController extends ComponentController {
         this.okAction = () => {
             angular.element('#warningMessCh').modal('hide');
         };
-        this.chSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
         this.domain.allAttachmentBarSettings = [];
@@ -1461,9 +1460,7 @@ class ComplaintHandlingController extends ComponentController {
         if (this.canCancelChSubscription()) {
             this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.chSubscriptionSaveSuccessAction = () => {
-                angular.element('#chSubscriptionModal').modal('hide');
-            };
+            angular.element('#chSubscriptionModal').modal('hide');
         }
     }
 
@@ -1867,12 +1864,7 @@ class ComplaintHandlingController extends ComponentController {
                         this.chSubscriptionModified = false;
                         this.chSubscriptionModifiedRow = null;
                         this.chSubscriptionSavedRow = null;
-                        if (this.chSubscriptionSaveSuccessAction) {
-                            this.chSubscriptionSaveSuccessAction();
-                            this.chSubscriptionSaveSuccessAction = null;
-                        } else {
-                            this.getChSubscription(chsn, loginId, businessUnit);
-                        }
+                        this.getChSubscription(chsn, loginId, businessUnit);
                     }
                 });
             } else {
@@ -1894,18 +1886,12 @@ class ComplaintHandlingController extends ComponentController {
                         this.chSubscriptionModified = false;
                         this.chSubscriptionModifiedRow = null;
                         this.chSubscriptionSavedRow = null;
-                        if (this.chSubscriptionSaveSuccessAction) {
-                            this.chSubscriptionSaveSuccessAction();
-                            this.chSubscriptionSaveSuccessAction = null;
-                        } else {
-                            this.getChSubscription(chsn, loginId, businessUnit);
-                        }
+                        this.getChSubscription(chsn, loginId, businessUnit);
                     }
                 });
             }
         } else if (this.chSubscriptionModified && !this.chSubscriptionModifiedRow.loginId) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
-            this.chSubscriptionSaveSuccessAction = null;
             this.okAction = () => {
                 let rows = this.getFilteredChSubscriptionData();
                 angular.element('#warningMessCh').modal('hide');
@@ -1917,11 +1903,6 @@ class ComplaintHandlingController extends ComponentController {
                 }
             };
             angular.element('#warningMessCh').modal('show');
-        } else {
-            if (this.chSubscriptionSaveSuccessAction) {
-                this.chSubscriptionSaveSuccessAction();
-                this.chSubscriptionSaveSuccessAction = null;
-            }
         }
     }
 
