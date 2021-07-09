@@ -1,4 +1,4 @@
-// LINT_TAG 4C51F4E9340766C2294AD31BCE0459F0BEF418482B11EA431F81EBD773E14533
+// LINT_TAG E92F4081D8852C824113DEAEC70E92B12A05FFC4C53D14E9D9896FCE2B244877
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -509,13 +509,13 @@ public class CorrectiveActionReportService {
                 }
             }
         } else if (request.getReportOption().equals("listOfAllCa")) {
-            response = generateCorrtiveActionListingResultReport(session, request.getCasnList(), businessUnitList);
+            response = generateCorrtiveActionListingResultReport(session, request.getCasnList(), businessUnitList, request.isHeaderImage());
         }
         return response;
     }
 
     private ReportResponseDTO generateCorrtiveActionListingResultReport(Session session, List<Long> caSnList,
-                                                                        List<String> businessUnitList) throws JRException {
+                                                                        List<String> businessUnitList, boolean isHeaderImage) throws JRException, Exception {
         List<Correct> caRecordList = correctiveActionDAO.getCorrectiveActionList(session, caSnList, businessUnitList);
 
         if(caRecordList.size() > 0) {
@@ -531,6 +531,8 @@ public class CorrectiveActionReportService {
         /* Map to hold Jasper report Parameters */
         Map<String, Object> parameters = new HashMap<String, Object>();
         parameters.put("ItemDataSource", caRecordListSource);
+        parameters.put("companyLogo", reportService.getCompanyLogo());
+        parameters.put("showGraphicHeader", isHeaderImage ? "T": "F");
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
