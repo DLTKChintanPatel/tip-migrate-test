@@ -35,6 +35,8 @@ class DMTypeController extends ComponentController {
             this.initLanguage($timeout);
         }
 
+        this.validateUnAuthorizedAccess("DMfrmDmType651", "NOT_AUTHORIZED");
+
         $scope.$on('tip:logout', () => {
             $log.info(" tip:logout");
             this.removeOrAddListeners(false);
