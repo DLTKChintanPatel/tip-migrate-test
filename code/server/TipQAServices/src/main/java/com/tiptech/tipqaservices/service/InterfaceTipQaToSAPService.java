@@ -1,4 +1,4 @@
-// LINT_TAG D076DF6DC4601C62E0748B492D66CE15E2092C6E2EA26F636D6392AB6697A460
+// LINT_TAG 6E6308BDB6F6D7532B8CE4601A6095ACCF241989DB280DDAFFA40BF03C999912
 package com.tiptech.tipqaservices.service;
 
 
@@ -14,16 +14,17 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 
@@ -44,16 +45,19 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     @Autowired
     private GHostTransDispDAO gHostTransDispDAO;
 
+    private  ObjectMapper objectMapper = new ObjectMapper();
+
     private JsonNode prepareGHostTransJSONForReceiverOut(GHostTrans gHostTrans) {
-        ObjectMapper objectMapper = new ObjectMapper();
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
         gHostTransJSONObject.put("QA_ORDER_NUMBER", convertToString(gHostTrans.getQaOrderNumber()));
         gHostTransJSONObject.put("HOST_ORDER_NUMBER", convertToString(gHostTrans.getHostOrderNumber()));
-        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted()));
-        gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected()));
-        gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap()));
-        gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb()));
-        gHostTransJSONObject.put("DATE_COMPLETED", gHostTrans.getDateCompleted() == null ? "" : dateFormatter.format(gHostTrans.getDateCompleted()));
+        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(gHostTrans.getQtyAccepted() == null ? BigDecimal.ZERO : gHostTrans.getQtyAccepted()));
+        gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected() == null ? BigDecimal.ZERO : gHostTrans.getQtyRejected()));
+        gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap() == null ? BigDecimal.ZERO : gHostTrans.getQtyScrap()));
+        gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb() == null ? BigDecimal.ZERO : gHostTrans.getQtyMrb()));
+        if(gHostTrans.getDateCompleted() != null) {
+            gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(gHostTrans.getDateCompleted()));
+        }
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
         gHostTransJSONObject.put("INSP_ID", convertToString(gHostTrans.getInspId()));
         gHostTransJSONObject.put("INSP_BY", convertToString(gHostTrans.getInspBy()));
@@ -66,8 +70,8 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("REASON_CD_REJECT", convertToString(gHostTrans.getReasonCdReject()));
         gHostTransJSONObject.put("REASON_CD_SCRAP", convertToString(gHostTrans.getReasonCdScrap()));
         gHostTransJSONObject.put("WAREHOUSE", convertToString(gHostTrans.getWarehouse()));
-        gHostTransJSONObject.put("QTY_DESTROYED", convertToString(gHostTrans.getQtyDestroyed()));
-        gHostTransJSONObject.put("ORIG_LOT_QTY", convertToString(gHostTrans.getOrigLotQty()));
+        gHostTransJSONObject.put("QTY_DESTROYED", convertToString(gHostTrans.getQtyDestroyed() == null ? BigDecimal.ZERO : gHostTrans.getQtyDestroyed()));
+        gHostTransJSONObject.put("ORIG_LOT_QTY", convertToString(gHostTrans.getOrigLotQty() == null ? BigDecimal.ZERO : gHostTrans.getOrigLotQty()));
         gHostTransJSONObject.put("PART_NUMBER", convertToString(gHostTrans.getPartNumber()));
         gHostTransJSONObject.put("INVENTORY_UOM", convertToString(gHostTrans.getInventoryUom()));
         gHostTransJSONObject.put("LOCATION_SCRAP", convertToString(gHostTrans.getLocationScrap()));
@@ -81,10 +85,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     }
 
     private JsonNode prepareGHostTransDispJSONForReceiverOut (ObjectNode gHostTransJSONObject, GHostTransDisp gHostTransDisp) {
-        gHostTransJSONObject.put("SERIAL_NUMSERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
+        gHostTransJSONObject.put("SERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
         gHostTransJSONObject.put("LOT_CODE", convertToString(gHostTransDisp.getLotCode()));
         gHostTransJSONObject.put("DISPOSITION", convertToString(gHostTransDisp.getDisposition()));
-        gHostTransJSONObject.put("QUANTITY", convertToString(gHostTransDisp.getQuantity()));
         gHostTransJSONObject.put("SHELF_LIFE_EXPIRE", convertToString(gHostTransDisp.getShelfLifeExpire()));
         return gHostTransJSONObject;
     }
