@@ -1,4 +1,4 @@
-// LINT_TAG C2F718B3B775FC0BD6BB4F62D0EA801542503554CEFB4892DA40655558E9FD7A
+// LINT_TAG D8BA63050512DB54606B2CDE9975B980F0A8D256D5900B27787C70254E8126F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4806,6 +4806,14 @@ class AppController extends ComponentController {
                                     "isVisible":  this.userCanViewPage('ACfrmGWorkDays332'),
                                     "parentName": "app.accesscontrol.acworkday",
                                     "accessType": this.userData && this.userData.menuAccessMap.ACfrmGWorkDays332 ? this.userData.menuAccessMap.ACfrmGWorkDays332.accessType : "N"
+                                },
+                                {
+                                    "name":       lang.IMPORT_EXPORT_BU_SETTINGS,
+                                    "url":        "app.accesscontrol.importexportbusettings",
+                                    "isVisible":  this.userCanViewPage('ACfrmImportExportBuSettings332'),
+                                    "parentName": "app.accesscontrol.importexportbusettings",
+                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmImportExportBuSettings ?
+                                        this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType : "N"
                                 }
                                 ]
                             } ]
