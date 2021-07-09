@@ -1,4 +1,4 @@
-// LINT_TAG 9688FAA529E3D064BD25EF5323A6717B9D5ADEE620ADEB0CB21F5A6564E8A67D
+// LINT_TAG AFC94EC1CF3897792C7EFA77417EC0F5FCADD76A899EA233D4240AFDAF790E04
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2642,7 +2642,6 @@ class CaIdentificationController extends CorrectiveActionController {
 
     changeState() {
         this.continueWithoutSaving = true;
-        angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
             cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.$state.go(this.goingToStateWithoutSaving, {});
@@ -2676,7 +2675,12 @@ class CaIdentificationController extends CorrectiveActionController {
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        angular.element('#warnOnUnSavedData').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.changeState();
+                                }
+                            });
                         break;
                     } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
                         this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
@@ -3042,6 +3046,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.productSubgroup = rec.productSubgroup;
             this.caRecord.caEndItemSn = rec.endingSerialNumber;
             this.caRecord.caDrawNum = rec.drawingNumber;
+            this.caRecord.caPnCost = rec.partStdCost;
         }
         if (flowableCustomElements && flowableCustomElements.length > 0) {
             flowableCustomElements = flowableCustomElements.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
