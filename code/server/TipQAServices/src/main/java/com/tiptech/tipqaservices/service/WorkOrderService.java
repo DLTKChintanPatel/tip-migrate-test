@@ -1,4 +1,4 @@
-// LINT_TAG 5F2237D8DD177AF9E2CAC64EC0D29621916AE4A6E10495D03C6022435281BFDC
+// LINT_TAG 3ED9C38ABA2565684B1FE9E898655DEE693A8AFE37086CBBA336FF3906B92B51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1523,7 +1523,7 @@ public class WorkOrderService {
                         }
                         long operationPkForOperationTimeLapse = (op != null) ? op.getGOperationPk() : 0;
                         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
-                                customElementResponse, operationPkForOperationTimeLapse, "changeEventReport");
+                                customElementResponse, operationPkForOperationTimeLapse, "changeEventReport", instruction.getSnSpecInstructionsPk());
                         iDto.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
                     }
                 }
@@ -2469,7 +2469,7 @@ public class WorkOrderService {
             CustomElementGetResponseDTO customElementResponse = new CustomElementGetResponseDTO();
             customElementResponse.setElements(sfeInstructionDTO.getCustomElementsData());
             List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
-                    customElementResponse, 0, "workOrderTravelerReport");
+                    customElementResponse, 0, "workOrderTravelerReport", sfeInstructionDTO.getSnSpecInstructionsPk());
 
             specInstruction.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
             specInstructionsDTOList.add(specInstruction);
@@ -2605,10 +2605,8 @@ public class WorkOrderService {
                             minStepSn, "shopData", businessUnit);
                     timeLapseDataList = shopFloorService.getTimeLapseOperationDataForAllBatches(timeLapseDataRequest, false);
                 }
-
-
                 List<ShopDataBatchForReportDTO> shopDataBatchList1 = prepareShopDataSegmentsForReport(customElementList, customElementDataList, batchRecords, timeLapseDataList,
-                        operation.getGOperationPk(), layoutObject, detailReport.getOrderQty(), false);
+                        operation.getGOperationPk(), layoutObject, detailReport.getOrderQty(), false, null);
 
                 //2. Generate custom elements within Specific Instruction and add it in batch grouping
                 for(SFEInstructionDTO sfeInstruction : sftInstructions) {
@@ -2634,9 +2632,8 @@ public class WorkOrderService {
                                 minStepSn, "specificInstructions", businessUnit);
                         timeLapseDataList2 = shopFloorService.getTimeLapseOperationDataForAllBatches(timeLapseDataRequest, false);
                     }
-
                     List<ShopDataBatchForReportDTO> shopDataBatchList2 = prepareShopDataSegmentsForReport(customElementList2, customElementDataList2, batchRecords, timeLapseDataList2,
-                            operation.getGOperationPk(), layoutObject, detailReport.getOrderQty(), true);
+                            operation.getGOperationPk(), layoutObject, detailReport.getOrderQty(), true, sfeInstruction.getSnSpecInstructionsPk());
 
                     //Combine custom elements of Shop Data and Specific Instruction under 1 batch
                     for(int i = 0; i < shopDataBatchList2.size(); i++) {
@@ -2659,7 +2656,8 @@ public class WorkOrderService {
                                                                              CustomElementGetSaveDataResponseDTO customElementDataList,
                                                                              List<SfeBatchRecords> batchRecords,
                                                                              TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList,
-                                                                             long operationPkForTimeLapse, String layoutObj, BigDecimal orderQty, boolean forSpecificInstruction) {
+                                                                             long operationPkForTimeLapse, String layoutObj, BigDecimal orderQty, boolean forSpecificInstruction,
+                                                                             Long modulePk) {
         List<ShopDataBatchForReportDTO> shopDataBatchList = new ArrayList<>();
 
         for (SfeBatchRecords batchRecord : batchRecords) {
@@ -2699,7 +2697,7 @@ public class WorkOrderService {
                                                 filter(element -> batchRecord.getBatchNumber().equals(element.getBatchNumber())).findAny().orElse(null);
                                     }
                                     dataSegmentTypesList.add(reportService.getFormattedCustomDataForReport(customElement, operationPkForTimeLapse,
-                                            "specificInstructions", customData, assetCustomData, batchRecord, timeLapseOperationData));
+                                            "specificInstructions", customData, assetCustomData, batchRecord, timeLapseOperationData, modulePk));
                                 }
 
                             }
@@ -2762,7 +2760,7 @@ public class WorkOrderService {
                                                 filter(element -> batchRecord.getBatchNumber().equals(element.getBatchNumber())).findAny().orElse(null);
                                     }
                                     dataSegmentTypesList.add(reportService.getFormattedCustomDataForReport(customElement, operationPkForTimeLapse,
-                                            "shopData", customData, assetCustomData, batchRecord, timeLapseOperationData));
+                                            "shopData", customData, assetCustomData, batchRecord, timeLapseOperationData, modulePk));
                                 }
 
                             }

@@ -1,4 +1,4 @@
-// LINT_TAG 935736AE26B1A2064CA5C615BF04C2E186BAF95730971E1A3FC85E79BD9B17F0
+// LINT_TAG F0ABD822A172096798D93E12AB15958C10E7BD882685879B7314585EB47697FD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4157,9 +4157,8 @@ public class ManufacturingPlanService {
                 operationPkForOperationTimeLapse = operationRecord.getGOperationPk();
                 specInstructionsReportDTO.setOperationDesc(operationRecord.getOperationDesc());
             }
-
             List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
-                    customElementResponse, operationPkForOperationTimeLapse, "manufacturingPlanReport");
+                    customElementResponse, operationPkForOperationTimeLapse, "manufacturingPlanReport", specInstructions.getSnSpecInstructionsPk());
             specInstructionsReportDTO.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
             specInstructionsReportDTO.setDeleted(isDeleted);
             specInstructionsReportDTO.setIsWas(isWasValue);

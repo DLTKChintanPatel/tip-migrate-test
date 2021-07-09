@@ -1,4 +1,4 @@
-// LINT_TAG EF9C0687B4B2165FEF6BC3C1AACC58A469BA25ACB7B7F1FEFF80F82E17E2B8BD
+// LINT_TAG F800F2EA66D65D2C5C95BE6B9D02D20E6D4D197DD7769A269F6473F55E43D7C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,7 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
 import com.tiptech.tipqaservices.dto.RskCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.RskCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.RskCustomDataSaveRequestDTO;
@@ -265,6 +266,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+
+    @Autowired
+    private RoutingCodeService routingCodeService;
     
     public class AttributeClass {
         
@@ -2553,8 +2557,45 @@ public class CustomDataCaptureService {
             //For old data, there is no value populated in modulePk column, therefore if there is no pk specific data then need to fetch data with null in modulePk
             operationTimeLapseDataList = customElementDao.getOperationTimeLapseList(req.getgOperationPk(), req.getgUiElementPk(), null);
         }
+
+        //Sometimes operation gets cloned to plan record and that cloned operationPk does not correspond to the previously set time lapse element's opCodeCollectionPk
+        //find these inconsistenceis and update with proper value
+        updateOperationTimeLapseDataWithUpdatedOpCollection(req, operationTimeLapseDataList);
+
+
         response.setTimeLapseEventData(operationTimeLapseDataList);
         return response;
+    }
+
+    private void updateOperationTimeLapseDataWithUpdatedOpCollection(GetOperationTimeLapseRequestDTO req, List<OperationTimeLapseData> operationTimeLapseDataList) {
+        RoutingOpRequestDTO routingOpReq = new RoutingOpRequestDTO();
+        routingOpReq.setPlanNumber(req.getPlanNumber());
+        routingOpReq.setPlanRevision(req.getPlanRevision());
+        routingOpReq.setBusinessUnit(req.getBusinessUnit());
+        List<GOperation> operationList = routingCodeService.getRoutingOpCodes(routingOpReq).getOperationList();
+        List<OperationTimeLapseData> toBeUpdatedTimeLapseData = new ArrayList<>();
+        if(operationTimeLapseDataList != null && !operationTimeLapseDataList.isEmpty() && !operationList.isEmpty()) {
+            for(OperationTimeLapseData timeLapseData : operationTimeLapseDataList) {
+                GOperation collectedOperation = operationList.stream().filter(record -> record.getGOperationPk() == timeLapseData.getOperationCodeCollectionPk())
+                        .findAny().orElse(null);
+                if(collectedOperation == null) {
+                    //the operationCodeCollectionPk which was initially set is not in the allowed operation list
+                    //need to find the corresponding cloned operation
+                    GOperation previousOperation = operationDAO.getOperation(timeLapseData.getOperationCodeCollectionPk());
+                    if(previousOperation != null) {
+                        GOperation correspondingCloendOp = operationList.stream().filter(record -> record.getOperationCode().equals(previousOperation.getOperationCode()))
+                                .findFirst().orElse(null);
+                        if(correspondingCloendOp != null) {
+                            timeLapseData.setOperationCodeCollectionPk(correspondingCloendOp.getGOperationPk());
+                            toBeUpdatedTimeLapseData.add(timeLapseData);
+                        }
+                    }
+                }
+            }
+            if(!toBeUpdatedTimeLapseData.isEmpty()) {
+                customElementDao.saveOrUpdateObjects(toBeUpdatedTimeLapseData);
+            }
+        }
     }
     
     public GetCustomDataCalcRunTimeDataForSnResponseDTO getCustomDataCalcRunTimeDataForSn(GetCustomDataCalcRunTimeDataForSnRequestDTO req) throws SQLException {

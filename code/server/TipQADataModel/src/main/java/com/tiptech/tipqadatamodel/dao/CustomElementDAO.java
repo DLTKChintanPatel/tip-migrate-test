@@ -1,4 +1,4 @@
-// LINT_TAG F0EBA5B3A0C42FEC02B6485008DCEFB85C37AB69635388B6A2E75AA9A1BA7827
+// LINT_TAG A1B935F02899B086C15B35FC9AAC8E7768ED52DAB8BF50FAADFED0FF8F8A7880
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1405,7 +1405,8 @@ public class CustomElementDAO extends BaseDAO {
         sb.append(" A.STEP_ORDER,");
         sb.append(" A.SUB_STEP_ORDER,");
         sb.append(" OP_TIME_LAPSE_BATCH_REL.BATCH_NUMBER,");
-        sb.append(" OP_TIME_LAPSE_BATCH_REL.OP_COLLECTION_BATCH_NUMBER");
+        sb.append(" OP_TIME_LAPSE_BATCH_REL.OP_COLLECTION_BATCH_NUMBER,");
+        sb.append(" A.MODULE_PK");
         sb.append("  FROM OPERATION_TIME_LAPSE_DATA A");
         sb.append(" INNER JOIN ");
         sb.append(" (SELECT MAX(X.OP_CODE_REVISION) AS OP_CODE_REVISION");
@@ -1418,7 +1419,7 @@ public class CustomElementDAO extends BaseDAO {
         sb.append(" ON A.OPERATION_TIME_LAPSE_DATA_PK = OP_TIME_LAPSE_BATCH_REL.OPERATION_TIME_LAPSE_DATA_PK");
         sb.append(" AND OP_TIME_LAPSE_BATCH_REL.SNSN = :snsn");
         sb.append(" WHERE A.G_OPERATION_PK = :gOperationPk AND A.G_UI_ELEMENT_PK = :gUiElementPk");
-        
+
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("gOperationPk", gOperationPk);
         query.setParameter("gUiElementPk", gUiElementPk);
@@ -1447,6 +1448,8 @@ public class CustomElementDAO extends BaseDAO {
             index++;
             dto.setBatchNumber((String) item[index++] );
             dto.setOpCollectionBatchNumber((String) item[index++] );
+            dto.setModulePk(item[index] != null ? ((BigDecimal) item[index]).longValue() : null);
+            index++;
             result.add(dto);
         }
         

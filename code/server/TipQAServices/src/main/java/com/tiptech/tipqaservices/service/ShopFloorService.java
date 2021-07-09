@@ -1,4 +1,4 @@
-// LINT_TAG 9C204547913917B7E16AF3B9C9B68A447E163D77E618CC88EE6667E7DE917039
+// LINT_TAG C51585B3415631506601A454028E54DBF0C158126FEFC97367A3B5759060BE80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5231,13 +5231,18 @@ public class ShopFloorService {
     public TimeLapseOperationDataForAllBatchesResponseDTO getTimeLapseOperationDataForAllBatches(TimeLapseOperationDataRequestDTO request, Boolean isFromWarning) throws SQLException{
         TimeLapseOperationDataForAllBatchesResponseDTO response = new TimeLapseOperationDataForAllBatchesResponseDTO();
         List <TimeLapseOperationDataResponseDTO> timeLapseDataListForBatch = new ArrayList<>();
-        List <OperationTimeLapseBatchDataDTO> timeLapseEventRows = customElementDao.getOperationTimeLapseBatchList(request.getgOperationPk(), request.getgUiElementPk(), request.getOpCodeRevision(), request.getSnsn());
+        List <OperationTimeLapseBatchDataDTO> timeLapseEventRows = customElementDao.getOperationTimeLapseBatchList(request.getgOperationPk(), request.getgUiElementPk(), request.getOpCodeRevision(), request.getSnsn(), request.getModulePk());
+        List<OperationTimeLapseBatchDataDTO> moduleSpecicTimeLapseEventRows = timeLapseEventRows.stream()
+                .filter(record -> request.getModulePk() != null && record.getModulePk() != null && request.getModulePk() == record.getModulePk()).collect(Collectors.toList());
+        if(moduleSpecicTimeLapseEventRows.isEmpty()) {
+            moduleSpecicTimeLapseEventRows.addAll(timeLapseEventRows);
+        }
         List <TimeLapseBatchSelectListRecordDTO> timeLapseBatchSelectList = new ArrayList<>();
         List <TimeLapseOperationDataRowDTO> gridRows = new ArrayList<>();
         if (isFromWarning) {
             timeLapseBatchSelectList = customElementDao.getTimeLapseOperationCollectionBatchListRecords(request.getSnsn(), request.getBusinessUnit(), true);
         }
-        for(OperationTimeLapseBatchDataDTO row : timeLapseEventRows){
+        for(OperationTimeLapseBatchDataDTO row : moduleSpecicTimeLapseEventRows){
             GUiElements element = customElementDao.getUiElementByPk(row.getDataSegmentPk());
             GOperation operation = operationDAO.getOperation(row.getOperationCodeCollectionPk());
             if (element != null && operation != null) {
