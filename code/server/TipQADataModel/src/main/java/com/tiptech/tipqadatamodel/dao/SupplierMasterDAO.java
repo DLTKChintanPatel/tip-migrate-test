@@ -1,4 +1,4 @@
-// LINT_TAG 43C86F8F93AA7EFBD2D2A94A8C657F8351ACFD6F19271ED6897A4036A0F7C881
+// LINT_TAG 1C0FAE7042CE711989520CB4ABF1C6885F4067B7F4CD2D6197E42EB293E55B2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -279,7 +279,8 @@ public class SupplierMasterDAO {
             sql.append("G_VENDOR_SITES.SITE_CODE ");      // 69
         }
 
-        sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n");
+        sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n"); //70
+//        sql.append(", G_VENDOR_REPORT_SETUP.LETTER_GROUP \n"); //71
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -448,6 +449,9 @@ public class SupplierMasterDAO {
 
             supplier.setDateLastSurveyed((item[startIndexForAdditionalFields] != null) ? (Date) item[startIndexForAdditionalFields] : null);
             startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
+
+//            supplier.setPrintGroup((item[startIndexForAdditionalFields] != null) ? (String) item[startIndexForAdditionalFields] : null);
+//            startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
