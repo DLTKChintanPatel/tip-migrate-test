@@ -225,7 +225,7 @@
                    <label style="float:right" >{{ vm.vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TC }}</label>
                 </div>
                 <div class=" col-md-2 col-sm-6 col-xs-6 has-feedback">
-                    <input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultOpcodeConfig" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TC, 'Default_Operation_Code', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:24')"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" capitalize="true" maxlength="15" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultOpcodeConfig" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TC, 'Default_Operation_Code', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:24')"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
