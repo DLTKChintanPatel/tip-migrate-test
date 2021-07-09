@@ -1,4 +1,4 @@
-// LINT_TAG 5EE7A0850C398CF746B67E6F3E735415A376AC526578CEA7DA18598C2BFBCC1B
+// LINT_TAG AFC94EC1CF3897792C7EFA77417EC0F5FCADD76A899EA233D4240AFDAF790E04
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2642,7 +2642,6 @@ class CaIdentificationController extends CorrectiveActionController {
 
     changeState() {
         this.continueWithoutSaving = true;
-        angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
             cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.$state.go(this.goingToStateWithoutSaving, {});
@@ -2676,7 +2675,12 @@ class CaIdentificationController extends CorrectiveActionController {
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        angular.element('#warnOnUnSavedData').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.changeState();
+                                }
+                            });
                         break;
                     } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
                         this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
