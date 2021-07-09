@@ -1,4 +1,4 @@
-// LINT_TAG 6A25016762C4E7289C5F98B4E14D7A7732CF6E99848B667852218E9D701EE05C
+// LINT_TAG 561AB0CE3ED33196DF73263F6C93ACA4D567C8BCFE7303B92ED733AFAA6A3EC1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -780,6 +780,7 @@ class SupplierMasterController extends ComponentController {
             this.domain.getCurrentSiteCode(),
             this.userData.businessUnit,
             this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
+            this.domain.getCurrentSupplier().srCategory,
             this.name);
     }
 }

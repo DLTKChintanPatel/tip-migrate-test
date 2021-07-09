@@ -1,4 +1,4 @@
-// LINT_TAG 34E294DEF1BC1F6E7BAC37D1D09FB8457C465FFD2F99AE5FF822C61F09B1B332
+// LINT_TAG B4DD501BD034E2832F75C43872A9EC608AFB6E9F781D5F0A79CE77C4F700C2B7
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -203,8 +203,10 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             "mode":          'cell',
             "allowUpdating": true,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);

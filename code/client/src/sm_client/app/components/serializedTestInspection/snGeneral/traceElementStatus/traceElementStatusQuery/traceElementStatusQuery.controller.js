@@ -1,4 +1,4 @@
-// LINT_TAG 7682267CE53FDF4EE04F6862F9B7005FD50D769FF1F41A524A8BBA0D62ED9EFA
+// LINT_TAG 9D77EB47323763C0C64C8045963C8E76BD39F7166F4C72002981C8310E6294FF
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -17,6 +17,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
         super('traceElementStatusQuery', dataService, traceelementstatusdomain, traceElementStatusQueryService, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location =  $location;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.domain = traceelementstatusdomain;
         this.traceElementStatusQueryService = traceElementStatusQueryService;
@@ -27,6 +28,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.findFormLoaded = {};
         var self = this;
 
         $scope.checkBoxToggled = function (e) {
@@ -184,7 +186,10 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openPartNumberFindFormModal() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.tipPartNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRows) {
@@ -195,8 +200,11 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openWorkOrderFindFormModal() {
-        angular.element("#WorkOrderFind").modal("show");
-        openWorkOrderFindForm(this, null, null);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.timeout(() => {
+            angular.element("#WorkOrderFind").modal("show");
+            openWorkOrderFindForm(this, null, null);
+        }, 0);
     }
 
     selectWorkOrderFind(selectedListRow) {
@@ -207,12 +215,15 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openOperationFindFormModal(fld) {
-        this.fldType = fld;
-        angular.element("#OperationFind").modal("show");
-        let params = {
-            "appliesTo": []
-        };
-        openOperationFindForm(this, params, false);
+        this.findFormLoaded.tipOperationFindForm = true;
+        this.timeout(() => {
+            this.fldType = fld;
+            angular.element("#OperationFind").modal("show");
+            let params = {
+                "appliesTo": []
+            };
+            openOperationFindForm(this, params, false);
+        }, 0);
     }
 
     selectOperationFind(selectedListRows) {
@@ -226,7 +237,10 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openFactoryFindFormModal() {
-        openFactoryFindForm(this);
+        this.findFormLoaded.tipFactoryFindForm = true;
+        this.timeout(() => {
+            openFactoryFindForm(this);
+        }, 0);
     }
 
     factoryFindFormGridClickOK(selectedRows) {
@@ -237,8 +251,11 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openLocationFindFormModal() {
-        angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, { "moduleType": "SN" }, false);
+        this.findFormLoaded.tipLocationFindForm = true;
+        this.timeout(() => {
+            angular.element("#locationQuery").modal("show");
+            openLocationFindForm(this, { "moduleType": "SN" }, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRows) {
@@ -249,7 +266,10 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openWorkCenterFindFormModal() {
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.tipWorkCenterFind = true;
+        this.timeout(() => {
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(selectedListRow) {
@@ -260,7 +280,10 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openPersonApprovalGroupModalScreen() {
-        openPersonApprovalGroupModal(this, "LOGIN_ID", false, false);
+        this.findFormLoaded.tipReassigneeFindForm = true;
+        this.timeout(() => {
+            openPersonApprovalGroupModal(this, "LOGIN_ID", false, false);
+        }, 0);
     }
 
     approvalGroupClickOk(fldData) {
@@ -270,8 +293,11 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openProjectFindFormModal() {
-        angular.element("#projectQuery").modal("show");
-        openProjectFindForm(this, {}, false, false);
+        this.findFormLoaded.tipProjectFindForm = true;
+        this.timeout(() => {
+            angular.element("#projectQuery").modal("show");
+            openProjectFindForm(this, {}, false, false);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRows) {
@@ -284,8 +310,11 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openRouteCodeFindFormModal() {
-        angular.element("#routeCodeQuery").modal("show");
-        openRouteCodeFindForm(this);
+        this.findFormLoaded.tipRouteCodeFindForm = true;
+        this.timeout(() => {
+            angular.element("#routeCodeQuery").modal("show");
+            openRouteCodeFindForm(this);
+        }, 0);
     }
 
     routeCodeFindFormGridClickOK(selectedListRow) {

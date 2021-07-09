@@ -1,4 +1,4 @@
-// LINT_TAG B90F92EE03E17133220DCDA3F4B4F0DEA957A91820100670FBC318D2BB3508F1
+// LINT_TAG F888AC087823A447EF08503C27D260910B46F26F2CA0AD05E578676DFE76C754
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -187,8 +187,10 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             "mode":          'cell',
             "allowUpdating": true,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.gridListContainer);
             var keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = self.selectedRelation;

@@ -1,4 +1,4 @@
-// LINT_TAG 9539D426256E7A208706E74DF337F2E0C9B6FF3B1F843AB40EF56089B78E564A
+// LINT_TAG 74292B7BCE53250FE644B23CFD782831CA8E706B8CD8FB5BD483BD51B31C7AC6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,6 +26,7 @@ const TAB_NAME = {
     "STATUS_UPDATE":        "statusUpdate",
 };
 const DATE_TIME_FORMAT_FOR_GRID = "MM/dd/yyyy hh:mm:ss a";
+const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER = 'N/A';
 
 class SupplierMasterAuditTrailController {
     constructor($scope, $compile, $timeout, dataService, messageDialogBoxService, $http) {
@@ -233,6 +234,12 @@ class SupplierMasterAuditTrailController {
             superOnContentReady(e);
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
+            if (this.currentActiveTab.name == TAB_NAME.PART_CERTIFICATION) {
+                dataGrid.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
+                if (!this.isSkipLotEnabled) {
+                    dataGrid.columnOption("skipLotApproved", "showInColumnChooser", this.isSkipLotEnabled);
+                }
+            }
             if (keys.length == 0 && this.lowerListGridData) {
                 this.currentSelectedLowerRow = this.lowerListGridData[0];
                 dataGrid.selectRows(this.currentSelectedLowerRow);
@@ -299,18 +306,45 @@ class SupplierMasterAuditTrailController {
         this.attachmentSettings.attachmentGrp = this.currentSelectedLowerRow.attachmentGrpForHistory;
     }
 
-    initialize(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode) {
+    initialize(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode, srCategory) {
         this.supplierNumber = supplierNumber;
         this.businessUnit = businessUnit;
         this.siteCode = siteCode;
+        this.srCategory = srCategory;
         this.activateSupplierBySiteCode = activateSupplierBySiteCode;
         this.upperListGridData = [];
         this.lowerListGridData = [];
         this.currentSelectedUpperRow = {};
         this.currentSelectedLowerRow = {};
+        this.isSkipLotEnabled = false;
         this.openModal();
         this.loadDataForUpperGrid()
+            .then(success => success ? this.getPnCertParams() : Promise.resolve(false))
             .then(success => success && this.loadTab(this.tabs[0], true));
+    }
+
+    getPnCertParams() {
+        let request = {
+            "loginId":                     this.userData.loginId,
+            "supplierCategory":            this.srCategory,
+            "supplierNumber":              this.supplierNumber,
+            "siteCode":                    this.siteCode,
+            "businessUnit":                this.userData.businessUnit,
+            "masterBusinessUnit":          this.userData.masterBusinessUnit,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
+        };
+        return this.dataService.getPnCertParams(request)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    this.isSkipLotEnabled = (data.useInSkipLot == 'T' && data.skipLotUseSupplier == 'T') ? true : false;
+                    return true;
+                }
+            });
     }
 
     loadDataForUpperGrid() {
@@ -437,11 +471,20 @@ class SupplierMasterAuditTrailController {
                 columns = [];
                 break;
         }
-        columns.push({
+        const supplierRevisionColumn = {
             "alignment": 'center',
             "dataField": 'supplierRevision',
-            "caption":   this.vari[0].REVISION_LAST_UPDATED
-        });
+            "caption":   tabName == TAB_NAME.ASSOCIATED_DOCUMENTS ?
+                this.vari[0].REVISION_WHERE_THE_DOCUMENT_WAS_ASSOCIATED_TO_SUPPLIER : this.vari[0].REVISION_LAST_UPDATED,
+        };
+        if (tabName == TAB_NAME.ASSOCIATED_DOCUMENTS) {
+            supplierRevisionColumn.calculateDisplayValue = (rowData) => {
+                return (rowData && rowData.supplierRevision) ?
+                    rowData.supplierRevision :
+                    SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER;
+            };
+        }
+        columns.push(supplierRevisionColumn);
         return columns;
     }
 
@@ -1521,12 +1564,12 @@ class SupplierMasterAuditTrailController {
     }
 }
 
-export function openSupplierMasterAuditTrail(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode, instanceName = DEFAULT_INSTANCE_NAME) {
+export function openSupplierMasterAuditTrail(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode, srCategory, instanceName = DEFAULT_INSTANCE_NAME) {
     let instance = SupplierMasterAuditTrailInstances[instanceName];
     if (instance == null) {
         instance = SupplierMasterAuditTrailInstances[DEFAULT_INSTANCE_NAME];
     }
-    instance.initialize(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode);
+    instance.initialize(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode, srCategory);
 }
 
 export default SupplierMasterAuditTrailController;
