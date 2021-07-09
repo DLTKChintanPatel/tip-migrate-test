@@ -1,4 +1,4 @@
-// LINT_TAG A29A17943885F4B3DAEF3F943C87897DEAA9C63E87CAC9644BC26DFD45E08022
+// LINT_TAG ED89B1A57129350491391137563F217993E454DC4B6A83356B234F96FDD8E46A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1506,7 +1506,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 deferred.reject( "nclines validation failed" );
                 return;
             }
-            if ( this.isRequired( "dispPn", this.ncLineItem.dispPn, this.vari[0].PART_NUMBER ) ) {
+            if ( this.isRequired( "dispPn", this.ncLineItem.dispPn, this.vari[0].NC_PART_NUMBER_REQUIRED ) ) {
                 this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
