@@ -1,4 +1,4 @@
-// LINT_TAG C51585B3415631506601A454028E54DBF0C158126FEFC97367A3B5759060BE80
+// LINT_TAG 346F23A39231D61DABDA0A78577593302C4B49906798F566F90799072418B63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5231,7 +5231,7 @@ public class ShopFloorService {
     public TimeLapseOperationDataForAllBatchesResponseDTO getTimeLapseOperationDataForAllBatches(TimeLapseOperationDataRequestDTO request, Boolean isFromWarning) throws SQLException{
         TimeLapseOperationDataForAllBatchesResponseDTO response = new TimeLapseOperationDataForAllBatchesResponseDTO();
         List <TimeLapseOperationDataResponseDTO> timeLapseDataListForBatch = new ArrayList<>();
-        List <OperationTimeLapseBatchDataDTO> timeLapseEventRows = customElementDao.getOperationTimeLapseBatchList(request.getgOperationPk(), request.getgUiElementPk(), request.getOpCodeRevision(), request.getSnsn(), request.getModulePk());
+        List <OperationTimeLapseBatchDataDTO> timeLapseEventRows = customElementDao.getOperationTimeLapseBatchList(request.getgOperationPk(), request.getgUiElementPk(), request.getOpCodeRevision(), request.getSnsn());
         List<OperationTimeLapseBatchDataDTO> moduleSpecicTimeLapseEventRows = timeLapseEventRows.stream()
                 .filter(record -> request.getModulePk() != null && record.getModulePk() != null && request.getModulePk() == record.getModulePk()).collect(Collectors.toList());
         if(moduleSpecicTimeLapseEventRows.isEmpty()) {
