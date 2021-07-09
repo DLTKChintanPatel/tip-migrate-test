@@ -1,4 +1,4 @@
-// LINT_TAG AFC94EC1CF3897792C7EFA77417EC0F5FCADD76A899EA233D4240AFDAF790E04
+// LINT_TAG 25B554C9D510AB1E7E5EB5032CBE1A21F6D278EA331DBAF33A61B0356BD7F3BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3246,6 +3246,9 @@ class CaIdentificationController extends CorrectiveActionController {
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
+        };
+        gridConfig.groupPanel = {
+            "emptyPanelText": ''
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
