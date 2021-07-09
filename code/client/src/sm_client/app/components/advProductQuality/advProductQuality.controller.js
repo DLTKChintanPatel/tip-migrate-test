@@ -1,4 +1,4 @@
-// LINT_TAG E85AC5FAB4E8A1E810508EDEC3C679F19C4318502C371C0624E540289A07F9ED
+// LINT_TAG BB6CEA0AA06549D4ADE85569E6B7BAE76963E6FF20A559D5DE8A5AD9E97AA288
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1629,7 +1629,14 @@ class AdvProductQualityController extends ComponentController {
         return (
             this.domain.apqPwadmin && this.domain.apqPwadmin.alwReassign == 'T' &&
             this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0 &&
-            !this.isEditingRecord()
+            !this.isEditingRecord() && this.isReassignAuthorOnly()
+        );
+    }
+
+    isReassignAuthorOnly() {
+        return (
+            this.domain.getApqType() && this.domain.getApqType().limitReassignToAuthor && ( this.domain.getApqType().limitReassignToAuthor != "T" ||
+             (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getApqRecord().apqInspector, this.enums.MODULE_NAME.APQ)) )
         );
     }
 

@@ -198,14 +198,14 @@
     </div>
 </div>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
-<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
-<tipmodelnumberfindform lang='vm.vari[0]' pagescope='vm'></tipmodelnumberfindform>
-<tipserialassignfindform lang='vm.vari[0]' pagescope='vm'></tipserialassignfindform>
-<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
-<tipcontractfindform lang='vm.vari[0]' pagescope='vm'></tipcontractfindform>
-<tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipLoginIdFindForm"></tiploginidfindform>
+<tipoperationfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipOperationFindForm"></tipoperationfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipLocationFindForm"></tiplocationfindform>
+<tipmodelnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipModelNumberFindForm"></tipmodelnumberfindform>
+<tipserialassignfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipSerialAssignFindForm"></tipserialassignfindform>
+<tipprojectfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipProjectFindForm"></tipprojectfindform>
+<tipcontractfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipContractFindForm"></tipcontractfindform>
+<tipcustomerfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipCustomerFindForm"></tipcustomerfindform>
 
 
 <!-- Warning Modal -->

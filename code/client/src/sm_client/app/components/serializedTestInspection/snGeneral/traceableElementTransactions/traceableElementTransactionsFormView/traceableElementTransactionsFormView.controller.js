@@ -1,4 +1,4 @@
-// LINT_TAG 22AF48EE05406E0BF649AFDE02C0DEEA677A42EFC78CE592BF55704A7BEA91B5
+// LINT_TAG E0562039134E8CE0FB660647585824CB9B48FA1C911428E919DC2984394B7B32
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -25,6 +25,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         this.$scope = $scope;
         this.$compile = $compile;
         this.$stateParams = $stateParams;
+        this.timeout = $timeout;
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.userData = this.dataService.getUser().getUserData();
@@ -44,6 +45,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.findFormLoaded = {};
         var self = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -412,8 +414,11 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openPartNumberFindFormModal(fldName) {
-        this.fldName = fldName;
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.tipPartNumberFindForm = true;
+        this.timeout(() => {
+            this.fldName = fldName;
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRows) {
@@ -433,9 +438,12 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openWorkOrderFindFormModal(fldName) {
-        this.fldName = fldName;
-        angular.element("#WorkOrderFind").modal("show");
-        openWorkOrderFindForm(this, null, null);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.timeout(() => {
+            this.fldName = fldName;
+            angular.element("#WorkOrderFind").modal("show");
+            openWorkOrderFindForm(this, null, null);
+        }, 0);
     }
 
     selectWorkOrderFind(selectedListRow) {
@@ -455,12 +463,15 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openOperationFindFormModal(fldName) {
-        this.fldName = fldName;
-        angular.element("#OperationFind").modal("show");
-        let params = {
-            "appliesTo": []
-        };
-        openOperationFindForm(this, params, false);
+        this.findFormLoaded.tipOperationFindForm = true;
+        this.timeout(() => {
+            this.fldName = fldName;
+            angular.element("#OperationFind").modal("show");
+            let params = {
+                "appliesTo": []
+            };
+            openOperationFindForm(this, params, false);
+        }, 0);
     }
 
     selectOperationFind(selectedListRows) {
@@ -481,8 +492,11 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openLocationFindFormModal() {
-        angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, { "moduleType": "SN" }, false);
+        this.findFormLoaded.tipLocationFindForm = true;
+        this.timeout(() => {
+            angular.element("#locationQuery").modal("show");
+            openLocationFindForm(this, { "moduleType": "SN" }, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRows) {
@@ -494,8 +508,11 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openProjectFindFormModal() {
-        angular.element("#projectQuery").modal("show");
-        openProjectFindForm(this, {}, false, false);
+        this.findFormLoaded.tipProjectFindForm = true;
+        this.timeout(() => {
+            angular.element("#projectQuery").modal("show");
+            openProjectFindForm(this, {}, false, false);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRows) {
@@ -509,12 +526,18 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openWorkCenterFindFormModal() {
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.tipWorkCenterFind = true;
+        this.timeout(() => {
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     openWorkShiftForm() {
-        angular.element("#workShiftFind").modal("show");
-        openWorkShiftFindForm(this);
+        this.findFormLoaded.tipWorkShiftFindForm = true;
+        this.timeout(() => {
+            angular.element("#workShiftFind").modal("show");
+            openWorkShiftFindForm(this);
+        }, 0);
     }
 
     workShiftFindFormGridClickOK(selectedRows) {
@@ -534,7 +557,10 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openFactoryFindFormModal() {
-        openFactoryFindForm(this);
+        this.findFormLoaded.tipFactoryFindForm = true;
+        this.timeout(() => {
+            openFactoryFindForm(this);
+        }, 0);
     }
 
     factoryFindFormGridClickOK(selectedRows) {
@@ -546,7 +572,10 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openDefectCodeFindFormModal() {
-        openDefectCodeFindForm(this, null, false);
+        this.findFormLoaded.tipDefectCodeFindForm = true;
+        this.timeout(() => {
+            openDefectCodeFindForm(this, null, false);
+        }, 0);
     }
 
     defectCodeFindFormGridClickOK(selectedRows) {
@@ -557,8 +586,11 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openSupplierFindFormModal() {
-        angular.element("#supplierQuery").modal("show");
-        openSupplierFindForm(this);
+        this.findFormLoaded.tipSupplierFindForm = true;
+        this.timeout(() => {
+            angular.element("#supplierQuery").modal("show");
+            openSupplierFindForm(this);
+        }, 0);
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
@@ -1414,7 +1446,10 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             "screenName":                  "TRACEABLE_ELEMENT_TRANSACTIONS",
             "isFromSfe":                   this.isFromSfe
         };
-        openLinkedNcCreationPrompt(this, params);
+        this.findFormLoaded.tipLinkedNcCreationPrompt = true;
+        this.timeout(() => {
+            openLinkedNcCreationPrompt(this, params);
+        }, 0);
     }
 
     updateRecordAndSave(ncsn) {

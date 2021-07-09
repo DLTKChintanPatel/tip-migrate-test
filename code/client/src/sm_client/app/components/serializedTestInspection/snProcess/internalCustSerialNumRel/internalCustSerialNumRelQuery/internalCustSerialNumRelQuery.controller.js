@@ -1,4 +1,4 @@
-// LINT_TAG 8F11C1004B82AE6658D92FFC2D9F4AF1D95FC1A53670C4894353B2903D43EE33
+// LINT_TAG 22E28BAA3B4D97AFB7FBD311CF87BAEC81D164CC731A71294100A841D32CB455
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -21,12 +21,14 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelQueryService = internalCustSerialNumRelQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.timeout = $timeout;
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.findFormLoaded = {};
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -114,7 +116,10 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     openPartNumberFindFormModal() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.tipPartNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRows) {
@@ -125,8 +130,11 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     openModelNumberFindFormModal() {
-        angular.element("#modelNumberQuery").modal("show");
-        openModelNumberFindForm(this);
+        this.findFormLoaded.tipModelNumberFindForm = true;
+        this.timeout(() => {
+            angular.element("#modelNumberQuery").modal("show");
+            openModelNumberFindForm(this);
+        }, 0);
     }
 
     modelNumberFindFormGridClickOK(selectedListRow) {
@@ -137,8 +145,11 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     openWorkOrderFindFormModal() {
-        angular.element("#WorkOrderFind").modal("show");
-        openWorkOrderFindForm(this, null, null);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.timeout(() => {
+            angular.element("#WorkOrderFind").modal("show");
+            openWorkOrderFindForm(this, null, null);
+        }, 0);
     }
 
     selectWorkOrderFind(selectedListRow) {
@@ -149,11 +160,14 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     openOperationFindFormModal() {
-        angular.element("#OperationFind").modal("show");
-        let params = {
-            "appliesTo": []
-        };
-        openOperationFindForm(this, params, false);
+        this.findFormLoaded.tipOperationFindForm = true;
+        this.timeout(() => {
+            angular.element("#OperationFind").modal("show");
+            let params = {
+                "appliesTo": []
+            };
+            openOperationFindForm(this, params, false);
+        }, 0);
     }
 
     selectOperationFind(selectedListRows) {
@@ -163,8 +177,11 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     openLocationFindFormModal() {
-        angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, { "moduleType": "SN" }, false);
+        this.findFormLoaded.tipLocationFindForm = true;
+        this.timeout(() => {
+            angular.element("#locationQuery").modal("show");
+            openLocationFindForm(this, { "moduleType": "SN" }, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRows) {
@@ -175,8 +192,11 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     openSerialAssignFindFormModal() {
-        angular.element("#serialAssignQuery").modal("show");
-        openSerialAssignFindForm(this, null, null);
+        this.findFormLoaded.tipSerialAssignFindForm = true;
+        this.timeout(() => {
+            angular.element("#serialAssignQuery").modal("show");
+            openSerialAssignFindForm(this, null, null);
+        }, 0);
     }
 
     serialAssignFindFormGridClickOK(selectedListRow) {
@@ -187,8 +207,11 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     openProjectFindFormModal() {
-        angular.element("#projectQuery").modal("show");
-        openProjectFindForm(this, {}, false, false);
+        this.findFormLoaded.tipProjectFindForm = true;
+        this.timeout(() => {
+            angular.element("#projectQuery").modal("show");
+            openProjectFindForm(this, {}, false, false);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRows) {
@@ -201,8 +224,11 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     openContractFindFormModal() {
-        angular.element("#contractQuery").modal("show");
-        openContractFindForm(this, false);
+        this.findFormLoaded.tipContractFindForm = true;
+        this.timeout(() => {
+            angular.element("#contractQuery").modal("show");
+            openContractFindForm(this, false);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRows) {
@@ -213,8 +239,11 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
     }
 
     openCustomerFindFormModal() {
-        angular.element("#customerQuery").modal("show");
-        openCustomerFindForm(this);
+        this.findFormLoaded.tipCustomerFindForm = true;
+        this.timeout(() => {
+            angular.element("#customerQuery").modal("show");
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRows) {

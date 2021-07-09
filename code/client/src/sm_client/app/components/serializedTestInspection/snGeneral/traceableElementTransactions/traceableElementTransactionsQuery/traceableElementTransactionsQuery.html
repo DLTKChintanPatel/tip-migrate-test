@@ -451,20 +451,20 @@
     </div>
 </div>
 
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
-<tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
-<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
-<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
-<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
-<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
-<tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
-<tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
-<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
-<tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
-<tipnonconformancefindform lang='vm.vari[0]' pagescope='vm'></tipnonconformancefindform>
-<tipworkshiftfindform lang="vm.vari[0]" pagescope="vm"></tipworkshiftfindform>
+<tippartnumberfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipPartNumberFindForm"></tippartnumberfindform>
+<tipoperationfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipOperationFindForm"></tipoperationfindform>
+<tipworkorderfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipWorkOrderFindForm"></tipworkorderfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipLocationFindForm"></tiplocationfindform>
+<tipprojectfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipProjectFindForm"></tipprojectfindform>
+<tipfactoryfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipFactoryFindForm"></tipfactoryfindform>
+<tipworkcenterfind lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipWorkCenterFind"></tipworkcenterfind>
+<tipreassigneefindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipReassigneeFindForm"></tipreassigneefindform>
+<tiproutecodefindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipRouteCodeFindForm"></tiproutecodefindform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipSupplierFindForm"></tipsupplierfindform>
+<tipassetnumberfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipAssetNumberFindForm"></tipassetnumberfindform>
+<tipdefectcodefindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipDefectCodeFindForm"></tipdefectcodefindform>
+<tipnonconformancefindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.tipNonconformanceFindForm"></tipnonconformancefindform>
+<tipworkshiftfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipWorkShiftFindForm"></tipworkshiftfindform>
 
 <!-- Warning Modal -->
 <div class="modal" id="warningMessTraceEleTransactQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
