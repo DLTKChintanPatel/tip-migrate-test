@@ -1,4 +1,4 @@
-// LINT_TAG 4090484EF580EE021037D0CDB40B3622C47B13614EF8E8B67F7DB4CF3B5A56EE
+// LINT_TAG 4A2C71FD8F1DFF76B7B0836404958103C3176318F4D19072344E6EE6D93E4E89
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -716,7 +716,11 @@ class TraceableBOMController extends ComponentController {
                 } else {
                     this.domain.currentTraceableBOMConfig = data;
                     Object.assign(this.domain.currentSelectedRecord, data.upperLevel);
-                    this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
+                    if (!this.domain.traceableBOMLowerRelGridData) {
+                        this.domain.traceableBOMLowerRelGridData = data.lowerLevels;
+                    } else {
+                        this.domain.traceableBOMLowerRelGridData.splice(0, this.domain.traceableBOMLowerRelGridData.length, ...data.lowerLevels);
+                    }
                     this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(data.lowerLevels);
                     this.domain.memoText = '';
                     this.domain.modKeyMemo = '';

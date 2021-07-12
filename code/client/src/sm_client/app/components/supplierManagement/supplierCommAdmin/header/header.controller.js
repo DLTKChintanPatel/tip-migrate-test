@@ -1,16 +1,16 @@
-// LINT_TAG AA3CDB78C51D2E1B654993E13A841461C22C02E0A7067113A34BB836BBC806AD
+// LINT_TAG 5FF8CE78916D22A9786B2A15FFC7CA5B78FB05ADCCC3FCF73D4C362E093E6553
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 
 class HeaderController extends SupplierCommAdminController {
-    constructor(headerService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(headerService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(headerService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, supplierCommAdminService) {
+        super('commHeader', supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.headerService = headerService;
+        this.supplierCommAdminService = supplierCommAdminService;
         this.vari = this.dataService.returnLanguage();
-
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -18,7 +18,7 @@ class HeaderController extends SupplierCommAdminController {
     }
 
     updateAddressText() {
-        this.headerService.commAdminMemoData.updateAddressText = true;
+        this.supplierCommAdminService.commAdminMemoData.updateAddressText = true;
         this.updateField();
     }
 
@@ -37,11 +37,11 @@ class HeaderController extends SupplierCommAdminController {
             });
         };
 
-        editorConfig.readOnly = '(vm.headerService.isLetterReadOnly || "F" == vm.headerService.commAdminData.showAddressMtsn)'; // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                        //incase editing is always readonly or always editable
+        editorConfig.readOnly = '(vm.supplierCommAdminService.isLetterReadOnly || "F" == vm.supplierCommAdminService.commAdminData.showAddressMtsn)'; // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                        //incase editing is always readonly or always editable
         editorConfig.bindingOptions = {
-            "value":    'vm.headerService.commAdminMemoData.addressText', //  This is a model element that we want to tie
-            "readOnly": '(vm.headerService.isLetterReadOnly || "F" == vm.headerService.commAdminData.showAddressMtsn || vm.domain.isScreenReadOnlyForAdmin)', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
-            "disabled": '(vm.headerService.isLetterReadOnly || "F" == vm.headerService.commAdminData.showAddressMtsn)'
+            "value":    'vm.supplierCommAdminService.commAdminMemoData.addressText', //  This is a model element that we want to tie
+            "readOnly": '(vm.supplierCommAdminService.isLetterReadOnly || "F" == vm.supplierCommAdminService.commAdminData.showAddressMtsn || vm.domain.isScreenReadOnlyForAdmin)', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
+            "disabled": '(vm.supplierCommAdminService.isLetterReadOnly || "F" == vm.supplierCommAdminService.commAdminData.showAddressMtsn)'
         };
         return editorConfig;
     }

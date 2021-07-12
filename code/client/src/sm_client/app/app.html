@@ -56,7 +56,9 @@
                 // }
                 // else{
                 evt.target.style.height = "40px";
-                evt.currentTarget.className += " active";
+                if (evt.currentTarget) {
+                    evt.currentTarget.className += " active";
+                }
                 // }
             }
         }

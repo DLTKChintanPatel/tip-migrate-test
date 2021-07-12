@@ -1,4 +1,4 @@
-// LINT_TAG E5F3AF07C1DD60ACCF43FD9DC6C34A40CC453EAB60B953F673FD5732BF8A9A1C
+// LINT_TAG C7F0AF21A279CB521653D4C6E1566F9134F7CF54EB238E2521D9D522F9D066A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -29,6 +29,7 @@ class TcmTransactionInController extends ComponentController {
         this.$timeout = $timeout;
         this.visibleItems = [];
         this.tcmSetup = {};
+        this.findFormLoaded = {};
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -419,7 +420,10 @@ class TcmTransactionInController extends ComponentController {
     }
 
     openInventoryItemNumberFindForm() {
-        openInventoryItemNumberFindForm(this);
+        this.findFormLoaded.tipInventoryItemNumberFindForm = true;
+        this.$timeout(() => {
+            openInventoryItemNumberFindForm(this);
+        }, 0);
     }
 
     selectInventoryItemNumberFind(data) {
@@ -487,12 +491,18 @@ class TcmTransactionInController extends ComponentController {
                 } else if (data.message && data.takeConfirmation) {
                     if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW") {
                         this.tempInventoryGridData = data.inventoryList;
-                        let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                        openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
+                        let expireWarning = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                        this.findFormLoaded.tipMaterialExpirationWarningMessages = true;
+                        this.$timeout(() => {
+                            openMaterialExpirationWarningMessages(this, expireWarning, data.inventoryList);
+                        }, 0);
                     } else if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW") {
                         this.tempInventoryGridData = data.inventoryList;
-                        let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                        openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
+                        let expireWarning = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                        this.findFormLoaded.tipMaterialExpirationWarningMessages = true;
+                        this.$timeout(() => {
+                            openMaterialExpirationWarningMessages(this, expireWarning, data.inventoryList);
+                        }, 0);
                     } else if (data.message === "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN") {
                         let warningMessage = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN;
 
@@ -585,7 +595,10 @@ class TcmTransactionInController extends ComponentController {
     }
 
     openWorkOrderFindForm() {
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.$timeout(() => {
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     selectWorkOrderFind(data) {
@@ -691,14 +704,17 @@ class TcmTransactionInController extends ComponentController {
     }
 
     openAssetNumberFindForm() {
-        angular.element('#assetNumberQuery').modal('show');
+        this.findFormLoaded.tipAssetNumberFindForm = true;
+        this.$timeout(() => {
+            angular.element('#assetNumberQuery').modal('show');
 
-        let gtData = {
-            "gtype":     this.tcmSetup.gtype,
-            "stockRoom": this.tcmSetup.stockRoom,
-            "readOnly":  false
-        };
-        openAssetNumberFindForm(this, false, gtData, null);
+            let gtData = {
+                "gtype":     this.tcmSetup.gtype,
+                "stockRoom": this.tcmSetup.stockRoom,
+                "readOnly":  false
+            };
+            openAssetNumberFindForm(this, false, gtData, null);
+        }, 0);
     }
 
     assetNumberFindFormGridClickOK(rows) {

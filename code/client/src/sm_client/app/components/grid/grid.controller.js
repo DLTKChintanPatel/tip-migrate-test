@@ -1,4 +1,4 @@
-// LINT_TAG 87EFB59EF44566A0B8B62089D34C07704E5B96512BC34A47B270BFC2AAE16A05
+// LINT_TAG 306D9AA406CFF61DA41D674ECE163BBFA404271D7630BF99885E0E169AE914F8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -439,6 +439,11 @@ class GridController {
                         // updateColumnChooserData(gridInstance);
                         initDragging( gridInstance );
                     } );
+                    $(".dx-datagrid-column-chooser-button").click(function() {
+                        if (!$(".dx-popup-normal").is(":visible")) {
+                            $(".dx-popup-normal").show();
+                        }
+                    });
                 } else {
                     // updateColumnChooserData(gridInstance);
                     initDragging( gridInstance );

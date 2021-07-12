@@ -1,4 +1,4 @@
-// LINT_TAG 67F2A544304B2A37B0954AFD8B31E57C1A0102AE61D99A1869FE097A5EE3F9B5
+// LINT_TAG 33713B7FD9588A05EA475FEA29653984D306901F8CDB331F704F67B9AE32A271
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1109,7 +1109,7 @@ class GTMasterIdentificationController extends GTMasterController {
             },
             {
                 "id":                      "partRevision",
-                "elementType":             "searchableinput",
+                "elementType":             "input",
                 "displayLabelID":          "PART_REVISION",
                 "isVisible":               true,
                 "drawRedBorder":           false,

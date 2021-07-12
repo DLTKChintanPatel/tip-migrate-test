@@ -1,4 +1,4 @@
-// LINT_TAG 1ADCD38F0F474B3B691A75949B55A8E6EC2BBF8577F19337330C8AA88A8A340B
+// LINT_TAG D2AE40BDEFF5E6B813486DDB37FCBE1647A53360897F754C063D98FC58EF4727
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -30,6 +30,7 @@ class TcmTransactionOutController extends ComponentController {
         this.showInventoryItemNumber = false;
         this.visibleItems = [];
         this.tcmSetup = {};
+        this.findFormLoaded = {};
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -681,7 +682,10 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     openInventoryItemNumberFindForm() {
-        openInventoryItemNumberFindForm(this);
+        this.findFormLoaded.tipInventoryItemNumberFindForm = true;
+        this.$timeout(() => {
+            openInventoryItemNumberFindForm(this);
+        }, 0);
     }
 
     selectInventoryItemNumberFind(data) {
@@ -748,12 +752,18 @@ class TcmTransactionOutController extends ComponentController {
                 } else if (data.message && data.takeConfirmation) {
                     if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW") {
                         this.tempInventoryGridData = data.inventoryList;
-                        let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                        openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
+                        let expireWarning = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                        this.findFormLoaded.tipMaterialExpirationWarningMessages = true;
+                        this.$timeout(() => {
+                            openMaterialExpirationWarningMessages(this, expireWarning, data.inventoryList);
+                        }, 0);
                     } else if (data.message === "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION") {
                         this.tempInventoryGridData = data.inventoryList;
-                        let expireWarining = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION;
-                        openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
+                        let expireWarning = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION;
+                        this.findFormLoaded.tipMaterialExpirationWarningMessages = true;
+                        this.$timeout(() => {
+                            openMaterialExpirationWarningMessages(this, expireWarning, data.inventoryList);
+                        }, 0);
                     } else if (data.message === "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN") {
                         let warningMessage = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN;
 
@@ -850,7 +860,10 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     openWorkOrderFindForm() {
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.$timeout(() => {
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     selectWorkOrderFind(data) {

@@ -112,7 +112,9 @@ class SerialNumberModuleController {
             "businessUnit":  this.userData.businessUnit,
             "snPwadmin":     snPwadmin
         };
-
+        if(params.snPwadmin && !params.snPwadmin.securityGroup) {
+            params.snPwadmin.securityGroup = params.securityGroup;
+        }
         this.dataService.saveOrUpdateSerialNumberModule(params).then(result => {
             let data = result.data;
             if (data.message) {

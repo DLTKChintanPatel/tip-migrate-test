@@ -1,12 +1,12 @@
-// LINT_TAG CF7138ADE65B5C9534AD491D89EDBC9CA832FD607E2E02FBA4AD3F6973012D3A
+// LINT_TAG CC1797882CB2EDE2BDC43C63037E960EF9BAF28D5EBEC8C00D746C039E399064
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 
 class SupplierCommAdminController extends SupplierManagementController {
-    constructor(supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('supplierCommAdmin', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
+    constructor(name, supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.parent = SupplierManagementController;
@@ -150,6 +150,42 @@ class SupplierCommAdminController extends SupplierManagementController {
 
     navigateToHeader() {
         angular.element('#tabHeader').trigger('click');
+    }
+
+    isRecordEdited() {
+        return this.supplierCommAdminService.addLetter || this.supplierCommAdminService.isLetterUpdated;
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let supplierLetterTabList = [ 'commLetterList', 'commHeader', 'commIntro', 'commBody',
+            'commChart', 'commClosing' ];
+        if (supplierLetterTabList.indexOf(this.name) != -1) {
+            let allowedState = [ 'app.suppliermanagement.suppliercommadmin.letterlist', 'app.suppliermanagement.suppliercommadmin.header', 'app.suppliermanagement.suppliercommadmin.introduction',
+                'app.suppliermanagement.suppliercommadmin.bodytext', 'app.suppliermanagement.suppliercommadmin.chart', 'app.suppliermanagement.suppliercommadmin.closing' ];
+            shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false; }
+                break;
+        }
+        return doLogout;
     }
 }
 

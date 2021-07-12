@@ -211,8 +211,6 @@
         </div>
     </div>
 </div>
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-
 
 <div style="display: none">
     <style>
@@ -369,8 +367,6 @@
         </div>
     </div>
 </div>
-<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
-<tipmaterialexpirationwarningmessages lang="vm.vari[0]" pagescope="vm"></tipmaterialexpirationwarningmessages>
 
 <!-- Expired Material Authorization Override Modal -->
 <div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
@@ -416,3 +412,8 @@
         </div>
     </div>
 </div>
+
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipWorkOrderFindForm"></tipworkorderfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipAssetNumberFindForm"></tipassetnumberfindform>
+<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipInventoryItemNumberFindForm"></tipinventoryitemnumberfindform>
+<tipmaterialexpirationwarningmessages lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipMaterialExpirationWarningMessages"></tipmaterialexpirationwarningmessages>
