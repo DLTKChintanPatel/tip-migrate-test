@@ -1,4 +1,4 @@
-// LINT_TAG 4335788C35C15B112A9190A888F787B87D9C515FB881D5B436CFFBF837751027
+// LINT_TAG A01B1045D14ABA6532F2BB75222121DC6DB0B389F6C087469658DA121F008A8A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -236,7 +236,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.lowerRelSaveDeleteEnabled = false;
-                                    self.domain.lowerRelDataEdited = false;
+                                    // self.domain.lowerRelDataEdited = false;
                                     if (col.dataField === 'llPartNumber') {
                                         let params = {
                                             "partNumber":   e.value,
@@ -266,7 +266,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             });
         };
         gridConfig.onRowUpdated = (e) => {
-            self.domain.lowerRelDataEdited = false;
+            // self.domain.lowerRelDataEdited = false;
             self.domain.lowerRelSaveDeleteEnabled = false;
         };
         gridConfig.onEditingStart = (e) => {
@@ -298,7 +298,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 //     }
                 // }
                 self.domain.lowerRelSaveDeleteEnabled = false;
-                self.domain.lowerRelDataEdited = false;
+                // self.domain.lowerRelDataEdited = false;
                 e.row.data[e.dataField] = args.value;
             };
         };
@@ -352,7 +352,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 }
                 this.domain.currentSelectedLowerRecord = target;
                 this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.indexOf(target);
-                this.domain.lowerRelDataEdited = false;
+                // this.domain.lowerRelDataEdited = false;
                 this.domain.lowerRelSaveDeleteEnabled = false;
             }
         }
@@ -439,7 +439,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             this.domain.traceableBOMLowerGridResults.push(newRecord);
             this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.length - 1;
             this.domain.currentSelectedLowerRecord = newRecord;
-            this.domain.lowerRelDataEdited = false;
+            // this.domain.lowerRelDataEdited = false;
             this.domain.lowerRelSaveDeleteEnabled = false;
             this.loadMapSource();
             this.changeSelectedRow();
@@ -569,6 +569,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 this.domain.currentSelectedLowerRecord = copiedRow;
             }
             this.domain.lowerRelSaveDeleteEnabled = true;
+            // this.domain.lowerRelDataEdited = false;
             this.loadMapSource();
             getGridInstance(this.traceableBOMLowerRelGridContainer).refresh();
             this.scope.$apply();
