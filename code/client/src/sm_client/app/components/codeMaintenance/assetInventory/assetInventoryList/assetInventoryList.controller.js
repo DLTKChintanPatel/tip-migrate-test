@@ -1,4 +1,4 @@
-// LINT_TAG E9BF2A13AF50186949DE088FE62A657FB11467DB93560087F85B725A5C85E712
+// LINT_TAG BAC5E4AC0B8C8D8A0FA815697245F8C2CC3EE6B0D4629A8F6C3487C7CE37641C
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -457,7 +457,7 @@ class AssetInventoryListController extends AssetInventoryController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'location',
+                "dataField":    'locationCode',
                 "caption":      lang.LOCATION_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly',
@@ -506,7 +506,7 @@ class AssetInventoryListController extends AssetInventoryController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'stockRoom',
+                "dataField":    'location',
                 "caption":      lang.STOCK_ROOM_LOCATION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
@@ -595,7 +595,7 @@ class AssetInventoryListController extends AssetInventoryController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'stockRoom',
+                "dataField":    'location',
                 "caption":      lang.STOCK_ROOM_LOCATION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
@@ -664,7 +664,7 @@ class AssetInventoryListController extends AssetInventoryController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'stockRoom',
+                "dataField":    'location',
                 "caption":      lang.STOCK_ROOM_LOCATION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
