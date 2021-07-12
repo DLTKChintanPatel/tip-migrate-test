@@ -1,4 +1,4 @@
-// LINT_TAG 5BD60981BA8016CF4BB621B892A326170D2AEC8562660B7168FF02FF1BC31177
+// LINT_TAG A115A0767EFB555B2BCE749F2EE56D11906FAC4B9D51F00631A859D504681C1B
 'use strict';
 import {
     cloneDeep,
@@ -92,7 +92,7 @@ class NotificationTemplateFindFormController {
         this.getNotificationTemplates().then(() => {
             this.editorOptions = this.getEditorConfig();
             if (this.templateList.length > 0) {
-                this.clickOnTemplate(this.templateList[0]);// Select first template
+                this.clickOnTemplate(this.templateDescriptionFromParent ? this.templateList.find(element => element.description === this.templateDescriptionFromParent) : this.templateList[0]);
             }
         });
     }
@@ -585,9 +585,10 @@ class NotificationTemplateFindFormController {
     }
 }
 
-export function openNotificationTemplateFindForm(pageScope, moduleType) {
+export function openNotificationTemplateFindForm(pageScope, moduleType, templateDescriptionFromParent) {
     if (moduleType) {
         currentScope.moduleType = moduleType;
+        currentScope.templateDescriptionFromParent = templateDescriptionFromParent;
         parentScope = pageScope;
         currentScope.activate();
         angular.element('#notificationTemplateFindForm').modal('show');
