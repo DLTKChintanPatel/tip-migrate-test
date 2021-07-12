@@ -1,4 +1,4 @@
-// LINT_TAG 2E2EC314EA715334C9E855899BE62D7EB1F3F34132BB122DE4272392F600273F
+// LINT_TAG 5BD60981BA8016CF4BB621B892A326170D2AEC8562660B7168FF02FF1BC31177
 'use strict';
 import {
     cloneDeep,
@@ -91,6 +91,9 @@ class NotificationTemplateFindFormController {
         this.contentEdited = false;
         this.getNotificationTemplates().then(() => {
             this.editorOptions = this.getEditorConfig();
+            if (this.templateList.length > 0) {
+                this.clickOnTemplate(this.templateList[0]);// Select first template
+            }
         });
     }
 
