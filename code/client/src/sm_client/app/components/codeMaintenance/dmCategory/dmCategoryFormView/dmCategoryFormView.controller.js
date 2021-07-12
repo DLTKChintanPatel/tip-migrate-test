@@ -1,4 +1,4 @@
-// LINT_TAG A76B3D6071B00E13E84A26078CE2BDCF09D2ECD0CE39EC2F688D5069AFAF45B5
+// LINT_TAG 78EEB74142DE2BF56C771A7AE0403E1DCC8B6F49FAED3CE7889FB37D9C13C3D9
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -435,38 +435,40 @@ class DMCategoryFormViewController extends DMCategoryController {
 
         //For Accept/Cancel Button enable***
         gridConfig.onEditorPreparing = (e) => {
-            // if (e.dataField == "approvalGroup") {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         e.row.data.approvalGroup = args.value;
-            //         self.gridValueChanged('approvalGroup', args.value);
-            //     };
-            //     e.editorOptions.onKeyDown = function (args) {
-            //         self.gridKeyDown('approvalGroup', args);
-            //     };
-            // }
-            if (e.dataField == "asmntOrder") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.asmntOrder = args.value;
-                    self.gridValueChanged('asmntOrder', args.value);
-                };
-                e.editorOptions.onKeyDown = function (args) {
-                    self.gridKeyDown('asmntOrder', args);
-                };
-            }
-            if (e.dataField == "approvals") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.approvals = args.value;
-                    self.gridValueChanged('approvals', args.value);
-                };
-            }
-            if (e.dataField == "notification") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.notification = args.value;
-                    self.gridValueChanged('notification', args.value);
-                };
+            if (e.parentType == 'dataRow') {
+                // if (e.dataField == "approvalGroup") {
+                //     e.editorOptions.onValueChanged = function (args) {
+                //         e.row.data.approvalGroup = args.value;
+                //         self.gridValueChanged('approvalGroup', args.value);
+                //     };
+                //     e.editorOptions.onKeyDown = function (args) {
+                //         self.gridKeyDown('approvalGroup', args);
+                //     };
+                // }
+                if (e.dataField == "asmntOrder") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        e.row.data.asmntOrder = args.value;
+                        self.gridValueChanged('asmntOrder', args.value);
+                    };
+                    e.editorOptions.onKeyDown = function (args) {
+                        self.gridKeyDown('asmntOrder', args);
+                    };
+                }
+                if (e.dataField == "approvals") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        e.row.data.approvals = args.value;
+                        self.gridValueChanged('approvals', args.value);
+                    };
+                }
+                if (e.dataField == "notification") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        e.row.data.notification = args.value;
+                        self.gridValueChanged('notification', args.value);
+                    };
+                }
             }
         };
         //***End */

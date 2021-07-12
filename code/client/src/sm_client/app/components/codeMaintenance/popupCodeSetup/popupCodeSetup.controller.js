@@ -18,7 +18,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         this.activate();
 
         this.validateUnAuthorizedAccess("MDfrmGDllCodesMaint953", "NOT_AUTHORIZED");
-        this.screenIsViewOnly = this.domain.accessType == "V";
+        this.screenIsViewOnly = this.userData.menuAccessMap.MDfrmGDllCodesMaint953.accessType != 'E';
     }
 
     activate() {

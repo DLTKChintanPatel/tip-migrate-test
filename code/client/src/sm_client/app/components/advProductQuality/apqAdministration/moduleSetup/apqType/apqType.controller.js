@@ -1,4 +1,4 @@
-// LINT_TAG 2B8FAEA1B72EEAD6C36131CDBD32CAE7E2C3C6D6C30798D77BC25DF5F88736E8
+// LINT_TAG 79AEBABF0D09FF506FC7F719E4A6B90DB32B53CF855F3348982B4A29366AEB03
 'use strict';
 
 import $log from 'hlog';
@@ -399,6 +399,9 @@ class ApqTypeController extends ComponentController {
                 if (shouldPreventStateChange) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                if (!super.getGoingToState().includes("app.apqtype")) {
+                    this.domain.apqTypeGridData = [];
                 }
                 doLogout = false; }
                 break;

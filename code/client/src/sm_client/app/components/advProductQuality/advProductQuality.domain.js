@@ -1,4 +1,4 @@
-// LINT_TAG 46FC9A2241DF91F55B560FD7695E5C63EFF5B5F264B647BF42FF1BDD431B6F67
+// LINT_TAG B79C18BE77D69755FEAA144C7C23BA33C7FF4C5DA1865269D2BAC8692E5FCD24
 'use strict';
 import $log from 'hlog';
 
@@ -115,6 +115,10 @@ class AdvProductQualityDomain {
             this.headerInfo.apqSupplier = rowData.apqSupplier;
             this.headerInfo.siteCode = rowData.siteCode;
             this.headerInfo.businessUnit = rowData.businessUnit;
+            this.headerInfo.apqPn = rowData.apqPn;
+            this.headerInfo.partDescription = rowData.partDescription;
+            this.headerInfo.dueDate = rowData.dueDate;
+            this.headerInfo.apqExtension  = rowData.apqExtension;
         } else {
             this.clearHeaderInfo();
         }
