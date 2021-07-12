@@ -1,7 +1,7 @@
-// LINT_TAG B400D7ED393511E39F44D28F2D3AE8BB3080A49F3B3D804BFD6E89EE31C3A648
+// LINT_TAG 9B4E23B592C6DB0F62489CA03EE3F6ED6615D7199A2077F3CB833C264E43056E
 'use strict';
-import $log from 'hlog';
 import ComponentController from '../components.controller';
+import lodash from 'lodash';
 
 class CharManagementController extends ComponentController {
     constructor(name, charManagementService, dataService, $state, charManagementDomain, $q, $scope, $timeout, messageDialogBoxService) {
@@ -240,13 +240,13 @@ class CharManagementController extends ComponentController {
                                     }
                                     self.saveDataCompleted(data.charManagement, self.domain.newRecord);
                                     self.domain.fileRef = null;
-                                    self.domain.updatedBubbleList = [];
-                                    self.domain.bubbleList = data.bubbles ? data.bubbles : [];
                                 });
                         } else {
                             self.saveDataCompleted(data.charManagement, self.domain.newRecord);
                         }
                     }
+                    this.domain.updatedBubbleList = [];
+                    this.domain.bubbleList = data.bubbles ? data.bubbles : [];
                 }
             });
     }

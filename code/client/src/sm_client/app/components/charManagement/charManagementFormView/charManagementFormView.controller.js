@@ -1,4 +1,4 @@
-// LINT_TAG 19E14B23313BEFE2A0A90F9F711F4A6A62E7079161483B8E7675DB047AF608D3
+// LINT_TAG E3A5217FD168563B5F1DEAC769CE87F3D31CADB3DDE2433BB2BD4BA99D26EBD3
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -134,7 +134,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.font = '17px "verisurfgdt"';
         this.savedBlob = {};
         this.balloons = [];
-        this.balloonCnt = 0;
+        this.newBubbleNo = 0;
         this.fileName = "";
         this.currentBalloon = -1;
         this.detectionParams = {};
@@ -398,17 +398,18 @@ class CharManagementFormViewController extends CharManagementController {
         container.x = 0;
         container.y = 0;
         container.addChild(circle);
-        let text = this.prepareText(this.balloonCnt, bx, by, '#ffffff', 'middle');
+        let text = this.prepareText(this.newBubbleNo, bx, by, '#ffffff', 'middle');
         container.addChild(text);
         this.stage.addChild(container);
-        this.balloons.push({ 'id':              this.balloonCnt,
-            'value':           textVal,
-            'container':       container,
-            'circle':          circle,
-            'text':            text,
-            'rectangle':       rectangle,
-            'rectText':        rectText,
-            'detectionParams': this.detectionParams
+        this.balloons.push({
+            'id':        this.newBubbleNo,
+            'value':     textVal,
+            'container': container,
+            'circle':    circle,
+            'text':      text,
+            'rectangle': rectangle,
+            'rectText':  rectText,
+            'location':  this.detectionParams
         });
         this.stage.addChild(container);
         this.stage.update();
@@ -470,7 +471,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.balloons[i].id = this.balloons[i].id - 1;
             this.balloons[i].text.text = this.balloons[i].id;
         }
-        this.balloonCnt--;
+        this.newBubbleNo--;
         this.stage.update();
     }
 
@@ -1389,7 +1390,36 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     initNewBubble(text) {
-        this.balloonCnt += 1;
+        this.newBubbleNo = 1;
+
+        this.balloons.sort(function(a, b) {
+            return a.id - b.id;
+        });
+
+        for (let i = this.balloons.length - 1; i >= 0; i--) {
+            if (this.balloons[i].location.y > this.detectionParams.y
+                || (this.balloons[i].location.y == this.detectionParams.y && this.balloons[i].location.x > this.detectionParams.x)) {
+                let id = this.balloons[i].id;
+                this.balloons[i].id = id + 1;
+                this.balloons[i].text.text = id + 1;
+                let bubble = this.domain.bubbleList.find(b => id == b.bubbleNo);
+                if (bubble) {
+                    bubble.bubbleNo = id + 1;
+                    if (this.autoScanOngoing) {
+                        let bubble = this.domain.updatedBubbleList.find(b => id == b.bubbleNo);
+                        if (bubble) {
+                            bubble.bubbleNo = id + 1;
+                        }
+                    } else {
+                        this.domain.updatedBubbleList.push(bubble);
+                    }
+                }
+            } else {
+                this.newBubbleNo = this.balloons[i].id + 1;
+                break;
+            }
+        }
+
         let bubbleLocation = {
             "x":      this.detectionParams.x,
             "y":      this.detectionParams.y,
@@ -1398,24 +1428,27 @@ class CharManagementFormViewController extends CharManagementController {
         };
         let bubble = {
             "gCharManagementPk":    this.domain.currentSelectedRecord.gCharManagementPk,
-            "bubbleNo":             this.balloonCnt,
+            "bubbleNo":             this.newBubbleNo,
             "bubbleLocationString": JSON.stringify(bubbleLocation),
             "bubbleState":          "N",
-            "bubbleText":           text,
+            "bubbleTextString":     text,
             "businessUnit":         this.userData.businessUnit,
             "rStatus":              "A"
         };
         this.domain.bubbleList.push(bubble);
         this.domain.updatedBubbleList.push(bubble);
+        this.stage.update();
+        this.dataModified();
     }
 
     drawBubbles(self) {
         $("#myLoadPanel").dxLoadPanel("instance").show();
         self.domain.bubbleList.forEach(bubble => {
             self.timeout(() => {
+                this.newBubbleNo = bubble.bubbleNo;
                 let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
                 self.detectionParams = bubbleLocation;
-                self.postDetection(bubble.bubbleText, true);
+                self.postDetection(bubble.bubbleTextString, true);
             }, 200);
         });
         $("#myLoadPanel").dxLoadPanel("instance").hide();
