@@ -1,5 +1,5 @@
 
-// LINT_TAG A1D0F0669E6B1DA2A33CBE233C983B8A0712382CDA3858C632E84695A02AFFBE
+// LINT_TAG 9BA4D3812B5488A9094425B0FD07D9F296701CB9B934B5BF62BDFBF7B46C6228
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -138,7 +138,7 @@ class ImSetupController extends ComponentController {
 
     createNewImSetup() {
         let maxRevision = this.domain.revisionHistoryData[0] ? this.domain.revisionHistoryData[0].revision : 0;
-        this.domain.lastSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.lastSelectedRecord = this.domain.currentSelectedRecord;
         if (maxRevision > 0 && this.domain.currentSelectedRecord.revision < maxRevision) {
             this.messageDialogBoxService.show(this.getVariMessage('SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(res => {
