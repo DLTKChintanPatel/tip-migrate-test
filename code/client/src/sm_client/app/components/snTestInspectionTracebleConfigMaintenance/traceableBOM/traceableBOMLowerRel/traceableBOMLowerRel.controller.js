@@ -1,4 +1,4 @@
-// LINT_TAG 7FCC76C997E44C928B1A261F6489E2E8E16C246A11AF26DD57D580EB5DB54C2E
+// LINT_TAG 4335788C35C15B112A9190A888F787B87D9C515FB881D5B436CFFBF837751027
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -147,7 +147,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                     e.component.state(self.domain.lowerLevelGridSettings);
                 }
                 let selectedKeys = e.component.getSelectedRowKeys();
-                if (selectedKeys.length == 0 && self.domain.currentSelectedLowerRecord) {
+                if (selectedKeys.length == 0 && !self.domain.currentSelectedLowerRecord) {
                     self.domain.currentSelectedLowerRecord = self.domain.traceableBOMLowerGridResults[0];
                     self.commentsAttachSettings.attachmentGrp = self.domain.currentSelectedLowerRecord.attachmentGrp;
                 }
@@ -193,7 +193,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             saveAttachmentBars(this.lowerAttachmentBarSettings).then(() => {
                 if (this.domain.lowerRelSaveDeleteEnabled) {
                     this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
-                    this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord);
+                    this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.indexOf(this.domain.currentSelectedLowerRecord);
                     this.orgSelectRowStatus = angular.copy(e.selectedRowsData[0]);
                     if (this.domain.currentSelectedLowerRecord) {
                         this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
@@ -508,7 +508,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     cancelModification() {
         cancelAttachmentBars(this.domain.lowerAttachmentBarSettings).then(() => {
-            this.domain.traceableBOMLowerRelGridData = angular.copy(this.domain.traceableBOMLowerRelOriginalGridData);
+            this.domain.traceableBOMLowerRelGridData.splice(0, this.domain.traceableBOMLowerRelGridData.length, ...angular.copy(this.domain.traceableBOMLowerRelOriginalGridData));
             this.domain.lowerRelDataEdited = false;
             this.domain.lowerRelSaveDeleteEnabled = true;
             this.isFilteredOrSorted = true;
@@ -569,6 +569,8 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 this.domain.currentSelectedLowerRecord = copiedRow;
             }
             this.domain.lowerRelSaveDeleteEnabled = true;
+            this.loadMapSource();
+            getGridInstance(this.traceableBOMLowerRelGridContainer).refresh();
             this.scope.$apply();
         });
     }

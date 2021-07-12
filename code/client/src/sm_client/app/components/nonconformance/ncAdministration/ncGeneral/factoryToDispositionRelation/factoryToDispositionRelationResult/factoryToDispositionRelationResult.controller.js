@@ -1,4 +1,4 @@
-// LINT_TAG 9EEE248BB3418217CD53ECBFD1FF1E1C9BFEEF0D6DC850893F01F9700A7E3CD3
+// LINT_TAG 93661CB35C3544E66998CAFB03CB67C0EBA77A270E78849F8015A5E39821E457
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -23,15 +23,19 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
+        this.disableDeleteButton = false;
+
         if (this.domain.factoryDispositionData) {
             this.factoryToDispositionRelationGridData = this.domain.factoryDispositionData;
+            if (this.domain.factoryDispositionData.length == 0) {
+                this.disableDeleteButton = true;
+            }
         } else if (this.domain.selectedFactory) {
             this.loadFactoryToDispositionData();
         }
 
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-        this.disableDeleteButton = false;
         this.multiSelectDispCommentFindForm = false;
         this.newRec = 0;
         this.continueModel = [];
@@ -105,8 +109,10 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                 } else {
                     if (data.data.factoryDispositionData && data.data.factoryDispositionData.length > 0) {
                         this.domain.factoryDispositionData = data.data.factoryDispositionData;
+                        this.disableDeleteButton = false;
                     } else {
                         this.domain.factoryDispositionData = [];
+                        this.disableDeleteButton = true;
                     }
                     this.factoryToDispositionRelationGridData = this.domain.factoryDispositionData;
                     getGridInstance(this.gridListContainer).refresh();
@@ -151,6 +157,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             } else {
                 this.factoryToDispositionRelationGridData.splice(this.selectedRelationIndex, 1);
                 if (this.factoryToDispositionRelationGridData.length > 0) {
+                    this.disableDeleteButton = false;
                     if (this.selectedRelationIndex == 0) {
                         this.selectedRelation = this.factoryToDispositionRelationGridData[this.selectedRelationIndex];
                     } else {
@@ -160,6 +167,8 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                     }
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedRelation, false);
+                } else {
+                    this.disableDeleteButton = true;
                 }
                 this.factoryToDispositionRelationGridData = data.data.factoryDispositionData;
                 getGridInstance(this.gridListContainer).refresh();
@@ -235,10 +244,14 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
+            if (e.selectedRowsData.length > 0) {
+                if (e.selectedRowsData[0].businessUnit != self.userData.businessUnit) {
+                    self.disableDeleteButton = true;
+                } else {
+                    self.disableDeleteButton = false;
+                }
             } else {
-                self.disableDeleteButton = false;
+                this.disableDeleteButton = true;
             }
         };
         gridConfig.onRowClick = (e) => {
