@@ -10740,6 +10740,7 @@ RECEIVER_OUT = Receiver Out
 MATERIAL_TRANSACTION = Material Transaction
 REVISION_WHERE_THE_DOCUMENT_WAS_ASSOCIATED_TO_SUPPLIER = Revision Where the document was associated to Supplier
 EXPORT_LICENSE_PREPARE_EXPIRE_WARN = The Date prepared should be less than or equal to License Valid Till.
+NC_PART_NUMBER_REQUIRED=Part Number is required and found empty for letter
 IMPORT_EXPORT_BU_SETTINGS = Import / Export Business Unit Settings
 TIPQA_SOFTWARE_VERSION = TIPQA Software Version
 MODULES_AND_TYPES = Modules and Types
