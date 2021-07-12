@@ -1,4 +1,4 @@
-// LINT_TAG 62A56F36153AB4AE26C3DD06DC28DE8CC606D973A5C02495EA7DCAAB08A4F054
+// LINT_TAG 74DDA70A365704B6BE7DA844CED158A94A793B310AE3633BA4249E6CDA522FD1
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2004,6 +2004,9 @@ class NonconformanceController extends ComponentController {
     }
 
     allowNcSubscriptionFirst() {
+        if (this.ncSubscriptionModified) {
+            return false;
+        }
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
         let keys;
         if (dataGrid) {
@@ -2020,6 +2023,9 @@ class NonconformanceController extends ComponentController {
     }
 
     allowNcSubscriptionPrev() {
+        if (this.ncSubscriptionModified) {
+            return false;
+        }
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
         let keys;
         if (dataGrid) {
@@ -2036,6 +2042,9 @@ class NonconformanceController extends ComponentController {
     }
 
     allowNcSubscriptionNext() {
+        if (this.ncSubscriptionModified) {
+            return false;
+        }
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
         let keys;
         if (dataGrid) {
@@ -2052,6 +2061,9 @@ class NonconformanceController extends ComponentController {
     }
 
     allowNcSubscriptionLast() {
+        if (this.ncSubscriptionModified) {
+            return false;
+        }
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
         let keys;
         if (dataGrid) {
