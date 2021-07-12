@@ -1,4 +1,4 @@
-// LINT_TAG 71512BFF0644D50CEFC729A2C4548AE67326159F6A8A330489357F4FE9AC3622
+// LINT_TAG A96E89F53428FCEF0E8CDD36A994933E92DAC4472E00F658DDBC1326C18F1DF1
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -51,7 +51,7 @@ class caReportsParetoController extends caReportsController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.caTypes = data.caTypeList;
-                    // this.record.caType = angular.copy(data.caTypeList);
+                    this.record.caType = data.caTypeList;
                 }
             } );
     }
@@ -228,6 +228,7 @@ class caReportsParetoController extends caReportsController {
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
+        this.record.caType = this.caTypes;
     }
 
     allOpenCaStatus() {

@@ -1,4 +1,4 @@
-// LINT_TAG F66DCE8716FA31ED899E33E5D5247427D5C9B8CEB69CC51ED8CB10FDE060AF5A
+// LINT_TAG 65BFB0A69F0BEE27FEBF25F869329C994893C0F9185FBAB81BDE41C2777DF4AB
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -41,7 +41,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
                 "validDl":        "F",
                 "devPlanCreated": "F",
             };
-            this.domain.currentSelectedRecord = this.domain.currentRecord;
+            // this.domain.currentSelectedRecord = this.domain.currentRecord;
         }
 
         let self = this;
@@ -77,7 +77,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
                 "validDl":        "F",
                 "devPlanCreated": "F",
             };
-            self.domain.currentSelectedRecord = self.domain.currentRecord;
+            // self.domain.currentSelectedRecord = self.domain.currentRecord;
             self.domain.recordEdited = true;
             // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
