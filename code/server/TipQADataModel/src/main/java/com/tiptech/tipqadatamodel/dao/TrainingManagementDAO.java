@@ -1,4 +1,4 @@
-// LINT_TAG B034AEB6E154B7F50665B82F3AF03554F10ECC0F7252DA11E2C902BE07AF13F5
+// LINT_TAG 2C0D7A4F7667EE08C12C180E2333838D26ACA7236109FCDA049088373E7F5FA0
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -488,9 +488,13 @@ public class TrainingManagementDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(5);
         predicates.add(builder.equal(root.get("personnelId"), personnelId));
         predicates.add(builder.equal(root.get("trainingClassSn"), trainingClassSn));
-        predicates.add(builder.equal(root.get("classScheduleSn"), classScheduleSn));
+        if (!isNull(classScheduleSn) && classScheduleSn != 0) {
+            predicates.add(builder.equal(root.get("classScheduleSn"), classScheduleSn));
+        }
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.notEqual(root.get("tmClassSchedulePk"), tmClassSchedulePk));
+        if (!isNull(tmClassSchedulePk) && tmClassSchedulePk != 0) {
+            predicates.add(builder.notEqual(root.get("tmClassSchedulePk"), tmClassSchedulePk));
+        }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TmClassSchedule> classSchedules = session.createQuery(criteria).getResultList();
 
