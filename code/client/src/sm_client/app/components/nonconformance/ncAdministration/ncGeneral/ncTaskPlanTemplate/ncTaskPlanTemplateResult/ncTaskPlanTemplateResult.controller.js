@@ -1,4 +1,4 @@
-// LINT_TAG CD91FD265886D29746B4E46FF224D5B0D9F0DA020DB873CBBB39F11B19D1D217
+// LINT_TAG 8A6347CC1EBF3236BF5111F778EF11D5D108CFFFAC1467AA401B0B7300A91E6C
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -359,6 +359,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 "preventPriorTaskEditSeq": this.selectedTaskCode.preventPriorTaskEditSeq,
                 "taskPlanType":            this.selectedTaskCode.taskPlanType,
                 "attachGrpTaskPlan":       this.selectedTaskCode.attachGrpTaskPlan,
+                "skillLevel":              this.selectedTaskCode.skillLevel,
                 "memoText":                this.selectedTaskCode.memoText
             };
             data.push(param);
@@ -735,7 +736,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 "businessUnit":            data[i].businessUnit,
                 "assignTo":                data[i].assignTo,
                 "attachGrpTaskPlan":       data[i].attachGrpTaskPlan,
-                "memoText":                data[i].memoText
+                "memoText":                data[i].memoText,
+                "skillLevel":              data[i].skillLevel,
             };
             params.taskPlanTemplateLowerData.push(taskPlanTaskCodeTemplateLower);
             if (this.oldRecord) {
