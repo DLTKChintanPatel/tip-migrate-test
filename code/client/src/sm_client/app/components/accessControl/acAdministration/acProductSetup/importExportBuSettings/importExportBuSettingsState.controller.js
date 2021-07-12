@@ -1,7 +1,7 @@
-// LINT_TAG D67FF610ADBBE3FFE5DF511C7A11D65E92E53A4677D39A241B44BE5AC3F793D4
+// LINT_TAG B0A0336927BE21277BE530630BC3A24953E039C37B0D065CB24F0F7242E2470A
 'use strict';
 import $log from 'hlog';
-import ImportExportBuSettingsController from './ImportExportBuSettingsController.controller';
+import ImportExportBuSettingsController from './ImportExportBuSettings.controller';
 
 class ImportExportBuSettingsStateController extends ImportExportBuSettingsController {
     constructor(dataService, importExportBuSettingsDomain, importExportBuSettingsService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService) {
