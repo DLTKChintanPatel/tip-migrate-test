@@ -1,4 +1,4 @@
-// LINT_TAG 583AA018113AF97C1418B3239A35E51F01CA4E6503127B1C1C9A7E4768A3A4C
+// LINT_TAG 8CD83E7E23B9DA98705B179749456D32FEAFAED8D14F1A372F5C419458AD00CA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4379,6 +4379,12 @@ public class NonconformanceService {
                 }
                 break;
             case CLS:
+                Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+                boolean userHasCloseAccess = allowDenyMap.get("NCTypesClose").contains(nonconformObj.getNcType());
+                if(!userHasCloseAccess) {
+                    response.setMessage("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED");
+                    return response;
+                }
                 //do not allow lose if disposition codes prevent it.
                 if (req.getUserAcceptedAllWarnings() == false) {
                     validDispCode = getNcValidateDispositionCodes(

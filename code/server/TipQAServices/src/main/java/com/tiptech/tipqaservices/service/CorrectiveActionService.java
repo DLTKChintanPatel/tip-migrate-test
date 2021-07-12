@@ -1,4 +1,4 @@
-// LINT_TAG 975E4C3C66321E6B21DEDCE8E2EB8F5A48E1D5D4346FBB91618A91B60FD1FB50
+// LINT_TAG 463D676E7571E0CEF765F7E318DBA2C6B115F66F422DF30DA2CAB1D1140C04
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1037,8 +1037,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaTaskPlanDTO> responseList = new ArrayList<>();
         List<CaTaskPlanDTO> caTaskPlans = request.getCaTaskPlans();
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CaTypeHistDTO caTypeHistObj = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCasn(), request.getLetters());
 
@@ -3493,10 +3492,6 @@ public class CorrectiveActionService extends BaseDAO {
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_WHO_RESP", temp);
         }
-        temp = req.getCaRecNum();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
-            crit.put("CA_REC_NUM", temp);
-        }
         temp = req.getCaPo();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_PO", temp);
@@ -3549,8 +3544,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO voidCorrectiveAction(CaVoidDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHist caTypeDetail = caTypeDAO.getCaType(businessUnitList, req.getTypeRev(), req.getCaType());
         String caStatus = req.getCaStatus();
         boolean allowVoid = true;

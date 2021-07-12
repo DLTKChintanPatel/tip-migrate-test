@@ -1,4 +1,4 @@
-// LINT_TAG 1F03FECEB8F3E523EB4FD505BA7ED8D52F3C5D313F89851A426FE2540F67BE4D
+// LINT_TAG F0EBA5B3A0C42FEC02B6485008DCEFB85C37AB69635388B6A2E75AA9A1BA7827
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1740,9 +1740,11 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
                 "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                 "AND A.REVISION    < B.REVISION\n" +
-                "WHERE B.REVISION  IS NULL\n" +
-                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                "AND A." + moduleSnFieldName + " = :moduleSn \n" +
+                "WHERE B.REVISION  IS NULL\n");
+        if (elementIdList.size() !=0 ) {
+            sql.append ( "AND A.ELEMENT_ID IN (:elementIdList)\n");
+        }
+        sql.append("AND A." + moduleSnFieldName + " = :moduleSn \n" +
                 "AND A.BUSINESS_UNIT = :businessUnit \n" +
                 "AND A.SCREEN_NAME = :screenName \n");
 
@@ -1751,7 +1753,9 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("moduleSn", moduleSn);
         query.setParameter("screenName", screenName);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameterList("elementIdList", elementIdList);
+        if (elementIdList.size() !=0 ) {
+            query.setParameterList("elementIdList", elementIdList);
+        }
         List<?> result = query.list();
         return result;
     }

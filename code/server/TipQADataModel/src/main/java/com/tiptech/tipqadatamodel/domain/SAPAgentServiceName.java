@@ -1,4 +1,4 @@
-// LINT_TAG 5ED121CF0CF9C7CEB0EF21B11D2D5BFD3D71CF04D1E1D3C53BC7023FE928DCC0
+// LINT_TAG AF6D1CC0941CB50EF9990B5578C4973223BD5B5B3EBBCBD0EF645898856534AF
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -45,4 +45,13 @@ public class SAPAgentServiceName {
 
     @JsonProperty("personnel")
     public String personnel = "ethrSet";
+
+    @JsonProperty("receiverOut")
+    public String receiverOut = "etreceivercreateSet";
+
+    @JsonProperty("operationOut")
+    public String operationOut = "etoperationconfirmationSet";
+
+    @JsonProperty("materialTransaction")
+    public String materialTransaction = "etmaterialtransactSet";
 }
