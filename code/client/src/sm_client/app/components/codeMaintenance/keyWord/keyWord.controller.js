@@ -1,4 +1,4 @@
-// LINT_TAG 3FEFA2C28F0B07418A08319667EC5E6E41A17958B3B6E525A94D1D9765CEFA64
+// LINT_TAG CF319F287CECBE99EF85A6329ACA104F917E78C68FC2A9F3A632B6273C5FD062
 'use strict';
 import ComponentController from './../../components.controller';
 import $log from 'hlog';
@@ -20,6 +20,8 @@ class KeywordController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        this.validateUnAuthorizedAccess("DMfrmGKeyword649", "NOT_AUTHORIZED");
 
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;

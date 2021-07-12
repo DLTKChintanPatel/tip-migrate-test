@@ -1,4 +1,4 @@
-// LINT_TAG 609A6D3CBD7F02A74EDDB77DEDA0BA826EB5CF41D64115A194F1B56CB7AFED51
+// LINT_TAG 8D23E283EF422BF40260E81F7F08ED6783C7C00DFCE642895AB3575F7675AC9F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,6 +22,7 @@ class DMCategoryController extends ComponentController {
             this.initLanguage($timeout);
         }
 
+        this.validateUnAuthorizedAccess("DMfrmDmCategoryCode649");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

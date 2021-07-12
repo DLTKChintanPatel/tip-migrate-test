@@ -1,4 +1,4 @@
-// LINT_TAG E0DA67418AA90462FD348D9689235B556745A3BB6BA95AA767745EDA50A795BF
+// LINT_TAG 1670190D7CE75BE9D23472B501EC1A26AE4C01988158754D4DA3BE9BC3A20995
 'use strict';
 import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller';
@@ -18,7 +18,8 @@ class TmSetupListController extends TmSetupController {
         this.tmSetupService = tmsetupservice;
         this.domain = tmsetupdomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.TM_SETUP_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TM_SETUP_LIST_GRID_GENERIC_NAME;
         this.listGridData = [];
 
         if ($stateParams && $stateParams.accessType) {
@@ -202,6 +203,10 @@ class TmSetupListController extends TmSetupController {
                     self.detailedRevisionDate();
                 }
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

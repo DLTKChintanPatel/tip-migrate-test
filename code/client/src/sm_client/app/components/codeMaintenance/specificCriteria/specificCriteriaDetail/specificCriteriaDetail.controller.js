@@ -1,4 +1,4 @@
-// LINT_TAG 8A56D4FEAB55AAB93204CFDCFC2D5AF501BB4045AFDDC451F7AAC65F58934CA9
+// LINT_TAG 57ACFE4E60803F8A36785EB6CFBD66449D63EB4F160F7969B226E75167203CA2
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -629,17 +629,16 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
             this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
+            this.aqlDisable = true;
             let cls = this.critRecord.classification;
             let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
             switch ( level ) {
                 case 'Minor':
                 case 'Major':
                 case 'Critical':
-                    this.aqlDisable = true;
                     this.percentQtyDisable = true;
                     break;
                 default:
-                    this.aqlDisable = false;
                     this.percentQtyDisable = false;
                     break;
             }

@@ -1,4 +1,4 @@
-// LINT_TAG BFABA2015CF6CD8A5F2C4EF66B15FAAD1B27CFA5A8CFEDCD7455E031B8BBCAC2
+// LINT_TAG 7D40AAFC2CA268E1EC19CE0E19C184FC0E6F75D4ADFAB3A0495325F0185FDF4F
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -117,6 +117,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    data.objectiveComment.dateModified = this.dateToFrmtDateDetailedCorrectHours(data.objectiveComment.dateModified);
                     self.domain.setCurrentAOC(data.objectiveComment, self.userData.businessUnit);
                     this.domain.currentAOCRecord.memoText = memoTxt;
                     if (isNew) {
