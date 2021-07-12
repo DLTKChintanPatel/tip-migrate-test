@@ -1,4 +1,4 @@
-// LINT_TAG BCB7E6A479DD5D0138FD29D735A19FFE0C959EE0750CCFFBA3C682F231A56737
+// LINT_TAG A79DA0FAB84ECFD7ECA4ADB7F81E17B34EF0586E2E18CB259A813D216AA361D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3107,7 +3107,7 @@ class ComplaintHandlingController extends ComponentController {
 
     disableChTypeModalOk() {
         let dataGrid = getGridInstance(this.chTypeListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData(0);
+        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData(0) : null;
         return !selectedRows || selectedRows.length == 0;
     }
 }

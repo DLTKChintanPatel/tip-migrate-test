@@ -1,4 +1,4 @@
-// LINT_TAG 95D1D07BA3250089F9B212B5E739365E511D66BD47DB509F3E2C96980CA9B3B3
+// LINT_TAG 11D74B80D01F85C057ACF1745ADE2DB506A44A72591F2BA2B554390166F72FF8
 'use strict';
 import $log from 'hlog';
 
@@ -142,6 +142,7 @@ class ncListService {
                 "caption":   lang.DATE_CREATED
             },
             {
+                "name":      'delayHours',
                 "alignment": 'center',
                 "dataField": 'delayMin',
                 "dataType":  'number',
@@ -155,6 +156,7 @@ class ncListService {
                 }
             },
             {
+                "name":      'delayDays',
                 "alignment": 'center',
                 "dataField": 'delayMin',
                 "dataType":  'number',
