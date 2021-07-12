@@ -1,4 +1,4 @@
-// LINT_TAG F7B25E580812C96E2A2614F243BE130C757556C7A043A5114E2AB79873B98EC
+// LINT_TAG 38AC430E215C18AF21675662B735E27BF0ACAC0E5C8B7EE2A633FEB9553BF9FC
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -421,11 +421,12 @@ class TmSchedulingController extends TmClassSchedulingController {
                     this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
                     this.saveUpdateClassScheduling(params).then(data => {
                         if (data.message) {
-                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            angular.element("#tmClassSchedulingWarningModal").modal("show");
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            if (data.message != 'DUPLICATE_PERSONNEL_ID_EXIST' && data.message != 'PLEASE_ENTER_A_VALID_PERSONNEL_ID') {
                             this.tmClassSchedulingListData = angular.copy(this.originalClassSchedulingData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
+                            }
                         } else {
                             this.tmClassSchedulingListData = angular.copy(data.tmClassScheduleDTO[0].tmSchedulingDTO);
                             this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
