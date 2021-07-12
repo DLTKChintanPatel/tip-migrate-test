@@ -1,9 +1,9 @@
-// LINT_TAG D37F8395C3D78BDB0557DCDC420352FC590C6002F70AD252EB75795DF48F4E7E
+// LINT_TAG 434044F27653B2ECEBB854EFE2BDB202D109A65A5B9345B493F202201611B6B5
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, getAllSortOptions } from '../../../../grid/grid.controller';
 
 class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelController {
     constructor(tmPersonnelToSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -23,7 +23,6 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         }
         this.tmPersonnelToSkillRelationListGridContainer = this.enums.TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER;
         this.tmPersonnelToSkillRelationListGenericName = this.enums.TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME;
-        this.tmPersonnelToSkillRelationList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -89,18 +88,23 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
     }
 
     loadListData() {
-        this.tmPersonnelToSkillRelationList = this.domain.tmPersonnelToSkillRelGridData ? this.domain.tmPersonnelToSkillRelGridData : [];
-        let self_ = this;
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.tmPersonnelToSkillRelationList,
-            "paginate": false
-        } );
+        this.firstLoad = true;
         if (this.domain.newQueryExecuted) {
-            this.firstLoad = true;
             this.repaintGrid = true;
             this.domain.newQueryExecuted = false;
             this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
         }
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.tmPersonnelToSkillRelGridData.slice(),
+            "paginate": false
+        });
+        this.domain.currentGridResults = this.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     listGetGridConfig ( self ) {
@@ -113,7 +117,8 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -121,7 +126,6 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         // gridConfig.scrolling.columnRenderingMode = 'virtual';
         // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
-        gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -134,84 +138,58 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.tmPersonnelToSkillRelGridData && this.domain.tmPersonnelToSkillRelGridData.length > 0 && this.firstLoad ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.tmPersonnelToSkillRelationListGridContainer );
-                self.filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', self.filter );
-                self.sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                // e.component.pageIndex(0);
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                self.mapSource.filter( self.filter ? self.filter : null );
-                self.mapSource.sort( self.sortOptions ? self.sortOptions : null );
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.pnToSkillRelRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.pnToSkillRelRowData );
-                    this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf( self.pnToSkillRelRowData );
-                    // self.updateHeaderInfo(self.critRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
-                }
-
-                let self_ = this;
-                if ( self.filter || self.sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
-                                self_.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentTmPersonalToSkillRelationRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
-                }
-
-                // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-                //     self.loadSelectedListRow( self.domain.selectedListRow );
-                // }
-
-                if ( self.repaintGrid ) { // grid isn't always loading showing all data
-                    self.repaintGrid = false;
-                    dataGrid.repaint();
-                }
-            } else if (self.domain.tmPersonnelToSkillRelGridData && self.domain.tmPersonnelToSkillRelGridData.length > 0) {
-                let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
-                    self.sortOptions = newSortOptions;
-                    self.filter = newFilter;
-                    self.mapSource.filter(self.filter  ? self.filter  : null);
-                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
-                    let self_ = this;
-                    if (newFilter || newSortOptions) {
-                        self_.mapSource.load()
-                            .done(function (items) {
-                                $log.info('My filtered datasource', items);
-                                self_.domain.setCurrentGridResults(items);
-                                if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
-                                    self_.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
-                                    self_.domain.selectedListRow = self_.domain.currentGridResults[0];
-                                }
-                                self_.changeSelectedRow();
-                            });
+            if (self.domain.tmPersonnelToSkillRelGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedListRow == null) {
+                        self.domain.selectedListRow = self.domain.currentGridResults[0];
+                    }
+                    self.domain.currentTmPersonalToSkillRelationRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                    if (self.domain.currentTmPersonalToSkillRelationRecordIndex >= 0) {
+                        self.changeSelectedRow();
                     }
                 }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                }
+
+                if (self.repaintGrid) { // grid isn't always loading showing all data
+                    self.repaintGrid = false;
+                    e.component.repaint();
+                }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
+            if (e.selectedRowsData.length > 0) {
+                self.domain.selectedListRow = e.selectedRowsData[0];
+                self.domain.currentTmPersonalToSkillRelationRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -253,22 +231,36 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         });
     }
 
-    changeSelectedRow () {
+    changeSelectedRow() {
         let dataGrid = getGridInstance( this.tmPersonnelToSkillRelationListGridContainer );
-        dataGrid.selectRows( this.domain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentTmPersonalToSkillRelationRecordIndex );
-        // this.updateHeaderInfo(this.domain.selectedListRow);
+        dataGrid.selectRows(this.domain.selectedListRow, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentTmPersonalToSkillRelationRecordIndex);
+            }, 300);
+        });
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
+    clearGridSelection() {
+        this.domain.currentTmPersonalToSkillRelationRecordIndex = -1;
+        this.domain.selectedListRow = null;
+        let dataGrid = getGridInstance(this.tmPersonnelToSkillRelationListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+        if (this.domain.currentTmPersonalToSkillRelationRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
+                this.domain.selectedListRow = this.domain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
             }
         }
+        this.changeSelectedRow();
     }
 
     navigateToDetailPage() {
