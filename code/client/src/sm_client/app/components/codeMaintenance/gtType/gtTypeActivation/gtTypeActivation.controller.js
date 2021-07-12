@@ -1,4 +1,4 @@
-// LINT_TAG EDAA84E2A824EF526A74350FA74274944647E0456D734DA641DC4114AEFB729B
+// LINT_TAG D8E174D0116900550775A45D1A70113EF12305BFF4BCE4E72CC71D0AAEC8264
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller';
@@ -89,7 +89,7 @@ class GtTypeActivationController extends GtTypeController {
     }
     openNotificationTemplateFindForm(dataField) {
         this.templateFindFormDataField = dataField;
-        openNotificationTemplateFindForm(this, 'GT');
+        openNotificationTemplateFindForm(this, 'GT', this.domain.gtType.gtTypeExt.gtPrgNotifTemplt);
     }
 
     notificationTemplateGridClickOK(template) {
