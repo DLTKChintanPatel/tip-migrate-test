@@ -1,4 +1,4 @@
-// LINT_TAG 1F3F4CD32CE4DB0E83CB02AB8CFCB691217292F778F7A4E2971C9FD163A93D1E
+// LINT_TAG E47FAC755C88A4F96213B8E10C46084E625DCE0ABE01E4FD4F9A956E334D8BA1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -501,6 +501,8 @@ class NcTaskPlanController extends NonconformanceController {
                         e.cancel = false;
                     }
                 }
+            } else {
+                e.cancel = true;
             }
         };
         gridConfig.onCellPrepared = ( e ) =>{
