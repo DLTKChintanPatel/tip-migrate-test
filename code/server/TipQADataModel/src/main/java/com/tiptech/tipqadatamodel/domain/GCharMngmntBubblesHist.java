@@ -1,4 +1,4 @@
-// LINT_TAG CF74BCA33FCFAA1508DFDF94742172A8EC92CFAC46911790F0F348DACAA15D8D
+// LINT_TAG 1BC593E934DA8CF3490BFA8DB76BF5576F7493FFB043017A68F7A08F64FC6A94
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -6,10 +6,6 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.FetchType;
-import javax.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -19,14 +15,11 @@ public class GCharMngmntBubblesHist {
     private long gCharMngmntBubblesPk;
     private long gCharManagementPk;
     private Long bubbleNo;
-
-    @Lob
-    @Basic(fetch = FetchType.EAGER)
-    @Column(name="ATTRIBUTES", columnDefinition="CLOB", nullable=true)
     private Clob bubbleLocation;
     private String bubbleState;
-    private String bubbleText;
+    private Clob bubbleText;
     private String bubbleType;
+    private String mappedField;
     private String businessUnit;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
@@ -83,11 +76,11 @@ public class GCharMngmntBubblesHist {
         this.bubbleState = bubbleState;
     }
 
-    public String getBubbleText() {
+    public Clob getBubbleText() {
         return bubbleText;
     }
 
-    public void setBubbleText(String bubbleText) {
+    public void setBubbleText(Clob bubbleText) {
         this.bubbleText = bubbleText;
     }
 
@@ -97,6 +90,14 @@ public class GCharMngmntBubblesHist {
 
     public void setBubbleType(String bubbleType) {
         this.bubbleType = bubbleType;
+    }
+
+    public String getMappedField() {
+        return mappedField;
+    }
+
+    public void setMappedField(String mappedField) {
+        this.mappedField = mappedField;
     }
 
     public String getBusinessUnit() {

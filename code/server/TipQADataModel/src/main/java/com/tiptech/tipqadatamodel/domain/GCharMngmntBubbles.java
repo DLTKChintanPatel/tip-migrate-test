@@ -1,4 +1,4 @@
-// LINT_TAG 65E0CFF9ADB922DFB4C110888FD3A731AB9EAABF81B424E8ECB070B10AAB8A34
+// LINT_TAG C8EAF5A8B510B1A2D537512E90447FF706CF27BCC2B64538AAA7E1BC46A25440
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -6,10 +6,6 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.FetchType;
-import javax.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -18,14 +14,11 @@ public class GCharMngmntBubbles {
     private long gCharMngmntBubblesPk;
     private long gCharManagementPk;
     private Long bubbleNo;
-
-    @Lob
-    @Basic(fetch = FetchType.EAGER)
-    @Column(name="ATTRIBUTES", columnDefinition="CLOB", nullable=true)
     private Clob bubbleLocation;
     private String bubbleState;
-    private String bubbleText;
+    private Clob bubbleText;
     private String bubbleType;
+    private String mappedField;
     private String businessUnit;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
@@ -33,9 +26,6 @@ public class GCharMngmntBubbles {
     private String whoModified;
     private String rStatus;
     private long revision;
-
-    //NON DB FIELDS
-    private String bubbleLocationString;
 
     public long getgCharMngmntBubblesPk() {
         return gCharMngmntBubblesPk;
@@ -77,11 +67,11 @@ public class GCharMngmntBubbles {
         this.bubbleState = bubbleState;
     }
 
-    public String getBubbleText() {
+    public Clob getBubbleText() {
         return bubbleText;
     }
 
-    public void setBubbleText(String bubbleText) {
+    public void setBubbleText(Clob bubbleText) {
         this.bubbleText = bubbleText;
     }
 
@@ -91,6 +81,14 @@ public class GCharMngmntBubbles {
 
     public void setBubbleType(String bubbleType) {
         this.bubbleType = bubbleType;
+    }
+
+    public String getMappedField() {
+        return mappedField;
+    }
+
+    public void setMappedField(String mappedField) {
+        this.mappedField = mappedField;
     }
 
     public String getBusinessUnit() {
@@ -131,13 +129,5 @@ public class GCharMngmntBubbles {
 
     public void setRevision(long revision) {
         this.revision = revision;
-    }
-
-    public String getBubbleLocationString() {
-        return bubbleLocationString;
-    }
-
-    public void setBubbleLocationString(String bubbleLocationString) {
-        this.bubbleLocationString = bubbleLocationString;
     }
 }

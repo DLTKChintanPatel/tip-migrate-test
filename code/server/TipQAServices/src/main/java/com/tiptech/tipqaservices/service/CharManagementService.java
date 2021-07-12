@@ -1,4 +1,4 @@
-// LINT_TAG 397DB6B89C9309DB7B963E761D66F77F9558C59AFCC586DC447F3241E54769FA
+// LINT_TAG 3C90C8E5878D6A90FA82DAC61641618E8B2C7204CADF0B884049F0C67E52EB1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.GCharMngmntBubbleDAO;
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
 import com.tiptech.tipqadatamodel.domain.GCharManagementDrawing;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
+import com.tiptech.tipqadatamodel.dto.GCharMngmntBubbleResultDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -25,6 +26,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -107,16 +109,21 @@ public class CharManagementService {
         return resultDTO;
     }
 
-    private void prepareAndSaveRecord (GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave) throws Exception {
+    private void prepareAndSaveRecord (GCharManagement record, boolean newRecord, List<GCharMngmntBubbleResultDTO> bubblesList) throws Exception {
         record.setRevision(newRecord ? 1L : record.getRevision() + 1L);
         record.setWhoModified(userInfo.getLoginId());
         record.setDateModified(dateUtils.getCurrentDBDate());
-        if (!isNull(bubblesToSave) && !bubblesToSave.isEmpty()) {
-            for (GCharMngmntBubbles bubble : bubblesToSave) {
-                bubble.setRevision(bubble.getgCharMngmntBubblesPk() == 0L ? 1L : bubble.getRevision() + 1L);
-                bubble.setWhoModified(userInfo.getLoginId());
-                bubble.setDateModified(dateUtils.getCurrentDBDate());
-                bubble.setBubbleLocation(StringHelper.stringToClob(bubble.getBubbleLocationString()));
+        List<GCharMngmntBubbles> bubblesToSave = new ArrayList<>();
+        if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
+            for (GCharMngmntBubbleResultDTO bubble : bubblesList) {
+                GCharMngmntBubbles bubbleToSave = new GCharMngmntBubbles();
+                BeanUtils.copyProperties(bubble, bubbleToSave);
+                bubbleToSave.setRevision(bubbleToSave.getgCharMngmntBubblesPk() == 0L ? 1L : bubbleToSave.getRevision() + 1L);
+                bubbleToSave.setWhoModified(userInfo.getLoginId());
+                bubbleToSave.setDateModified(dateUtils.getCurrentDBDate());
+                bubbleToSave.setBubbleLocation(StringHelper.stringToClob(bubble.getBubbleLocationString()));
+                bubbleToSave.setBubbleText(StringHelper.stringToClob(bubble.getBubbleTextString()));
+                bubblesToSave.add(bubbleToSave);
             }
         }
         charManagementDAO.saveOrUpdateCharManagement(record, true, bubblesToSave);

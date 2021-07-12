@@ -28,14 +28,19 @@
         <comment>Bubble State: denotes if the bubble is accepted state or not. </comment>
       </column>
     </property>
-    <property name="bubbleText" type="string">
-      <column length="255" name="BUBBLE_TEXT">
+    <property name="bubbleText" type="clob">
+      <column name="BUBBLE_TEXT">
         <comment>Bubble State: stores the recognized text for the bubble. </comment>
       </column>
     </property>
     <property name="bubbleType" type="string">
       <column length="1" name="BUBBLE_TYPE">
         <comment>Bubble Type: denotes if the bubble contains header info or criteria info. </comment>
+      </column>
+    </property>
+    <property name="mappedField" type="string">
+      <column length="30" name="MAPPED_FIELD">
+        <comment>Mapped Field: denotes which header field the bubble is mapped to.</comment>
       </column>
     </property>
     <property name="businessUnit" type="string">
