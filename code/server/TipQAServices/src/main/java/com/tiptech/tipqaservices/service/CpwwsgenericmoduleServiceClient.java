@@ -1,4 +1,4 @@
-// LINT_TAG 8C7B77F10B187A34946170A71F1788343BD4E1BBEE3CF93298DA78D5CDDF3ACD
+// LINT_TAG 66BC6D4637A87CA8F8B5075C39AFAA9CE4A6B360F7FF434C7D875F01AD2D6838
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -32,7 +32,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
 
     private static final String suffixWebserviceUrl = "/webservices/cpwwsgenericmodulews";
 
-    private static final String concatenationsKeyForTokenUserNameAndSaysName = "__";
+    private static final String concatenationKeyForTokenUserNameAndSysName = "__";
     
     @Autowired
     Jaxb2Marshaller marshaller;
@@ -44,7 +44,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         if(StringHelper.isNullorEmpty(systemName)) {
             return tokenUserName;
         }
-        return tokenUserName + concatenationsKeyForTokenUserNameAndSaysName + systemName;
+        return tokenUserName + concatenationKeyForTokenUserNameAndSysName + systemName;
     }
 
     public CpwwsgenericmoduleServiceClientBaseResponseDTO updateVendorApproval(String vendorId, String status, String companyId, AgentInfoDTO agentInfo) {
