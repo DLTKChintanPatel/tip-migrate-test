@@ -1,10 +1,11 @@
-// LINT_TAG E09EC8C35E7C53770B5FC667F035AD54D069189098C6CE742BF7093FE7533BE5
+// LINT_TAG 8C7B77F10B187A34946170A71F1788343BD4E1BBEE3CF93298DA78D5CDDF3ACD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.Cpwwsgenericimport;
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.CpwwsgenericimportResponse;
 import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
@@ -30,6 +31,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     private static final Logger log = LoggerFactory.getLogger(CpwwsgenericmoduleServiceClient.class);
 
     private static final String suffixWebserviceUrl = "/webservices/cpwwsgenericmodulews";
+
+    private static final String concatenationsKeyForTokenUserNameAndSaysName = "__";
     
     @Autowired
     Jaxb2Marshaller marshaller;
@@ -37,12 +40,11 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     @Autowired
     private DateUtils dateUtils;
 
-    public static String getConcatStringForSoapUserSystemCombination() {
-        return "__";
-    }
-
     public static String generateUserNameWithSysNameAndTokenUserName(String tokenUserName, String systemName) {
-        return tokenUserName + getConcatStringForSoapUserSystemCombination() + systemName;
+        if(StringHelper.isNullorEmpty(systemName)) {
+            return tokenUserName;
+        }
+        return tokenUserName + concatenationsKeyForTokenUserNameAndSaysName + systemName;
     }
 
     public CpwwsgenericmoduleServiceClientBaseResponseDTO updateVendorApproval(String vendorId, String status, String companyId, AgentInfoDTO agentInfo) {
