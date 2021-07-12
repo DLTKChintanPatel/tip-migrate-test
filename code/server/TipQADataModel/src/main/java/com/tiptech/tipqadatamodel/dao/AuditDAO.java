@@ -1,4 +1,4 @@
-// LINT_TAG 9F68A46B546164270302605BD7D8CA2691B879F58110BD14F6523FE7E90D5B6
+// LINT_TAG 2C0B50A650BFCEC4A44A3A941A846A4DD6877D5B4AB7BC002869D34AB6DF68E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2817,6 +2817,10 @@ public class AuditDAO extends BaseDAO{
         sql.append(" WHERE 1=1 \n" +
                 " AND AM_RECORD.BUSINESS_UNIT in :businessUnitList \n" +
                 " AND AM_RECORD.AUDIT_TYPE in :auditType \n");
+
+        if (!StringHelper.isNullorEmpty(req.getProcessCode())) {
+            sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
+        }
                 
         //add in query parameters     
         sql.append(setAmCompletionQuery(req));
@@ -3085,15 +3089,9 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_RECORD.TO_BE_AUDITED = '" + req.getToBeAudited() + "' \n");
            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getProcessCode())){
-           if(req.getProcessCode().contains("_") || req.getProcessCode().contains("%"))
-           {
-               sql.append("and AM_RECORD.PROCESS LIKE '" + req.getProcessCode() + "' \n");
-           }
-           else{
-               sql.append("and AM_RECORD.PROCESS = '" + req.getProcessCode() + "' \n");
-           }
+
+        if (!StringHelper.isNullorEmpty(req.getProcessCode())) {
+            sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
         }
         
         if(!StringHelper.isNullorEmpty(req.getProgramCode())){
@@ -3282,14 +3280,8 @@ public class AuditDAO extends BaseDAO{
            }
         }
         
-        if(!StringHelper.isNullorEmpty(req.getProcessCode())){
-           if(req.getProcessCode().contains("_") || req.getProcessCode().contains("%"))
-           {
-               sql.append("and AM_RECORD.PROCESS LIKE '" + req.getProcessCode() + "' \n");
-           }
-           else{
-               sql.append("and AM_RECORD.PROCESS = '" + req.getProcessCode() + "' \n");
-           }
+        if (!StringHelper.isNullorEmpty(req.getProcessCode())) {
+            sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
         }
         
         if(!StringHelper.isNullorEmpty(req.getProgramCode())){
