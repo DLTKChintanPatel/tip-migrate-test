@@ -1,4 +1,4 @@
-// LINT_TAG 220D9305ED7E39B94144A90D0672969AC0B988990A606FB98B8F8C7F3988462D
+// LINT_TAG CE71D71F013315BF4A8EF2F0CCEEAE050484014BAE5A88A3CE1C62FD0734F354
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,7 @@ class WorkOrderController extends MasterDataController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.workOrderData = {};
         this.messageDialogBoxService = messageDialogBoxService;
+        this.findFormLoaded = {};
         let self = this;
         self.partNumberMRUValues = self.dataService.getMRUList('partNumberMRU');
         $scope.$on('tip:logout', () => {
@@ -440,23 +441,32 @@ class WorkOrderController extends MasterDataController {
 
     //Start Find Forms
     queryWorkOrder() {
-        this.queryWO = true;
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.timeout(() => {
+            this.queryWO = true;
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     queryWorkOrderTemplateUsed() {
-        this.queryWO = false;
-        this.queryWOTemplateUsed = true;
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.timeout(() => {
+            this.queryWO = false;
+            this.queryWOTemplateUsed = true;
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     queryWorkOrderRouting() {
-        this.queryWO = false;
-        this.queryWOTemplateUsed = false;
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.timeout(() => {
+            this.queryWO = false;
+            this.queryWOTemplateUsed = false;
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     selectWorkOrderFind(data) {
@@ -500,7 +510,10 @@ class WorkOrderController extends MasterDataController {
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.tipPartNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(data) {
@@ -512,8 +525,11 @@ class WorkOrderController extends MasterDataController {
     }
 
     openProjectFindForm() {
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, null);
+        this.findFormLoaded.tipProjectFindForm = true;
+        this.timeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this, null);
+        }, 0);
     }
 
     projectFindFormGridClickOK(data) {
@@ -526,8 +542,11 @@ class WorkOrderController extends MasterDataController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.findFormLoaded.tipContractFindForm = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK (data) {
@@ -537,8 +556,11 @@ class WorkOrderController extends MasterDataController {
     }
 
     queryProductGroup() {
-        angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm(this);
+        this.findFormLoaded.tipProductGroupFindForm = true;
+        this.timeout(() => {
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm(this);
+        }, 0);
     }
 
     productGroupFindFormGridClickOK(data) {
@@ -548,8 +570,11 @@ class WorkOrderController extends MasterDataController {
     }
 
     openProductSubGroupFindForm() {
-        angular.element('#productSubGroupQuery').modal('show');
-        openProductSubGroupFindForm(this);
+        this.findFormLoaded.tipProductSubGroupFindForm = true;
+        this.timeout(() => {
+            angular.element('#productSubGroupQuery').modal('show');
+            openProductSubGroupFindForm(this);
+        }, 0);
     }
 
     productSubGroupFindFormGridClickOK(data) {
@@ -559,8 +584,11 @@ class WorkOrderController extends MasterDataController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.findFormLoaded.tipCustomerFindForm = true;
+        this.timeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(data) {
@@ -570,8 +598,11 @@ class WorkOrderController extends MasterDataController {
     }
 
     openRouteCode() {
-        angular.element("#routeCodeQuery").modal("show");
-        openRouteCodeFindForm(this, null, null, null, "APPROVED");
+        this.findFormLoaded.tipRouteCodeFindForm = true;
+        this.timeout(() => {
+            angular.element("#routeCodeQuery").modal("show");
+            openRouteCodeFindForm(this, null, null, null, "APPROVED");
+        }, 0);
     }
 
     routeCodeFindFormGridClickOK(routeCodeRowData) {
@@ -667,8 +698,11 @@ class WorkOrderController extends MasterDataController {
     }
 
     openLoginIdFindForm() {
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
+        this.findFormLoaded.tipLoginIdFindForm = true;
+        this.timeout(() => {
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(selectedRows) {

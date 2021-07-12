@@ -1,4 +1,4 @@
-// LINT_TAG E30C0098CD09A38FF69E85032CC8940A041E133CD9D802DACE6A2E9AD2B8F470
+// LINT_TAG 79B56086FAE6DE9B5461C7557BD635C0752388D836B40DD576D990AD11FBB668
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2439,7 +2439,7 @@ class NcIdentificationController extends NonconformanceController {
         let lotQtyReadonly = ((this.ncType.lockNcLotQty == 'T') ? 'T' : 'F');
         let statusList = [ "WA", "WCL", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
-        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD" ]));
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editCustomerWoReverse, statusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditiableOnWaWclCls(this.ncType.editDateDueWoReverse, statusList));
         this.setElementState("dmDocRev", "T", "O", "F");
@@ -2465,7 +2465,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncQtyNc", "F", "O", "T");
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
-        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary);
+        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD" ]));
         // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editSupplierWoReverse, statusList));
         this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");

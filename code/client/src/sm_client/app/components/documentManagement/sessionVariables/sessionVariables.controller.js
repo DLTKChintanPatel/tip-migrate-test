@@ -17,6 +17,7 @@ class SessionVariablesController extends documentManagementController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+        this.validateUnAuthorizedAccess("DMfrmDMSessionVars646", "NOT_AUTHORIZED");
 
         if (this.domain.getSessionVariables()) {
             this.sessionVar = angular.copy(this.domain.getSessionVariables());

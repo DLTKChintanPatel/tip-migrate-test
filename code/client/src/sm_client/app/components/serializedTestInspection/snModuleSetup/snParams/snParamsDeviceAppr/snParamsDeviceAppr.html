@@ -9,7 +9,7 @@
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <!-- <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.deviceApprSkillLevel"/> -->
-                        <input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.deviceApprSkillLevel" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL, 'Skill_Level_needed_to_perform', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:0')"><span ng-click="vm.domain.setScreenAccess() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" capitalize="true" maxlength="10" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.deviceApprSkillLevel" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL, 'Skill_Level_needed_to_perform', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:0')"><span ng-click="vm.domain.setScreenAccess() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

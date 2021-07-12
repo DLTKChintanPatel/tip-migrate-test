@@ -1,4 +1,4 @@
-// LINT_TAG 20435D18A9F60C4C8965B9458563B02A21574E5F6F73AF96DAB52AA9E6E342DF
+// LINT_TAG AD11AA8EEDFAEEA3FC473597A73A7AA2E5B4CF23511303F3E9CE1E0D8B87F015
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -36,6 +36,7 @@ class WOQueryController extends MasterDataController {
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
+        this.findFormLoaded = {};
 
         //Bring this access code from mdWorkOrder.controller.js and done some refactor.
         // this.domain.screenIsViewOnly = false;
@@ -183,9 +184,12 @@ class WOQueryController extends MasterDataController {
     }
 
     queryWorkOrder(woFindField) {
-        this.woFindField = woFindField;
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.tipWorkOrderFindForm = true;
+        this.timeout(() => {
+            this.woFindField = woFindField;
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     selectWorkOrderFind (data) {
@@ -194,7 +198,10 @@ class WOQueryController extends MasterDataController {
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.tipPartNumberFindForm = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -204,8 +211,11 @@ class WOQueryController extends MasterDataController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.findFormLoaded.tipContractFindForm = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
@@ -218,8 +228,11 @@ class WOQueryController extends MasterDataController {
         // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
         // findFormParams.programCode = this.dataObject.programCode;
 
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+        this.findFormLoaded.tipProjectFindForm = true;
+        this.timeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
     }
 
     projectFindFormGridClickOK(rowData) {
@@ -230,8 +243,11 @@ class WOQueryController extends MasterDataController {
     }
 
     queryProductGroup() {
-        angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm(this);
+        this.findFormLoaded.tipProductGroupFindForm = true;
+        this.timeout(() => {
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm(this);
+        }, 0);
     }
 
     productGroupFindFormGridClickOK(selectedRow) {
@@ -240,8 +256,11 @@ class WOQueryController extends MasterDataController {
     }
 
     openProductSubGroupFindForm() {
-        angular.element('#productSubGroupQuery').modal('show');
-        openProductSubGroupFindForm(this);
+        this.findFormLoaded.tipProductSubGroupFindForm = true;
+        this.timeout(() => {
+            angular.element('#productSubGroupQuery').modal('show');
+            openProductSubGroupFindForm(this);
+        }, 0);
     }
 
     productSubGroupFindFormGridClickOK(selectedRow) {
@@ -250,8 +269,11 @@ class WOQueryController extends MasterDataController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.findFormLoaded.tipCustomerFindForm = true;
+        this.timeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -260,8 +282,11 @@ class WOQueryController extends MasterDataController {
     }
 
     openRouteCode() {
-        angular.element("#routeCodeQuery").modal("show");
-        openRouteCodeFindForm(this, null, null, null, "APPROVED");
+        this.findFormLoaded.tipRouteCodeFindForm = true;
+        this.timeout(() => {
+            angular.element("#routeCodeQuery").modal("show");
+            openRouteCodeFindForm(this, null, null, null, "APPROVED");
+        }, 0);
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
@@ -270,8 +295,11 @@ class WOQueryController extends MasterDataController {
     }
 
     openLoginFindForm() {
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+        this.findFormLoaded.tipLoginIdFindForm = true;
+        this.timeout(() => {
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this, false);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(data) {

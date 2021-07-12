@@ -1,4 +1,4 @@
-// LINT_TAG 897FC45AA291ED1E23EBD32977B945EF5A95C3E865E0EEED9DDDB5B0D22C9E3D
+// LINT_TAG 666D8E07BF54CBC7921757CC356CFCD118A882C7C5C823743A1D79947B1C802A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -80,6 +80,7 @@ class OperationCodeController extends ComponentController {
             this.mdManufacturingPlanDomain = {};
         } else {
             this.displayDetail = false;
+            this.domain.accessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
         }
         this.initializeStateVariables();
         this.operationCodeAuditTrailListGridContainer = this.enums.OPERATION_CODE_AUDIT_TRAIL_CONTAINER;
