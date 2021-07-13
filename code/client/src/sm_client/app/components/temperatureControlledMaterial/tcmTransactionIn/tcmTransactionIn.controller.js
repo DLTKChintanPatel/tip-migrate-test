@@ -1,4 +1,4 @@
-// LINT_TAG 9AA5D3B3F8914528188C1B956BAB7D480B0DCE7D0EB922FDF8B87EC85375C94F
+// LINT_TAG B591AFF62BE439C9F022971C13024971ECB9D4952EBF0F7F96F0FEC3FD8AB739
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -230,12 +230,13 @@ class TcmTransactionInController extends ComponentController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
         };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 8
         };
+        gridConfig.height = 450;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
@@ -299,19 +300,11 @@ class TcmTransactionInController extends ComponentController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    self.navToFormViewTab();
-                } else {
-                    self.currentSelectedRecord = e.data;
-                    self.currentRecordIndex = self.visibleItems.indexOf(e.data);
-                }
+                self.currentSelectedRecord = e.data;
+                self.currentRecordIndex = self.visibleItems.indexOf(e.data);
             }
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
-        };
         return gridConfig;
     }
 
