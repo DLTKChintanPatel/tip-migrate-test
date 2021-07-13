@@ -13,12 +13,12 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL}}" 
-                    ng-disabled="(!vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly  || vm.traceableOnly)"
+                    ng-disabled="(!vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled || vm.domain.isScreenReadOnly  || vm.traceableOnly)"
                     ng-mousedown="vm.cancelModification()">
                     {{ vm.vari[0].CANCEL }}
                 </button>
                 <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].APPLY}}" 
-                    ng-disabled="(!vm.domain.lowerRelDataEdited  || vm.domain.isScreenReadOnly  || vm.traceableOnly)"
+                    ng-disabled="(!vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled || vm.domain.isScreenReadOnly  || vm.traceableOnly)"
                     ng-click="vm.completeModification()">
                     {{ vm.vari[0].APPLY }}
                 </button>
