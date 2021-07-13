@@ -1,4 +1,4 @@
-// LINT_TAG 44916353AD5ED61AAB0D14EB9964C47602688F1F3F2F8FC79D3C8F47837037D1
+// LINT_TAG 12DE08DD1B3E774716C1DBA9EE0C73841D131BF78EDF833F97775EF6CB9B6E6B
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -406,7 +406,7 @@ class SupplierQueryController extends SupplierMasterController {
                     $log.info('Received: ', data);
                     if (data.message) {
                         self.warningMessage = self.getVariMessage(data.message);
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessSupplierQuery' ).modal( 'show' );
                         //this.$state.go('error', { data: data.message });
                     } else {
                         self.pivotGridConfig = {};
