@@ -1,4 +1,4 @@
-// LINT_TAG 463D676E7571E0CEF765F7E318DBA2C6B115F66F422DF30DA2CAB1D1140C04
+// LINT_TAG 949FDAC1CB5E033AD26FF4327B9A3FA463EF4056C4EEA6082C5739D100582D19
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2312,6 +2312,14 @@ public class CorrectiveActionService extends BaseDAO {
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
             case "CLS":
+                Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+                if (!isNull(allowDenyMap)) {
+                    boolean userHasCloseAccess = allowDenyMap.get("CATypesClose").contains(correctObj.getCaType());
+                    if (!userHasCloseAccess) {
+                        response.setMessage("PROCESSING_CA_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED");
+                        return response;
+                    }
+                }
                 correctObj.setProcessDateCls(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
