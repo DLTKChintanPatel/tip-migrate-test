@@ -1,4 +1,4 @@
-// LINT_TAG 580CF043A9E67B2247BC96762A54C3912F40B500FD7935B48C21512B5C2C13B4
+// LINT_TAG 5C642E89C185C755895D825464DC2F4C9CDFDE386AEDD077709A6161CD6F79B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1371,36 +1371,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiMasterQueryResultDTO getRiMasterQueryResult(RiMasterQueryRequestDTO req) throws InvalidParameterException, IOException, SQLException, Exception{
         RiMasterQueryResultDTO response = new RiMasterQueryResultDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        boolean isDateValid = true;
-        if (req.getDateRevised() != null) {
-            isDateValid = dateUtils.isDateLessThanMaxDate(req.getDateRevised());
-            if (!isDateValid) {
-                response.setMessage("ENTER_A_VALID_DATE_REVISED");
-            }
-        }
-        if (isDateValid && (req.getDateLastInspected() != null)) {
-            isDateValid = dateUtils.isDateLessThanMaxDate(req.getDateLastInspected());
-            if (!isDateValid) {
-                response.setMessage("ENTER_A_VALID_DATE_LAST_INSPECTED");
-            }
-        }
-        if (isDateValid && (req.getDateLastSkipped() != null)) {
-            isDateValid = dateUtils.isDateLessThanMaxDate(req.getDateLastSkipped());
-            if (!isDateValid) {
-                response.setMessage("ENTER_A_VALID_DATE_LAST_SKIPPED");
-            }
-        }
-        if (isDateValid && (req.getDateOfFirstReceipt() != null)) {
-            isDateValid = dateUtils.isDateLessThanMaxDate(req.getDateOfFirstReceipt());
-            if (!isDateValid) {
-                response.setMessage("ENTER_A_VALID_DATE_OF_FIRST_RECEIPT");
-            }
-        }
-        if (isDateValid) {
-            List<RiMasterQueryResultRecordDTO> resultList = riMasterDAO.getRiMasterQueryResultList(businessUnitList, req.getBusinessUnit(), req.getPartNumber(), req.getPartRev(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPartFamily(), req.getPartCriticalityCode(), req.getDateOfFirstReceipt(), req.getCurrentLevel(), req.getPreviousLevel(),
+        List<RiMasterQueryResultRecordDTO> resultList = riMasterDAO.getRiMasterQueryResultList(businessUnitList, req.getBusinessUnit(), req.getPartNumber(), req.getPartRev(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPartFamily(), req.getPartCriticalityCode(), req.getDateOfFirstReceipt(), req.getCurrentLevel(), req.getPreviousLevel(),
                     req.getChangeDirection(), req.getRevisedBy(), req.getChangeSource(), req.getReasonChangedSampling(), req.getCurrentLevelRevision(), req.getDateRevised(), req.getLotsSkipped(), req.getQualificationLots(), req.getSkipLots(), req.getReasonChangedSkipLot(), req.getQualifyingLotsReq(), req.getOverrideNumberOfDays(), req.getDateLastInspected(), req.getDateLastSkipped(), req.getDisContSampl(), req.getRecordUsedInSampling(), req.getRecordUsedInFirstRcptChk(), req.getRecordUsedInSkipLotChk(), req.getrStatus());
-            response.setRiMasterRelationList(resultList);
-        }
+        response.setRiMasterRelationList(resultList);
         return response;
     }
     
