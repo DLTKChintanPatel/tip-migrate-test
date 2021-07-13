@@ -1,4 +1,4 @@
-// LINT_TAG 516D24A6FAA7AD81374E742B2B5D24FA523A55BF70B5DAF80E36D932B1445E35
+// LINT_TAG 20E7FD7B8D66874B938CB5E280EBD559C3FEC6F617518FF13CC922A17A48135F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -76,6 +76,7 @@ class ImportExportBuSettingsController extends ComponentController {
     }
 
     defaultUiFields() {
+        // typeCheckBox: id + 'CheckBox'
         this.defaultView = [
             {
                 "id":                "dmType",
@@ -87,7 +88,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "bindValue":         "selectedDmTypes",
                 "allSelectEvent":    this.selectAllTypes,
                 "clearEvent":        this.clearAllTypes,
-                "typeCheckBox":      "dmTypeCheckBox" // id + 'CheckBox'
+                "typeCheckBox":      "dmTypeCheckBox"
             }
         ];
     }
@@ -134,6 +135,7 @@ class ImportExportBuSettingsController extends ComponentController {
         }
     }
 
+    // WIP, exporting BU settings
     exportBuSettings() {
         $log.info("Export BU Settings");
         let params = {
@@ -141,6 +143,7 @@ class ImportExportBuSettingsController extends ComponentController {
             "shouldExportDmType": this.uiDataSource.dmTypeCheckBox,
             "dmTypeList":         this.uiDataSource.selectedDmTypes
         };
+
         this.dataService.exportBuSettings(params).then(data => {
             if (data.data.message) {
                 let warningMessage = this.getVariMessage(data.data.message);
@@ -151,6 +154,7 @@ class ImportExportBuSettingsController extends ComponentController {
         });
     }
 
+    // WIP, Importing Bu Settings
     importBuSettings() {
         $log.info("Import BU Settings");
     }
