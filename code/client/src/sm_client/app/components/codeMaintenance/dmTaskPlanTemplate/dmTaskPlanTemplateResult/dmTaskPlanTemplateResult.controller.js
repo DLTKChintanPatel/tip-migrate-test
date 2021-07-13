@@ -1,4 +1,4 @@
-// LINT_TAG AA8F431D1ED8D9B7380EAFE593157B863630459703C96E3319C329C00AE70A82
+// LINT_TAG F5A8865F6D12B94D2AED5C54A177B6850A89E61B2FD792CECB23E444FBB4162
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -15,6 +15,7 @@ import {
     openPersonApprovalGroupModal
 } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     constructor(dmTaskPlanTemplateResultService, dmTaskPlanTemplateService, dataService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -152,7 +153,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     loadAttachmentSettings() {
         this.taskCodeAttachSettings = {
             "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.currentSelectedRecord.rstatus != 'A'  || this.domain.recordEdited  || this.domain.screenReadOnly || this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit,
-            "moduleType":          "G",
+            "moduleType":          'G',
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -517,6 +518,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.domain.currentSelectedRelation.header = data[0].header;
             this.domain.currentSelectedRelation.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
             this.domain.relationRecordEdited = true;
+            this.loadMemoAndAttachments();
             if (this.templateText == "" || this.templateText == null || this.templateText == undefined) {
                 this.findFormMtsn = data[0].taskPlanMtsn;
                 this.replaceText();
