@@ -1,4 +1,4 @@
-// LINT_TAG 30E6C4E802CC0FA2F471CDDD4D54FD4E851149ABCD91D4C59F7716B595049884
+// LINT_TAG 25EBB27EB8B5308853A974E88B504C130D078DE9CBF020A256904AD05DAB38C5
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -171,7 +171,11 @@ class auditScheduleReportController extends auditAdministrationController {
 
     updateSiteCode() {
         this.record.siteCode = "";
-        this.getSiteCodeForSupplier();
+        if (this.record.supplier) {
+            this.getSiteCodeForSupplier();
+        } else {
+            this.siteCodeList = [];
+        }
     }
 
     getSiteCodeForSupplier() {
