@@ -1,4 +1,4 @@
-// LINT_TAG 9173338C5E7A02EF7D0F9AFE26F6382E99BE8E21A73BDFFAE82037BEF6425ECD
+// LINT_TAG 1520736C2F39E329D3CFF6A80D826CBC85FCB81E1F70BF0E6846BB8B24F14C50
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -203,7 +203,7 @@ public class SnSetupExt {
 
     public String clobToString(Clob clobObject) throws SQLException {
         String str = "";
-        if (clobObject != null) {
+        if (clobObject != null && clobObject.length() > 0) {
             str = clobObject.getSubString(1, (int) clobObject.length());
         }
         return str;
