@@ -1,4 +1,4 @@
-// LINT_TAG C0343E6379EBD413C4B70AF0E5216CA559DE29786A5794DA6580E7EABB3B49A1
+// LINT_TAG A6D4211DA2AF459E32CDE1EE6B92BE7E30C2069EDE1BA834B678ED64E117B13E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,6 +102,15 @@ public class DMTypeDAO extends BaseDAO{
             resList = new ArrayList<>();
         }
         return resList;
+    }
+
+    public List<DmTypeToAprovals> getDmTypeAprovalList ( String businessUnit, List<String> typeCodes ) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", typeCodes));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        List<DmTypeToAprovals> response = queryList(DmTypeToAprovals.class, conditions);
+        return response;
     }
     
     public DmType saveOrUpdateDmType(DmType dmType) throws Throwable {

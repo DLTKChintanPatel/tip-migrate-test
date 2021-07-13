@@ -1,4 +1,4 @@
-// LINT_TAG ECB96FE227315CB0AA0AADE2139322A43573C5762E30E6FD5BEA88BC90FF648D
+// LINT_TAG 71E62260376136EF798475613ED49177B11CE504846DAE64840BBCB6025EE870
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -159,5 +159,15 @@ public class GApprovalGroupsDAO extends BaseDAO{
             throw (e);
         }
         return true;
+    }
+
+    public List<GApprGroups> getApprovalGroupsList(String businessUnit, List<String> approvalGroups) {
+        List<GApprGroups> approvalGroupsList = null;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "approvalGroup", approvalGroups));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        approvalGroupsList = queryList(GApprGroups.class, conditions);
+
+        return approvalGroupsList;
     }
 }

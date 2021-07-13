@@ -1,4 +1,4 @@
-// LINT_TAG 7B2F2ABC0D66457B4C15200506D6F685326DD364CB12475D3B732017431E29B7
+// LINT_TAG BAF00C9FB89647A8FCF7EE1790B4D19A71F7A5097982D70201403F04FB642423
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
+import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
@@ -284,5 +285,15 @@ public class DMCategoryDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         DmCatToAprovals response = querySingle(DmCatToAprovals.class, conditions);
         return response;
+    }
+
+    public List<DmTypeToCatRel> getDmCategoryList(String businessUnit, List<String> dmTypeList) {
+        List<DmTypeToCatRel> dmTypeToCatRelList = null;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", dmTypeList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        dmTypeToCatRelList = queryList(DmTypeToCatRel.class, conditions);
+
+        return dmTypeToCatRelList;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C0E93FBC86FA51A207974E3E447BD64F342EFDF9270F7F197E7787313017E01D
+// LINT_TAG B7B1E65C430ABEDED197F496074673EA2FB87E1644FEC819B8758A51A919EDFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,9 +11,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 
-public class ExportTypeListResponseDTO extends BaseDTO{
+public class ExportTypeListResponseDTO extends BaseDTO {
 
-    public List <String> dmTypeList;
+    private List <String> dmTypeList;
 
     public List<String> getDmTypeList() {
         return dmTypeList;
