@@ -1,4 +1,4 @@
-// LINT_TAG B58468CCADE9B595DB688B490C9E8836D6AF86350063C044B675EC6BFF5231A1
+// LINT_TAG A0C0FF20F4C285AC71C7E31BA25A7EF891EEB759A0FE1D99A4DD1FD59FBD287
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -30,15 +30,27 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelTaskPlanTemplate";
         this.caTypeRelTaskPlanTemplateGenericName = this.enums.CA_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
-        if (this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 && this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
-        } else {
-            this.relationIsScreenReadOnly = true;
-        }
+        this.setEditingAccess();
+
+        this.scope.$on('CA_SHOW_HISTORY_CHANGED', () => {
+            self.setEditingAccess();
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
+            self.setEditingAccess();
             self.loadGridData.call(self);
         });
         this.loadGridData();
+    }
+
+    setEditingAccess() {
+        if (this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 && this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType == 'E') {
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.relationIsScreenReadOnly = true;
+            }
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
     }
 
     loadGridData() {
