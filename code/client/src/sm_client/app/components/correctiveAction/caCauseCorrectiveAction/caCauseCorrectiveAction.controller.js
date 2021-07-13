@@ -1,4 +1,4 @@
-// LINT_TAG 6ADFFC98FF2E7E45280591AAAC22EF4AF5A96F49B39C42DEDD44626C05033C57
+// LINT_TAG 53B2ECA0CCC24F5906D0CEB739C29B296541F1B1E1D6BB0B2F6B355A4DADDD66
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1794,7 +1794,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
-            let caTypeBusinessUnit = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
+            let caTypeBusinessUnit = this.domain.getCaType() ? this.domain.getCaType().businessUnit : null;
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
