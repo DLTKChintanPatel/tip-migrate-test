@@ -1,12 +1,10 @@
-// LINT_TAG C7F0AF21A279CB521653D4C6E1566F9134F7CF54EB238E2521D9D522F9D066A0
+// LINT_TAG 9AA5D3B3F8914528188C1B956BAB7D480B0DCE7D0EB922FDF8B87EC85375C94F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
 import GridController from './../../grid/grid.controller';
 import JsBarcode from 'jsbarcode';
-import {
-    getGridInstance
-} from './../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../grid/grid.controller';
 
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
@@ -171,6 +169,57 @@ class TcmTransactionInController extends ComponentController {
         this.pnList = [];
     }
 
+    activate() {
+        this.firstLoad = true;
+        if (!this.transactionGridData) {
+            this.transactionGridData = [];
+        }
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.transactionGridData.slice(),
+            "paginate": false
+        });
+        this.visibleItems = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
+        this.gridListConfig = this.getListGridConfig();
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows(this.currentSelectedRecord, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.currentRecordIndex);
+            }, 300);
+        });
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
+        if (this.currentRecordIndex == -1) {
+            if (this.visibleItems.length > 0) {
+                this.currentRecordIndex = 0;
+                this.currentSelectedRecord = this.visibleItems[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.updateGridRow();
+    }
+
+    clearGridSelection() {
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = {};
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
     getListGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
@@ -183,34 +232,85 @@ class TcmTransactionInController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 450;
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            $log.info( 'onContentReady', e );
+            if (self.transactionGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && (self.currentSelectedRecord == null || angular.equals(self.currentSelectedRecord, {}))) {
+                        self.currentSelectedRecord = self.visibleItems[0];
+                    }
+                    self.currentRecordIndex = self.visibleItems.indexOf(self.currentSelectedRecord);
+                    if (self.currentRecordIndex >= 0) {
+                        self.updateGridRow();
+                    }
+                }
 
-        gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.currentSelectedRecord = e.data;
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.visibleItems = self.domain.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.domain.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.visibleItems = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
+                }
+            }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
+        };
+
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                self.currentSelectedRecord = e.selectedRowsData[0];
+                self.currentRecordIndex = self.visibleItems.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
             }
         };
 
-        //Focus row in the grid, when visiting the tab
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
-
-            let grid = getGridInstance(this.gridListContainer);
-            let visibleItems = grid.getDataSource().items();
-            self.visibleItems = visibleItems;
-            if (!self.visibleItems) {
-                self.visibleItems = [];
-            }
-            if (this.objectIsEmpty(this.currentSelectedRecord)) {
-                grid.selectRowsByIndexes(0);
-                this.currentSelectedRecord = this.visibleItems[0];
-                if (!this.currentSelectedRecord) {
-                    this.currentSelectedRecord = {};
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    self.navToFormViewTab();
+                } else {
+                    self.currentSelectedRecord = e.data;
+                    self.currentRecordIndex = self.visibleItems.indexOf(e.data);
                 }
-            } else {
-                grid.selectRows([ this.currentSelectedRecord ]);
             }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
@@ -563,6 +663,7 @@ class TcmTransactionInController extends ComponentController {
             });
             this.setFocus('tcm-workorder');
         }
+        this.activate();
     }
 
     deleteRecord() {
@@ -616,39 +717,37 @@ class TcmTransactionInController extends ComponentController {
 
     ///
     prevRecord() {
-        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
-        if (this.visibleItems && this.visibleItems.length > 1 && currentRecordIndex > 0) {
-            currentRecordIndex--;
-            this.setRecord(this.visibleItems[currentRecordIndex]);
+        if (this.visibleItems && this.visibleItems.length > 1 && this.currentRecordIndex > 0) {
+            this.currentRecordIndex--;
+            this.setRecord(this.visibleItems[this.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
-        if (this.visibleItems && this.visibleItems.length > 1 && currentRecordIndex < this.visibleItems.length - 1) {
-            currentRecordIndex++;
-            this.setRecord(this.visibleItems[currentRecordIndex]);
+        if (this.visibleItems && this.visibleItems.length > 1 && this.currentRecordIndex < this.visibleItems.length - 1) {
+            this.currentRecordIndex++;
+            this.setRecord(this.visibleItems[this.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
         if (this.visibleItems && this.visibleItems.length > 1) {
-            currentRecordIndex = 0;
-            this.setRecord(this.visibleItems[currentRecordIndex]);
+            this.currentRecordIndex = 0;
+            this.setRecord(this.visibleItems[this.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
         if (this.visibleItems && this.visibleItems.length > 1) {
-            currentRecordIndex = this.visibleItems.length - 1;
-            this.setRecord(this.visibleItems[currentRecordIndex]);
+            this.currentRecordIndex = this.visibleItems.length - 1;
+            this.setRecord(this.visibleItems[this.currentRecordIndex]);
         }
     }
 
     setRecord(record) {
         this.currentSelectedRecord = record;
+        this.currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
+        this.updateGridRow();
     }
 
     canDelete() {
@@ -656,13 +755,11 @@ class TcmTransactionInController extends ComponentController {
     }
 
     allowNext() {
-        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
-        return !this.recordEdited && this.visibleItems.length && currentRecordIndex != -1 && currentRecordIndex != this.visibleItems.length - 1;
+        return !this.recordEdited && this.visibleItems.length && this.currentRecordIndex != -1 && this.currentRecordIndex != this.visibleItems.length - 1;
     }
 
     allowPrev() {
-        let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
-        return !this.recordEdited && this.visibleItems.length && currentRecordIndex != -1 && currentRecordIndex;
+        return !this.recordEdited && this.visibleItems.length && this.currentRecordIndex != -1 && this.currentRecordIndex;
     }
 
     splitItem() {
