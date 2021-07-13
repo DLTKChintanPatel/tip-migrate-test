@@ -10745,3 +10745,4 @@ PROCESSING_CA_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED = Based on your Security Group pa
 RECORDS_WA_TC_BY_APPROVAL_GROUP=Records Waiting Approval or Task Completion by Approval Group
 TRACEABLE_CONFIGURATION_REACTIVATE_CONFIRM=This Traceable Configuration is currently inactive. Would you like to reactivate?
 DUPLICATE_SERIALIZED_TC_RECORD_EXIST=A duplicate Upper Level Configuration already exists. Please re-enter.
+R_STATUS = R Status
