@@ -1,4 +1,4 @@
-// LINT_TAG B1BF8F9D8CD56AD3F6BC88EE2721827DC9503FD62FF401D127782BDE19087DA0
+// LINT_TAG 5C58AE3B435CBF9AB1AAB356E5668138E4C25983D10E4E6178B20D6571100CFB
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2132,7 +2132,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     getUpperAuditGridConfig ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.tcDetailService.getUpperLevelGridColumns( lang, this.domain.snSetup.substPartRev );
+        gridConfig.columns = this.tcDetailService.getUpperLevelGridColumns( lang, this.domain.snSetup.substPartRev, true );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -3902,6 +3902,14 @@ class TcDetailController extends TraceableConfigurationController {
         params.configEffDate = params.configEffDate ? this.dateToFrmtDate(params.configEffDate) : null,
         this.tcDetailService.createIndependentTcRecord(params).then(data =>{
             if (data.message) {
+                if (data.message == 'TRACEABLE_CONFIGURATION_REACTIVATE_CONFIRM') {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.newTcRecord.reactivating = true;
+                            this.createIndependentTc();
+                        }
+                    });
+                } else {
                 this.newTcRecord.traceBomPartRev = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
                 this.errorMessageKeyValue = data.message;
                 let errorMessageTcCreate = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -3926,6 +3934,7 @@ class TcDetailController extends TraceableConfigurationController {
                             getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
                         }
                     }
+                }
                 }
             } else {
                 if (data.snUpperLevelList && data.snUpperLevelList.length > 0) {
