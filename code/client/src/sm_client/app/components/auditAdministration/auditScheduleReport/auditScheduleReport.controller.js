@@ -1,4 +1,4 @@
-// LINT_TAG FCC0A63C615B766E23F9C40C1B1E66D796139E566D5FFBE773E7A1A1E36904C7
+// LINT_TAG 1346D797EFA7B6175850C83134149D7812E5268E476DCA0B0C7E897C4D8E465A
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -26,6 +26,7 @@ class auditScheduleReportController extends auditAdministrationController {
         this.record.groupBy = "A";
         this.record.showInactive = false;
         this.record.dateCreatedTo = new Date();
+        this.siteCodeList = [];
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
@@ -165,6 +166,12 @@ class auditScheduleReportController extends auditAdministrationController {
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.record.supplier = selectedRow.supplierNumber;
+        this.siteCodeList = [];
+        this.siteCodeList.push(selectedRow.siteCode);
+        this.siteCodeList.sort();
+        if (this.siteCodeList.length > 0) {
+            this.record.siteCode = this.siteCodeList[0];
+        }
     }
 
     openLocationCodeFindForm() {
@@ -255,6 +262,7 @@ class auditScheduleReportController extends auditAdministrationController {
 
     clearFields() {
         this.record = {};
+        this.siteCodeList = [];
         this.record.waitingAudit = true;
         this.record.startedAudit = false;
         this.record.completedAudit = false;
