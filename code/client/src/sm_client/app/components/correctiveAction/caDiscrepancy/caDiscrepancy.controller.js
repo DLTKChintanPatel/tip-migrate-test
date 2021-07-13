@@ -1,4 +1,4 @@
-// LINT_TAG 4BE94121350B5CAF7582554D3FCB7A4D02A34CD3238661C6F5B2FD301A112EB7
+// LINT_TAG 2E1EBD133C8092436C3E5063A95CA4B93A5691F682E5BDFCEBBFD7EE69DC698B
 
 'use strict';
 import $log from 'hlog';
@@ -1963,7 +1963,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
-            let caTypeBusinessUnit = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
+            let caTypeBusinessUnit = this.domain.getCaType() ? this.domain.getCaType().businessUnit : null;
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,

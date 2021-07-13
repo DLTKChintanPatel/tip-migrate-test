@@ -1,4 +1,4 @@
-// LINT_TAG 87149DE358FD91A8D9543A8C1DAF842C3AFA125E8D7A448BC42EBEF7B7B535F1
+// LINT_TAG BAEF7F9D48C086C5757CEA5E698354BD5C678783CB6B548F228CDEF7974D81FC
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -152,6 +152,7 @@ class TetsInspectionCreateController extends TestInspectController {
             this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T";
             this.disallowDefectFreeComments = false;
         }
+        this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments || this.recordIsViewOnly || this.inspectionViewOnly;
     }
 
     defectToggle(e) {
@@ -840,6 +841,7 @@ class TetsInspectionCreateController extends TestInspectController {
         }
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
+        this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments || this.recordIsViewOnly || this.inspectionViewOnly;
         this.setupRedborders(tempCode);
         if (tempCode) {
             this.setVisibleComponent(tempCode);

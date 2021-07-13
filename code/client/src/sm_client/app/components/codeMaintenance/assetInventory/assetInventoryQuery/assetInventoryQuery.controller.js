@@ -1,9 +1,9 @@
-// LINT_TAG 9EE7947125CA28FD1643024DD1490B6D12653898582168F9013A77225D84CFB6
+// LINT_TAG 3FFFB3389C203CCEA323B7A4EA1B05AF2461551E696F258CA320A5181B0A5F8
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../assetInventory.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openStockRoomFindForm } from '../../../common/stockRoomFindForm/stockRoomFindForm.controller';
+import { openStockRoomLocFindForm } from '../../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 
@@ -90,17 +90,17 @@ class AssetInventoryQueryController extends AssetInventoryController {
         }
     }
 
-    openStockRoomFind() {
+    openStockRoomLocFind () {
         if (this.domain.queryData.toolOptions == "N") {
-            angular.element('#stockRoomFindFormQuery').modal('show');
-            openStockRoomFindForm(this);
+            angular.element('#stockRoomFamilyQuery').modal('show');
+            openStockRoomLocFindForm(this);
         }
     }
 
-    stockRoomFindFormGridClickOK(rows) {
-        angular.element('#stockRoomFindFormQuery').modal('hide');
-        if (rows.length > 0) {
-            this.domain.queryData.stockRoomLocation = rows[0].stockRoom;
+    stockRoomLocFindFormGridClickOK (rows) {
+        angular.element('#stockRoomFamilyQuery').modal('hide');
+        if (rows && rows.length > 0) {
+            this.domain.queryData.stockRoomLocation = rows[0].location;
         }
     }
 
