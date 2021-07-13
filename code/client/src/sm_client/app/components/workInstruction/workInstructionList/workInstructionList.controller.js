@@ -1,4 +1,4 @@
-// LINT_TAG 8717ADB60B80E54D1487CA20AF9FA3793CDEB2AE8FBB4EC859A0A46808BADFC8
+// LINT_TAG 35447655C94AC1C4FD3A36BE0E9220079A6E59D63593E35DF7FF5147483A9D9B
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -236,6 +236,13 @@ class WorkInstructionListController extends WorkInstructionController {
             if (e.selectedRowsData.length > 0) {
                 self.domain.workInstructions.selectedWo = e.selectedRowsData[0];
                 self.domain.workInstructions.selectedWoIndex = self.woListGridData.indexOf(e.selectedRowsData[0]);
+                //wipe out step index in domain due to refreshed operation Step
+                self.domain.workInstructions.selectedOperationStepIndex = null;
+                self.domain.workInstructions.selectedOperationStep = null;
+                self.getWoStepRelation(self.domain.workInstructions.selectedWo);
+                self.getWorkOrderSpecificInstructionList(self.domain.workInstructions.selectedWo);
+                self.setHeader();
+                this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
             } else {
                 self.clearGridSelection();
             }
@@ -262,11 +269,16 @@ class WorkInstructionListController extends WorkInstructionController {
 
     changeSelectedRow(container) {
         let dataGrid = getGridInstance( this.woListGridContainer );
-        dataGrid.selectRows(this.domain.workInstructions.selectedWo, false ).then(() => {
-            setTimeout(()=> {
-                this.scrollToSelectedListRow(dataGrid, this.domain.workInstructions.selectedWoIndex);
-            }, 300);
-        });
+        if (this.domain.workInstructions.queryType == 'routing') {
+            dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false);
+        } else {
+            dataGrid.selectRows(this.domain.workInstructions.selectedWo, false ).then(() => {
+                setTimeout(()=> {
+                    this.scrollToSelectedListRow(dataGrid, this.domain.workInstructions.selectedWoIndex);
+                }, 300);
+            });
+        }
+        this.setHeader();
         // dataGrid.refresh();
         // this.scrollToSelectedListRow( dataGrid, this.domain.currentCommodityRecordIndex );
     }
