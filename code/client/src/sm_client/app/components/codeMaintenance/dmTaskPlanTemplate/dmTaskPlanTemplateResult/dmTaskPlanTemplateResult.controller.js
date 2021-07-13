@@ -1,4 +1,4 @@
-// LINT_TAG F5A8865F6D12B94D2AED5C54A177B6850A89E61B2FD792CECB23E444FBB4162
+// LINT_TAG 16324474021EC3D1F16EC4E9C6365C6A99774315C7D9DB292FC1C1A66101FD2A
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -15,7 +15,6 @@ import {
     openPersonApprovalGroupModal
 } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
-import lodash from 'lodash';
 
 class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     constructor(dmTaskPlanTemplateResultService, dmTaskPlanTemplateService, dataService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
