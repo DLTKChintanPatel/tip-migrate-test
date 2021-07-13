@@ -1,4 +1,4 @@
-// LINT_TAG 1346D797EFA7B6175850C83134149D7812E5268E476DCA0B0C7E897C4D8E465A
+// LINT_TAG 30E6C4E802CC0FA2F471CDDD4D54FD4E851149ABCD91D4C59F7716B595049884
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -166,12 +166,23 @@ class auditScheduleReportController extends auditAdministrationController {
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.record.supplier = selectedRow.supplierNumber;
-        this.siteCodeList = [];
-        this.siteCodeList.push(selectedRow.siteCode);
-        this.siteCodeList.sort();
-        if (this.siteCodeList.length > 0) {
-            this.record.siteCode = this.siteCodeList[0];
-        }
+        this.updateSiteCode();
+    }
+
+    updateSiteCode() {
+        this.record.siteCode = "";
+        this.getSiteCodeForSupplier();
+    }
+
+    getSiteCodeForSupplier() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier":     this.record.supplier
+        };
+        this.dataService.getSupplierName(params).then(data => {
+            $log.info("getSupplierName result: ", data);
+            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+        });
     }
 
     openLocationCodeFindForm() {
