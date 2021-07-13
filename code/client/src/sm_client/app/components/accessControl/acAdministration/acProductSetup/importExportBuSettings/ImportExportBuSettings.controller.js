@@ -1,4 +1,4 @@
-// LINT_TAG 20E7FD7B8D66874B938CB5E280EBD559C3FEC6F617518FF13CC922A17A48135F
+// LINT_TAG F0863396C101EA95368B317E8257F71973C05337E142B74AA42C7242E5C3B396
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -141,7 +141,8 @@ class ImportExportBuSettingsController extends ComponentController {
         let params = {
             ...this.currentBuSettings,
             "shouldExportDmType": this.uiDataSource.dmTypeCheckBox,
-            "dmTypeList":         this.uiDataSource.selectedDmTypes
+            "dmTypeList":         this.uiDataSource.selectedDmTypes,
+            "businessUnit":       this.userData.businessUnit
         };
 
         this.dataService.exportBuSettings(params).then(data => {

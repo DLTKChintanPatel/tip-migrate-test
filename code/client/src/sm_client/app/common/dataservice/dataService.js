@@ -1,4 +1,4 @@
-// LINT_TAG CB634624C2A6C2A90971AEA89AEF9C5A014A93B775DA8D188243BD03CB7A6504
+// LINT_TAG 1AA06158AD9FC082782E98092422A6BBCD495BF2E7BFA7812A717A25EE907551
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10345,7 +10345,7 @@ class DataService {
     }
 
     exportBuSettings(params) {
-        return this.doPut('importExportBuSettings/exportBuSettings', params);
+        return this.doPut('importExportBuSettings/exportBuSettings', params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
