@@ -1,4 +1,4 @@
-// LINT_TAG E47FAC755C88A4F96213B8E10C46084E625DCE0ABE01E4FD4F9A956E334D8BA1
+// LINT_TAG C0E06BF346C493805DE2EDE7FF3D5A605FDB3CF414D6533195A1E5C85EEB0DF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1508,6 +1508,19 @@ class NcTaskPlanController extends NonconformanceController {
                 this.dispoTaskInsAttachSettings.isViewOnly = true;
                 this.resultsAttachSettings.isViewOnly = true;
             } else if (keys.length == 1) {
+                //Skill Validation if user does not have skill always return true and lock text area.
+                let clickedRow = datagrid.getSelectedRowsData().length == 1 ? datagrid.getSelectedRowsData()[0] : null;
+                let hasSkillz = clickedRow && !clickedRow.skillLevel;
+                if ( clickedRow && clickedRow.skillLevel ) {
+                    if ( this.skillLevels.indexOf( clickedRow.skillLevel ) >= 0 ) {
+                        hasSkillz = true;
+                    }
+                }
+                if ( ( !hasSkillz && this.ncPwadmin.allowTaskPlanWoSkill == '1' && this.ncRecord.ncStatus == 'WCL' ) || ( !hasSkillz && this.ncPwadmin.allowTaskPlanWoSkill == '0' ) ) {
+                    this.dispoTaskInsAttachSettings.isViewOnly = true;
+                    this.resultsAttachSettings.isViewOnly = true;
+                    return true;
+                }
                 isDisabled = keys[0].taskComplete == "T" ? true : isDisabled;
                 if (isInstruction) {
                     this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;
