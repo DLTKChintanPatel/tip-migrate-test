@@ -1,4 +1,4 @@
-// LINT_TAG B98A5D030B0ADAFA60F2FC8CEEAB88E5527E3FF4416D46B3BB4A26054D64197E
+// LINT_TAG FB20C13578EFAAF15793BBBE63D7802F7BBC252D8D4A2EF86DC000BD3D5BB9D5
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -284,38 +284,50 @@ class LetterDistributionFormViewController extends LetterDistributionController 
 
     onPaste(event) {
         let value = event.originalEvent.clipboardData.getData('text/plain');
-        let numbers = /^[0-9]+$/;
-
-        if (numbers.test(value))  {
-            return;
-        }
-
-        let symbols = [ '<', '>' ];
-        let firstChar = String(value).charAt(0);
-        let remaining = String(value).substring(1);
-
-        if (symbols.indexOf(firstChar) < 0)  {
+        let newValue = this.generateNewValueOnEdit(event, event.target ? event.target.value : "", value);
+        if (!this.validateQualityNumber(newValue)) {
             event.preventDefault();
-        } else if (!numbers.test(remaining)) {
-            event.preventDefault();
+        } else {
+            this.valueChanged();
         }
     }
 
-    limitKeypress(event, value) {
-        let numbers = [ 48, 49, 50, 51, 52, 53, 54, 55, 56, 57 ];
-        let symbols = [ '<', '>' ];
+    validateQualityNumber(value) {
+        let numbers = /^[0-9]+$/;
+        let symbols = [ '<', '>', '=' ];
+        let firstChar = String(value).charAt(0);
+        let remaining = String(value).substring(1);
 
+        return this.isAllowedValue(value)
+            && (!firstChar || symbols.indexOf(firstChar) >= 0 || numbers.test(firstChar))
+            && (!remaining || numbers.test(remaining));
+    }
+
+    limitKeypress(event, value) {
         let characterCode = event.which || event.keyCode;
         let character = String.fromCharCode(characterCode);
-
+        let newValue = this.generateNewValueOnEdit(event, value, character);
         //limit first key press to < or > or a number
-        if (value != undefined && value.toString().length == 0) {
-            if ((numbers.indexOf(characterCode) < 0) && (symbols.indexOf(character) < 0)) {
-                event.preventDefault();
-            }
-        } else if (numbers.indexOf(characterCode) < 0) {
+        if (!this.validateQualityNumber(newValue)) {
             event.preventDefault();
+        } else {
+            this.valueChanged();
         }
+    }
+
+    generateNewValueOnEdit(event, previousValue, enteredValue) {
+        let newValue = previousValue ? previousValue + enteredValue : enteredValue;
+        if (event.target && !this.isNullOrUndefined(event.target.selectionStart) && !this.isNullOrUndefined(event.target.selectionEnd)) {
+            let curValArr = previousValue.split("");
+            curValArr.splice(event.target.selectionStart, (event.target.selectionEnd - event.target.selectionStart), enteredValue);
+            newValue = curValArr.join("");
+        }
+        return newValue;
+    }
+
+    isAllowedValue(value) {
+        let newValue = isNaN(parseInt(value)) ? value : '=' + value;
+        return newValue && newValue.length <= 20;
     }
 
     openAmSupplierFindForm() {

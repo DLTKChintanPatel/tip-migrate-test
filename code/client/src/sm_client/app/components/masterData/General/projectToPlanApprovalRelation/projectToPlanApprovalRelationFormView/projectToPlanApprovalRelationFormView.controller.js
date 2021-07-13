@@ -1,4 +1,4 @@
-// LINT_TAG 1FF86D00216D8FB56654076D4CF52658160F606E8F0ADBB9DC3C41AA9582AB1F
+// LINT_TAG CF629F7FCFE2DDF36323D9FA7B1BEF8B877714C0772379E5BB7C31823400C5E
 'use strict';
 
 import $log from 'hlog';
@@ -39,7 +39,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
     }
 
     loadGridData() {
-        let notLoad = this.originalLoginIdApprovalGridData && this.domain.currentSelectedRecord
+        let notLoad = this.originalLoginIdApprovalGridData && !this.objectIsEmpty(this.domain.currentSelectedRecord)
             && this.originalLoginIdApprovalGridData.length > 0 && this.originalLoginIdApprovalGridData[0].project == this.domain.currentSelectedRecord.project;
         if (!notLoad) {
             let params = {

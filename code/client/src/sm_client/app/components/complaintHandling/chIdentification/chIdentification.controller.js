@@ -1,6 +1,7 @@
-// LINT_TAG 44F9D9C91431B936F6A4DA4DA1DA6D8645F5E625D568FBF654EC64918501AEA3
+// LINT_TAG 59DF959479D9B05A762D6F3F1493FDEC221B716677337A7136E00F9C951B5840
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -1086,11 +1087,19 @@ class ChIdentificationController extends ComplaintHandlingController {
                     }
                 }
             }
-            for (var i = 0; i < this.traceBySerialGridData.length; i++) {
-                if (this.traceBySerialGridData[i].serialNumber == this.traceBySerialGridSelectedData) {
-                    this.traceBySerialGridData.splice(i, 1);
+
+            let currentSerialList = lodash.cloneDeep(this.traceBySerialGridData);
+            for (let i = 0; i < currentSerialList.length; i++) {
+                if (this.traceBySerialGridSelectedData.includes(currentSerialList[i].serialNumber)) {
+                    let index = this.traceBySerialGridData.findIndex(row => {
+                        return row.serialNumber == currentSerialList[i].serialNumber;
+                    });
+                    if (index >= 0) {
+                        this.traceBySerialGridData.splice(index, 1);
+                    }
                 }
             }
+
             if (this.traceBySerialGridData.length == 0) {
                 this.disOkRemoveSerialBtn = true;
             } else {

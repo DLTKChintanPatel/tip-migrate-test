@@ -1,4 +1,4 @@
-// LINT_TAG 8D1ED8ECCB2B01F7FDCCC1BE81CBECD595AF691C243AA4C5615E106BFE3FE358
+// LINT_TAG 73FA62D53FB5846ADCBF0DF78A8435D50009E578DE738D532F2904099E81AF37
 'use strict';
 
 import $log from 'hlog';
@@ -88,7 +88,7 @@ class ProjectToPlanApprovalRelationListController extends ProjectToPlanApprovalR
                         e.component.state(self.domain.gridSettings);
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
-                    if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
+                    if (selectedKeys.length == 0 && this.objectIsEmpty(self.domain.currentSelectedRecord)) {
                         self.domain.currentSelectedRecord = self.domain.projectGridResult[0];
                     }
                     self.domain.currentRecordIndex = self.domain.projectGridResult.indexOf(self.domain.currentSelectedRecord);
@@ -160,7 +160,7 @@ class ProjectToPlanApprovalRelationListController extends ProjectToPlanApprovalR
 
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
-        this.domain.currentSelectedRecord = null;
+        this.domain.currentSelectedRecord = {};
         let dataGrid = getGridInstance(this.projectToPlanApprovalRelationListGridContainer);
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();

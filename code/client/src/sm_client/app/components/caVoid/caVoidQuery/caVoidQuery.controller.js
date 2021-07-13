@@ -1,14 +1,14 @@
-// LINT_TAG 9FBC959BC79BE7451E7EC74EBA21217405F4FA9AE8CA131A71B468BDB850723A
+// LINT_TAG 3B22D6504B40219A2FD2E3703EDF6140DE92FFB8CCD919798D5A9BD01F0CDB34
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
 
-import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class CaVoidQueryController extends CaVoidController {
     constructor(caVoidQueryService, dataService, $state, cavoiddomain, $stateParams, $q, $scope, $timeout) {
@@ -117,7 +117,7 @@ class CaVoidQueryController extends CaVoidController {
             },
             {
                 "id":               "caWhoResp",
-                "elementType":      "searchableinput",
+                "elementType":      "mixedcasesearchableinput",
                 "displayLabelID":   "ASSIGNED_TO",
                 "showLabel":        true,
                 "isVisible":        true,
@@ -127,7 +127,7 @@ class CaVoidQueryController extends CaVoidController {
                 "dataSourceName":   "query",
                 "bindValue":        "caWhoResp",
                 "maxlength":        10,
-                "ngClickEventName": "lookupAssignedTo",
+                "ngClickEventName": "openPersonApprovalGroupFindForm",
                 "helpdoc_key":      "ASSIGNED_TO"
             },
             {
@@ -275,15 +275,19 @@ class CaVoidQueryController extends CaVoidController {
     }
 
     // Lookups
-
-    lookupAssignedTo() {
+    openPersonApprovalGroupFindForm() {
         $log.info("lookupAssignedTo");
-        openLoginIdFindForm(this, false);
-        angular.element('#loginIdQuery').modal('show');
+        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
     }
-    loginIdFindFormGridClickOK(rows) {
-        angular.element('#loginIdQuery').modal('hide');
-        this.query.caWhoResp = rows[0].loginId;
+    approvalGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#findAssigneeModel').modal('hide');
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].apprGrp || selectedRow[0].description) {
+                this.query.caWhoResp = selectedRow[0].apprGrp;
+            } else if (selectedRow[0].loginId) {
+                this.query.caWhoResp = selectedRow[0].loginId;
+            }
+        }
     }
 
     lookupWorkOrder() {

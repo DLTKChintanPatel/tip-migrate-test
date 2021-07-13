@@ -1,4 +1,4 @@
-// LINT_TAG 332BF4245308DF8D28BB0121BE88C846DDD5A8D00605DCEC7567C6F94CB79CA4
+// LINT_TAG 992DD33CD5D7623C63690A83ED4B25DD752FA41B38D5EDBFECCCF62E3EA6F93E
 'use strict';
 import $log from 'hlog';
 import CriteriaClassificationController from '../criteriaClassification.controller';
@@ -44,9 +44,7 @@ class CriteriaClassificationListController extends CriteriaClassificationControl
         gridConfig.columns = self.criteriaClassificationListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
+
         gridConfig.scrolling = {
             "mode": 'standard'
         };
