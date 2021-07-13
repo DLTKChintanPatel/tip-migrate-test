@@ -6,7 +6,7 @@
                     <button class="btn btn-sm btn-primary" ng-disabled=" !vm.caRecord || vm.caRecord.caStatus !== 'NEW' || vm.caRecord.caRev !== 'A' || !vm.domain.userHasEditAccess  || !vm.domain.relatedCaTypeAllowsEdit" type="button" name="button" ng-click="vm.openCaTypeChangeModal()">{{vm.vari[0].CHANGE_TYPE}}</button>
                 </div>
                 <div class="div-display-inline">
-                    <button class="btn btn-sm btn-primary" ng-disabled="!vm.caRecord || vm.caRecord.caStatus == 'NA'" type="button" ng-click="vm.openAssociatedPartNumbersModal()">{{vm.vari[0].ASSOCATED_PART_NUMBERS}}</button>
+                    <button class="btn btn-sm btn-primary" ng-disabled="!vm.caRecord || vm.caRecord.caStatus == 'NA' || !vm.domain.userHasEditAccess || vm.isFromCaUIConfig" type="button" ng-click="vm.openAssociatedPartNumbersModal()">{{vm.vari[0].ASSOCATED_PART_NUMBERS}}</button>
                 </div>
                 <div class="div-display-inline">
                     <div class="pull-right">
