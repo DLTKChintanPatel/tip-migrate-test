@@ -47,7 +47,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                         <input ng-disabled="vm.domain.queryData.toolOptions != 'N'" type="text" class="form-control" ng-model="vm.domain.queryData.stockRoomLocation" capitalize="true"
                         name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:3')" >
-                        <span ng-click="vm.openStockRoomFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-click="vm.openStockRoomLocFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -133,6 +133,6 @@
 </div>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipstockroomfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomfindform>
+<tipstockroomlocfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomlocfindform>
 <!-- <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform> -->
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>

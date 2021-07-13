@@ -242,11 +242,7 @@
                                                 <div class="row">
                                                     <div class="col-sm-12">
                                                         <label>{{vm.vari[0][memo.caption]}}</label>
-                                                        <div id="{{memo.fieldName}}" dx-html-editor="vm.getEditorConfigForAudit(memo.memoText)"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-sm-12" style="height:24px;">
+                                                        <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
                                                         <attachmentbar class="dropdown" settings="memo.attachmentSettings"></attachmentbar>
                                                     </div>
                                                 </div>

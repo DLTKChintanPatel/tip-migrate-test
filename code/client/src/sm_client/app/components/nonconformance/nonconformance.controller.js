@@ -1,4 +1,4 @@
-// LINT_TAG 74DDA70A365704B6BE7DA844CED158A94A793B310AE3633BA4249E6CDA522FD1
+// LINT_TAG 4A76045821AE90AD00758F316DD175AF81BBC7E3E558A3250FA9474E919E055C
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1866,15 +1866,15 @@ class NonconformanceController extends ComponentController {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
                     // e.editorElement.addClass("lowercase");
-                    if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' &&
-                        'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
+                    if ((this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' &&
+                        'T' != this.domain.getPwadmin().allowSubscribeAllLogin) || !this.domain.userHasEditAccess) {
                         e.editorOptions.disabled = true;
                     } else {
                         e.editorOptions.disabled = false;
                     }
                 } else if (e.dataField === 'subscriptionIdent') {
-                    if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
-                        this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
+                    if ((this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
+                        this.domain.getPwadmin().allowSubscribeAllLogin !== 'T')  || !this.domain.userHasEditAccess) {
                         e.editorOptions.disabled = true;
                     } else {
                         e.editorElement.addClass('uppercase');
@@ -1893,7 +1893,7 @@ class NonconformanceController extends ComponentController {
             $.each(columns, (index_, col) => {
                 if (col.dataField === 'loginId') {
                     if (//this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
-                        this.domain.getPwadmin().allowSubscribeAllLogin === 'T') {
+                        this.domain.getPwadmin().allowSubscribeAllLogin === 'T' && this.domain.userHasEditAccess) {
                         col.cellTemplate = (container, options) => {
                             if (options.data.loginId) {
                                 container.append(`${options.data.loginId} `);

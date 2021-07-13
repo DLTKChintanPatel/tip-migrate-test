@@ -1,4 +1,4 @@
-// LINT_TAG 3AF10D9ED32ABD12DFA23A6C151FEDF7809D1533033335C9047C793B4D020688
+// LINT_TAG DF800967CCE6969464B16842CAA645738CC9AC0547279FD7924A1CFFDF1D97E7
 'use strict';
 import $log from 'hlog';
 import DmHeaderPageController from '../dmHeaderPage.controller';
@@ -61,9 +61,6 @@ class DmHeaderPageListController extends DmHeaderPageController {
         gridConfig.columns = self.dmHeaderPageListService.getDmHeaderPageListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'infinite'
         };

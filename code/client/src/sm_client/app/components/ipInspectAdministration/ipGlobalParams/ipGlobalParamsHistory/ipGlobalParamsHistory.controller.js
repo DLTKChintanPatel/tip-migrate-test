@@ -1,4 +1,4 @@
-// LINT_TAG F425B5548D070FA62C987527E118C41CB69048767EDC00BAFAB1B1F1B8F32389
+// LINT_TAG 96C04230A854516DCB2D753A4730990C36405FFDB8863275C00BFBED1F9FA4E
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -218,6 +218,10 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         gridConfig.stateStoring = initGridStateStoring( self, self.ipGlobalParamsHistoryGridContainer, self.ipGlobalParamsHistoryGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ipGlobalParamsHistoryGridContainer, self.ipGlobalParamsHistoryGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
         };
         return gridConfig;
     }

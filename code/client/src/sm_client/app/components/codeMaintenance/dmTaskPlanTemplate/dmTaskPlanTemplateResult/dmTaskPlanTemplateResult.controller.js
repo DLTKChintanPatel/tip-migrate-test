@@ -1,4 +1,4 @@
-// LINT_TAG 68CE79DE8C602F371EC2C48DA90D5DBFED14B589FCB22C32BF2361C3E2EE2D0C
+// LINT_TAG AA8F431D1ED8D9B7380EAFE593157B863630459703C96E3319C329C00AE70A82
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -515,6 +515,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.domain.currentSelectedRelation.taskCode = data[0].taskCode;
             this.domain.currentSelectedRelation.taskDesc = data[0].taskDesc;
             this.domain.currentSelectedRelation.header = data[0].header;
+            this.domain.currentSelectedRelation.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
             this.domain.relationRecordEdited = true;
             if (this.templateText == "" || this.templateText == null || this.templateText == undefined) {
                 this.findFormMtsn = data[0].taskPlanMtsn;
