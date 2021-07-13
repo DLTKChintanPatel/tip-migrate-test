@@ -36,6 +36,35 @@ BEGIN
 		NULL;
 	END;
 
+  BEGIN
+	  Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE varchar2(1 char)';
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+  END;
+
+
+  BEGIN
+	  Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE_FORM_DATA varchar2(1 char)';
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+  END;
+
+  BEGIN
+	  Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE_INCREMENTAL_USE varchar2(1 char)';
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+  END;
+
+  BEGIN
+	  Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE_INCREMENTAL_HR varchar2(1 char)';
+      EXCEPTION
+      WHEN column_exists THEN
+        NULL;
+  END;
+
     -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

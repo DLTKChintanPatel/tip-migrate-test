@@ -29,8 +29,32 @@ Else
         if @ex < 1
 	begin
 	        ALTER TABLE G_UI_ELEMENTS ADD APPLIES_TO_FLEET_MANAGEMENT NVARCHAR(1) NOT NULL DEFAULT 'F' WITH VALUES;
-
     end;
+
+    set @ex = dbo.columnExists('G_UI_ELEMENTS', 'SEGMENT_STYLE');
+        if @ex < 1
+	begin
+	        ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE NVARCHAR(1);
+    end;
+
+    set @ex = dbo.columnExists('G_UI_ELEMENTS', 'SEGMENT_STYLE_FORM_DATA');
+        if @ex < 1
+	begin
+	        ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE_FORM_DATA NVARCHAR(1);
+    end;
+
+    set @ex = dbo.columnExists('G_UI_ELEMENTS', 'SEGMENT_STYLE_INCREMENTAL_USE');
+        if @ex < 1
+	begin
+	        ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE_INCREMENTAL_USE NVARCHAR(1);
+    end;
+
+    set @ex = dbo.columnExists('G_UI_ELEMENTS', 'SEGMENT_STYLE_INCREMENTAL_HR');
+        if @ex < 1
+	begin
+	        ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE_INCREMENTAL_HR NVARCHAR(1);
+    end;
+
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again
         -- ----------------------------------------------------------------------
