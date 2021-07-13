@@ -1,5 +1,5 @@
 
-// LINT_TAG 63E185D267A63C9C4EEAED601A84359D7A49202D14A85F08D5CF95580CD0666F
+// LINT_TAG 9BA4D3812B5488A9094425B0FD07D9F296701CB9B934B5BF62BDFBF7B46C6228
 'use strict';
 import ComponentController from '../../components.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
@@ -150,14 +150,12 @@ class ImSetupController extends ComponentController {
                 });
         } else if (maxRevision == 0) {
             this.domain.currentSelectedRecord = this.domain.getDefaultSetup();
-            this.domain.currentSelectedRecord.matlAllocProjectValidate = true;
             this.domain.currentSelectedRecord.commentsMtsn = 0;
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.startNewSetup();
         } else {
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.domain.currentSelectedRecord.matlAllocProjectValidate = true;
             this.domain.currentSelectedRecord.commentsMtsn = 0;
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;

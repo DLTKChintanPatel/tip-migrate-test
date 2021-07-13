@@ -1,4 +1,4 @@
-// LINT_TAG 88BD9C0C1DEE2CA6CB770BC2FC7B0CD0C6EF7F425E0C64A6679DC192A8E0E516
+// LINT_TAG 769964E621BFB77B4A53F9F7BD92B54DE1F773E8F002F4E4CD95E305754DF1E3
 'use strict';
 
 class Enums {
@@ -1761,11 +1761,14 @@ class Enums {
         this.GT_TYPE_HISTORY_LIST_GRID_CONTAINER = "gtTypeHistoryListGridContainer";
         this.GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "gtTypeHistoryListGenericName";
 
+        //TM Parameter Grid
+        this.TM_SETUP_LIST_GRID_CONTAINER = "tmSetupListGridContainer";
+        this.TM_SETUP_LIST_GRID_GENERIC_NAME = "tmSetupListGenericName";
+    
 	//IP/RI Charecteristic Management
         this.CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer";
         this.CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName";
-    
-	}
+    }
 }
 
 export default Enums;

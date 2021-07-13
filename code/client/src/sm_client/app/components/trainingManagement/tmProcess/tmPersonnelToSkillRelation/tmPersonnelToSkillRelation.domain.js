@@ -1,4 +1,4 @@
-// LINT_TAG CF61E850E58916004695075F0F899DBD8970A3899EB629F14E4879DF862C17FE
+// LINT_TAG 752D14BE352F6BCCD997053A56F0E47B44A0790383F30B8CF4737BA6F9E8B077
 'use strict';
 import $log from 'hlog';
 
@@ -27,6 +27,7 @@ class TmPersonalToSkillRelationDomain {
         this.currentGridResults = [];
         this.tmPwadmin = null;
         this.allAttachmentBarSettings = [];
+        this.gridSettings = {};
     }
 
     clear () {
@@ -37,6 +38,7 @@ class TmPersonalToSkillRelationDomain {
         this.currentTmPersonalToSkillRelationRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.gridSettings = {};
     }
 
     getSelectedListRow() {
