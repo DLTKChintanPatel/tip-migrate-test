@@ -10742,3 +10742,4 @@ REVISION_WHERE_THE_DOCUMENT_WAS_ASSOCIATED_TO_SUPPLIER = Revision Where the docu
 EXPORT_LICENSE_PREPARE_EXPIRE_WARN = The Date prepared should be less than or equal to License Valid Till.
 NC_PART_NUMBER_REQUIRED=Part Number is required and found empty for letter
 PROCESSING_CA_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED = Based on your Security Group parameters, processing a document of this CA Type to a state of closed is not allowed.\nPlease contact your System Administrator.
+RECORDS_WA_TC_BY_APPROVAL_GROUP=Records Waiting Approval or Task Completion by Approval Group
