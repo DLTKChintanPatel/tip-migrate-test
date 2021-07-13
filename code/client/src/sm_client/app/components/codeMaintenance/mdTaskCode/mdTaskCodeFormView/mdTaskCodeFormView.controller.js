@@ -1,4 +1,4 @@
-// LINT_TAG 316C270348BA9730D84FABDCAC7B693AD4B301292789999427E4C048603ED4FA
+// LINT_TAG 545881D77FF71A3E90B6ECE894AC5C0882FF9A7E76476A16013DCCB858354FA8
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -40,7 +40,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
     setAttachmentConfig() {
         this.mdTaskCodeAttachSettings = {
             "isViewOnly":          this.domain.isScreenReadOnly,
-            "moduleType":          this.domain.fromModule,
+            "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
