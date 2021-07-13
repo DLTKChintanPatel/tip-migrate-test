@@ -1,4 +1,4 @@
-// LINT_TAG 11F8716DA270881D5CF1147D4A5BC22961CAACA093B9BE2893775E99D259B0D8
+// LINT_TAG 6BA5A5AB340D1DA387114D3829AD28FAD4F0EA92092F3FFE0F4825114656E1DA
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -72,6 +72,11 @@ class RevisionHistoryController extends ImSetupController {
                 }
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+        };
+
         return gridConfig;
     }
 }

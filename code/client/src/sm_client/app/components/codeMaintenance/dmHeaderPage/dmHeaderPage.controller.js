@@ -1,4 +1,4 @@
-// LINT_TAG C82293ACAAEAC0809FD4B028879A7080DED6FD6170A34EEE699D83845DA00463
+// LINT_TAG B85E68A3587CEE1459B9DB1A5F5319773BE3B2B7638D3BB9F2740D756F85D602
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,6 +20,8 @@ class DmHeaderPageController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        this.validateUnAuthorizedAccess("DMfrmDMRptSetup651", "NOT_AUTHORIZED");
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
