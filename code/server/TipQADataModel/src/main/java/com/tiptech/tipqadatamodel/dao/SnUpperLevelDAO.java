@@ -1,4 +1,4 @@
-// LINT_TAG 9C5A606E254D08CBA0AEF34CA61D9F7B482E695318F624F268586E2ECCFAEFDF
+// LINT_TAG 5C9F56B821E20CA5C8F8F6FE9E08D4549F8F771B9BD320EC7F7AD5653B0A173F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -183,7 +183,7 @@ public class SnUpperLevelDAO extends BaseDAO {
             predicates.add(builder.equal(root.get("RStatus"), rStatus));
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        criteria.select(root).orderBy(builder.desc(root.get("ulsn")));
+        criteria.select(root).orderBy(builder.desc(root.get("ulsn")), builder.desc(root.get("ulRev")));
         List<SnUpperLevel> snUpperLevelList = session.createQuery(criteria).getResultList();
         return snUpperLevelList;
     }
@@ -201,11 +201,20 @@ public class SnUpperLevelDAO extends BaseDAO {
 
     public List<SnUpperLevel> getSnUpperLevelListByPartSerial(String partNumber, String serialNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("ulSerialNumber", serialNum));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<SnUpperLevel> snUpperLevelList = cr.list();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnUpperLevel> criteria = builder.createQuery(SnUpperLevel.class);
+        Root<SnUpperLevel> root = criteria.from(SnUpperLevel.class);
+        List<Predicate> predicates = new ArrayList<>();
+        if (!isNullorEmpty(partNumber)) {
+            predicates.add(builder.equal(root.get("ulPartNumber"), partNumber));
+        }
+        if (!isNullorEmpty(serialNum)) {
+            predicates.add(builder.equal(root.get("ulSerialNumber"), serialNum));
+        }
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.select(root).orderBy(builder.desc(root.get("ulsn")), builder.desc(root.get("ulRev")));
+        List<SnUpperLevel> snUpperLevelList = session.createQuery(criteria).getResultList();
         return snUpperLevelList;
     }
 }
