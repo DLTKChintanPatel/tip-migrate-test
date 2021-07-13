@@ -967,7 +967,19 @@
     <div id="list" class="tabcontent white-bk" style="padding:20px" ng-hide="vm.uiConfigTabActive">
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
-                <tipgrid gridcontainer="vm.categoryListGridContainer" gridconfig="vm.categoryListGridConfig" results="vm.categoryListGridData" gridcanedit="vm.categoryListgridCanEdit"></tipgrid>
+                <tipgrid 
+                    gridcontainer="vm.categoryListGridContainer" 
+                    gridconfig="vm.categoryListGridConfig" 
+                    results="vm.domain.originalCategoryListGridData" 
+                    gridcanedit="vm.categoryListgridCanEdit"
+                    stategenericname="vm.categoryListGridGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.categoryListGridContainer]"
+                    securitygroups= "vm.securityGroups"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    lang= "vm.vari[0]"
+                    pagescope= "vm">
+                </tipgrid>
             </div>
         </div>
     </div>
