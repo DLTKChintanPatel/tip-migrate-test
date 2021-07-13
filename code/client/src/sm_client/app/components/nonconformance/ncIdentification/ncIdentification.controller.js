@@ -1,4 +1,4 @@
-// LINT_TAG 79B56086FAE6DE9B5461C7557BD635C0752388D836B40DD576D990AD11FBB668
+// LINT_TAG 44AE7EC65B8453295E2F9DF91EB8C92FF99CC2ABBEDDDE43A7E7245E313E6529
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2424,7 +2424,7 @@ class NcIdentificationController extends NonconformanceController {
         let lotQtyReadonly = ((this.ncType.lockNcLotQty == 'T') ? 'T' : 'F');
         let statusList = [ "WA", "WCL", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
-        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD" ]));
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD" ]));
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editCustomerWoReverse, statusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditiableOnWaWclCls(this.ncType.editDateDueWoReverse, statusList));
         this.setElementState("dmDocRev", "T", "O", "F");
