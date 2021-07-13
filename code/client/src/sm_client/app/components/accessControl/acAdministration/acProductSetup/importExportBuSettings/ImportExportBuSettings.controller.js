@@ -1,4 +1,4 @@
-// LINT_TAG 6382BF070F4E194D95D72029A3B49B5F933A4710ADB8C4188B1E8EB8B2DE8E55
+// LINT_TAG 516D24A6FAA7AD81374E742B2B5D24FA523A55BF70B5DAF80E36D932B1445E35
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -37,7 +37,24 @@ class ImportExportBuSettingsController extends ComponentController {
     loadData() {
         this.loadDefaultData();
         this.dataService.getVersionInfo().then(data => {
-            this.tipQaVersion = data.data.buildNumber;
+            if (data.data.message) {
+                let warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.tipQaVersion = lodash.get(data, "data.buildNumber", null);
+            }
+        });
+
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getExportTypeLists(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.prepareViewableTypeList(lodash.get(data, "data", {}));
+            }
         });
     }
 
@@ -53,12 +70,89 @@ class ImportExportBuSettingsController extends ComponentController {
             "includeUiConfig":    "T",
             "exportDataSegments": "T"
         };
+
+        this.uiDataSource = {};
+        this.defaultUiFields();
     }
 
-    onIncludeUiConfigChanged() {
+    defaultUiFields() {
+        this.defaultView = [
+            {
+                "id":                "dmType",
+                "typeName":          "DM_TYPES",
+                "elementType":       "dropdownMultiButtons",
+                "isReadOnlyFunc":    this.isDmTypeReadOnly,
+                "dataSource":        this.uiDataSource,
+                "dropdownSelection": "dmTypeList",
+                "bindValue":         "selectedDmTypes",
+                "allSelectEvent":    this.selectAllTypes,
+                "clearEvent":        this.clearAllTypes,
+                "typeCheckBox":      "dmTypeCheckBox" // id + 'CheckBox'
+            }
+        ];
+    }
+
+    prepareViewableTypeList(data) {
+        this.prepareViewableDmTypeList(data);
+    }
+
+    prepareViewableDmTypeList(data) {
+        this.uiDataSource.dmTypeList = lodash.get(data, "dmTypeList", []);
+        this.uiDataSource.selectedDmTypes = [];
+        this.uiDataSource.dmTypeCheckBox = "F";
+    }
+
+    onIncludeUiConfigValueChanged() {
         if (this.currentBuSettings.includeUiConfig == "T") {
             this.currentBuSettings.exportDataSegments = "T";
         }
+    }
+
+    onModuleSelectionChanged(self, type) {
+        if (self.uiDataSource[type + 'CheckBox'] == 'F') {
+            self.clearAllTypes(self, type);
+        }
+    }
+
+    selectAllTypes(self, type) {
+        switch (type) {
+            case "dmType":
+                self.uiDataSource.selectedDmTypes = self.uiDataSource.dmTypeList.slice();
+                break;
+            default:
+                break;
+        }
+    }
+
+    clearAllTypes(self, type) {
+        switch (type) {
+            case "dmType":
+                self.uiDataSource.selectedDmTypes = [];
+                break;
+            default:
+                break;
+        }
+    }
+
+    exportBuSettings() {
+        $log.info("Export BU Settings");
+        let params = {
+            ...this.currentBuSettings,
+            "shouldExportDmType": this.uiDataSource.dmTypeCheckBox,
+            "dmTypeList":         this.uiDataSource.selectedDmTypes
+        };
+        this.dataService.exportBuSettings(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                $log.info("Export BU Settings Response = " + data.data);
+            }
+        });
+    }
+
+    importBuSettings() {
+        $log.info("Import BU Settings");
     }
 }
 

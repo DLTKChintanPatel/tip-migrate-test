@@ -8,8 +8,6 @@
         </div>
         <div class="col-md-3 col-sm-3"  style=" padding-top: 10px;">
             <input type="text" class="form-control input-sm" ng-model="vm.tipQaVersion" readonly name="tipQaVersion" />
-            <!-- <div class="equal-margin">
-            </div> -->
         </div> 
     </div>
     <div class="row">
@@ -18,48 +16,91 @@
                 <legend class="scheduler-border">{{vm.vari[0].MODULES_AND_TYPES}}</legend>
                 <div class="row">
                     <div class="col-md-4 col-sm-4">
-                        <div class="row equal-margin">
-                            <div class="col-md-6 col-sm-6">
-                                <div class="col-md-12 col-sm-12 text-right">
-                                    <label>{{vm.vari[0].AC_PARAMETERS_GLOBAL}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuSettings.acParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
-                                </div>
-                                <div class="col-md-12 col-sm-12 text-right">
-                                    <label>{{vm.vari[0].IP_PARAMETERS_GLOBAL}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuSettings.ipParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
-                                </div>
-                                <div class="col-md-12 col-sm-12 text-right">
-                                    <label>{{vm.vari[0].RI_PARAMETERS}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuSettings.riParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
-                                </div>
-                                <div class="col-md-12 col-sm-12 text-right">
-                                    <label>{{vm.vari[0].SN_PARAMETERS}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuSettings.snParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
-                                </div>
-                                <div class="col-md-12 col-sm-12 text-right">
-                                    <label>{{vm.vari[0].SPC_PARAMETERS}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuSettings.spcParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
-                                </div>
+                        <div class="col-md-6 col-sm-6">
+                            <div class="col-md-12 col-sm-12 text-right">
+                                <label>{{vm.vari[0].AC_PARAMETERS_GLOBAL}}</label>
+                                <input type="checkbox" ng-model="vm.currentBuSettings.acParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
                             </div>
-                            <div class="col-md-6 col-sm-6">
-                                <div class="col-md-12 col-sm-12 text-right">
-                                    <label>{{vm.vari[0].TM_PARAMETERS}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuSettings.tmParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
-                                </div>
-                                <div class="col-md-12 col-sm-12 text-right">
-                                    <label>{{vm.vari[0].TCM_PARAMETERS}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuSettings.tcmParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
-                                </div>
-                                <div class="col-md-12 col-sm-12 text-right">
-                                    <label>{{vm.vari[0].INCLUDE_UI_CONFIG}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuSettings.includeUiConfig" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly" ng-change="vm.onIncludeUiConfigChanged()">
-                                </div>
-                                <div class="col-md-12 col-sm-12 text-right">
-                                    <label>{{vm.vari[0].EXPORT_DATA_SEGMENTS}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuSettings.exportDataSegments" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly || vm.currentBuSettings.includeUiConfig == 'T'">
+                            <div class="col-md-12 col-sm-12 text-right">
+                                <label>{{vm.vari[0].IP_PARAMETERS_GLOBAL}}</label>
+                                <input type="checkbox" ng-model="vm.currentBuSettings.ipParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
+                            </div>
+                            <div class="col-md-12 col-sm-12 text-right">
+                                <label>{{vm.vari[0].RI_PARAMETERS}}</label>
+                                <input type="checkbox" ng-model="vm.currentBuSettings.riParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
+                            </div>
+                            <div class="col-md-12 col-sm-12 text-right">
+                                <label>{{vm.vari[0].SN_PARAMETERS}}</label>
+                                <input type="checkbox" ng-model="vm.currentBuSettings.snParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
+                            </div>
+                            <div class="col-md-12 col-sm-12 text-right">
+                                <label>{{vm.vari[0].SPC_PARAMETERS}}</label>
+                                <input type="checkbox" ng-model="vm.currentBuSettings.spcParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <div class="col-md-12 col-sm-12 text-right">
+                                <label>{{vm.vari[0].TM_PARAMETERS}}</label>
+                                <input type="checkbox" ng-model="vm.currentBuSettings.tmParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
+                            </div>
+                            <div class="col-md-12 col-sm-12 text-right">
+                                <label>{{vm.vari[0].TCM_PARAMETERS}}</label>
+                                <input type="checkbox" ng-model="vm.currentBuSettings.tcmParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
+                            </div>
+                            <div class="col-md-12 col-sm-12 text-right">
+                                <label>{{vm.vari[0].INCLUDE_UI_CONFIG}}</label>
+                                <input type="checkbox" ng-model="vm.currentBuSettings.includeUiConfig" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly" ng-change="vm.onIncludeUiConfigValueChanged()">
+                            </div>
+                            <div class="col-md-12 col-sm-12 text-right">
+                                <label>{{vm.vari[0].EXPORT_DATA_SEGMENTS}}</label>
+                                <input type="checkbox" ng-model="vm.currentBuSettings.exportDataSegments" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly || vm.currentBuSettings.includeUiConfig == 'T'">
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-repeat="element in vm.defaultView">
+                        <div class="col-sm-3 col-md-3">
+                            <div class="col-sm-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border">{{vm.vari[0].MODULE_SELECTION}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-12 col-sm-12">
+                                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" 
+                                            ng-model="element.dataSource[element.typeCheckBox]"
+                                            ng-change="vm.onModuleSelectionChanged(vm, element.id)"  
+                                            ng-disabled ="element.isReadOnly || (element.dataSource[element.dropdownSelection].length == 0)">
+                                            <label>{{vm.vari[0][element.typeName]}}</label>
+                                            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].ALL_RECORDS}}"
+                                                ng-if="element.dataSource[element.bindValue].length == 0" 
+                                                ng-disabled ="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
+                                                    || (element.dataSource[element.dropdownSelection].length == 0)" 
+                                                ng-click="element.allSelectEvent(vm, element.id)">{{vm.vari[0].ALL_RECORDS}}
+                                            </button>
+                                            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR}}"
+                                                ng-if="element.dataSource[element.bindValue].length > 0" 
+                                                ng-disabled ="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
+                                                    || (element.dataSource[element.dropdownSelection].length == 0)" 
+                                                ng-click="element.clearEvent(vm, element.id)">{{vm.vari[0].CLEAR}}
+                                            </button>
+                                        </div>
+                                        <select multiple id="{{element.id}}" class="form-control" 
+                                        ng-model="element.dataSource[element.bindValue]" 
+                                        ng-options="temp for temp in element.dataSource[element.dropdownSelection]" 
+                                        ng-disabled="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
+                                        || (element.dataSource[element.dropdownSelection].length == 0)"></select>
+                                    </div>
+                                    
+                                </fieldset>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="row pull-right">
+                        <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].IMPORT_PARAMETERS}}"
+                            ng-disabled ="vm.isReadOnly" ng-click="vm.importBuSettings()">{{vm.vari[0].IMPORT_PARAMETERS}}
+                        </button>
+                        <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].EXPORT_PARAMETERS}}"
+                            ng-disabled ="vm.isReadOnly" ng-click="vm.exportBuSettings()">{{vm.vari[0].EXPORT_PARAMETERS}}
+                        </button>
                     </div>
                 </div>
             </fieldset>

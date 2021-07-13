@@ -1,4 +1,4 @@
-// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
+// LINT_TAG CB634624C2A6C2A90971AEA89AEF9C5A014A93B775DA8D188243BD03CB7A6504
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9656,7 +9656,6 @@ class DataService {
         return this.doPut('apq/getApqVoidData', params);
     }
 
-
     getRskVoidList(params) {
         return this.doPut('rsk/getRskVoidData', params);
     }
@@ -10339,6 +10338,14 @@ class DataService {
 
     saveImCustomElementData(params) {
         return this.doPut("im/dataCapture/saveData", params);
+    }
+
+    getExportTypeLists(params) {
+        return this.doPut("importExportBuSettings/typeLists", params);
+    }
+
+    exportBuSettings(params) {
+        return this.doPut('importExportBuSettings/exportBuSettings', params);
     }
 
     static factory($q, $http, restService) {

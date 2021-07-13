@@ -1,4 +1,4 @@
-// LINT_TAG 24440BB788E54590A937A292B6E4049FAD2383E9A3D7F36589F89A4AEB4966B3
+// LINT_TAG 6F5D4F4AD5DBA2576BD5CDAC399ACDDFF602E10AAECC6651DA8452548C9DC3B2
 'use strict';
 
 class ImportExportBuSettingsService {
@@ -8,6 +8,14 @@ class ImportExportBuSettingsService {
 
     getVersionInfo() {
         return this.dataService.getVersionInfo().then(result => result.data.data);
+    }
+
+    getExportTypeLists(params) {
+        return this.dataService.getExportTypeLists(params).then(result => result.data.data);
+    }
+
+    exportBuSettings(params) {
+        return this.dataService.exportBuSettings(params).then(result => result.data.data);
     }
 
     static factory ( dataService ) {
