@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Selva
-       date: 05/19/2021
+       date: 07/13/2021
    versions: 10.0.0.16
       issue: TWJ-4719
        desc: Update G_DEFECT_CODES table to ADD APPLIES_TO_MTBF_REPORTING column
