@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210714xx'
+select @filename = 'm210714d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -30,7 +30,8 @@ Else
         set @ex = dbo.columnExists('STG_PO_LINE_ITEM', 'PURCHASE_TYPE');
 		if @ex > 0
 		begin
-			UPDATE STG_PO_LINE_ITEM SET PURCHASE_TYPE = 'O' WHERE PURCHASE_TYPE IS NULL;
+	        ALTER TABLE STG_PO_LINE_ITEM ALTER COLUMN PURCHASE_TYPE NVARCHAR(1) NOT NULL;
+			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('O') FOR PURCHASE_TYPE;
 		end;
        
         
