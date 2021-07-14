@@ -1,4 +1,4 @@
-// LINT_TAG C52A27324EAFF3144316F5CB04A71939B472CAA801B1640A6F38FE376059EB32
+// LINT_TAG 34871B096463087C328F4A0EEEEDE7FF0A4CC1BAA97C3D92DC58F275A5629470
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -962,13 +962,13 @@ public class GSerialAssignDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
         List<String> itemTypes = new ArrayList<>();
-        if(!isNullorEmpty(engineering) && "T".equals(engineering)){
+        if(isNullorEmpty(engineering) || "T".equals(engineering)){
             itemTypes.add("E");
         }
-        if(!isNullorEmpty(manufacturing) && "T".equals(manufacturing)){
+        if(isNullorEmpty(manufacturing) || "T".equals(manufacturing)){
             itemTypes.add("M");
         }
-        if(!isNullorEmpty(phantom) && "T".equals(phantom)){
+        if(isNullorEmpty(phantom) || "T".equals(phantom)){
             itemTypes.add("P");
         }
         sql.append("SELECT DISTINCT \n");
