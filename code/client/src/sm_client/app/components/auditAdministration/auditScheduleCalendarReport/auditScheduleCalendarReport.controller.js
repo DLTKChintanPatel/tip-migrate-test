@@ -1,4 +1,4 @@
-// LINT_TAG 3F947926D63A63DA4055411216F5861660BC1E099B866C2EBAFB6A3E851A975
+// LINT_TAG 4176948510F8AC17FCFE2697348A66DA1EC842C9C0CE5BA3514462A538FE1633
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -186,6 +186,25 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         if (this.siteCodeList.length > 0) {
             this.record.siteCode = this.siteCodeList[0];
         }
+    }
+
+    updatedSupplier() {
+        this.record.siteCode = "";
+        this.validateSupplierAndGetSiteCodes();
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier":     this.record.supplier
+        };
+        this.dataService.getSupplierName(params).then(data => {
+            $log.info("getSupplierName result: ", data);
+            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            if (this.siteCodeList && this.siteCodeList.length && this.siteCodeList.length == 1) {
+                this.record.siteCode = this.siteCodeList[0];
+            }
+        });
     }
 
     openLocationCodeFindForm() {
