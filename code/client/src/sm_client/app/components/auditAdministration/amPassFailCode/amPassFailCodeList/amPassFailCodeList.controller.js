@@ -1,4 +1,4 @@
-// LINT_TAG 68C86DA758BB6A7A23AE09F25690EB7A1160D1DEA140728CE7994A5761DB8A29
+// LINT_TAG FF8787838807862B9F250BE92F5EB62433C8077D39A0E5B541CDAD6DA47CFA20
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -38,7 +38,8 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.amPassFailCodeListService.getAmPfListGridColumns(this.vari[0]);
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -83,6 +84,7 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
             $log.info('onSelectionChanged', e);
             self.domain.setCurrentAmPf(e.selectedRowsData[0], self.userData.businessUnit);
             self.changeSelectedRow();
+            gridConfig.onRowScroll(e);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

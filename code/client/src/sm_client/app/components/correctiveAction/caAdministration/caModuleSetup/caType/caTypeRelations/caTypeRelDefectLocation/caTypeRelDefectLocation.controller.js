@@ -1,4 +1,4 @@
-// LINT_TAG 487147CDF15CF82D45FABC00929CF30ACD092849C47FBB678DA54E2D4A30689B
+// LINT_TAG 695CE0A80F832E3B59DBE889AFF0066178BDD3283CB91891A39A30BF47B1C0A9
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -30,30 +30,26 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelDefectLocation";
         this.gridGenericName = this.enums.CA_TYPE_REL_DEFECT_LOC_GENERIC_NAME;
-
-        this.setEditingBasedOnMenuItemAccess();
-
-        if (!this.relationIsScreenReadOnly) {
-            this.relationIsScreenReadOnly = this.domain.showHistory;
-        }
+        this.setEditingAccess();
 
         this.scope.$on('CA_SHOW_HISTORY_CHANGED', () => {
-            if (!this.relationIsScreenReadOnly) {
-                this.relationIsScreenReadOnly = this.domain.showHistory;
-            } else {
-                this.setEditingBasedOnMenuItemAccess();
-            }
+            self.setEditingAccess();
         });
 
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
+            self.setEditingAccess();
             self.loadGridData.call(self);
         });
         this.loadGridData();
     }
 
-    setEditingBasedOnMenuItemAccess() {
+    setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsDefectLocationRelations182 && this.userData.menuAccessMap.CAtsDefectLocationRelations182.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.relationIsScreenReadOnly = true;
+            }
         } else {
             this.relationIsScreenReadOnly = true;
         }

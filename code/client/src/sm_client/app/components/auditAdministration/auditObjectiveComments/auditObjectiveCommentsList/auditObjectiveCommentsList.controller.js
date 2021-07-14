@@ -1,4 +1,4 @@
-// LINT_TAG 3B8427721596D7BF22A0599B520B46E32962AC483FEA6ABC3A8DF2022B01FC06
+// LINT_TAG 1A7C873829524CCC1614F3D199DB9F1B39EF6D1CD005C51A4A81416C04D3F2D9
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -39,7 +39,8 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.auditObjectiveCommentsListService.getAOCListGridColumns(this.vari[0]);
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -82,6 +83,7 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
             $log.info('onSelectionChanged', e);
             self.domain.setCurrentAOC(e.selectedRowsData[0], self.userData.businessUnit);
             self.changeSelectedRow();
+            gridConfig.onRowScroll(e);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
