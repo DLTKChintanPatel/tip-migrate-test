@@ -9,10 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -99,6 +96,15 @@ public class ImportExportBuSettingsService {
 
 
         return dmTypeDataList;
+    }
+
+    public BaseDTO importBuSettings(ExportTypeSettingsResponseDTO importObject) {
+        BaseDTO response = new BaseDTO();
+
+
+
+
+        return response;
     }
 
 }
