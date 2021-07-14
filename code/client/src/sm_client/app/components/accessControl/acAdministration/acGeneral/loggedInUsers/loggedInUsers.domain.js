@@ -1,4 +1,4 @@
-// LINT_TAG CC61B74F7D5BE5FA67F301E77A25E809BEC70D2D4763D7E8A0D1A5E9EC0EE472
+// LINT_TAG BBAF90E0960053D65260F4E0C11D637A27EEAB32581543E4F9E858F0ED5A2779
 'use strict';
 class loggedInUsersDomain {
     constructor () {
@@ -6,6 +6,8 @@ class loggedInUsersDomain {
         this.loggedInUsersListGridData = [];
         this.currentGridResults = [];
         this.showAllBu = true;
+        this.gridSettings = {};
+        this.selectedRow = null;
     }
 
     static factory () {

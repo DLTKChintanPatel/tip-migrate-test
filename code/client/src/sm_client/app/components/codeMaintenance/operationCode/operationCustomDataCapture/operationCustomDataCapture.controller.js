@@ -1,4 +1,4 @@
-// LINT_TAG 8D8E053962F773EFBEF920257E30B586F8E2E441616771EFBE13E7627A1CEABE
+// LINT_TAG 17D42AA144D6774DFEEE7AA89FD713D7F13AADD8A98B0E8B417291F921BC0591
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -1201,8 +1201,15 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     getOperationTimeLapseData(gOperationPk, gUiElementPk) {
         let params = {
             "gOperationPk": gOperationPk,
-            "gUiElementPk": gUiElementPk
+            "gUiElementPk": gUiElementPk,
+            "businessUnit": this.userData.businessUnit
         };
+
+        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+        }
 
         return this.dataService.getOperationTimeLapseData(params).then(data => {
             if (data.data.message) {
