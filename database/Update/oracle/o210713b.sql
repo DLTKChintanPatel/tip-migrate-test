@@ -5,8 +5,9 @@
        date: 07/13/2021
    versions: 10.0.0.16
       issue: TWJ-1454
-       desc: Added missing SAP inbound agents for all existing business unit
+       desc: Added missing SAP outbound agent for all existing business unit
 */
+
 
 
 DECLARE 
@@ -18,18 +19,17 @@ DECLARE
   AgentServersPk NUMBER(10,0);
   InterfaceOptionsPk NUMBER(10,0);
   ServiceTye VARCHAR2(25 CHAR) := 'SAP';
-  InterfaceType VARCHAR2(25 CHAR) := 'SAPTOQA';
+  InterfaceType VARCHAR2(25 CHAR) := 'QATOSAP';
   AgentOption CLOB := '{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
   InterfaceOption CLOB := '{"TSAPOptions.Data": {}}';
   AgentType VARCHAR2(25 CHAR);
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
 	
-  type AgentNameArray IS VARRAY(14) of VARCHAR2(25 char);
-  ARRAY AgentNameArray := AgentNameArray('Commodity', 'ItemMaster', 'Customer', 'Vendor', 'WorkOrder', 'POLine',
-                'Receiver', 'BOM', 'Routing', 'RepairOrder', 'Inventory', 'Contract', 'WorkCenter', 'Personnel');
+  type AgentNameArray IS VARRAY(3) of VARCHAR2(25 char);
+  ARRAY AgentNameArray := AgentNameArray('ReceiverOut' , 'MaterialTransactions', 'Operation');
 BEGIN
-filename := 'o210713a';
+filename := 'o210713b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -68,6 +68,7 @@ filename := 'o210713a';
 			  --AGENT SERVER	
 			  SELECT MAX(AGENT_SERVERS_PK) INTO AgentServersPk FROM G_AGENT_SERVERS;
 			  
+			  
 			  --INTERFACE OPTION
 			  SELECT MAX(INTERFACE_OPTIONS_PK) INTO InterfaceOptionsPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = ServiceTye AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = InterfaceType;
 			  
@@ -88,11 +89,10 @@ filename := 'o210713a';
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
-	  
+	  update_end_step(filename);
 	  commit;
 	  END;
-	END IF;
+	END IF;  
 END;
 /
-
 EXIT;
