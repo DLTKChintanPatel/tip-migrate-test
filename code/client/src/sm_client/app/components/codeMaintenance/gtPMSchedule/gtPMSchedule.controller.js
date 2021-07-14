@@ -1,4 +1,4 @@
-// LINT_TAG 40B5E9221725E7F125F873D20463D9575F9FA7D3DE20CB3C2B432520E43229C0
+// LINT_TAG 135638B6D55CF55EF8811143C942D0E1C600B255EACDA2F2F86B87A3DC10F904
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -65,8 +65,19 @@ class gtPMScheduleController extends CodeMaintenanceController {
         }
     }
 
+    isValid(record) {
+        let isValid = false;
+        if (this.validateCreatedDate(record.dateCreatedFrom)
+        && this.validateCreatedDate(record.dateCreatedTo)
+        && this.monthDiff(record.dateCreatedFrom, record.dateCreatedTo) >= 0) {
+            isValid = true;
+        }
+
+        return isValid;
+    }
+
     triggerReport() {
-        if (this.validateCreatedDate(this.record.dateCreatedFrom) && this.validateCreatedDate(this.record.dateCreatedTo) && this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo) >= 0) {
+        if (this.isValid(this.record)) {
             this.downloadReport();
         } else {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
