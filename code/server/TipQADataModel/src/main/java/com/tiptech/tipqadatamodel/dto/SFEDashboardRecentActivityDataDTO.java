@@ -16,7 +16,7 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date clockOn;
     private String workOrder;
-    private Integer duration;
+    private BigDecimal duration;
     private BigDecimal standard;
     private BigDecimal timeSpentPercentage;
 
@@ -28,7 +28,7 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
         this.operatorCode = (String) element[1];
         this.clockOn = (Date) element[2];
         this.workOrder = (String) element[3];
-        this.duration = (element[4] != null) ? ((Integer) element[4]).intValue() : 0;
+        this.duration = (element[4] != null) ? ((BigDecimal) element[4]) : BigDecimal.ZERO;
         this.standard = ( element[5] != null ) ? (BigDecimal) element[5] : BigDecimal.ZERO;
         this.timeSpentPercentage =( element[6] != null ) ? (BigDecimal) element[6] : BigDecimal.ZERO;
     }
@@ -65,11 +65,11 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
         this.workOrder = workOrder;
     }
 
-    public Integer getDuration() {
+    public BigDecimal getDuration() {
         return duration;
     }
 
-    public void setDuration(Integer duration) {
+    public void setDuration(BigDecimal duration) {
         this.duration = duration;
     }
 

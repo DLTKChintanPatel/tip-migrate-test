@@ -16,7 +16,7 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
     private String workCenter;
     private Date dateCompletionSchedule;
     private Double sfePriority;
-    private Double orderQty;
+    private BigDecimal orderQty;
     private String stepOrderDesc;
     private Long stepOrder;
     private Long stepOrderSub;
@@ -35,7 +35,7 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
         this.workCenter = (String) element[6];
         this.dateCompletionSchedule = (Date) element[7];
         this.sfePriority = (Double) element[8];
-        this.orderQty = (Double) element[9];
+        this.orderQty = (BigDecimal) element[9];
         this.stepOrderDesc = (String) element[10];
         this.stepOrder= (Long) element[11];
         this.stepOrderSub = (Long) element[12];
@@ -146,11 +146,11 @@ public class SFEDashboardWorkAssignmentsDataDTO  extends BaseDTO implements Seri
         this.sfePriority = sfePriority;
     }
 
-    public Double getOrderQty() {
+    public BigDecimal getOrderQty() {
         return orderQty;
     }
 
-    public void setOrderQty(Double orderQty) {
+    public void setOrderQty(BigDecimal orderQty) {
         this.orderQty = orderQty;
     }
 }
