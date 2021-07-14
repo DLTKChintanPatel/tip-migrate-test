@@ -1,4 +1,4 @@
-// LINT_TAG E3CCDEE5A94D5416B6D40113A218FCD5D0FB69D8534FD198619FD832236DFB7B
+// LINT_TAG 4B208CE21E2FF30D6D33F4AE59AF943DF3D7A4104822ECCA9F934B07C709AF8A
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -242,7 +242,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
             this.customDataCaptureInstView = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData : [];
             let timeLapseElement = this.customDataCaptureInstView.find(element => element.elementType === 'timeLapseEvent');
-            this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement));
+            this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement), this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk);
             this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
 
             // Set ModuleFk and ModuleRev
@@ -366,12 +366,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.getMinStepSn().then(minStepSn => {
                         var dataFetchParams = {
                             "businessUnit":   this.userData.businessUnit,
-                            "gOperationPk":   this.domain.currentOperationInfo.operation.goperationPk,
+                            "gOperationPk":   this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
                             "gUiElementPk":   element.guiElementsPk,
                             "opCodeRevision": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                             "workOrder":      this.domain.selectedWorkOrderData.workOrder,
                             "snsn":           minStepSn,
-                            "screenName":     "specificInstructions"
+                            "screenName":     "specificInstructions",
+                            "modulePk":       this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk
                         };
                         this.instructionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
                             // if (data.message) {

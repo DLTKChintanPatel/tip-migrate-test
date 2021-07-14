@@ -1,4 +1,4 @@
-// LINT_TAG 8AD2CF5951A47CED4A74E00AA2E371A13CC672AC00533134EA08C122F07CE071
+// LINT_TAG 9D7A2892CD85A8264859F59450F116317A2A45EB7A5D443AA51B581792E23753
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -154,6 +154,11 @@ class chParetoController extends chReportsController {
         if (!this.chNumber && !this.status.length) {
             result.success = false;
             let warn = this.vari[0].PLEASE_ENTER_STATUS_OR_CHNUMBER;
+            result.messages.push(warn);
+        }
+        if (this.fromDate && this.toDate && this.fromDate > this.toDate) {
+            result.success = false;
+            let warn = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
             result.messages.push(warn);
         }
 

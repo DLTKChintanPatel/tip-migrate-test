@@ -48,17 +48,53 @@
                     <input class="form-control   input-sm" ng-model="vm.dataObject.owner"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label for="dateCreatedFrom">{{vm.vari[0].DATE_CREATED_FROM}}</label>
-                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.dateCreatedFrom" >
+                <tip-date-field
+                type="date"
+                max='2999-12-31'
+                min='1753-01-01'
+                ng-model="vm.dataObject.dateCreatedFrom"
+                class-name="form-control" 
+                show-message-in-modal="true"></tip-date-field>
                 <label for="dateCreatedTo">{{vm.vari[0].DATE_CREATED_TO_FULL}}</label>
-                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.dateCreatedTo" >
+                <tip-date-field
+                type="date"
+                max='2999-12-31'
+                min='1753-01-01'
+                ng-model="vm.dataObject.dateCreatedTo"
+                class-name="form-control" 
+                show-message-in-modal="true"></tip-date-field>
                 <label for="dateReleasedFrom">{{vm.vari[0].DATE_RELEASED_FROM}}</label>
-                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.dateReleasedFrom" >
+                <tip-date-field
+                type="date"
+                max='2999-12-31'
+                min='1753-01-01'
+                ng-model="vm.dataObject.dateReleasedFrom"
+                class-name="form-control" 
+                show-message-in-modal="true"></tip-date-field>
                 <label for="dateReleasedTo">{{vm.vari[0].DATE_RELEASED_TO}}</label>
-                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.dateReleasedTo" >
+                <tip-date-field
+                type="date"
+                max='2999-12-31'
+                min='1753-01-01'
+                ng-model="vm.dataObject.dateReleasedTo"
+                class-name="form-control" 
+                show-message-in-modal="true"></tip-date-field>
                 <label for="docReviewDateFrom">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE_FROM}}</label>
-                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.docReviewDateFrom" >
+                <tip-date-field
+                type="date"
+                max='2999-12-31'
+                min='1753-01-01'
+                ng-model="vm.dataObject.docReviewDateFrom"
+                class-name="form-control" 
+                show-message-in-modal="true"></tip-date-field>
                 <label for="docReviewDateTo">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE_TO}}</label>
-                <input type="date" max="9999-01-01" class="form-control   input-sm" ng-model="vm.dataObject.docReviewDateTo" >
+                <tip-date-field
+                type="date"
+                max='2999-12-31'
+                min='1753-01-01'
+                ng-model="vm.dataObject.docReviewDateTo"
+                class-name="form-control" 
+                show-message-in-modal="true"></tip-date-field>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div class="has-feedback">
