@@ -1,9 +1,9 @@
-// LINT_TAG CDD3AECE2992249BF55BC04930412F34F038DC832B5D875ED90E5C813B4A18B
+// LINT_TAG ABA8302BE0E47BD1261894CEE37C61526C7B2194710623EEABF6AF396AD77026
 'use strict';
 import $log from 'hlog';
 import LoggedInUsersController from '../loggedInUsers.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
+import { gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions } from '../../../../../grid/grid.controller';
 
 class LoggedInUsersListController extends LoggedInUsersController {
     constructor ( dataService, loggedInUsersDomain, loggedInUsersListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
@@ -61,8 +61,20 @@ class LoggedInUsersListController extends LoggedInUsersController {
                 this.monthAvg = data.monthAvg;
                 this.monthPeak = data.monthPeak;
                 this.totalUserCount = this.domain.loggedInUsersListGridData.length;
+                this.firstLoad = true;
+                this.createMapSource();
             }
         });
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.loggedInUsersListGridData.slice(),
+            "paginate": false
+        });
+        this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     getGridConfig(self) {
@@ -79,67 +91,84 @@ class LoggedInUsersListController extends LoggedInUsersController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
-        gridConfig.paginate = false;
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+            superOnContentReady(e);
             $log.info( 'onContentReady', e );
-            superOnContentReady( e );
-            var dataGrid = getGridInstance( this.loggedInUsersGridContainer );
-
-            let filter = dataGrid.getCombinedFilter();
-            $log.info( 'filter', filter );
-            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-            var lastSelectedRow = self.domain.selectedRow;
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && lastSelectedRow == null ) {
-                e.component.selectRowsByIndexes( 0 );
-                if ( e.component.getSelectedRowsData( 0 )[0] ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.domain.selectedRow = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.currentRecordIndex = 0;
+            if (self.domain.loggedInUsersListGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.selectedRow == null) {
+                        self.domain.selectedRow = self.domain.currentGridResults[0];
+                    }
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedRow);
+                    if (self.domain.currentRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
                 }
-            } else if ( lastSelectedRow ) {
-                e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.domain.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentGridResults = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
+                }
             }
-
-            this.domain.mapSource.filter( filter ? filter : null );
-            this.domain.mapSource.sort( sortOptions ? sortOptions : null );
-
-            this.domain.currentGridResults = this.domain.mapSource.store()._array;
-
-            if ( filter || sortOptions ) {
-                this.domain.mapSource.load()
-                    .done( function ( items ) {
-                        $log.info( 'My filtered datasource', items );
-                        self.domain.currentGridResults = items;
-                        if ( !self.firstLoad ) {
-                            self.domain.currentRecordIndex = 0;
-                            self.domain.selectedRow = self.domain.currentGridResults[self.domain.currentRecordIndex];
-                            self.changeSelectedRow();
-                        } else {
-                            self.firstLoad = false;
-                        }
-                    } );
-            }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                self.domain.selectedRow = e.selectedRowsData[0];
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.clearGridSelection();
+            }
         };
+
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.domain.selectedRow = e.data;
                 self.domain.origRow = angular.copy(self.domain.selectedRow);
                 self.domain.currentRecordIndex = e.rowIndex;
             }
         };
+
         gridConfig.stateStoring = initGridStateStoring( this, this.loggedInUsersGridContainer, this.loggedInUsersGenericName );
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.loggedInUsersGridContainer, this.loggedInUsersGenericName, this.loggedInUsersGridConfig, this.vari[0] );
-
         return gridConfig;
     }
 
@@ -149,7 +178,34 @@ class LoggedInUsersListController extends LoggedInUsersController {
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.loggedInUsersGridContainer );
-        dataGrid.selectRows( [ this.domain.selectedRow ], false );
+        dataGrid.selectRows(this.domain.selectedRow, false ).then(() => {
+            setTimeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.selectedRow = null;
+        let dataGrid = getGridInstance(this.loggedInUsersGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedRow);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.selectedRow = this.domain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
     }
 }
 

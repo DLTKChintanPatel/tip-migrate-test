@@ -1,4 +1,4 @@
-// LINT_TAG BAC5E4AC0B8C8D8A0FA815697245F8C2CC3EE6B0D4629A8F6C3487C7CE37641C
+// LINT_TAG C6048AA0A6B2155ABC3E90A0A3FA345A81D9DC57CAA4170A64A16DD9C97C7F0A
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -302,9 +302,12 @@ class AssetInventoryListController extends AssetInventoryController {
                 this.addToolRow(data);
             }
             this.domain.newRecord = false;
+            this.domain.toolNum = "";
         } else if (self.domain.newRecord) {
             let warningMessage = this.vari[0].DUPLICATE_ASSET_NUMBER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.domain.toolNum = "";
         }
     }
 
@@ -345,8 +348,10 @@ class AssetInventoryListController extends AssetInventoryController {
             "mode":          'cell',
             "allowUpdating": !this.domain.viewOnly
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.assetListGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
