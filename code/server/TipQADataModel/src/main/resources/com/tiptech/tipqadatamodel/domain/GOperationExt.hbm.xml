@@ -78,6 +78,9 @@
                     assigned to one or many approval Groups.</comment>
             </column>
         </property>
+        <property name="allowEditPieceLevelData" type="string">
+            <column length="1" name="ALLOW_EDIT_PIECE_LEVEL_DATA" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>
