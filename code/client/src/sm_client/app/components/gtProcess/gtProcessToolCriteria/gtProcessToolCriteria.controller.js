@@ -1,4 +1,4 @@
-// LINT_TAG 2AE854AE344F15518E530E10767EC8529A9D853E77F4C357C22931262BC5A7ED
+// LINT_TAG F9EC1D511147066C879B2C7F9E9E46A88DA4E19078C0FF57E0D07B0E6598F76E
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -141,7 +141,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         self.screenViewOnly = false;
         if ( self.domain.gtSelectRow && self.domain.gtSelectRow.inspStatus != "S") {
             if (self.domain.gtSelectRow.inspStatus == "C") {
-                if (self.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.processChoice == "C") {
+                if ((self.userData.gtData.gtPwadmin.editClosedCal === "T" || self.userData.gtData.gtPwadmin.insertCriteria === "T") && self.domain.processChoice == "C") {
                     self.screenViewOnly = false;
                 } else if (self.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.processChoice == "P") {
                     self.screenViewOnly = false;
@@ -226,7 +226,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.selectedCriteria = this.gtToolCriteriaGridData[0];
                     e.component.selectRowsByIndexes( 0 );
                     this.selectedRowIndex = 0;
-                    if (this.selectedCriteria && this.domain.gtSelectRow.inspStatus != 'C') {
+                    if (this.selectedCriteria && (this.domain.gtSelectRow.inspStatus != 'C'
+                        || this.userData.gtData.gtPwadmin.editClosedCal == "T"
+                        || this.userData.gtData.gtPwadmin.insertCriteria == "T")) {
                         let params = {
                             "value":     this.selectedCriteria.critCode,
                             "valueSn":   this.selectedCriteria.gtCalResultPk,
@@ -253,7 +255,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             this.selectedRowIndex = angular.copy(this.futureRowIndex);
                             this.futureRowIndex = null;
                             this.loadInspectionData();
-                            if (this.selectedCriteria && this.domain.gtSelectRow.inspStatus != 'C') {
+                            if (this.selectedCriteria && (this.domain.gtSelectRow.inspStatus != 'C'
+                                || this.userData.gtData.gtPwadmin.editClosedCal == "T"
+                                || this.userData.gtData.gtPwadmin.insertCriteria == "T")) {
                                 let params = {
                                     "value":     this.selectedCriteria.critCode,
                                     "valueSn":   this.selectedCriteria.gtCalResultPk,
@@ -270,7 +274,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.selectedCriteria = e.selectedRowsData[0];
                     this.selectedRowIndex = this.gtToolCriteriaGridData.indexOf( this.selectedCriteria );
                     this.loadInspectionData();
-                    if (this.selectedCriteria && this.domain.gtSelectRow.inspStatus != 'C') {
+                    if (this.selectedCriteria && (this.domain.gtSelectRow.inspStatus != 'C'
+                        || this.userData.gtData.gtPwadmin.editClosedCal == "T"
+                        || this.userData.gtData.gtPwadmin.insertCriteria == "T")) {
                         let params = {
                             "value":     this.selectedCriteria.critCode,
                             "valueSn":   this.selectedCriteria.gtCalResultPk,
@@ -368,7 +374,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             if (e1.component.open) {
                                 e1.component.open();
                             }
-                            if (self.domain.gtSelectRow.inspStatus != 'C' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                            if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) &&
+                                (self.domain.gtSelectRow.inspStatus != 'C' || self.userData.gtData.gtPwadmin.editClosedCal == "T"
+                                || self.userData.gtData.gtPwadmin.insertCriteria == "T")) {
                                 let params = {
                                     "value":     e.row.data.critCode,
                                     "valueSn":   e.row.data.gtCalResultPk,
@@ -476,7 +484,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             self.setHasChanged();
                         }
                     } else {
-                        if (self.domain.gtSelectRow.inspStatus != 'C' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                        if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) &&
+                            (self.domain.gtSelectRow.inspStatus != 'C' || self.userData.gtData.gtPwadmin.editClosedCal == "T"
+                            || self.userData.gtData.gtPwadmin.insertCriteria == "T")) {
                             let params = {
                                 "value":     e.row.data.critCode,
                                 "valueSn":   e.row.data.gtCalResultPk,
@@ -847,7 +857,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         //Allow delete if the number of rows for the criteria is above the minimum requirement.
         if ( measurementRows > numRows  || this.selectedCriteria.critType == 'I' || this.selectedCriteria.critType == 'X' ) { //Allow delete if inserted or blank criteria
             let deleteRequest = {};
-            if(this.selectedCriteria.critType == 'I' || this.selectedCriteria.critType == 'X') {
+            if (this.selectedCriteria.critType == 'I' || this.selectedCriteria.critType == 'X') {
                 deleteRequest = {
                     "deleteCriteria": true,
                     "businessUnit":   this.selectedCriteria.businessUnit,
