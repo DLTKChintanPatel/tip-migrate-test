@@ -89,7 +89,7 @@ public class ImportExportBuSettingsService {
             DmTypeDataDTO dmTypeData = new DmTypeDataDTO();
             BeanUtils.copyProperties(dmTypeData, dmType);
             List<DmTypeToAprovals> dmTypeToAprovals = approvalList.stream()
-                    .filter(item -> item.getDmTypeCode() == dmType.getDmTypeCode())
+                    .filter(item -> item.getDmTypeCode().equals(dmType.getDmTypeCode()))
                     .collect(Collectors.toList());
             dmTypeData.setDmTypeToAprovals(dmTypeToAprovals);
 
