@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectWriter;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -60,6 +62,8 @@ public class ImportExportBuSettingsController {
     public ResponseEntity<byte[]>
     exportBuSettings(@RequestBody ExportBuSettingsRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+        //String json = ow.writeValueAsString();
         try {
             byte[] contents;
             ExportTypeSettingsResponseDTO exportData = importExportBuSettingsService.exportBuSettings(req);
@@ -80,8 +84,8 @@ public class ImportExportBuSettingsController {
             }
 
             HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            String filename = "TWJ-2241";
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = "TWJ-2241.json";
             ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
             headers.setContentDisposition(contentDisposition);
             headers.add("Access-Control-Expose-Headers", "Content-Disposition");

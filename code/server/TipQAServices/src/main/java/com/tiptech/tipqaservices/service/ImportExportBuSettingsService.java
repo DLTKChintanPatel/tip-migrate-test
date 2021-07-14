@@ -79,7 +79,7 @@ public class ImportExportBuSettingsService {
 
         List<String> newApprovalKeys = approvalList.stream()
                 .distinct()
-                .filter(item -> approvalKeys.contains(item.getApprovalGroup()))
+                .filter(item -> !approvalKeys.contains(item.getApprovalGroup()))
                 .map(item -> item.getApprovalGroup())
                 .collect(Collectors.toList());
 
