@@ -1,4 +1,4 @@
-// LINT_TAG 738396681A0C870F7078E81D7FC7E81D13FF505BD3B90CB3FBFAD0C9CA7FDAC8
+// LINT_TAG 22DCDF229AC7CDB54EA92D23E49E329DCDBCC13F97CE032112102FEB28D2B4F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,7 +49,7 @@ public class ApqEscalationDAO extends BaseDAO {
 
         if (!isNull(request.getNextEscDate())) {
             conditions.add(new QueryCondition(ConditionType.GE, "nextEscDate", request.getNextEscDate()));
-            conditions.add(new QueryCondition(ConditionType.LE, "nextEscDate", dateUtils.addDay(request.getNextEscDate(), 1)));
+            conditions.add(new QueryCondition(ConditionType.LE, "nextEscDate", dateUtils.addOrSubtractSeconds(dateUtils.endDate(request.getNextEscDate()), -1)));
         }
 
         List<ApqRecord> apqRecordList = queryList(ApqRecord.class, conditions);
