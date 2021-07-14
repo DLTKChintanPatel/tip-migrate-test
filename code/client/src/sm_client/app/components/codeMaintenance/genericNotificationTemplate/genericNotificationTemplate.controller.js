@@ -1,4 +1,4 @@
-// LINT_TAG 9B496E11B8FFDB763D48759DF1C1D28A4815985F89E836F50EABDF5A4CD69D99
+// LINT_TAG F137A5449BEB905AEC986B7012B1D70854DAAC3F7CEA11423788BB1A92F24CB4
 'use strict';
 import ComponentController from '../../components.controller';
 import { cloneDeep, merge } from 'lodash';
@@ -36,6 +36,7 @@ class genericNotificationTemplateController extends ComponentController {
     }
 
     clickOnTemplate(template) {
+        this.repaint();
         this.currentSelectedTemplate = cloneDeep(template);
     }
 
