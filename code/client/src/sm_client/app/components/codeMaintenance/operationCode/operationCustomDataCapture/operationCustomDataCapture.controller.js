@@ -1,4 +1,4 @@
-// LINT_TAG 1EF86F2BA972C64D61A9883E9052AFAE20BF25463E95624CE3B5E1591003062C
+// LINT_TAG 8D8E053962F773EFBEF920257E30B586F8E2E441616771EFBE13E7627A1CEABE
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -26,6 +26,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
         this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.viewPieceGrid = false;
+        this.disableEditPieceLevelData = true;
         this.customRecordRev = "";
         this.originalTimeLapseEvents = [];
         this.invItemNumberGridData = [];
@@ -293,6 +294,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                                 } else {
                                     this.customDataCalcGridData[this.customDataCaptureView[i].elementId] = [];
                                 }
+                            }
+                            if (this.customDataCaptureView[i].dataCaptureLevel === 'P') {
+                                this.disableEditPieceLevelData = false;
                             }
                         }
                         this.loadUILayout();
