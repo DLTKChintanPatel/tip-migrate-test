@@ -38,7 +38,7 @@ public class ImportExportBuSettingsController {
     @Autowired
     ImportExportBuSettingsService importExportBuSettingsService;
 
-    @RequestMapping(value = "/importexportbuSettings/typelists", method = RequestMethod.PUT)
+    @RequestMapping(value = "/importexportbusettings/typelists", method = RequestMethod.PUT)
     public ExportTypeListResponseDTO getCapabilityCodeList(@RequestBody BaseRequestDTO req) {
         ExportTypeListResponseDTO response = null;
         try {
