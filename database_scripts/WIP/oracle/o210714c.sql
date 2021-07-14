@@ -5,7 +5,7 @@
    date: 07/14/2021
    versions: 10.0.0.16
    issue: TWJ-5580
-   desc: Setting PURCHASE_TYPE in STG_PO_LINE_ITEM to NOT NULL and default 'O'.
+   desc: Setting PURCHASE_TYPE in STG_PO_LINE_ITEM rows with NULL's to 'O'.
 */
 
 DECLARE 
@@ -29,7 +29,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  BEGIN
-		   Execute Immediate 'ALTER TABLE STG_PO_LINE_ITEM MODIFY PURCHASE_TYPE VARCHAR2(1 CHAR) DEFAULT ''O'' NOT NULL';
+		   UPDATE STG_PO_LINE_ITEM SET PURCHASE_TYPE = 'O' WHERE PURCHASE_TYPE IS NULL;
       EXCEPTION
           WHEN column_not_exists THEN
             NULL;
