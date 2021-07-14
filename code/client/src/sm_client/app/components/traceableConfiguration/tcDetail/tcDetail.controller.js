@@ -1,4 +1,4 @@
-// LINT_TAG 46D9CFE43C791054EFCE918841D73FA3967612CD609D18CDA91282A6DBC024B3
+// LINT_TAG 5C58AE3B435CBF9AB1AAB356E5668138E4C25983D10E4E6178B20D6571100CFB
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2162,7 +2162,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     getUpperAuditGridConfig ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.tcDetailService.getUpperLevelGridColumns( lang, this.domain.snSetup.substPartRev );
+        gridConfig.columns = this.tcDetailService.getUpperLevelGridColumns( lang, this.domain.snSetup.substPartRev, true );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -3943,28 +3943,37 @@ class TcDetailController extends TraceableConfigurationController {
         params.configEffDate = params.configEffDate ? this.dateToFrmtDate(params.configEffDate) : null,
         this.tcDetailService.createIndependentTcRecord(params).then(data =>{
             if (data.message) {
-                this.newTcRecord.traceBomPartRev = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
-                this.errorMessageKeyValue = data.message;
-                let errorMessageTcCreate = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if (data.message.includes("YES_NO") || data.message == 'SINGLE_TC_BOM_FOUND') {
-                    this.warningMessageYesNo3 = errorMessageTcCreate;
-                    this.fillDataInErrorMessage();
-                    angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
-                } else if (data.message == 'NO_TC_BOM_FOUND') {
-                    this.warningMessageYesNo3 = this.vari[0].YES_NO_NO_TRACEABLE_BOM_FOR_PN;
-                    this.errorMessageKeyValue = 'YES_NO_NO_TRACEABLE_BOM_FOR_PN';
-                    this.fillDataInErrorMessage();
-                    angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
+                if (data.message == 'TRACEABLE_CONFIGURATION_REACTIVATE_CONFIRM') {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.newTcRecord.reactivating = true;
+                            this.createIndependentTc();
+                        }
+                    });
                 } else {
-                    if (errorMessageTcCreate != "MULTIPLE_TRACEABLE_BOM_EXIST") {
-                        this.warningMessage2 = errorMessageTcCreate;
+                    this.newTcRecord.traceBomPartRev = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
+                    this.errorMessageKeyValue = data.message;
+                    let errorMessageTcCreate = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    if (data.message.includes("YES_NO") || data.message == 'SINGLE_TC_BOM_FOUND') {
+                        this.warningMessageYesNo3 = errorMessageTcCreate;
                         this.fillDataInErrorMessage();
-                        angular.element( '#warningMessageTcDetail2' ).modal( 'show' );
+                        angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
+                    } else if (data.message == 'NO_TC_BOM_FOUND') {
+                        this.warningMessageYesNo3 = this.vari[0].YES_NO_NO_TRACEABLE_BOM_FOR_PN;
+                        this.errorMessageKeyValue = 'YES_NO_NO_TRACEABLE_BOM_FOR_PN';
+                        this.fillDataInErrorMessage();
+                        angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
                     } else {
-                        this.ulPartRevFromServer = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
-                        this.openBomPartRevModal(data.snBomUpperList);
-                        if (this.snBOMUpperList.length > 0) {
-                            getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                        if (errorMessageTcCreate != "MULTIPLE_TRACEABLE_BOM_EXIST") {
+                            this.warningMessage2 = errorMessageTcCreate;
+                            this.fillDataInErrorMessage();
+                            angular.element( '#warningMessageTcDetail2' ).modal( 'show' );
+                        } else {
+                            this.ulPartRevFromServer = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
+                            this.openBomPartRevModal(data.snBomUpperList);
+                            if (this.snBOMUpperList.length > 0) {
+                                getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                            }
                         }
                     }
                 }
