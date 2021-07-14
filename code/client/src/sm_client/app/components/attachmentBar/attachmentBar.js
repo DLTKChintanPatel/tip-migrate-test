@@ -1,4 +1,4 @@
-// LINT_TAG 93B4C3380F7391900B0ABF2F7FB8654549661F50984EEDB40FE47203B04C8FEA
+// LINT_TAG DD678B28FC5833B2528A8BB560B22F3F999990270245417BD01C224F00511A96
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,7 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 //import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';
+import { getQ } from '../../app.controller';
 import dmtemplatefindform from '../common/dmDocumentFindForm/dmDocumentFindForm';
 
 let attachmentBarModule = angular.module( 'attachmentBar', [ 'ui.router', 'ui.bootstrap', dmtemplatefindform.name ] );
@@ -1785,8 +1786,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
 export function saveAttachmentBars (attachmentBarsToSave) {
     if (attachmentBarsToSave && attachmentBarsToSave.length > 0) {
-        return new Promise((resolve, reject) => {
-            let promises = attachmentBarsToSave.map(attachmentBar => new Promise((resolve1, reject1) => {
+        return getQ()((resolve, reject) => {
+            let promises = attachmentBarsToSave.map(attachmentBar => getQ()((resolve1, reject1) => {
                 if (attachmentBar.doUploadSavedFiles) {
                     attachmentBar.doUploadSavedFiles().then(() => {
                         resolve1([]);
@@ -1795,21 +1796,21 @@ export function saveAttachmentBars (attachmentBarsToSave) {
                     resolve1([]);
                 }
             }));
-            Promise.all(promises).then(() => {
+            getQ().all(promises).then(() => {
                 attachmentBarDataService.deleteEditedFilesFromDirectory().then(() => {
                     resolve([]);
                 });
             });
         });
     } else {
-        return Promise.resolve([]);
+        return getQ().resolve([]);
     }
 }
 
 export function cancelAttachmentBars (attachmentBarsToCancel) {
     if (attachmentBarsToCancel && attachmentBarsToCancel.length > 0) {
-        return new Promise((resolve, reject) => {
-            let promises = attachmentBarsToCancel.map(attachmentBar => new Promise((resolve1, reject1) => {
+        return getQ()((resolve, reject) => {
+            let promises = attachmentBarsToCancel.map(attachmentBar => getQ()((resolve1, reject1) => {
                 if (attachmentBar.doCancelSavedFiles) {
                     attachmentBar.doCancelSavedFiles().then(() => {
                         resolve1([]);
@@ -1818,14 +1819,14 @@ export function cancelAttachmentBars (attachmentBarsToCancel) {
                     resolve1([]);
                 }
             }));
-            Promise.all(promises).then(() => {
+            getQ().all(promises).then(() => {
                 attachmentBarDataService.deleteEditedFilesFromDirectory().then(() => {
                     resolve([]);
                 });
             });
         });
     } else {
-        return Promise.resolve([]);
+        return getQ().resolve([]);
     }
 }
 

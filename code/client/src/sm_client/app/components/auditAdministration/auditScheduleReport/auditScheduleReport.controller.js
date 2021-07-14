@@ -1,4 +1,4 @@
-// LINT_TAG FCC0A63C615B766E23F9C40C1B1E66D796139E566D5FFBE773E7A1A1E36904C7
+// LINT_TAG 25EBB27EB8B5308853A974E88B504C130D078DE9CBF020A256904AD05DAB38C5
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -26,6 +26,7 @@ class auditScheduleReportController extends auditAdministrationController {
         this.record.groupBy = "A";
         this.record.showInactive = false;
         this.record.dateCreatedTo = new Date();
+        this.siteCodeList = [];
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
@@ -165,6 +166,27 @@ class auditScheduleReportController extends auditAdministrationController {
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.record.supplier = selectedRow.supplierNumber;
+        this.updateSiteCode();
+    }
+
+    updateSiteCode() {
+        this.record.siteCode = "";
+        if (this.record.supplier) {
+            this.getSiteCodeForSupplier();
+        } else {
+            this.siteCodeList = [];
+        }
+    }
+
+    getSiteCodeForSupplier() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier":     this.record.supplier
+        };
+        this.dataService.getSupplierName(params).then(data => {
+            $log.info("getSupplierName result: ", data);
+            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+        });
     }
 
     openLocationCodeFindForm() {
@@ -255,6 +277,7 @@ class auditScheduleReportController extends auditAdministrationController {
 
     clearFields() {
         this.record = {};
+        this.siteCodeList = [];
         this.record.waitingAudit = true;
         this.record.startedAudit = false;
         this.record.completedAudit = false;
