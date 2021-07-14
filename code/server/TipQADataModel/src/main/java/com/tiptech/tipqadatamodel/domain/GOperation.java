@@ -80,6 +80,7 @@ public class GOperation  extends DomainBase {
      private String customDataCaptureEnabled;
      private String planningApprovalType;
      private Long GOperationHistPk;
+     private String allowEditPieceLevelData;
 
     public String getAppliesToTc() {
         return appliesToTc;
@@ -673,6 +674,14 @@ public class GOperation  extends DomainBase {
 
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
+    }
+
+    public String getAllowEditPieceLevelData() {
+        return allowEditPieceLevelData;
+    }
+
+    public void setAllowEditPieceLevelData(String allowEditPieceLevelData) {
+        this.allowEditPieceLevelData = allowEditPieceLevelData;
     }
 
     public Long getGOperationHistPk() {
