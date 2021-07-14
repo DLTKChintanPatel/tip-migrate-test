@@ -91,7 +91,9 @@ public class StgWorkOrderOperationStepsDAO {
         return response;
     }
     
-    public GWorkOrderOperationSteps getGWoOperationSteps(String workOrder, Long stepOrder, String hostOrganization, Long stepOrderSub, Long hostItemid, String businessUnit){
+    public GWorkOrderOperationSteps getGWoOperationSteps(String workOrder, Long stepOrder, Long stepOrderSub,
+                                                         Long routeRev, String hostOrganization, Long hostItemid,
+                                                         String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         
         //DetachedCriteria maxSn = DetachedCriteria.forClass(GWorkOrderOperationSteps.class);
@@ -105,6 +107,9 @@ public class StgWorkOrderOperationStepsDAO {
         cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
         cr.add(Restrictions.eq("hostOrganization", hostOrganization));
         cr.add(Restrictions.eq("hostItemid", hostItemid));
+        if (routeRev != null) {
+            cr.add(Restrictions.eq("routeRev", routeRev));
+        }
         //cr.add(Property.forName("stepSn").eq(maxSn));
         
         cr.addOrder(Order.desc("stepSn"));
@@ -120,6 +125,7 @@ public class StgWorkOrderOperationStepsDAO {
             response.setStepOrderSub(stepOrderSub);
             response.setHostOrganization(hostOrganization);
             response.setHostItemid(hostItemid);
+            response.setRouteRev(routeRev);
         }
 
         return response;
