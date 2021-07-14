@@ -1,4 +1,4 @@
-// LINT_TAG C4AC650ABD9636704E5226C8C05946B871AB89180C8FD40F686A87D8E355475C
+// LINT_TAG E917A359B02070E5AE6A1D1A974DB338B94077DFFC3C84C773E918F717B0ACC9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
@@ -67,14 +67,14 @@ public class LoggedInUsersService {
         return loggedInUsersDAO.deleteLoggedInUsers(request.getLoginId(), request.getBusinessUnit(), sessionId);
     }
 
-    public void saveOrUpdateLoggedInUsers(LoggedInUsersRequestDTO request, String sessionId) throws Throwable {
+    public void saveOrUpdateLoggedInUsers(LoggedInUsersRequestDTO request, String sessionId, String client) throws Throwable {
         try {
             GLoggedInUsers userDetails = new GLoggedInUsers();
             userDetails.setLoginid(request.getLoginId());
             userDetails.setBusinessUnit(request.getBusinessUnit());
             userDetails.setSessionId(sessionId);
             boolean isLoginApi = request.getApi().toLowerCase().contains("login");
-            loggedInUsersDAO.saveOrUpdateLoggedInUsers(userDetails, isLoginApi);
+            loggedInUsersDAO.saveOrUpdateLoggedInUsers(userDetails, isLoginApi, client);
         } catch (Throwable e) {
             throw e;
         }

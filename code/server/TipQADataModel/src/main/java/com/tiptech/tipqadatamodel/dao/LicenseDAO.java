@@ -100,6 +100,14 @@ public class LicenseDAO extends BaseDAO {
         return licenseInfo;
     }
 
+    public Boolean getUserAlreadyLoggedIn(String sessionId) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAudit.class);
+        cr.add(Restrictions.eq("sessionName", sessionId));
+        List<GAudit> gAudits = cr.list();
+        return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
+    }
+
     public Boolean getUserAlreadyLoggedIn(String loginId, String machine, String moduleId) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAudit.class);

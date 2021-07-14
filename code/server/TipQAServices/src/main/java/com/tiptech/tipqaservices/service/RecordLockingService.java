@@ -3,8 +3,10 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
+import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.TimeTrackingDAO;
+import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GLockFile;
 import com.tiptech.tipqadatamodel.domain.IpTime;
 import com.tiptech.tipqadatamodel.domain.RiTime;
@@ -28,8 +30,10 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import javax.servlet.http.HttpSession;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -45,6 +49,9 @@ public class RecordLockingService {
 
     @Autowired
     private AcIdsDAO acIdsDAO;
+
+    @Autowired
+    private LicenseDAO licenseDAO;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -232,9 +239,14 @@ public class RecordLockingService {
             response.setIsLocked(false);
         } else {
             String currentSessionID = session.getId();
-            response = new RecordLockStatusDTO(lockSN, moduleCode, (String)lockedResponse[0], (Date)lockedResponse[1], (String)lockedResponse[2], true);
-            if (loginId.equals(lockedResponse[0]) && !StringHelper.areEqual(currentSessionID, (String) lockedResponse[3])) {
-                response.setLockedInOtherSession("T");
+            boolean sameUserActiveOnAnotherSession = licenseDAO.getUserAlreadyLoggedIn((String) lockedResponse[3]);
+            if(sameUserActiveOnAnotherSession) {
+                response = new RecordLockStatusDTO(lockSN, moduleCode, (String) lockedResponse[0], (Date) lockedResponse[1], (String) lockedResponse[2], true);
+                if (loginId.equals(lockedResponse[0]) && !StringHelper.areEqual(currentSessionID, (String) lockedResponse[3])) {
+                    response.setLockedInOtherSession("T");
+                }
+            } else {
+                recordLockingDAO.deleteLockRecord(((BigDecimal) lockedResponse[4]).longValue(), (String) lockedResponse[5], (String) lockedResponse[0], (String) lockedResponse[6], (String) lockedResponse[3]);
             }
         }
         return response;
