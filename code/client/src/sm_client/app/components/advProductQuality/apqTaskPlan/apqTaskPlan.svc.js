@@ -1,4 +1,4 @@
-// LINT_TAG D10D21D8D6FC91451AAA739F7FB9DA944E63C0C613AF4344411DE75734E98769
+// LINT_TAG EF4FEE352D64AFC67485FB1C5092461ECCC9F5C4E672D5D481553B73BAA0EA82
 'use strict';
 
 class ApqTaskPlanService {
@@ -198,6 +198,18 @@ class ApqTaskPlanService {
                 }
             },
             {
+                "alignment":          'center',
+                "dataField":          'riskAssessmentReq',
+                "caption":            lang.RISK_ASSESMENT_REQUIRED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.riskAssessmentReq == 'T') ? true : false;
+                    return cellvalue;
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang.ASSIGNED_TO,
@@ -363,6 +375,10 @@ class ApqTaskPlanService {
 
     getApqTaskPlanList ( request ) {
         return this.dataService.getApqTaskPlanList( request ).then( result => result.data );
+    }
+
+    getApqTypeTaskPlanTempRelList(request) {
+        return this.dataService.getApqTypeTaskPlanTempRelList(request).then(result => result.data);
     }
 
     static factory(dataService) {
