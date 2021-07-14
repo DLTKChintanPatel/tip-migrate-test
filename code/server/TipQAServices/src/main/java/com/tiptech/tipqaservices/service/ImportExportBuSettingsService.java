@@ -13,10 +13,12 @@ import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.DmTypeExt;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.dto.*;
 
 import java.util.ArrayList;
@@ -24,6 +26,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.BuSettingsTypeRelationDTO;
 import com.tiptech.tipqaservices.dto.DmTypeDataDTO;
 import com.tiptech.tipqaservices.dto.ExportTypeListResponseDTO;
@@ -60,6 +63,9 @@ public class ImportExportBuSettingsService {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private DMCategoryService dmCategoryService;
+
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
 
@@ -90,60 +96,93 @@ public class ImportExportBuSettingsService {
             responseDTO.setDmTypeDataList(exportDmData(request.getDmTypeList(), approvalKeys, dmCategoryCodeKeys, buList));
         }
 
-        if (!approvalKeys.isEmpty()) {
-            List<GApprGroups> gApprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(request.getBusinessUnit(), approvalKeys);
-            responseDTO.getBuSettingsTypeRelation().setgApprGroups(gApprGroupsList);
+        if (!dmCategoryCodeKeys.isEmpty()) {
+            List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(dmCategoryCodeKeys, request.getBusinessUnit());
+            List<DmCatToAprovals> dmCatToApprovalsList = dmCategoryDAO.getDmCatToApprovals(dmCategoryCodeKeys, request.getBusinessUnit());
+            responseDTO.getBuSettingsTypeRelation().setDmCategories(dmCategoryList);
+            responseDTO.getBuSettingsTypeRelation().setDmCatToAprovals(dmCatToApprovalsList);
+
+            if (!dmCatToApprovalsList.isEmpty()) {
+                getApprovalKeysFromDmCatToApprovals(dmCatToApprovalsList, approvalKeys);
+            }
         }
 
-        if (!dmCategoryCodeKeys.isEmpty()) {
-            //TODO, bring the relation list at once and svae the relation data separately
-            List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(dmCategoryCodeKeys, request.getBusinessUnit());
-            responseDTO.getBuSettingsTypeRelation().setDmCategories(dmCategoryList);
+        if (!approvalKeys.isEmpty()) {
+            List<GApprGroups> gApprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(request.getBusinessUnit(), approvalKeys);
+            List<GApprGroupsToLoginRel> groupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(request.getBusinessUnit(), approvalKeys);
+            responseDTO.getBuSettingsTypeRelation().setgApprGroups(gApprGroupsList);
+            responseDTO.getBuSettingsTypeRelation().setGroupsToLoginRels(groupsToLoginRels);
         }
 
         return responseDTO;
     }
 
-    private List<DmTypeDataDTO> exportDmData(List<String> dmTypes, List<String> approvalKeys, List<String> dmCategoryCodeKeys, List<String> buList ) throws Exception {
-        List<DmTypeDataDTO> dmTypeDataList = new ArrayList<>();
-        List<DmType> dmTypeList = dmTypeDAO.getDMTypesToCreate(buList, dmTypes);
-        List<DmTypeToAprovals> approvalList = dmTypeDAO.getDmTypeAprovalList(buList.get(0), dmTypes);
-        List<DmTypeToCatRel> dmTypeToCatRelList = dmCategoryDAO.getDmTypeToCateRelList(buList.get(0),dmTypes );
-
-        List<String> newApprovalKeys = approvalList.stream()
+    private void getApprovalKeysFromDmCatToApprovals(List<DmCatToAprovals> dmCatToApprovalsList, List<String> approvalKeys) {
+        List<String> newApprovalKeys = dmCatToApprovalsList.stream()
                 .distinct()
                 .filter(item -> !approvalKeys.contains(item.getApprovalGroup()))
                 .map(item -> item.getApprovalGroup())
                 .collect(Collectors.toList());
 
         approvalKeys.addAll(newApprovalKeys);
+    }
 
+    private List<DmTypeDataDTO> exportDmData(List<String> dmTypes, List<String> approvalKeys, List<String> dmCategoryCodeKeys, List<String> buList ) throws Exception {
+        List<DmTypeDataDTO> dmTypeDataList = new ArrayList<>();
+        List<DmType> dmTypeList = dmTypeDAO.getDMTypesToCreate(buList, dmTypes);
+        List<DmTypeToAprovals> approvalList = dmTypeDAO.getDmTypeAprovalList(buList.get(0), dmTypes);
+        List<DmTypeToCatRel> dmTypeToCatRelList = dmCategoryDAO.getDmTypeToCateRelList(buList.get(0), dmTypes);
+
+        if (!isNull(approvalList) && approvalList.size()> 0) {
+            List<String> newApprovalKeys = getApprovalKeysFromDmTypeToAprovals(approvalList, approvalKeys);
+            approvalKeys.addAll(newApprovalKeys);
+        }
+
+        if (!dmTypeToCatRelList.isEmpty()) {
+            List<String> newDmCategoryCodeKeys = getDmCategoryKeysFromDmTypeToCatRels(dmTypeToCatRelList, dmCategoryCodeKeys);
+            dmCategoryCodeKeys.addAll(newDmCategoryCodeKeys);
+        }
+
+        for(DmType dmType: dmTypeList) {
+            DmTypeDataDTO dmTypeData = new DmTypeDataDTO();
+            BeanUtils.copyProperties(dmTypeData, dmType);
+
+            if (!isNull(approvalList) && approvalList.size() > 0) {
+                List<DmTypeToAprovals> dmTypeToAprovals = approvalList.stream()
+                        .filter(item -> item.getDmTypeCode().equals(dmType.getDmTypeCode()))
+                        .collect(Collectors.toList());
+                dmTypeData.setDmTypeToAprovals(dmTypeToAprovals);
+            }
+            if (!isNull(dmTypeToCatRelList.isEmpty()) && dmTypeToCatRelList.size() > 0) {
+                List<DmTypeToCatRel> dmTypeToCatRels = dmTypeToCatRelList.stream()
+                        .filter(item -> item.getDmTypeCode().equals(dmType.getDmTypeCode()))
+                        .collect(Collectors.toList());
+                dmTypeData.setDmTypeToCatRels(dmTypeToCatRels);
+            }
+            dmTypeDataList.add(dmTypeData);
+        }
+
+        return dmTypeDataList;
+    }
+
+    private List<String> getApprovalKeysFromDmTypeToAprovals(List<DmTypeToAprovals> approvalList, List<String> approvalKeys) {
+        List<String> newApprovalKeys = approvalList.stream()
+                .distinct()
+                .filter(item -> !approvalKeys.contains(item.getApprovalGroup()))
+                .map(item -> item.getApprovalGroup())
+                .collect(Collectors.toList());
+
+        return newApprovalKeys;
+    }
+
+    private List<String> getDmCategoryKeysFromDmTypeToCatRels(List<DmTypeToCatRel> dmTypeToCatRelList, List<String> dmCategoryCodeKeys) {
         List<String> newDmCategoryCodeKeys = dmTypeToCatRelList.stream()
                 .distinct()
                 .filter(item -> !dmCategoryCodeKeys.contains(item.getDmCategory()))
                 .map(item -> item.getDmCategory())
                 .collect(Collectors.toList());
 
-        dmCategoryCodeKeys.addAll(newDmCategoryCodeKeys);
-
-        for(DmType dmType: dmTypeList) {
-            DmTypeDataDTO dmTypeData = new DmTypeDataDTO();
-            BeanUtils.copyProperties(dmTypeData, dmType);
-
-            List<DmTypeToAprovals> dmTypeToAprovals = approvalList.stream()
-                    .filter(item -> item.getDmTypeCode().equals(dmType.getDmTypeCode()))
-                    .collect(Collectors.toList());
-            dmTypeData.setDmTypeToAprovals(dmTypeToAprovals);
-
-            List<DmTypeToCatRel> dmTypeToCatRels = dmTypeToCatRelList.stream()
-                    .filter(item -> item.getDmTypeCode().equals(dmType.getDmTypeCode()))
-                    .collect(Collectors.toList());
-            dmTypeData.setDmTypeToCatRels(dmTypeToCatRels);
-
-            dmTypeDataList.add(dmTypeData);
-        }
-
-        return dmTypeDataList;
+        return newDmCategoryCodeKeys;
     }
 
     public BaseDTO importBuSettings(ExportTypeSettingsResponseDTO importObject) throws Throwable{
@@ -173,22 +212,14 @@ public class ImportExportBuSettingsService {
             dmTypes.add(dmTypeData.getDmTypeCode());
             List<DmTypeToAprovals> dmTypeToAprovals = dmTypeData.getDmTypeToAprovals();
             if (!isNull(dmTypeToAprovals) && dmTypeToAprovals.size() > 0) {
-                List<String> newApprovalKeys = dmTypeToAprovals.stream()
-                        .distinct()
-                        .filter(item -> !approvalKeys.contains(item.getApprovalGroup()))
-                        .map(item -> item.getApprovalGroup())
-                        .collect(Collectors.toList());
+                List<String> newApprovalKeys = getApprovalKeysFromDmTypeToAprovals(dmTypeToAprovals, approvalKeys);
                 approvalKeys.addAll(newApprovalKeys);
             }
 
-            List<DmTypeToCatRel> dmTypeToCatRels = dmTypeData.getDmTypeToCatRels();
+             List<DmTypeToCatRel> dmTypeToCatRels = dmTypeData.getDmTypeToCatRels();
             if (!isNull(dmTypeToCatRels) && dmTypeToCatRels.size() > 0) {
                 List<DmTypeToCatRel> dmCategoryCodeList = dmTypeData.getDmTypeToCatRels();
-                List<String> newDmCategoryCodeKeys = dmCategoryCodeList.stream()
-                        .distinct()
-                        .filter(item -> !dmCategoryCodeKeys.contains(item.getDmCategory()))
-                        .map(item -> item.getDmCategory())
-                        .collect(Collectors.toList());
+                List<String> newDmCategoryCodeKeys = getDmCategoryKeysFromDmTypeToCatRels(dmCategoryCodeList, dmCategoryCodeKeys);
                 dmCategoryCodeKeys.addAll(newDmCategoryCodeKeys);
             }
         }
@@ -202,6 +233,16 @@ public class ImportExportBuSettingsService {
                     gApprovalGroupsDAO.saveGAppGroups(apprGroup, true);
                 }
             }
+            //TODO: Import GApprGroupsToLoginRel
+//            List<GApprGroupsToLoginRel> groupsToLoginRels = importObject.getBuSettingsTypeRelation().getGroupsToLoginRels();
+//            for (GApprGroupsToLoginRel groupsToLoginRel: groupsToLoginRels) {
+//                groupsToLoginRel.setBusinessUnit(userInfo.getBusinessUnit());
+//                groupsToLoginRel.setGApprGroupsToLoginRelPk(0L);
+//                groupsToLoginRel.setWhoModified(userInfo.getLoginId());
+//                groupsToLoginRel.setDateModified(dateUtils.getCurrentDBDate());
+//
+//                ApprGroupsRelUpdateRequestDTO dto = new ApprGroupsRelUpdateRequestDTO();
+//            }
         }
 
         dmCategoriesToSave = getDmCategoryCodeKeysToSave(dmCategoryCodeKeys, businessUnit);
@@ -215,9 +256,17 @@ public class ImportExportBuSettingsService {
                     DmCategoryExt ext = new DmCategoryExt(dmCategory.getDmCategoryPk(),userInfo.getLoginId(),
                             dateUtils.getCurrentDBDate(), dmCategory.getBusinessUnit());
                     dmCategoryDAO.saveOrUpdate(ext);
-                    // TODO
-//                    List<DmCatToAprovals> dmCatToAprovalsList = dmCategory.getDmCatToAprovalsList();
                 }
+            }
+            List<DmCatToAprovals> dmCatToApprovalsList = importObject.getBuSettingsTypeRelation().getDmCatToAprovals();
+            for (DmCatToAprovals dmCatToAproval: dmCatToApprovalsList) {
+                dmCatToAproval.setDmCatToAprovalsPk(0L);
+                dmCatToAproval.setBusinessUnit(userInfo.getBusinessUnit());
+
+                DMCatToApprovalsUpdateRequestDTO dto = new DMCatToApprovalsUpdateRequestDTO();
+                dto.setDmCatToAprovals(dmCatToAproval);
+                dto.setBusinessUnit(userInfo.getBusinessUnit());
+                dmCategoryService.updateDMCatToApprovals(dto);
             }
         }
 

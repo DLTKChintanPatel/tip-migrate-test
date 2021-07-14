@@ -7,15 +7,20 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+
 import java.util.List;
 
 
 public class BuSettingsTypeRelationDTO {
 
-    List<GApprGroups> gApprGroups;
-    List<DmCategory> dmCategories;
+    private List<GApprGroups> gApprGroups;
+    private List<DmCategory> dmCategories;
+    private List<DmCatToAprovals> dmCatToAprovals;
+    private List<GApprGroupsToLoginRel> groupsToLoginRels;
 
     public List<GApprGroups> getgApprGroups() {
         return gApprGroups;
@@ -31,5 +36,21 @@ public class BuSettingsTypeRelationDTO {
 
     public void setDmCategories(List<DmCategory> dmCategories) {
         this.dmCategories = dmCategories;
+    }
+
+    public List<DmCatToAprovals> getDmCatToAprovals() {
+        return dmCatToAprovals;
+    }
+
+    public void setDmCatToAprovals(List<DmCatToAprovals> dmCatToAprovals) {
+        this.dmCatToAprovals = dmCatToAprovals;
+    }
+
+    public List<GApprGroupsToLoginRel> getGroupsToLoginRels() {
+        return groupsToLoginRels;
+    }
+
+    public void setGroupsToLoginRels(List<GApprGroupsToLoginRel> groupsToLoginRels) {
+        this.groupsToLoginRels = groupsToLoginRels;
     }
 }

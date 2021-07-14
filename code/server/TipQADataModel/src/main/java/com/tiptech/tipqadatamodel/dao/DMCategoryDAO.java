@@ -281,12 +281,6 @@ public class DMCategoryDAO extends BaseDAO {
     public List<DmCategory> getDMCategoryList(List<String> dmCategories, String businessUnit) {
 
         List<DmCategory> dmCategoryList = new ArrayList<>();
-        List<DmCatToAprovals> dmCatToAprovalsList = new ArrayList<>();
-        List<DmCategory> dmCategoryReturnList = new ArrayList<DmCategory>();
-        List<QueryCondition> conditions = new ArrayList<>();
-//        conditions.add(new QueryCondition(ConditionType.IN, "dmCategory", dmCategories));
-//        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-//        dmCategoryList = queryList(DmCategory.class, conditions);
 
         StringBuilder sb = new StringBuilder();
         sb.append(" SELECT DM_CATEGORY.DM_CATEGORY dmCategory, \n");
@@ -322,17 +316,18 @@ public class DMCategoryDAO extends BaseDAO {
             obj.setRevisedBy((String) item[7]);
             dmCategoryList.add(obj);
         }
-        //TODO, bring the relation list at once and svae the relation data separately
-        for (DmCategory dmCategory : dmCategoryList) {
-            List<QueryCondition> conditions1 = new ArrayList<>();
-            conditions1.add(new QueryCondition(ConditionType.EQ, "dmCategory", dmCategory));
-            conditions1.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-            dmCatToAprovalsList = queryList(DmCatToAprovals.class, conditions);
-            dmCategory.setDmCatToAprovalsList(dmCatToAprovalsList);
-            dmCategoryReturnList.add(dmCategory);
-        }
 
-        return dmCategoryReturnList;
+        return dmCategoryList;
+    }
+
+    public List<DmCatToAprovals> getDmCatToApprovals(List<String> dmCategories, String businessUnit) {
+        List<DmCatToAprovals> dmCatToAprovalsList = new ArrayList<>();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "dmCategory", dmCategories));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        dmCatToAprovalsList = queryList(DmCatToAprovals.class, conditions);
+
+        return dmCatToAprovalsList;
     }
 
     public DmCatToAprovals getDMCatToApprovalRecord(String dmCategory, String approvalGroup, String businessUnit) {

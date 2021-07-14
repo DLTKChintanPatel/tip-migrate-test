@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -169,5 +170,15 @@ public class GApprovalGroupsDAO extends BaseDAO{
         approvalGroupsList = queryList(GApprGroups.class, conditions);
 
         return approvalGroupsList;
+    }
+
+    public List<GApprGroupsToLoginRel> getApprovalGroupToLoginRelList(String businessUnit, List<String> approvalGroups) {
+        List<GApprGroupsToLoginRel> apprGroupsToLoginRels = null;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "approvalGroup", approvalGroups));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        apprGroupsToLoginRels = queryList(GApprGroupsToLoginRel.class, conditions);
+
+        return apprGroupsToLoginRels;
     }
 }
