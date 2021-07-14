@@ -1,4 +1,4 @@
-// LINT_TAG E25D6CBFF5EBA7186A8D8E9989F701148E32E939E48F002C1FDE367F9104784E
+// LINT_TAG 3B1007A39DEE9D9CB0C55FD990D8035D791CBD84B8B47A1DF90123B4F6FF94D5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -211,6 +211,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
@@ -2516,7 +2517,7 @@ public class TraceableConfigurationListService {
 
                     if (temp.getSnBomLowerExt() != null) {
                         String[] excludedProperties = {"snBomLowerPk"};
-                        PropertyHelper.copyProperties(temp.getSnBomLowerExt(), temp, excludedProperties);
+                        copyProperties(temp.getSnBomLowerExt(), temp, excludedProperties);
                     } else {
                         temp.setTraceByInventoryItemNumber("F");
                     }
@@ -2960,6 +2961,12 @@ public class TraceableConfigurationListService {
         }
         boolean success = false;
         SnUpperLevel snUpperLevel = new SnUpperLevel();
+        if (requestDTO.isReactivating()) {
+            SnUpperLevel oldSnUpperLevel = getSnUpperLevelToReactivate(requestDTO);
+            if (!isNull(oldSnUpperLevel)) {
+                copyProperties(oldSnUpperLevel, snUpperLevel, new String[]{"snUpperLevelPk"});
+            }
+        }
         this.initSnUpperLevelFromStanaloneTC(requestDTO, snUpperLevel, requestDTO.getUlSerialNumber());
         snUpperLevel.setDateModified(now);
         snUpperLevel.setWhoModified(requestDTO.getLoginId());
@@ -3044,6 +3051,20 @@ public class TraceableConfigurationListService {
             isInvalid = true;
         }
         return isInvalid;
+    }
+
+    private SnUpperLevel getSnUpperLevelToReactivate(StandaloneTcCreateRequestDTO requestDTO) {
+        List<SnUpperLevel> snUpperList = null;
+        if(isNullorEmpty(requestDTO.getUlSerialNumber()) || isNullorEmpty(requestDTO.getUlPartNumber())) {
+            snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(requestDTO.getWorkOrder(), requestDTO.getUlReceiverNumber(), requestDTO.getUlLotCode(), requestDTO.getUlHeatCode(), requestDTO.getUlDateCode(), requestDTO.getUlTraceCode(), requestDTO.getBusinessUnit(), requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber());
+        } else {
+            snUpperList = snUpperLevelDAO.getSnUpperLevelListByPartSerial(requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber(), requestDTO.getBusinessUnit());
+        }
+        if (!isNull(snUpperList) && !snUpperList.isEmpty()) {
+            return snUpperList.get(0);
+        } else {
+            return null;
+        }
     }
 
     private String validateStandAloneTcCreate(StandaloneTcCreateRequestDTO requestDTO, SnSetupDTO snSetup, List<String> buList) throws SQLException, JsonProcessingException {
@@ -3238,15 +3259,24 @@ public class TraceableConfigurationListService {
         }
 
         List<SnUpperLevel> snUpperList = null;
-        if(isNullorEmpty(requestDTO.getUlSerialNumber()) && isNullorEmpty(requestDTO.getUlPartNumber())) {
-            snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(requestDTO.getWorkOrder(), requestDTO.getUlReceiverNumber(), requestDTO.getUlLotCode(), requestDTO.getUlHeatCode(), requestDTO.getUlDateCode(), requestDTO.getUlTraceCode(), businessUnit, null, null);
+        if(isNullorEmpty(requestDTO.getUlSerialNumber()) || isNullorEmpty(requestDTO.getUlPartNumber())) {
+            snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(requestDTO.getWorkOrder(), requestDTO.getUlReceiverNumber(), requestDTO.getUlLotCode(), requestDTO.getUlHeatCode(), requestDTO.getUlDateCode(), requestDTO.getUlTraceCode(), businessUnit, requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber());
             if (requestDTO.getUlsn() > 0) {
                 snUpperList = snUpperList.stream()
                         .filter(record -> "A".equals(record.getRStatus()) && record.getUlsn() != requestDTO.getUlsn())     
                         .collect(Collectors.toList());
             }
-            if(snUpperList != null && snUpperList.size() > 0) {
-                errorMessage = "DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
+            if(!isNull(snUpperList) && snUpperList.size() > 0) {
+                if (requestDTO.getUlsn() == 0) {
+                    snUpperList = snUpperList.stream().filter(record -> "A".equals(record.getRStatus())).collect(Collectors.toList());
+                    if (!isNull(snUpperList) && snUpperList.size() > 0) {
+                        errorMessage = "DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
+                    } else if (!requestDTO.isReactivating()) {
+                        errorMessage = "TRACEABLE_CONFIGURATION_REACTIVATE_CONFIRM";
+                    }
+                } else {
+                    errorMessage = "DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
+                }
             }
         } else {
             snUpperList = snUpperLevelDAO.getSnUpperLevelListByPartSerial(requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber(), businessUnit);
@@ -3256,7 +3286,16 @@ public class TraceableConfigurationListService {
                         .collect(Collectors.toList());
             }
             if(snUpperList != null && snUpperList.size() > 0) {
-                errorMessage = "DUPLICATE_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0013
+                if (requestDTO.getUlsn() == 0) {
+                    snUpperList = snUpperList.stream().filter(record -> "A".equals(record.getRStatus())).collect(Collectors.toList());
+                    if (!isNull(snUpperList) && snUpperList.size() > 0) {
+                        errorMessage = "DUPLICATE_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
+                    } else if (!requestDTO.isReactivating()) {
+                        errorMessage = "TRACEABLE_CONFIGURATION_REACTIVATE_CONFIRM";
+                    }
+                } else {
+                    errorMessage = "DUPLICATE_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0013
+                }
             }
         }
 
@@ -3292,7 +3331,11 @@ public class TraceableConfigurationListService {
         snUpperLevel.setUlTraceCode(request.getUlTraceCode());
         snUpperLevel.setUlOperation(request.getUlOperation());
         snUpperLevel.setBusinessUnit(request.getBusinessUnit());
-        snUpperLevel.setUlRev(new BigDecimal("1.001"));
+        if (isNull(snUpperLevel.getUlRev())) {
+            snUpperLevel.setUlRev(new BigDecimal("1.001"));
+        } else {
+            snUpperLevel.setUlRev(snUpperLevel.getUlRev().add(BigDecimal.ONE));
+        }
         snUpperLevel.setRStatus("A");
         snUpperLevel.setAttachmentGrp(0);
         snUpperLevel.setDeviceApproved("F");
