@@ -16,13 +16,25 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}"></label>{{vm.vari[0].FROM}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:0')" >
+                        <tip-date-field 
+                        type="date"
+                        max='2999-12-31'
+                        min='1753-01-01'
+                        ng-model="vm.record.dateCreatedFrom"
+                        class-name="form-control" 
+                        ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:0')"
+                        show-message-in-modal="true"></tip-date-field>
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo"
-                        ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:1')" >
+                        <tip-date-field 
+                        type="date"
+                        max='2999-12-31'
+                        min='1753-01-01'
+                        ng-model="vm.record.dateCreatedTo"
+                        class-name="form-control" 
+                        ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Next_Calibration_Due', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:1')"
+                        show-message-in-modal="true"></tip-date-field>
                     </div>
                 </div>
             </fieldset>
