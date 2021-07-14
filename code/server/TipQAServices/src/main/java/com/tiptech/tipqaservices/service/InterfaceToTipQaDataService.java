@@ -3132,8 +3132,13 @@ public class InterfaceToTipQaDataService {
         for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
 
             GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(
-                    stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(),
-                    stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
+                    stgWorkOrderRouteHeader.getWorkOrder(),
+                    stgWoOpStep.getStepOrder(),
+                    ((stgWoOpStep.getStepOrderSub() == null) ? 1L : stgWoOpStep.getStepOrderSub()),
+                    gWorkOrder.getRouteRev(),
+                    stgWorkOrderRouteHeader.getHostOrganization(),
+                    0L,
+                    businessUnit);
             boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
             if(!newOpStepsRecord && !"W".equals(gWoOpSteps.getOperationStatus()) && !"A".equals(gWoOpSteps.getOperationStatus())) {
                 stgWoOpStep.setrStatus("C");
