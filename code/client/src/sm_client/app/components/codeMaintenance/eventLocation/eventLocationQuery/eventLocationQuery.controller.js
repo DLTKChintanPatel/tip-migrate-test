@@ -1,4 +1,4 @@
-// LINT_TAG 632D0B12E6B4984D168EDCE7E4670E8B917C8FFDAE612673D51DD519928D7D6C
+// LINT_TAG A480D1FE722CE0567A390050D2775B71AA8EC4C5A3C4765CD9006A74B6FDF389
 'use strict';
 import $log from 'hlog';
 import EventLocationController from '../eventLocation.controller';
@@ -43,6 +43,7 @@ class EventLocationQueryController extends EventLocationController {
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;
+                    this.domain.currentEventLocationGridResults = angular.copy(this.domain.originalGridData);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.$state.go('app.codemaintenance.eventlocation.eventlocationlist');
