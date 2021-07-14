@@ -20,11 +20,27 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Created', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:0')" >
+                                        <tip-date-field 
+                                            input-id="dateCreatedFrom" 
+                                            class-name="form-control" 
+                                            class="margin-btn-rows"
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            ng-model="vm.record.dateCreatedFrom" >
+                                        </tip-date-field>
                                     </div>
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Created', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:1')" >
+                                        <tip-date-field 
+                                            input-id="dateCreatedTo" 
+                                            class-name="form-control" 
+                                            class="margin-btn-rows"
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            ng-model="vm.record.dateCreatedTo" >
+                                        </tip-date-field>
                                     </div>
                                 </div>
                             </fieldset>

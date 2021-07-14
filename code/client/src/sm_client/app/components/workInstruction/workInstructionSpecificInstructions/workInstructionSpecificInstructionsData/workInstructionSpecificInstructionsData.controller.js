@@ -1,4 +1,4 @@
-// LINT_TAG 6E82D8791E71396D259D3776957A2D852C07B73BCDF4E051B836E844E437728B
+// LINT_TAG 915766EE77498DBA27BE6DFEBB26411FA94E01A0210ED580F3C94018054A5470
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -319,6 +319,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 "stepOrder":                 attributes[i].stepOrder,
                 "subStepOrder":              attributes[i].subStepOrder,
                 "opCodeRevision":            this.customRecordRev,
+                "modulePk":                  this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk
             };
             operationTimeLapseDataList.push(operationTimeLapseObj);
         }
@@ -688,11 +689,14 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         //this.customDataCaptureView.push( timeLapseEvent );
                         this.prepareTimeLapseGridConfig(timeLapseEvent);
                     } else {
-                        this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk).then(data=>{
+                        this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
+                            this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk).then(data=>{
                             let attributes = timeLapseEvent.attributes;
 
+                            data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
+
                             for (let i = 0; i < attributes.length; i++) {
-                                let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk);
+                                let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk));
                                 if (segment) {
                                     attributes[i].stepOrder = segment.stepOrder;
                                     attributes[i].subStepOrder = segment.subStepOrder;
@@ -718,10 +722,14 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         });
     }
 
-    getOperationTimeLapseData(gOperationPk, gUiElementPk) {
+    getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
         let params = {
             "gOperationPk": gOperationPk,
-            "gUiElementPk": gUiElementPk
+            "gUiElementPk": gUiElementPk,
+            "modulePk":     specInstPk,
+            "planNumber":   this.domain.workInstructions.specificInstructionsHeader.planNumber,
+            "planRevision": this.domain.workInstructions.specificInstructionsHeader.planRevision,
+            "businessUnit": this.userData.businessUnit
         };
 
         return this.dataService.getOperationTimeLapseData(params).then(data => {

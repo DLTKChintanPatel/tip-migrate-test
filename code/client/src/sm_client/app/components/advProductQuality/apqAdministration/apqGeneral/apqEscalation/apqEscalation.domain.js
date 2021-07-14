@@ -1,4 +1,4 @@
-// LINT_TAG 95ECC8AC196980584073AFD49671A9CFF9A873DBB8D816FB2407404ADF8FB8AD
+// LINT_TAG 6AF81CD87175AB8C76D7295E23D81B1FB993DC609A8607625E45BA3DC1954A64
 'use strict';
 import $log from 'hlog';
 
@@ -10,8 +10,8 @@ class apqEscalationDomain {
 
     clear () {
         AP.set( this, {} );
-        this.originalGridData = {};
-        this.EscalationList = {};
+        this.originalGridData = [];
+        this.EscalationList = [];
     }
 
     dumpToLog () {
