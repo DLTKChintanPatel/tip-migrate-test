@@ -1,4 +1,4 @@
-// LINT_TAG 72DE8CBC025D7C8002F2C6021BC3B6747CA369188BF96ACE861218D4C0BC3C4D
+// LINT_TAG 5BB732396A4D8BE8954BFA8C30677D081FC54BC68E0E3925D33151D445735B79
 'use strict';
 
 import $log from 'hlog';
@@ -44,7 +44,8 @@ class ApqActionHistoryController extends AdvProductQualityController {
         if (this.apqRecord && this.apqRecord.apqsn) {
             let dataGrid = getGridInstance(this.apqActionHistoryGridContainer);
             if (dataGrid) {
-                dataGrid.clearSelection();
+                let selectedKeys = dataGrid.getSelectedRowKeys();
+                dataGrid.deselectRows(selectedKeys);
             }
             let params = {
                 "apqsn":        this.apqRecord.apqsn,
@@ -94,8 +95,10 @@ class ApqActionHistoryController extends AdvProductQualityController {
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            this.setActionHistoryComments(e.selectedRowsData[0].agingMtsn);
-            this.setActionHistoryAttachmentSetting(e.selectedRowsData[0].attachmentGrp);
+            if (e.selectedRowsData.length > 0) {
+                this.setActionHistoryComments(e.selectedRowsData[0].agingMtsn);
+                this.setActionHistoryAttachmentSetting(e.selectedRowsData[0].attachmentGrp);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(this, this.apqActionHistoryGridContainer, this.apqActionHistoryGenericName);
         gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.apqActionHistoryGridContainer, this.apqActionHistoryGenericName, this.apqActionHistoryGridConfig, this.vari[0]);
