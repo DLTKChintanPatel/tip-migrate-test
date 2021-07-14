@@ -11,6 +11,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  is_nullable user_tab_columns.nullable%type;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
@@ -29,7 +30,19 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  BEGIN
-		   Execute Immediate 'ALTER TABLE STG_PO_LINE_ITEM MODIFY PURCHASE_TYPE VARCHAR2(1 CHAR) DEFAULT ''O'' NOT NULL';
+          SELECT nullable INTO is_nullable FROM user_tab_columns WHERE table_name = 'STG_PO_LINE_ITEM' and column_name = 'PURCHASE_TYPE';
+          if is_nullable = 'Y' then
+            begin
+    		  Execute Immediate 'ALTER TABLE STG_PO_LINE_ITEM MODIFY PURCHASE_TYPE VARCHAR2(1 CHAR) DEFAULT ''O'' NOT NULL';
+            end;
+          else
+            select count(*) into res from user_tab_columns where table_name = 'STG_PO_LINE_ITEM' and column_name = 'PURCHASE_TYPE' and DATA_DEFAULT IS NOT NULL;
+            if res = 0 then
+              begin
+                Execute Immediate 'ALTER TABLE STG_PO_LINE_ITEM MODIFY PURCHASE_TYPE VARCHAR2(1 CHAR) DEFAULT ''O''';
+              end;
+            end if;
+          end if;
       EXCEPTION
           WHEN column_not_exists THEN
             NULL;
