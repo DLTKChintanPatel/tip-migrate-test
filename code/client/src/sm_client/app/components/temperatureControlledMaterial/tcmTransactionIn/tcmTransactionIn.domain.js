@@ -1,8 +1,9 @@
-// LINT_TAG 378D3C5D492D63CB3004B139B612D2CCAB628BA1D26453E1FC21A6EE1EF494CD
+// LINT_TAG B2883AFD1C4D0591F41D5368FFA0A16F16B5119D38CD629877932741B5ECE65B
 'use strict';
 
 class TcmTransactionInDomain {
     constructor () {
+        this.gridSettings = {};
     }
 
     static factory () {
