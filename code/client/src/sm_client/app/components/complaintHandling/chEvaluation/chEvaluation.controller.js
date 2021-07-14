@@ -1,4 +1,4 @@
-// LINT_TAG 90DC7D018CDC4629B6F90C7D59BA982973F479AB48378A913A5D17D9C3775896
+// LINT_TAG CAD04A3AAD74930B14E229DC9A790DC95E7DB0CDF73E3A691C7E08D1AA3786D3
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1380,6 +1380,14 @@ class ChEvaluationController extends ComplaintHandlingController {
 
         let index = this.getNumberFromLetter( this.scope.letterHighest );
         this.setActiveRecord( index );
+    }
+
+    allowPrev() {
+        return this.scope && this.scope.currentNumber > 0;
+    }
+
+    allowNext() {
+        return this.scope && this.chData && this.chData.chEvaluation && this.scope.currentNumber  <  this.chData.chEvaluation.length - 1;
     }
 
     clickCancel () {

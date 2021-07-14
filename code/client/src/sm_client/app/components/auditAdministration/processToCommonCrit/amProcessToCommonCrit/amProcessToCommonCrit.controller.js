@@ -1,4 +1,4 @@
-// LINT_TAG C02965036280A850EBCBB24F339793C729D102EBB36611F429136E3D3E7E29D5
+// LINT_TAG A648AA11E63060DF9AA3287CD76ABC1F02456B2DA09CC64BB0B826696859716F
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -189,14 +189,10 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                // "onValueChanged": (e) => {
-                                //     options.setValue(e.value);
-                                //     self.relationDataEdited = true;
-                                // },
-                                "onFocusOut": (e) => {
+                                "onValueChanged": (e) => {
                                     let value = e.component.option('value').toUpperCase();
                                     const currentCritCodes = self.amProcessToCommonCritListGridData.map(crit => crit.critCode);
-                                    if (currentCritCodes.includes(value)) {
+                                    if (currentCritCodes.includes(value) && !self.isNullOrEmptyString(value)) {
                                         self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
                                         angular.element('#processCodeCritWarningModal').modal('show');
                                     } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 724777A0FE27C0D380B57A13884777DEC026FA82F907B4D494CA3E656576B03F
+// LINT_TAG 559F000B9EBB4DF2332DBBFD8C048AFE09835257DD8DE600F4B6C0A27ECCA385
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -707,11 +707,7 @@ class SmReportSetupController extends SupplierMasterController {
                     $log.info('Received: ', data);
                     let message = data.data.message;
                     if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            self.warningMessage = message;
-                        } else {
-                            self.warningMessage = self.vari[0][message];
-                        }
+                        self.warningMessage = self.getVariMessage(message);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.saveCustomElementsData(data.data.smRecord).then(() => {

@@ -1,4 +1,4 @@
-// LINT_TAG 7DAD8C972D928E9AEDDA5FF31D8BED152191BCD2BB53CCAD02717D733730529C
+// LINT_TAG 42D029C8CAE75CB3CE3CD27439E930E2C67A66DCD698D78C622F6A630AC3998C
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -153,6 +153,11 @@ class chListingController extends chReportsController {
         if (!this.chNumber && !this.status.length) {
             result.success = false;
             let warn = this.vari[0].PLEASE_ENTER_STATUS_OR_CHNUMBER;
+            result.messages.push(warn);
+        }
+        if (this.fromDate && this.toDate && this.fromDate > this.toDate) {
+            result.success = false;
+            let warn = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
             result.messages.push(warn);
         }
 
