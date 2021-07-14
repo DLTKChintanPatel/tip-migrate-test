@@ -688,6 +688,30 @@
                             </div>
                         </div>
                     </div>
+                    <div class = "row">
+                        <div class="col-md-2">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" >{{vm.vari[0].STEP_ORDER}}</label>
+                            <input type="text" id="woQty" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrder" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:12')"/>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].STEP_ORDER_DESCRIPTION}}</label>
+                            <input type="text" validate-number id="workingQty" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc" ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                            <input type="text" id="batchNumber" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" readonly/>
+                        </div>
+                        <div class="col-md-3">
+                            <div class = "row">
+                                <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
+                                    <label class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].OPERATION_CODE}} </strong> </label>
+                                    <input type="text" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.operationCode" class="form-control" capitalize = "true" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
                     <hr style="margin-top: 0px;"/>
                     <div class="col-xs-12 col-sm-12 col-md-12">
@@ -901,6 +925,10 @@
                     <div ng-if="vm.enableCustomDataCapture && vm.pieceLevelElementsGridData && vm.pieceLevelElementsGridData.length > 0 && vm.pieceLevelDataCaptureView && vm.pieceLevelDataCaptureView.length > 0">
                         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
+                        <div class="pull-right" style="display:inline-block; margin-left:10px">
+                            <button class="btn" title="New" ng-click="vm.addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title= "delete" ng-click="vm.openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i>
+                        </div>
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <tipgrid 
                                 gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
