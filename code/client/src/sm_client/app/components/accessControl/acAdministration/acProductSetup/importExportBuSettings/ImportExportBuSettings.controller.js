@@ -1,8 +1,9 @@
-// LINT_TAG F0863396C101EA95368B317E8257F71973C05337E142B74AA42C7242E5C3B396
+// LINT_TAG 1AA108BB47E09330726129BA00B36504795B011F5B8DD6A77A01D072A2851800
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../../../components.controller';
+import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class ImportExportBuSettingsController extends ComponentController {
     constructor(name, dataService, importExportBuSettingsDomain, importExportBuSettingsService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService) {
@@ -145,14 +146,16 @@ class ImportExportBuSettingsController extends ComponentController {
             "businessUnit":       this.userData.businessUnit
         };
 
-        this.dataService.exportBuSettings(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = this.getVariMessage(data.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                $log.info("Export BU Settings Response = " + data.data);
-            }
-        });
+        downloadFileFromServer('PUT', 'importExportBuSettings/exportBuSettings', params);
+
+        // this.dataService.exportBuSettings(params).then(data => {
+        //     if (data.data.message) {
+        //         let warningMessage = this.getVariMessage(data.data.message);
+        //         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //     } else {
+        //         $log.info("Export BU Settings Response = " + data.data);
+        //     }
+        // });
     }
 
     // WIP, Importing Bu Settings
