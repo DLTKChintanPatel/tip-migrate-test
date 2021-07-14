@@ -60,6 +60,8 @@ Begin
       set @oldBusUnit = '';
 
 	  DECLARE @newGroup  NUMERIC(10,0);
+	  DECLARE @lastNewGroup  NUMERIC(10,0);
+	  DECLARE @lastOldGroup  NUMERIC(10,0);
       DECLARE @newAtSn  NUMERIC(10,0);
 		
       FETCH NEXT FROM old_attach_cur INTO 
@@ -86,37 +88,48 @@ Begin
 		    select @znext_id_cnt = count(1) from z_next_id where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = @businessUnit;
 			if @znext_id_cnt < 1
 			BEGIN
-				insert into z_next_id (table_name, field_name, next_id, business_unit) values ('G_GRP_TO_ATTACH', 'ATTACHMENT_GRP', 1, @businessUnit);
+				insert into z_next_id (table_name, field_name, next_id, business_unit) values ('G_GRP_TO_ATTACH', 'ATTACHMENT_GRP', 0, @businessUnit);
 			End;
 		
 			select @znext_id_cnt = count(1) from z_next_id where table_name = 'G_CRIT_ATTACH' and field_name = 'ATTACHMENT' and business_unit = @businessUnit;
 			if @znext_id_cnt < 1
 			BEGIN
-				insert into z_next_id (table_name, field_name, next_id, business_unit) values ('G_CRIT_ATTACH', 'ATTACHMENT', 1, @businessUnit);
+				insert into z_next_id (table_name, field_name, next_id, business_unit) values ('G_CRIT_ATTACH', 'ATTACHMENT', 0, @businessUnit);
 			End;
 	    END;
 		
-		--Find next attachmentGrp
-		set @newGroup = (select next_id from z_next_id where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = @businessUnit);
-		set @newGroup = @newGroup + 1;
-		
+		----- Handle attachments --------------
 		--Find next at_sn
 		set @newAtSn = (select next_id from z_next_id where table_name = 'G_CRIT_ATTACH' and field_name = 'ATTACHMENT' and business_unit = @businessUnit);
 		set @newAtSn = @newAtSn + 1;
-		
-	    set @oldBusUnit = @businessUnit;
-	
 		--insert attachment in new table
-	    insert into G_GRP_TO_ATTACH (attachment_grp, at_sn, at_rev, r_status, business_unit) values (@newGroup, @newAtSn, 0, 'A', @businessUnit);
 	    insert into G_CRIT_ATTACH (at_sn, at_rev, filename, store_file, attachment, business_unit, store_doc, dmsn, dmsn_business_unit, doc_rev, doc_viewed, proprietary)
 	      values (@newAtSn, 0, @fileName2, @storeFile, (select attachment from DM_CRIT_ATTACH where at_sn = @atSn and at_rev = @atRev and business_unit = @businessUnit), @businessUnit, @storeDoc, @dmsn, @dmsnBusUnit, @docRev, @docViewed, @proprietary);
-	
 		--update z_next_id with last used numbers
-		update z_next_id set next_id = @newGroup where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = @businessUnit;
 		update z_next_id set next_id = @newAtSn where table_name = 'G_CRIT_ATTACH' and field_name = 'ATTACHMENT' and business_unit = @businessUnit;
 
-		--Update the task code with new attachment group
-		update G_TASK_CODE set ATTACH_GRP_TASK_PLAN = @newGroup where TASK_CODE = @taskCode and BUSINESS_UNIT = @businessUnit;
+		----- Handle attachment group --------------
+		IF @lastOldGroup = @attachmentGrp and @businessUnit = @oldBusUnit
+	    BEGIN
+		    set @newGroup = @lastNewGroup;
+	    END;
+		ELSE
+		BEGIN
+			--Find next attachmentGrp
+			set @newGroup = (select next_id from z_next_id where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = @businessUnit);
+			set @newGroup = @newGroup + 1;
+			--update z_next_id with last used numbers
+			update z_next_id set next_id = @newGroup where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = @businessUnit;
+			--Update the task code with new attachment group
+			update G_TASK_CODE set ATTACH_GRP_TASK_PLAN = @newGroup where TASK_CODE = @taskCode and BUSINESS_UNIT = @businessUnit;
+		END;
+	
+		--Insert attachment group to attachment relation
+		insert into G_GRP_TO_ATTACH (attachment_grp, at_sn, at_rev, r_status, business_unit) values (@newGroup, @newAtSn, 0, 'A', @businessUnit);
+		
+		set @oldBusUnit = @businessUnit;
+		set @lastNewGroup = @newGroup;
+		set @lastOldGroup = @attachmentGrp;
 		
 	    FETCH NEXT FROM old_attach_cur INTO 
 		  @taskCode,
