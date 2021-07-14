@@ -1,4 +1,4 @@
-// LINT_TAG A5B5272C155BA05699373CEC823CB99EDF0EBAD0BA20127D9345E3B7E1D42166
+// LINT_TAG 4B208CE21E2FF30D6D33F4AE59AF943DF3D7A4104822ECCA9F934B07C709AF8A
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -366,7 +366,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.getMinStepSn().then(minStepSn => {
                         var dataFetchParams = {
                             "businessUnit":   this.userData.businessUnit,
-                            "gOperationPk":   this.domain.currentOperationInfo.operation.goperationPk,
+                            "gOperationPk":   this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
                             "gUiElementPk":   element.guiElementsPk,
                             "opCodeRevision": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                             "workOrder":      this.domain.selectedWorkOrderData.workOrder,
