@@ -105,7 +105,7 @@ public class ImportExportBuSettingsController {
             mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
             ExportTypeSettingsResponseDTO importData = mapper.readValue(json, ExportTypeSettingsResponseDTO.class);
             importExportBuSettingsService.importBuSettings((importData));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new DmCreateAttachmentWithoutContentDTO();
             response.setMessage(e.getMessage());

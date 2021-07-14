@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import java.util.List;
 
@@ -14,6 +15,7 @@ import java.util.List;
 public class BuSettingsTypeRelationDTO {
 
     List<GApprGroups> gApprGroups;
+    List<DmCategory> dmCategories;
 
     public List<GApprGroups> getgApprGroups() {
         return gApprGroups;
@@ -21,5 +23,13 @@ public class BuSettingsTypeRelationDTO {
 
     public void setgApprGroups(List<GApprGroups> gApprGroups) {
         this.gApprGroups = gApprGroups;
+    }
+
+    public List<DmCategory> getDmCategories() {
+        return dmCategories;
+    }
+
+    public void setDmCategories(List<DmCategory> dmCategories) {
+        this.dmCategories = dmCategories;
     }
 }

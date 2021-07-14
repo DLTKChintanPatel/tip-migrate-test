@@ -9,12 +9,15 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+
 import java.util.List;
 
 
 public class DmTypeDataDTO extends DmType {
 
     private List<DmTypeToAprovals> dmTypeToAprovals;
+    private List<DmTypeToCatRel> dmTypeToCatRels;
 
     public List<DmTypeToAprovals> getDmTypeToAprovals() {
         return dmTypeToAprovals;
@@ -22,5 +25,13 @@ public class DmTypeDataDTO extends DmType {
 
     public void setDmTypeToAprovals(List<DmTypeToAprovals> dmTypeToAprovals) {
         this.dmTypeToAprovals = dmTypeToAprovals;
+    }
+
+    public List<DmTypeToCatRel> getDmTypeToCatRels() {
+        return dmTypeToCatRels;
+    }
+
+    public void setDmTypeToCatRels(List<DmTypeToCatRel> dmTypeToCatRels) {
+        this.dmTypeToCatRels = dmTypeToCatRels;
     }
 }
