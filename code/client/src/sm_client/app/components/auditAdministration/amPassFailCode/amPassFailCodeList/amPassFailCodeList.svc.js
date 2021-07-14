@@ -1,4 +1,4 @@
-// LINT_TAG 424D40C327269BACA68396FD23D83550B955195E9D83ADAD8FBF5916454C2843
+// LINT_TAG 467AAB6A58063D961717DC70227DAB7CDD9C6D401F65518C17DB85CE69443439
 'use strict';
 import $log from 'hlog';
 
@@ -42,7 +42,7 @@ class AmPassFailCodeListService {
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "format":    'MM/dd/yyyy hh:mm:ss a',
                 "caption":   lang.DATE_REVISED
             }
         ];

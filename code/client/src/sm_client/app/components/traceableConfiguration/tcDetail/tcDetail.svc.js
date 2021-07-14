@@ -1,4 +1,4 @@
-// LINT_TAG 41485156859C7F06515F3210B70BEAC61BC6BFB47F711C8B1056F0B418CCD0D1
+// LINT_TAG 9E63E6595529EEBEC4BE52BA2663F83989F060778AC3596BF6D7287647542A76
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1026,7 +1026,7 @@ class tcDetailService {
         return tccBottomView;
     }
 
-    getUpperLevelGridColumns ( lang, substPartRev ) {
+    getUpperLevelGridColumns ( lang, substPartRev, displayRStatus = false ) {
         $log.info( "getUpperLevelGridColumns: " );
         let columns = [
             {
@@ -1218,6 +1218,14 @@ class tcDetailService {
                 "caption":      lang.PART_PLANNER
             }
         ];
+        if (displayRStatus) {
+            columns.push({
+                "alignment":    'center',
+                "dataField":    'rstatus',
+                "allowEditing": false,
+                "caption":      lang.R_STATUS
+            });
+        }
         return columns;
     }
 

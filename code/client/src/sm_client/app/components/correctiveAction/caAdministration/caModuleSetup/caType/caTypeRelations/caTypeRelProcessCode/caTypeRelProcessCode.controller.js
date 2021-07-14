@@ -1,4 +1,4 @@
-// LINT_TAG E8807BF2EC7DE46C2D824F7D952D626A6C7FA35C36ABEBC02F1468057BCB4DDD
+// LINT_TAG 5AE9E9FF2F4B959FF30C03D6EDC20E57D152A0BF60E70D670E189F6B1241CBE5
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -30,30 +30,26 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelProcessCode";
         this.gridGenericName = this.enums.CA_TYPE_REL_PROC_CODE_GENERIC_NAME;
-
-        this.setEditingBasedOnMenuItemAccess();
-
-        if (!this.relationIsScreenReadOnly) {
-            this.relationIsScreenReadOnly = this.domain.showHistory;
-        }
+        this.setEditingAccess();
 
         this.scope.$on('CA_SHOW_HISTORY_CHANGED', () => {
-            if (!this.relationIsScreenReadOnly) {
-                this.relationIsScreenReadOnly = this.domain.showHistory;
-            } else {
-                this.setEditingBasedOnMenuItemAccess();
-            }
+            self.setEditingAccess();
         });
 
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
+            self.setEditingAccess();
             self.loadGridData.call(self);
         });
         this.loadGridData();
     }
 
-    setEditingBasedOnMenuItemAccess() {
+    setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsProcessCodeRelations182 && this.userData.menuAccessMap.CAtsProcessCodeRelations182.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.relationIsScreenReadOnly = true;
+            }
         } else {
             this.relationIsScreenReadOnly = true;
         }
