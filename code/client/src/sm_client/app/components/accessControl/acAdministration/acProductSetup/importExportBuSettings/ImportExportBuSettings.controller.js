@@ -146,7 +146,7 @@ class ImportExportBuSettingsController extends ComponentController {
             "businessUnit":       this.userData.businessUnit
         };
 
-        downloadFileFromServer('PUT', 'importExportBuSettings/exportBuSettings', params);
+        downloadFileFromServer('PUT', 'importexportbusettings/exportbusettings', params);
 
         // this.dataService.exportBuSettings(params).then(data => {
         //     if (data.data.message) {
@@ -161,6 +161,43 @@ class ImportExportBuSettingsController extends ComponentController {
     // WIP, Importing Bu Settings
     importBuSettings() {
         $log.info("Import BU Settings");
+
+        this.attachedDocuments = [];
+        this.documentNames = [];
+        let self = this;
+        if ( this.inputElem == null ) {
+            this.inputElem = document.createElement( "INPUT" );
+            this.inputElem.setAttribute( "type", "file" );
+            this.inputElem.setAttribute( "ng-model", "file" );
+            this.inputElem.setAttribute( "multiple", "true" );
+            this.inputElem.addEventListener( 'change', function ( evt ) {
+                var selectedFiles = evt.target.files;
+                self.fileRef = selectedFiles;
+                self.loadFileNames();
+                evt.target.value = null;
+            }, false );
+        }
+        this.inputElem.click();
+    }
+
+    loadFileNames() {
+        this.documentNames = [];
+        if (!this.fileRef) {
+            return;
+        }
+        let self = this;
+        this.attachedDocuments = [];
+        Array.prototype.forEach.call( this.fileRef, fileObj => {
+            self.documentNames.push(fileObj.name);
+            self.attachedDocuments.push({
+                "file":             fileObj,
+                "filename":         fileObj.name,
+                "documentStoredAs": "P",
+                "businessUnit":     this.userData.businessUnit,
+            });
+        });
+
+        this.dataService.importBuSettings(this.attachedDocuments[0].file);
     }
 }
 

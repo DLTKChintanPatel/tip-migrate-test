@@ -10341,11 +10341,11 @@ class DataService {
     }
 
     getExportTypeLists(params) {
-        return this.doPut("importExportBuSettings/typeLists", params);
+        return this.doPut("importexportbusettings/typelists", params);
     }
 
-    exportBuSettings(params) {
-        return this.doPut('importExportBuSettings/exportBuSettings', params, undefined, { "responseType": "arraybuffer" });
+    importBuSettings(file, documentStoredAs = 'P') {
+        return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { documentStoredAs });
     }
 
     static factory($q, $http, restService) {
