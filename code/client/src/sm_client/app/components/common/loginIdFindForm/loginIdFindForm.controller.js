@@ -1,4 +1,4 @@
-// LINT_TAG 9A643467BDF2AD5BEA986D48F515A3FEE1304CA98F47FEBEA9D1C84BB1DD9454
+// LINT_TAG B10DE11D93E44AACDB3A1C1B5D50CEFA933F29F3BEB4ADC510A66A29160458F6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -280,7 +280,10 @@ class LoginIdFindFormController {
 }
 
 export function openLoginIdFindForm(pageScope, selectionModeMultiple, params) {
-    angular.element('#findlogQuery').trigger('click');
+    setTimeout( () => {
+        angular.element('#findlogQuery').trigger('click');
+    }, 0);
+
     parentScope = pageScope;
 
     if ( selectionModeMultiple ) {

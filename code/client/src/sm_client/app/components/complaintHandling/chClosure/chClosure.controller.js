@@ -1,4 +1,4 @@
-// LINT_TAG 272D5D236B9A28E0AC76CBC282F7DDEB27AF8D5F86AA8DCECE64169FA4674784
+// LINT_TAG 27AD042D583361A637714B2E5E79E266F8FE154BD2ACA135CD3500B3A9521773
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -705,6 +705,14 @@ class chClosureController extends ComplaintHandlingController {
 
     clickLast () {
         this.setActiveRecord( this.chData.chClosures.length - 1 );
+    }
+
+    allowPrev() {
+        return this.scope && this.scope.currentNumber > 0;
+    }
+
+    allowNext() {
+        return this.scope && this.chData && this.chData.chClosures && this.scope.currentNumber  <  this.chData.chClosures.length - 1;
     }
 
     clickCancel () {
