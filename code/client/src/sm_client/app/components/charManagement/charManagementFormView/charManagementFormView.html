@@ -12,8 +12,6 @@
                 <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reset()">
                         {{vm.vari[0].RESET}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.undo()">
-                        {{vm.vari[0].UNDO}}</button>
                 </div>
                 <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.default()">
@@ -22,20 +20,20 @@
                         {{vm.vari[0].COMPLETE}}</button>
                 </div>
                 <div class="col-sm-2" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.toggleOverlay()">
+                    <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.toggleOverlay()">
                         {{vm.vari[0].TOGGLE_OVERLAY}}</button>
                 </div>
             </div>
         </div>   
     </div>
-    <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="charDrawingPane" role="tabpanel" class="tab-pane active char-drawing-pane" id="tab_identification" style="margin-bottom: 100px">
         <div class="fixed-footer-button">
             <canvas id="cornerPan"></canvas>
         </div>
         <div style="overflow: hidden;">
             <ul class="bubbleRightClickOptions" id="list">
                 <li id="mergeLabel" ng-click="vm.changeCombineMode()">Merge</li>
-                <li ng-click="vm.removeBaloon()">Delete</li>
+                <li ng-click="vm.removeBubbles()">Delete</li>
             </ul>
         </div>
         <div class="row" style="overflow: hidden;">

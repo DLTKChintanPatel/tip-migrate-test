@@ -1,4 +1,4 @@
-// LINT_TAG E3A5217FD168563B5F1DEAC769CE87F3D31CADB3DDE2433BB2BD4BA99D26EBD3
+// LINT_TAG FEA45C5464D59051D43A3951F77D6DA3B767D13A906D535A4996CDB37B14C463
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -12,6 +12,7 @@ import { openProcessCodeFindForm } from '../../common/processCodeFindForm/proces
 import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class CharManagementFormViewController extends CharManagementController {
     constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
@@ -22,6 +23,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.charManagementDomain = charManagementDomain;
         this.dataService = dataService;
         this.timeout = $timeout;
+        this.toggledOverlay = false;
         this.loadData();
         this.initUi();
 
@@ -122,8 +124,8 @@ class CharManagementFormViewController extends CharManagementController {
                 if (self.bubbleRightClicked) {
                     self.bubbleRightClicked = false;
                     self.listElement.style.display = "block";
-                    self.listElement.style.top = (e.pageY - 40) + "px";
-                    self.listElement.style.left = (e.pageX) + "px";
+                    self.listElement.style.top = (e.layerY - 10) + "px";
+                    self.listElement.style.left = (e.layerX) + "px";
                 }
                 let ignore = self.manualMode || self.combineMode || self.bubbleClicked;
                 self.bubbleClicked = false;
@@ -141,6 +143,8 @@ class CharManagementFormViewController extends CharManagementController {
         this.originalParams = {};
         this.autoScans = [];
         this.combineMode = false;
+        let mergeLabel = document.getElementById("mergeLabel");
+        mergeLabel.innerText = "Merge";
         this.bubblesToCombine = [];
         this.greyScaleParam = 100;
         this.whiteSpaceParam = 20;
@@ -285,7 +289,7 @@ class CharManagementFormViewController extends CharManagementController {
             });
             self.stage.update();
             $("#myLoadPanel").dxLoadPanel("instance").hide();
-            if (self.charManagementRecord.gCharManagementPk) {
+            if (self.charManagementRecord.gCharManagementPk && !self.toggledOverlay) {
                 self.loadBubbles();
             }
         };
@@ -361,8 +365,10 @@ class CharManagementFormViewController extends CharManagementController {
 
     postDetection(text, loading) {
         // let text = document.getElementById("recognizedText").value;
-        if (!loading) {
+        if (!loading && !this.combineMode) {
             this.initNewBubble(text);
+        } else {
+            this.combineMode = false;
         }
         let rectText = this.prepareText(text, this.detectionParams.x + this.detectionParams.width / 2,
             this.detectionParams.y + this.detectionParams.height / 2, '#000000', 'bottom');
@@ -414,14 +420,14 @@ class CharManagementFormViewController extends CharManagementController {
         this.stage.addChild(container);
         this.stage.update();
         this.detectionParams = {};
-        let id = this.balloons.length - 1;
+        let bubble = this.balloons[this.balloons.length - 1];
         container.on("mousedown", function (evt) {
             self.bubbleClicked = true;
             if (evt.nativeEvent.button == 0) {
                 if (self.combineMode) {
-                    let index = self.bubblesToCombine.findIndex(rec => rec == id);
+                    let index = self.bubblesToCombine.findIndex(rec => rec == bubble.id);
                     if (index == -1) {
-                        self.bubblesToCombine.push(id);
+                        self.bubblesToCombine.push(bubble.id - 1);
                         circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
                     } else {
                         self.bubblesToCombine.splice(index, 1);
@@ -431,11 +437,11 @@ class CharManagementFormViewController extends CharManagementController {
                 } else {
                     angular.element("#myModal").modal("show");
                     let modalText = document.getElementById("modalText");
-                    modalText.value = self.balloons[id].value;
-                    self.currentBalloon = id;
+                    modalText.value = bubble.value;
+                    self.currentBalloon = bubble.id;
                 }
             } else {
-                self.currentBalloon = id;
+                self.currentBalloon = bubble.id;
                 self.bubbleRightClicked = true;
             }
         });
@@ -443,8 +449,8 @@ class CharManagementFormViewController extends CharManagementController {
             // alert("Balloon No: " + balloons[id].id + "\nValue: " + balloons[id].value);
             angular.element("#myModal").modal("show");
             let modalText = document.getElementById("modalText");
-            modalText.value = balloons[id].value;
-            self.currentBalloon = id;
+            modalText.value = bubble.value;
+            self.currentBalloon = bubble.id;
         });
         if (self.autoScans.length > 0)  {
             if (!self.autoScanOngoing) {
@@ -457,22 +463,6 @@ class CharManagementFormViewController extends CharManagementController {
             this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
             this.scope.$apply();
         }
-    }
-
-    removeBaloon(id) {
-        this.listElement.style.display = "none";
-        if (!id) {
-            id = this.currentBalloon;
-        }
-        let balloon = this.balloons[id];
-        this.stage.removeChild(balloon.rectangle);
-        this.stage.removeChild(balloon.container);
-        for (let i = id + 1; i < this.balloons.length; i++) {
-            this.balloons[i].id = this.balloons[i].id - 1;
-            this.balloons[i].text.text = this.balloons[i].id;
-        }
-        this.newBubbleNo--;
-        this.stage.update();
     }
 
     loadFile(self) {
@@ -678,62 +668,73 @@ class CharManagementFormViewController extends CharManagementController {
             return b - a;
         });
         let combinedText = "";
-        let combinedX = this.balloons[this.bubblesToCombine[0]].detectionParams.x;
-        let combinedY = this.balloons[this.bubblesToCombine[0]].detectionParams.y;
-        let combinedHeight = this.balloons[this.bubblesToCombine[0]].detectionParams.height;
-        let combinedWidth = this.balloons[this.bubblesToCombine[0]].detectionParams.width;
+        let combinedX = this.balloons[this.bubblesToCombine[0]].location.x;
+        let combinedY = this.balloons[this.bubblesToCombine[0]].location.y;
+        let combinedHeight = this.balloons[this.bubblesToCombine[0]].location.height;
+        let combinedWidth = this.balloons[this.bubblesToCombine[0]].location.width;
+        let removeList = [];
         for (let i = 0; i < this.bubblesToCombine.length; i++) {
             let balloon = this.balloons[this.bubblesToCombine[i]];
             combinedText = balloon.value + combinedText;
-            if (balloon.detectionParams.x < combinedX) {
-                if (balloon.detectionParams.x + balloon.detectionParams.width > combinedX + combinedWidth) {
-                    combinedX = balloon.detectionParams.x;
-                    combinedWidth = balloon.detectionParams.width;
+            if (balloon.location.x < combinedX) {
+                if (balloon.location.x + balloon.location.width > combinedX + combinedWidth) {
+                    combinedX = balloon.location.x;
+                    combinedWidth = balloon.location.width;
                 } else {
-                    combinedWidth = (combinedX - balloon.detectionParams.x) + combinedWidth;
-                    combinedX = balloon.detectionParams.x;
+                    combinedWidth = (combinedX - balloon.location.x) + combinedWidth;
+                    combinedX = balloon.location.x;
                 }
             } else {
-                if (balloon.detectionParams.x + balloon.detectionParams.width > combinedX + combinedWidth) {
-                    combinedWidth = (balloon.detectionParams.x - combinedX) + balloon.detectionParams.width;
+                if (balloon.location.x + balloon.location.width > combinedX + combinedWidth) {
+                    combinedWidth = (balloon.location.x - combinedX) + balloon.location.width;
                 }
             }
-            if (balloon.detectionParams.y < combinedY) {
-                if (balloon.detectionParams.y + balloon.detectionParams.height > combinedY + combinedHeight) {
-                    combinedY = balloon.detectionParams.y;
-                    combinedHeight = balloon.detectionParams.height;
+            if (balloon.location.y < combinedY) {
+                if (balloon.location.y + balloon.location.height > combinedY + combinedHeight) {
+                    combinedY = balloon.location.y;
+                    combinedHeight = balloon.location.height;
                 } else {
-                    combinedHeight = (combinedY - balloon.detectionParams.y) + combinedHeight;
-                    combinedY = balloon.detectionParams.y;
+                    combinedHeight = (combinedY - balloon.location.y) + combinedHeight;
+                    combinedY = balloon.location.y;
                 }
             } else {
-                if (balloon.detectionParams.y + balloon.detectionParams.height > combinedY + combinedHeight) {
-                    combinedHeight = (balloon.detectionParams.y - combinedY) + balloon.detectionParams.height;
+                if (balloon.location.y + balloon.location.height > combinedY + combinedHeight) {
+                    combinedHeight = (balloon.location.y - combinedY) + balloon.location.height;
                 }
             }
-            this.removeBaloon(this.bubblesToCombine[i]);
+            if (i < this.bubblesToCombine.length - 1) {
+                removeList.push(balloon);
+            } else {
+                this.stage.removeChild(balloon.rectangle);
+                this.stage.removeChild(balloon.container);
+                this.detectionParams = {
+                    "x":             combinedX,
+                    "y":             combinedY,
+                    "height":        combinedHeight,
+                    "width":         combinedWidth,
+                    "rectangle":     null,
+                    "selectCommand": null
+                };
+                this.newBubbleNo = balloon.id;
+                this.bubblesToCombine = [];
+                this.updateCombinedBubble(balloon.id, combinedText);
+                this.postDetection(combinedText);
+            }
         }
-        this.detectionParams = {
-            "x":             combinedX,
-            "y":             combinedY,
-            "height":        combinedHeight,
-            "width":         combinedWidth,
-            "rectangle":     null,
-            "selectCommand": null
-        };
-        this.bubblesToCombine = [];
-        this.postDetection(combinedText);
+        this.removeBubbles(removeList);
     }
 
     changeCombineMode() {
         if (this.combineMode) {
-            this.combineMode = false;
             let mergeLabel = document.getElementById("mergeLabel");
             mergeLabel.innerText = "Merge";
             this.combineBubbles();
         } else {
-            this.bubblesToCombine.push(this.currentBalloon);
-            this.balloons[this.currentBalloon].circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
+            this.balloons.sort(function(a, b) {
+                return a.id - b.id;
+            });
+            this.bubblesToCombine.push(this.currentBalloon - 1);
+            this.balloons[this.currentBalloon - 1].circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
             this.stage.update();
             this.combineMode = true;
             let mergeLabel = document.getElementById("mergeLabel");
@@ -1402,18 +1403,7 @@ class CharManagementFormViewController extends CharManagementController {
                 let id = this.balloons[i].id;
                 this.balloons[i].id = id + 1;
                 this.balloons[i].text.text = id + 1;
-                let bubble = this.domain.bubbleList.find(b => id == b.bubbleNo);
-                if (bubble) {
-                    bubble.bubbleNo = id + 1;
-                    if (this.autoScanOngoing) {
-                        let bubble = this.domain.updatedBubbleList.find(b => id == b.bubbleNo);
-                        if (bubble) {
-                            bubble.bubbleNo = id + 1;
-                        }
-                    } else {
-                        this.domain.updatedBubbleList.push(bubble);
-                    }
-                }
+                this.bubbleUpdated(id, 1, false);
             } else {
                 this.newBubbleNo = this.balloons[i].id + 1;
                 break;
@@ -1436,22 +1426,133 @@ class CharManagementFormViewController extends CharManagementController {
             "rStatus":              "A"
         };
         this.domain.bubbleList.push(bubble);
-        this.domain.updatedBubbleList.push(bubble);
+        this.domain.updatedBubbleList.push(lodash.cloneDeep(bubble));
         this.stage.update();
         this.dataModified();
     }
 
     drawBubbles(self) {
-        $("#myLoadPanel").dxLoadPanel("instance").show();
         self.domain.bubbleList.forEach(bubble => {
             self.timeout(() => {
                 this.newBubbleNo = bubble.bubbleNo;
                 let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
                 self.detectionParams = bubbleLocation;
                 self.postDetection(bubble.bubbleTextString, true);
-            }, 200);
+            }, 10);
         });
-        $("#myLoadPanel").dxLoadPanel("instance").hide();
+    }
+
+    // removeBaloon(id) {
+    //     this.listElement.style.display = "none";
+    //     if (!id) {
+    //         id = this.currentBalloon;
+    //     }
+    //     this.stage.removeChild(balloon.rectangle);
+    //     this.stage.removeChild(balloon.container);
+    //     for (let i = id + 1; i < this.balloons.length; i++) {
+    //         this.balloons[i].id = this.balloons[i].id - 1;
+    //         this.balloons[i].text.text = this.balloons[i].id;
+    //     }
+    //     this.newBubbleNo--;
+    //     this.stage.update();
+    // }
+
+    removeBubbles(removeList) {
+        this.listElement.style.display = "none";
+
+        this.balloons.sort(function(a, b) {
+            return a.id - b.id;
+        });
+
+        if (!removeList) {
+            removeList = [];
+            removeList.push(this.balloons[this.currentBalloon - 1]);
+        }
+
+        removeList.sort(function(a, b) {
+            return a.id - b.id;
+        });
+        let decr = 0;
+
+        for (let i = removeList[0].id - 1; i < this.balloons.length; i++) {
+            let bubble = this.balloons[i];
+            let findIndex = removeList.findIndex(b => b.id == bubble.id);
+            if (findIndex > -1) {
+                this.stage.removeChild(bubble.rectangle);
+                this.stage.removeChild(bubble.container);
+                this.bubbleUpdated(bubble.id, 0, true);
+                decr++;
+            } else {
+                this.bubbleUpdated(bubble.id, -decr, false);
+                bubble.id = bubble.id - decr;
+                bubble.text.text = bubble.id;
+            }
+        }
+        removeList.forEach(b => {
+            this.balloons.splice(b.id - 1, 1);
+        });
+
+        this.stage.update();
+        this.dataModified();
+    }
+
+    bubbleUpdated(id, incr, removed) {
+        let bubbleIndex = this.domain.bubbleList.findIndex(b => id == b.bubbleNo);
+        if (bubbleIndex > -1) {
+            this.domain.bubbleList[bubbleIndex].bubbleNo = id + incr;
+            if (removed) {
+                this.domain.bubbleList[bubbleIndex].rStatus = "I";
+            }
+            let updatedIndex = this.domain.updatedBubbleList.findIndex(b => id == b.bubbleNo);
+            if (updatedIndex > -1) {
+                if (removed && !this.domain.bubbleList[bubbleIndex].gCharMngmntBubblesPk) {
+                    this.domain.updatedBubbleList.splice(updatedIndex, 1);
+                    this.domain.bubbleList.splice(bubbleIndex, 1);
+                } else if (removed) {
+                    this.domain.updatedBubbleList[updatedIndex].rStatus = "I";
+                } else {
+                    this.domain.updatedBubbleList[updatedIndex].bubbleNo = id + incr;
+                }
+            } else {
+                this.domain.updatedBubbleList.push(lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]));
+            }
+        }
+    }
+
+    updateCombinedBubble(id, text) {
+        let bubbleIndex = this.domain.bubbleList.findIndex(b => id == b.bubbleNo);
+        if (bubbleIndex > -1) {
+            let bubbleLocation = {
+                "x":      this.detectionParams.x,
+                "y":      this.detectionParams.y,
+                "height": this.detectionParams.height,
+                "width":  this.detectionParams.width
+            };
+            this.domain.bubbleList[bubbleIndex].bubbleTextString = text;
+            this.domain.bubbleList[bubbleIndex].bubbleLocationString = JSON.stringify(bubbleLocation);
+            let updatedIndex = this.domain.updatedBubbleList.findIndex(b => id == b.bubbleNo);
+            if (updatedIndex > -1) {
+                this.domain.updatedBubbleList[updatedIndex].bubbleTextString = text;
+                this.domain.updatedBubbleList[updatedIndex].bubbleLocationString = JSON.stringify(bubbleLocation);
+            } else {
+                this.domain.updatedBubbleList.push(lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]));
+            }
+        }
+    }
+
+    toggleOverlay() {
+        $('#charDrawingPane').addClass("char-drawing-pane-with-window");
+        if (this.toggledOverlay) {
+            this.toggledOverlay = false;
+            if (this.charManagementRecord.gCharManagementPk) {
+                this.loadBubbles();
+            }
+        } else {
+            this.toggledOverlay = true;
+            this.reset();
+            this.loadData();
+            this.initHeaderDrawer();
+        }
     }
 }
 
