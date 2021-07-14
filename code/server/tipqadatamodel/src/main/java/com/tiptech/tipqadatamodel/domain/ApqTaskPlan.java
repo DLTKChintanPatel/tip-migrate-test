@@ -50,6 +50,15 @@ public class ApqTaskPlan extends DomainBase {
     private String riskMitigations;
     private long apqTaskPlanPk;
     private String scheduleStatus;
+    private String riskAssessmentReq;
+
+    public String getRiskAssessmentReq() {
+        return riskAssessmentReq;
+    }
+
+    public void setRiskAssessmentReq(String riskAssessmentReq) {
+        this.riskAssessmentReq = riskAssessmentReq;
+    }
 
     public long getTpsn() {
         return tpsn;
