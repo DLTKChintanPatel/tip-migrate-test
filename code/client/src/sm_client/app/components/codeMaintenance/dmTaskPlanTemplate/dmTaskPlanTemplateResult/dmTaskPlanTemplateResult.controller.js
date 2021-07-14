@@ -1,4 +1,4 @@
-// LINT_TAG AA8F431D1ED8D9B7380EAFE593157B863630459703C96E3319C329C00AE70A82
+// LINT_TAG 16324474021EC3D1F16EC4E9C6365C6A99774315C7D9DB292FC1C1A66101FD2A
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -152,7 +152,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     loadAttachmentSettings() {
         this.taskCodeAttachSettings = {
             "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.currentSelectedRecord.rstatus != 'A'  || this.domain.recordEdited  || this.domain.screenReadOnly || this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit,
-            "moduleType":          "G",
+            "moduleType":          'G',
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -517,6 +517,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.domain.currentSelectedRelation.header = data[0].header;
             this.domain.currentSelectedRelation.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
             this.domain.relationRecordEdited = true;
+            this.loadMemoAndAttachments();
             if (this.templateText == "" || this.templateText == null || this.templateText == undefined) {
                 this.findFormMtsn = data[0].taskPlanMtsn;
                 this.replaceText();

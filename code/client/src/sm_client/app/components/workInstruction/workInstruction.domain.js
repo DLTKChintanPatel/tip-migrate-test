@@ -1,4 +1,4 @@
-// LINT_TAG BF8DE5CD2317DF127436A999BDECEEBE3C4D1B123DBCE3E5CF260D7A665EF0C9
+// LINT_TAG 46C629FBB3CEECC17892A1644414C2C8B55823B1AB46E68758582D8B8093D80F
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -28,6 +28,7 @@ class WorkInstructionDomain {
         // this.clockedGridResults = [];
         this.enums = new Enums();
         this.planningApprovalType = null;
+        this.gridSettings = {};
 
         this.infoTI = {
             "queryType":      'SFE_TI',
