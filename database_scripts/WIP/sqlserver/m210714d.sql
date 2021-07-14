@@ -30,8 +30,20 @@ Else
         set @ex = dbo.columnExists('STG_PO_LINE_ITEM', 'PURCHASE_TYPE');
 		if @ex > 0
 		begin
-	        ALTER TABLE STG_PO_LINE_ITEM ALTER COLUMN PURCHASE_TYPE NVARCHAR(1) NOT NULL;
-			ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('O') FOR PURCHASE_TYPE;
+			select @ex = is_nullable
+					from sys.columns c
+					join sys.tables t on t.object_id = c.object_id
+					where t.name = 'STG_PO_LINE_ITEM'
+					and c.name = 'PURCHASE_TYPE';
+			if @ex > 0
+			begin
+		        ALTER TABLE STG_PO_LINE_ITEM ALTER COLUMN PURCHASE_TYPE NVARCHAR(1) NOT NULL;
+			end;
+
+			if not (exists (select * from INFORMATION_SCHEMA.COLUMNS where table_name = 'STG_PO_LINE_ITEM' and column_name = 'PURCHASE_TYPE' and column_default is not null))
+			begin
+				ALTER TABLE STG_PO_LINE_ITEM ADD DEFAULT ('O') FOR PURCHASE_TYPE;
+			end;
 		end;
        
         
