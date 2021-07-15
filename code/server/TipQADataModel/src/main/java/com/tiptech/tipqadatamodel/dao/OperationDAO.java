@@ -1564,7 +1564,7 @@ public class OperationDAO extends BaseDAO {
     public String getGOperationExtSelectFields(String nameSpace){
         List<String> columnNames = new ArrayList<>(Arrays.asList("REQ_SFE_WITNESS", "COMMON_OPERATION", "PLAN_APPROVAL_STATUS",
                 "APPROVAL_MTSN", "ATTACH_GRP_APPR", "OPERATION_EXT_ID", "ALLOW_PROCESS_PRERELEASE_TCM", "ALLOW_GROUP_OP_COMPLETION",
-                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP"));
+                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP", "ALLOW_EDIT_PIECE_LEVEL_DATA"));
         return convertColumnsToSelectQueryString(columnNames, nameSpace);
     }
 
@@ -1902,6 +1902,7 @@ public class OperationDAO extends BaseDAO {
             opCode.setAppliesToMfg((String) queryResult[50]);
             opCode.setCloneAssociatedSpecInst((String) queryResult[51]);
             opCode.setApprovalGroup((String) queryResult[52]);
+            opCode.setAllowEditPieceLevelData((String) queryResult[53]);
 
             operationList.add(opCode);
         }
