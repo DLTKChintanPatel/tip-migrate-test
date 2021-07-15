@@ -61,15 +61,15 @@ class ImportExportBuSettingsController extends ComponentController {
 
     loadDefaultData() {
         this.currentBuSettings = {
-            "acParameters":       "T",
-            "ipParameters":       "T",
-            "riParameters":       "T",
-            "snParameters":       "T",
-            "spcParameters":      "T",
-            "tmParameters":       "T",
-            "tcmParameters":      "T",
-            "includeUiConfig":    "T",
-            "exportDataSegments": "T"
+            "exportAcParameters":  "T",
+            "exportIpParameters":  "T",
+            "exportRiParameters":  "T",
+            "exportSnParameters":  "T",
+            "exportSpcParameters": "T",
+            "exportTmParameters":  "T",
+            "exportTcmParameters": "T",
+            "includeUiConfig":     "T",
+            "exportDataSegments":  "T"
         };
 
         this.uiDataSource = {};
@@ -141,9 +141,9 @@ class ImportExportBuSettingsController extends ComponentController {
         $log.info("Export BU Settings");
         let params = {
             ...this.currentBuSettings,
-            "shouldExportDmType": this.uiDataSource.dmTypeCheckBox,
-            "dmTypeList":         this.uiDataSource.selectedDmTypes,
-            "businessUnit":       this.userData.businessUnit
+            "exportDmType": this.uiDataSource.dmTypeCheckBox,
+            "dmTypeList":   this.uiDataSource.selectedDmTypes,
+            "businessUnit": this.userData.businessUnit
         };
 
         downloadFileFromServer('PUT', 'importexportbusettings/exportbusettings', params);
