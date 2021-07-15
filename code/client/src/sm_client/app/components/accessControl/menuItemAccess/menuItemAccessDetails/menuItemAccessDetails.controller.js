@@ -1,4 +1,4 @@
-// LINT_TAG A03500166AEE4CFA2F0041A801994E0730CAFCF4CE04FA79D811A4A1FB3E8EEA
+// LINT_TAG 41D0757837B6ECBB17054F45A0BD0C56ED788449D3C43A58967F189F382AE904
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -282,7 +282,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 if (data.menuItemAccessList) {
                     //TODO Archive maintenance and  Purge maintenance
                     //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list
-                    let tempMenuItemAccessList = [ 860, 861, 939 ];
+                    let tempMenuItemAccessList = [ 860, 861, 939, 1024 ];
                     let filterMenuItemAccessList = data.menuItemAccessList.filter(element => !tempMenuItemAccessList.includes(element.menuId));
                     this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList);
                     // this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
