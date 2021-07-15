@@ -1,4 +1,4 @@
-// LINT_TAG DC3A2E026B88FBEE789FB9945B66D47FBD19A923459E57AF68C0AFC20D528DDA
+// LINT_TAG 71B6BD5D9C35DE6609FF4D46FA3B2DAF8C8ECC26BBF2C9018ACBEDF7D8905131
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -186,10 +186,10 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                                 //     options.setValue(e.value);
                                 //     self.relationDataEdited = true;
                                 // },
-                                "onFocusOut": (e) => {
+                                "onValueChanged": (e) => {
                                     let value = e.component.option('value').toUpperCase();
                                     const currentCritCodes = self.amCommodityToCommonCritListGridData ? self.amCommodityToCommonCritListGridData.map(crit => crit.critCode) : "";
-                                    if (currentCritCodes.includes(value)) {
+                                    if (currentCritCodes.includes(value) && !self.isNullOrEmptyZeroAsNotNull(value)) {
                                         self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
                                         angular.element('#commodityCritWarningModal').modal('show');
                                     } else {
