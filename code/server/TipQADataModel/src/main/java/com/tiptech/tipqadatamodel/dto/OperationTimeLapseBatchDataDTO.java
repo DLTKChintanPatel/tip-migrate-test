@@ -1,4 +1,4 @@
-// LINT_TAG C72E57EA68C0EFD8F96C51B160BE7FB41815013514ED2CA1BC74311B4977B689
+// LINT_TAG 6E1B2E900162CEF9A5F8EDEB17A10EE1F5CD4BD9A6364811802101D874F141C
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -14,6 +14,7 @@ public class OperationTimeLapseBatchDataDTO {
     private long subStepOrder;
     private String batchNumber;
     private String opCollectionBatchNumber;
+    private Long modulePk;
 
     public long getOperationTimeLapseDataPk() {
         return operationTimeLapseDataPk;
@@ -93,5 +94,13 @@ public class OperationTimeLapseBatchDataDTO {
 
     public void setOpCollectionBatchNumber(String opCollectionBatchNumber) {
         this.opCollectionBatchNumber = opCollectionBatchNumber;
+    }
+
+    public Long getModulePk() {
+        return modulePk;
+    }
+
+    public void setModulePk(Long modulePk) {
+        this.modulePk = modulePk;
     }
 }

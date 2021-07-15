@@ -1,4 +1,4 @@
-// LINT_TAG 38FBBFC6EC3AEEF17C9B57EADB684B9F9F439932DB7255EE1431A5B6C3DEA15D
+// LINT_TAG 57EC322A0468B700D14B0EE43775054BBDF99B7AD720A9B956EC9ECD5D3FF541
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1364,6 +1364,10 @@ public class AdvProductQualityService extends BaseDAO {
                     planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate,
                             apqRecord, apqType));
                 }
+            }
+
+            if(isNullorEmpty(taskPlanToSave.getRiskAssessmentReq())) {
+                taskPlanToSave.setRiskAssessmentReq("F");
             }
 
             priorTaskCompleted = taskComplete;
