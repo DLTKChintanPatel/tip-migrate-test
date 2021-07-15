@@ -14,72 +14,72 @@ import java.util.List;
  */
 public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
 
-    private String acParameters;
-    private String ipParameters;
-    private String riParameters;
-    private String snParameters;
-    private String spcParameters;
-    private String tmParameters;
-    private String tcmParameters;
+    private String exportAcParameters;
+    private String exportIpParameters;
+    private String exportRiParameters;
+    private String exportSnParameters;
+    private String exportSpcParameters;
+    private String exportTmParameters;
+    private String exportTcmParameters;
     private String includeUiConfig;
     private String exportDataSegments;
-    private String shouldExportDmType;
+    private String exportDmType;
     private List<String> dmTypeList;
 
-    public String getAcParameters() {
-        return acParameters;
+    public String getExportAcParameters() {
+        return exportAcParameters;
     }
 
-    public void setAcParameters(String acParameters) {
-        this.acParameters = acParameters;
+    public void setExportAcParameters(String exportAcParameters) {
+        this.exportAcParameters = exportAcParameters;
     }
 
-    public String getIpParameters() {
-        return ipParameters;
+    public String getExportIpParameters() {
+        return exportIpParameters;
     }
 
-    public void setIpParameters(String ipParameters) {
-        this.ipParameters = ipParameters;
+    public void setExportIpParameters(String exportIpParameters) {
+        this.exportIpParameters = exportIpParameters;
     }
 
-    public String getRiParameters() {
-        return riParameters;
+    public String getExportRiParameters() {
+        return exportRiParameters;
     }
 
-    public void setRiParameters(String riParameters) {
-        this.riParameters = riParameters;
+    public void setExportRiParameters(String exportRiParameters) {
+        this.exportRiParameters = exportRiParameters;
     }
 
-    public String getSnParameters() {
-        return snParameters;
+    public String getExportSnParameters() {
+        return exportSnParameters;
     }
 
-    public void setSnParameters(String snParameters) {
-        this.snParameters = snParameters;
+    public void setExportSnParameters(String exportSnParameters) {
+        this.exportSnParameters = exportSnParameters;
     }
 
-    public String getSpcParameters() {
-        return spcParameters;
+    public String getExportSpcParameters() {
+        return exportSpcParameters;
     }
 
-    public void setSpcParameters(String spcParameters) {
-        this.spcParameters = spcParameters;
+    public void setExportSpcParameters(String exportSpcParameters) {
+        this.exportSpcParameters = exportSpcParameters;
     }
 
-    public String getTmParameters() {
-        return tmParameters;
+    public String getExportTmParameters() {
+        return exportTmParameters;
     }
 
-    public void setTmParameters(String tmParameters) {
-        this.tmParameters = tmParameters;
+    public void setExportTmParameters(String exportTmParameters) {
+        this.exportTmParameters = exportTmParameters;
     }
 
-    public String getTcmParameters() {
-        return tcmParameters;
+    public String getExportTcmParameters() {
+        return exportTcmParameters;
     }
 
-    public void setTcmParameters(String tcmParameters) {
-        this.tcmParameters = tcmParameters;
+    public void setExportTcmParameters(String exportTcmParameters) {
+        this.exportTcmParameters = exportTcmParameters;
     }
 
     public String getIncludeUiConfig() {
@@ -98,12 +98,12 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
         this.exportDataSegments = exportDataSegments;
     }
 
-    public String getShouldExportDmType() {
-        return shouldExportDmType;
+    public String getExportDmType() {
+        return exportDmType;
     }
 
-    public void setShouldExportDmType(String shouldExportDmType) {
-        this.shouldExportDmType = shouldExportDmType;
+    public void setExportDmType(String exportDmType) {
+        this.exportDmType = exportDmType;
     }
 
     public List<String> getDmTypeList() {

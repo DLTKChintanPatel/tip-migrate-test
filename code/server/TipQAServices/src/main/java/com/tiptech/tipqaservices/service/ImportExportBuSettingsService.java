@@ -115,7 +115,7 @@ public class ImportExportBuSettingsService {
         List<String> approvalKeys = new ArrayList<>();
         Set<String> notificationTemplateSet = new HashSet<>();
 
-        if ("T".equals(request.getShouldExportDmType())) {
+        if ("T".equals(request.getExportDmType())) {
             responseDTO.setDmTypeDataList(exportDmData(request.getDmTypeList(), approvalKeys, notificationTemplateSet, responseDTO, businessUnit));
         }
 
