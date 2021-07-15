@@ -1,4 +1,4 @@
-// LINT_TAG 21DC2F2A01D83ACDBF9299EC1E8DBA50D7B1327563E65E30F533DC1507650F8
+// LINT_TAG F32CB78FD1CB5A81DBE6C043557080E1F357ECE81A78613DCDB31136EBA1673D
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -151,6 +151,25 @@ class amToCaRelationReportController extends auditAdministrationController {
             this.siteCodeList.push(selectedRow.siteCode);
             this.record.siteCode = this.siteCodeList[0];
         }
+    }
+
+    updatedSupplier() {
+        this.record.siteCode = "";
+        this.validateSupplierAndGetSiteCodes();
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier":     this.record.supplier
+        };
+        this.dataService.getSupplierName(params).then(data => {
+            $log.info("getSupplierName result: ", data);
+            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            if (this.siteCodeList && this.siteCodeList.length && this.siteCodeList.length == 1) {
+                this.record.siteCode = this.siteCodeList[0];
+            }
+        });
     }
 
     openLocationCodeFindForm() {

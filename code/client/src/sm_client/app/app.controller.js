@@ -1,4 +1,4 @@
-// LINT_TAG D8BA63050512DB54606B2CDE9975B980F0A8D256D5900B27787C70254E8126F3
+// LINT_TAG CBFDADC8FEC2B8402B67BCDD3125D2CCAAAAD7554A49C9FBC1D373A60DA8EA70
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -23,6 +23,7 @@ class AppController extends ComponentController {
         //alert(dataService.returnLanguage());
         this.domain = domain;
         this.$scope = $scope;
+        this.$q = $q;
         this.newBU;
         this.frcPasswordChange = false;
         this.setURL = function (path) {
@@ -6248,4 +6249,9 @@ export default AppController;
 export function getSFEMenuList(parentScope) {
     context.userData = parentScope.userData;
     return context.getShopFloorExecution(parentScope.vari[0]);
+}
+
+// Return the global $q
+export function getQ() {
+    return context.$q;
 }
