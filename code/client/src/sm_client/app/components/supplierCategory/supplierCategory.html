@@ -130,7 +130,7 @@
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
                             <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text"  id="generalSrDescription" class="form-control" maxlength="50" ng-disabled="vm.domain.isSrSetupReadOnly || !vm.domain.currentSelectedCategoryRecord" ng-model="vm.srCategoryDesc" ng-change="vm.updateField()" name="generalSrDescription" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:2')">
+                            <input type="text"  id="generalSrDescription" class="form-control" maxlength="50" ng-disabled="vm.domain.isSrSetupReadOnly" ng-model="vm.srCategoryDesc" ng-change="vm.updateField()" name="generalSrDescription" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:2')">
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
                             <label >{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
