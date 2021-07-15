@@ -8,10 +8,15 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
+import com.tiptech.tipqadatamodel.dao.DmProcessReportExtDAO;
+import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
+import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeExt;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
@@ -19,13 +24,20 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.dto.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.BuSettingsTypeRelationDTO;
 import com.tiptech.tipqaservices.dto.DmTypeDataDTO;
@@ -46,9 +58,6 @@ public class ImportExportBuSettingsService {
     private DMDocumentService dmDocumentService;
 
     @Autowired
-    private BusinessUnitService businessUnitService;
-
-    @Autowired
     private DMTypeDAO dmTypeDAO;
 
     @Autowired
@@ -65,6 +74,21 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private DMCategoryService dmCategoryService;
+
+    @Autowired
+    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
+
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
+
+    @Autowired
+    private DmProcessReportDAO dmProcessReportDAO;
+
+    @Autowired
+    private DmProcessReportService dmProcessReportService;
+
+    @Autowired
+    private NotificationTemplateDAO notificationTemplateDAO;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -87,31 +111,20 @@ public class ImportExportBuSettingsService {
     public ExportTypeSettingsResponseDTO exportBuSettings(ExportBuSettingsRequestDTO request) throws Exception {
         ExportTypeSettingsResponseDTO responseDTO = new ExportTypeSettingsResponseDTO();
         responseDTO.setBuSettingsTypeRelation(new BuSettingsTypeRelationDTO());
-        List<String> buList = new ArrayList<>();
-        buList.add(request.getBusinessUnit());
+        String businessUnit = request.getBusinessUnit();
         List<String> approvalKeys = new ArrayList<>();
-        List <String> dmCategoryCodeKeys = new ArrayList<>();
+        Set<String> notificationTemplateSet = new HashSet<>();
 
         if ("T".equals(request.getShouldExportDmType())) {
-            responseDTO.setDmTypeDataList(exportDmData(request.getDmTypeList(), approvalKeys, dmCategoryCodeKeys, buList));
-        }
-
-        if (!dmCategoryCodeKeys.isEmpty()) {
-            List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(dmCategoryCodeKeys, request.getBusinessUnit());
-            List<DmCatToAprovals> dmCatToApprovalsList = dmCategoryDAO.getDmCatToApprovals(dmCategoryCodeKeys, request.getBusinessUnit());
-            responseDTO.getBuSettingsTypeRelation().setDmCategories(dmCategoryList);
-            responseDTO.getBuSettingsTypeRelation().setDmCatToAprovals(dmCatToApprovalsList);
-
-            if (!dmCatToApprovalsList.isEmpty()) {
-                getApprovalKeysFromDmCatToApprovals(dmCatToApprovalsList, approvalKeys);
-            }
+            responseDTO.setDmTypeDataList(exportDmData(request.getDmTypeList(), approvalKeys, notificationTemplateSet, responseDTO, businessUnit));
         }
 
         if (!approvalKeys.isEmpty()) {
-            List<GApprGroups> gApprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(request.getBusinessUnit(), approvalKeys);
-            List<GApprGroupsToLoginRel> groupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(request.getBusinessUnit(), approvalKeys);
-            responseDTO.getBuSettingsTypeRelation().setgApprGroups(gApprGroupsList);
-            responseDTO.getBuSettingsTypeRelation().setGroupsToLoginRels(groupsToLoginRels);
+            exportApprovalGroup(responseDTO, approvalKeys, businessUnit);
+        }
+
+        if(!notificationTemplateSet.isEmpty()) {
+            exportNotificationTemplate(responseDTO, notificationTemplateSet, businessUnit);
         }
 
         return responseDTO;
@@ -127,11 +140,18 @@ public class ImportExportBuSettingsService {
         approvalKeys.addAll(newApprovalKeys);
     }
 
-    private List<DmTypeDataDTO> exportDmData(List<String> dmTypes, List<String> approvalKeys, List<String> dmCategoryCodeKeys, List<String> buList ) throws Exception {
+    private List<DmTypeDataDTO> exportDmData(List<String> dmTypes, List<String> approvalKeys,
+                                             Set<String> notificationTemplateSet,
+                                             ExportTypeSettingsResponseDTO responseDTO,
+                                             String businessUnit) throws Exception {
         List<DmTypeDataDTO> dmTypeDataList = new ArrayList<>();
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
         List<DmType> dmTypeList = dmTypeDAO.getDMTypesToCreate(buList, dmTypes);
-        List<DmTypeToAprovals> approvalList = dmTypeDAO.getDmTypeAprovalList(buList.get(0), dmTypes);
-        List<DmTypeToCatRel> dmTypeToCatRelList = dmCategoryDAO.getDmTypeToCateRelList(buList.get(0), dmTypes);
+        List<DmTypeToAprovals> approvalList = dmTypeDAO.getDmTypeAprovalList(businessUnit, dmTypes);
+        List<DmTypeToCatRel> dmTypeToCatRelList = dmCategoryDAO.getDmTypeToCateRelList(businessUnit, dmTypes);
+        List<String> dmCategoryCodeKeys = new ArrayList<>();
+        Set<String> dmProcessReportHeaderSet = new HashSet<>();
 
         if (!isNull(approvalList) && approvalList.size()> 0) {
             List<String> newApprovalKeys = getApprovalKeysFromDmTypeToAprovals(approvalList, approvalKeys);
@@ -153,18 +173,36 @@ public class ImportExportBuSettingsService {
                         .collect(Collectors.toList());
                 dmTypeData.setDmTypeToAprovals(dmTypeToAprovals);
             }
+
             if (!isNull(dmTypeToCatRelList.isEmpty()) && dmTypeToCatRelList.size() > 0) {
                 List<DmTypeToCatRel> dmTypeToCatRels = dmTypeToCatRelList.stream()
                         .filter(item -> item.getDmTypeCode().equals(dmType.getDmTypeCode()))
                         .collect(Collectors.toList());
                 dmTypeData.setDmTypeToCatRels(dmTypeToCatRels);
             }
+
+            dmProcessReportHeaderSet.add(dmTypeData.getRptHeader());
+
+            DmTypeExt dmTypeExt = dmTypeData.getDmTypeExt();
+            notificationTemplateSet.add(dmTypeExt.getNotiTempltReassigned());
+            notificationTemplateSet.add(dmTypeExt.getNotiTempltWarnUser());
+            notificationTemplateSet.add(dmTypeExt.getNotiTempltEscalation());
+
             dmTypeDataList.add(dmTypeData);
+        }
+
+        if (!dmCategoryCodeKeys.isEmpty()) {
+            exportDmCategory(responseDTO, dmCategoryCodeKeys, approvalKeys, businessUnit);
+        }
+
+        if (!dmProcessReportHeaderSet.isEmpty()) {
+            exportDmProcessReportHeader(responseDTO, dmProcessReportHeaderSet, businessUnit);
         }
 
         return dmTypeDataList;
     }
 
+    // TODO Make this function generalized for use in other modules and parameters
     private List<String> getApprovalKeysFromDmTypeToAprovals(List<DmTypeToAprovals> approvalList, List<String> approvalKeys) {
         List<String> newApprovalKeys = approvalList.stream()
                 .distinct()
@@ -185,6 +223,45 @@ public class ImportExportBuSettingsService {
         return newDmCategoryCodeKeys;
     }
 
+    private void exportDmCategory(ExportTypeSettingsResponseDTO responseDTO, List<String> dmCategoryCodeKeys,
+                                  List<String> approvalKeys, String businessUnit) {
+        if (!dmCategoryCodeKeys.isEmpty()) {
+            List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(dmCategoryCodeKeys, businessUnit);
+            List<DmCatToAprovals> dmCatToApprovalsList = dmCategoryDAO.getDmCatToApprovals(dmCategoryCodeKeys, businessUnit);
+            responseDTO.getBuSettingsTypeRelation().setDmCategories(dmCategoryList);
+            responseDTO.getBuSettingsTypeRelation().setDmCatToAprovals(dmCatToApprovalsList);
+
+            if (!dmCatToApprovalsList.isEmpty()) {
+                getApprovalKeysFromDmCatToApprovals(dmCatToApprovalsList, approvalKeys);
+            }
+        }
+    }
+
+    private void exportDmProcessReportHeader(ExportTypeSettingsResponseDTO responseDTO, Set<String> dmProcessReportHeaderSet, String businessUnit) {
+        List<String> dmProcessReportHeaders = new ArrayList<>();
+        dmProcessReportHeaders.addAll(dmProcessReportHeaderSet);
+        List<DmProcessReport> dmProcessReports = dmProcessReportDAO.getDmProcessReportList(dmProcessReportHeaders, businessUnit);
+        responseDTO.getBuSettingsTypeRelation().setDmProcessReports(dmProcessReports);
+    }
+
+    private void exportNotificationTemplate(ExportTypeSettingsResponseDTO responseDTO, Set<String> notificationTemplateSet, String businessUnit) {
+        List<String> notificationTemplates = new ArrayList<>();
+        notificationTemplates.addAll(notificationTemplateSet);
+
+        List<GNotificationTemplate> gNotificationTemplates = notificationTemplateDAO.getNotificationTemplateList(notificationTemplates, businessUnit);
+        for (GNotificationTemplate gNotificationTemplate: gNotificationTemplates) {
+            gNotificationTemplate.setContentText(gNotificationTemplate.getContent());
+        }
+        responseDTO.getBuSettingsTypeRelation().setgNotificationTemplates(gNotificationTemplates);
+    }
+
+    private void exportApprovalGroup(ExportTypeSettingsResponseDTO responseDTO, List<String> approvalKeys, String businessUnit) {
+        List<GApprGroups> gApprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(businessUnit, approvalKeys);
+        List<GApprGroupsToLoginRel> groupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(businessUnit, approvalKeys);
+        responseDTO.getBuSettingsTypeRelation().setgApprGroups(gApprGroupsList);
+        responseDTO.getBuSettingsTypeRelation().setGroupsToLoginRels(groupsToLoginRels);
+    }
+
     public BaseDTO importBuSettings(ExportTypeSettingsResponseDTO importObject) throws Throwable{
         BaseDTO response = new BaseDTO();
 
@@ -202,8 +279,6 @@ public class ImportExportBuSettingsService {
         List<String> approvalsToSave = new ArrayList<>();
         List<String> dmCategoryCodeKeys = new ArrayList<>();
         List<String> dmCategoriesToSave = new ArrayList<>();
-        List<GApprGroups> gApprGroupList = importObject.getBuSettingsTypeRelation().getgApprGroups();
-        List<DmCategory> dmCategoryList = importObject.getBuSettingsTypeRelation().getDmCategories();
         String businessUnit = userInfo.getBusinessUnit();
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
@@ -223,52 +298,19 @@ public class ImportExportBuSettingsService {
                 dmCategoryCodeKeys.addAll(newDmCategoryCodeKeys);
             }
         }
-        approvalsToSave = getApprovalKeysToSave(approvalKeys, businessUnit);
 
+        approvalsToSave = getApprovalKeysToSave(approvalKeys, businessUnit);
         if (approvalsToSave.size() > 0) {
-            for(GApprGroups apprGroup: gApprGroupList) {
-                if (approvalsToSave.contains(apprGroup.getApprovalGroup())) {
-                    apprGroup.setBusinessUnit(businessUnit);
-                    apprGroup.setGApprGroupsPk(0L);
-                    gApprovalGroupsDAO.saveGAppGroups(apprGroup, true);
-                }
-            }
-            //TODO: Import GApprGroupsToLoginRel
-//            List<GApprGroupsToLoginRel> groupsToLoginRels = importObject.getBuSettingsTypeRelation().getGroupsToLoginRels();
-//            for (GApprGroupsToLoginRel groupsToLoginRel: groupsToLoginRels) {
-//                groupsToLoginRel.setBusinessUnit(userInfo.getBusinessUnit());
-//                groupsToLoginRel.setGApprGroupsToLoginRelPk(0L);
-//                groupsToLoginRel.setWhoModified(userInfo.getLoginId());
-//                groupsToLoginRel.setDateModified(dateUtils.getCurrentDBDate());
-//
-//                ApprGroupsRelUpdateRequestDTO dto = new ApprGroupsRelUpdateRequestDTO();
-//            }
+            importApprovalGroup(importObject, approvalsToSave);
         }
 
         dmCategoriesToSave = getDmCategoryCodeKeysToSave(dmCategoryCodeKeys, businessUnit);
-
         if (dmCategoriesToSave.size() > 0) {
-            for(DmCategory dmCategory: dmCategoryList) {
-                if (dmCategoriesToSave.contains(dmCategory.getDmCategory())) {
-                    dmCategory.setBusinessUnit(businessUnit);
-                    dmCategory.setDmCategoryPk(0L);
-                    dmCategoryDAO.saveOrUpdate(dmCategory);
-                    DmCategoryExt ext = new DmCategoryExt(dmCategory.getDmCategoryPk(),userInfo.getLoginId(),
-                            dateUtils.getCurrentDBDate(), dmCategory.getBusinessUnit());
-                    dmCategoryDAO.saveOrUpdate(ext);
-                }
-            }
-            List<DmCatToAprovals> dmCatToApprovalsList = importObject.getBuSettingsTypeRelation().getDmCatToAprovals();
-            for (DmCatToAprovals dmCatToAproval: dmCatToApprovalsList) {
-                dmCatToAproval.setDmCatToAprovalsPk(0L);
-                dmCatToAproval.setBusinessUnit(userInfo.getBusinessUnit());
-
-                DMCatToApprovalsUpdateRequestDTO dto = new DMCatToApprovalsUpdateRequestDTO();
-                dto.setDmCatToAprovals(dmCatToAproval);
-                dto.setBusinessUnit(userInfo.getBusinessUnit());
-                dmCategoryService.updateDMCatToApprovals(dto);
-            }
+            importDmCategory(importObject, dmCategoriesToSave);
         }
+
+        importDmReportPageHeaders(importObject);
+        importNotificationTemplates(importObject);
 
         for (DmTypeDataDTO dmTypeData: dmTypeDataList) {
             DmType dmType = dmTypeDAO.getDmType(buList, dmTypeData.getDmTypeCode());
@@ -329,6 +371,86 @@ public class ImportExportBuSettingsService {
         return dmTypePageHeaderRequestDTO;
     }
 
+    private void importApprovalGroup(ExportTypeSettingsResponseDTO importObject, List<String> approvalsToSave) throws Throwable {
+        List<GApprGroups> gApprGroupList = importObject.getBuSettingsTypeRelation().getgApprGroups();
+        for(GApprGroups apprGroup: gApprGroupList) {
+            if (approvalsToSave.contains(apprGroup.getApprovalGroup())) {
+                apprGroup.setBusinessUnit(userInfo.getBusinessUnit());
+                apprGroup.setGApprGroupsPk(0L);
+                gApprovalGroupsDAO.saveGAppGroups(apprGroup, true);
+            }
+        }
+
+        List<GApprGroupsToLoginRel> groupsToLoginRels = importObject.getBuSettingsTypeRelation().getGroupsToLoginRels();
+        Map<Pair<String, String>, List<GApprGroupsToLoginRel>> apprGrpModuleLoginRel = new HashMap<>();
+        for (GApprGroupsToLoginRel groupsToLoginRel: groupsToLoginRels) {
+            groupsToLoginRel.setBusinessUnit(userInfo.getBusinessUnit());
+            groupsToLoginRel.setGApprGroupsToLoginRelPk(0L);
+            groupsToLoginRel.setWhoModified(userInfo.getLoginId());
+            groupsToLoginRel.setDateModified(dateUtils.getCurrentDBDate());
+
+            Pair<String, String> apprGrpModule = new Pair<>(groupsToLoginRel.getApprovalGroup(), groupsToLoginRel.getAppliesToModule());
+            if(!apprGrpModuleLoginRel.containsKey(apprGrpModule)) {
+                apprGrpModuleLoginRel.put(apprGrpModule, new ArrayList<GApprGroupsToLoginRel>());
+            }
+            List<GApprGroupsToLoginRel> currRelList = apprGrpModuleLoginRel.get(apprGrpModule);
+            currRelList.add(groupsToLoginRel);
+            apprGrpModuleLoginRel.put(apprGrpModule, currRelList);
+        }
+
+        List<String> buList = new ArrayList<>();
+        String buisnessUnit = userInfo.getBusinessUnit();
+        buList.add(buisnessUnit);
+        Iterator<Map.Entry<Pair<String, String>, List<GApprGroupsToLoginRel>>> it = apprGrpModuleLoginRel.entrySet().iterator();
+        while(it.hasNext()) {
+            Map.Entry<Pair<String, String>, List<GApprGroupsToLoginRel>> mapEntry = it.next();
+            List<GApprGroupsToLoginRel> existingGApprGroupToLoginRels = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(null,
+                    mapEntry.getKey().getLeft(), buList, mapEntry.getKey().getRight(), null);
+
+            if(!isNull(existingGApprGroupToLoginRels) && existingGApprGroupToLoginRels.size() > 0) {
+                continue;
+            }
+
+            ApprGroupsRelUpdateRequestDTO dto = new ApprGroupsRelUpdateRequestDTO();
+            dto.setApprovalGroup(mapEntry.getKey().getLeft());
+            dto.setAppliesToModule(mapEntry.getKey().getRight());
+            dto.setBusinessUnit(buisnessUnit);
+            dto.setRelations(mapEntry.getValue());
+
+            approvalGroupService.updateGApprGroupsToLoginRel(dto);
+        }
+    }
+
+    private void importDmCategory(ExportTypeSettingsResponseDTO importObject, List<String> dmCategoriesToSave) throws Throwable {
+        List<DmCategory> dmCategoryList = importObject.getBuSettingsTypeRelation().getDmCategories();
+        for(DmCategory dmCategory: dmCategoryList) {
+            if (dmCategoriesToSave.contains(dmCategory.getDmCategory())) {
+                dmCategory.setBusinessUnit(userInfo.getBusinessUnit());
+                dmCategory.setDmCategoryPk(0L);
+                dmCategoryDAO.saveOrUpdate(dmCategory);
+                DmCategoryExt ext = new DmCategoryExt(dmCategory.getDmCategoryPk(),userInfo.getLoginId(),
+                        dateUtils.getCurrentDBDate(), dmCategory.getBusinessUnit());
+                dmCategoryDAO.saveOrUpdate(ext);
+            }
+        }
+
+        List<DmCatToAprovals> dmCatToApprovalsList = importObject.getBuSettingsTypeRelation().getDmCatToAprovals();
+        for (DmCatToAprovals dmCatToApproval: dmCatToApprovalsList) {
+            DmCatToAprovals existingDmCatToApproval = dmCategoryDAO.getDMCatToApprovalRecord(dmCatToApproval.getDmCategory(),
+                    dmCatToApproval.getApprovalGroup(), userInfo.getBusinessUnit());
+            if (!isNull(existingDmCatToApproval) && existingDmCatToApproval.getDmCatToAprovalsPk() > 0) {
+                continue;
+            }
+            dmCatToApproval.setDmCatToAprovalsPk(0L);
+            dmCatToApproval.setBusinessUnit(userInfo.getBusinessUnit());
+
+            DMCatToApprovalsUpdateRequestDTO dto = new DMCatToApprovalsUpdateRequestDTO();
+            dto.setDmCatToAprovals(dmCatToApproval);
+            dto.setBusinessUnit(userInfo.getBusinessUnit());
+            dmCategoryService.updateDMCatToApprovals(dto);
+        }
+    }
+
     private void saveDmTypeApprovalGroup(DmType dmType, List<DmTypeToAprovals> dmTypeToAprovals) throws Throwable{
         DmTypeToAprovalsRequestDTO dmTypeToAprovalsRequestDTO = new DmTypeToAprovalsRequestDTO();
         for (DmTypeToAprovals dmTypeToAproval: dmTypeToAprovals){
@@ -350,6 +472,56 @@ public class ImportExportBuSettingsService {
         dmTypeToCatRelDTO.setBusinessUnit(userInfo.getBusinessUnit());
         dmTypeToCatRelDTO.setDmTypeToCatRelList(dmTypeToCatRels);
         dmDocumentService.saveOrUpdateDmTypeToCatRel(dmTypeToCatRelDTO);
+    }
+
+    private void importDmReportPageHeaders(ExportTypeSettingsResponseDTO importObject) throws Throwable {
+        List<DmProcessReport> dmProcessReports = importObject.getBuSettingsTypeRelation().getDmProcessReports();
+        if(isNull(dmProcessReports) || dmProcessReports.size() == 0) {
+            return;
+        }
+
+        for (DmProcessReport dmProcessReport: dmProcessReports) {
+            DmProcessReport existingDmProcessReport = dmProcessReportDAO.getDmProcessReport(userInfo.getBusinessUnit(), dmProcessReport.getRptHeader());
+            if (existingDmProcessReport != null && existingDmProcessReport.getDmProcessReportPk() > 0) {
+                continue;
+            }
+
+            dmProcessReport.setDmProcessReportPk(0L);
+            // TODO: Needs wrork for
+            dmProcessReport.setPageFooterMtsn(0L);
+            dmProcessReport.setPageFooterMtsn(0L);
+            dmProcessReport.setBusinessUnit(userInfo.getBusinessUnit());
+            dmProcessReport.setRevisedBy(userInfo.getLoginId());
+            dmProcessReport.setDateRevised(dateUtils.getCurrentDBDate());
+
+            DmProcessReportRequestDTO dto = new DmProcessReportRequestDTO();
+            BeanUtils.copyProperties(dto, dmProcessReport);
+            dmProcessReportService.saveOrUpdateDmProcessReport(dto);
+        }
+    }
+
+    private void importNotificationTemplates(ExportTypeSettingsResponseDTO importObject) {
+        List<GNotificationTemplate> gNotificationTemplates = importObject.getBuSettingsTypeRelation().getgNotificationTemplates();
+        if(isNull(gNotificationTemplates) || gNotificationTemplates.size() == 0) {
+            return;
+        }
+
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(businessUnit);
+
+        for(GNotificationTemplate template: gNotificationTemplates) {
+            GNotificationTemplate existingTemplate = notificationTemplateDAO.getNotificationTemplate(
+                    template.getDescription(), template.getModuleType(), businessUnitList);
+
+            if (isNull(existingTemplate) || existingTemplate.getgNotificationTemplatePk() > 0) {
+                continue;
+            }
+            template.setgNotificationTemplatePk(0L);
+            template.setDateRevised(dateUtils.getCurrentDBDate());
+            template.setRevisedBy(userInfo.getLoginId());
+            notificationTemplateDAO.saveNotificationTemplate(template);
+        }
     }
 
 }

@@ -487,4 +487,13 @@ public class NotificationTemplateDAO extends BaseDAO {
 
         return response;
     }
+
+    public List<GNotificationTemplate> getNotificationTemplateList(List<String> descriptions, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "description", descriptions));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        List<GNotificationTemplate> gNotificationTemplates = queryList(GNotificationTemplate.class, conditions);
+        return gNotificationTemplates;
+    }
 }

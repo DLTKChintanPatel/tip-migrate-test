@@ -92,6 +92,29 @@ public class DmProcessReportDAO {
 
         StringBuilder sb = new StringBuilder();
         Session session = sessionFactory.getCurrentSession();
+        buildDmProcessReportDataSelectSql(sb);
+        sb.append(" FROM DM_PROCESS_REPORT \n");
+        sb.append(" LEFT JOIN DM_PROCESS_REPORT_EXT \n");
+        sb.append(" ON DM_PROCESS_REPORT.RPT_HEADER = DM_PROCESS_REPORT_EXT.RPT_HEADER \n");
+        sb.append(" AND DM_PROCESS_REPORT.BUSINESS_UNIT = DM_PROCESS_REPORT_EXT.BUSINESS_UNIT \n");
+        sb.append(" WHERE DM_PROCESS_REPORT.BUSINESS_UNIT IN (:businessUnits) \n");
+        
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("businessUnits", businessUnits);
+        
+        List<DmProcessReport> response = new ArrayList<>();
+        
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ){
+            DmProcessReport report = prepareDmProcessReportFrmObject(item);
+            response.add(report);
+        }
+        
+        return response;
+    }
+
+    private void buildDmProcessReportDataSelectSql(StringBuilder sb) {
         sb.append(" SELECT DM_PROCESS_REPORT.RPT_HEADER, \n");
         sb.append(" DM_PROCESS_REPORT.RPT_ORDER, \n");
         sb.append(" DM_PROCESS_REPORT.DFLT_LINES_HEADER, \n");
@@ -120,53 +143,40 @@ public class DmProcessReportDAO {
         sb.append(" DM_PROCESS_REPORT.SHOW_DM_REVISION, \n");
         sb.append(" DM_PROCESS_REPORT_EXT.REVISED_BY, \n");
         sb.append(" DM_PROCESS_REPORT_EXT.DATE_REVISED \n");
-        sb.append(" FROM DM_PROCESS_REPORT \n");
-        sb.append(" LEFT JOIN DM_PROCESS_REPORT_EXT \n");
-        sb.append(" ON DM_PROCESS_REPORT.RPT_HEADER = DM_PROCESS_REPORT_EXT.RPT_HEADER \n");
-        sb.append(" AND DM_PROCESS_REPORT.BUSINESS_UNIT = DM_PROCESS_REPORT_EXT.BUSINESS_UNIT \n");
-        sb.append(" WHERE DM_PROCESS_REPORT.BUSINESS_UNIT IN (:businessUnits) \n");
-        
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameterList("businessUnits", businessUnits);
-        
-        List<DmProcessReport> response = new ArrayList<>();
-        
-        List<Object[]> qlist = query.list();
-        
-        for ( Object item[] : qlist ){
-            DmProcessReport report = new DmProcessReport();
-            report.setRptHeader((String) item[0]);
-            report.setRptOrder(item[1] != null ? ((BigDecimal) item[1]).longValue() : null);
-            report.setDfltLinesHeader(item[2] != null ? ((BigDecimal) item[2]).longValue() : null);
-            report.setDfltLinesBody(item[3] != null ? ((BigDecimal) item[3]).longValue() : null);
-            report.setDfltLinesFooter(item[4] != null ? ((BigDecimal) item[4]).longValue() : null);
-            report.setShowReportTitle((String) item[5]);
-            report.setReportTitle((String) item[6]);
-            report.setShowAuthor((String) item[7]);
-            report.setShowOwner((String) item[8]);
-            report.setShowTitle((String) item[9]);
-            report.setShowProject((String) item[10]);
-            report.setShowType((String) item[11]);
-            report.setShowCategory((String) item[12]);
-            report.setShowDepartment((String) item[13]);
-            report.setShowRevision((String) item[14]);
-            report.setShowDateReleased((String) item[15]);
-            report.setAddPageHeader((String) item[16]);
-            report.setAddPageFooter((String) item[17]);
-            report.setShowApprovals((String) item[18]);
-            report.setBusinessUnit((String) item[19]);
-            report.setReportApprovalType((String) item[20]);
-            report.setPageHeaderMtsn(item[21] != null ? ((BigDecimal) item[21]).longValue() : null);
-            report.setPageFooterMtsn(item[22] != null ? ((BigDecimal) item[22]).longValue() : null);
-            report.setShowChkoutinDetails((String) item[23]);
-            report.setDmProcessReportPk(item[24] != null ? ((BigDecimal) item[24]).longValue() : null);
-            report.setShowDmRevision((String) item[25]);
-            report.setRevisedBy((String) item[26]);
-            report.setDateRevised((item[27] != null) ? (Date)item[27] : null);
-            response.add(report);
-        }
-        
-        return response;
+    }
+
+    private DmProcessReport prepareDmProcessReportFrmObject(Object item[]) {
+        DmProcessReport report = new DmProcessReport();
+        report.setRptHeader((String) item[0]);
+        report.setRptOrder(item[1] != null ? ((BigDecimal) item[1]).longValue() : null);
+        report.setDfltLinesHeader(item[2] != null ? ((BigDecimal) item[2]).longValue() : null);
+        report.setDfltLinesBody(item[3] != null ? ((BigDecimal) item[3]).longValue() : null);
+        report.setDfltLinesFooter(item[4] != null ? ((BigDecimal) item[4]).longValue() : null);
+        report.setShowReportTitle((String) item[5]);
+        report.setReportTitle((String) item[6]);
+        report.setShowAuthor((String) item[7]);
+        report.setShowOwner((String) item[8]);
+        report.setShowTitle((String) item[9]);
+        report.setShowProject((String) item[10]);
+        report.setShowType((String) item[11]);
+        report.setShowCategory((String) item[12]);
+        report.setShowDepartment((String) item[13]);
+        report.setShowRevision((String) item[14]);
+        report.setShowDateReleased((String) item[15]);
+        report.setAddPageHeader((String) item[16]);
+        report.setAddPageFooter((String) item[17]);
+        report.setShowApprovals((String) item[18]);
+        report.setBusinessUnit((String) item[19]);
+        report.setReportApprovalType((String) item[20]);
+        report.setPageHeaderMtsn(item[21] != null ? ((BigDecimal) item[21]).longValue() : null);
+        report.setPageFooterMtsn(item[22] != null ? ((BigDecimal) item[22]).longValue() : null);
+        report.setShowChkoutinDetails((String) item[23]);
+        report.setDmProcessReportPk(item[24] != null ? ((BigDecimal) item[24]).longValue() : null);
+        report.setShowDmRevision((String) item[25]);
+        report.setRevisedBy((String) item[26]);
+        report.setDateRevised((item[27] != null) ? (Date)item[27] : null);
+
+        return report;
     }
 
     public Boolean deleteDmProcessReport(DmProcessReport req) {
@@ -179,5 +189,31 @@ public class DmProcessReportDAO {
         query.setParameter("DM_PROCESS_REPORTPK", req.getDmProcessReportPk());
         query.executeUpdate();
         return true;
+    }
+
+    public List<DmProcessReport> getDmProcessReportList(List<String> rptheaders, String businessUnit) {
+        StringBuilder sb = new StringBuilder();
+
+        buildDmProcessReportDataSelectSql(sb);
+        sb.append(" FROM DM_PROCESS_REPORT \n");
+        sb.append(" LEFT JOIN DM_PROCESS_REPORT_EXT \n");
+        sb.append(" ON DM_PROCESS_REPORT.RPT_HEADER = DM_PROCESS_REPORT_EXT.RPT_HEADER \n");
+        sb.append(" AND DM_PROCESS_REPORT.BUSINESS_UNIT = DM_PROCESS_REPORT_EXT.BUSINESS_UNIT \n");
+        sb.append(" WHERE DM_PROCESS_REPORT.BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" AND DM_PROCESS_REPORT.RPT_HEADER IN (:rptHeaders) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("rptHeaders", rptheaders);
+
+        List<DmProcessReport> dmProcessReports = new ArrayList<>();
+
+        List<Object[]> qlist = query.list();
+        for ( Object item[] : qlist ){
+            DmProcessReport report = prepareDmProcessReportFrmObject(item);
+            dmProcessReports.add(report);
+        }
+        return dmProcessReports;
     }
 }
