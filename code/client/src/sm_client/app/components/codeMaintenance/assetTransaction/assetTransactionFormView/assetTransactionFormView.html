@@ -249,7 +249,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                             <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()"
-                            ng-disabled="vm.userData.restrictCustomer || vm.domain.screenIsViewOnly || (vm.record.gtStatusCode != 'IC' && vm.record.gtStatusCode != 'OC')" name="none" autocomplete="off"
+                            ng-disabled="vm.userData.restrictCustomer || vm.isScreenReadOnly || (vm.record.gtStatusCode != 'IC' && vm.record.gtStatusCode != 'OC')" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:23')" >
                         </div>
                     </div>
@@ -257,7 +257,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNING_CONTRACT}}">{{vm.vari[0].OWNING_CONTRACT}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.owningContract" ng-change="vm.domain.recordIsEdited()"
-                                id="owningContract" name="owningContract" autocomplete="off" ng-disabled="vm.screenIsViewOnly || (vm.record.gtStatusCode != 'IC' && vm.record.gtStatusCode != 'OC')"
+                                id="owningContract" name="owningContract" autocomplete="off" ng-disabled="vm.isScreenReadOnly || (vm.record.gtStatusCode != 'IC' && vm.record.gtStatusCode != 'OC')"
                                 ng-focus="vm.helpModalListener(vm.vari[0].OWNING_CONTRACT, 'Owning_Contract', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:24')" >
                         </div>
                     </div>
