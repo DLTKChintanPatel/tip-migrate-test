@@ -1,4 +1,4 @@
-// LINT_TAG F12C1F97FCE525400DADC9BAC533FD87E46F78ADEE6FB9208F13EBDAA693F29B
+// LINT_TAG 5A3B268815C5788BE0E15D037911B2197C5003DFBADF765CB79E612F093BF6BF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -22,7 +22,6 @@ import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
@@ -51,8 +50,6 @@ import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetNotificationTemplateRequestDTO;
-import com.tiptech.tipqaservices.dto.GetNotificationTemplateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -139,7 +136,7 @@ public class TemperatureControlledMaterialService {
     private InterfaceDAO interfaceDAO;
 
     @Autowired
-    private NotificationTemplateService notificationTemplateService;
+    private ValidationService validationService;
 
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
@@ -162,14 +159,15 @@ public class TemperatureControlledMaterialService {
         }
 
         String errorMessage = validateImSetupRecord(imSetup);
-        if (isNullorEmpty(errorMessage)) {
-            temperatureControlledMaterialDAO.saveObject(imSetup);
-            response.setImSetup(temperatureControlledMaterialDAO.getImSetupByRevision(imSetup.getRevision(), buList));
-        }
-        else {
+        if (!isNullorEmpty(errorMessage)) {
             response.setMessage(errorMessage);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }
+
+        temperatureControlledMaterialDAO.saveObject(imSetup);
+        response.setImSetup(temperatureControlledMaterialDAO.getImSetupByRevision(imSetup.getRevision(), buList));
+
         return response;
     }
 
@@ -1015,22 +1013,8 @@ public class TemperatureControlledMaterialService {
 
     private String validateImSetupRecord(ImSetup imSetup) {
         String errorMessage = "";
-
         if (!isNullorEmpty(imSetup.getMatlOverConsNotifTemplate())) {
-            GetNotificationTemplateRequestDTO notificationTemplateRequestDTO = new GetNotificationTemplateRequestDTO();
-            notificationTemplateRequestDTO.setBusinessUnit(imSetup.getBusinessUnit());
-            notificationTemplateRequestDTO.setModuleType("TCM");
-            GetNotificationTemplateResponseDTO notificationTemplateResponseDTO = notificationTemplateService.getNotificationTemplates(notificationTemplateRequestDTO);
-
-            boolean found = false;
-            for (GNotificationTemplate template : notificationTemplateResponseDTO.getNotificationTemplateList()) {
-                if (template.getDescription().equals(imSetup.getMatlOverConsNotifTemplate())) {
-                    found = true;
-                }
-            }
-            if (!found) {
-                errorMessage = "INVALID_NOTIFICATION_TEMPLATE";
-            }
+            errorMessage = validationService.validateNotificationTemplate(imSetup.getMatlOverConsNotifTemplate(), "TCM", imSetup.getBusinessUnit());
         }
 
         return errorMessage;
