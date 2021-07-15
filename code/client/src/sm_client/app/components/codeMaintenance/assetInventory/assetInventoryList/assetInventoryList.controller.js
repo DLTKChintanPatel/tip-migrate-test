@@ -1,4 +1,4 @@
-// LINT_TAG C6048AA0A6B2155ABC3E90A0A3FA345A81D9DC57CAA4170A64A16DD9C97C7F0A
+// LINT_TAG 19FF3BD2EBACA6D97349F550C0F1BBA49ABA2ECA67569A1927AAD0D87378AD51
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -78,7 +78,9 @@ class AssetInventoryListController extends AssetInventoryController {
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        });
     }
 
     cancelChanges() {
@@ -252,9 +254,10 @@ class AssetInventoryListController extends AssetInventoryController {
             };
         }
         this.domain.assetListGridData.push(row);
+        this.domain.currentGridResults.push(row);
         this.domain.currentSelectedRecord = row;
+        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
         this.updateGridRow();
-        this.findCurrentRecordIndex();
     }
 
     findCurrentRecordIndex () {
