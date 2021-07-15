@@ -26,6 +26,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
         this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.viewPieceGrid = false;
+        this.disableEditPieceLevelData = true;
         this.customRecordRev = "";
         this.originalTimeLapseEvents = [];
         this.invItemNumberGridData = [];
@@ -293,6 +294,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                                 } else {
                                     this.customDataCalcGridData[this.customDataCaptureView[i].elementId] = [];
                                 }
+                            }
+                            if (this.customDataCaptureView[i].dataCaptureLevel === 'P') {
+                                this.disableEditPieceLevelData = false;
                             }
                         }
                         this.loadUILayout();

@@ -1,4 +1,4 @@
-// LINT_TAG 88ACE7691A30810FF9D60D10908AAA06A8E2CD29E05102FD49E3EEFB8CE70E0F
+// LINT_TAG 5011A508F7AEC3D9C276854114177963BDC7F3270A06BA3BB5BD3CD2F1EA49A3
 
 import $log from 'hlog';
 
@@ -16,6 +16,10 @@ class SupplierCategoryDomain {
         this.isCategoryCreating = false;
         this.allAttachmentBarSettings = [];
         this.lastCheckedSupplierCategory = '';
+        this.gridSettings = {};
+        this.originalCategoryListGridData = [];
+        this.currentRecordIndex = -1;
+        this.currentSelectedCategoryRecord = null;
     }
 
     dataModified() {
