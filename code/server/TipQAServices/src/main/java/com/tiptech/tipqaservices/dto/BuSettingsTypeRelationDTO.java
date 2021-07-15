@@ -9,8 +9,10 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
+import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 
 import java.util.List;
 
@@ -21,6 +23,8 @@ public class BuSettingsTypeRelationDTO {
     private List<DmCategory> dmCategories;
     private List<DmCatToAprovals> dmCatToAprovals;
     private List<GApprGroupsToLoginRel> groupsToLoginRels;
+    private List<DmProcessReport> dmProcessReports;
+    private List<GNotificationTemplate> gNotificationTemplates;
 
     public List<GApprGroups> getgApprGroups() {
         return gApprGroups;
@@ -52,5 +56,21 @@ public class BuSettingsTypeRelationDTO {
 
     public void setGroupsToLoginRels(List<GApprGroupsToLoginRel> groupsToLoginRels) {
         this.groupsToLoginRels = groupsToLoginRels;
+    }
+
+    public List<DmProcessReport> getDmProcessReports() {
+        return dmProcessReports;
+    }
+
+    public void setDmProcessReports(List<DmProcessReport> dmProcessReports) {
+        this.dmProcessReports = dmProcessReports;
+    }
+
+    public List<GNotificationTemplate> getgNotificationTemplates() {
+        return gNotificationTemplates;
+    }
+
+    public void setgNotificationTemplates(List<GNotificationTemplate> gNotificationTemplates) {
+        this.gNotificationTemplates = gNotificationTemplates;
     }
 }
