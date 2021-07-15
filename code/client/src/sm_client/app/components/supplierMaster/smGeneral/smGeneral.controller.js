@@ -1,4 +1,4 @@
-// LINT_TAG 3050E3983C9A31BC918B8B6EF79E369A0846BFD9D9C873117925AB5226F8247E
+// LINT_TAG 6AA4FDA478A7AE9DF609B71F94D9E86E043019660C5416571E8C121576622CDB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -424,7 +424,9 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "poYearToDate",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key":       "PO_YEAR_TO_DATE"
+                "helpdoc_key":       "PO_YEAR_TO_DATE",
+                "integerLen":        11,
+                "floatLen":          4
             },
             {
                 "id":                "supplierName",
@@ -455,7 +457,7 @@ class SmGeneralController extends SupplierMasterController {
             },
             {
                 "id":                "paymentYearToDate",
-                "elementType":       "input",
+                "elementType":       "number",
                 "displayLabelID":    "SM_PAYMENT_YEAR_TO_DATE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -464,7 +466,9 @@ class SmGeneralController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "paymentYearToDate",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key":       "PAYMENT_YEAR_TO_DATE"
+                "helpdoc_key":       "PAYMENT_YEAR_TO_DATE",
+                "integerLen":        11,
+                "floatLen":          4
             },
             {
                 "id":                "srCategory",

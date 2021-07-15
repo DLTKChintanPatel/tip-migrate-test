@@ -86,8 +86,14 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_FIRST_RECEIPT}}" >{{vm.vari[0].DATE_OF_FIRST_RECEIPT}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="date" class="form-control " ng-model="vm.domain.queryObject.dateOfFirstReceipt"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_FIRST_RECEIPT, 'Date_First_Receipt', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:8')" >
+                    <tip-date-field 
+                    type="date"
+                    max='2999-12-31'
+                    min='1753-01-01'
+                    ng-model="vm.domain.queryObject.dateOfFirstReceipt"
+                    class-name="form-control" 
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_FIRST_RECEIPT, 'Date_First_Receipt', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:8')"
+                    show-message-in-modal="true"></tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -172,8 +178,14 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_LAST_INPSECTED}}">{{vm.vari[0].DATE_LAST_INSPECTED}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="date" class="form-control " ng-model="vm.domain.queryObject.dateLastInspected"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:17')" >
+                        <tip-date-field 
+                        type="date"
+                        max='2999-12-31'
+                        min='1753-01-01'
+                        ng-model="vm.domain.queryObject.dateLastInspected"
+                        class-name="form-control" 
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:17')"
+                        show-message-in-modal="true"></tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -181,8 +193,14 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_LAST_SKIPPED}}">{{vm.vari[0].DATE_LAST_SKIPPED}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="date" class="form-control " ng-model="vm.domain.queryObject.dateLastSkipped"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:18')" >
+                        <tip-date-field 
+                        type="date"
+                        max='2999-12-31'
+                        min='1753-01-01'
+                        ng-model="vm.domain.queryObject.dateLastSkipped"
+                        class-name="form-control" 
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:18')"
+                        show-message-in-modal="true"></tip-date-field>
                     </div>
                 </div>
             </fieldset>
@@ -263,8 +281,14 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="date" class="form-control " ng-model="vm.domain.queryObject.dateRevised"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:26')" >
+                        <tip-date-field 
+                        type="date"
+                        max='2999-12-31'
+                        min='1753-01-01'
+                        ng-model="vm.domain.queryObject.dateRevised"
+                        class-name="form-control" 
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:26')"
+                        show-message-in-modal="true"></tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
