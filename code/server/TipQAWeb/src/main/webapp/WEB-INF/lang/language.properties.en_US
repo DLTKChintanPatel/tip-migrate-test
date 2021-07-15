@@ -10747,3 +10747,5 @@ DUPLICATE_SERIALIZED_TC_RECORD_EXIST=A duplicate Upper Level Configuration alrea
 R_STATUS = R Status
 ALLOW_USER_TO_EDIT_PIECE_LEVEL_DATA = Allow user to edit piece level dataR_STATUS = R Status
 RSK_ASSESSMENT_EVALUATION_REQUIRED_FOR_TASK=A Risk Assessment Evaluation is required for this Task Code
+DATE_CONTAINMENT_DUE = Date Containment Due
+DATE_CONTAINMENT_COMPLETE = Date Containment Complete
