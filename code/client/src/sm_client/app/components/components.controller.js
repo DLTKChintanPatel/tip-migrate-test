@@ -1,4 +1,4 @@
-// LINT_TAG 5C7D4454AB6025947031B1653A5F9F52F599262BFB5D02FB637C8324D00C83
+// LINT_TAG D0098614900B45F8A50C3D167F37082B102C2214FE7DD36C908E8D095D0309B9
 /**
  * Base controller class
  */
@@ -2761,6 +2761,13 @@ class ComponentController {
             tabElement.css({
                 'display': 'block'
             });
+        }, 0);
+    }
+
+    setFocusOnAParticularCellOfGrid(indexOfTheRow, gridContainer, cellName, timeout) {
+        let dataGrid = getGridInstance(gridContainer);
+        timeout(() => {
+            dataGrid.editCell(indexOfTheRow, cellName);
         }, 0);
     }
 }
