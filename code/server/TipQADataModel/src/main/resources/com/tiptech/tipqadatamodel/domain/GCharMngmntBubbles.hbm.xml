@@ -30,7 +30,7 @@
     </property>
     <property name="bubbleText" type="clob">
       <column name="BUBBLE_TEXT">
-        <comment>Bubble State: stores the recognized text for the bubble. </comment>
+        <comment>Bubble Text: stores the recognized text for the bubble. </comment>
       </column>
     </property>
     <property name="bubbleType" type="string">
@@ -41,6 +41,11 @@
     <property name="mappedField" type="string">
       <column length="30" name="MAPPED_FIELD">
         <comment>Mapped Field: denotes which header field the bubble is mapped to.</comment>
+      </column>
+    </property>
+    <property name="charDimProperties" type="clob">
+      <column name="CHAR_DIM_PROPERTIES">
+        <comment>Characteristics Dimensions Properties: the charecter dimension row values for the bubble. </comment>
       </column>
     </property>
     <property name="businessUnit" type="string">

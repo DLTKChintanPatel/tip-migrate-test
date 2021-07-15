@@ -1,4 +1,4 @@
-// LINT_TAG 3C90C8E5878D6A90FA82DAC61641618E8B2C7204CADF0B884049F0C67E52EB1
+// LINT_TAG 6BD5AD724AA06E80811CF80A584416D14E83210DFA43BCF7B734BE64EE573441
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
@@ -123,6 +123,7 @@ public class CharManagementService {
                 bubbleToSave.setDateModified(dateUtils.getCurrentDBDate());
                 bubbleToSave.setBubbleLocation(StringHelper.stringToClob(bubble.getBubbleLocationString()));
                 bubbleToSave.setBubbleText(StringHelper.stringToClob(bubble.getBubbleTextString()));
+                bubbleToSave.setCharDimProperties(StringHelper.stringToClob(bubble.getCharDimPropertiesString()));
                 bubblesToSave.add(bubbleToSave);
             }
         }

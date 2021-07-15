@@ -46,6 +46,11 @@
         <comment>Mapped Field: denotes which header field the bubble is mapped to.</comment>
       </column>
     </property>
+    <property name="charDimProperties" type="clob">
+      <column name="CHAR_DIM_PROPERTIES">
+        <comment>Characteristics Dimensions Properties: the charecter dimension row values for the bubble. </comment>
+      </column>
+    </property>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">
         <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the

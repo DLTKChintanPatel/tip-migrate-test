@@ -1,4 +1,4 @@
-// LINT_TAG A2509C4E1FB39A3599321CB0A9FBB79431E10EF5B96E0C4C218EFE3662FACC08
+// LINT_TAG 327CE3B044EB6B37E1E6EFEBF40537247DE089E9A9445CB48B2123FAAFFFD3B2
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class GCharManagementHist  extends DomainBase {
+public class GCharManagementHist extends DomainBase {
 
     private long gCharManagementHistPk;
     private long gCharManagementPk;

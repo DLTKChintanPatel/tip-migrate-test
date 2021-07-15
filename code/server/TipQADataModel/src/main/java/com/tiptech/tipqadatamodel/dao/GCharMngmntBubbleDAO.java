@@ -1,4 +1,4 @@
-// LINT_TAG FDB2A152A1E8613C275FECA304161E06B254D4A9682E4326323ED7E01D988A0C
+// LINT_TAG 3E64E90C690A8C0623C384C75A546234E658EF9FB7AD559EFAFD76CEF3F87F95
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
@@ -36,11 +36,15 @@ public class GCharMngmntBubbleDAO extends BaseDAO{
                     BeanUtils.copyProperties(bubble, bubbleResult);
                     bubbleResult.setBubbleLocation(null);
                     bubbleResult.setBubbleText(null);
+                    bubbleResult.setCharDimProperties(null);
                     if(!isNull(bubble.getBubbleLocation())){
                         bubbleResult.setBubbleLocationString(StringHelper.clobToString(bubble.getBubbleLocation()));
                     }
                     if(!isNull(bubble.getBubbleText())){
                         bubbleResult.setBubbleTextString(StringHelper.clobToString(bubble.getBubbleText()));
+                    }
+                    if(!isNull(bubble.getCharDimProperties())){
+                        bubbleResult.setCharDimPropertiesString(StringHelper.clobToString(bubble.getCharDimProperties()));
                     }
                     result.add(bubbleResult);
                 } catch (Exception e) {

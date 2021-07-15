@@ -161,6 +161,7 @@ Begin
         BUBBLE_TEXT nvarchar(MAX) NULL,
         BUBBLE_TYPE nvarchar(1) NULL,
         MAPPED_FIELD nvarchar(30) NULL,
+        CHAR_DIM_PROPERTIES nvarchar(MAX) NULL,
         BUSINESS_UNIT nvarchar(3) NOT NULL,
         DATE_MODIFIED datetime NOT NULL,
         WHO_MODIFIED nvarchar(8) NOT NULL,
@@ -180,9 +181,10 @@ Begin
         BUBBLE_NO numeric(10,0) NOT NULL,
         BUBBLE_LOCATION nvarchar(MAX),
         BUBBLE_STATE nvarchar(1) NULL,
-        BUBBLE_TEXT nvarchar(255) NULL,
+        BUBBLE_TEXT nvarchar(MAX) NULL,
         BUBBLE_TYPE nvarchar(1) NULL,
         MAPPED_FIELD nvarchar(30) NULL,
+        CHAR_DIM_PROPERTIES nvarchar(MAX) NULL,
         BUSINESS_UNIT nvarchar(3) NOT NULL,
         DATE_MODIFIED datetime NOT NULL,
         WHO_MODIFIED nvarchar(8) NOT NULL,
@@ -197,7 +199,7 @@ Begin
       CREATE UNIQUE INDEX G_CHAR_MNGMNT_BUBBLES_HIST001 ON G_CHAR_MNGMNT_BUBBLES_HIST (G_CHAR_MNGMNT_BUBBLES_PK, REVISION);
 
 	end;
-  
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

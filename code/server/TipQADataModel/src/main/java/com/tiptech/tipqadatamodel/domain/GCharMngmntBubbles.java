@@ -1,4 +1,4 @@
-// LINT_TAG C8EAF5A8B510B1A2D537512E90447FF706CF27BCC2B64538AAA7E1BC46A25440
+// LINT_TAG C1ADFBCBBE8EC700DC98DB121D2BDCA50DA121562187A9277F0085F4A5ADB3AD
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Clob;
 import java.util.Date;
 
-public class GCharMngmntBubbles {
+public class GCharMngmntBubbles extends DomainBase {
 
     private long gCharMngmntBubblesPk;
     private long gCharManagementPk;
@@ -19,6 +19,7 @@ public class GCharMngmntBubbles {
     private Clob bubbleText;
     private String bubbleType;
     private String mappedField;
+    private Clob charDimProperties;
     private String businessUnit;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
@@ -129,5 +130,13 @@ public class GCharMngmntBubbles {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public Clob getCharDimProperties() {
+        return charDimProperties;
+    }
+
+    public void setCharDimProperties(Clob charDimProperties) {
+        this.charDimProperties = charDimProperties;
     }
 }
