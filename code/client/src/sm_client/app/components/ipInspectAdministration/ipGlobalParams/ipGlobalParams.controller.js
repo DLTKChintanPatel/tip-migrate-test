@@ -1,4 +1,4 @@
-// LINT_TAG DDD72FF5FFD332B5C95556B9E17BD30B647B2F09BE80373919BE17E036AAE483
+// LINT_TAG 1C0BF2BEA8F43C372E68EAA153E830AAE85270703685613CB0C71F1964DAA02B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -156,6 +156,14 @@ class IpGlobalParamsController extends ComponentController {
         }
     }
 
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpGlobalParamsRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpGlobalParamsRecordIndex < (this.domain.currentGridResults.length - 1);
+    }
+
     checkIfUnsavedDataAvailable () {
         if ( this.domain.dataChanged) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -249,11 +257,16 @@ class IpGlobalParamsController extends ComponentController {
                     } else {
                         //data.data.ipSetup.aqlDflt = `${data.data.ipSetup.aqlDflt}`;
                         this.domain.originalRecord.isActive = 'F';
-                        this.domain.globalParamsGridData[this.domain.currentIpGlobalParamsRecordIndex] = angular.copy(this.domain.originalRecord);
                         this.domain.globalParamsGridData.unshift( data.data.ipSetup );
+                        let index = this.domain.globalParamsGridData.findIndex(row => row.ipSetupPk == this.domain.selectedListRow.ipSetupPk && row.businessUnit == this.domain.selectedListRow.businessUnit);
+                        if (index !== -1) {
+                            this.domain.globalParamsGridData[index] = angular.copy(this.domain.originalRecord);
+                        }
+                        this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] = angular.copy(this.domain.originalRecord);
+                        this.domain.currentGridResults.unshift(data.data.ipSetup);
                         this.domain.currentIpGlobalParamsRecordIndex = 0;
                         this.domain.selectedListRow.isActive = "F";
-                        this.setRecord( data.data.ipSetup );
+                        this.setRecord( this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex] );
                     }
                 }
             } );
