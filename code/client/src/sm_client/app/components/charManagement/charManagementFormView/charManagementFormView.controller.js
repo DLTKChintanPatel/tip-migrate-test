@@ -1,4 +1,4 @@
-// LINT_TAG 2B559E4F644E593A8115466CEBDFEA5520213002640EB87A4775D9151FA61C20
+// LINT_TAG B1831E2E13CF9532EF4A7541ECF1AB68BE9F75CD448A833D3DA843AD04947B26
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -74,17 +74,22 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         self.scope.$on('RECORD_CHANGED', () => {
-            self.reset();
-            self.loadData();
-            self.initHeaderDrawer();
+            // self.reset();
+            self.charManagementRecord = null;
+            self.timeout(() => {
+                self.loadData();
+                self.initUi();
+            }, 10);
         });
     }
 
     initUi() {
-        this.initEventListeners();
-        this.initBubbleCanvas();
-        this.initHeaderDrawer();
-        this.initDropDownLists();
+        this.timeout(() => {
+            this.initEventListeners();
+            this.initBubbleCanvas();
+            this.initHeaderDrawer();
+            this.initDropDownLists();
+        }, 10);
     }
 
     initEventListeners() {
@@ -160,12 +165,19 @@ class CharManagementFormViewController extends CharManagementController {
         this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
         this.domain.bubbleList = [];
         this.domain.updatedBubbleList = [];
-        if (this.panStage) {
-            this.panStage.clear();
-        }
-        if (this.stage) {
-            this.stage.clear();
-        }
+        this.charDimensionsList = [];
+        this.currentBubbleRecord = null;
+        this.currentBubbleRow = null;
+        this.stage = null;
+        this.panStage = null;
+        this.charDimStage = new createjs.Stage("charDim");
+
+        this.critInstructionElement = {
+            "id":         "critInstruction",
+            "isReadOnly": false,
+            "dataSource": self.currentBubbleRow,
+            "bindValue":  "critInstruction"
+        };
 
         this.instance.on('transform', function(e) {
             if (self.panRectangleCommand) {
@@ -280,7 +292,7 @@ class CharManagementFormViewController extends CharManagementController {
             let x, y, width, height, selectCommand;
             let rectangle;
 
-            const mousedownFunc = function(event) {
+            bitmap.on("mousedown", function(event) {
                 if (event.nativeEvent.button == 0) {
                     if (self.listElement.style.display != "none") {
                         self.listElement.style.display = "none";
@@ -299,11 +311,9 @@ class CharManagementFormViewController extends CharManagementController {
                         self.stage.update();
                     }
                 }
-            };
+            });
 
-            bitmap.addEventListener('mousedown', mousedownFunc);
-
-            const pressMoveFunc = function (event) {
+            bitmap.on('pressmove', function (event) {
                 width = event.stageX - x;
                 height = event.stageY - y;
                 if (self.manualMode) {
@@ -311,9 +321,7 @@ class CharManagementFormViewController extends CharManagementController {
                     selectCommand.w  = width;
                     self.stage.update();
                 }
-            };
-
-            bitmap.addEventListener('pressmove', pressMoveFunc);
+            });
 
             self.stage.on('pressup', function(event) {
                 if (self.manualMode) {
@@ -377,8 +385,8 @@ class CharManagementFormViewController extends CharManagementController {
         this.worker.recognize(bufferCanvas.toDataURL())
             .then(({ "data": { text } }) => {
                 if (text && text.length > 2) {
-                    text = text.replaceAll("À", ":");
-                    text = this.replaceSymbolChar(text);
+                    // text = text.replaceAll("À", ":");
+                    // text = this.replaceSymbolChar(text);
                     this.postDetection(text);
                 } else {
                     if (this.detectionParams.rectangle) {
@@ -432,6 +440,8 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     createBalloon(textVal, bx, by, rectangle, rectText) {
+        bx = Math.max(bx, 15);
+        by = Math.max(by, 15);
         let self = this;
         let circle = new createjs.Shape();
         circle.graphics.beginStroke("black").beginFill("#E50000").drawCircle(0, 0, 15);
@@ -454,19 +464,21 @@ class CharManagementFormViewController extends CharManagementController {
             'text':      text,
             'rectangle': rectangle,
             'rectText':  rectText,
-            'location':  this.detectionParams
+            'location':  this.detectionParams,
+            'rStatus':   'A'
         });
         this.stage.addChild(container);
         this.stage.update();
         this.detectionParams = {};
         let bubble = this.balloons[this.balloons.length - 1];
+        container.off("mousedown");
         container.on("mousedown", function (evt) {
             self.bubbleClicked = true;
             if (evt.nativeEvent.button == 0) {
                 if (self.combineMode) {
                     let index = self.bubblesToCombine.findIndex(rec => rec == bubble.id);
                     if (index == -1) {
-                        self.bubblesToCombine.push(bubble.id - 1);
+                        self.bubblesToCombine.push(bubble.id);
                         circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
                     } else {
                         self.bubblesToCombine.splice(index, 1);
@@ -474,23 +486,57 @@ class CharManagementFormViewController extends CharManagementController {
                     }
                     self.stage.update();
                 } else {
-                    angular.element("#myModal").modal("show");
-                    let modalText = document.getElementById("modalText");
-                    modalText.value = bubble.value;
-                    self.currentBalloon = bubble.id;
+                    // angular.element("#myModal").modal("show");
+                    // let modalText = document.getElementById("modalText");
+                    // modalText.value = bubble.value;
+                    if (self.currentBalloon != bubble.id) {
+                        if (!self.charDimensionPaneVisible) {
+                            self.charDimensionPaneVisible = true;
+                            $('#tab_identification').removeClass("col-md-12");
+                            $('#charDimensionPane').removeClass("char-dimension-pane");
+                            $('#tab_identification').addClass("col-md-8");
+                            $('#charDimensionPane').addClass("col-md-4");
+                            $('#charDimensionPane').addClass("char-dimension-pane-active");
+                        } else {
+                            self.updateCharDimProperties(self, self.currentBalloon);
+                        }
+                        self.currentBalloon = bubble.id;
+                        self.currentBubbleRecord = self.domain.bubbleList.find(b => b.bubbleNo == bubble.id);
+                        if (self.currentBubbleRecord) {
+                            self.charDimensionsList = JSON.parse(self.currentBubbleRecord.charDimPropertiesString);
+                            self.currentBubbleRow = (self.charDimensionsList && self.charDimensionsList.length > 0) ?
+                                self.charDimensionsList[0] : {};
+                            self.currentBubbleRowIndex = 0;
+                        }
+                        self.updateCharDim(self, self.currentBubbleRecord.bubbleTextString);
+                    } else {
+                        self.updateCharDimProperties(self, self.currentBalloon);
+                        self.currentBalloon = -1;
+                        self.currentBubbleRecord = null;
+                        self.charDimensionsList = [];
+                        self.currentBubbleRow = null;
+                        self.charDimensionPaneVisible = false;
+                        $('#tab_identification').removeClass("col-md-8");
+                        $('#charDimensionPane').removeClass("col-md-4");
+                        $('#charDimensionPane').removeClass("char-dimension-pane-active");
+                        $('#tab_identification').addClass("col-md-12");
+                        $('#charDimensionPane').addClass("char-dimension-pane");
+                    }
+
+                    self.scope.$apply();
                 }
             } else {
                 self.currentBalloon = bubble.id;
                 self.bubbleRightClicked = true;
             }
         });
-        rectangle.on("mousedown", function (evt) {
-            // alert("Balloon No: " + balloons[id].id + "\nValue: " + balloons[id].value);
-            angular.element("#myModal").modal("show");
-            let modalText = document.getElementById("modalText");
-            modalText.value = bubble.value;
-            self.currentBalloon = bubble.id;
-        });
+        // rectangle.on("mousedown", function (evt) {
+        //     // alert("Balloon No: " + balloons[id].id + "\nValue: " + balloons[id].value);
+        //     angular.element("#myModal").modal("show");
+        //     let modalText = document.getElementById("modalText");
+        //     modalText.value = bubble.value;
+        //     self.currentBalloon = bubble.id;
+        // });
         if (self.autoScans.length > 0)  {
             if (!self.autoScanOngoing) {
                 self.autoScans = [];
@@ -590,22 +636,26 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     reset(onlyStage) {
-        this.initBubbleCanvas();
         this.panStage.clear();
         this.stage.clear();
+        this.initBubbleCanvas();
         this.fileLoaded = false;
         if (!onlyStage) {
             let canvas = document.getElementById("demoCanvas");
             const ctx1 = canvas.getContext('2d');
+            $("#demoCanvas").off();
             ctx1.clearRect(0, 0, canvas.width, canvas.height);
             canvas = document.getElementById("cropped");
             const ctx2 = canvas.getContext('2d');
+            $("#canvas").off();
             ctx2.clearRect(0, 0, canvas.width, canvas.height);
             canvas = document.getElementById("original");
             const ctx3 = canvas.getContext('2d');
+            $("#original").off();
             ctx3.clearRect(0, 0, canvas.width, canvas.height);
             canvas = document.getElementById("cornerPan");
             const ctx4 = canvas.getContext('2d');
+            $("#cornerPan").off();
             ctx4.clearRect(0, 0, canvas.width, canvas.height);
         }
     }
@@ -709,13 +759,14 @@ class CharManagementFormViewController extends CharManagementController {
             return b - a;
         });
         let combinedText = "";
-        let combinedX = this.balloons[this.bubblesToCombine[0]].location.x;
-        let combinedY = this.balloons[this.bubblesToCombine[0]].location.y;
-        let combinedHeight = this.balloons[this.bubblesToCombine[0]].location.height;
-        let combinedWidth = this.balloons[this.bubblesToCombine[0]].location.width;
+        let balloon = this.balloons.find(b => b.id == this.bubblesToCombine[0] && b.rStatus == "A");
+        let combinedX = balloon.location.x;
+        let combinedY = balloon.location.y;
+        let combinedHeight = balloon.location.height;
+        let combinedWidth = balloon.location.width;
         let removeList = [];
         for (let i = 0; i < this.bubblesToCombine.length; i++) {
-            let balloon = this.balloons[this.bubblesToCombine[i]];
+            balloon = this.balloons.find(b => b.id == this.bubblesToCombine[i] && b.rStatus == "A");
             combinedText = balloon.value + combinedText;
             if (balloon.location.x < combinedX) {
                 if (balloon.location.x + balloon.location.width > combinedX + combinedWidth) {
@@ -774,8 +825,9 @@ class CharManagementFormViewController extends CharManagementController {
             this.balloons.sort(function(a, b) {
                 return a.id - b.id;
             });
-            this.bubblesToCombine.push(this.currentBalloon - 1);
-            this.balloons[this.currentBalloon - 1].circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
+            this.bubblesToCombine.push(this.currentBalloon);
+            let balloon = this.balloons.find(b => b.id == this.currentBalloon && b.rStatus == "A");
+            balloon.circle.graphics.clear().beginStroke("black").beginFill("#0000E5").drawCircle(0, 0, 15);
             this.stage.update();
             this.combineMode = true;
             let mergeLabel = document.getElementById("mergeLabel");
@@ -857,16 +909,16 @@ class CharManagementFormViewController extends CharManagementController {
         this.panStage.update();
     }
 
-    modalOkClicked() {
-        var modalText = document.getElementById("modalText");
-        if (modalText) {
-            if (modalText.value != this.balloons[this.currentBalloon].value) {
-                this.balloons[this.currentBalloon].rectText.text = modalText.value;
-                this.balloons[this.currentBalloon].value = modalText.value;
-            }
-        }
-        this.stage.update();
-    }
+    // modalOkClicked() {
+    //     var modalText = document.getElementById("modalText");
+    //     if (modalText) {
+    //         if (modalText.value != this.balloons[this.currentBalloon].value) {
+    //             this.balloons[this.currentBalloon].rectText.text = modalText.value;
+    //             this.balloons[this.currentBalloon].value = modalText.value;
+    //         }
+    //     }
+    //     this.stage.update();
+    // }
 
     headerUiFields() {
         this.charManageDrawerView = [
@@ -1466,6 +1518,7 @@ class CharManagementFormViewController extends CharManagementController {
             "businessUnit":         this.userData.businessUnit,
             "rStatus":              "A"
         };
+        bubble.charDimPropertiesString = this.initCharDimProperties(text);
         this.domain.bubbleList.push(bubble);
         this.domain.updatedBubbleList.push(lodash.cloneDeep(bubble));
         this.stage.update();
@@ -1507,7 +1560,7 @@ class CharManagementFormViewController extends CharManagementController {
 
         if (!removeList) {
             removeList = [];
-            removeList.push(this.balloons[this.currentBalloon - 1]);
+            removeList.push(this.balloons.find(b => b.id == this.currentBalloon && b.rStatus == "A"));
         }
 
         removeList.sort(function(a, b) {
@@ -1515,12 +1568,14 @@ class CharManagementFormViewController extends CharManagementController {
         });
         let decr = 0;
 
-        for (let i = removeList[0].id - 1; i < this.balloons.length; i++) {
+        let index = this.balloons.findIndex(b => b.id == removeList[0].id && b.rStatus == "A");
+        for (let i = index; i < this.balloons.length; i++) {
             let bubble = this.balloons[i];
             let findIndex = removeList.findIndex(b => b.id == bubble.id);
             if (findIndex > -1) {
                 this.stage.removeChild(bubble.rectangle);
                 this.stage.removeChild(bubble.container);
+                bubble.rStatus = 'I';
                 this.bubbleUpdated(bubble.id, 0, true);
                 decr++;
             } else {
@@ -1571,10 +1626,10 @@ class CharManagementFormViewController extends CharManagementController {
             };
             this.domain.bubbleList[bubbleIndex].bubbleTextString = text;
             this.domain.bubbleList[bubbleIndex].bubbleLocationString = JSON.stringify(bubbleLocation);
+            this.domain.bubbleList[bubbleIndex].charDimPropertiesString = this.initCharDimProperties(text);
             let updatedIndex = this.domain.updatedBubbleList.findIndex(b => id == b.bubbleNo);
             if (updatedIndex > -1) {
-                this.domain.updatedBubbleList[updatedIndex].bubbleTextString = text;
-                this.domain.updatedBubbleList[updatedIndex].bubbleLocationString = JSON.stringify(bubbleLocation);
+                this.domain.updatedBubbleList[updatedIndex] = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
             } else {
                 this.domain.updatedBubbleList.push(lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]));
             }
@@ -1583,23 +1638,11 @@ class CharManagementFormViewController extends CharManagementController {
 
     toggleOverlay() {
         if (this.toggledOverlay) {
-            this.charDimensionPaneVisible = false;
-            $('#tab_identification').removeClass("col-md-8");
-            $('#charDimensionPane').removeClass("col-md-4");
-            $('#charDimensionPane').removeClass("char-dimension-pane-active");
-            $('#tab_identification').addClass("col-md-12");
-            $('#charDimensionPane').addClass("char-dimension-pane");
             this.toggledOverlay = false;
             if (this.charManagementRecord.gCharManagementPk) {
                 this.loadBubbles();
             }
         } else {
-            this.charDimensionPaneVisible = true;
-            $('#tab_identification').removeClass("col-md-12");
-            $('#charDimensionPane').removeClass("char-dimension-pane");
-            $('#tab_identification').addClass("col-md-8");
-            $('#charDimensionPane').addClass("col-md-4");
-            $('#charDimensionPane').addClass("char-dimension-pane-active");
             this.toggledOverlay = true;
             this.reset();
             this.loadData();
@@ -1618,6 +1661,118 @@ class CharManagementFormViewController extends CharManagementController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    initCharDimProperties(text) {
+        let textRows = text.split('\n');
+        let charDimList = [];
+        textRows.forEach(row => {
+            if (row.length > 0) {
+                let propertyRow = {
+                    "critCode":        "",
+                    "characteristic":  "",
+                    "toleranceType":   "",
+                    "multi":           "",
+                    "valueType":       "V",
+                    "UoM":             "",
+                    "critInstruction": "",
+                    "primary":         "",
+                    "secondary":       "",
+                    "tertiary":        ""
+                };
+                charDimList.push(propertyRow);
+            }
+        });
+        return JSON.stringify(charDimList);
+    }
+
+    updateCharDimProperties(self, id) {
+        if (self.charDimEdited) {
+            self.charDimensionsList[self.currentBubbleRowIndex] = self.currentBubbleRow;
+            self.currentBubbleRecord.charDimPropertiesString = JSON.stringify(self.charDimensionsList);
+            let updatedIndex = self.domain.updatedBubbleList.findIndex(b => id == b.bubbleNo);
+            if (updatedIndex > -1) {
+                self.domain.updatedBubbleList[updatedIndex] = lodash.cloneDeep(self.currentBubbleRecord);
+            } else {
+                self.domain.updatedBubbleList.push(lodash.cloneDeep(self.currentBubbleRecord));
+            }
+            self.charDimEdited = false;
+        }
+    }
+
+    charDimModified() {
+        this.charDimEdited = true;
+        this.dataModified();
+    }
+
+    updateCharDim(self, text) {
+        self.clearCharDimModal(self);
+        let textList = text.split('\n');
+        textList.pop();
+        let index = 1;
+        textList.forEach(t => {
+            self.addTextToCharDim(self, t, index++);
+        });
+        self.charDimStage.update();
+    }
+
+    addTextToCharDim(self, text, index) {
+        let html = document.createElement('div');
+        html.id = 'charDimText';
+        html.innerHTML = self.prepareGdtSymbol(text);
+        html.contentEditable = true;
+        html.style.height = '25px';
+        /* html.style.width =  "200px"; */
+        html.style.width =  text.length * 12 + "px";
+        html.style.position = "absolute";
+        html.style.top = '20px';
+        html.style.left = '20px';
+        html.style.border = "none";
+        html.style.resize = "none";
+        html.oninput = function(evt) {
+            html.style.width = self.replaceSpanTags(html.innerHTML).length * 12 + "px";
+            // html.style.width = html.value * 9 + "px"
+        };
+        // html.onclick = function(evt) {
+        //     alert("Charecteristics: " + self.parseCharecteristics(text)
+        //         + "\nMulti: " + self.parseMulti(text)
+        //         + "\nTolerance: " + self.parseTolerance(text)
+        //         + "\nDatum: " + self.parseDatum(text)
+        //         + "\nTarget: " + self.parseTarget(text)
+        //         + "\nNotes: " + self.parseNotes(text));
+        //     // html.style.width = html.value * 9 + "px"
+        // };
+        let charBody = document.getElementById('charBody');
+        charBody.appendChild(html);
+
+        let gg = new createjs.DOMElement(html);
+        gg.x = 20;
+        gg.y = 25 * index;
+        self.charDimStage.addChild(gg);
+    }
+
+    replaceSpanTags(text) {
+        return text.replace(/<\/?span[^>]*>/g, "");
+    }
+
+    clearCharDimModal(self) {
+        self.charDimStage.clear();
+        let charBody = document.getElementById('charBody');
+        while (charBody.childElementCount > 1) {
+            charBody.removeChild(charBody.lastElementChild);
+        }
+    }
+
+    prepareGdtSymbol(text) {
+        let gdt = [ ":", "~", "!", "#", "$", "%", ">", "<", "?", "]", ";", "\\", "^", "&", "*", "[", "_", "{", "}" ];
+        let subst = [ "À", "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
+
+        for (let i = 0; i < gdt.length; i++) {
+            if (text.includes(subst[i])) {
+                text = text.replaceAll(subst[i], "<span class='gdtSymbolSpan'>" + gdt[i] + "</span>");
+            }
+        }
+        return text;
     }
 }
 
