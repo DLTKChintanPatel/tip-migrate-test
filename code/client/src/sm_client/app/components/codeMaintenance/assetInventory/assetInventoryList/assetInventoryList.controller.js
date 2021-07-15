@@ -1,4 +1,4 @@
-// LINT_TAG 19FF3BD2EBACA6D97349F550C0F1BBA49ABA2ECA67569A1927AAD0D87378AD51
+// LINT_TAG C46152E37976B319F30DDD9EB2F0619ACEFC57A0263F75313DD9C8A80111FFBA
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -418,7 +418,9 @@ class AssetInventoryListController extends AssetInventoryController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
+        let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns(columns);
             if ( refreshColumnOnly ) {
                 return;
             }
