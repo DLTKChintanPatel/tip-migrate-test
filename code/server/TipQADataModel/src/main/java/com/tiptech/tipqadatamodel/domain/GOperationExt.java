@@ -29,6 +29,7 @@ public class GOperationExt extends DomainBase{
     private String appliesToMfg;
     private String cloneAssociatedSpecInst;
     private String approvalGroup;
+    private String allowEditPieceLevelData;
 
     public String getAppliesToMfg() {
         return appliesToMfg;
@@ -184,5 +185,13 @@ public class GOperationExt extends DomainBase{
 
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
+    }
+
+    public String getAllowEditPieceLevelData() {
+        return allowEditPieceLevelData;
+    }
+
+    public void setAllowEditPieceLevelData(String allowEditPieceLevelData) {
+        this.allowEditPieceLevelData = allowEditPieceLevelData;
     }
 }
