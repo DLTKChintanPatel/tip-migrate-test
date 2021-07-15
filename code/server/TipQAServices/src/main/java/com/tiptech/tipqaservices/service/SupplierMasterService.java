@@ -1,4 +1,4 @@
-// LINT_TAG A27533155903AF20E86BD65471933CFB43D2F13019B7D8D1875A9D895F00E064
+// LINT_TAG 4C20E8808B01C2FED41F5192A2EFCC7C9B0B08B0553F5C42C7D9098532F50EF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -154,6 +154,7 @@ import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
@@ -378,6 +379,9 @@ public class SupplierMasterService {
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+
+    @Autowired
+    private NonconformanceService nonconformanceService;
 
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
@@ -1313,6 +1317,23 @@ public class SupplierMasterService {
     public VendorReportSetupSaveResponseDTO createOrUpdateVendorReportSetup ( VendorReportSetupSaveRequestDTO request ) throws Exception {
 
         VendorReportSetupSaveResponseDTO response = new VendorReportSetupSaveResponseDTO();
+
+        if (!isNullorEmpty(request.getRatingAlertUser())) {
+            validationAssignToDataResponseDTO invalidRatingAlertUser = null;
+            try {
+                invalidRatingAlertUser = nonconformanceService.validateLoginId(request.getRatingAlertUser());
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                invalidRatingAlertUser = new validationAssignToDataResponseDTO();
+                invalidRatingAlertUser.setMessage(e.getMessage());
+                invalidRatingAlertUser.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+
+            if (!isNullorEmpty(invalidRatingAlertUser.getMessage())) {
+                response.setMessage("The login Id is invalid");
+                return response;
+            }
+        }
 
         boolean isSuccess = false;
         boolean canSave = false;
