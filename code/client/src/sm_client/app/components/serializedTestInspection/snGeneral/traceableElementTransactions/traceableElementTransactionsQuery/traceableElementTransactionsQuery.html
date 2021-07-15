@@ -202,13 +202,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4">
-                                <label ng-attr-title="{{vm.vari[0].ENGINEERING}}">{{vm.vari[0].ENGINEERING}} <div id="engineering" dx-check-box='{value: false}' ng-model="vm.domain.queryObject.engineering" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:23')"></div> </label>
+                                <label ng-attr-title="{{vm.vari[0].ENGINEERING}}">{{vm.vari[0].ENGINEERING}} <div id="engineering" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.engineering" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:23')"></div> </label>
                             </div>
                             <div class="col-md-4">
-                                <label ng-attr-title="{{vm.vari[0].MANUFACTURING}}">{{vm.vari[0].MANUFACTURING}} <div id="manufacturing1" dx-check-box='{value: false}' ng-model="vm.domain.queryObject.manufacturing" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:24')"></div> </label>
+                                <label ng-attr-title="{{vm.vari[0].MANUFACTURING}}">{{vm.vari[0].MANUFACTURING}} <div id="manufacturing1" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.manufacturing" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:24')"></div> </label>
                             </div>
                             <div class="col-md-4">
-                                <label ng-attr-title="{{vm.vari[0].PHANTOM}}">{{vm.vari[0].PHANTOM}} <div id="phantom" dx-check-box='{value: false}' ng-model="vm.domain.queryObject.phantom" ng-focus="vm.helpModalListener(vm.vari[0].PHANTOM, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:25')"></div> </label>
+                                <label ng-attr-title="{{vm.vari[0].PHANTOM}}">{{vm.vari[0].PHANTOM}} <div id="phantom" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.phantom" ng-focus="vm.helpModalListener(vm.vari[0].PHANTOM, 'Item_Type_GB', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:25')"></div> </label>
                             </div>
                         </div>
                     </fieldset>
