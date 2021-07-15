@@ -1,4 +1,4 @@
-// LINT_TAG 32D51E739BEFA45B28AED72805F207A36BFB60FA1742EF7BC0C8D76F6FE00505
+// LINT_TAG 25C943415C80DD9BE31DB814AE16FC1ADF60066B2CAA53CFC016F3C27A85BBF4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,7 +6,6 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick, getToolBarConfig,
     initGridStateStoring, getAllSortOptions } from '../grid/grid.controller';
-import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
@@ -207,15 +206,6 @@ class SupplierCategoryController extends ComponentController {
                 self.qicWeightsGridConfig = self.getQualitativeScaleFactorsGridConfig(self); //Need to pass this variable to access scope in customizeColumns property
             });
         }
-
-        this.descElement = {
-            "id":               "tadesc",
-            "isReadOnly":       this.domain.isSrSetupReadOnly,
-            "dataSource":       this.ta,
-            "bindValue":        "srCategoryDescription",
-            "ngChangeEvent":    "updateField",
-            "isSummaryElement": true
-        };
 
         $scope.$on('tip:logout', (event) => {
             $log.info("SupplierCategoryController tip:logout");
@@ -502,7 +492,7 @@ class SupplierCategoryController extends ComponentController {
     updateCategoryInfo() {
         // generalTab
         this.srCategory = this.srCategorySpecificData.supplierCategory.srCategory;
-        this.ta.srCategoryDescription = this.srCategorySpecificData.supplierCategory.srCategoryDesc;
+        this.srCategoryDesc = this.srCategorySpecificData.supplierCategory.srCategoryDesc;
         this.calcActiveOrCal = this.srCategorySpecificData.supplierCategory.calcActiveOrCal;
         this.dormantInactiveMonths = this.srCategorySpecificData.supplierCategory.dormantInactiveMonths;
         this.srCertFromSmPn = this.srCategorySpecificData.supplierCategory.srCertFromSmPn;
@@ -651,7 +641,7 @@ class SupplierCategoryController extends ComponentController {
         this.recDeliveryScaleData = [];
         // generalTab
         this.srCategory = "";
-        this.ta.srCategoryDescription = "";
+        this.srCategoryDesc = "";
         this.calcActiveOrCal = "";
         this.dormantInactiveMonths = "";
         this.srCertFromSmPn = "";
@@ -1171,7 +1161,7 @@ class SupplierCategoryController extends ComponentController {
             "isQicWeightsUpdating":             this.isQicWeightsUpdating,
             "isCommentsUpdating":               this.commentOriginal != this.comment ? true : false,
             "srCategory":                       angular.uppercase(this.srCategory),
-            "srCategoryDesc":                   this.ta.srCategoryDescription,
+            "srCategoryDesc":                   this.srCategoryDesc,
             "calcActiveOrCal":                  this.calcActiveOrCal,
             "dormantInactiveMonths":            this.dormantInactiveMonths,
             "srCertFromSmPn":                   this.srCertFromSmPn,
@@ -1738,12 +1728,6 @@ class SupplierCategoryController extends ComponentController {
                 break;
         }
         return doLogout;
-    }
-
-    openZoomMemoForm(element) {
-        this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show");
-        openZoomMemoForm(this);
     }
 
     drilldownHistoryRevisedBy(index) {
