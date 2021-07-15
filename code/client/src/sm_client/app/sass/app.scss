@@ -5094,3 +5094,15 @@ a.title, a > span.title {
   width: 80%;
 }
 
+.char-dimension-pane {
+  width: 0%;
+  border: 0px;
+  display: none;
+}
+
+.char-dimension-pane-active {
+  height: 100%;
+  border-left: 2px solid black;
+  background-color: #e1e5eC;
+}
+
