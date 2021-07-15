@@ -1,4 +1,4 @@
-// LINT_TAG 3E13D9B478D242DC9194D46F4A3FA9AA5C4B4B5B779C79E546ADC32B9D38D4E8
+// LINT_TAG F610993CDDD4D24ACC43C495880A95F0ED9986808F6856B69FA9D6B7AD5AB1A8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -345,6 +345,16 @@ public class NotificationTemplateService {
         if (errorMsgHeader == null) {
             errorMsgHeader = "";
         }
+        String toList = emailMsg.getRecipntEmailAddr();
+        if (toList == null) {
+            toList = "";
+        } else {
+            toList = toList.trim();
+        }
+        if (StringUtils.isNotEmpty(emailMsg.getRecipntEmailAddr2())) {
+            toList = toList + (toList.endsWith(";") ? "" : ";") + emailMsg.getRecipntEmailAddr2().trim();
+        }
+        toList = toList.replaceAll(";", ",");
         String ccList = emailMsg.getCcEmailAddr();
         if (ccList == null) {
             ccList = "";
@@ -360,8 +370,7 @@ public class NotificationTemplateService {
                     emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), emailOptions.smtpUserName,
                     emailOptions.decryptPassword(emailOptions.smtpPwd), Boolean.parseBoolean(emailOptions.smtpUserAuth),
                     Boolean.parseBoolean(emailOptions.smtpUseTLS)), emailMsg.getFromEmail(), emailOptions.smtpUserName,
-                    emailMsg.getRecipntEmailAddr() != null ? emailMsg.getRecipntEmailAddr().replaceAll(";", ",") : "",
-                    ccList, emailMsg.getSubject(), emailMsg.getContent(), today);
+                    toList, ccList, emailMsg.getSubject(), emailMsg.getContent(), today);
             emailMsg.setrStatus("D");
             emailMsg.setSentDate(today);
             emailMsg.setBothMessageText(successMessage);
@@ -798,14 +807,14 @@ public class NotificationTemplateService {
             final int limit = 255;
             StringBuilder sb1 = new StringBuilder(limit);
             StringBuilder sb2 = new StringBuilder(limit);
-            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
 
             String toEmails1 = sb1.toString();
             String toEmails2 = sb2.toString();
 
             sb1.setLength(0);
             sb2.setLength(0);
-            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
 
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
@@ -851,14 +860,14 @@ public class NotificationTemplateService {
             final int limit = 255;
             StringBuilder sb1 = new StringBuilder(limit);
             StringBuilder sb2 = new StringBuilder(limit);
-            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
 
             String toEmails1 = sb1.toString();
             String toEmails2 = sb2.toString();
 
             sb1.setLength(0);
             sb2.setLength(0);
-            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
 
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
@@ -1182,14 +1191,14 @@ public class NotificationTemplateService {
                 final int limit = 255;
                 StringBuilder sb1 = new StringBuilder(limit);
                 StringBuilder sb2 = new StringBuilder(limit);
-                boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+                boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
 
                 String toEmails1 = sb1.toString();
                 String toEmails2 = sb2.toString();
 
                 sb1.setLength(0);
                 sb2.setLength(0);
-                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
 
                 String ccEmails1 = sb1.toString();
                 String ccEmails2 = sb2.toString();
@@ -1429,14 +1438,14 @@ public class NotificationTemplateService {
             final int limit = 255;
             StringBuilder sb1 = new StringBuilder(limit);
             StringBuilder sb2 = new StringBuilder(limit);
-            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
 
             String toEmails1 = sb1.toString();
             String toEmails2 = sb2.toString();
 
             sb1.setLength(0);
             sb2.setLength(0);
-            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
 
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
@@ -1503,14 +1512,14 @@ public class NotificationTemplateService {
             final int limit = 255;
             StringBuilder sb1 = new StringBuilder(limit);
             StringBuilder sb2 = new StringBuilder(limit);
-            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
 
             String toEmails1 = sb1.toString();
             String toEmails2 = sb2.toString();
 
             sb1.setLength(0);
             sb2.setLength(0);
-            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
 
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
@@ -2858,14 +2867,14 @@ public class NotificationTemplateService {
                 final int limit = 255;
                 StringBuilder sb1 = new StringBuilder(limit);
                 StringBuilder sb2 = new StringBuilder(limit);
-                boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+                boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
 
                 String toEmails1 = sb1.toString();
                 String toEmails2 = sb2.toString();
 
                 sb1.setLength(0);
                 sb2.setLength(0);
-                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
 
                 String ccEmails1 = sb1.toString();
                 String ccEmails2 = sb2.toString();
@@ -3128,14 +3137,14 @@ public class NotificationTemplateService {
                 final int limit = 255;
                 StringBuilder sb1 = new StringBuilder(limit);
                 StringBuilder sb2 = new StringBuilder(limit);
-                boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+                boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
 
                 String toEmails1 = sb1.toString();
                 String toEmails2 = sb2.toString();
 
                 sb1.setLength(0);
                 sb2.setLength(0);
-                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
 
                 String ccEmails1 = sb1.toString();
                 String ccEmails2 = sb2.toString();
@@ -3277,10 +3286,11 @@ public class NotificationTemplateService {
             List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
             final int limit = 255;
             StringBuilder sb1 = new StringBuilder(limit);
-            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+            StringBuilder sb2 = new StringBuilder(limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
 
             String toEmails1 = sb1.toString();
-            String toEmails2 = sb1.toString();
+            String toEmails2 = sb2.toString();
             Date today = dateUtils.getCurrentDBDate();
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, currentUser.getSupervisor(), rtype, primlog,
                     "", toEmails1, toEmails2, "", "", today, false);
@@ -3804,14 +3814,14 @@ public class NotificationTemplateService {
         final int limit = 255;
         StringBuilder sb1 = new StringBuilder(limit);
         StringBuilder sb2 = new StringBuilder(limit);
-        boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+        boolean allFit = buildEmailStrings(toEmails, sb1, sb2, limit);
 
         String toEmails1 = sb1.toString();
         String toEmails2 = sb2.toString();
 
         sb1.setLength(0);
         sb2.setLength(0);
-        boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+        boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb2, limit);
 
         String ccEmails1 = sb1.toString();
         String ccEmails2 = sb2.toString();
