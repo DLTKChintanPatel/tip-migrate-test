@@ -1,4 +1,4 @@
-// LINT_TAG 645468C2349A13999E912D84C93C756C1885923B6610DBC9964E50F1A5D2137E
+// LINT_TAG 6858CE8A8B0D7D1828497A784DE7C6D821CA0BCA4B53320864DD2FC49DBAB700
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -404,9 +404,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                         .then(() => {
                             this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
                         });
-                    if (data[i].ncProLogPk == 0) {
-                        this.setParamOnError();
-                    } else {
+                    if (data[i].ncProLogPk != 0) {
                         this.multiSelectLoginIdFindForm = false;
                     }
                 }
@@ -418,7 +416,6 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                     .then(() => {
                         this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
                     });
-                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -430,9 +427,6 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                             .then(() => {
                                 this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
                             });
-                        if (this.oldRecord.ncProLogPk != 0) {
-                            this.loadProjectToNcrApprovalData();
-                        }
                     } else {
                         let warningMessage = this.getVariMessage(result.data.message);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -451,11 +445,6 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                 }
             });
         }
-    }
-
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
     }
 
     getCurrentDate() {

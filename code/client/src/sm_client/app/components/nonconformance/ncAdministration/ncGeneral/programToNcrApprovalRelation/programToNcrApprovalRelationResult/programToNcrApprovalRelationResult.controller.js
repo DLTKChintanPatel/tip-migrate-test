@@ -1,4 +1,4 @@
-// LINT_TAG 2401113044FBC4CAD6A9309B9557F173A72218F7B3A2EA6CA63447CC00F2E33E
+// LINT_TAG CE317D21D99DD9FD7F138871F91BD302EFFF135F8FC3A1336173507C11D445C8
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -404,9 +404,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                         .then(() => {
                             this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
                         });
-                    if (data[i].ncProgramToLoginPk == 0) {
-                        this.setParamOnError();
-                    } else {
+                    if (data[i].ncProgramToLoginPk != 0) {
                         this.multiSelectLoginIdFindForm = false;
                     }
                 }
@@ -418,7 +416,6 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                     .then(() => {
                         this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
                     });
-                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -430,9 +427,6 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                             .then(() => {
                                 this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
                             });
-                        if (this.oldRecord.ncProgramToLoginPk != 0) {
-                            this.loadProgramToNcrApprovalData();
-                        }
                     } else {
                         let warningMessage = this.getVariMessage(result.data.message);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -451,11 +445,6 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                 }
             });
         }
-    }
-
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
     }
 
     getCurrentDate() {
