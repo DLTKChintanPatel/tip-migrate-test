@@ -15,6 +15,8 @@ DECLARE
   oldBusUnit VARCHAR2(3 CHAR);
   newGroup  NUMBER(10,0);
   newAtSn  NUMBER(10,0);
+  lastNewGroup  NUMBER(10,0);
+  lastOldGroup  NUMBER(10,0);
   znext_id_cnt NUMBER;
   
   cursor old_attach_cur is
@@ -48,42 +50,54 @@ BEGIN
 	  FOR rec in old_attach_cur
 	  LOOP
 
-    --insert new z_next_id for each new business unit if there is non
+		--insert new z_next_id for each new business unit if there is non
 		IF rec.business_unit <> oldBusUnit THEN
-      select count(1) into znext_id_cnt from z_next_id where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = rec.business_unit;
-      if znext_id_cnt < 1 then
-        insert into z_next_id (table_name, field_name, next_id, business_unit) values ('G_GRP_TO_ATTACH', 'ATTACHMENT_GRP', 1, rec.business_unit);
-      end if;
-      
-      select count(1) into znext_id_cnt from z_next_id where table_name = 'G_CRIT_ATTACH' and field_name = 'ATTACHMENT' and business_unit = rec.business_unit;
+			select count(1) into znext_id_cnt from z_next_id where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = rec.business_unit;
 			if znext_id_cnt < 1 then
-				insert into z_next_id (table_name, field_name, next_id, business_unit) values ('G_CRIT_ATTACH', 'ATTACHMENT', 1, rec.business_unit);
-      end if;  
+				insert into z_next_id (table_name, field_name, next_id, business_unit) values ('G_GRP_TO_ATTACH', 'ATTACHMENT_GRP', 0, rec.business_unit);
+			end if;
+      
+			select count(1) into znext_id_cnt from z_next_id where table_name = 'G_CRIT_ATTACH' and field_name = 'ATTACHMENT' and business_unit = rec.business_unit;
+			if znext_id_cnt < 1 then
+				insert into z_next_id (table_name, field_name, next_id, business_unit) values ('G_CRIT_ATTACH', 'ATTACHMENT', 0, rec.business_unit);
+			end if;  
 		END IF;
 		
-    --Find next attachmentGrp
-		select next_id into newGroup from z_next_id where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = rec.business_unit;
-		newGroup := newGroup + 1;
 		
+		---------- Handle attachments ------------
 		--Find next at_sn
 		select next_id into newAtSn from z_next_id where table_name = 'G_CRIT_ATTACH' and field_name = 'ATTACHMENT' and business_unit = rec.business_unit;
 		newAtSn := newAtSn + 1;
-    
-		oldBusUnit := rec.business_unit;
-    
-    
-    --insert attachment in new table
-	    insert into G_GRP_TO_ATTACH (attachment_grp, at_sn, at_rev, r_status, business_unit) values (newGroup, newAtSn, 0, 'A', rec.business_unit);
+		
+		--insert attachment in new table
 	    insert into G_CRIT_ATTACH (at_sn, at_rev, filename, store_file, attachment, business_unit, store_doc, dmsn, dmsn_business_unit, doc_rev, doc_viewed, proprietary)
 	      values (newAtSn, 0, rec.filename, rec.store_file, (select attachment from DM_CRIT_ATTACH where at_sn = rec.at_sn and at_rev = rec.at_rev and business_unit = rec.business_unit), rec.business_unit, rec.store_doc, rec.dmsn, rec.dmsn_business_unit, rec.doc_rev, rec.doc_viewed, rec.proprietary);
-	
 		--update z_next_id with last used numbers
-		update z_next_id set next_id = newGroup where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = rec.business_unit;
 		update z_next_id set next_id = newAtSn where table_name = 'G_CRIT_ATTACH' and field_name = 'ATTACHMENT' and business_unit = rec.business_unit;
-
-		--Update the task code with new attachment group
-		update G_TASK_CODE set ATTACH_GRP_TASK_PLAN = newGroup where TASK_CODE = rec.task_code and BUSINESS_UNIT = rec.business_unit;
+		
+		
+		if lastOldGroup = rec.attachment_grp and rec.business_unit = oldBusUnit then
+			Begin
+				newGroup := lastNewGroup;
+			End;
+		else 
+			Begin
+				--Find next attachmentGrp
+				select next_id into newGroup from z_next_id where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = rec.business_unit;
+				newGroup := newGroup + 1;
+				--update z_next_id with last used numbers
+				update z_next_id set next_id = newGroup where table_name = 'G_GRP_TO_ATTACH' and field_name = 'ATTACHMENT_GRP' and business_unit = rec.business_unit;
+				--Update the task code with new attachment group
+				update G_TASK_CODE set ATTACH_GRP_TASK_PLAN = newGroup where TASK_CODE = rec.task_code and BUSINESS_UNIT = rec.business_unit;
+			End;
+		end if;
     
+		--Insert attachment group to attachment relation
+	    insert into G_GRP_TO_ATTACH (attachment_grp, at_sn, at_rev, r_status, business_unit) values (newGroup, newAtSn, 0, 'A', rec.business_unit);
+		
+		oldBusUnit := rec.business_unit;
+		lastNewGroup := newGroup;
+		lastOldGroup := rec.attachment_grp;
     END LOOP;
        -- ----------------------------------------------------------------------
 	   -- This EXECUTE MUST be here to prevent this batch from running again

@@ -1,4 +1,4 @@
-// LINT_TAG 2B62249EB9CB9A4B2ACC42D413D7A0FC0502341404ACA69B38365D885EC335A4
+// LINT_TAG 1A04CF09150DEF73B1BD5DF39D6CF3988824F9D2BAD53A183AF7B0FA72DE2693
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -573,7 +573,7 @@ public class CustomDataCaptureController {
     public @ResponseBody CreateOperationTimeLapseResponseDTO getOperationTimeLapse(@RequestBody GetOperationTimeLapseRequestDTO request) {
         CreateOperationTimeLapseResponseDTO response = null;
         try {
-            if(request != null){
+            if(request != null && request.validate()) {
                 response = customDataCaptureService.getOperationTimeLapse(request);
             }
         } catch (Throwable e) {

@@ -1,4 +1,4 @@
-// LINT_TAG 598A60F09F3FA8C9612F6E880EFCFF301B81E9EDCDF28EC6F3FF736CFA43FBC7
+// LINT_TAG 7260A7302CF9784F28746D93C08961601E1660E0835E26AB833AF0EE02E38EAF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -10,6 +10,7 @@ public class TimeLapseOperationDataRequestDTO extends BaseRequestDTO {
     private long opCodeRevision;
     private long snsn;
     private String screenName;
+    private Long modulePk;
 
     public TimeLapseOperationDataRequestDTO() {
     }
@@ -71,6 +72,14 @@ public class TimeLapseOperationDataRequestDTO extends BaseRequestDTO {
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
+    }
+
+    public Long getModulePk() {
+        return modulePk;
+    }
+
+    public void setModulePk(Long modulePk) {
+        this.modulePk = modulePk;
     }
 
 }

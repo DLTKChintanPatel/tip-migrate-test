@@ -1,4 +1,4 @@
-// LINT_TAG 998D2D86C5C3ED5CCCE86EC2F63093DD0ED952C990E49F30A60EC3374796B0B
+// LINT_TAG A27533155903AF20E86BD65471933CFB43D2F13019B7D8D1875A9D895F00E064
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -405,17 +405,27 @@ public class SupplierMasterService {
         QOperation op = curr.getOp();
         String template = op.getTemplate();
         template = template.replace("col", "V_NUMBER");
-        String temp = ((String) curr.getValues().get(0)).replace("'", "''");
-        template = template.replace("snip", temp);
-        
-        sql.append("G_VENDOR.V_NUMBER IN \n");
-        sql.append("    (SELECT V_NUMBER FROM G_VENDOR_SITES \n");
-        sql.append("     WHERE G_VENDOR_SITES_PK IN \n");
-        sql.append("        (SELECT G_VENDOR_SITES_PK FROM G_VENDOR_SUBTIERS \n");
-        sql.append("         WHERE G_VENDOR_PK IN \n");
-        sql.append("            (SELECT G_VENDOR_PK FROM G_VENDOR \n");
-        sql.append("             WHERE BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("             AND ").append(template).append(" ))) \n");
+        if (!isNull(curr.getValues())) {
+            String temp = ((String) curr.getValues().get(0)).replace("'", "''");
+            template = template.replace("snip", temp);
+        }
+
+        if ("5".equals(op.getId()) ) {
+            sql.append("G_VENDOR.V_NUMBER NOT IN \n");
+            sql.append("    (SELECT V_NUMBER FROM G_VENDOR_SITES \n");
+            sql.append("     WHERE G_VENDOR_SITES_PK IN \n");
+            sql.append("        (SELECT G_VENDOR_SITES_PK FROM G_VENDOR_SUBTIERS)) \n");
+        }
+        else {
+            sql.append("G_VENDOR.V_NUMBER IN \n");
+            sql.append("    (SELECT V_NUMBER FROM G_VENDOR_SITES \n");
+            sql.append("     WHERE G_VENDOR_SITES_PK IN \n");
+            sql.append("        (SELECT G_VENDOR_SITES_PK FROM G_VENDOR_SUBTIERS \n");
+            sql.append("         WHERE G_VENDOR_PK IN \n");
+            sql.append("            (SELECT G_VENDOR_PK FROM G_VENDOR \n");
+            sql.append("             WHERE BUSINESS_UNIT IN ( :buList ) \n");
+            sql.append("             AND ").append(template).append(" ))) \n");
+        }
     }
             
     private void specialHandlingJoins(QueryOptionsDTO qOptions) {
