@@ -1,4 +1,4 @@
-// LINT_TAG BA5BAEB79B29B84910553E6106A5214133EAAE798F00D71CEB3C23DE4F19E254
+// LINT_TAG C245E6141D408EA40703F8C5D050DB5908ED7E87B8DF8D259534DBFAB5679FA0
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -15,14 +15,16 @@ import { openCustomerFindForm } from '../../../../common/customerFindForm/custom
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
+import moment from 'moment';
 
 class caReportsActionPendingController extends caReportsController {
-    constructor(caReportsActionPendingService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
+    constructor(caReportsActionPendingService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('caReportsActionPending', dataService, careportsdomain, caReportsActionPendingService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = careportsdomain;
         this.caReportsActionPendingService = caReportsActionPendingService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.setupReport();
         this.activate();
     }
@@ -58,25 +60,25 @@ class caReportsActionPendingController extends caReportsController {
         }
     }
 
-    validateDates(a, b) {
-        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
-        const utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
-        const utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
-
-        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    validateDateRange() {
+        if (this.record.dateCreatedFrom && this.record.dateCreatedTo && moment(this.record.dateCreatedFrom).isAfter(this.record.dateCreatedTo)) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    $('#firstDateFrom').trigger('focus');
+                });
+            return false;
+        }
+        return true;
     }
 
     triggerReport() {
         this.domain.downloadReportScope = this;
-        let dateDifference = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
-        console.log(dateDifference);
         if (!this.record.caType || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaActionPending").modal("show");
             return;
-        } else if (dateDifference < 0) {
-            this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
-            angular.element('#warningMess').modal('show');
+        } else if (!this.validateDateRange()) {
+            return;
         } else {
             this.updateMRUs();
             angular.element('#downloadCommentsModel').modal('show');
