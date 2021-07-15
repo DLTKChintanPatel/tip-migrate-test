@@ -197,7 +197,15 @@ class ImportExportBuSettingsController extends ComponentController {
             });
         });
 
-        this.dataService.importBuSettings(this.attachedDocuments[0].file);
+
+        this.messageDialogBoxService.show("If the destination Business Unit has the same record, would you like to override it?", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        .then(data => {
+            this.dataService.importBuSettings(this.attachedDocuments[0].file);
+        })
+    }
+
+    promptOverrideModal() {
+
     }
 }
 
