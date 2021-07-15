@@ -1,4 +1,4 @@
-// LINT_TAG F0B732D4A3C5764A12D5188F57FBEB91E68CB3DF4725C2BA0CEBA5CC93C0283A
+// LINT_TAG 60CEC88170DD2D48410C92C24D4218F58C992B9E1D91752120D5CD083EBF1A49
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -153,6 +153,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                         self.domain.selectedListRow = self.domain.currentGridResults[0];
                     }
                     self.domain.currentIpGlobalParamsRecordIndex = self.domain.currentGridResults.findIndex(row => row.ipSetupPk == self.domain.selectedListRow.ipSetupPk);
+                    self.domain.selectedListRow = self.domain.currentGridResults[self.domain.currentIpGlobalParamsRecordIndex];
                     if (self.domain.currentIpGlobalParamsRecordIndex >= 0) {
                         self.changeSelectedRow();
                     }

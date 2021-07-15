@@ -1,4 +1,4 @@
-// LINT_TAG 1C0BF2BEA8F43C372E68EAA153E830AAE85270703685613CB0C71F1964DAA02B
+// LINT_TAG 338C3CFE027C3C54DE52AA641C4BA1D0439714058A8F2D77B41B0E2DC576FAA4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -157,11 +157,11 @@ class IpGlobalParamsController extends ComponentController {
     }
 
     allowPrev() {
-        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpGlobalParamsRecordIndex > 0;
+        return !this.domain.dataChanged && this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpGlobalParamsRecordIndex > 0;
     }
 
     allowNext() {
-        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpGlobalParamsRecordIndex < (this.domain.currentGridResults.length - 1);
+        return !this.domain.dataChanged && this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpGlobalParamsRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
     checkIfUnsavedDataAvailable () {
