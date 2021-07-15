@@ -1,4 +1,4 @@
-// LINT_TAG 559F000B9EBB4DF2332DBBFD8C048AFE09835257DD8DE600F4B6C0A27ECCA385
+// LINT_TAG C27981E77EFBFF5145C3B4DE374B70D818F38132CEAA56C34653A1A6D6D0CFC2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -694,14 +694,19 @@ class SmReportSetupController extends SupplierMasterController {
     }
 
     saveData() {
+        var self = this;
         if (this.validateRequiredField()) {
             //this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
+            if (this.smRecord.vqualEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
+                self.warningMessage = self.getVariMessage("Invalid Email");
+                angular.element('#warningMess').modal('show');
+                return;
+            }
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.domain.getSupplierBusinessUnit();
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
             smRecordParams.siteCode = this.activateBySiteCode == true ? this.domain.getCurrentSiteCode() : "N/A";
             smRecordParams.rstatus = 'A';
-            var self = this;
             this.dataService.saveReportSetupRecord(smRecordParams)
                 .then(data => {
                     $log.info('Received: ', data);
