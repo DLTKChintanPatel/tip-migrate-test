@@ -1,4 +1,4 @@
-// LINT_TAG 2EA3AE5AB2BEF786D6B305A4F564C099DA2B5590E12341D8B4BB678260DAC74B
+// LINT_TAG 4FC0A01EF1C98D6C22A1200824F9FA1A686FE7CA8741487318C60E31FE87CD6A
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -110,6 +110,7 @@ class TmSkillClassificationListController extends TmSkillClassificationControlle
             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
             // e.component.option('focusedRowIndex', self.domain.currentRecordIndex);
+            gridConfig.onRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

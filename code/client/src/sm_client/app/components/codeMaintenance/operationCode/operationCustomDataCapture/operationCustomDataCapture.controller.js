@@ -1,4 +1,4 @@
-// LINT_TAG 1EF86F2BA972C64D61A9883E9052AFAE20BF25463E95624CE3B5E1591003062C
+// LINT_TAG 17D42AA144D6774DFEEE7AA89FD713D7F13AADD8A98B0E8B417291F921BC0591
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -26,6 +26,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
         this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.viewPieceGrid = false;
+        this.disableEditPieceLevelData = true;
         this.customRecordRev = "";
         this.originalTimeLapseEvents = [];
         this.invItemNumberGridData = [];
@@ -293,6 +294,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                                 } else {
                                     this.customDataCalcGridData[this.customDataCaptureView[i].elementId] = [];
                                 }
+                            }
+                            if (this.customDataCaptureView[i].dataCaptureLevel === 'P') {
+                                this.disableEditPieceLevelData = false;
                             }
                         }
                         this.loadUILayout();
@@ -1197,8 +1201,15 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     getOperationTimeLapseData(gOperationPk, gUiElementPk) {
         let params = {
             "gOperationPk": gOperationPk,
-            "gUiElementPk": gUiElementPk
+            "gUiElementPk": gUiElementPk,
+            "businessUnit": this.userData.businessUnit
         };
+
+        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+        }
 
         return this.dataService.getOperationTimeLapseData(params).then(data => {
             if (data.data.message) {

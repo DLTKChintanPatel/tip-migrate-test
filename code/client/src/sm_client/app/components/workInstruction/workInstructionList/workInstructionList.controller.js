@@ -1,8 +1,8 @@
-// LINT_TAG EC148583B9DDAA2F55109406607C642C730DA33E47B4EFAFC50C7176F9A29BDB
+// LINT_TAG 35447655C94AC1C4FD3A36BE0E9220079A6E59D63593E35DF7FF5147483A9D9B
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, getAllSortOptions } from '../../grid/grid.controller';
 import $log from 'hlog';
 
 class WorkInstructionListController extends WorkInstructionController {
@@ -38,7 +38,7 @@ class WorkInstructionListController extends WorkInstructionController {
         });
 
         $scope.$on("UPDATE_WORK_ORDER_SELECTION", () => {
-            this.changeSelectedRow(this.woListGridContainer);
+            this.changeSelectedRow(self.woListGridContainer);
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -56,6 +56,48 @@ class WorkInstructionListController extends WorkInstructionController {
         } );
 
         this.isGridFirstLoad = true;
+        this.activate();
+    }
+
+    activate() {
+        this.firstLoad = true;
+        if (!this.domain.workInstructions.workOrderList) {
+            this.domain.workInstructions.workOrderList = [];
+        }
+        this.createMapSource();
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.workInstructions.workOrderList.slice(),
+            "paginate": false
+        });
+        this.woListGridData = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
+    }
+
+    clearGridSelection() {
+        this.domain.workInstructions.selectedWoIndex = -1;
+        this.domain.workInstructions.selectedWo = null;
+        let dataGrid = getGridInstance(this.woListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.workInstructions.selectedWoIndex = this.woListGridData.indexOf(this.domain.workInstructions.selectedWo);
+        if (this.domain.workInstructions.selectedWoIndex == -1) {
+            if (this.woListGridData.length > 0) {
+                this.domain.workInstructions.selectedWoIndex = 0;
+                this.domain.workInstructions.selectedWo = this.woListGridData[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
     }
 
     routeListGridConfig (self) {
@@ -130,32 +172,70 @@ class WorkInstructionListController extends WorkInstructionController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": "infinite"
+            "mode": "virtual"
         },
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0 && this.isGridFirstLoad) {
-                var keys = e.component.getSelectedRowKeys();
-                if ( keys.length == 0 && !self.domain.workInstructions.selectedWoIndex ) {
-                    self.domain.workInstructions.selectedWoIndex = 0;
-                }
-                e.component.selectRowsByIndexes(self.domain.workInstructions.selectedWoIndex);
-
-                self.domain.workInstructions.selectedWo = this.domain.workInstructions.workOrderList[self.domain.workInstructions.selectedWoIndex];
-                self.setHeader();
-                self.isGridFirstLoad = false;
-            }
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            $log.info( 'onContentReady', e );
+            if (self.domain.workInstructions.workOrderList.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.workInstructions.selectedWo == null) {
+                        self.domain.workInstructions.selectedWo = self.woListGridData[0];
+                    }
+                    self.domain.workInstructions.selectedWoIndex = self.woListGridData.indexOf(self.domain.workInstructions.selectedWo);
+                    if (self.domain.workInstructions.selectedWoIndex >= 0) {
+                        self.changeSelectedRow(self.woListGridContainer);
+                    }
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.woListGridData = self.domain.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.domain.mapSource.load().done((items) => {
+                            $log.info('My filtered datasource', items);
+                            self.woListGridData = items;
+                            self.setRecordAfterSortOrFilterChanged();
+                        });
+                    } else {
+                        self.setRecordAfterSortOrFilterChanged();
+                    }
+                }
+            }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
+        };
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // var currentIndex = this.domain.workInstructions.workOrderList.indexOf(e.selectedRowsData[0]);
-            if (self.woListGridData.length > 0) {
-                self.domain.workInstructions.selectedWoIndex = this.domain.workInstructions.workOrderList.indexOf(e.selectedRowsData[0]);
-                self.domain.workInstructions.selectedWo = this.domain.workInstructions.workOrderList[self.domain.workInstructions.selectedWoIndex];
-
+            if (e.selectedRowsData.length > 0) {
+                self.domain.workInstructions.selectedWo = e.selectedRowsData[0];
+                self.domain.workInstructions.selectedWoIndex = self.woListGridData.indexOf(e.selectedRowsData[0]);
                 //wipe out step index in domain due to refreshed operation Step
                 self.domain.workInstructions.selectedOperationStepIndex = null;
                 self.domain.workInstructions.selectedOperationStep = null;
@@ -163,33 +243,23 @@ class WorkInstructionListController extends WorkInstructionController {
                 self.getWorkOrderSpecificInstructionList(self.domain.workInstructions.selectedWo);
                 self.setHeader();
                 this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
+            } else {
+                self.clearGridSelection();
             }
         };
+
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                // self.domain.workInstructions.selectedWo = e.data;
-                // self.getWoStepRelation(self.domain.workInstructions.selectedWo);
-                // this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
-                // this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
-                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                    clearTimeout(this.clickTimer);
-                    this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
-                    // console.log('double');
-                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        self.navigateToSpecificInstructionTab();
-                    }
+                if (gridDoubleClick(e)) {
+                    self.navigateToSpecificInstructionTab();
                 } else {
-                    this.clickTimer = setTimeout(function () {
-                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                            //do nothing here
-                        }
-                    }, 350);
+                    self.domain.workInstructions.selectedWo = e.data;
+                    self.domain.workInstructions.selectedWoIndex = self.woListGridData.indexOf(e.data);
                 }
-                this.lastRowCLickedId = e.rowIndex;
             }
         };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.woListGridContainer, self.woListGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.woListGridContainer, self.woListGridGenericName, self.gridConfigList, self.vari[0]);
@@ -198,11 +268,15 @@ class WorkInstructionListController extends WorkInstructionController {
     }
 
     changeSelectedRow(container) {
-        let dataGrid = getGridInstance(container);
+        let dataGrid = getGridInstance( this.woListGridContainer );
         if (this.domain.workInstructions.queryType == 'routing') {
             dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false);
         } else {
-            dataGrid.selectRows(this.domain.workInstructions.selectedWo, false);
+            dataGrid.selectRows(this.domain.workInstructions.selectedWo, false ).then(() => {
+                setTimeout(()=> {
+                    this.scrollToSelectedListRow(dataGrid, this.domain.workInstructions.selectedWoIndex);
+                }, 300);
+            });
         }
         this.setHeader();
         // dataGrid.refresh();
@@ -582,7 +656,7 @@ class WorkInstructionListController extends WorkInstructionController {
     lastRecord() {
         if (this.domain.workInstructions.queryType == 'workOrder') {
             if (this.woListGridData && this.woListGridData.length > 1) {
-                this.domain.workInstructions.selectedWoIndex = this.domain.workInstructions.workOrderList.length - 1;
+                this.domain.workInstructions.selectedWoIndex = this.woListGridData.length - 1;
                 this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex];
                 this.changeSelectedRow(this.woListGridContainer);
             }
