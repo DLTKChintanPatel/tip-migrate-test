@@ -1,4 +1,4 @@
-// LINT_TAG B3FF54E41783553795D76B09836524E0DA52F35F808DDEAA95AC371932582864
+// LINT_TAG B74E950F90F90FFFD4E1E0708DAFE8B6EE59ADBE911535322B17A3EEE366B5A4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -913,7 +913,8 @@ class NcListController extends NonconformanceController {
         if (rowIndex >= 0) {
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
+            let gridPageIndex = dataGrid.pageIndex();
+            if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
                 dataGrid.pageIndex(pageIndex);
             }
         }
