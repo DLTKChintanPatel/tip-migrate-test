@@ -1,4 +1,4 @@
-// LINT_TAG A75784A2EC692EA647004F70245ECEA6AB5D6F7601222E77703125F77A660C9B
+// LINT_TAG 96BAE5269AD14400BEF5E098AC3D578E067734E084457F45C20F0CF6C9602B03
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3819,6 +3819,8 @@ public class ReceivingInspectionService {
 
         copyProperties(dtoRec, riRecord, ignoreArray);
 
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(riRecord.getBusinessUnit());
+
         if("T".equals(dtoRec.getIsTextRevised())) {
             riRecord.setAuditCommentsMtsn(memoService.saveMemoHtml("RI", dtoRec.getBusinessUnit(), dto.getAuditCommentsText(), dtoRec.getAuditCommentsMtsn()));
         }
@@ -3838,7 +3840,7 @@ public class ReceivingInspectionService {
         }
 
         if("R".equals(riRecord.getInspOrigin()) || "S".equals(riRecord.getInspOrigin())) {
-            GItemMaster itemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+            GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), businessUnitList);
             if(isNull(itemMaster)) {
                 response.setMessage("ENTER_VALID_PART_NUMBER");
                 return response;
