@@ -1,4 +1,4 @@
-// LINT_TAG 7F001F5C6990AE9200A1B5D7731B87A982297C6DE224ECD03355139987BD7852
+// LINT_TAG 35EFA381A2BDD6C82A10E1022276E0B2ADC9E2EFC7CBF0582D2BE10F7669A699
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -733,10 +733,12 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("       WHERE (KEYWORD LIKE :keyword) ");
             sql.append("         AND BUSINESS_UNIT = d.BUSINESS_UNIT) ");
         }
-        if(req.isFindFillInTemplates()) {
-            sql.append("  AND d.IS_FILL_IN_TEMPLATE = 'T' ");
-        } else {
-            sql.append("  AND d.IS_FILL_IN_TEMPLATE <> 'T' ");
+        if (req.isFindFillInTemplates() != null) {
+            if(req.isFindFillInTemplates()) {
+                sql.append("  AND d.IS_FILL_IN_TEMPLATE = 'T' ");
+            } else {
+                sql.append("  AND d.IS_FILL_IN_TEMPLATE <> 'T' ");
+            }
         }
         
         if(!isNullorEmpty(req.getIdentifier())) {
