@@ -1,4 +1,4 @@
-// LINT_TAG 743BF0967199FCFC002D86CD509F1BE8836010B8B0AA41A77AE873AB77C59BEB
+// LINT_TAG CE317D21D99DD9FD7F138871F91BD302EFFF135F8FC3A1336173507C11D445C8
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -7,14 +7,16 @@ import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
 class programToNcrApprovalRelationResultController extends programToNcrApprovalRelationController {
-    constructor(programToNcrApprovalRelationResultService, dataService, $state, programtoncrapprovalrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
+    constructor(programToNcrApprovalRelationResultService, dataService, $state, programtoncrapprovalrelationdomain, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
         super('programToNcrApprovalRelationResult', dataService, programtoncrapprovalrelationdomain, programToNcrApprovalRelationResultService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
+        this.timeout = $timeout;
         this.domain = programtoncrapprovalrelationdomain;
         this.programToNcrApprovalRelationResultService = programToNcrApprovalRelationResultService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
 
         this.programToNcrApprovalRelationGridData = [];
@@ -243,7 +245,9 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
             } else {
                 e.cancel = true;
             }
-            self.selectedRelationCopy = angular.copy(self.selectedRelation);
+            if (!self.relationDataEdited) {
+                self.selectedRelationCopy = angular.copy(self.selectedRelation);
+            }
         };
 
         gridConfig.onEditingStart = (e) => {
@@ -353,14 +357,11 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
             this.LocationGridkey.businessUnit = data[0].businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
-            this.relationNewRecord = true;
         }
     }
     //Find Form End
 
     saveProgramToNcrApprovalRel(data) {
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
         let params = {
@@ -398,52 +399,54 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                     params.ncProgramToLoginRel.push(ProgramNcrApprovalRel);
                     params.oldRecordKey = this.oldRecord.ncProgramToLoginPk ? this.oldRecord.ncProgramToLoginPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST;
-                    angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-                    if (data[i].ncProgramToLoginPk == 0) {
-                        this.setParamOnError();
-                    } else {
+                    let warningMessage = this.getVariMessage("DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST");
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
+                        });
+                    if (data[i].ncProgramToLoginPk != 0) {
                         this.multiSelectLoginIdFindForm = false;
                     }
                 }
                 params.programCode = this.domain.selectedProgram.programCode;
             } else {
                 exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
-                angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-                this.setParamOnError();
+                let warningMessage = this.getVariMessage("ENTER_VALID_LOGIN_ID");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(() => {
+                        this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
+                    });
             }
         }
         if (!exists) {
             this.dataService.saveProgramToNcrApprovalCode(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_LOGIN_ID") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
-                        angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-                        if (this.oldRecord.ncProgramToLoginPk != 0) {
-                            this.loadProgramToNcrApprovalData();
-                        }
+                        let warningMessage = this.getVariMessage("ENTER_VALID_LOGIN_ID");
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => {
+                                this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
+                            });
                     } else {
-                        this.warningMessage = result.data.message;
-                        angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+                        let warningMessage = this.getVariMessage(result.data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => {
+                                this.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, this.gridListContainer, "loginid", this.timeout);
+                            });
                     }
                 } else {
                     if (this.multiSelectLoginIdFindForm) {
-                        this.relationDataEdited = false;
-                        this.relationNewRecord = false;
                         this.multiSelectLoginIdFindForm = false;
                     }
                     this.programToNcrApprovalRelationGridData = result.data.programNcrApprovalData;
+                    this.relationDataEdited = false;
+                    this.relationNewRecord = false;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
         }
     }
 
-    setParamOnError() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
-    }
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
