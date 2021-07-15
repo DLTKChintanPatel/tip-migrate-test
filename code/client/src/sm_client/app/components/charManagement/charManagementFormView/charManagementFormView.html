@@ -3,7 +3,7 @@
         <div class="col-sm-10 pull-right">
             <div class="row margin-btn-rows">
                 <div class="col-sm-4" style="margin-left: 0px;margin-right: 0px">
-                    <i class="fa fa-circle" style="font-size:24px;color:red"></i>
+                    <i id="autoScanCircle" class="fa fa-circle" style="font-size:24px;color:red;margin-top: 5px;"></i>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.autoScan()">
                         {{vm.autoScanLabel}}</button>
                     <button id="manualScan" class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.manualScanToggle()">
@@ -26,28 +26,242 @@
             </div>
         </div>   
     </div>
-    <div id="charDrawingPane" role="tabpanel" class="tab-pane active char-drawing-pane" id="tab_identification" style="margin-bottom: 100px">
-        <div class="fixed-footer-button">
-            <canvas id="cornerPan"></canvas>
+    <div role="tabpanel" class="tab-pane active" style="margin-top: 50px;">
+        <div id="tab_identification" class="col-md-12"> 
+            <div class="fixed-footer-button" ng-show="!vm.charDimensionPaneVisible">
+                <canvas id="cornerPan"></canvas>
+            </div>
+            <div style="overflow: hidden;">
+                <ul class="bubbleRightClickOptions" id="list">
+                    <li id="mergeLabel" ng-click="vm.changeCombineMode()">Merge</li>
+                    <li ng-click="vm.removeBubbles()">Delete</li>
+                </ul>
+            </div>
+            <div class="row" style="overflow: hidden;">
+                <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
+            </div>
+            <br>
+            <div>
+                <canvas id="original" style="visibility: hidden;display:none;"></canvas>
+            </div>
+            
+            <div>
+                <canvas id="cropped" style="visibility: hidden;display:none;"></canvas>
+            </div>
+            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         </div>
-        <div style="overflow: hidden;">
-            <ul class="bubbleRightClickOptions" id="list">
-                <li id="mergeLabel" ng-click="vm.changeCombineMode()">Merge</li>
-                <li ng-click="vm.removeBubbles()">Delete</li>
-            </ul>
+        <div id="charDimensionPane" class="char-dimension-pane">
+            <div class="row">
+                <label> {{ vm.vari[0].CHARACTERISTIC_DIMENSION_VIEWER }}</label>
+            </div>
+            <div class="row margin-btn-rows">
+                <div id="charBody" style="border-color:black; border-width: 1px;">
+                    <canvas id="charDim" style="height: 200px;width: 350px; margin-left: 25px; margin-right: 25px;background-color: white; "></canvas>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4">
+                    <label class="pull-right"> {{ vm.vari[0].CRITERIA_CODE}}</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" ng-model="vm.currentBubbleRecord.critCode" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4">
+                    <label class="pull-right"> {{ vm.vari[0].CHARECTERISTICS}}</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" ng-model="vm.currentBubbleRecord.characteristic" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4">
+                    <label class="pull-right"> {{ vm.vari[0].TOLERANCE_TYPE}}</label>
+                </div>
+                <div class="col-md-5">
+                    <select ng-change="vm.toleranceTypeChanged()" ng-model="vm.currentBubbleRecord.toleranceType" class="form-control" 
+                    ng-options="temp.id as temp.name for temp in vm.toleranceTypeList" ng-disabled="vm.isScreenReadOnly"></select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4">
+                    <label class="pull-right"> {{ vm.vari[0].MULTI}}</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" ng-model="vm.currentBubbleRecord.multi" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6">
+                    <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}">
+                    <input type="radio" ng-change="vm.attributeVariableChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentBubbleRecord.valueType" value="V">
+                        {{ vm.vari[0].ATTRIBUTE }}
+                    </label> 
+                </div>
+                <div class="col-sm-6">   
+                    <label ng-attr-title="{{vm.vari[0].VARIABLE }}">
+                    <input type="radio" ng-change="vm.attributeVariableChanged()"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentBubbleRecord.valueType" value="A">
+                        {{ vm.vari[0].VARIABLE }}
+                    </label>  
+                </div>
+            </div>
+            <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.valueType == 'V'">
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header">{{ vm.vari[0].TOLERANCE }}</label>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'BIL' || vm.currentBubbleRecord.toleranceType == 'UNI' || vm.currentBubbleRecord.toleranceType == 'TO'">
+                        <div class="col-md-4">
+                            <label class="pull-right"> {{ vm.vari[0].TARGET}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.target" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'BIL' || vm.currentBubbleRecord.toleranceType == 'UNI' || vm.currentBubbleRecord.toleranceType == 'TO'">
+                        <div class="col-md-4">
+                            <label class="pull-right"> {{ vm.vari[0].BILETERAL_TOLERANCE}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.bilateralTolerance" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'UMM' || vm.currentBubbleRecord.toleranceType == 'UMN'">
+                        <div class="col-md-4">
+                            <label class="pull-right"> {{ vm.vari[0].MINIMUM}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.minimum" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'UMM' || vm.currentBubbleRecord.toleranceType == 'UMN'">
+                        <div class="col-md-4">
+                            <label class="pull-right"> {{ vm.vari[0].NEGATIVE_TOLERANCE}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.negativeTolerance" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'UMM' || vm.currentBubbleRecord.toleranceType == 'UMX'">
+                        <div class="col-md-4">
+                            <label class="pull-right">{{vm.vari[0].MAXIMUM}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.minimum" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'UMM' || vm.currentBubbleRecord.toleranceType == 'UMX'">
+                        <div class="col-md-4">
+                            <label class="pull-right">{{vm.vari[0].POSITIVE_TOLERANCE}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.positiveTolerance" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'POS'">
+                        <div class="col-md-4">
+                            <label class="pull-right">{{vm.vari[0].HOLE_DIA_MAX}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.holeDiaMax" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'POS'">
+                        <div class="col-md-4">
+                            <label class="pull-right">{{vm.vari[0].HOLE_DIA_MIN}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.holeDiaMin" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'POS'">
+                        <div class="col-md-4">
+                            <label class="pull-right">{{vm.vari[0].DIA_Y_MAX}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.diaYMax" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'POS'">
+                        <div class="col-md-4">
+                            <label class="pull-right">{{vm.vari[0].DIA_Y_MIN}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.diaYMin" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'POS'">
+                        <div class="col-md-4">
+                            <label class="pull-right">{{vm.vari[0].DIA_X_MAX}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.diaXMax" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" ng-if="vm.currentBubbleRecord.toleranceType == 'POS'">
+                        <div class="col-md-4">
+                            <label class="pull-right">{{vm.vari[0].DIA_X_MIN}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" ng-model="vm.currentBubbleRecord.diaXMin" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4">
+                    <label class="pull-right"> {{ vm.vari[0].UOM}}</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" ng-model="vm.currentBubbleRecord.UoM" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4">
+                    <label > {{ vm.vari[0].DATUM}}</label>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4">
+                    <label class="pull-right">{{vm.vari[0].PRIMARY}}</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" maxlength="1" ng-model="vm.currentBubbleRecord.primary" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4">
+                    <label class="pull-right">{{vm.vari[0].SECONDARY}}</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" maxlength="1" ng-model="vm.currentBubbleRecord.secondary" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4">
+                    <label class="pull-right">{{vm.vari[0].TERTIARY}}</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" maxlength="1" ng-model="vm.currentBubbleRecord.tertiary" ng-disabled="vm.isScreenReadOnly" class="form-control"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12">
+                    <div ng-attr-title="{{vm.vari[0].CRITERIA_INSTRUCTION}}">
+                        <span>
+                        <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CRITERIA_INSTRUCTION}}</label>
+                        <label ng-click="vm.openZoomMemoForm(vm.chStdDisElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <div id="standardDispContainer" dx-html-editor="vm.getEditorConfigForStandardDisp()" style="background-color: white;"></div> 
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12">
+                    <button class="btn btn-sm btn-primary" ng-disabled="" type="button" name="button" ng-click="vm.toggleOverlay()">
+                        {{vm.vari[0].ACCEPT}}</button>
+                </div>
+            </div>
         </div>
-        <div class="row" style="overflow: hidden;">
-            <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
-        </div>
-        <br>
-        <div>
-            <canvas id="original" style="visibility: hidden;display:none;"></canvas>
-        </div>
-        
-        <div>
-            <canvas id="cropped" style="visibility: hidden;display:none;"></canvas>
-        </div>    
-        <tipadminuidrawer ng-show="true" elements-array="vm.charManageDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
     </div>
 </div>
 

@@ -1,4 +1,4 @@
-// LINT_TAG FEA45C5464D59051D43A3951F77D6DA3B767D13A906D535A4996CDB37B14C463
+// LINT_TAG 2B559E4F644E593A8115466CEBDFEA5520213002640EB87A4775D9151FA61C20
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -12,7 +12,7 @@ import { openProcessCodeFindForm } from '../../common/processCodeFindForm/proces
 import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import lodash from 'lodash';
+import lodash, { findLastIndex } from 'lodash';
 
 class CharManagementFormViewController extends CharManagementController {
     constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
@@ -26,6 +26,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.toggledOverlay = false;
         this.loadData();
         this.initUi();
+        this.currentBubbleRecord = {};
 
         let self = this;
 
@@ -221,6 +222,44 @@ class CharManagementFormViewController extends CharManagementController {
         this.loadDescriptionListsData();
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
+        this.toleranceTypeList = [
+            {
+                "id":   "ATT",
+                "name": this.getVariMessage("ATTRIBUTE")
+            },
+            {
+                "id":   "BIL",
+                "name": this.getVariMessage("BI_LATETERAL")
+            },
+            {
+                "id":   "UNI",
+                "name": this.getVariMessage("UNILATERAL")
+            },
+            {
+                "id":   "UMN",
+                "name": this.getVariMessage("UNILATERAL_MIN_ONLY")
+            },
+            {
+                "id":   "UMX",
+                "name": this.getVariMessage("UNILATERAL_MAX_ONLY")
+            },
+            {
+                "id":   "UMM",
+                "name": this.getVariMessage("UNILATERAL_MIN_MAX")
+            },
+            {
+                "id":   "TO",
+                "name": this.getVariMessage("TARGET_ONLY")
+            },
+            {
+                "id":   "DC",
+                "name": this.getVariMessage("DATA_COLLECTION")
+            },
+            {
+                "id":   "POS",
+                "name": this.getVariMessage("POSITION")
+            }
+        ];
     }
 
     prepareEaselCanvas() {
@@ -591,10 +630,12 @@ class CharManagementFormViewController extends CharManagementController {
         if (this.autoScanOngoing) {
             this.autoScanOngoing = false;
             this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+            $("#autoScanCircle").css("color", "green");
             this.scope.$apply();
         } else {
             this.autoScanOngoing = true;
             this.autoScanLabel = this.getVariMessage("STOP_SCAN");
+            $("#autoScanCircle").css("color", "red");
             let originalCanvas = document.getElementById('original');
             // imageRoad.load("test_images/1676806_REV_C.jpg", imageRoadLoaded);
             this.imageRoad.load(originalCanvas.toDataURL('image/png'), function() {
@@ -1541,18 +1582,42 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     toggleOverlay() {
-        $('#charDrawingPane').addClass("char-drawing-pane-with-window");
         if (this.toggledOverlay) {
+            this.charDimensionPaneVisible = false;
+            $('#tab_identification').removeClass("col-md-8");
+            $('#charDimensionPane').removeClass("col-md-4");
+            $('#charDimensionPane').removeClass("char-dimension-pane-active");
+            $('#tab_identification').addClass("col-md-12");
+            $('#charDimensionPane').addClass("char-dimension-pane");
             this.toggledOverlay = false;
             if (this.charManagementRecord.gCharManagementPk) {
                 this.loadBubbles();
             }
         } else {
+            this.charDimensionPaneVisible = true;
+            $('#tab_identification').removeClass("col-md-12");
+            $('#charDimensionPane').removeClass("char-dimension-pane");
+            $('#tab_identification').addClass("col-md-8");
+            $('#charDimensionPane').addClass("col-md-4");
+            $('#charDimensionPane').addClass("char-dimension-pane-active");
             this.toggledOverlay = true;
             this.reset();
             this.loadData();
             this.initHeaderDrawer();
         }
+    }
+
+    getEditorConfigForStandardDisp() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.standardDispoModalValue',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 
