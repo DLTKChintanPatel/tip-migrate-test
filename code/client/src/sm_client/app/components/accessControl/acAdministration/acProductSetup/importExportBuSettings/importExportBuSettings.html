@@ -82,13 +82,15 @@
                                                 ng-click="element.clearEvent(vm, element.id)">{{vm.vari[0].CLEAR}}
                                             </button>
                                         </div>
-                                        <select multiple id="{{element.id}}" class="form-control" 
-                                        ng-model="element.dataSource[element.bindValue]" 
-                                        ng-options="temp for temp in element.dataSource[element.dropdownSelection]" 
-                                        ng-disabled="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
-                                        || (element.dataSource[element.dropdownSelection].length == 0)"></select>
+                                        <div class="col-md-12 col-sm-12">
+                                            <select multiple id="{{element.id}}" class="form-control" style="height: 150px;"
+                                                ng-model="element.dataSource[element.bindValue]" 
+                                                ng-options="temp for temp in element.dataSource[element.dropdownSelection]" 
+                                                ng-disabled="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
+                                                || (element.dataSource[element.dropdownSelection].length == 0)">
+                                            </select>
+                                        </div>
                                     </div>
-                                    
                                 </fieldset>
                                 </div>
                             </div>
