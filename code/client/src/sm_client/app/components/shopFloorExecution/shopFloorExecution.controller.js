@@ -1,4 +1,4 @@
-// LINT_TAG 45C7B77BAED7F5B156F0E5D057B1F3809D18F50A35469E6230AEEBCD94F63FF5
+// LINT_TAG EB746BD3B8B05EA1EA9BEB85719E576B42BDD259505DF306984F66FB1DC80129
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2920,7 +2920,10 @@ class ShopFloorExecutionController extends ComponentController {
         const newPieceDataRow = {
             "serialNum": this.currentSelectedPieceRecord.serialNum
         };
-        this.pieceLevelElementsGridData.push(newPieceDataRow);
+        let dataGrid = getGridInstance( this.pieceLevelDataCaptureGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        let rowIndex = this.pieceLevelElementsGridData.indexOf(this.currentSelectedPieceRecord);
+        this.pieceLevelElementsGridData.splice(rowIndex + 1, 0, newPieceDataRow);
         this.refreshMapSource();
         this.currentSelectedPieceRecord = newPieceDataRow;
         this.changeSelectedRow();
@@ -2961,15 +2964,13 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "caption":      this.vari[0].REVISED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "allowEditing": false
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      this.vari[0].DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly',
                 "dataType":     'date'
             },
         ];
