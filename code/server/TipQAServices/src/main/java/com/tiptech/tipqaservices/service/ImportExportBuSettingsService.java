@@ -9,11 +9,13 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
-import com.tiptech.tipqadatamodel.dao.DmProcessReportExtDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.ApqType;
+import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
@@ -26,6 +28,9 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.dto.*;
 
 import java.util.ArrayList;
@@ -39,11 +44,26 @@ import java.util.stream.Collectors;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.BuSettingsTypeRelationDTO;
+import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeDataDTO;
 import com.tiptech.tipqaservices.dto.ExportTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportTypeSettingsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
 import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -91,12 +111,87 @@ public class ImportExportBuSettingsService {
     @Autowired
     private NotificationTemplateDAO notificationTemplateDAO;
 
+    @Autowired
+    private AuditService auditService;
+
+    @Autowired
+    private ApqTypeService apqTypeService;
+
+    @Autowired
+    private CaTypeService caTypeService;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+
+    @Autowired
+    private ComplaintHandlingService complaintHandlingService;
+
+    @Autowired
+    private IPInspectionListingService inspectionListingService;
+
+    @Autowired
+    private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private RskTypeService rskTypeService;
+
+    @Autowired
+    private SupplierCategoryService supplierCategoryService;
+
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
 
+        responseDTO.setAmTypeList(getExportAmTypeList(request));
+        responseDTO.setApqTypeList(getExportApqTypeList(request));
+        responseDTO.setCaTypeList(getExportCaTypeList(request));
+        responseDTO.setChTypeList(getExportChTypeList(request));
         responseDTO.setDmTypeList(getExportDmTypeList(request));
+        responseDTO.setGtTypeList(getExportGtTypeList(request));
+        responseDTO.setIpTypeList(getExportIpTypeList(request));
+        responseDTO.setNcTypeList(getExportNcTypeList(request));
+        responseDTO.setRskTypeList(getExportRskTypeList(request));
+        responseDTO.setSrCategoryList(getExportSrCategoryList(request));
 
         return responseDTO;
+    }
+
+    private List<String> getExportAmTypeList(BaseRequestDTO request) {
+        AmTypeListResponseDTO amTypeResponse = auditService.getAvailableAmTypeForEdit(request.getBusinessUnit());
+        List<String> response = amTypeResponse.getAmTypes().stream()
+                .map(AmType::getAuditTypeCode)
+                .collect(Collectors.toList());
+        return response;
+    }
+
+    private List<String> getExportApqTypeList(BaseRequestDTO request) {
+        ApqTypeResponseDTO apqTypeResponse = apqTypeService.getApqTypeList(request);
+        List<String> response = apqTypeResponse.getApqTypeList().stream()
+                .map(ApqType::getType)
+                .collect(Collectors.toList());
+        return response;
+    }
+
+    private List<String> getExportCaTypeList(BaseRequestDTO request) {
+        CaTypeRequestDTO caTypeRequest = new CaTypeRequestDTO();
+        caTypeRequest.setBusinessUnit(request.getBusinessUnit());
+        CaTypeListResponseDTO caTypeResponse = caTypeService.getCaTypeList(caTypeRequest);
+        List<String> response = caTypeResponse.getCaTypeList().stream()
+                .map(CaType::getType)
+                .collect(Collectors.toList());
+        return response;
+    }
+
+    private List<String> getExportChTypeList(BaseRequestDTO request) {
+        ChTypeListRequestDTO chTypeRequest = new ChTypeListRequestDTO();
+        chTypeRequest.setBusinessUnit(request.getBusinessUnit());
+        // TODO: Verify allowing Child BU
+        // Allowing Child BU as that is how it is done when querying in CH List screen in the application.
+        chTypeRequest.setAllowQueryLbu("T");
+        ChTypeListResponseDTO chTyperesponse = complaintHandlingService.getChTypeList(chTypeRequest);
+        List<String> response = chTyperesponse.getChTypeList().stream()
+                .map(ChType::getChType)
+                .collect(Collectors.toList());
+        return response;
     }
 
     private List<String> getExportDmTypeList(BaseRequestDTO request) {
@@ -106,6 +201,54 @@ public class ImportExportBuSettingsService {
         List<String> response = dmTypeResponse.getDmTypeList().stream()
                                 .map(DmType::getDmTypeCode)
                                 .collect(Collectors.toList());
+        return response;
+    }
+
+    private List<String> getExportGtTypeList(BaseRequestDTO request) {
+        GtTypeRequestDTO gtTypeRequest = new GtTypeRequestDTO();
+        gtTypeRequest.setBusinessUnit(request.getBusinessUnit());
+        GtTypeResponseDTO gtTypeResponse = commonCodeMaintService.getGtType(gtTypeRequest);
+        List<String> response = gtTypeResponse.getGtTypeList().stream()
+                                .map(GtType::getGtype)
+                                .collect(Collectors.toList());
+        return response;
+    }
+
+    private List<String> getExportIpTypeList(BaseRequestDTO request) {
+        InspectTypeListResponseDTO ipTypeResponse = inspectionListingService.getIpTypeList();
+        List<String> response = ipTypeResponse.getTypes().stream()
+                                .map(IpType::getTypeCode)
+                                .collect(Collectors.toList());
+        return response;
+    }
+
+    private List<String> getExportNcTypeList(BaseRequestDTO request) {
+        NcTypeRequestDTO ncTypeRequest = new NcTypeRequestDTO();
+        ncTypeRequest.setBusinessUnit(request.getBusinessUnit());
+        NcTypeListResponseDTO ncTypeResponse = nonconformanceService.getNcTypeListForBU(ncTypeRequest);
+        List<String> response = ncTypeResponse.getNcTypeList().stream()
+                .map(NcTypeExtDTO::getTypeCode)
+                .collect(Collectors.toList());
+        return response;
+    }
+
+    private List<String> getExportRskTypeList(BaseRequestDTO request) {
+        RskTypeRequestDTO rskTypeRequest = new RskTypeRequestDTO();
+        rskTypeRequest.setBusinessUnit(request.getBusinessUnit());
+        RskTypeResponseDTO rskTypeResponse = rskTypeService.getRskTypeList(rskTypeRequest);
+        List<String> response = rskTypeResponse.getRskTypeList().stream()
+                .map(RskType::getType)
+                .collect(Collectors.toList());
+        return response;
+    }
+
+    private List<String> getExportSrCategoryList(BaseRequestDTO request) {
+        SrCategoryListRequestDTO srCategoryRequest = new SrCategoryListRequestDTO();
+        srCategoryRequest.setBusinessUnit(request.getBusinessUnit());
+        SrCategoryListResponseDTO srCategoryResponse = supplierCategoryService.getSupplierCategories(srCategoryRequest);
+        List<String> response = srCategoryResponse.getSrCategoryList().stream()
+                .map(SrCategoryDTO::getSrCategory)
+                .collect(Collectors.toList());
         return response;
     }
 
