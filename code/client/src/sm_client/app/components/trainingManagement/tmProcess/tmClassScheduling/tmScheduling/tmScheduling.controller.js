@@ -1,4 +1,4 @@
-// LINT_TAG 3F594CBF3E0CBA8726019D4A5F8F6BEA94E36F5D255DE92E8A20907C5335770A
+// LINT_TAG 76E65E28D15D4008FB00B3FD172D99D308DA49F12700C5C49C5EE4B2820A2B08
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -589,7 +589,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 "dataField":    'reasonForAbsence',
                 "dataType":     'string',
                 "caption":      lang.REASON_FOR_ABSENCE,
-                "allowEditing": this.domain.tmPwadmin && this.domain.tmPwadmin.editReasonForAbsence == 'T'
+                "allowEditing": this.domain.tmPwadmin && this.domain.tmPwadmin.editReasonForAbsence == 'T' && this.userData.menuAccessMap.TMtsScheduling671 && this.userData.menuAccessMap.TMtsScheduling671.accessType === 'E'
             },
             {
                 "alignment": 'center',
