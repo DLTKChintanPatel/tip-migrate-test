@@ -1,4 +1,4 @@
-// LINT_TAG 25C943415C80DD9BE31DB814AE16FC1ADF60066B2CAA53CFC016F3C27A85BBF4
+// LINT_TAG B8153507B18989EC29EFA8AFA048686AA8F474C618CFF4AC32379AC22172309F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -68,8 +68,8 @@ class SupplierCategoryController extends ComponentController {
         this.qicWeightsGridGenericName = 'qicWeightsGridGenericName';
         this.historyGridGenericName = 'supplierCategoryHistoryGridGenericName';
 
-        this.categoryListGridContainer = this.enums.supplierCategoryListGridContainer;
-        this.categoryListGridGenericName = this.enums.supplierCategoryListGridGenericName;
+        this.categoryListGridContainer = this.enums.SUPPLIER_CATEGORY_LIST_GRID_CONTAINER;
+        this.categoryListGridGenericName = this.enums.SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME;
 
         this.ta = {};
 
