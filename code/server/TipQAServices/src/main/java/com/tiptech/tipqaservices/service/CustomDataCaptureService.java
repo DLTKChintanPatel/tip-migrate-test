@@ -1,4 +1,4 @@
-// LINT_TAG 2A2F06AD66E1B1E8AB9E357567DB5CAF05C03AE879E3A62A480D3A27DEB7BDC6
+// LINT_TAG 3EC26B45576ED54D4AD8D7060980ADB1226A015D4613B57A81420679E0335B2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1010,7 +1010,7 @@ public class CustomDataCaptureService {
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
-            List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), request.getScreenName());
+            List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), request.getScreenName(), request.getrStatus());
             List<SnAssetCustomData> availableRecordAssetData = getAssetCustomDataIfAvailable(elementIdList, savedData);
             if(availableRecordAssetData != null && !availableRecordAssetData.isEmpty()) {
                 response.setAssetCustomData(availableRecordAssetData);
@@ -2652,7 +2652,7 @@ public class CustomDataCaptureService {
             for(CustomElementGetSaveDataRequestDTO reqDto : request.getRequestDtos()) {
                 if(reqDto.getElementId()!= null && !reqDto.getElementId().isEmpty()) {
                     List<Long> elementIdList = reqDto.getElementId();
-                    List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(reqDto.getModuleSn(), reqDto.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), reqDto.getScreenName());
+                    List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(reqDto.getModuleSn(), reqDto.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), reqDto.getScreenName(), null);
                     StepCustomElementSaveDataDTO stepDto = new StepCustomElementSaveDataDTO();
                     stepDto.setStepSn(reqDto.getModuleSn());
                     stepDto.setCustomElementData(savedData);
