@@ -2,15 +2,19 @@
     <div class="row">
         <div class="col-sm-10 pull-right">
             <div class="row margin-btn-rows">
-                <div class="col-sm-4" style="margin-left: 0px;margin-right: 0px">
-                    <i id="autoScanCircle" class="fa fa-circle" style="font-size:24px;color:red;margin-top: 5px;"></i>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.autoScan()">
-                        {{vm.autoScanLabel}}</button>
-                    <button id="manualScan" class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.manualScanToggle()">
-                        {{vm.manualScanLabel}}</button>
+                <div class="col-sm-5" style="margin-left: 0px;margin-right: 0px">
+                    <div class="col-sm-3">
+                        <i id="autoScanCircle" class="fa fa-circle pull-right" style="font-size:24px;color:red;margin-top: 10px;"></i>
+                    </div>
+                    <div class="col-sm-9">
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.autoScan()">
+                            {{vm.autoScanLabel}}</button>
+                        <button id="manualScan" class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.manualScanToggle()">
+                            {{vm.manualScanLabel}}</button>
+                    </div>
                 </div>
-                <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reset()">
+                <div class="col-sm-2" style="margin-left: 0px;margin-right: 0px">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.resetBubbles()">
                         {{vm.vari[0].RESET}}</button>
                 </div>
                 <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
@@ -26,7 +30,7 @@
             </div>
         </div>   
     </div>
-    <div role="tabpanel" class="tab-pane active" style="margin-top: 50px;" ng-if="vm.charManagementRecord">
+    <div class="row" style="margin-top: 50px;" ng-if="vm.charManagementRecord">
         <div id="tab_identification" class="col-md-12"> 
             <div class="fixed-footer-button" ng-show="!vm.charDimensionPaneVisible">
                 <canvas id="cornerPan"></canvas>
@@ -257,7 +261,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-12">
-                    <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.toggleOverlay()">
+                    <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.bubbleAccept()">
                         {{vm.vari[0].ACCEPT}}</button>
                 </div>
             </div>

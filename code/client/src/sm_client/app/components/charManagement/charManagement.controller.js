@@ -1,4 +1,4 @@
-// LINT_TAG 9B4E23B592C6DB0F62489CA03EE3F6ED6615D7199A2077F3CB833C264E43056E
+// LINT_TAG 181D8367210C1E453ABFA355BD64B9338523E7AF1789078B0BC0AF761956D55F
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -214,41 +214,43 @@ class CharManagementController extends ComponentController {
 
     saveRecord(record) {
         let self = this;
-        let params = {
-            "charManagement": record,
-            "newRecord":      this.domain.newRecord,
-            "businessUnit":   this.userData.businessUnit,
-            "bubbles":        this.domain.updatedBubbleList
-        };
+        if (this.validateHeader(record)) {
+            let params = {
+                "charManagement": record,
+                "newRecord":      this.domain.newRecord,
+                "businessUnit":   this.userData.businessUnit,
+                "bubbles":        this.domain.updatedBubbleList
+            };
 
-        this.charManagementService.saveOrUpdateCharManagement(params)
-            .then(data => {
-                if (data.message) {
-                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.charManagement) {
-                        if (self.domain.newRecord) {
-                            let uploadParams = {
-                                "charManagementPk": data.charManagement.gCharManagementPk,
-                                "fileName":         data.charManagement.fileName,
-                                "businessUnit":     self.userData.businessUnit
-                            };
-                            self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
-                                .then(data => {
-                                    if (data.data.message) {
-                                        self.messageDialogBoxService.show(self.getVariMessage(data.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
-                                    }
-                                    self.saveDataCompleted(data.charManagement, self.domain.newRecord);
-                                    self.domain.fileRef = null;
-                                });
-                        } else {
-                            self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+            this.charManagementService.saveOrUpdateCharManagement(params)
+                .then(data => {
+                    if (data.message) {
+                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.charManagement) {
+                            if (self.domain.newRecord) {
+                                let uploadParams = {
+                                    "charManagementPk": data.charManagement.gCharManagementPk,
+                                    "fileName":         data.charManagement.fileName,
+                                    "businessUnit":     self.userData.businessUnit
+                                };
+                                self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
+                                    .then(data => {
+                                        if (data.data.message) {
+                                            self.messageDialogBoxService.show(self.getVariMessage(data.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                                        }
+                                        self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+                                        self.domain.fileRef = null;
+                                    });
+                            } else {
+                                self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+                            }
                         }
+                        this.domain.updatedBubbleList = [];
+                        this.domain.bubbleList = data.bubbles ? data.bubbles : [];
                     }
-                    this.domain.updatedBubbleList = [];
-                    this.domain.bubbleList = data.bubbles ? data.bubbles : [];
-                }
-            });
+                });
+        }
     }
 
     setOriginalSelectedRecord(record) {
@@ -299,6 +301,20 @@ class CharManagementController extends ComponentController {
                 this.firstRecord();
             }
         }
+    }
+
+    validateHeader(record) {
+        let fields = [ "drawingNo", "drawingRev", "partNumber", "partRevision" ];
+        let displayKey = [ "DRAWING_NO", "DRAWING_REV", "PART_NUMBER", "PART_REVISION" ];
+        for (let i = 0; i < fields.length; i++) {
+            if (this.isNullOrEmptyString(record[fields[i]])) {
+                let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
+                message = message.replace("%1%", this.getVariMessage(displayKey[i]));
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+        return true;
     }
 }
 
