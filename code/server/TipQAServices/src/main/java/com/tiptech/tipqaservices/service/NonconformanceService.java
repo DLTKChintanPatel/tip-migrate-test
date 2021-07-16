@@ -3471,7 +3471,8 @@ public class NonconformanceService {
         ncResponse.setLoginId(aRequest.getLoginId());
         ncResponse.setBusinessUnit(aRequest.getBusinessUnit());
 
-        NcTypeExtDTO ncType = setupNcType(aRequest.getNcType(), aRequest.getNcTypeRev(), aRequest.getBusinessUnit());
+        NcTypeExtDTO ncType = setupNcType(aRequest.getNcType(), (
+                (aRequest.getNcTypeRev() != null) ? aRequest.getNcTypeRev() : 0L), aRequest.getBusinessUnit());
         ncResponse.setNcTypeObject(ncType);
         ncResponse.setNcType(ncType.getTypeCode());
         ncResponse.setNcTypeRev(ncType.getTypeRev());

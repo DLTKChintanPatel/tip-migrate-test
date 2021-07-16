@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
@@ -28,7 +29,11 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
         this.operatorCode = (String) element[1];
         this.clockOn = (Date) element[2];
         this.workOrder = (String) element[3];
-        this.duration = (element[4] != null) ? ((BigDecimal) element[4]) : BigDecimal.ZERO;
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            this.duration = (element[4] != null) ? BigDecimal.valueOf(((Number) element[4]).longValue()) : BigDecimal.ZERO;
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            this.duration = (element[4] != null) ? (BigDecimal) element[4] : BigDecimal.ZERO;
+        }
         this.standard = ( element[5] != null ) ? (BigDecimal) element[5] : BigDecimal.ZERO;
         this.timeSpentPercentage =( element[6] != null ) ? (BigDecimal) element[6] : BigDecimal.ZERO;
     }

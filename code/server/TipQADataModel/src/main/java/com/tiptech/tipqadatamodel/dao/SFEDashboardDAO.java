@@ -77,9 +77,9 @@ public class SFEDashboardDAO extends BaseDAO {
             if ("3M".equals(Interval)) {
                 sql.append("AND I.CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)) X \n");
             } else if ("7D".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= GETDATE() - 7)) X \n");
+                sql.append("AND I.CLOCK_IN_OUT_TIME >= SYSDATE - 7) X \n");
             } else if ("24H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= GETDATE() - 1)) X \n");
+                sql.append("AND I.CLOCK_IN_OUT_TIME >= SYSDATE - 1) X \n");
             } else if ("8H".equals(Interval)) {
                 sql.append("AND I.CLOCK_IN_OUT_TIME >= (SYSDATE -8/24)) X \n");
             } else {
@@ -252,9 +252,9 @@ public class SFEDashboardDAO extends BaseDAO {
             if ("3M".equals(Interval)) {
                 sql.append("AND I.CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
             } else if ("7D".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= GETDATE() - 7) \n");
+                sql.append("AND I.CLOCK_IN_OUT_TIME >= SYSDATE - 7) \n");
             } else if ("24H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= GETDATE() - 1) \n");
+                sql.append("AND I.CLOCK_IN_OUT_TIME >= SYSDATE - 1) \n");
             } else if ("8H".equals(Interval)) {
                 sql.append("AND I.CLOCK_IN_OUT_TIME >= (SYSDATE -8/24) \n");
             } else {
@@ -280,7 +280,8 @@ public class SFEDashboardDAO extends BaseDAO {
             record.setWorkCenter((String) element[6]);
             record.setDateCompletionSchedule((Timestamp) element[7]);
             record.setSfePriority((Double) element[8]);
-            record.setOrderQty((element[9] != null) ? ((BigDecimal) element[9]) : BigDecimal.ZERO);
+            record.setOrderQty((element[9] != null) ? new BigDecimal(((Number) element[9] ).toString() ) : BigDecimal.ZERO);
+          //  this.orderQty = ( queryResult[3] != null ) ? new BigDecimal( ( (Number) queryResult[3] ).toString() ) : BigDecimal.ZERO;
             record.setStepOrderDesc((String) element[10]);
             record.setStepOrder((element[11] != null) ? ((BigDecimal) element[11]).longValue() : 0);
             record.setStepOrderSub((element[12] != null) ? ((BigDecimal) element[12]).longValue() : 0);
