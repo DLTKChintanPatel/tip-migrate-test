@@ -1,4 +1,4 @@
-// LINT_TAG 10B16B3462E778A35007EFBF02FFEA07FD7CCF2ED34F3A056AC4D35E0DEA9A0
+// LINT_TAG 9DED2D43D57A58AEED77014FA19CEC7D4482E21D1A14BD535497640F8BC80665
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
@@ -1550,6 +1551,20 @@ public class ShopFloorController {
         } catch(Exception ex) {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getMultipleOperationClockWarningData", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(@RequestBody SFEClockRequestDTO req) {
+        GetSfeMultipleOperarionClockWarningDataResponseDTO response = null;
+        try {
+            response = shopFloorService.getSfeMultipleOperarionClockWarningData(req);
+        } catch (Exception e) {
+            response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }

@@ -1,3 +1,4 @@
+// LINT_TAG D43B36AFA967249F6ECF614B2B7D3E6323D2681D6FBD56B15DA450E460BAA18C
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -9,6 +10,7 @@ public class SFEClockRequestDTO {
     private String workOrder;
     private String loginId;
     private String businessUnit;
+    private String transactType;
 
     public SFEClockRequestDTO () {
     }
@@ -35,6 +37,14 @@ public class SFEClockRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getTransactType() {
+        return transactType;
+    }
+
+    public void setTransactType(String transactType) {
+        this.transactType = transactType;
     }
 
     
