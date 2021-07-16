@@ -1,4 +1,4 @@
-// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
+// LINT_TAG 6BCCD09771CC47A118F32689A8894815C13AF00A3519A2FF6D1F4B442223CB1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9656,7 +9656,6 @@ class DataService {
         return this.doPut('apq/getApqVoidData', params);
     }
 
-
     getRskVoidList(params) {
         return this.doPut('rsk/getRskVoidData', params);
     }
@@ -10339,6 +10338,29 @@ class DataService {
 
     saveImCustomElementData(params) {
         return this.doPut("im/dataCapture/saveData", params);
+    }
+
+    getNcSubAssyPanelStateSettings(loginId, screenName) {
+        const params = {
+            "loginId":    loginId,
+            "moduleId":   'WEB',
+            "screenName": screenName
+        };
+
+        return this.doPut('getNcSubAssyPanelStateSettings', params, true).then(res => res.data);
+    }
+
+    setNcSubAssyPanelStateSettings(loginId, screenName, panelState, configName) {
+        var settings = JSON.stringify(panelState);
+        const params = {
+            "loginId":    loginId,
+            "moduleId":   'WEB',
+            "screenName": screenName,
+            "configName": configName,
+            "ldata":      settings
+        };
+
+        return this.doPut('setNcSubAssyPanelStateSettings', params, true).then(res => res.data);
     }
 
     static factory($q, $http, restService) {

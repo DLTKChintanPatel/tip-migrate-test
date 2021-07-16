@@ -1,4 +1,4 @@
-// LINT_TAG 4A76045821AE90AD00758F316DD175AF81BBC7E3E558A3250FA9474E919E055C
+// LINT_TAG A2917B18B080C6DACF211D9DFADF36BA230F6F0D6C0F421AFFDE172B36BDB4DD
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -4801,6 +4801,30 @@ class NonconformanceController extends ComponentController {
             deferred.resolve(newNcQty);
         }
         return deferred.promise;
+    }
+
+    getNcSubAssyPanelState(collapsableDivId, screenName) {
+        this.dataService.getNcSubAssyPanelStateSettings(this.userData.loginId, screenName).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if (ldata && ldata.panelState == "expanded") {
+                    $(collapsableDivId).collapse('show');
+                } else {
+                    $(collapsableDivId).collapse('hide');
+                }
+            }
+        });
+    }
+
+    ncAssyPanelStateChanged(collapsableDivId, screenName) {
+        $(collapsableDivId).on('shown.bs.collapse', () => {
+            this.dataService.setNcSubAssyPanelStateSettings(this.userData.loginId, screenName, { "panelState": "expanded" });
+        });
+        $(collapsableDivId).on('hidden.bs.collapse', () => {
+            this.dataService.setNcSubAssyPanelStateSettings(this.userData.loginId, screenName, { "panelState": "collapsed" });
+        });
     }
 }
 
