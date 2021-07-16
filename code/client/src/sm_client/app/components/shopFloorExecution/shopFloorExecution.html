@@ -562,7 +562,7 @@
 
 <!--View Time Modal-->
 <div class="modal" id="viewClockedTime" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px; width: 1300px">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].VIEW_CLOCKED_TIME}}">
@@ -571,6 +571,14 @@
                         <input id="barCodeInputViewTimeModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'viewClockedTime')" ng-model="vm.barCodeInput" autofocus />
                     </div> 
                 </h5>
+                <div class="pull-right">
+                    <label>{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
+                    <label class="switch" style="vertical-align: middle;">
+                        <input id="showCurrentStepOrderOnly" type="checkbox" ng-click="vm.toggleShowCurrentStepOrderOnly()" ng-checked="vm.domain.showCurrentStepOrderOnlySelected"/>
+                        <span class="slider round"></span>
+                    </label>
+                    <button type="button" class="btn btn-primary" ng-click="vm.viewTimeModalClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                </div>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -609,9 +617,7 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary fixed-footer-button" ng-click="vm.viewTimeModalClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
+            <div class="modal-footer"></div>
         </div>
     </div>
 </div>
