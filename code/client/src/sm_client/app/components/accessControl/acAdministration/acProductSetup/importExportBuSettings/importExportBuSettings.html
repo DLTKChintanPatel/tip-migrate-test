@@ -58,7 +58,7 @@
                         </div>
                     </div>
                     <div ng-repeat="element in vm.defaultView">
-                        <div class="col-sm-3 col-md-3">
+                        <div class="col-sm-3 col-md-3" style="padding-bottom: 10px;" ng-if="element.isVisible">
                             <div class="col-sm-12">
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border">{{vm.vari[0].MODULE_SELECTION}}</legend>
@@ -96,7 +96,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row pull-right" style="padding-top:20px; padding-right:20px">
+                    <div class="row pull-right" style="padding-top:10px; padding-right:20px">
                         <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].IMPORT_PARAMETERS}}"
                             ng-disabled ="vm.isScreenReadOnly" ng-click="vm.importBuSettings()">{{vm.vari[0].IMPORT_PARAMETERS}}
                         </button>

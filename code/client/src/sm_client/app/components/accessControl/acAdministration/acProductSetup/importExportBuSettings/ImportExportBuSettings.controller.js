@@ -82,6 +82,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "id":                "dmType",
                 "typeName":          "DM_TYPES",
                 "elementType":       "dropdownMultiButtons",
+                "isVisible":         true,
                 "isReadOnly":        this.isScreenReadOnly,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "dmTypeList",
