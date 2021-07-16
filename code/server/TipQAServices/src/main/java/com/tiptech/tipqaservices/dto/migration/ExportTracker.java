@@ -1,4 +1,4 @@
-// LINT_TAG DE4A4ABBB8AE044AFCCE137B6A4A28A1CAE62290C8A6D8E95A7F62EB164F1159
+// LINT_TAG 963ED90B9371EB52998F125E2D090BA17E475CCF8A3D9B20DFC36B722C45A45F
 package com.tiptech.tipqaservices.dto.migration;
 
 import java.util.HashSet;
@@ -6,6 +6,13 @@ import java.util.Set;
 
 public class ExportTracker {
     private Set<String> notificationTemplateSet = new HashSet<>();
+    private Set<String> taskCodeSet = new HashSet<>();
+    private Set<String> causeCodeSet = new HashSet<>();
+    private Set<String> complaintCodeSet = new HashSet<>();
+    private Set<String> categoryCodeSet = new HashSet<>();
+    private Set<String> correctCodeSet = new HashSet<>();
+    private Set<String> ncTaskPlanTemplateSet = new HashSet<>();
+    private Set<String> defectLocationSet = new HashSet<>();
 
     public Set<String> getNotificationTemplateSet() {
         return notificationTemplateSet;
@@ -19,5 +26,61 @@ public class ExportTracker {
 
     public void logExportFailure(String recordType, String recordDetails, Exception ex) {
         migrationLoggerService.error(recordType + " (" + recordDetails + ") cannot be exported.", ex);
+    }
+     
+    public Set<String> getTaskCodeSet() {
+        return taskCodeSet;
+    }
+
+    public void setTaskCodeSet(Set<String> taskCodeSet) {
+        this.taskCodeSet = taskCodeSet;
+    }
+
+    public Set<String> getCauseCodeSet() {
+        return causeCodeSet;
+    }
+
+    public void setCauseCodeSet(Set<String> causeCodeSet) {
+        this.causeCodeSet = causeCodeSet;
+    }
+
+    public Set<String> getComplaintCodeSet() {
+        return complaintCodeSet;
+    }
+
+    public void setComplaintCodeSet(Set<String> complaintCodeSet) {
+        this.complaintCodeSet = complaintCodeSet;
+    }
+
+    public Set<String> getCategoryCodeSet() {
+        return categoryCodeSet;
+    }
+
+    public void setCategoryCodeSet(Set<String> categoryCodeSet) {
+        this.categoryCodeSet = categoryCodeSet;
+    }
+
+    public Set<String> getCorrectCodeSet() {
+        return correctCodeSet;
+    }
+
+    public void setCorrectCodeSet(Set<String> correctCodeSet) {
+        this.correctCodeSet = correctCodeSet;
+    }
+
+    public Set<String> getNcTaskPlanTemplateSet() {
+        return ncTaskPlanTemplateSet;
+    }
+
+    public void setNcTaskPlanTemplateSet(Set<String> ncTaskPlanTemplateSet) {
+        this.ncTaskPlanTemplateSet = ncTaskPlanTemplateSet;
+    }
+
+    public Set<String> getDefectLocationSet() {
+        return defectLocationSet;
+    }
+
+    public void setDefectLocationSet(Set<String> defectLocationSet) {
+        this.defectLocationSet = defectLocationSet;
     }
 }

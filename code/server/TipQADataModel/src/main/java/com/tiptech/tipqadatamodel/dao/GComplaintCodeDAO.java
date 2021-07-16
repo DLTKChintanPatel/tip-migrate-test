@@ -1,4 +1,4 @@
-// LINT_TAG A26509FE6FE365934CD7ADBC9E9E8BFF2E22260C3AE28732FA27F4A3329F909F
+// LINT_TAG A5861DE68B6C1A6B94D85C87C6A0A5D7552DAE55F7CFA421EC2FB22211D9FF8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SessionFactory;
@@ -30,7 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "GComplaintCodeDAO")
 @Transactional
-public class GComplaintCodeDAO {
+public class GComplaintCodeDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -117,5 +119,14 @@ public class GComplaintCodeDAO {
             throw e;
         }
     }
-    
+
+    public List<GComplaintCode> getGComplaintCodeList(List<String> complaintCodeList, List<String> businessUnitList, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "complaintCode", complaintCodeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GComplaintCode.class, conditions);
+    }
 }

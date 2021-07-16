@@ -1,4 +1,4 @@
-// LINT_TAG FDA5E25E6BA846400FBE8F4B4C73CC622A4973E7404E27388FE0EC7C23484978
+// LINT_TAG ABE8F6B4C60123B812BA0BE7A9A79B3EDBFF6EB25FC66F5BA339BD21199A7658
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCategory;
@@ -46,5 +46,15 @@ public class GCategoryDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "category", category));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(GCategory.class, conditions);
+    }
+
+    public List<GCategory> getGCategoryList(List<String> categoryCodesList, List<String> businessUnitList, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "category", categoryCodesList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GCategory.class, conditions);
     }
 }
