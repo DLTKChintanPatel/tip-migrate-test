@@ -106,6 +106,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
             } else {
                 template.setgNotificationTemplatePk(0);
             }
+            template.setBusinessUnit(importTracker.getConfiguration().getBusinessUnit());
             template.setDateRevised(currentDate);
             template.setRevisedBy(utilService.getCurrentLoginId());
             try {
