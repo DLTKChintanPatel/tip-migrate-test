@@ -1,4 +1,4 @@
-// LINT_TAG 5E52416225AFFBADA75B8A39852CDFD2EAEEF8ED0F1FD55E2378A948D19114A2
+// LINT_TAG AED69F660C93C5A3340B7EE2CB125A2ECC0785D45B105C3CB2605B0AE32C6AE3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -262,9 +262,9 @@ public class TCMCodeMaintenanceService {
         List<TCMAllocationStatus> changedRecords = new ArrayList<TCMAllocationStatus>();
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        TCMAllocationStatus isRecordExist = TCMAllocationStatusDAO.findTCMAllocationStatus(request.getTitle(), businessUnitList);
-        if (isRecordExist != null) {
-            if ("A".equals(isRecordExist.getActive())) {
+        TCMAllocationStatus existingAllocationStatus = TCMAllocationStatusDAO.findTCMAllocationStatus(request.getTitle(), businessUnitList);
+        if (existingAllocationStatus != null) {
+            if ("A".equals(existingAllocationStatus.getActive())) {
                 throw new Exception("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
             }
             else {
