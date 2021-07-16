@@ -1,64 +1,120 @@
-// LINT_TAG 8B1C9B23D39CE710D86350496C88331FED11B3FF438037A906AB29FCF8A080B7
+// LINT_TAG 6DC60EEF9A3DF74EB0FEB6AD646459DBA36DCFD11912C86A8D702BAC64A9FDF7
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
-import com.tiptech.tipqaservices.dto.migration.ExportTracker;
-import org.hibernate.Session;
+import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service(value = "NotificationTemplateMigrationService")
-public class NotificationTemplateMigrationService {
+public class NotificationTemplateMigrationService extends BaseMigrationService {
     final String ImportExportKeyForList = "notificationTemplateList";
+    final String recordType = "Notification Template";
 
     @Autowired
     NotificationTemplateDAO notificationTemplateDAO;
+
+    @Autowired
+    UtilService utilService;
+
+    @Autowired
+    DateUtils dateUtils;
 
     private String getKey(String description, String moduleType) {
         return description + "#" + moduleType;
     }
 
-    public boolean exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker resultantExportSet,
-                                       String description, String moduleType, List<String> businessUnitList) {
-        String key = getKey(description, moduleType);
-        boolean success = true;
-        if(!resultantExportSet.getNotificationTemplateSet().contains(key)) {
-            resultantExportSet.getNotificationTemplateSet().add(key);
-            try {
-                GNotificationTemplate template = notificationTemplateDAO.getNotificationTemplate(description, moduleType, businessUnitList);
-                resultantMigrationDTO.getNotificationTemplateList().add(template);
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                success = false;
+    private String getRecordDetails(GNotificationTemplate template) {
+        return template.getDescription() + ", " + template.getModuleType();
+    }
+
+    private Set<String> filterOutExportedTemplates(ExportTracker exportTracker, Set<String> descriptions, String moduleType) {
+        Set<String> filteredSet = new HashSet<>();
+        if (descriptions != null) {
+            for (String description : descriptions) {
+                String key = getKey(description, moduleType);
+                if (!exportTracker.getNotificationTemplateSet().contains(key)) {
+                    filteredSet.add(description);
+                }
             }
+        }
+        return filteredSet;
+    }
+
+    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                               Set<String> descriptions, String moduleType, List<String> businessUnitList) {
+        Set<String> filteredDescriptions = filterOutExportedTemplates(exportTracker, descriptions, moduleType);
+        boolean success = true;
+        try {
+            List<GNotificationTemplate> templateList = notificationTemplateDAO.getNotificationTemplateList(new ArrayList<>(filteredDescriptions), moduleType, businessUnitList);
+            for (GNotificationTemplate template : templateList) {
+                exportTracker.getNotificationTemplateSet().add(getKey(template.getDescription(), template.getModuleType()));
+                resultantMigrationDTO.getNotificationTemplateList().add(template);
+                filteredDescriptions.remove(template.getDescription());
+            }
+            for (String description : filteredDescriptions) {
+                exportTracker.logExportFailure(recordType, description + ", " + moduleType, null);
+            }
+        } catch (Exception ex) {
+            success = false;
+            exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDescriptions), ex);
         }
         return success;
     }
 
-    public void importAllNotificationTemplates(Session session, ResultantMigrationDTO resultantMigrationDTO, ImportTracker importTracker) {
+    public void importAllNotificationTemplates(ResultantMigrationDTO resultantMigrationDTO,
+                                               ImportTracker importTracker,
+                                               List<String> businessUnitList) {
         List<GNotificationTemplate> templateList = resultantMigrationDTO.getNotificationTemplateList();
-        if(!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
                 && resultantMigrationDTO.getNotificationTemplateList() != null
                 && !resultantMigrationDTO.getNotificationTemplateList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            for(GNotificationTemplate template: templateList) {
-                importSingleRecord(session, template);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            for (GNotificationTemplate template : templateList) {
+                try {
+                    importSingleRecord(importTracker, template, businessUnitList, currentDate);
+                } catch (Exception ex) {
+                    importTracker.logException(recordType, getRecordDetails(template), ImportTracker.OPERATION_TYPE.PROCESS, ex);
+                }
             }
         }
     }
 
-    public GNotificationTemplate importSingleRecord(Session session, GNotificationTemplate template) {
-        // check if record exits in database
-        // if does not exist, insert
-        // else based on parameter either update or skip
-        // use session to handle transaction if needed
-        // Before insert make sure to make pk as zero
-        // for CLOB/nvarchar(max), use proper function to insert/update, like in template, a not-db field contentText has the original content
+    public GNotificationTemplate importSingleRecord(ImportTracker importTracker,
+                                                    GNotificationTemplate template,
+                                                    List<String> businessUnitList,
+                                                    Date currentDate) {
+        GNotificationTemplate existingTemplate = notificationTemplateDAO.getNotificationTemplate(template.getDescription(), template.getModuleType(), businessUnitList);
+        ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTemplate != null, importTracker);
+        if (operationType == null) {
+            importTracker.logDuplicate(recordType, getRecordDetails(template));
+        } else {
+            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE && existingTemplate != null) {
+                template.setgNotificationTemplatePk(existingTemplate.getgNotificationTemplatePk());
+            } else {
+                template.setgNotificationTemplatePk(0);
+            }
+            template.setDateRevised(currentDate);
+            template.setRevisedBy(utilService.getCurrentLoginId());
+            try {
+                notificationTemplateDAO.saveNotificationTemplate(template);
+            } catch (Exception ex) {
+                importTracker.logException(recordType, getRecordDetails(template), operationType, ex);
+                return null;
+            }
+        }
         return template;
     }
 }
