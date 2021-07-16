@@ -1,4 +1,4 @@
-// LINT_TAG D57E778AE4AB2FE24D46E478C284D3500D62C184258DDF018A7E6D50A2428A2B
+// LINT_TAG D616741162AEDF84B5B4703BC7C5275AAB6F67F7624A069EBBC2A619BDDF71FF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@Service(value = "GTaskCodeMigrationService")
+@Service(value = "NcTaskPlanTemplateMigrationService")
 public class NcTaskPlanTemplateMigrationService {
     final String recordType = "NC Task Plan Template";
 
