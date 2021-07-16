@@ -1,4 +1,4 @@
-// LINT_TAG 2856BF493F9B8E7A6A635ABBEB19829FA43611370D8818803F4DB819C4880B28
+// LINT_TAG 59B5038BA848CE2AD9262455E27A7BFD02D1092AAAD44602A05667DB5CFC6763
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -112,12 +112,14 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.currentSampleMethodGridResults = items;
-                            if (!self.domain.firstLoad) {
+                            if (!self.domain.firstLoad && (lastSelectedRow == null || self.objectIsEmpty(lastSelectedRow))) {
                                 self.domain.currentRecordIndex = 0;
                                 self.setRecord(self.domain.currentSampleMethodGridResults[self.domain.currentRecordIndex]);
                                 self.changeSelectedRow();
                             } else {
                                 self.domain.firstLoad = false;
+                                self.setRecord(self.domain.currentSampleMethodGridResults[self.domain.currentRecordIndex]);
+                                self.changeSelectedRow();
                             }
                         });
                 }
@@ -132,8 +134,12 @@ class SampleMethodToSampleSizeListController extends SampleMethodToSampleSizeCon
                 if (gridDoubleClick(e)) {
                     this.$state.go('app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview');
                 }
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                //this.domain.currentSelectedRecord = e.data;
+                //this.setRecord(e.data);
+                //this.domain.currentRecordIndex = this.domain.currentSampleMethodGridResults.indexOf(e.data);
+                this.domain.currentRecordIndex = e.rowIndex;
+                this.domain.currentSelectedRecord = this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex];
+                this.setRecord(this.domain.currentSelectedRecord);
                 this.changeSelectedRow();
             }
         };
