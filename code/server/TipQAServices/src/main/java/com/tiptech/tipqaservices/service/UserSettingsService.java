@@ -1,4 +1,4 @@
-// LINT_TAG A75407475BBF7AA43DC6715E3A1BBD715107EFE7B853AA3CBCF2362BC7EFAD5E
+// LINT_TAG 149A55F718AE7F585B17603E1BC4559EBECE6120EF48A6B665D3ED1951A2C210
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.GetNcSubAssyStateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSubAssyStateSettingsDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSplitterSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.SetSplitterSettingsResponseDTO;
@@ -183,5 +186,28 @@ public class UserSettingsService {
         SetSplitterSettingsResponseDTO setSplitterSettingsResponseDTO = new SetSplitterSettingsResponseDTO();
         setSplitterSettingsResponseDTO.setSuccess(success);
         return setSplitterSettingsResponseDTO;
+    }
+
+    public NcSubAssyStateSettingsDTO getNcSubAssyStateSettings(GetNcSubAssyStateRequestDTO requestDTO) throws Exception {
+        long version = 3L;
+        String splitterSpecificName = "NC_SUBASSY_PANEL_STATE";
+        String loginId = requestDTO.getLoginId();
+        String moduleId = requestDTO.getModuleId();
+        String screenName = requestDTO.getScreenName();
+        GUserSettings gUserSettings = gUserSettingDAO.getGUserNcSubAssyStateSettings(loginId, moduleId, version, screenName, splitterSpecificName);
+        NcSubAssyStateSettingsDTO response = new NcSubAssyStateSettingsDTO(gUserSettings);
+        return response;
+    }
+
+    public SuccessDTO setNcSubAssyStateSettings(NcSubAssyStateSettingsDTO ncSubAssyStateSettingsDTO) {
+        String loginId = ncSubAssyStateSettingsDTO.getLoginId();
+        String moduleId = ncSubAssyStateSettingsDTO.getModuleId();
+        String screenName = ncSubAssyStateSettingsDTO.getScreenName();
+        String configName = ncSubAssyStateSettingsDTO.getConfigName();
+        String ldata = ncSubAssyStateSettingsDTO.getLdata();
+        boolean success = gUserSettingDAO.saveOrUpdateGUserNcSubAssySettings(loginId, screenName, configName, ldata, moduleId);
+        SuccessDTO responseDto = new SuccessDTO();
+        responseDto.setSuccess(success);
+        return responseDto;
     }
 }

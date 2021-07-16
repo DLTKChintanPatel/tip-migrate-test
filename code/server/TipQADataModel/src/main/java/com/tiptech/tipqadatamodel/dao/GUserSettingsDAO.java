@@ -1,4 +1,4 @@
-// LINT_TAG ABE0A86C9F5992F0028CF9A01B5F73ACD7998D70BD66068DB5B65DA70507F3E3
+// LINT_TAG E1A48FAA90EA3B2D0426F86E06A33436897E20295EF729D044FF1E20EBB5677F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAudit;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -287,5 +288,64 @@ public class GUserSettingsDAO extends BaseDAO{
             throw ex;
         }
         return (deleteCount > 0);
+    }
+
+    public GUserSettings getGUserNcSubAssyStateSettings(String loginId, String moduleId, long version,
+                                                   String screenName, String splitterSpecificName) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGUserNcSubAssyStateSettings(session, loginId, moduleId, version, screenName, splitterSpecificName);
+    }
+
+    public GUserSettings getGUserNcSubAssyStateSettings(Session session, String loginId, String moduleId, long version,
+                                                   String screenName, String splitterSpecificName) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", moduleId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "version", version));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", screenName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", splitterSpecificName));
+        conditions.add(new QueryCondition(ConditionType.NULL, "SData", null));
+        return querySingle(session, GUserSettings.class, conditions);
+    }
+
+    public boolean saveOrUpdateGUserNcSubAssySettings(String loginId, String screenName, String configName, String ldata, String moduleId) {
+        long version = 3L;
+        String splitterSpecificName = "NC_SUBASSY_PANEL_STATE";
+        Session session = sessionFactory.getCurrentSession();
+        GUserSettings gUserSettings = getGUserNcSubAssyStateSettings(session, loginId, moduleId, version, screenName, splitterSpecificName);
+        try {
+            if (gUserSettings == null) {
+                gUserSettings = prepareGUserSettingsForNcSubAssyPanel(session, loginId, screenName, configName, ldata, moduleId, version, splitterSpecificName);
+                session.save(gUserSettings);
+                return true;
+            } else {
+                StringBuilder sql = new StringBuilder(2048);
+                sql.append("UPDATE G_USER_SETTINGS ");
+                sql.append("SET L_DATA = :ldata ");
+                sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
+                NativeQuery query = session.createNativeQuery(sql.toString());
+                query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
+                query.setParameter("ldata", ldata);
+                int result = query.executeUpdate();
+                return result > 0;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private GUserSettings prepareGUserSettingsForNcSubAssyPanel(Session session, String loginId, String screenName, String configName,
+                                                                String ldata, String moduleId, long version, String splitterSpecificName) {
+        GUserSettings gUserSettings = new GUserSettings();
+        gUserSettings.setLoginid(loginId);
+        gUserSettings.setModule(moduleId);
+        gUserSettings.setSettingType("4");
+        gUserSettings.setGenericName(screenName);
+        gUserSettings.setSpecificName(splitterSpecificName);
+        gUserSettings.setSData(configName);
+        gUserSettings.setVersion(version);
+        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+        gUserSettings.setLData(clob);
+        return gUserSettings;
     }
 }
