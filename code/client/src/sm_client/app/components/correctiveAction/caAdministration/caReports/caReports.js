@@ -1,4 +1,4 @@
-// LINT_TAG 2474EC347221A867F753DB5D0BE9C6E63FE29949144DF3A16D44133C1B4DF6BC
+// LINT_TAG 42710A8FD1BAC02567B4FDADDE1B909B6BBC0E678C5DCE5B47836A5D68A37A0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +17,7 @@ import caReportsToNcRelation from './caReportsToNcRelation/caReportsToNcRelation
 import caresponsepending from './caReportsCaResponsePending/caResponsePending';
 import caReportsAging from './caReportsAging/caReportsAging';
 import caReportsActionPending from './caReportsActionPending/caReportsActionPending';
+import messageDialogboxService from '../../../../components/messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 
 let caReports = angular.module( 'app.careports', [
@@ -31,7 +32,8 @@ let caReports = angular.module( 'app.careports', [
     caReportsToNcRelation.name,
     caresponsepending.name,
     caReportsAging.name,
-    caReportsActionPending.name
+    caReportsActionPending.name,
+    messageDialogboxService.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
