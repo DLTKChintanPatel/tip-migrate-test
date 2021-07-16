@@ -1,4 +1,4 @@
-// LINT_TAG A62E84F331BF8D0B7C5172B3DFFB641A08464987DD048CD04869107A7E085A40
+// LINT_TAG 7B53F8744B9A415E56DB275BFE92183E0CD855BD789DA3E5767730F66D5929D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -109,6 +109,40 @@ public class NotificationTemplateDAO extends BaseDAO {
         }
         return response.get(0);
     }
+
+
+    public List<GNotificationTemplate> getNotificationTemplateList(
+            List<String> descriptionList,
+            String moduleType,
+            List<String> businessUnitList
+    ) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("SELECT G_NOTIFICATION_TEMPLATE_PK, "
+                + "DESCRIPTION, "
+                + "BUSINESS_UNIT, "
+                + "MODULE_TYPE, "
+                + "SUBJECT, "
+                + "FROM_EMAIL, "
+                + "REVISED_BY, "
+                + "DATE_REVISED, "
+                + "CONTENT\n"
+                + "FROM G_NOTIFICATION_TEMPLATE ");
+        sb.append(" WHERE BUSINESS_UNIT IN :businessUnit ");
+        sb.append(" AND MODULE_TYPE = :moduleType ");
+        sb.append(" AND DESCRIPTION in :descriptionList ");
+        NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(sb.toString());
+        query.setParameterList("businessUnit", businessUnitList);
+        query.setParameter("moduleType", moduleType);
+        query.setParameterList("description", descriptionList);
+
+        query.addEntity(GNotificationTemplate.class);
+        List<GNotificationTemplate> response = query.list();
+        for(GNotificationTemplate element: response) {
+            element.setContentText(element.getContent());
+        }
+        return response;
+    }
+
 
     public String getDmRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
