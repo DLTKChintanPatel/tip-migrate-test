@@ -1,4 +1,4 @@
-// LINT_TAG 38AC430E215C18AF21675662B735E27BF0ACAC0E5C8B7EE2A633FEB9553BF9FC
+// LINT_TAG E062B8C272C424EB38D72302AE9E7446858544B2F2C6C05835824FACA8C62038
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -427,10 +427,19 @@ class TmSchedulingController extends TmClassSchedulingController {
                     this.saveUpdateClassScheduling(params).then(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            if (data.message != 'DUPLICATE_PERSONNEL_ID_EXIST' && data.message != 'PLEASE_ENTER_A_VALID_PERSONNEL_ID') {
+                            if (data.message != 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST' && data.message != 'PLEASE_ENTER_A_VALID_PERSONNEL_ID') {
                                 this.tmClassSchedulingListData = angular.copy(this.originalClassSchedulingData);
                                 this.domain.recordEdited = false;
                                 this.domain.saveDataDisable = true;
+                            } else if (data.message == 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST') {
+                                this.tmClassSchedulingListData = angular.copy(data.tmClassScheduleDTO[0].tmSchedulingDTO);
+                                this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
+                                this.domain.recordEdited = false;
+                                this.domain.saveDataDisable = true;
+                                this.selectedRelationKey = null;
+                                this.newRelation = false;
+                                this.updateHeaderData();
+                                this.domain.currentGridResults[this.domain.currentRecordIndex] = angular.copy(data.tmClassScheduleDTO[0]);
                             }
                         } else {
                             this.tmClassSchedulingListData = angular.copy(data.tmClassScheduleDTO[0].tmSchedulingDTO);
