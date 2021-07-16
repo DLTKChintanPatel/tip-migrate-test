@@ -1,4 +1,4 @@
-// LINT_TAG 3DB3B9CBA810745BA174F8F1EAAA0D5F4DB12584895F94C22095276DA33A98BB
+// LINT_TAG 4E7141447A996E7205537A9F0BE95699A4FD2FE3C3A064C0D843168ADC361EB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2712,17 +2712,19 @@ public class GageAndToolService {
                     if (stationTools != null && !stationTools.isEmpty()) {
                         int j = 0;
                         for (GtMaster tool : stationTools ) {
-                            GtTransactionInTransferInDTO dto = new GtTransactionInTransferInDTO();
                             GtTransUse tu = gtTransUseDAO.getTransUse(tool.getToolNum(), businessUnitList, "O");
-                            dto.setToolNum(tool.getToolNum());
-                            dto.setGtMasterPk(tool.getGtMasterPk());
-                            dto.setGtTransUsePk(tu.getGtTransUsePk());
-                            dto.setCommentInText(transaction.getCommentInText());
-                            dto.setCalDueDate(transaction.getCalDueDate());
-                            dto.setInDate(transaction.getInDate());
-                            dto.setLocation(transaction.getLocation());
-                            j++;
-                            transactionList.add(i+j, dto);
+                            if (!isNull(tu)) {
+                                GtTransactionInTransferInDTO dto = new GtTransactionInTransferInDTO();
+                                dto.setToolNum(tool.getToolNum());
+                                dto.setGtMasterPk(tool.getGtMasterPk());
+                                dto.setGtTransUsePk(tu.getGtTransUsePk());
+                                dto.setCommentInText(transaction.getCommentInText());
+                                dto.setCalDueDate(transaction.getCalDueDate());
+                                dto.setInDate(transaction.getInDate());
+                                dto.setLocation(transaction.getLocation());
+                                j++;
+                                transactionList.add(i + j, dto);
+                            }
                         }
                     }
                 }
