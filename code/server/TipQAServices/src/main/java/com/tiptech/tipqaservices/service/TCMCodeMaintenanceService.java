@@ -1,4 +1,4 @@
-// LINT_TAG 68B40DA98CBC69BAAD5BB06319F3C3BC5BE5BB24C24E2CBDF0C204ABC0708194
+// LINT_TAG 5E52416225AFFBADA75B8A39852CDFD2EAEEF8ED0F1FD55E2378A948D19114A2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -260,10 +260,18 @@ public class TCMCodeMaintenanceService {
     public TCMAllocationStatusResponseDTO createAllocationStatus(TCMAllocationStatusDTO request) throws Exception {
         TCMAllocationStatusResponseDTO response =  new TCMAllocationStatusResponseDTO();
         List<TCMAllocationStatus> changedRecords = new ArrayList<TCMAllocationStatus>();
-        TCMAllocationStatus existingRecord = TCMAllocationStatusDAO.getTCMAllocationToCheckValidation(request.getTitle(), request.getDescription());
-        if (existingRecord != null) {
-            throw new Exception("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        TCMAllocationStatus isRecordExist = TCMAllocationStatusDAO.findTCMAllocationStatus(request.getTitle(), businessUnitList);
+        if (isRecordExist != null) {
+            if ("A".equals(isRecordExist.getActive())) {
+                throw new Exception("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
+            }
+            else {
+                throw new Exception("DUPLICATE_INACTIVE_RECORD_EXIST");
+            }
         }
+
         TCMAllocationStatus tcmAllocationStatus = new TCMAllocationStatus();
         if (!request.getTitle().isEmpty()) {
             tcmAllocationStatus.setAllocStatus(request.getTitle());
