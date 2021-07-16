@@ -10776,3 +10776,4 @@ DIA_Y_MIN=Dia. Y Min
 DIA_X_MAX=Dia. X Max
 DIA_X_MIN=Dia. X Min
 POSITION=Position
+CAN_NOT_BE_BLANK_WARNING=%1% can not be blank.
