@@ -1,4 +1,4 @@
-// LINT_TAG E062B8C272C424EB38D72302AE9E7446858544B2F2C6C05835824FACA8C62038
+// LINT_TAG 3F594CBF3E0CBA8726019D4A5F8F6BEA94E36F5D255DE92E8A20907C5335770A
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -239,7 +239,6 @@ class TmSchedulingController extends TmClassSchedulingController {
                     e.component.columnOption("dateClassTaken", "allowEditing", true);
                     e.component.columnOption("testScore", "allowEditing", true);
                     e.component.columnOption("dateTested", "allowEditing", true);
-                    this.allowEditingReasonForAbsence(e);
                     this.allowEditingScheduledConfirmedAttandenceColumn(e);
                 } else {
                     self.disableDeleteButton = true;
@@ -251,10 +250,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                     e.component.columnOption("dateClassTaken", "allowEditing", false);
                     e.component.columnOption("testScore", "allowEditing", false);
                     e.component.columnOption("dateTested", "allowEditing", false);
-                    e.component.columnOption("reasonForAbsence", "allowEditing", false);
                 }
-            } else {
-                this.allowEditingReasonForAbsence(e);
             }
         };
 
@@ -274,6 +270,8 @@ class TmSchedulingController extends TmClassSchedulingController {
                     e.editorElement.addClass( "uppercase" );
                 }
             }
+
+            e.editorOptions.disabled = e.parentType == "dataRow" && e.dataField == "reasonForAbsence" && e.row.data.attendance != "A";
 
             e.editorOptions.onValueChanged = function ( args ) {
                 if ( e.parentType == 'dataRow' ) {
@@ -587,10 +585,11 @@ class TmSchedulingController extends TmClassSchedulingController {
                 "caption":      lang.ATTENDANCE
             },
             {
-                "alignment": 'center',
-                "dataField": 'reasonForAbsence',
-                "dataType":  'string',
-                "caption":   lang.REASON_FOR_ABSENCE
+                "alignment":    'center',
+                "dataField":    'reasonForAbsence',
+                "dataType":     'string',
+                "caption":      lang.REASON_FOR_ABSENCE,
+                "allowEditing": this.domain.tmPwadmin && this.domain.tmPwadmin.editReasonForAbsence == 'T'
             },
             {
                 "alignment": 'center',
