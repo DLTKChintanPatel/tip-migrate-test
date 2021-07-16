@@ -1,4 +1,4 @@
-// LINT_TAG 30C888AE665E4879BC8C72B9A8F66531BC0D162F0C827F1B075854D92C0323AA
+// LINT_TAG 96017D9EBC9C5AC47679ACB3C714E17F68D73D72D4ED4E6C7505E1065892E8D7
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -104,8 +104,7 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         this.allocationStatusFormViewService.saveOrUpdateAllocationStatus(params).then(data => {
             let self = this;
             if (data.message) {
-                let message = data.message;
-                let warningMessage = this.vari[0].DUPLICATE;
+                let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.tcmAllocationStatusList) {
                 let changedStatusRecordList = data.tcmAllocationStatusList;
