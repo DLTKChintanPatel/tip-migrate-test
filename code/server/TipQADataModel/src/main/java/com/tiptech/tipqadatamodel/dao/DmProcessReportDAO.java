@@ -191,7 +191,7 @@ public class DmProcessReportDAO {
         return true;
     }
 
-    public List<DmProcessReport> getDmProcessReportList(List<String> rptheaders, String businessUnit) {
+    public List<DmProcessReport> getDmProcessReportList(List<String> rptheaders, List<String> businessUnitList) {
         StringBuilder sb = new StringBuilder();
 
         buildDmProcessReportDataSelectSql(sb);
@@ -199,12 +199,12 @@ public class DmProcessReportDAO {
         sb.append(" LEFT JOIN DM_PROCESS_REPORT_EXT \n");
         sb.append(" ON DM_PROCESS_REPORT.RPT_HEADER = DM_PROCESS_REPORT_EXT.RPT_HEADER \n");
         sb.append(" AND DM_PROCESS_REPORT.BUSINESS_UNIT = DM_PROCESS_REPORT_EXT.BUSINESS_UNIT \n");
-        sb.append(" WHERE DM_PROCESS_REPORT.BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" WHERE DM_PROCESS_REPORT.BUSINESS_UNIT IN (:businessUnits) \n");
         sb.append(" AND DM_PROCESS_REPORT.RPT_HEADER IN (:rptHeaders) \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnits", businessUnitList);
         query.setParameterList("rptHeaders", rptheaders);
 
         List<DmProcessReport> dmProcessReports = new ArrayList<>();

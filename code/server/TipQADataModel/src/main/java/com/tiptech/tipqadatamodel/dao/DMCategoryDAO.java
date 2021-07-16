@@ -10,6 +10,7 @@ import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
+import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -62,14 +63,7 @@ public class DMCategoryDAO extends BaseDAO {
         boolean hasType = StringUtils.isNotBlank(dmType);
 
         StringBuilder sb = new StringBuilder();
-        sb.append(" SELECT DM_CATEGORY.DM_CATEGORY dmCategory, \n");
-        sb.append(" DM_CATEGORY.DM_CATEGORY_DESC dmCategoryDesc, \n");
-        sb.append(" DM_CATEGORY.R_STATUS RStatus, \n");
-        sb.append(" DM_CATEGORY.BUSINESS_UNIT businessUnit, \n");
-        sb.append(" DM_CATEGORY.APPLIES_TO_DM_VIEWER appliesToDmViewer, \n");
-        sb.append(" DM_CATEGORY.DM_CATEGORY_PK dmCategoryPk, \n");
-        sb.append(" DM_CATEGORY_EXT.DATE_REVISED dateRevised, \n");
-        sb.append(" DM_CATEGORY_EXT.REVISED_BY revisedBy\n");
+        buildDmCatagoryDataSelectSql(sb);
         sb.append(" FROM DM_CATEGORY \n");
         sb.append(" LEFT JOIN DM_CATEGORY_EXT \n");
         sb.append(" ON DM_CATEGORY.DM_CATEGORY_PK = DM_CATEGORY_EXT.DM_CATEGORY_PK \n");
@@ -117,18 +111,34 @@ public class DMCategoryDAO extends BaseDAO {
         List<Object[]> qlist = query.list();
         ArrayList<DmCategory> response = new ArrayList<>();
         for (Object item[] : qlist) {
-            DmCategory obj = new DmCategory();
-            obj.setDmCategory((String) item[0]);
-            obj.setDmCategoryDesc((String) item[1]);
-            obj.setRStatus((String) item[2]);
-            obj.setBusinessUnit((String) item[3]);
-            obj.setAppliesToDmViewer((String) item[4]);
-            obj.setDmCategoryPk(((BigDecimal)item[5]).longValue());
-            obj.setDateRevised((item[6] != null) ? (Date) item[6] : null);
-            obj.setRevisedBy((String) item[7]);
+            DmCategory obj = prepareDmCategoryFrmObject(item);
             response.add(obj);
         }
         return response;
+    }
+
+    private void buildDmCatagoryDataSelectSql(StringBuilder sb) {
+        sb.append(" SELECT DM_CATEGORY.DM_CATEGORY dmCategory, \n");
+        sb.append(" DM_CATEGORY.DM_CATEGORY_DESC dmCategoryDesc, \n");
+        sb.append(" DM_CATEGORY.R_STATUS RStatus, \n");
+        sb.append(" DM_CATEGORY.BUSINESS_UNIT businessUnit, \n");
+        sb.append(" DM_CATEGORY.APPLIES_TO_DM_VIEWER appliesToDmViewer, \n");
+        sb.append(" DM_CATEGORY.DM_CATEGORY_PK dmCategoryPk, \n");
+        sb.append(" DM_CATEGORY_EXT.DATE_REVISED dateRevised, \n");
+        sb.append(" DM_CATEGORY_EXT.REVISED_BY revisedBy\n");
+    }
+
+    private DmCategory prepareDmCategoryFrmObject(Object item[]) {
+        DmCategory obj = new DmCategory();
+        obj.setDmCategory((String) item[0]);
+        obj.setDmCategoryDesc((String) item[1]);
+        obj.setRStatus((String) item[2]);
+        obj.setBusinessUnit((String) item[3]);
+        obj.setAppliesToDmViewer((String) item[4]);
+        obj.setDmCategoryPk(((BigDecimal)item[5]).longValue());
+        obj.setDateRevised((item[6] != null) ? (Date) item[6] : null);
+        obj.setRevisedBy((String) item[7]);
+        return obj;
     }
     
     public DmCategory getDMCategory(List<String> businessUnitList, String dmCategory) {
@@ -278,53 +288,38 @@ public class DMCategoryDAO extends BaseDAO {
         return dmCategoryReturnList;
     }
 
-    public List<DmCategory> getDMCategoryList(List<String> dmCategories, String businessUnit) {
+    public List<DmCategory> getDMCategoryList(List<String> dmCategories, List<String> businessUnitList) {
 
         List<DmCategory> dmCategoryList = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder();
-        sb.append(" SELECT DM_CATEGORY.DM_CATEGORY dmCategory, \n");
-        sb.append(" DM_CATEGORY.DM_CATEGORY_DESC dmCategoryDesc, \n");
-        sb.append(" DM_CATEGORY.R_STATUS RStatus, \n");
-        sb.append(" DM_CATEGORY.BUSINESS_UNIT businessUnit, \n");
-        sb.append(" DM_CATEGORY.APPLIES_TO_DM_VIEWER appliesToDmViewer, \n");
-        sb.append(" DM_CATEGORY.DM_CATEGORY_PK dmCategoryPk, \n");
-        sb.append(" DM_CATEGORY_EXT.DATE_REVISED dateRevised, \n");
-        sb.append(" DM_CATEGORY_EXT.REVISED_BY revisedBy\n");
+        buildDmCatagoryDataSelectSql(sb);
         sb.append(" FROM DM_CATEGORY \n");
         sb.append(" LEFT JOIN DM_CATEGORY_EXT \n");
         sb.append(" ON DM_CATEGORY.DM_CATEGORY_PK = DM_CATEGORY_EXT.DM_CATEGORY_PK \n");
         sb.append(" WHERE DM_CATEGORY.DM_CATEGORY IN :dmCategories \n");
-        sb.append(" AND DM_CATEGORY.BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" AND DM_CATEGORY.BUSINESS_UNIT IN :businessUnits \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("dmCategories", dmCategories);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnits", businessUnitList);
 
         List<Object[]> qlist = query.list();
 
         for (Object item[] : qlist) {
-            DmCategory obj = new DmCategory();
-            obj.setDmCategory((String) item[0]);
-            obj.setDmCategoryDesc((String) item[1]);
-            obj.setRStatus((String) item[2]);
-            obj.setBusinessUnit((String) item[3]);
-            obj.setAppliesToDmViewer((String) item[4]);
-            obj.setDmCategoryPk(((BigDecimal)item[5]).longValue());
-            obj.setDateRevised((item[6] != null) ? (Date) item[6] : null);
-            obj.setRevisedBy((String) item[7]);
+            DmCategory obj = prepareDmCategoryFrmObject(item);
             dmCategoryList.add(obj);
         }
 
         return dmCategoryList;
     }
 
-    public List<DmCatToAprovals> getDmCatToApprovals(List<String> dmCategories, String businessUnit) {
+    public List<DmCatToAprovals> getDmCatToApprovals(List<String> dmCategories, List<String> businessUnitList) {
         List<DmCatToAprovals> dmCatToAprovalsList = new ArrayList<>();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "dmCategory", dmCategories));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         dmCatToAprovalsList = queryList(DmCatToAprovals.class, conditions);
 
         return dmCatToAprovalsList;

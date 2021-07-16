@@ -1,10 +1,17 @@
 // LINT_TAG CF48FB27812DDDB3C7613E8DE8D6D6D9E0A6FDBF4CC26FC5EF5D997E70DA2E80
 package com.tiptech.tipqaservices.dto.migration;
 
+import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
+import com.tiptech.tipqadatamodel.domain.DmCategory;
+import com.tiptech.tipqadatamodel.domain.DmProcessReport;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
@@ -24,6 +31,13 @@ public class ResultantMigrationDTO {
     private List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = new ArrayList<>();
     private List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerList = new ArrayList<>();
     private List<GDefectLocation> gDefectLocationList = new ArrayList<>();
+    private List<GApprGroups> apprGroupList = new ArrayList<>();
+    private List<GApprGroupsToLoginRel> apprGroupsToLoginRelList = new ArrayList<>();
+    private List<DmCategory> dmCategoryList = new ArrayList<>();
+    private List<DmCatToAprovals> dmCatToApprovalsList = new ArrayList<>();
+    private List<DmProcessReport> dmProcessReportList = new ArrayList<>();
+    private List<GDefectCodes> defectCodesList = new ArrayList<>();
+    private List<GClassCode> classCodeList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -95,5 +109,61 @@ public class ResultantMigrationDTO {
 
     public void setgDefectLocationList(List<GDefectLocation> gDefectLocationList) {
         this.gDefectLocationList = gDefectLocationList;
+    }
+
+    public List<GApprGroups> getApprGroupList() {
+        return apprGroupList;
+    }
+
+    public void setApprGroupList(List<GApprGroups> apprGroupList) {
+        this.apprGroupList = apprGroupList;
+    }
+
+    public List<GApprGroupsToLoginRel> getApprGroupsToLoginRelList() {
+        return apprGroupsToLoginRelList;
+    }
+
+    public void setApprGroupsToLoginRelList(List<GApprGroupsToLoginRel> apprGroupsToLoginRelList) {
+        this.apprGroupsToLoginRelList = apprGroupsToLoginRelList;
+    }
+
+    public List<DmCategory> getDmCategoryList() {
+        return dmCategoryList;
+    }
+
+    public void setDmCategoryList(List<DmCategory> dmCategoryList) {
+        this.dmCategoryList = dmCategoryList;
+    }
+
+    public List<DmCatToAprovals> getDmCatToApprovalsList() {
+        return dmCatToApprovalsList;
+    }
+
+    public void setDmCatToApprovalsList(List<DmCatToAprovals> dmCatToApprovalsList) {
+        this.dmCatToApprovalsList = dmCatToApprovalsList;
+    }
+
+    public List<DmProcessReport> getDmProcessReportList() {
+        return dmProcessReportList;
+    }
+
+    public void setDmProcessReportList(List<DmProcessReport> dmProcessReportList) {
+        this.dmProcessReportList = dmProcessReportList;
+    }
+
+    public List<GDefectCodes> getDefectCodesList() {
+        return defectCodesList;
+    }
+
+    public void setDefectCodesList(List<GDefectCodes> defectCodesList) {
+        this.defectCodesList = defectCodesList;
+    }
+
+    public List<GClassCode> getClassCodeList() {
+        return classCodeList;
+    }
+
+    public void setClassCodeList(List<GClassCode> classCodeList) {
+        this.classCodeList = classCodeList;
     }
 }

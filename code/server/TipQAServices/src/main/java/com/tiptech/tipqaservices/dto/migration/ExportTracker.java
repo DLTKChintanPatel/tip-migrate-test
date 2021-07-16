@@ -13,6 +13,11 @@ public class ExportTracker {
     private Set<String> correctCodeSet = new HashSet<>();
     private Set<String> ncTaskPlanTemplateSet = new HashSet<>();
     private Set<String> defectLocationSet = new HashSet<>();
+    private Set<String> approvalGroupSet = new HashSet<>();
+    private Set<String> dmCategoryCodeSet = new HashSet<>();
+    private Set<String> dmProcessReportHeaderSet = new HashSet<>();
+    private Set<String> defectCodeSet = new HashSet<>();
+    private Set<String> classCodeSet = new HashSet<>();
 
     public Set<String> getNotificationTemplateSet() {
         return notificationTemplateSet;
@@ -82,5 +87,45 @@ public class ExportTracker {
 
     public void setDefectLocationSet(Set<String> defectLocationSet) {
         this.defectLocationSet = defectLocationSet;
+    }
+
+    public Set<String> getApprovalGroupSet() {
+        return approvalGroupSet;
+    }
+
+    public void setApprovalGroupSet(Set<String> approvalGroupSet) {
+        this.approvalGroupSet = approvalGroupSet;
+    }
+
+    public Set<String> getDmCategoryCodeSet() {
+        return dmCategoryCodeSet;
+    }
+
+    public void setDmCategoryCodeSet(Set<String> dmCategoryCodeSet) {
+        this.dmCategoryCodeSet = dmCategoryCodeSet;
+    }
+
+    public Set<String> getDmProcessReportHeaderSet() {
+        return dmProcessReportHeaderSet;
+    }
+
+    public void setDmProcessReportHeaderSet(Set<String> dmProcessReportHeaderSet) {
+        this.dmProcessReportHeaderSet = dmProcessReportHeaderSet;
+    }
+
+    public Set<String> getDefectCodeSet() {
+        return defectCodeSet;
+    }
+
+    public void setDefectCodeSet(Set<String> defectCodeSet) {
+        this.defectCodeSet = defectCodeSet;
+    }
+
+    public Set<String> getClassCodeSet() {
+        return classCodeSet;
+    }
+
+    public void setClassCodeSet(Set<String> classCodeSet) {
+        this.classCodeSet = classCodeSet;
     }
 }

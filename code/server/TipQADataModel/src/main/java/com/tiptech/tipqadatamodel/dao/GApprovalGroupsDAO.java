@@ -162,21 +162,21 @@ public class GApprovalGroupsDAO extends BaseDAO{
         return true;
     }
 
-    public List<GApprGroups> getApprovalGroupsList(String businessUnit, List<String> approvalGroups) {
+    public List<GApprGroups> getApprovalGroupsList(List<String> approvalGroups, List<String> businessUnitList) {
         List<GApprGroups> approvalGroupsList = null;
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "approvalGroup", approvalGroups));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         approvalGroupsList = queryList(GApprGroups.class, conditions);
 
         return approvalGroupsList;
     }
 
-    public List<GApprGroupsToLoginRel> getApprovalGroupToLoginRelList(String businessUnit, List<String> approvalGroups) {
+    public List<GApprGroupsToLoginRel> getApprovalGroupToLoginRelList(List<String> approvalGroups, List<String> businessUnitList) {
         List<GApprGroupsToLoginRel> apprGroupsToLoginRels = null;
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "approvalGroup", approvalGroups));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         apprGroupsToLoginRels = queryList(GApprGroupsToLoginRel.class, conditions);
 
         return apprGroupsToLoginRels;
