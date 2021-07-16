@@ -1,4 +1,4 @@
-// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
+// LINT_TAG 1F3CFAF23F6A6D71CE965949AA0F667C21176229264A640CAE878B2015EC7DA0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9656,7 +9656,6 @@ class DataService {
         return this.doPut('apq/getApqVoidData', params);
     }
 
-
     getRskVoidList(params) {
         return this.doPut('rsk/getRskVoidData', params);
     }
@@ -10339,6 +10338,10 @@ class DataService {
 
     saveImCustomElementData(params) {
         return this.doPut("im/dataCapture/saveData", params);
+    }
+
+    getSfeMultipleOperationClockOnWarningData(params) {
+        return this.doPut('sf/getMultipleOperationClockWarningData', params);
     }
 
     static factory($q, $http, restService) {
