@@ -1,4 +1,4 @@
-// LINT_TAG 237CD21CA82FEAA19665F4C0C4B82F27D29F262567447EED337C85C2A7186627
+// LINT_TAG 5BE376FFCEB9508D80A2F1BDF1F0F7643203B4A248E416C1D758237D0888FADC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -145,6 +145,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
         }
         this.domain.disableReverseFunction = true;
+        this.domain.showCurrentStepOrderOnlySelected = false;
         this.witnessComments = "";
         this.witnessQuantity = 0;
         this.witnessCompleteQuantity = 0;
@@ -2462,7 +2463,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.height = 200;
+        gridConfig.height = 500;
         return gridConfig;
     }
 
@@ -18313,6 +18314,26 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         this.domain.programmaticMultiOpClockWarningRowSelection = true;
+    }
+
+    toggleShowCurrentStepOrderOnly() {
+        console.log("Toggle-Clicked");
+        this.domain.showCurrentStepOrderOnlySelected = !this.domain.showCurrentStepOrderOnlySelected;
+        this.filterTimeGridData();
+    }
+
+    filterTimeGridData() {
+        //TODO: Need to test and implement properly
+
+        if (this.domain.showCurrentStepOrderOnlySelected) {
+            this.viewTimeGridData = this.viewTimeGridData.filter(record =>
+                (record.operationCode == this.domain.currentOperationInfo.woOperationStepRecord.operationCode) &&
+                (record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder) &&
+                (record.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub));
+        } else {
+            //Not Tested
+            this.getViewTimeData();
+        }
     }
 }
 
