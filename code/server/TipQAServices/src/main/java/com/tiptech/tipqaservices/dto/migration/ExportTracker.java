@@ -18,6 +18,13 @@ public class ExportTracker {
     private Set<String> dmProcessReportHeaderSet = new HashSet<>();
     private Set<String> defectCodeSet = new HashSet<>();
     private Set<String> classCodeSet = new HashSet<>();
+    private Set<String> gAutoLevelSet = new HashSet<>();
+    private Set<String> gSampleLevelSet = new HashSet<>();
+    private Set<String> gAqlSampleSet = new HashSet<>();
+    private Set<String> gSamplePlanSet = new HashSet<>();
+    private Set<String> gOperationStatusSet = new HashSet<>();
+    private Set<String> ChSourceCodeSet = new HashSet<>();
+    private Set<String> SrQicCodeSet = new HashSet<>();
 
     public Set<String> getNotificationTemplateSet() {
         return notificationTemplateSet;
@@ -127,5 +134,61 @@ public class ExportTracker {
 
     public void setClassCodeSet(Set<String> classCodeSet) {
         this.classCodeSet = classCodeSet;
+    }
+
+    public Set<String> getgAutoLevelSet() {
+        return gAutoLevelSet;
+    }
+
+    public void setgAutoLevelSet(Set<String> gAutoLevelSet) {
+        this.gAutoLevelSet = gAutoLevelSet;
+    }
+
+    public Set<String> getgSampleLevelSet() {
+        return gSampleLevelSet;
+    }
+
+    public void setgSampleLevelSet(Set<String> gSampleLevelSet) {
+        this.gSampleLevelSet = gSampleLevelSet;
+    }
+
+    public Set<String> getgAqlSampleSet() {
+        return gAqlSampleSet;
+    }
+
+    public void setgAqlSampleSet(Set<String> gAqlSampleSet) {
+        this.gAqlSampleSet = gAqlSampleSet;
+    }
+
+    public Set<String> getgSamplePlanSet() {
+        return gSamplePlanSet;
+    }
+
+    public void setgSamplePlanSet(Set<String> gSamplePlanSet) {
+        this.gSamplePlanSet = gSamplePlanSet;
+    }
+
+    public Set<String> getgOperationStatusSet() {
+        return gOperationStatusSet;
+    }
+
+    public void setgOperationStatusSet(Set<String> gOperationStatusSet) {
+        this.gOperationStatusSet = gOperationStatusSet;
+    }
+
+    public Set<String> getChSourceCodeSet() {
+        return ChSourceCodeSet;
+    }
+
+    public void setChSourceCodeSet(Set<String> chSourceCodeSet) {
+        ChSourceCodeSet = chSourceCodeSet;
+    }
+
+    public Set<String> getSrQicCodeSet() {
+        return SrQicCodeSet;
+    }
+
+    public void setSrQicCodeSet(Set<String> srQicCodeSet) {
+        SrQicCodeSet = srQicCodeSet;
     }
 }

@@ -13,10 +13,13 @@ import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +41,13 @@ public class ResultantMigrationDTO {
     private List<DmProcessReport> dmProcessReportList = new ArrayList<>();
     private List<GDefectCodes> defectCodesList = new ArrayList<>();
     private List<GClassCode> classCodeList = new ArrayList<>();
+    private List<GAutoLevelMigrationDTO> gAutoLevelList = new ArrayList<>();
+    private List<GSampleLevelMigrationDTO> gSampleLevelList = new ArrayList<>();
+    private List<GAqlSampleMigrationDTO> gAqlSampleList = new ArrayList<>();
+    private List<GSamplePlanMigrationDTO> gSamplePlanList = new ArrayList<>();
+    private List<GOperationStatus> gOperationStatusList = new ArrayList<>();
+    private List<ChSource> chSourceCodeList = new ArrayList<>();
+    private List<SrQICCodes> srQicCodeList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -165,5 +175,61 @@ public class ResultantMigrationDTO {
 
     public void setClassCodeList(List<GClassCode> classCodeList) {
         this.classCodeList = classCodeList;
+    }
+
+    public List<GAutoLevelMigrationDTO> getgAutoLevelList() {
+        return gAutoLevelList;
+    }
+
+    public void setgAutoLevelList(List<GAutoLevelMigrationDTO> gAutoLevelList) {
+        this.gAutoLevelList = gAutoLevelList;
+    }
+
+    public List<GSampleLevelMigrationDTO> getgSampleLevelList() {
+        return gSampleLevelList;
+    }
+
+    public void setgSampleLevelList(List<GSampleLevelMigrationDTO> gSampleLevelList) {
+        this.gSampleLevelList = gSampleLevelList;
+    }
+
+    public List<GAqlSampleMigrationDTO> getgAqlSampleList() {
+        return gAqlSampleList;
+    }
+
+    public void setgAqlSampleList(List<GAqlSampleMigrationDTO> gAqlSampleList) {
+        this.gAqlSampleList = gAqlSampleList;
+    }
+
+    public List<GSamplePlanMigrationDTO> getgSamplePlanList() {
+        return gSamplePlanList;
+    }
+
+    public void setgSamplePlanList(List<GSamplePlanMigrationDTO> gSamplePlanList) {
+        this.gSamplePlanList = gSamplePlanList;
+    }
+
+    public List<GOperationStatus> getgOperationStatusList() {
+        return gOperationStatusList;
+    }
+
+    public void setgOperationStatusList(List<GOperationStatus> gOperationStatusList) {
+        this.gOperationStatusList = gOperationStatusList;
+    }
+
+    public List<ChSource> getChSourceCodeList() {
+        return chSourceCodeList;
+    }
+
+    public void setChSourceCodeList(List<ChSource> chSourceCodeList) {
+        this.chSourceCodeList = chSourceCodeList;
+    }
+
+    public List<SrQICCodes> getSrQicCodeList() {
+        return srQicCodeList;
+    }
+
+    public void setSrQicCodeList(List<SrQICCodes> srQicCodeList) {
+        this.srQicCodeList = srQicCodeList;
     }
 }
