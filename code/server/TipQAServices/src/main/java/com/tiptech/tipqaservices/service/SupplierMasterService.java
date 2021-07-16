@@ -1,4 +1,4 @@
-// LINT_TAG 4C20E8808B01C2FED41F5192A2EFCC7C9B0B08B0553F5C42C7D9098532F50EF9
+// LINT_TAG 3AFDBD673EA3CE50B267D692C2761271D6EA9D847771EB7B61108A6F2C6B473D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1319,18 +1319,10 @@ public class SupplierMasterService {
         VendorReportSetupSaveResponseDTO response = new VendorReportSetupSaveResponseDTO();
 
         if (!isNullorEmpty(request.getRatingAlertUser())) {
-            validationAssignToDataResponseDTO invalidRatingAlertUser = null;
-            try {
-                invalidRatingAlertUser = nonconformanceService.validateLoginId(request.getRatingAlertUser());
-            } catch (Exception e) {
-                logger.error(e.getMessage(), e);
-                invalidRatingAlertUser = new validationAssignToDataResponseDTO();
-                invalidRatingAlertUser.setMessage(e.getMessage());
-                invalidRatingAlertUser.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            }
+            validationAssignToDataResponseDTO invalidRatingAlertUser = nonconformanceService.validateLoginId(request.getRatingAlertUser());
 
             if (!isNullorEmpty(invalidRatingAlertUser.getMessage())) {
-                response.setMessage("The login Id is invalid");
+                response.setMessage("PLEASE_ENTER_A_VALID_EMAIL_LOGIN_ID");
                 return response;
             }
         }

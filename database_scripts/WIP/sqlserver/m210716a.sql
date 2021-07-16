@@ -5,7 +5,7 @@
        date: 07/16/2021
     versions: '10.0.0.16'
        issue: TWJ-2469
-       desc: Remove Export License Tabsheet from AC>MENU ITEM ACCESS> for module: AC
+       desc: Remove duplicate Export License menu item from AC>MENU ITEM ACCESS> for module: AC
 */
 
 DECLARE @filename varchar(10)

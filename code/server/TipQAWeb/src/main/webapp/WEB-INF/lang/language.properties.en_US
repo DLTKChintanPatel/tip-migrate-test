@@ -10750,3 +10750,5 @@ RSK_ASSESSMENT_EVALUATION_REQUIRED_FOR_TASK=A Risk Assessment Evaluation is requ
 DATE_CONTAINMENT_DUE = Date Containment Due
 DATE_CONTAINMENT_COMPLETE = Date Containment Complete
 PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER = Please enter a valid Shipment Number
+PLEASE_ENTER_A_VALID_EMAIL = Please enter a valid Email
+PLEASE_ENTER_A_VALID_EMAIL_LOGIN_ID = Please enter a valid Email Login Id
