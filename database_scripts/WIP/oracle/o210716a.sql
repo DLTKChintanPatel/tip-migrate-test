@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 07/15/2021
+       date: 07/16/2021
     versions: '10.0.0.16'
        issue: TWJ-2469
        desc: Remove Export License Tabsheet from AC>MENU ITEM ACCESS> for module: AC
@@ -13,7 +13,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o210715a';
+  filename := 'o210716a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
