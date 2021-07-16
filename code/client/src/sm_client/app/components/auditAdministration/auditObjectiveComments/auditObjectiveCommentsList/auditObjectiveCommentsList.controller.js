@@ -1,4 +1,4 @@
-// LINT_TAG 1A7C873829524CCC1614F3D199DB9F1B39EF6D1CD005C51A4A81416C04D3F2D9
+// LINT_TAG 5E9CBB92EDDA47E1820F2CE6091D5A398418A2D07466F796906ECB81300FA984
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -57,9 +57,6 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
             let dataGrid = getGridInstance(self.aocListGridContainer);
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            if (filter) {
-                self.domain.currentAOCRecord = {};
-            }
             if (!self.isEmpty(self.domain.currentAOCRecord)) {
                 self.changeSelectedRow();
             } else {
@@ -76,7 +73,13 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
                         $log.info('My filtered datasource', items);
 
                         self.domain.aocMapList = items;
+                        self.domain.currentRecordIndex = self.domain.aocMapList.indexOf(self.domain.origAOCRecord);
+                        if (self.domain.currentRecordIndex < 0) {
+                            self.domain.currentAOCRecord = {};
+                        }
                     });
+            } else {
+                self.domain.currentRecordIndex = self.domain.aocMapList.indexOf(self.domain.origAOCRecord);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
