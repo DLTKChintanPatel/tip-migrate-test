@@ -1,4 +1,4 @@
-// LINT_TAG C24A3778F3247F9942EB4E7ADF27D1BDD12A9CA4786F2B4199A57842AF67BBA5
+// LINT_TAG 6228785F5DF808E775026F40D4C14EC8E844199A61B4FC736C2CF129544D58C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,6 +117,7 @@ import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestD
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -160,6 +161,7 @@ import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.SfeGroupCreateDTO;
+import com.tiptech.tipqadatamodel.dto.SfeMultipleOperationClockOnWarningDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -6412,6 +6414,13 @@ public class ShopFloorService {
         memoReq.setBusinessUnit(segmentRecord.getBusinessUnit());
         MemoResponseDTO memoRes = memoService.getMemoText(memoReq, segmentRecord.getBusinessUnit());
         segmentRecord.setTextVal(memoRes.getMemoHtml());
+    }
+
+    public GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(SFEClockRequestDTO req) {
+        GetSfeMultipleOperarionClockWarningDataResponseDTO response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
+        List<SfeMultipleOperationClockOnWarningDTO> sfeMultipleOperationClockWarningData = sfeClockDAO.getSfeMultipleOperationClockWarningData(req.getLoginId(), req.getBusinessUnit(), req.getTransactType());
+        response.setSfeClockData(sfeMultipleOperationClockWarningData);
+        return response;
     }
 }
 
