@@ -1,4 +1,4 @@
-// LINT_TAG F1DC16954477C7D7B69700C204A113D36E3985330B472452E0443F38C40B0593
+// LINT_TAG C93DE6BE0D12573F5C02B109916D0420780E0C21D898B4A7D5CC96EA3FFB2FC0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
@@ -6,8 +6,6 @@ import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
-
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -79,7 +77,7 @@ public class TCMAllocationStatusDAO extends BaseDAO {
 
     public BigDecimal getToFixedOrIntegerValue(BigDecimal issuedQty)
     {
-        BigDecimal response = new BigDecimal(0);
+        BigDecimal response = BigDecimal.ZERO;
         if (issuedQty.scale() > 4) {
             response = issuedQty.setScale(4, RoundingMode.HALF_UP);
         } else {
