@@ -1,4 +1,4 @@
-// LINT_TAG E233496B485CF8E9A91D704742BBE00C1B5F2A9B359D31094AB2C0D5667F818A
+// LINT_TAG A1DBCF49E95B431CB0E000720B1614ACFA14D1D8080312372D3BDAD43E39A1E2
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -986,7 +986,7 @@ class IpInspectInspectController extends IpInspectController {
         let plist = [];
         let p = this.forceDefectValidation( this, rows );
         plist.push(p);
-        p = this.requireTextValidation( this, rows );
+        p = this.requireTextValidation( this.ipType, rows );
         plist.push(p);
         // p = this.requirePassFailValidation( this, rows );
         // plist.push(p);
@@ -1024,35 +1024,6 @@ class IpInspectInspectController extends IpInspectController {
                 } else {
                     resolve( true );
                 }
-            } else {
-                resolve( true );
-            }
-        });
-    }
-
-    requireTextValidation (self, rows) {
-        //Require Text to be entered in results feild
-        return new Promise( ( resolve, reject ) => {
-            self.ipInspectInspectWarningData = [];
-
-            for ( var i = 0; i < rows.length; i++) {
-                if ( rows[i].result == '' || rows[i].result == null ) {
-                    self.ipInspectInspectWarningData = rows[i].critCode;
-                }
-            }
-
-            if ( self.ipType.reqResultText == "M" && self.ipInspectInspectWarningData.length > 0 ) {
-                let message = self.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
-                self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                        resolve( true );
-                    } else {
-                        reject( "" );
-                    }
-                });
-            } else if ( self.ipType.reqResultText == "P" && self.ipInspectInspectWarningData > 0 ) {
-                let message = self.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
-                reject( message );
             } else {
                 resolve( true );
             }

@@ -1,4 +1,4 @@
-// LINT_TAG C4F425781E79D466D3C7E371D34EED7D34C0FE9202DE780C18228CE53E3E798B
+// LINT_TAG 4FAFCFE89BF590D0D6FAD741DF0E0E1CBDE5FD565D9F171113246A36398CEF41
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -575,6 +575,7 @@ class ApqProcessingController extends AdvProductQualityController {
     }
 
     isValidForRiskComplete() {
+        let deferred = this.$q.defer();
         let valid = true;
         let errorMessage = '';
         if (this.isNotCompletedTaskPlanExist(this.domain.apqTaskPlanGridData)) {
@@ -589,7 +590,8 @@ class ApqProcessingController extends AdvProductQualityController {
             this.showErrorMessageForInvalidFields(errorMessage);
             valid = false;
         }
-        return valid;
+        deferred.resolve(valid);
+        return deferred.promise;
     }
 
     isNotCompletedTaskPlanExist(apqTaskPlanList) {
