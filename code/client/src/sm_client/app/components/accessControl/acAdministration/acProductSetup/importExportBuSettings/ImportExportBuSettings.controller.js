@@ -25,8 +25,7 @@ class ImportExportBuSettingsController extends ComponentController {
 
         super.activate();
 
-        this.domain.isScreenReadOnly = this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType == 'E' ? false : "T";
-        this.isScreenReadOnly = false;
+        this.isScreenReadOnly = this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType == 'E' ? false : "T";
         this.loadData();
 
         let self = this;
@@ -54,7 +53,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 let warningMessage = this.getVariMessage(data.data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.prepareViewableTypeList(lodash.get(data, "data", {}));
+                this.prepareModuleTypeSelector(lodash.get(data, "data", {}));
             }
         });
     }
@@ -83,25 +82,26 @@ class ImportExportBuSettingsController extends ComponentController {
                 "id":                "dmType",
                 "typeName":          "DM_TYPES",
                 "elementType":       "dropdownMultiButtons",
-                "isReadOnlyFunc":    this.isDmTypeReadOnly,
+                "isReadOnly":        this.isScreenReadOnly,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "dmTypeList",
                 "bindValue":         "selectedDmTypes",
-                "allSelectEvent":    this.selectAllTypes,
-                "clearEvent":        this.clearAllTypes,
+                "allSelectEvent":    this.selectAllFromType,
+                "clearEvent":        this.deselectAllFromType,
                 "typeCheckBox":      "dmTypeCheckBox"
-            }
+            },
         ];
     }
 
-    prepareViewableTypeList(data) {
-        this.prepareViewableDmTypeList(data);
+    prepareModuleTypeSelector(data) {
+        this.prepareDmTypeSelector(data);
+        
     }
 
-    prepareViewableDmTypeList(data) {
-        this.uiDataSource.dmTypeList = lodash.get(data, "dmTypeList", []);
-        this.uiDataSource.selectedDmTypes = [];
+    prepareDmTypeSelector(data) {
         this.uiDataSource.dmTypeCheckBox = "F";
+        this.uiDataSource.selectedDmTypes = [];
+        this.uiDataSource.dmTypeList = lodash.get(data, "dmTypeList", []);
     }
 
     onIncludeUiConfigValueChanged() {
@@ -112,11 +112,11 @@ class ImportExportBuSettingsController extends ComponentController {
 
     onModuleSelectionChanged(self, type) {
         if (self.uiDataSource[type + 'CheckBox'] == 'F') {
-            self.clearAllTypes(self, type);
+            self.deselectAllFromType(self, type);
         }
     }
 
-    selectAllTypes(self, type) {
+    selectAllFromType(self, type) {
         switch (type) {
             case "dmType":
                 self.uiDataSource.selectedDmTypes = self.uiDataSource.dmTypeList.slice();
@@ -126,7 +126,7 @@ class ImportExportBuSettingsController extends ComponentController {
         }
     }
 
-    clearAllTypes(self, type) {
+    deselectAllFromType(self, type) {
         switch (type) {
             case "dmType":
                 self.uiDataSource.selectedDmTypes = [];

@@ -15,8 +15,8 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vm.vari[0].MODULES_AND_TYPES}}</legend>
                 <div class="row">
-                    <div class="col-md-4 col-sm-4">
-                        <div class="col-md-6 col-sm-6">
+                    <div class="col-md-3 col-sm-3" style="padding-left:0px; padding-right:0px">
+                        <div class="col-md-6 col-sm-6" style="padding-left:0px; padding-right:0px">
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vm.vari[0].AC_PARAMETERS_GLOBAL}}</label>
                                 <input type="checkbox" ng-model="vm.currentBuSettings.exportAcParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
@@ -38,7 +38,7 @@
                                 <input type="checkbox" ng-model="vm.currentBuSettings.exportSpcParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
                             </div>
                         </div>
-                        <div class="col-md-6 col-sm-6">
+                        <div class="col-md-6 col-sm-6" style="padding-left:0px; padding-right:0px">
                             <div class="col-md-12 col-sm-12 text-right">
                                 <label>{{vm.vari[0].TM_PARAMETERS}}</label>
                                 <input type="checkbox" ng-model="vm.currentBuSettings.exportTmParameters" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isScreenReadOnly">
@@ -96,12 +96,12 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row pull-right">
+                    <div class="row pull-right" style="padding-top:20px; padding-right:20px">
                         <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].IMPORT_PARAMETERS}}"
-                            ng-disabled ="vm.isReadOnly" ng-click="vm.importBuSettings()">{{vm.vari[0].IMPORT_PARAMETERS}}
+                            ng-disabled ="vm.isScreenReadOnly" ng-click="vm.importBuSettings()">{{vm.vari[0].IMPORT_PARAMETERS}}
                         </button>
                         <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].EXPORT_PARAMETERS}}"
-                            ng-disabled ="vm.isReadOnly" ng-click="vm.exportBuSettings()">{{vm.vari[0].EXPORT_PARAMETERS}}
+                            ng-disabled ="vm.isScreenReadOnly" ng-click="vm.exportBuSettings()">{{vm.vari[0].EXPORT_PARAMETERS}}
                         </button>
                     </div>
                 </div>
