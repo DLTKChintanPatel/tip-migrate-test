@@ -1,4 +1,4 @@
-// LINT_TAG C27981E77EFBFF5145C3B4DE374B70D818F38132CEAA56C34653A1A6D6D0CFC2
+// LINT_TAG F65DC12078C7474009D105C4BF31230C767EEB8DD6CA60E6FA8DAC165C1DE159
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -698,7 +698,7 @@ class SmReportSetupController extends SupplierMasterController {
         if (this.validateRequiredField()) {
             //this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
             if (this.smRecord.vqualEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
-                self.warningMessage = self.getVariMessage("Invalid Email");
+                self.warningMessage = self.getVariMessage(this.vari[0].PLEASE_ENTER_A_VALID_EMAIL);
                 angular.element('#warningMess').modal('show');
                 return;
             }
