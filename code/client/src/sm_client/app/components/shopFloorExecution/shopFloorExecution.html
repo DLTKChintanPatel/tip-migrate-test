@@ -3157,5 +3157,46 @@
     </div>
 </div>
 
+<!--Multiple operation clock off prompt-->
+<div class="modal" id="multipleOperationClockOnWarning" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <h3>{{vm.vari[0].YOU_ARE_CURRENTLY_CLOCKED_ON_TO_THE_FOLLOWING_OPERATIONS}}</h3><br/>
+                        <h3>{{vm.vari[0].DO_YOU_WISH_TO_CLOCK_OFF_THE_SELECTED_OPERATIONS_BELOW}}</h3>
+                    </div>
+                    <div class="col-md-3 col-sm-12"></div>
+                    <div class="col-md-3 col-sm-12 pull-left">
+                        <!--TODO: Add ng-click event-->
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.domain.multipleOperationClockOnWarningGridContainer" 
+                            gridconfig="vm.domain.multipleOperationClockOnWarningGridConfig"
+                            results="vm.domain.multipleOperationClockOnWarningGridData"
+                            stategenericname="vm.domain.multipleOperationClockOnWarningGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.domain.multipleOperationClockOnWarningGridContainer]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick" 
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.formLoaded.ncWorkFlowHoldStatus"></tipncworkflowholdstatusprompt>
 <tipritraceselect lang="vm.vari[0]" pagescope="vm"></tipritraceselect> <!-- Note: no formLoaded because this has to be able to be opened from within Traceable Configuration-->

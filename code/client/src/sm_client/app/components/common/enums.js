@@ -1,4 +1,4 @@
-// LINT_TAG 88BD9C0C1DEE2CA6CB770BC2FC7B0CD0C6EF7F425E0C64A6679DC192A8E0E516
+// LINT_TAG A45177B4C0EAEC1C226C1C9DEBADA3A71ED19753B3C03775D7F4EA43CAFB91DF
 'use strict';
 
 class Enums {
@@ -1522,6 +1522,10 @@ class Enums {
 
         // RI Trace Select Grid
         this.RI_TRACE_SELECT_GRID_CONTAINER = "riTraceSelectGridContainer";
+
+        //SFE multiple operation clocked warning modal grid
+        this.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER = "multipleOperationClockOnWarningGridContainer";
+        this.MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME = "multipleOperationClockOnWarningGridGenericName";
     }
 }
 
