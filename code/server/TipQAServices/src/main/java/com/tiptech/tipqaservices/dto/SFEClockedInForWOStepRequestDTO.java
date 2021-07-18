@@ -1,4 +1,4 @@
-// LINT_TAG A26763B0AD9E6B8454F1E24B67B0EC82D81C45C141D4CADADABCF60D90E2C36D
+// LINT_TAG 3965636C728C7F24918E2EC04745CBADA0F0D48BE5033EE810AF91300C05EE84
 /*
  */
 package com.tiptech.tipqaservices.dto;
@@ -17,6 +17,8 @@ public class SFEClockedInForWOStepRequestDTO extends RequestDTO {
     private String operationCode;
     private long stepOrder;
     private Long stepOrderSub;
+    private String loginId;
+    private String allowViewAllWorkOrderTime;
     
     public SFEClockedInForWOStepRequestDTO() {}
 
@@ -60,6 +62,22 @@ public class SFEClockedInForWOStepRequestDTO extends RequestDTO {
         this.stepOrderSub = stepOrderSub;
     }
     
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getAllowViewAllWorkOrderTime() {
+        return allowViewAllWorkOrderTime;
+    }
+
+    public void setAllowViewAllWorkOrderTime(String allowViewAllWorkOrderTime) {
+        this.allowViewAllWorkOrderTime = allowViewAllWorkOrderTime;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
@@ -71,13 +89,9 @@ public class SFEClockedInForWOStepRequestDTO extends RequestDTO {
             message = addMessage(message, "\nWork Order : ");
             message.append(getWorkOrder());
         }
-        if(StringUtils.isEmpty(getOperationCode())) {
-            message = addMessage(message, "\nOperation Code : ");
-            message.append(getOperationCode());
-        }
-        if(getStepOrder() < 1) {
-            message = addMessage(message, "\nStep Order : ");
-            message.append(getStepOrder());
+        if(StringUtils.isEmpty(getLoginId())) {
+            message = addMessage(message, "\nLogin Id : ");
+            message.append(getLoginId());
         }
         return message;
     }
