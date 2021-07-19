@@ -1,4 +1,4 @@
-// LINT_TAG 9980EC645C82572C48E6DBDCF36F8F0A1DDFFD82BAE2F1550769FFECE67CD803
+// LINT_TAG 6C061122A0E799D58C5196D321AED31286167872706613525BC050B9F0AB7666
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5014,7 +5014,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.ncLineItem && (this.ncLineItem.referenceDesignator || this.ncLineItem.dispPn || this.ncLineItem.dispPnSn)) {
             $('#subAssayCollapse').collapse('show');
         } else {
-            this.getCollapsiblePanelState('#subAssayCollapse', this.enums.NC_DISCREPANCY_SUBASSY_PANEL);
+            this.getCollapsiblePanelState(this.messageDialogBoxService, '#subAssayCollapse', this.enums.NC_DISCREPANCY_SUBASSY_PANEL);
         }
     }
 }

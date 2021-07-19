@@ -1,4 +1,4 @@
-// LINT_TAG 920A033824F20A16A563C6361EFE2C56445EE820EB80D2212ED6264814630B06
+// LINT_TAG 9C1A6D783574FF1F7E59674C9D5CD8122A7EB77B263F21D5688AAE2953D97DFA
 /**
  * Base controller class
  */
@@ -2771,10 +2771,10 @@ class ComponentController {
         }, 0);
     }
 
-    getCollapsiblePanelState(collapsibleDivId, genericName) {
+    getCollapsiblePanelState(messageDialogBoxService, collapsibleDivId, genericName) {
         this.dataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let ldata = JSON.parse(data.ldata);
                 if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
