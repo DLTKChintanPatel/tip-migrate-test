@@ -1,4 +1,4 @@
-// LINT_TAG 769964E621BFB77B4A53F9F7BD92B54DE1F773E8F002F4E4CD95E305754DF1E3
+// LINT_TAG 418539CE3E73AC5A3BAA499C0BDF8B8BC92ECDF8BF990939FF999B48337D2599
 'use strict';
 
 class Enums {
@@ -1764,6 +1764,10 @@ class Enums {
         //TM Parameter Grid
         this.TM_SETUP_LIST_GRID_CONTAINER = "tmSetupListGridContainer";
         this.TM_SETUP_LIST_GRID_GENERIC_NAME = "tmSetupListGenericName";
+
+        //Supplier Category list grid
+        this.SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer';
+        this.SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName';
     }
 }
 

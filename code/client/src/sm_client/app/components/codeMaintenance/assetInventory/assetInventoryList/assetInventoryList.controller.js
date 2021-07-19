@@ -1,4 +1,4 @@
-// LINT_TAG C6048AA0A6B2155ABC3E90A0A3FA345A81D9DC57CAA4170A64A16DD9C97C7F0A
+// LINT_TAG FA61E8786B0E9A53E63EE144B512E028D9C45195594C48A743E207A84B683B61
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -78,7 +78,9 @@ class AssetInventoryListController extends AssetInventoryController {
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        });
     }
 
     cancelChanges() {
@@ -226,7 +228,7 @@ class AssetInventoryListController extends AssetInventoryController {
                 "updatedRecord":    "T",
                 "toolNum":          data.toolNum,
                 "toolNumRev":       data.toolNumRev,
-                "gtStatusCode":     data.gtStatusCode,
+                "toolNumStatus":    data.gtStatusCode,
                 "VNumber":          data.VNumber,
                 "location":         data.location,
                 "invDate":          data.invDate,
@@ -252,9 +254,10 @@ class AssetInventoryListController extends AssetInventoryController {
             };
         }
         this.domain.assetListGridData.push(row);
+        this.domain.currentGridResults.push(row);
         this.domain.currentSelectedRecord = row;
+        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
         this.updateGridRow();
-        this.findCurrentRecordIndex();
     }
 
     findCurrentRecordIndex () {
@@ -314,7 +317,7 @@ class AssetInventoryListController extends AssetInventoryController {
     updateNewRecord(data) {
         this.domain.currentSelectedRecord.toolNum = data.toolNum;
         this.domain.currentSelectedRecord.toolNumRev = data.toolNumRev;
-        this.domain.currentSelectedRecord.gtStatusCode = data.gtStatusCode;
+        this.domain.currentSelectedRecord.toolNumStatus = data.gtStatusCode;
         this.domain.currentSelectedRecord.VNumber = data.VNumber;
         this.domain.currentSelectedRecord.location = data.location;
         this.domain.currentSelectedRecord.invDate = data.invDate;
@@ -415,7 +418,9 @@ class AssetInventoryListController extends AssetInventoryController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
+        let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns(columns);
             if ( refreshColumnOnly ) {
                 return;
             }

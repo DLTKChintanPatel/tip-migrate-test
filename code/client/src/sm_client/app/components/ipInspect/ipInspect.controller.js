@@ -1,4 +1,4 @@
-// LINT_TAG 92357A9E73EBA474DDAD04046D012009CFB471D390ABF84B35831C118817E1CF
+// LINT_TAG B3A98562C5FA90185213BD805096DD56178C4D8137896C6FB096D3010A099929
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5463,6 +5463,35 @@ class IpInspectController extends ComponentController {
     flowItemMasterCustomDataToIpRec(flowableCustomElementsData) {
         flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
         this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
+    }
+
+    requireTextValidation(ipType, rows) {
+        //Require Text to be entered in results feild
+        return new Promise(( resolve, reject ) => {
+            let failedCriterias = "";
+
+            for (let i = 0; i < rows.length; i++) {
+                if ( this.isNullOrEmptyString(rows[i].result) ) {
+                    failedCriterias = this.isNullOrEmptyString(failedCriterias) ? failedCriterias + rows[i].critCode : failedCriterias + ", " + rows[i].critCode;
+                }
+            }
+
+            if (ipType.reqResultText == "M" && !this.isNullOrEmptyString(failedCriterias)) {
+                let message = this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", failedCriterias );
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        resolve( true );
+                    } else {
+                        reject( "" );
+                    }
+                });
+            } else if (ipType.reqResultText == "P" && !this.isNullOrEmptyString(failedCriterias)) {
+                let message = this.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", failedCriterias );
+                reject( message );
+            } else {
+                resolve( true );
+            }
+        });
     }
 }
 

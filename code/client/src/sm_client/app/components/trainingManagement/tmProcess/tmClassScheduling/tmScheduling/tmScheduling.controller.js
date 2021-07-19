@@ -1,4 +1,4 @@
-// LINT_TAG 38AC430E215C18AF21675662B735E27BF0ACAC0E5C8B7EE2A633FEB9553BF9FC
+// LINT_TAG 76E65E28D15D4008FB00B3FD172D99D308DA49F12700C5C49C5EE4B2820A2B08
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -239,7 +239,6 @@ class TmSchedulingController extends TmClassSchedulingController {
                     e.component.columnOption("dateClassTaken", "allowEditing", true);
                     e.component.columnOption("testScore", "allowEditing", true);
                     e.component.columnOption("dateTested", "allowEditing", true);
-                    this.allowEditingReasonForAbsence(e);
                     this.allowEditingScheduledConfirmedAttandenceColumn(e);
                 } else {
                     self.disableDeleteButton = true;
@@ -251,10 +250,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                     e.component.columnOption("dateClassTaken", "allowEditing", false);
                     e.component.columnOption("testScore", "allowEditing", false);
                     e.component.columnOption("dateTested", "allowEditing", false);
-                    e.component.columnOption("reasonForAbsence", "allowEditing", false);
                 }
-            } else {
-                this.allowEditingReasonForAbsence(e);
             }
         };
 
@@ -274,6 +270,8 @@ class TmSchedulingController extends TmClassSchedulingController {
                     e.editorElement.addClass( "uppercase" );
                 }
             }
+
+            e.editorOptions.disabled = e.parentType == "dataRow" && e.dataField == "reasonForAbsence" && e.row.data.attendance != "A";
 
             e.editorOptions.onValueChanged = function ( args ) {
                 if ( e.parentType == 'dataRow' ) {
@@ -427,10 +425,19 @@ class TmSchedulingController extends TmClassSchedulingController {
                     this.saveUpdateClassScheduling(params).then(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            if (data.message != 'DUPLICATE_PERSONNEL_ID_EXIST' && data.message != 'PLEASE_ENTER_A_VALID_PERSONNEL_ID') {
+                            if (data.message != 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST' && data.message != 'PLEASE_ENTER_A_VALID_PERSONNEL_ID') {
                                 this.tmClassSchedulingListData = angular.copy(this.originalClassSchedulingData);
                                 this.domain.recordEdited = false;
                                 this.domain.saveDataDisable = true;
+                            } else if (data.message == 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST') {
+                                this.tmClassSchedulingListData = angular.copy(data.tmClassScheduleDTO[0].tmSchedulingDTO);
+                                this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
+                                this.domain.recordEdited = false;
+                                this.domain.saveDataDisable = true;
+                                this.selectedRelationKey = null;
+                                this.newRelation = false;
+                                this.updateHeaderData();
+                                this.domain.currentGridResults[this.domain.currentRecordIndex] = angular.copy(data.tmClassScheduleDTO[0]);
                             }
                         } else {
                             this.tmClassSchedulingListData = angular.copy(data.tmClassScheduleDTO[0].tmSchedulingDTO);
@@ -578,10 +585,11 @@ class TmSchedulingController extends TmClassSchedulingController {
                 "caption":      lang.ATTENDANCE
             },
             {
-                "alignment": 'center',
-                "dataField": 'reasonForAbsence',
-                "dataType":  'string',
-                "caption":   lang.REASON_FOR_ABSENCE
+                "alignment":    'center',
+                "dataField":    'reasonForAbsence',
+                "dataType":     'string',
+                "caption":      lang.REASON_FOR_ABSENCE,
+                "allowEditing": this.domain.tmPwadmin && this.domain.tmPwadmin.editReasonForAbsence == 'T' && this.userData.menuAccessMap.TMtsScheduling671 && this.userData.menuAccessMap.TMtsScheduling671.accessType === 'E'
             },
             {
                 "alignment": 'center',
