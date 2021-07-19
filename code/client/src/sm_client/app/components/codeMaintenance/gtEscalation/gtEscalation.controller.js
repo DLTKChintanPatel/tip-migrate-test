@@ -1,4 +1,4 @@
-// LINT_TAG DE622CF970F1211DECDA1F9EEE1C4A7CF42D678D3C073D77B6C51C455FD19EBA
+// LINT_TAG 14003E5EBFA68FBC2A7F68124D6A1A2E3F62F4A9056CA500AD409C8841367D4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,7 @@ class GTEscalationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if (this.userData.menuAccessMap.GTfrmGtEscalation476.accessType == "V" || !this.userData.menuAccessMap.GTfrmGtEscalation476.accessType) {
+        if (this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType == "V" || !this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType) {
             this.domain.screenIsViewOnly = true;
         }
     }

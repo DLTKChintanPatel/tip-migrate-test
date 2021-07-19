@@ -1,4 +1,4 @@
-// LINT_TAG A63A111686770147836F0F8F51F0E78C081BF0FA846F22321DCCAACA1EF1686E
+// LINT_TAG 8E5C915F1E40E59E2E78640842500F08EED8C18B485CFA6129C3DFE9EC72EE2B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,7 @@ class ProgramToNotificationRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.GTfrmGtProgramToLogin476.accessType == "V" || !this.userData.menuAccessMap.GTfrmGtProgramToLogin476.accessType ) {
+        if ( this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType == "V" || !this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
