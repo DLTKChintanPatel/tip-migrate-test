@@ -4356,7 +4356,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return queryList(CaTaskPlanTemplateLower.class, conditions);
     }
 
-    public List<CaProcessReport> getCaProcessReportList(List<String> reportTypeList, List<String> businessUnitList) {
+    public List<CaProcessReport> getCaProcessReportListByReportTypes(List<String> reportTypeList, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "caRptType", reportTypeList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));

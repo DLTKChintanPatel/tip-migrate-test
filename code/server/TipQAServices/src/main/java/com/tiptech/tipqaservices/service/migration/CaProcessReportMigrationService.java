@@ -25,7 +25,7 @@ public class CaProcessReportMigrationService {
         Set<String> filteredReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getCaProcessReportSet().contains(reportType)).collect(Collectors.toSet());
         if (!filteredReportTypes.isEmpty()) {
             try {
-                List<CaProcessReport> caProcessReportList = correctiveActionDAO.getCaProcessReportList(new ArrayList<>(filteredReportTypes), businessUnitList);
+                List<CaProcessReport> caProcessReportList = correctiveActionDAO.getCaProcessReportListByReportTypes(new ArrayList<>(filteredReportTypes), businessUnitList);
                 for (CaProcessReport caProcessReport : caProcessReportList) {
                     resultantMigrationDTO.getCaProcessReportList().add(caProcessReport);
                     exportTracker.getCaProcessReportSet().add(caProcessReport.getCaRptType());
