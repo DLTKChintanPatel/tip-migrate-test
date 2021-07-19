@@ -1,4 +1,4 @@
-// LINT_TAG 1A04CF09150DEF73B1BD5DF39D6CF3988824F9D2BAD53A183AF7B0FA72DE2693
+// LINT_TAG E3C7E472B00DE309705AC86F198E69F6A5EE312DA787D27443C95B2A56662E49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -153,6 +153,21 @@ public class CustomDataCaptureController {
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.getSnCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementGetSaveDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/dataCapture/getSavedCustomDataForAllRevision", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedCustomElementDataForAllRecision(@RequestBody CustomElementGetSaveDataRequestDTO request) {
+        CustomElementGetSaveDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getSnCustomElementsDataForAllRevision(request);
             }
         } catch (Exception e) {
             response = new CustomElementGetSaveDataResponseDTO();

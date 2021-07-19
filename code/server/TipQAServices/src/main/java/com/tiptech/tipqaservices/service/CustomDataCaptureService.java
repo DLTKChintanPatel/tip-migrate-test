@@ -1,4 +1,4 @@
-// LINT_TAG 3EC26B45576ED54D4AD8D7060980ADB1226A015D4613B57A81420679E0335B2E
+// LINT_TAG 38BC707F35D02E281099CDFF8EC5045A79618F086E7249D9D5D9301DD80F6769
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1048,6 +1048,19 @@ public class CustomDataCaptureService {
         }
         return response;
     }
+
+
+    public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataForAllRevision(CustomElementGetSaveDataRequestDTO request) throws SQLException{
+        CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
+        if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
+            List<Long> elementIdList = request.getElementId();
+            List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataForAllRevision(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), request.getScreenName());
+
+            response.setCustomElementsData(savedData);
+        }
+        return response;
+    }
+
     
     public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataAll(CustomElementGetSaveDataRequestDTO request) throws SQLException{
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
