@@ -8,6 +8,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataSaveRequestDTO;
@@ -34,6 +35,8 @@ import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
+import com.tiptech.tipqaservices.dto.DeletePieceDataRequestDTO;
+import com.tiptech.tipqaservices.dto.DeletePieceDataResponseDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
@@ -44,6 +47,8 @@ import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProgramProjectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramProjectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
@@ -710,6 +715,23 @@ public class CustomDataCaptureController {
         }
         return response;
     }
+
+    @RequestMapping(value = "sn/dataCapture/deletePieceData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DeletePieceDataResponseDTO deletePieceData(@RequestBody DeletePieceDataRequestDTO request) {
+        DeletePieceDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.deleteSnPieceData(request);
+            }
+        } catch (Throwable e) {
+            response = new DeletePieceDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 
     @RequestMapping(value = "apq/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody ApqCustomDataGetResponseDTO getSavedCustomElementDataForApq(@RequestBody ApqCustomDataGetRequestDTO request) {
