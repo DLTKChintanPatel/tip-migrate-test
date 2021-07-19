@@ -1,4 +1,4 @@
-// LINT_TAG FA38C9BEDBBBBB1E2BFE6BD2A339D406FB20338673486B98671169E7D36785BC
+// LINT_TAG A68397E82B308A6E779A45DA528D299E5F2683C67E47966EFDD3C585EF2FF9D7
 'use strict';
 
 class Enums {
@@ -1766,8 +1766,12 @@ class Enums {
         this.TM_SETUP_LIST_GRID_GENERIC_NAME = "tmSetupListGenericName";
 
         //Supplier Category list grid
-        this.supplierCategoryListGridContainer = 'supplierCategoryListGridContainer';
-        this.supplierCategoryListGridGenericName = 'supplierCategoryListGridGenericName';
+        this.SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer';
+        this.SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName';
+
+        //IP/RI Charecteristic Management
+        this.CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer";
+        this.CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName";
 
         //Collapsible Panel State
         this.COLLAPSIBLE_PANEL_STATE = {

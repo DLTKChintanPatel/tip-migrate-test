@@ -1,4 +1,4 @@
-// LINT_TAG 64C709C087649B44D0BEE4D1FD5B3AEB18D6F3A065F3F41D7838E2B2A298167B
+// LINT_TAG A07C1AF74A5AFA2F0A0D9230B3C678E9AF234B3900E1774C768411D4F9096F2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4501,6 +4501,10 @@ class DataService {
 
     saveClockOnClockOffData(params) {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
+    }
+
+    saveMultiClockOffRecords(params) {
+        return this.doPut('sf/saveMultiClockOffRecords', params);
     }
 
     getClockedInForWOStep(params) {
@@ -10338,6 +10342,26 @@ class DataService {
 
     saveImCustomElementData(params) {
         return this.doPut("im/dataCapture/saveData", params);
+    }
+
+    saveOrUpdateCharManagement(params) {
+        return this.doPut('saveUpdateCharManagement', params);
+    }
+
+    updateCharManagementDrawing(file, additionalAttributes) {
+        return this.uploadFileMultipart('uploadCharManagementDrawing', file, additionalAttributes);
+    }
+
+    queryCharManagement(params) {
+        return this.doPut('queryCharManagement', params);
+    }
+
+    getCharManagementDrawingFile(params) {
+        return this.doPut('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getCharManagementBubbles(params) {
+        return this.doPut('getCharManagementBubbles', params);
     }
 
     getCollapsiblePanelStateSettings(loginId, genericName) {

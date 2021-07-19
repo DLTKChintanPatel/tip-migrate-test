@@ -1,4 +1,4 @@
-// LINT_TAG ACB373712C783CB290758C5F96B9E443E26AB236ABE015B51957AE73E541A3AD
+// LINT_TAG CC04FE32D9B93ABF2487458559C9740C0F2086E044F23BCB6918F761E4FF510
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -142,7 +142,8 @@ class GageRRController extends ComponentController {
                 this.domain.details = null;
                 this.domain.origDetails = null;
                 if (this.domain.currentGridResults.length > 0) {
-                    this.firstRecord( "delete" );
+                    this.domain.currentGageRRRecordIndex = 0;
+                    this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], "delete" );
                 } else {
                     this.$state.go( "app.gagerr.gagerrquery", {},  { "reload": 'app.gagerr.gagerrquery' } );
                 }

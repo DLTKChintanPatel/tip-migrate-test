@@ -1,16 +1,17 @@
-// LINT_TAG 1C9A8089A1723033F888A3AB28016D462E2FDD49BDD6BCBD85756F178FE94FB4
+// LINT_TAG E362CA0B934228B2FE25C462926E879DF92EF849A8980FB86D28C157DB358EA7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 
 class CaReportsController extends ComponentController {
-    constructor(name, dataService, careportsdomain, careportsservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, careportsdomain, careportsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = careportsdomain;
         this.careportsservice = careportsservice;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.segmentScope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
@@ -67,6 +68,16 @@ class CaReportsController extends ComponentController {
         if (this.domain.downloadReportScope) {
             this.domain.downloadReportScope.downloadReport();
         }
+    }
+
+    validateDates(dateFrom, dateTo, focusId) {
+        if (this.validateDateRange(dateFrom, dateTo) < 0) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $(focusId).trigger('focus');
+            });
+            return false;
+        }
+        return true;
     }
 }
 export default CaReportsController;

@@ -1,4 +1,4 @@
-// LINT_TAG C46152E37976B319F30DDD9EB2F0619ACEFC57A0263F75313DD9C8A80111FFBA
+// LINT_TAG 2DA4862F0FE2EFCE0AEBEB5F91E9DEC1C825F1560DD6A5DF2889A0EBA554899F
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -228,7 +228,7 @@ class AssetInventoryListController extends AssetInventoryController {
                 "updatedRecord":    "T",
                 "toolNum":          data.toolNum,
                 "toolNumRev":       data.toolNumRev,
-                "gtStatusCode":     data.gtStatusCode,
+                "toolNumStatus":    data.gtStatusCode,
                 "VNumber":          data.VNumber,
                 "location":         data.location,
                 "invDate":          data.invDate,
@@ -317,7 +317,7 @@ class AssetInventoryListController extends AssetInventoryController {
     updateNewRecord(data) {
         this.domain.currentSelectedRecord.toolNum = data.toolNum;
         this.domain.currentSelectedRecord.toolNumRev = data.toolNumRev;
-        this.domain.currentSelectedRecord.gtStatusCode = data.gtStatusCode;
+        this.domain.currentSelectedRecord.toolNumStatus = data.gtStatusCode;
         this.domain.currentSelectedRecord.VNumber = data.VNumber;
         this.domain.currentSelectedRecord.location = data.location;
         this.domain.currentSelectedRecord.invDate = data.invDate;
