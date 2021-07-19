@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 07/DD/2021
+       date: 07/19/2021
    versions: 10.0.0.16
       issue: TWJ-2491
        desc: New Table G_CHAR_MANAGEMENT and G_CHAR_MANAGEMENT_HIST 
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o2107DDx';
+  filename := 'o210719a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

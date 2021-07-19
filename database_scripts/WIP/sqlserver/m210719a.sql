@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 07/DD/2021
+       date: 07/19/2021
    versions: 10.0.0.16
       issue: TWJ-2491
        desc: New Table G_CHAR_MANAGEMENT and G_CHAR_MANAGEMENT_HIST 
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm2107DDx'
+select @filename = 'm210719a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
