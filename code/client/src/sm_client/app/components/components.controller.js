@@ -1,4 +1,4 @@
-// LINT_TAG D0098614900B45F8A50C3D167F37082B102C2214FE7DD36C908E8D095D0309B9
+// LINT_TAG 920A033824F20A16A563C6361EFE2C56445EE820EB80D2212ED6264814630B06
 /**
  * Base controller class
  */
@@ -2769,6 +2769,30 @@ class ComponentController {
         timeout(() => {
             dataGrid.editCell(indexOfTheRow, cellName);
         }, 0);
+    }
+
+    getCollapsiblePanelState(collapsibleDivId, genericName) {
+        this.dataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
+                    $(collapsibleDivId).collapse('show');
+                } else {
+                    $(collapsibleDivId).collapse('hide');
+                }
+            }
+        });
+    }
+
+    collapsiblePanelStateChanged(collapsibleDivId, genericName) {
+        let panelLastStateWasExpanded = $(collapsibleDivId).is(":visible");
+        if ( panelLastStateWasExpanded ) {
+            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
+        } else {
+            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 436356C7D10B071530DE1219C590BBCDF1EA6B76541BB88F8E9409ACC7EA39A6
+// LINT_TAG BBC02979F7ED269BA06426BBB66B812CCE0963D776ECB34B9D620DB750D52DDA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -6170,7 +6170,7 @@ class ncDispositionController extends NonconformanceController {
         if (this.ncLineItem && (this.ncLineItem.referenceDesignator || this.ncLineItem.dispPn || this.ncLineItem.dispPnSn)) {
             $('#subAssayCollapse').collapse('show');
         } else {
-            this.getCollapsiblePanelState('#subAssayCollapse', this.name);
+            this.getCollapsiblePanelState('#subAssayCollapse', this.enums.NC_DISPOSITION_SUBASSY_PANEL);
         }
     }
 }

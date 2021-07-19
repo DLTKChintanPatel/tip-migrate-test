@@ -1,4 +1,4 @@
-// LINT_TAG 2B54E7E96FDC5EE6CA33095ACB7E689BE1D7C5CF6CD8E496AFAA65A21F12F79E
+// LINT_TAG FA38C9BEDBBBBB1E2BFE6BD2A339D406FB20338673486B98671169E7D36785BC
 'use strict';
 
 class Enums {
@@ -1774,6 +1774,8 @@ class Enums {
             "EXPANDED":  "expanded",
             "COLLAPSED": "collapsed"
         };
+        this.NC_DISCREPANCY_SUBASSY_PANEL = 'ncDiscrepancySubAssyPanel';
+        this.NC_DISPOSITION_SUBASSY_PANEL = 'ncDispositionSubAssyPanel';
     }
 }
 
