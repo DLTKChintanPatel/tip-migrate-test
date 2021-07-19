@@ -8,7 +8,7 @@ class RskTypeDomain {
         this.clear();
         this.dataToConvert = [
             "alwVdFromNew",
-            "alwVdFromWca",
+            "alwVdFromWp",
             "alwVdFromWa",
             "alwVdFromWcl",
             "alwVdFromCls",
