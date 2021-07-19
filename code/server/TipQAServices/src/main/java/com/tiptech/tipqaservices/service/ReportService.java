@@ -485,7 +485,7 @@ public class ReportService {
         return response;
     } 
    
-   public void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
+   public static void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
         File[] filesInTopFolder = topLevelDir.listFiles();
         if(filesInTopFolder.length == 0) {
             zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));

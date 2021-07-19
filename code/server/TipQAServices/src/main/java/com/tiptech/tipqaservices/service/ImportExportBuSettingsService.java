@@ -33,7 +33,15 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.dto.*;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -41,6 +49,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+import java.util.zip.ZipOutputStream;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -64,16 +75,30 @@ import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.ImportConfiguration;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.ServletContext;
+
+import static com.tiptech.tipqadatamodel.util.FileUtils.writeNonEmptyListAsJsonFile;
+import static com.tiptech.tipqaservices.service.ReportService.convertToZipIncludingSubFolders;
 import static java.util.Objects.isNull;
 
 @Service(value = "ImportExportBuSettingsService")
 @Scope("singleton")
 public class ImportExportBuSettingsService {
+
+    @Autowired
+    private ServletContext context;
 
     @Autowired
     private DMDocumentService dmDocumentService;
@@ -667,6 +692,97 @@ public class ImportExportBuSettingsService {
             template.setDateRevised(dateUtils.getCurrentDBDate());
             template.setRevisedBy(userInfo.getLoginId());
             notificationTemplateDAO.saveNotificationTemplate(template);
+        }
+    }
+
+    public byte[] exportBuSettings2(ExportBuSettingsRequestDTO req) throws IOException {
+        ExportTracker tracker = new ExportTracker();
+        tracker.setBusinessUnit(req.getBusinessUnit());
+        tracker.setParentDirPath(getParentDirForMigration());
+        tracker.setTemporaryZipDirPath(getTemporaryFolderNameForBuSettings(tracker.getBusinessUnit(), tracker.getParentDirPath(), true));
+
+        File parentDir = new File(tracker.getParentDirPath());
+        File zipDir = new File(tracker.getTemporaryZipDirPath());
+        byte[] zipByteArr;
+        if (zipDir.mkdirs() && parentDir.exists() && parentDir.canWrite()) {
+            ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+            GNotificationTemplate t = new GNotificationTemplate();
+            t.setDescription("Notification Template Desc");
+            t.setDateRevised(new Date());
+            t.setgNotificationTemplatePk(50);
+            migrationDTO.getNotificationTemplateList().add(t);
+            // populate the migrationDTO from db in separate function and call
+
+            exportFilesIntoZip(tracker.getTemporaryZipDirPath(), migrationDTO);
+
+            ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(tracker.getTemporaryZipDirPath() + ".zip"));
+            convertToZipIncludingSubFolders(zipDir, zipOutputStream, tracker.getTemporaryZipDirPath());
+            zipOutputStream.close();
+            File zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
+            zipByteArr = Files.readAllBytes(zipFile.toPath());
+            if (zipDir.exists()) {
+                FileUtils.forceDelete(zipDir);
+            }
+            if (zipFile.exists()) {
+                FileUtils.forceDelete(zipFile);
+            }
+        } else {
+            throw new IOException("No write permission");
+        }
+        return zipByteArr;
+    }
+
+    public void importBuSettings2(MultipartFile file, ImportConfiguration importConfiguration) throws IOException {
+        importConfiguration.setBusinessUnit(userInfo.getBusinessUnit());
+        ImportTracker importTracker = new ImportTracker();
+        importTracker.setConfiguration(importConfiguration);
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        populateResultantMigrationDtoFromZip(file, migrationDTO);
+        System.out.println(migrationDTO);
+    }
+
+    private String getObjectTypeDir( String fileName) {
+        return fileName.startsWith(MigrationEnums.BU_MIGRATION_OBJECTS.ATTACHMENT_DIR.getFileName())
+                ? MigrationEnums.BU_MIGRATION_OBJECTS.ATTACHMENT_DIR.getFileName()
+                : fileName.replace(".json", "");
+    }
+
+    private void populateResultantDtoFromFile(ResultantMigrationDTO dto, String fileName, InputStream inputStream) throws IOException {
+        String objectTypeDir = getObjectTypeDir(fileName);
+        if(MigrationEnums.BU_MIGRATION_OBJECTS.NOTIFICATION_TEMPLATE.getFileName().equals(objectTypeDir)) {
+            try {
+                List<GNotificationTemplate> templateList = com.tiptech.tipqadatamodel.util.FileUtils.readListFromInputStream(inputStream);
+                dto.setNotificationTemplateList( templateList);
+            }catch (Exception ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+
+    private void exportFilesIntoZip(String absolutePath, ResultantMigrationDTO migrationDTO) throws IOException {
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getNotificationTemplateList(), MigrationEnums.BU_MIGRATION_OBJECTS.NOTIFICATION_TEMPLATE.getFileName());
+    }
+
+    private String getParentDirForMigration() {
+        String webAppContextPath = context.getRealPath("");
+        return webAppContextPath + "WEB-INF" + File.separator + "reports";
+    }
+
+    private String getTemporaryFolderNameForBuSettings(String businessUnit, String parentDir, boolean forExport) {
+        String subFolderForMigration = parentDir + File.separator + (forExport ? "export-bu-settings": "import-bu-settings");
+        String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+        return subFolderForMigration + File.separator + businessUnit + "-SETTINGS" + "_" + strDate;
+    }
+
+    public void populateResultantMigrationDtoFromZip(MultipartFile file, ResultantMigrationDTO migrationDTO) throws IOException {
+        ZipInputStream zipInputStream = new ZipInputStream(file.getInputStream());
+        try {
+            ZipEntry entry;
+            while ((entry = zipInputStream.getNextEntry()) != null) {
+                populateResultantDtoFromFile(migrationDTO, entry.getName(), zipInputStream);
+            }
+        } finally {
+            zipInputStream.close();
         }
     }
 

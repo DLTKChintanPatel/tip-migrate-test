@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,6 +67,7 @@ public class ResultantMigrationDTO {
     private List<GtToolFamily> gtToolFamilyList = new ArrayList<>();
     private List<GtStockRoom> gtStockRoomList = new ArrayList<>();
     private List<CaProcessReport> caProcessReportList = new ArrayList<>();
+    private List<AttachmentRequestDTO> attachments = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -321,5 +323,13 @@ public class ResultantMigrationDTO {
 
     public void setCaProcessReportList(List<CaProcessReport> caProcessReportList) {
         this.caProcessReportList = caProcessReportList;
+    } 
+
+    public List<AttachmentRequestDTO> getAttachments() {
+        return attachments;
+    }
+
+    public void setAttachments(List<AttachmentRequestDTO> attachments) {
+        this.attachments = attachments;
     }
 }

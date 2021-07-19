@@ -5,6 +5,10 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class ExportTracker {
+    private String businessUnit;
+    private String parentDirPath;
+    private String temporaryZipDirPath;
+
     private Set<String> notificationTemplateSet = new HashSet<>();
     private Set<String> taskCodeSet = new HashSet<>();
     private Set<String> causeCodeSet = new HashSet<>();
@@ -33,14 +37,43 @@ public class ExportTracker {
     private Set<String> stockRoomSet = new HashSet<>();
     private Set<String> caProcessReportSet = new HashSet<>();
 
+    private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
+
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getParentDirPath() {
+        return parentDirPath;
+    }
+
+    public void setParentDirPath(String parentDirPath) {
+        this.parentDirPath = parentDirPath;
+    }
+
+    public String getTemporaryZipDirPath() {
+        return temporaryZipDirPath;
+    }
+
+    public void setTemporaryZipDirPath(String temporaryZipDirPath) {
+        this.temporaryZipDirPath = temporaryZipDirPath;
+    }
+
     public Set<String> getNotificationTemplateSet() {
         return notificationTemplateSet;
     }
 
-    private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
-
     public void setNotificationTemplateSet(Set<String> notificationTemplateSet) {
         this.notificationTemplateSet = notificationTemplateSet;
+    }
+
+    public MigrationLoggerService getMigrationLoggerService() {
+        return migrationLoggerService;
     }
 
     public void logExportFailure(String recordType, String recordDetails, Exception ex) {
