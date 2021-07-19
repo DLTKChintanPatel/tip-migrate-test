@@ -18,8 +18,8 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date clockOn;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date clockOff;
     private String workOrder;
     private BigDecimal stepOrder;
@@ -42,7 +42,11 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
         } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             this.duration = (element[6] != null) ? (BigDecimal) element[6] : BigDecimal.ZERO;
         }
-        this.standard = ( element[7] != null ) ? (BigDecimal) element[7] : BigDecimal.ZERO;
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            this.standard = (element[7] != null) ? BigDecimal.valueOf(((Number) element[7]).longValue()) : BigDecimal.ZERO;
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            this.standard = ( element[7] != null ) ? (BigDecimal) element[7] : BigDecimal.ZERO;
+        }
         this.timeSpentPercentage =( element[8] != null ) ? (BigDecimal) element[8] : BigDecimal.ZERO;
     }
 
