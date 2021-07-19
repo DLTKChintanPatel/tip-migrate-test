@@ -1,4 +1,4 @@
-// LINT_TAG F8815030A087AE736A9F910CBDECCAB524A9D948596D22BBBD941D2683C397C4
+// LINT_TAG 2B54E7E96FDC5EE6CA33095ACB7E689BE1D7C5CF6CD8E496AFAA65A21F12F79E
 'use strict';
 
 class Enums {
@@ -1768,6 +1768,12 @@ class Enums {
         //Supplier Category list grid
         this.supplierCategoryListGridContainer = 'supplierCategoryListGridContainer';
         this.supplierCategoryListGridGenericName = 'supplierCategoryListGridGenericName';
+
+        //Collapsible Panel State
+        this.COLLAPSIBLE_PANEL_STATE = {
+            "EXPANDED":  "expanded",
+            "COLLAPSED": "collapsed"
+        };
     }
 }
 

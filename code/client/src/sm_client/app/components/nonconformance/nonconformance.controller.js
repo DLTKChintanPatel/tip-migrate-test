@@ -1,4 +1,4 @@
-// LINT_TAG A2917B18B080C6DACF211D9DFADF36BA230F6F0D6C0F421AFFDE172B36BDB4DD
+// LINT_TAG 5D72B4A1E4550322A10B64E3147D96CAB1BDB036B4F416C58FCFED99E8809224
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -18,6 +18,7 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+const SUB_ASSY_PANEL = "SubAssyPanel";
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -4803,28 +4804,30 @@ class NonconformanceController extends ComponentController {
         return deferred.promise;
     }
 
-    getNcSubAssyPanelState(collapsableDivId, screenName) {
-        this.dataService.getNcSubAssyPanelStateSettings(this.userData.loginId, screenName).then(data => {
+    getCollapsiblePanelState(collapsibleDivId, genericName) {
+        genericName += SUB_ASSY_PANEL;
+        this.dataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let ldata = JSON.parse(data.ldata);
-                if (ldata && ldata.panelState == "expanded") {
-                    $(collapsableDivId).collapse('show');
+                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
+                    $(collapsibleDivId).collapse('show');
                 } else {
-                    $(collapsableDivId).collapse('hide');
+                    $(collapsibleDivId).collapse('hide');
                 }
             }
         });
     }
 
-    ncAssyPanelStateChanged(collapsableDivId, screenName) {
-        $(collapsableDivId).on('shown.bs.collapse', () => {
-            this.dataService.setNcSubAssyPanelStateSettings(this.userData.loginId, screenName, { "panelState": "expanded" });
-        });
-        $(collapsableDivId).on('hidden.bs.collapse', () => {
-            this.dataService.setNcSubAssyPanelStateSettings(this.userData.loginId, screenName, { "panelState": "collapsed" });
-        });
+    collapsiblePanelStateChanged(collapsibleDivId, genericName) {
+        genericName += SUB_ASSY_PANEL;
+        let panelLastStateWasExpanded = $(collapsibleDivId).is(":visible");
+        if ( panelLastStateWasExpanded ) {
+            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
+        } else {
+            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
+        }
     }
 }
 

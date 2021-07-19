@@ -54,7 +54,7 @@
         <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1" ng-if="vm.isFromNcUIConfig || (vm.subAssyView && vm.subAssyView.length > 0)">
             <div class="panel-heading">
                 <h4 class="panel-title">
-                    <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" ng-click="vm.ncAssyPanelStateChanged('#subAssayCollapse', vm.name)">{{vm.vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
+                    <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" ng-click="vm.collapsiblePanelStateChanged('#subAssayCollapse', vm.name)">{{vm.vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
                 </h4>
             </div>
             <div id="subAssayCollapse" class="panel-collapse collapse">

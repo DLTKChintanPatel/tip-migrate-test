@@ -1,4 +1,4 @@
-// LINT_TAG 6BCCD09771CC47A118F32689A8894815C13AF00A3519A2FF6D1F4B442223CB1
+// LINT_TAG 64C709C087649B44D0BEE4D1FD5B3AEB18D6F3A065F3F41D7838E2B2A298167B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10340,27 +10340,27 @@ class DataService {
         return this.doPut("im/dataCapture/saveData", params);
     }
 
-    getNcSubAssyPanelStateSettings(loginId, screenName) {
+    getCollapsiblePanelStateSettings(loginId, genericName) {
         const params = {
-            "loginId":    loginId,
-            "moduleId":   'WEB',
-            "screenName": screenName
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName
         };
 
-        return this.doPut('getNcSubAssyPanelStateSettings', params, true).then(res => res.data);
+        return this.doPut('getCollapsiblePanelStateSettings', params, true).then(res => res.data);
     }
 
-    setNcSubAssyPanelStateSettings(loginId, screenName, panelState, configName) {
-        var settings = JSON.stringify(panelState);
+    setCollapsiblePanelStateSettings(loginId, genericName, panelState, configName) {
+        let settings = JSON.stringify(panelState);
         const params = {
-            "loginId":    loginId,
-            "moduleId":   'WEB',
-            "screenName": screenName,
-            "configName": configName,
-            "ldata":      settings
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName,
+            "configName":  configName,
+            "ldata":       settings
         };
 
-        return this.doPut('setNcSubAssyPanelStateSettings', params, true).then(res => res.data);
+        return this.doPut('setCollapsiblePanelStateSettings', params, true).then(res => res.data);
     }
 
     static factory($q, $http, restService) {
