@@ -1,4 +1,4 @@
-// LINT_TAG 27D38DF7E83CF291D0A8F074381FD04A20F340C395E3F102EB5B75702029C94A
+// LINT_TAG 1FD30DC9013F6A080032D79EC13D10D9932C490DC4280AAA1D2C550191B85C51
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4956,6 +4956,10 @@ class DataService {
     // updateCustomDataCaptureActivationStatus ( params ) {
     //     return this.doPut( 'dataCapture/activate', params );
     // }
+
+    getSavedCustomDataForAllRevision(params) {
+        return this.doPut('sn/dataCapture/getSavedCustomDataForAllRevision', params);
+    }
 
     getSavedCustomElementDataForSn(params) {
         return this.doPut('sn/dataCapture/getSavedData', params);
