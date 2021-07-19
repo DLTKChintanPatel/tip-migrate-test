@@ -1,4 +1,4 @@
-// LINT_TAG A15B721445F6167A6C76B553431DC94EF7ACF1418726A88D4806717DFB545D20
+// LINT_TAG 1EEFBFB80C2DD4F5E4C9CF4C31D294BF66E7289B8BF0C2A9B63936D4FF96F576
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -30,27 +30,15 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelCorrectiveAction";
         this.gridGenericName = this.enums.CA_TYPE_REL_CORRECTIVE_ACTION_GENERIC_NAME;
-        this.setEditingAccess();
-
-        this.scope.$on('CA_SHOW_HISTORY_CHANGED', () => {
-            self.setEditingAccess();
-        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
-            self.setEditingAccess();
-            self.loadGridData.call(self);
-        });
-        this.loadGridData();
-    }
-
-    setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsCorrectActionRelations182 && this.userData.menuAccessMap.CAtsCorrectActionRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
-                this.relationIsScreenReadOnly = this.domain.showHistory;
-            } else {
-                this.relationIsScreenReadOnly = true;
-            }
+            this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
+            self.loadGridData.call(self);
+        });
+        this.loadGridData();
     }
 
     loadGridData() {
