@@ -1,4 +1,4 @@
-// LINT_TAG F7FB1B5A0E4135BED89F5A9E528437472E31B4096E73B71BBF43E10409562DA1
+// LINT_TAG C27063C5806B19546AA52DDD2C29272B10E4E4834C558F100097414D171D18B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -330,6 +330,26 @@ public class CustomElementDAO extends BaseDAO {
         List<GUiElementsData> result = query.list();
         return result;
     }
+
+    public List<SnCustomData> getSnCustomElementsDataForAllRevision(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnCustomData> criteria = builder.createQuery(SnCustomData.class);
+        Root<SnCustomData> root = criteria.from(SnCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("elementId")).value(elementIdList));
+        predicates.add(builder.equal(root.get("snsn"), snsn));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        if(!StringHelper.isNullorEmpty(screenName)) {
+            predicates.add(builder.equal(root.get("screenName"), screenName));
+        }
+        if(snTransHistSn != 0) {
+            predicates.add(builder.equal(root.get("snTransHistSnsn"), snTransHistSn));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SnCustomData> response = session.createQuery(criteria).list();
+        return response;
+    }
     
      public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
         StringBuilder sql = new StringBuilder(2048);
@@ -354,8 +374,12 @@ public class CustomElementDAO extends BaseDAO {
         } else {
             sql.append("AND A.SNSN = :snsn \n");
         }
-        if(!StringHelper.isNullorEmpty(rStatus)) {
-            sql.append(" AND A.R_STATUS = :rStatus ");
+        if(StringHelper.isNullorEmpty(rStatus) || "A".equals(rStatus)) {
+            rStatus = "A";
+            sql.append(" AND (A.R_STATUS = :rStatus OR A.R_STATUS IS NULL ) ");
+        } else {
+            rStatus = "I";
+            sql.append("  AND A.R_STATUS = :rStatus ");
         }
         sql.append("AND A.SCREEN_NAME = :screenName \n");
         
@@ -367,9 +391,9 @@ public class CustomElementDAO extends BaseDAO {
         if(snTransHistSn != 0) {
             query.setParameter("snTransHistSnsn", snTransHistSn);
         }
-         if(!StringHelper.isNullorEmpty(rStatus)) {
-             query.setParameter("rStatus", rStatus);
-         }
+
+        query.setParameter("rStatus", rStatus);
+
         query.setParameter("snsn", snsn);
         if(!StringHelper.isNullorEmpty(screenName)){
             query.setParameter("screenName", screenName);
