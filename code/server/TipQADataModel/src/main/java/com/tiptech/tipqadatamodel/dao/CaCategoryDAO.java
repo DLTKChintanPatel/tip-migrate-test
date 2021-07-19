@@ -1,4 +1,4 @@
-// LINT_TAG 4D70528A4FE67ACA23027B43D3150BD0C5DD3E0238E3BB76E1C40A1DE98AD922
+// LINT_TAG 8AB7CDDE35BD582FEB654B138C7EF3B2A624ED9D0EEDF99CA10C626C46DB45D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaCategory;
-import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
+
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
@@ -16,11 +16,9 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
+
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,23 +35,6 @@ public class CaCategoryDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
-    
-     public List<CaCategory> getCaCategories (List<String> businessUnitList, String caType, String useCaToCategory){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaCategory.class);
-        if(useCaToCategory.equalsIgnoreCase("T")){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeCategoryCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("caType", caType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("caCategory")));
-            cr.add(Subqueries.propertyIn("caCategory", detachedCr));
-        }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("caCategory"));
-        List<CaCategory> CaCategories = cr.list();   
-        return CaCategories;
-      }
      
     public List<CaCategory> getCaCategoriesByQuery (CaCategoryListRequestDTO req, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();

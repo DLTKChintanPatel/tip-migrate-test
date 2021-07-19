@@ -1,9 +1,13 @@
-// LINT_TAG 73416046E725B957D65F9581991465AFB02E05AC2ADFE09A8C7A44B6C84DA647
+// LINT_TAG 810985E515A20E8328EC427958F5F8AE15E6C64DAABCB5F9A4F6597C4796F5F4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import org.hibernate.Session;
+
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,4 +45,47 @@ public class GCategoryDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(GCategory.class, conditions);
     }
+
+    public List<GCategory> getCaCategories (List<String> businessUnitList, String caType, String useCaToCategory){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT G_CATEGORY.G_CATEGORY_PK, \n");
+        sql.append("    G_CATEGORY.CATEGORY, \n");
+        sql.append("    G_CATEGORY.CATEGORY_DESC, \n");
+        sql.append("    G_CATEGORY.R_STATUS, \n");
+        sql.append("    G_CATEGORY.BUSINESS_UNIT, \n");
+        sql.append("    G_CATEGORY.REVISED_BY, \n");
+        sql.append("    G_CATEGORY.DATE_REVISED, \n");
+        sql.append("    G_CATEGORY.APPLIES_TO_CA , \n");
+        sql.append("    G_CATEGORY.APPLIES_TO_APQ , \n");
+        sql.append("    G_CATEGORY.APPLIES_TO_FME, \n");
+        sql.append("    G_CATEGORY.APPLIES_TO_RSK \n");
+        sql.append("    FROM G_CATEGORY \n");
+        if(useCaToCategory.equalsIgnoreCase("T")){
+            sql.append("    LEFT JOIN CA_TYPE_CATEGORY_CD_REL\n");
+            sql.append("    ON G_CATEGORY.CATEGORY = CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY\n");
+            sql.append("    AND G_CATEGORY.BUSINESS_UNIT = CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT\n");
+            sql.append("    WHERE CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType\n");
+            sql.append("    AND G_CATEGORY.BUSINESS_UNIT IN (:businessUnitList)\n");
+            sql.append("    AND G_CATEGORY.R_STATUS = 'A'\n");
+            sql.append("    AND G_CATEGORY.APPLIES_TO_CA = 'T'\n");
+        }
+        else {
+            sql.append("    WHERE G_CATEGORY.BUSINESS_UNIT IN (:businessUnitList)\n");
+            sql.append("    AND G_CATEGORY.R_STATUS = 'A'\n");
+            sql.append("    AND G_CATEGORY.APPLIES_TO_CA = 'T'\n");
+        }
+        sql.append("        ORDER BY G_CATEGORY.CATEGORY\n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(useCaToCategory.equalsIgnoreCase("T")) {
+            query.setParameter("caType", caType);
+        }
+        query.setParameter("businessUnitList", businessUnitList);
+
+        query.addEntity(GCategory.class);
+        List<GCategory> response = query.list();
+
+        return response;
+    }
+
 }
