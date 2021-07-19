@@ -1,4 +1,4 @@
-// LINT_TAG A45177B4C0EAEC1C226C1C9DEBADA3A71ED19753B3C03775D7F4EA43CAFB91DF
+// LINT_TAG F8815030A087AE736A9F910CBDECCAB524A9D948596D22BBBD941D2683C397C4
 'use strict';
 
 class Enums {
@@ -1766,8 +1766,8 @@ class Enums {
         this.TM_SETUP_LIST_GRID_GENERIC_NAME = "tmSetupListGenericName";
 
         //Supplier Category list grid
-        this.supplierCategoryListGridContainer = 'supplierCategoryListGridContainer';
-        this.supplierCategoryListGridGenericName = 'supplierCategoryListGridGenericName';
+        this.SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer';
+        this.SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName';
 
         //SFE multiple operation clocked warning modal grid
         this.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER = "multipleOperationClockOnWarningGridContainer";
