@@ -1,4 +1,4 @@
-// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
+// LINT_TAG 8E98B0D4300786E0FA9870C105522CC0270F55B20576644B12D1E59D456041D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9660,7 +9660,6 @@ class DataService {
         return this.doPut('apq/getApqVoidData', params);
     }
 
-
     getRskVoidList(params) {
         return this.doPut('rsk/getRskVoidData', params);
     }
@@ -10343,6 +10342,26 @@ class DataService {
 
     saveImCustomElementData(params) {
         return this.doPut("im/dataCapture/saveData", params);
+    }
+
+    saveOrUpdateCharManagement(params) {
+        return this.doPut('saveUpdateCharManagement', params);
+    }
+
+    updateCharManagementDrawing(file, additionalAttributes) {
+        return this.uploadFileMultipart('uploadCharManagementDrawing', file, additionalAttributes);
+    }
+
+    queryCharManagement(params) {
+        return this.doPut('queryCharManagement', params);
+    }
+
+    getCharManagementDrawingFile(params) {
+        return this.doPut('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getCharManagementBubbles(params) {
+        return this.doPut('getCharManagementBubbles', params);
     }
 
     static factory($q, $http, restService) {

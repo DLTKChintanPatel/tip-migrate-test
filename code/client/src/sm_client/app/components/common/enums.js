@@ -1768,6 +1768,10 @@ class Enums {
         //Supplier Category list grid
         this.SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer';
         this.SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName';
+    	
+	//IP/RI Charecteristic Management
+        this.CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer";
+        this.CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName";
     }
 }
 
