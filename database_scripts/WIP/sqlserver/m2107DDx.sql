@@ -137,7 +137,7 @@ Begin
 	if @ex < 1
 	begin
       CREATE TABLE G_CHAR_MANAGEMENT_DRAWING (
-        FILE_NAME nvarchar(255) NULL,
+        [FILE_NAME] nvarchar(255) NULL,
         DRAWING_FILE varbinary(MAX) NULL,
         BUSINESS_UNIT nvarchar(3) NOT NULL,
         DATE_MODIFIED datetime NOT NULL,

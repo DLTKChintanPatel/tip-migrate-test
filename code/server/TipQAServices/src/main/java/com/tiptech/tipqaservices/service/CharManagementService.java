@@ -1,4 +1,4 @@
-// LINT_TAG 6BD5AD724AA06E80811CF80A584416D14E83210DFA43BCF7B734BE64EE573441
+// LINT_TAG 7B283D43BBD286671CE05591E77F0A9935F39D3B5E2C6A73660687DD3E75426D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
@@ -54,6 +54,8 @@ public class CharManagementService {
         GCharManagement existingRecord = charManagementDAO.getCharManagementRecord(recordFromRequest.getDrawingNo(),
                 recordFromRequest.getDrawingRev(), recordFromRequest.getPartNumber(), recordFromRequest.getPartRevision(),
                 recordFromRequest.getBusinessUnit());
+
+        //TODO: Check duplication and show proper prompt
         if (request.getNewRecord()) {
             if (!isNull(existingRecord)) {
                 request.setMessage("DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS");
@@ -65,6 +67,9 @@ public class CharManagementService {
             request.setCharManagement(charManagementDAO.getCharManagementRecord(newRecord.getDrawingNo(),
                     newRecord.getDrawingRev(), newRecord.getPartNumber(), newRecord.getPartRevision(), newRecord.getBusinessUnit()));
         } else {
+            if (isNull(existingRecord)) {
+                existingRecord = charManagementDAO.getCharManagementRecordByPk(recordFromRequest.getgCharManagementPk());
+            }
             if (!isNull(existingRecord) && existingRecord.getgCharManagementPk() != recordFromRequest.getgCharManagementPk()) {
                 request.setMessage("DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS");
                 return request;

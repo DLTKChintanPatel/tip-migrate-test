@@ -1,4 +1,4 @@
-// LINT_TAG 299B3870638FA86585BD8AA11D2DE3582B34C808E7A768A5BAE6884E1DFA94E1
+// LINT_TAG E996C7F0C70FCF3C5D4864318703BA6D4EA275C02FFE95FD932F8A1F73426C6B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -50,6 +50,7 @@ public class CharManagementController {
         return response;
     }
 
+    //TODO: Change method name
     @RequestMapping(value = "/uploadCharManagementDrawing", method = RequestMethod.POST, consumes = {"multipart/form-data"})
     public BaseDTO uploadDmDocument(@RequestParam(name = "file", required = false) MultipartFile file,
                                     @ModelAttribute CharManagementDrawingUploadRequestDTO request) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6EC3A7C8AB465ABF9620B362A1DB43B1CC1F720FAF7E4E92A49F053FE993D2BC
+// LINT_TAG 2F9E0839E1662A0C64179848CD1B301F003C68149D2FAAEFA4D75EAC4024AE8A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
@@ -48,6 +48,13 @@ public class CharManagementDAO extends BaseDAO {
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, GCharManagement.class, queryConditionList);
+    }
+
+    public GCharManagement getCharManagementRecordByPk(long gCharManagementPk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "gCharManagementPk", gCharManagementPk));
         return querySingle(session, GCharManagement.class, queryConditionList);
     }
 

@@ -10782,3 +10782,7 @@ DIA_X_MAX=Dia. X Max
 DIA_X_MIN=Dia. X Min
 POSITION=Position
 CAN_NOT_BE_BLANK_WARNING=%1% can not be blank.
+MERGE=Merge
+MAP_TO_HEADER=Map to Header
+CHOOSE_HEADER_FIELD=Choose Header Field
+MERGE_ALL_SELECTED=Merge All Selected
