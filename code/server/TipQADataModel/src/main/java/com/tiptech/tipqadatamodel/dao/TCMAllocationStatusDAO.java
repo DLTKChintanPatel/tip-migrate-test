@@ -1,4 +1,4 @@
-// LINT_TAG F1DC16954477C7D7B69700C204A113D36E3985330B472452E0443F38C40B0593
+// LINT_TAG 840C03FB9B74B7B2FD810BB136B24718989508777E1CDCA2167E208105429463
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
@@ -6,8 +6,6 @@ import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
-
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,11 +39,11 @@ public class TCMAllocationStatusDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(TCMAllocationStatus.class, conditions);
     }
-    
-    public TCMAllocationStatus getTCMAllocationToCheckValidation(String allocStatus, String desc) {
+
+    public TCMAllocationStatus findTCMAllocationStatus(String allocStatus, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "allocStatus", allocStatus));
-        conditions.add(new QueryCondition(ConditionType.EQ, "description", desc));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(TCMAllocationStatus.class, conditions);
     }
 
@@ -79,7 +77,7 @@ public class TCMAllocationStatusDAO extends BaseDAO {
 
     public BigDecimal getToFixedOrIntegerValue(BigDecimal issuedQty)
     {
-        BigDecimal response = new BigDecimal(0);
+        BigDecimal response = BigDecimal.ZERO;
         if (issuedQty.scale() > 4) {
             response = issuedQty.setScale(4, RoundingMode.HALF_UP);
         } else {
