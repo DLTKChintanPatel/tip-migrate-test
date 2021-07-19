@@ -1,4 +1,4 @@
-// LINT_TAG BCD3BF7A08C410DC579B1C1EEC9ABB7269934487F46A0FED85DF1EBF865CBC14
+// LINT_TAG 98236CFC0FA51AC8DB371BAD1864BDAF9748D6D7028F2782D9CB5B63347A2626
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,7 @@ public class ListDMDocumentsRequestDTO extends BaseRequestDTO {
     private String factoryCode;
     private String locationCode;
     private String keyword;
-    private boolean findFillInTemplates;
+    private Boolean findFillInTemplates;
     private String identifier;
     private String departmentNumber;
     private String programCode;
@@ -130,11 +130,11 @@ public class ListDMDocumentsRequestDTO extends BaseRequestDTO {
         this.keyword = keyword;
     }
 
-    public boolean isFindFillInTemplates() {
+    public Boolean isFindFillInTemplates() {
         return findFillInTemplates;
     }
 
-    public void setFindFillInTemplates(boolean findFillInTemplates) {
+    public void setFindFillInTemplates(Boolean findFillInTemplates) {
         this.findFillInTemplates = findFillInTemplates;
     }
 
