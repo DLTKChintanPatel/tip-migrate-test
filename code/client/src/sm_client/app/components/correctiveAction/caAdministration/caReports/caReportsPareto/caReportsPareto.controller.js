@@ -1,4 +1,4 @@
-// LINT_TAG A96E89F53428FCEF0E8CDD36A994933E92DAC4472E00F658DDBC1326C18F1DF1
+// LINT_TAG B9885E784BF6B839B25C09B649F4704E78FD627BD4459F5E5E9BD02A4FDDAA38
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -19,8 +19,8 @@ import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindF
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class caReportsParetoController extends caReportsController {
-    constructor(caReportsParetoService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
-        super('caReportsPareto', dataService, careportsdomain, caReportsParetoService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(caReportsParetoService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('caReportsPareto', dataService, careportsdomain, caReportsParetoService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = careportsdomain;
@@ -57,8 +57,10 @@ class caReportsParetoController extends caReportsController {
     }
 
     triggerReport() {
-        this.updateMRUs();
-        this.downloadReport();
+        if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
+            this.updateMRUs();
+            this.downloadReport();
+        }
     }
 
     downloadReport () {

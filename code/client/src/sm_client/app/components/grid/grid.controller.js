@@ -1,4 +1,4 @@
-// LINT_TAG 306D9AA406CFF61DA41D674ECE163BBFA404271D7630BF99885E0E169AE914F8
+// LINT_TAG 132BE376C17836ED8AD6DC79D2AA0884BD3675E8BE61D062D6C5AB3F42AAC44C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -439,15 +439,15 @@ class GridController {
                         // updateColumnChooserData(gridInstance);
                         initDragging( gridInstance );
                     } );
-                    $(".dx-datagrid-column-chooser-button").click(function() {
-                        if (!$(".dx-popup-normal").is(":visible")) {
-                            $(".dx-popup-normal").show();
-                        }
-                    });
                 } else {
                     // updateColumnChooserData(gridInstance);
                     initDragging( gridInstance );
                 }
+                $(".dx-datagrid-column-chooser-button").click(function() {
+                    if (!$(".dx-popup-normal").is(":visible")) {
+                        $(".dx-popup-normal").show();
+                    }
+                });
                 const gridContainer = e.element[0].id;
                 // $(".recordNumInfoSelector").hide();
                 if (gridContainer != '{{vm.gridcontainer}}') {

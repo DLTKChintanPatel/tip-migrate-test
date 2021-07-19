@@ -4503,6 +4503,10 @@ class DataService {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
     }
 
+    saveMultiClockOffRecords(params) {
+        return this.doPut('sf/saveMultiClockOffRecords', params);
+    }
+
     getClockedInForWOStep(params) {
         return this.doPut('sfe/getClockedInForWOStep', params);
     }

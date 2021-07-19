@@ -14,9 +14,9 @@
     </div>
     <br>
     <div class="row">
-        <div class="col-sm-7 col-md-7">
+        <div class="col-sm-6 col-md-6">
             <div class="row margin-btn-rows">
-                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                <div class="col-md-4" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
                 </div>
@@ -27,7 +27,7 @@
                         <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
-                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                <div class="col-md-3" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}"
                         ng-if="vm.tRIWarningOptions.ScheduleType" >{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
@@ -68,7 +68,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                <div class="col-md-4" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
@@ -79,7 +79,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                <div class="col-md-4" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
                 </div>
                 <div class="col-md-3">
@@ -90,10 +90,10 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                <div class="col-md-4" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PAGE_CONTENT}}">{{vm.vari[0].EMAIL_PAGE_CONTENT}}</label>
                 </div>
-                <div class="col-md-10">
+                <div class="col-md-8">
                     <input ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.PageContent" ng-change="vm.valueChanged()"
                     ng-focus="vm.helpModalListener(vm.vari[0].EMAIL_PAGE_CONTENT, 'CONTENT', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:7')"/>
                 </div>
