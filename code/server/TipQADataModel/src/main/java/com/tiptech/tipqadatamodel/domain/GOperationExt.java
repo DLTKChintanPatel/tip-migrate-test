@@ -1,4 +1,4 @@
-// LINT_TAG AF6FDE2F242AB1696920D344FD4D9E24D1A75CCC7E759D5B7F7196DAB8DF904B
+// LINT_TAG F6BADD82AA2CDB916B57E56BA3BA7BB81B87205D69A623A31B7615EA001A36C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,7 +188,7 @@ public class GOperationExt extends DomainBase{
     }
 
     public String getAllowEditPieceLevelData() {
-        return allowEditPieceLevelData;
+        return allowEditPieceLevelData == null ? "F" : allowEditPieceLevelData;
     }
 
     public void setAllowEditPieceLevelData(String allowEditPieceLevelData) {

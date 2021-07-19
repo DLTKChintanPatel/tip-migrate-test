@@ -27,71 +27,105 @@ import java.util.List;
 public class SFEDashboardDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
-
+    String Interval = "3M";
     public List<SFEDashboardOperatorDataDTO> getSFEDashboardOperatorList(String loginId, String businessUnit, String interval) {
         List<SFEDashboardOperatorDataDTO> operatorList = null;
 //        try {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-        String Interval = interval;
+        Interval = interval;
+        sql.append("SELECT LOGINID,OPERATOR_NAME, OPERATION_CODE, WORK_ORDER, PART_NUMBER, CLOCK_IN_OUT_TIME, STEP_ORDER, STEP_ORDER_SUB, DURATION, STANDARD, PERCENTDATA FROM ( \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("SELECT Y.LOGINID,AC_IDS.FIRSTNAME + ' ' + AC_IDS.LASTNAME AS OPERATOR_NAME,Y.OPERATION_CODE, \n");
+            sql.append("select s.LOGINID, AI.FIRSTNAME + ' ' + AI.LASTNAME as OPERATOR_NAME,S.OPERATION_CODE, \n");
+            sql.append("S.WORK_ORDER,GWO.PART_NUMBER, ISNULL(S.CLOCK_OUT_TIME, S.CLOCK_IN_TIME) AS CLOCK_IN_OUT_TIME, S.STEP_ORDER,S.STEP_ORDER_SUB, \n");
+            sql.append("ISNULL(DATEDIFF(minute, s.CLOCK_IN_TIME,s.CLOCK_OUT_TIME),0) AS DURATION ,\n");
+            sql.append("ISNULL(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
+            sql.append("CASE WHEN ISNULL(W.OPERATION_HOURS,0) = 0 then 0 else \n");
+            sql.append("CAST((ISNULL(DATEDIFF(minute, s.CLOCK_IN_TIME,s.CLOCK_OUT_TIME),0)/(ISNULL(W.OPERATION_HOURS,0) * 60))*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
+            sql.append("ROW_NUMBER() OVER(PARTITION BY S.LOGINID ORDER BY ISNULL(S.CLOCK_OUT_TIME, S.CLOCK_IN_TIME) DESC) AS RNK \n");
         } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("SELECT Y.LOGINID,AC_IDS.FIRSTNAME || ' ' || AC_IDS.LASTNAME AS OPERATOR_NAME,Y.OPERATION_CODE, \n");
+            sql.append("select s.LOGINID, AI.FIRSTNAME || ' ' || AI.LASTNAME as OPERATOR_NAME,S.OPERATION_CODE, \n");
+            sql.append("S.WORK_ORDER,GWO.PART_NUMBER, COALESCE(S.CLOCK_OUT_TIME, S.CLOCK_IN_TIME) AS CLOCK_IN_OUT_TIME, S.STEP_ORDER,S.STEP_ORDER_SUB, \n");
+            sql.append("NVL(((S.CLOCK_OUT_TIME - S.CLOCK_IN_TIME)*1440),0) AS DURATION ,\n");
+            sql.append("COALESCE(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
+            sql.append("CASE WHEN COALESCE(W.OPERATION_HOURS,0) = 0 then 0 else \n");
+            sql.append("CAST(((((S.CLOCK_OUT_TIME - S.CLOCK_IN_TIME)*1440)/COALESCE(W.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) end AS PERCENTDATA,  \n");
+           // sql.append("ROW_NUMBER() OVER(PARTITION BY S.LOGINID ORDER BY NULLIF(S.CLOCK_OUT_TIME, S.CLOCK_IN_TIME) DESC) AS RNK \n");
+            sql.append("ROW_NUMBER() OVER(PARTITION BY S.LOGINID ORDER BY S.CLOCK_OUT_TIME  DESC) AS RNK \n");
         }
-        sql.append("G_WORK_ORDERS.WORK_ORDER, G_WORK_ORDERS.PART_NUMBER, Y.CLOCK_IN_OUT_TIME, \n");
-        sql.append("Y.STEP_ORDER,Y.STEP_ORDER_SUB,\n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("(DATEDIFF(minute, Y.CLOCK_IN_OUT_TIME, GETDATE())) AS DURATION, \n");
-            sql.append("Y.OPERATION_HOURS * 60 AS STANDARD, \n");
-            sql.append("CAST((((DATEDIFF(minute, Y.CLOCK_IN_OUT_TIME, GETDATE()))/NULLIF(Y.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
-        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("((SYSDATE - Y.CLOCK_IN_OUT_TIME)*1440) AS DURATION, \n");
-            sql.append("Y.OPERATION_HOURS * 60 AS STANDARD, \n");
-           // sql.append("CAST(COALESCE(((((SYSDATE -Y.CLOCK_IN_OUT_TIME)*1440)/NULLIF(Y.OPERATION_HOURS*60,0)) * 100),BigDecimal.ZERO) AS DECIMAL(10,2)) \n");
-              sql.append("CAST(((((SYSDATE -Y.CLOCK_IN_OUT_TIME)*1440)/NULLIF(Y.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
-           // sql.append("(SYSDATE - Y.CLOCK_IN_OUT_TIME)*1440 \n");
-        }
-        sql.append("FROM (\n" +
-                "\tselect * from (\n" +
-                "\t\tselect I.LOGINID, I.CLOCK_IN_OUT_TIME, I.WORK_ORDER, I.OPERATION_CODE, \n");
-        sql.append("WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,WOS.OPERATION_HOURS, \n");
-        sql.append("ROW_NUMBER() OVER(PARTITION BY I.LOGINID ORDER BY I.CLOCK_IN_OUT_TIME DESC) AS ROW_NO \n");
-        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
-        sql.append("INNER JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER \n");
-        sql.append("AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
-        sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit  \n");
+               sql.append("FROM G_WORK_ORDER_OPERATION_STEPS w \n");
+               sql.append("inner join ( \n");
+               sql.append("SELECT I.LoginId, I.Work_Order, I.Operation_Code, I.step_order,I.STEP_ORDER_SUB,I.CLOCK_IN_TIME, O.CLOCK_OUT_TIME FROM \n");
+               sql.append("(select LoginId, Work_Order, Operation_Code, step_order,STEP_ORDER_SUB,Min(CLOCK_IN_OUT_TIME) AS CLOCK_IN_TIME \n");
+               sql.append("FROM SFE_CLOCK \n");
+               sql.append("WHERE TRANSACT_TYPE = 'I' and BUSINESS_UNIT=:businessUnit \n");
+
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    if ("3M".equals(Interval)) {
+                     sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                } else if ("7D".equals(Interval)) {
+                    sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
+                 } else if ("24H".equals(Interval)) {
+                     sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
+                 } else if ("8H".equals(Interval)) {
+                      sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
+                  } else {
+                     sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                 }
+                 }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                     if ("3M".equals(Interval)) {
+                       sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
+                     } else if ("7D".equals(Interval)) {
+                       sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 7)  \n");
+                     } else if ("24H".equals(Interval)) {
+                       sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 1)  \n");
+                     } else if ("8H".equals(Interval)) {
+                       sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE -8/24)  \n");
+                     } else {
+                       sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
+                  }
+              }
+               sql.append("GROUP BY LOGINID,Work_Order, Operation_Code,step_order,STEP_ORDER_SUB) I \n");
+               sql.append("FULL OUTER JOIN \n");
+               sql.append("(select LoginId, Work_Order, Operation_Code, step_order, STEP_ORDER_SUB,Max(CLOCK_IN_OUT_TIME) AS CLOCK_OUT_TIME \n");
+               sql.append("FROM SFE_CLOCK \n");
+               sql.append("WHERE TRANSACT_TYPE = 'O' and BUSINESS_UNIT=:businessUnit   \n");
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             if ("3M".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE())) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
             } else if ("7D".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE())) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
             } else if ("24H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE())) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
             } else if ("8H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE())) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
             } else {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE())) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
             }
         }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             if ("3M".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
             } else if ("7D".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= SYSDATE - 7) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 7)  \n");
             } else if ("24H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= SYSDATE - 1) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 1)  \n");
             } else if ("8H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= (SYSDATE -8/24)) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE -8/24)  \n");
             } else {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)) X \n");
+                sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
             }
         }
-        sql.append("WHERE ROW_NO = 1) Y \n");
-        sql.append(" LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = Y.WORK_ORDER \n");
-        sql.append("LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID =Y.LOGINID \n");
-        sql.append("LEFT JOIN AC_IDS ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n");
-        sql.append("where AC_IDS_BUM.SUPERVISOR = :loginId \n");
-        sql.append("ORDER BY Y.CLOCK_IN_OUT_TIME DESC \n");
+
+        sql.append("GROUP BY LOGINID,Work_Order, Operation_Code,step_order,STEP_ORDER_SUB) O ON I.LOGINID = O.LOGINID \n");
+        sql.append("AND I.WORK_ORDER=O.WORK_ORDER AND I.OPERATION_CODE=O.OPERATION_CODE and I.step_order=O.step_order) s \n");
+        sql.append("on w.WORK_ORDER = s.WORK_ORDER and w.OPERATION_CODE = s.OPERATION_CODE and w.STEP_ORDER=s.STEP_ORDER \n");
+        sql.append("LEFT OUTER join AC_IDS AI on AI.LOGINID = s.LOGINID \n");
+        sql.append("LEFT OUTER JOIN G_WORK_ORDERS GWO ON GWO.WORK_ORDER = S.WORK_ORDER \n");
+        sql.append("LEFT OUTER join AC_IDS_BUM AIB on AIB.LOGINID = s.LOGINID \n");
+        sql.append("WHERE AIB.SUPERVISOR= :loginId ) X \n");
+        sql.append("WHERE X.RNK=1 \n");
+        sql.append("ORDER BY LOGINID \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
@@ -113,38 +147,87 @@ public class SFEDashboardDAO extends BaseDAO {
     public List<SFEDashboardRecentActivityDataDTO> getSFEDashboardRecentActivityList(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<SFEDashboardRecentActivityDataDTO> recentActivityList = null;
-
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT DISTINCT  I.LOGINID,I.OPERATION_CODE, I.CLOCK_IN_OUT_TIME,G_WORK_ORDERS.WORK_ORDER,\n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("(DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE())) AS DURATION, \n");
-            sql.append("WOS.OPERATION_HOURS * 60 AS STANDARD,\n");
-            sql.append("CAST((((DATEDIFF(minute, I.CLOCK_IN_OUT_TIME, GETDATE()))/NULLIF(WOS.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
-            sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
-            sql.append("LEFT JOIN SFE_CLOCK I ON I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
-            sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
-            sql.append(" WHERE I.LOGINID = :loginId AND I.BUSINESS_UNIT=:businessUnit \n");
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("((SYSDATE - I.CLOCK_IN_OUT_TIME)*1440) AS DURATION,\n");
-            sql.append("WOS.OPERATION_HOURS * 60 AS STANDARD,\n");
-            sql.append("CAST(((((SYSDATE - I.CLOCK_IN_OUT_TIME)*1440)/NULLIF(WOS.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) \n");
-            sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
-            sql.append("LEFT JOIN SFE_CLOCK I ON I.WORK_ORDER=WOS.WORK_ORDER AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
-            sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = I.WORK_ORDER \n");
-            sql.append(" WHERE I.LOGINID = :loginId AND I.BUSINESS_UNIT=:businessUnit \n");
-            sql.append("AND I.CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3) \n");
+        sql.append("SELECT s.*,w.OPERATION_HOURS,  \n");
+        if(ConnectionStats.USED_DATABASE.equals (ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("DATEDIFF(minute, s.CLOCK_IN_TIME,s.CLOCK_OUT_TIME) AS DURATION , \n");
+            sql.append("ISNULL(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
+            sql.append("case when ISNULL(W.OPERATION_HOURS,0) = 0 then 0 else \n ");
+            sql.append("CAST((DATEDIFF(minute, s.CLOCK_IN_TIME,s.CLOCK_OUT_TIME)/(ISNULL(W.OPERATION_HOURS,0) * 60))*100 AS DECIMAL(10,2)) end \n");
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {     ;
+            sql.append("NVL(((S.CLOCK_OUT_TIME - S.CLOCK_IN_TIME)*1440),0) AS DURATION ,\n");
+            sql.append("COALESCE(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
+            sql.append("case when COALESCE(W.OPERATION_HOURS,0) = 0 then 0 else \n ");
+            //sql.append("CAST((DATEDIFF(minute, s.CLOCK_IN_TIME,s.CLOCK_OUT_TIME)/(ISNULL(W.OPERATION_HOURS,0) * 60))*100 AS DECIMAL(10,2)) end \n");
+            sql.append("CAST(((((S.CLOCK_OUT_TIME - S.CLOCK_IN_TIME)*1440)/COALESCE(W.OPERATION_HOURS*60,0)) * 100) AS DECIMAL(10,2)) end AS PERCENTDATA  \n");
         }
-
-//        sql.append(" AND NOT EXISTS ( \n");
-//        sql.append(" SELECT 1 \n");
-//        sql.append("FROM SFE_CLOCK O \n");
-//        sql.append("WHERE O.OPERATION_CODE = I.OPERATION_CODE \n");
-//        sql.append("AND O.WORK_ORDER = I.WORK_ORDER \n");
-//        sql.append("AND TRANSACT_TYPE = 'O' \n");
-//        sql.append("AND O.CLOCK_IN_OUT_TIME > I.CLOCK_IN_OUT_TIME \n");
-//        sql.append(") \n");
-        sql.append(" ORDER BY I.CLOCK_IN_OUT_TIME DESC \n");
+                sql.append("from G_WORK_ORDER_OPERATION_STEPS w \n");
+                sql.append(" inner join ( \n");
+                sql.append("SELECT I.LoginId, I.Work_Order, I.Operation_Code, I.step_order,I.CLOCK_IN_TIME, O.CLOCK_OUT_TIME FROM \n");
+                sql.append("(select LoginId, Work_Order, Operation_Code, step_order,Min(CLOCK_IN_OUT_TIME) AS CLOCK_IN_TIME \n");
+                sql.append("FROM SFE_CLOCK \n");
+                sql.append("WHERE TRANSACT_TYPE = 'I' and BUSINESS_UNIT=:businessUnit \n");
+                        //" CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                 if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    if ("3M".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                    } else if ("7D".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
+                    } else if ("24H".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
+                    } else if ("8H".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
+                    } else {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                    }
+                 }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    if ("3M".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
+                    } else if ("7D".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 7)  \n");
+                    } else if ("24H".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 1)  \n");
+                    } else if ("8H".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE -8/24)  \n");
+                    } else {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
+                    }
+                 }
+                sql.append("GROUP BY LOGINID,Work_Order, Operation_Code,step_order) I \n");
+                sql.append(" FULL OUTER JOIN \n");
+                sql.append("(select LoginId, Work_Order, Operation_Code, step_order, Max(CLOCK_IN_OUT_TIME) AS CLOCK_OUT_TIME \n");
+                sql.append(" FROM SFE_CLOCK \n");
+                sql.append(" WHERE TRANSACT_TYPE = 'O' and BUSINESS_UNIT=:businessUnit  \n");
+                      //  " CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    if ("3M".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                    } else if ("7D".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
+                    } else if ("24H".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
+                    } else if ("8H".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
+                    } else {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
+                    }
+                }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    if ("3M".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
+                    } else if ("7D".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 7)  \n");
+                    } else if ("24H".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE - 1)  \n");
+                    } else if ("8H".equals(Interval)) {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= (SYSDATE -8/24)  \n");
+                    } else {
+                        sql.append("AND CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
+                    }
+                }
+                sql.append("GROUP BY LOGINID,Work_Order, Operation_Code,step_order) O ON I.LOGINID = O.LOGINID \n");
+                sql.append(" AND I.WORK_ORDER=O.WORK_ORDER AND I.OPERATION_CODE=O.OPERATION_CODE and I.step_order=O.step_order) s \n");
+                sql.append(" on w.WORK_ORDER = s.WORK_ORDER and w.OPERATION_CODE = s.OPERATION_CODE and w.STEP_ORDER=s.STEP_ORDER \n");
+                sql.append("WHERE S.LOGINID = :loginId \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);

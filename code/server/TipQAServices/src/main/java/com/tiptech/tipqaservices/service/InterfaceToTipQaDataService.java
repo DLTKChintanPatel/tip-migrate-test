@@ -5899,7 +5899,8 @@ public class InterfaceToTipQaDataService {
             }
             for (StgReceiver stgReceiver : stgReceivers) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Receiver record:- Receiver Num : " + stgReceiver.getReceiverNum() + ", Transaction Type : " + stgReceiver.getTransactionType(),
+                        "Receiver record:- Receiver Num : " + stgReceiver.getReceiverNum() + ", Transaction Type : "
+                                + (isNullorEmpty(stgReceiver.getTransactionType()) ? EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue() : stgReceiver.getTransactionType()),
                         logs);
                 Boolean saveResult = true;
                 String errorMessage = null;
