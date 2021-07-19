@@ -1,4 +1,4 @@
-// LINT_TAG 181D8367210C1E453ABFA355BD64B9338523E7AF1789078B0BC0AF761956D55F
+// LINT_TAG D30E0B830254B1BB0128D7A266F2B10A9B1A0DC7AD93AE7379FD4818837F697D
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -42,6 +42,7 @@ class CharManagementController extends ComponentController {
         this.attachedDocuments = [];
         this.documentNames = [];
         let self = this;
+        //TODO: Duplication check
         if (this.inputElem == null) {
             this.inputElem = document.createElement("INPUT");
             this.inputElem.setAttribute("type", "file");
@@ -235,9 +236,9 @@ class CharManagementController extends ComponentController {
                                     "businessUnit":     self.userData.businessUnit
                                 };
                                 self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
-                                    .then(data => {
-                                        if (data.data.message) {
-                                            self.messageDialogBoxService.show(self.getVariMessage(data.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                                    .then(response => {
+                                        if (response.data.message) {
+                                            self.messageDialogBoxService.show(self.getVariMessage(response.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
                                         }
                                         self.saveDataCompleted(data.charManagement, self.domain.newRecord);
                                         self.domain.fileRef = null;
