@@ -18,8 +18,8 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date clockOn;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date clockOff;
     private String workOrder;
     private BigDecimal stepOrder;
