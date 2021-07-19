@@ -3,8 +3,10 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -16,7 +18,11 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date clockOn;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
+    private Date clockOff;
     private String workOrder;
+    private BigDecimal stepOrder;
     private BigDecimal duration;
     private BigDecimal standard;
     private BigDecimal timeSpentPercentage;
@@ -26,16 +32,18 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
 
     public SFEDashboardRecentActivityDataDTO(Object[] element) {
         this.operator = (String) element[0];
-        this.operatorCode = (String) element[1];
-        this.clockOn = (Date) element[2];
-        this.workOrder = (String) element[3];
+        this.workOrder = (String) element[1];
+        this.operatorCode = (String) element[2];
+        this.stepOrder = (element[3] != null ) ? (BigDecimal) element[3] : BigDecimal.ZERO;
+        this.clockOn = (Date) element[4];
+        this.clockOff =(Date) element[5];
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            this.duration = (element[4] != null) ? BigDecimal.valueOf(((Number) element[4]).longValue()) : BigDecimal.ZERO;
+            this.duration = (element[6] != null) ? BigDecimal.valueOf(((Number) element[6]).longValue()) : BigDecimal.ZERO;
         } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            this.duration = (element[4] != null) ? (BigDecimal) element[4] : BigDecimal.ZERO;
+            this.duration = (element[6] != null) ? (BigDecimal) element[6] : BigDecimal.ZERO;
         }
-        this.standard = ( element[5] != null ) ? (BigDecimal) element[5] : BigDecimal.ZERO;
-        this.timeSpentPercentage =( element[6] != null ) ? (BigDecimal) element[6] : BigDecimal.ZERO;
+        this.standard = ( element[7] != null ) ? (BigDecimal) element[7] : BigDecimal.ZERO;
+        this.timeSpentPercentage =( element[8] != null ) ? (BigDecimal) element[8] : BigDecimal.ZERO;
     }
 
     public String getOperator() {
@@ -92,5 +100,21 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
 
     public void setTimeSpentPercentage(BigDecimal timeSpentPercentage) {
         this.timeSpentPercentage = timeSpentPercentage;
+    }
+
+    public Date getClockOff() {
+        return clockOff;
+    }
+
+    public void setClockOff(Date clockOff) {
+        this.clockOff = clockOff;
+    }
+
+    public BigDecimal getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(BigDecimal stepOrder) {
+        this.stepOrder = stepOrder;
     }
 }
