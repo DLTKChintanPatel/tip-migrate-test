@@ -1,4 +1,4 @@
-// LINT_TAG D5D8D9E154183AB5359BA59D9C05CA7907055F41B34C09DE72BF7497725E197B
+// LINT_TAG 689A860508A2B172B67D1AA60FCBD6E1D6319137D8071E0AD06C36D6D89356E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -287,5 +287,19 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
             response.add(record);
         }
         return response;
+    }
+
+    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(List<String> templateNameList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateName", templateNameList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GTaskPlanTemplateUpper.class, conditions);
+    }
+
+    public List<GTaskPlanTemplateLower> getGTaskPlanTemplateLowerListByUlsn(List<Long> ulsnList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateULSN", ulsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GTaskPlanTemplateLower.class, conditions);
     }
 }

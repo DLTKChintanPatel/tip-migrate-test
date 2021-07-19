@@ -1,4 +1,4 @@
-// LINT_TAG 963ED90B9371EB52998F125E2D090BA17E475CCF8A3D9B20DFC36B722C45A45F
+// LINT_TAG 5FA2585B10B4B6EC686A4FC8ECDAA7D9993DA70DA5CE143AEC0D62E6FC66B55E
 package com.tiptech.tipqaservices.dto.migration;
 
 import java.util.HashSet;
@@ -25,6 +25,13 @@ public class ExportTracker {
     private Set<String> gOperationStatusSet = new HashSet<>();
     private Set<String> ChSourceCodeSet = new HashSet<>();
     private Set<String> SrQicCodeSet = new HashSet<>();
+    private Set<String> dmTaskPlanTemplateSet = new HashSet<>();
+    private Set<String> processCodeSet = new HashSet<>();
+    private Set<String> standardTextDescriptionSet = new HashSet<>();
+    private Set<String> caTaskPlanTemplateSet = new HashSet<>();
+    private Set<String> gtToolFamilySet = new HashSet<>();
+    private Set<String> stockRoomSet = new HashSet<>();
+    private Set<String> caProcessReportSet = new HashSet<>();
 
     public Set<String> getNotificationTemplateSet() {
         return notificationTemplateSet;
@@ -190,5 +197,61 @@ public class ExportTracker {
 
     public void setSrQicCodeSet(Set<String> srQicCodeSet) {
         SrQicCodeSet = srQicCodeSet;
+    }
+
+    public Set<String> getDmTaskPlanTemplateSet() {
+        return dmTaskPlanTemplateSet;
+    }
+
+    public void setDmTaskPlanTemplateSet(Set<String> dmTaskPlanTemplateSet) {
+        this.dmTaskPlanTemplateSet = dmTaskPlanTemplateSet;
+    }
+
+    public Set<String> getProcessCodeSet() {
+        return processCodeSet;
+    }
+
+    public void setProcessCodeSet(Set<String> processCodeSet) {
+        this.processCodeSet = processCodeSet;
+    }
+
+    public Set<String> getStandardTextDescriptionSet() {
+        return standardTextDescriptionSet;
+    }
+
+    public void setStandardTextDescriptionSet(Set<String> standardTextDescriptionSet) {
+        this.standardTextDescriptionSet = standardTextDescriptionSet;
+    }
+
+    public Set<String> getCaTaskPlanTemplateSet() {
+        return caTaskPlanTemplateSet;
+    }
+
+    public void setCaTaskPlanTemplateSet(Set<String> caTaskPlanTemplateSet) {
+        this.caTaskPlanTemplateSet = caTaskPlanTemplateSet;
+    }
+
+    public Set<String> getGtToolFamilySet() {
+        return gtToolFamilySet;
+    }
+
+    public void setGtToolFamilySet(Set<String> gtToolFamilySet) {
+        this.gtToolFamilySet = gtToolFamilySet;
+    }
+
+    public Set<String> getStockRoomSet() {
+        return stockRoomSet;
+    }
+
+    public void setStockRoomSet(Set<String> stockRoomSet) {
+        this.stockRoomSet = stockRoomSet;
+    }
+
+    public Set<String> getCaProcessReportSet() {
+        return caProcessReportSet;
+    }
+
+    public void setCaProcessReportSet(Set<String> caProcessReportSet) {
+        this.caProcessReportSet = caProcessReportSet;
     }
 }

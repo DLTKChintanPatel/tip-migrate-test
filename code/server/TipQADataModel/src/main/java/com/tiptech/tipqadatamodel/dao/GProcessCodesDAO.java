@@ -1,4 +1,4 @@
-// LINT_TAG 5F1C4A254E35558CA20DE8EFF6966509BD75BDA45C4319DF951D91D4CDC7E83A
+// LINT_TAG 9DB99CC0052C9E2DA0AC1839205D9F3B810E73B05194C07D31362CD9D19FF804
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -35,7 +36,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GProcessCodesDAO")
 @Transactional
-public class GProcessCodesDAO {
+public class GProcessCodesDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -456,5 +457,15 @@ public class GProcessCodesDAO {
             session.close();
         }
         return success;
+    }
+
+    public List<GProcessCodes> getGProcessCodesList(List<String> processCodesList, List<String> businessUnitList, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "processCode", processCodesList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GProcessCodes.class, conditions);
     }
 }

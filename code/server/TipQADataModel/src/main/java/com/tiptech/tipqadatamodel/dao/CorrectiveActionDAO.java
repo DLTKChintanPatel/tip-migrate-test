@@ -1,4 +1,4 @@
-// LINT_TAG E59F21EE1FDDB38BB9F169563882FC21220DBC8A0741ADC79D34B7C4361A7ABA
+// LINT_TAG E822141B4878D52161F8B8E9A88BA68964FB11C70CDBA2D231B529416CFF771D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4340,5 +4340,26 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(CaCategory.class, conditions);
+    }
+
+    public List<CaTaskPlanTemplateUpper> getCaTaskPlanTemplateUpperList(List<String> templateNameList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateName", templateNameList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTaskPlanTemplateUpper.class, conditions);
+    }
+
+    public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerListByUlsn(List<Long> ulsnList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateUlsn", ulsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTaskPlanTemplateLower.class, conditions);
+    }
+
+    public List<CaProcessReport> getCaProcessReportList(List<String> reportTypeList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caRptType", reportTypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaProcessReport.class, conditions);
     }
 }

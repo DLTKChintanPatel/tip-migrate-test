@@ -1,6 +1,9 @@
-// LINT_TAG CF48FB27812DDDB3C7613E8DE8D6D6D9E0A6FDBF4CC26FC5EF5D997E70DA2E80
+// LINT_TAG 62F2952BDAB9614C94E53303D99763F2B36A3C1480F076CF883EA6483A2596D7
 package com.tiptech.tipqaservices.dto.migration;
 
+import com.tiptech.tipqadatamodel.domain.CaProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
@@ -15,7 +18,13 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -48,6 +57,15 @@ public class ResultantMigrationDTO {
     private List<GOperationStatus> gOperationStatusList = new ArrayList<>();
     private List<ChSource> chSourceCodeList = new ArrayList<>();
     private List<SrQICCodes> srQicCodeList = new ArrayList<>();
+    private List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = new ArrayList<>();
+    private List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList = new ArrayList<>();
+    private List<GProcessCodes> gProcessCodesList = new ArrayList<>();
+    private List<GStandardText> gStandardTextList = new ArrayList<>();
+    private List<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperList = new ArrayList<>();
+    private List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerList = new ArrayList<>();
+    private List<GtToolFamily> gtToolFamilyList = new ArrayList<>();
+    private List<GtStockRoom> gtStockRoomList = new ArrayList<>();
+    private List<CaProcessReport> caProcessReportList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -231,5 +249,77 @@ public class ResultantMigrationDTO {
 
     public void setSrQicCodeList(List<SrQICCodes> srQicCodeList) {
         this.srQicCodeList = srQicCodeList;
+    }
+
+    public List<GTaskPlanTemplateUpper> getgTaskPlanTemplateUpperList() {
+        return gTaskPlanTemplateUpperList;
+    }
+
+    public void setgTaskPlanTemplateUpperList(List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList) {
+        this.gTaskPlanTemplateUpperList = gTaskPlanTemplateUpperList;
+    }
+
+    public List<GTaskPlanTemplateLower> getgTaskPlanTemplateLowerList() {
+        return gTaskPlanTemplateLowerList;
+    }
+
+    public void setgTaskPlanTemplateLowerList(List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList) {
+        this.gTaskPlanTemplateLowerList = gTaskPlanTemplateLowerList;
+    }
+
+    public List<GProcessCodes> getgProcessCodesList() {
+        return gProcessCodesList;
+    }
+
+    public void setgProcessCodesList(List<GProcessCodes> gProcessCodesList) {
+        this.gProcessCodesList = gProcessCodesList;
+    }
+
+    public List<GStandardText> getgStandardTextList() {
+        return gStandardTextList;
+    }
+
+    public void setgStandardTextList(List<GStandardText> gStandardTextList) {
+        this.gStandardTextList = gStandardTextList;
+    }
+
+    public List<CaTaskPlanTemplateUpper> getCaTaskPlanTemplateUpperList() {
+        return caTaskPlanTemplateUpperList;
+    }
+
+    public void setCaTaskPlanTemplateUpperList(List<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperList) {
+        this.caTaskPlanTemplateUpperList = caTaskPlanTemplateUpperList;
+    }
+
+    public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerList() {
+        return caTaskPlanTemplateLowerList;
+    }
+
+    public void setCaTaskPlanTemplateLowerList(List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerList) {
+        this.caTaskPlanTemplateLowerList = caTaskPlanTemplateLowerList;
+    }
+
+    public List<GtToolFamily> getGtToolFamilyList() {
+        return gtToolFamilyList;
+    }
+
+    public void setGtToolFamilyList(List<GtToolFamily> gtToolFamilyList) {
+        this.gtToolFamilyList = gtToolFamilyList;
+    }
+
+    public List<GtStockRoom> getGtStockRoomList() {
+        return gtStockRoomList;
+    }
+
+    public void setGtStockRoomList(List<GtStockRoom> gtStockRoomList) {
+        this.gtStockRoomList = gtStockRoomList;
+    }
+
+    public List<CaProcessReport> getCaProcessReportList() {
+        return caProcessReportList;
+    }
+
+    public void setCaProcessReportList(List<CaProcessReport> caProcessReportList) {
+        this.caProcessReportList = caProcessReportList;
     }
 }
