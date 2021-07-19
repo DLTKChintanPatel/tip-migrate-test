@@ -5,7 +5,7 @@
    date: 07/19/2021
    versions: 10.0.0.16
    issue: TWJ-5400
-   desc: Risk Assessment Requirement is not listed in Task Plan
+   desc: Add PIECE_SEQUENCE and R_STATUS into table SN_CUSTOM_DATA
 */
 
 DECLARE 
