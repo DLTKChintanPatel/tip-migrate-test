@@ -190,7 +190,10 @@ class RskTypeDomain {
             "calcWflDueWithDefFlwDays",
             "subtierSupplierValidate",
             "statusForTaskEmail",
-            "editPrevDescOnCauseTab"
+            "editPrevDescOnCauseTab",
+            "transferTextForCa",
+            "useRskTypeToCaTypeRel",
+            "reqAllLinkedCaCls",
         ];
     }
 
