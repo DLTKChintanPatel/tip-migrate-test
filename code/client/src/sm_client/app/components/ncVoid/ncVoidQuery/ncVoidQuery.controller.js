@@ -1,14 +1,14 @@
-// LINT_TAG 5AFE9CA2B092FB4D5535C949C3423B7B6A41343981F1A07F6D9A7AE19F481DAE
+// LINT_TAG AE576FFC15EE19784E483874E7D9830821F783A3431BDA367C96911D30D8DCE1
 'use strict';
 import $log from 'hlog';
 import NcVoidController from '../ncVoid.controller';
 
-import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class NcVoidQueryController extends NcVoidController {
     constructor(ncVoidQueryService, dataService, $state, ncvoiddomain, $stateParams, $q, $scope, $timeout) {
@@ -113,7 +113,7 @@ class NcVoidQueryController extends NcVoidController {
             },
             {
                 "id":               "ncWhoResp",
-                "elementType":      "searchableinput",
+                "elementType":      "mixedcasesearchableinput",
                 "displayLabelID":   "ASSIGNED_TO",
                 "showLabel":        true,
                 "isVisible":        true,
@@ -122,7 +122,7 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "query",
                 "bindValue":        "ncWhoResp",
-                "ngClickEventName": "lookupAssignedTo",
+                "ngClickEventName": "openPersonApprovalGroupFindForm",
                 "helpdoc_key":      "ASSIGNED_TO"
             },
             {
@@ -280,14 +280,20 @@ class NcVoidQueryController extends NcVoidController {
 
     // Lookups
 
-    lookupAssignedTo() {
+    openPersonApprovalGroupFindForm() {
         $log.info("lookupAssignedTo");
-        openLoginIdFindForm(this, false);
-        angular.element('#loginIdQuery').modal('show');
+        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
     }
-    loginIdFindFormGridClickOK(rows) {
-        angular.element('#loginIdQuery').modal('hide');
-        this.query.ncWhoResp = rows[0].loginId;
+
+    approvalGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#findAssigneeModel').modal('hide');
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].apprGrp) {
+                this.query.ncWhoResp = selectedRow[0].apprGrp;
+            } else if (selectedRow[0].loginId) {
+                this.query.ncWhoResp = selectedRow[0].loginId;
+            }
+        }
     }
 
     lookupWorkOrder() {
