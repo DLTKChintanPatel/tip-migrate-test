@@ -925,9 +925,17 @@
                     <div ng-if="vm.enableCustomDataCapture && vm.pieceLevelElementsGridData && vm.pieceLevelElementsGridData.length > 0 && vm.pieceLevelDataCaptureView && vm.pieceLevelDataCaptureView.length > 0">
                         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
+                        <div  style="display:inline-block; margin-left:10px">
+                            <input type="checkbox" ng-disabled="vm.showPieceDataHistory" ng-click="vm.getSavedPieceLevelData()" ng-model="vm.showActiveCustomElementValue" />
+                            <!-- <input type="checkbox" ng-model="vm.record.waitingAudit"/> -->
+                            <label>{{vm.vari[0].ACTIVE}}</label>
+                            <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.showPieceDataHistory" ng-click="vm.showPieceLevelDataHistory()">{{ vm.vari[0].SHOW_HISTORY }}</button>
+                            <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.showPieceDataHistory" ng-click="vm.showCurrentPieceLevelData()">{{ vm.vari[0].SHOW_CURRENT }}</button>
+                        </div>
                         <div class="pull-right" style="display:inline-block; margin-left:10px">
-                            <button class="btn" title="New" ng-click="vm.addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title= "delete" ng-click="vm.openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i>
+
+                            <button class="btn" ng-disabled="vm.showPieceDataHistory" title="New" ng-click="vm.addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" ng-disabled="vm.showPieceDataHistory" title= "delete" ng-click="vm.openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <tipgrid 

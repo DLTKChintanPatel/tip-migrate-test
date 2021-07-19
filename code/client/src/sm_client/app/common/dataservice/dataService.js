@@ -1,4 +1,4 @@
-// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
+// LINT_TAG 1FD30DC9013F6A080032D79EC13D10D9932C490DC4280AAA1D2C550191B85C51
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5037,6 +5037,10 @@ class DataService {
     //     return this.doPut( 'dataCapture/activate', params );
     // }
 
+    getSavedCustomDataForAllRevision(params) {
+        return this.doPut('sn/dataCapture/getSavedCustomDataForAllRevision', params);
+    }
+
     getSavedCustomElementDataForSn(params) {
         return this.doPut('sn/dataCapture/getSavedData', params);
     }
@@ -9659,7 +9663,6 @@ class DataService {
     getApqVoidList(params) {
         return this.doPut('apq/getApqVoidData', params);
     }
-
 
     getRskVoidList(params) {
         return this.doPut('rsk/getRskVoidData', params);

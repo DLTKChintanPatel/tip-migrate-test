@@ -1,4 +1,4 @@
-// LINT_TAG 8FC6F11E9BD4261E066AA4A9DA8D7FBC86D6E8180CF0D4015250CC2C486433D8
+// LINT_TAG 342F3E8487AAFB7CB295C98A8234F0A68AB8FB820B35A524B58D1445C603B8D2
 'use strict';
 import $log from 'hlog';
 
@@ -101,6 +101,10 @@ class ShopFloorExecutionService {
 
     getTraceableConfigList ( params ) {
         return this.dataService.getTraceableConfigList( params ).then( result => result.data );
+    }
+
+    getSavedCustomDataForAllRevision(params) {
+        return this.dataService.getSavedCustomDataForAllRevision(params).then(result => result.data);
     }
 
     getWitnessHistListGridColumns(lang) {
