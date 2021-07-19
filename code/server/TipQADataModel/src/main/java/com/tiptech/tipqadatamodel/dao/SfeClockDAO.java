@@ -1,4 +1,4 @@
-// LINT_TAG 854026E1D1A7B03259979AF227265C6554505913403B9EC084CC45F569016C84
+// LINT_TAG 8595C99DBEF45125D01FEAC920374F2ED3FDC1719099C1FD56419ADDBC769367
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,6 @@ import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
-import com.tiptech.tipqadatamodel.dto.SfeMultipleOperationClockOnWarningDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -65,7 +64,7 @@ public class SfeClockDAO extends BaseDAO {
         return sfeClockList;
     }
 
-    public List<SfeMultipleOperationClockOnWarningDTO> getSfeMultipleOperationClockWarningData(String loginId, String businessUnit, String transactType) {
+    public List<SfeClockSubDTO> getSfeMultipleOperationClockWarningData(String loginId, String businessUnit, String transactType) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("Select\n");
         sb.append("sc.WORK_ORDER,\n");  //0
@@ -75,7 +74,16 @@ public class SfeClockDAO extends BaseDAO {
         sb.append("sc.STEP_ORDER,\n");
         sb.append("sc.STEP_ORDER_SUB,\n");
         sb.append("sc.BUSINESS_UNIT,\n");
-        sb.append("gwoos.STEP_ORDER_DESC\n"); //7
+        sb.append("gwoos.STEP_ORDER_DESC,\n"); //7
+        sb.append(" sc.LOGINID,\n");
+        sb.append(" sc.TRANSACT_TYPE,\n");
+        sb.append(" sc.WORK_CENTER,\n");
+        sb.append(" sc.CLOCK_IN_OUT_TIME,\n"); //11
+        sb.append(" sc.LABOR_TYPE,\n");
+        sb.append(" sc.REJECT_DOCUMENT,\n");
+        sb.append(" sc.DEPT_NUM,\n");
+        sb.append(" sc.WORK_SHIFT,\n");  //15
+        sb.append(" sc.CLOCK_FROM_MACHINE\n");
         sb.append("FROM\n");
         sb.append("SFE_CLOCK sc\n");
         sb.append("JOIN G_WORK_ORDER_OPERATION_STEPS gwoos\n");
@@ -104,23 +112,33 @@ public class SfeClockDAO extends BaseDAO {
         query.setParameter("transactType", transactType);
 
         List<Object[]> queryResult = query.list();
-        List<SfeMultipleOperationClockOnWarningDTO> sfeMultipleOperationClockWarningData = new ArrayList<>();
+        List<SfeClockSubDTO> sfeMultipleOperationClockWarningData = new ArrayList<>();
         if(queryResult != null && !queryResult.isEmpty()) {
             for(Object[] queryResponse : queryResult) {
                 int i = 0;
-                SfeMultipleOperationClockOnWarningDTO warningData = new SfeMultipleOperationClockOnWarningDTO();
+                SfeClockSubDTO warningData = new SfeClockSubDTO();
                 warningData.setWorkOrder((String) queryResponse[i++]);
                 warningData.setOperationCode((String) queryResponse[i++]);
                 warningData.setClockSn(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0L);
                 i++;
                 warningData.setSfeClockPk(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0L);
                 i++;
-                warningData.setStepOrder(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : null);
+                warningData.setStepOrder(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0L);
                 i++;
                 warningData.setStepOrderSub(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : null);
                 i++;
                 warningData.setBusinessUnit((String) queryResponse[i++]);
                 warningData.setStepOrderDesc((String) queryResponse[i++]);
+                warningData.setLoginid((String) queryResponse[i++]);
+                warningData.setTransactType((String) queryResponse[i++]);
+                warningData.setWorkCenter((String) queryResponse[i++]);
+                warningData.setClockInOutTime(queryResponse != null ? (Date) queryResponse[i] : null);
+                i++;
+                warningData.setLaborType((String) queryResponse[i++]);
+                warningData.setRejectDocument((String) queryResponse[i++]);
+                warningData.setDeptNum((String) queryResponse[i++]);
+                warningData.setWorkShift((String) queryResponse[i++]);
+                warningData.setClockFromMachine((String) queryResponse[i++]);
                 sfeMultipleOperationClockWarningData.add(warningData);
             }
         }

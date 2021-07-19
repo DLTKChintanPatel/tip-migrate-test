@@ -1,4 +1,4 @@
-// LINT_TAG 6228785F5DF808E775026F40D4C14EC8E844199A61B4FC736C2CF129544D58C5
+// LINT_TAG B0C67A3BB1CFF16CEAC748437F077309834031F6048BC956ABC07222EB9E6942
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,7 +161,6 @@ import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.SfeGroupCreateDTO;
-import com.tiptech.tipqadatamodel.dto.SfeMultipleOperationClockOnWarningDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -6418,7 +6417,7 @@ public class ShopFloorService {
 
     public GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(SFEClockRequestDTO req) {
         GetSfeMultipleOperarionClockWarningDataResponseDTO response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
-        List<SfeMultipleOperationClockOnWarningDTO> sfeMultipleOperationClockWarningData = sfeClockDAO.getSfeMultipleOperationClockWarningData(req.getLoginId(), req.getBusinessUnit(), req.getTransactType());
+        List<SfeClockSubDTO> sfeMultipleOperationClockWarningData = sfeClockDAO.getSfeMultipleOperationClockWarningData(req.getLoginId(), req.getBusinessUnit(), req.getTransactType());
         response.setSfeClockData(sfeMultipleOperationClockWarningData);
         return response;
     }
