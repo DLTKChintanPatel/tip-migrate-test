@@ -1,4 +1,4 @@
-// LINT_TAG 12C1BDEFBD7481C5A1FD2C177886E18B4FA0B828219543621315195FD875E859
+// LINT_TAG E906ED45FCEC61576C89B578E0276CF391DA378FB02D8930FD98CD880738EA65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -738,7 +738,7 @@ public class TrainingManagementService {
 
     public boolean isValidClassSchedule(TmClassSchedule classSchedule, TmClassListResponseDTO response) {
         if(!trainingManagementDAO.checkDuplicateForClassSchedule(classSchedule.getPersonnelId(), classSchedule.getTrainingClassSn(), classSchedule.getClassScheduleSn(), classSchedule.getBusinessUnit(), classSchedule.getTmClassSchedulePk())){
-            response.setMessage("DUPLICATE_PERSONNEL_ID_EXIST");
+            response.setMessage("CANCELING_DUPLICATE_PERSONNEL_ID_EXIST");
             return false;
         }
 
@@ -847,8 +847,14 @@ public class TrainingManagementService {
                   boolean sendMinAttnedanceMail = false;
                   boolean sendClassScheduleConfirmationMail = false;
                   if(!isValidClassSchedule(tmClassSchedule, response)) {
-                        return response;
-                    }
+                      if("CANCELING_DUPLICATE_PERSONNEL_ID_EXIST".equals(response.getMessage())) {
+                          TmClassListRequestDTO request = new TmClassListRequestDTO();
+                          PropertyHelper.copyProperties(tmClassScheduleDTO, request, getNullPropertyNames(tmClassScheduleDTO));
+                          response = getTmClassSchedulingList(request);
+                          response.setMessage("CANCELING_DUPLICATE_PERSONNEL_ID_EXIST");
+                      }
+                      return response;
+                  }
                   if("A".equals(tmClassSchedule.getAttendance()) || "T".equals(tmClassSchedule.getConfirmed())) {
                       TmClassSchedule prevTmClassSchedule = trainingManagementDAO.getTmClassSchedule(tmClassSchedule.getClassScheduleSn(), tmClassSchedule.getTrainingClassSn(),
                               tmClassSchedule.getPersonnelId(), tmClassSchedule.getBusinessUnit());

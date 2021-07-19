@@ -1,4 +1,4 @@
-// LINT_TAG 2F703EEE7C745F124908300F058B2AFC64F55F333B33F50EF724E56C87AB1DAE
+// LINT_TAG FBA1B1EAC3748895EC33DEC237D4662A8B2CED41D7CD1BC7F6B592F5DE00EE82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2877,9 +2877,15 @@ public class ComplaintHandlingDAO extends BaseDAO {
     }
 
     public List<ChProcessListResultDTO> getChProcessListResults(Session session, String busUnit, List<Long> chsnList, StringBuilder sb) {
+
         StringBuilder sql = sb;
         if (sb == null) {
             sql = new StringBuilder(512);
+        }
+
+        List<ChProcessListResultDTO> response = new ArrayList<>();
+        if(chsnList.size() == 0){
+            return  response;
         }
 
         sql.append("SELECT CH_IDENTIFICATION.CHNUMBER, \n");
@@ -2904,7 +2910,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
 
         List<Object[]> queryResponse = query.list();
-        List<ChProcessListResultDTO> response = new ArrayList<>();
+
         for (Object[] item : queryResponse) {
             ChProcessListResultDTO dto = new ChProcessListResultDTO();
 
