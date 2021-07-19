@@ -120,6 +120,8 @@ import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
+import com.tiptech.tipqaservices.dto.DeletePieceDataRequestDTO;
+import com.tiptech.tipqaservices.dto.DeletePieceDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
@@ -178,6 +180,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -1679,14 +1682,24 @@ public class CustomDataCaptureService {
         }
         
         String template = "The condition '$condDesc$' has been met for the following:\nWork Order: $workOrder$\nOperation Code: $operationCode$\nStep Order: $stepOrder$";
+        Map<String, Long> lastUsedPieceSequence = new HashMap<>();
 
         for(SnCustomElementDataDTO elementData : elementDataList){
-            SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn,
-                    elementData.getSerialNum(), businessUnit, screenName, batchNumber);
+            SnCustomData snCustomDataOld = new SnCustomData();
+            if(!elementData.isIsNewPieceDataRow()) {
+                if(elementData.getPieceSequence() != null) {
+                    snCustomDataOld = customElementDao.getAlreadySnSavedDataForElementbyPieceSeqyence(elementData.getElementId(), moduleSn,
+                            elementData.getSerialNum(), businessUnit, screenName, batchNumber, elementData.getPieceSequence());
+                } else {
+                    snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn,
+                            elementData.getSerialNum(), businessUnit, screenName, batchNumber);
+                }
+            }
             SnCustomData snCustomData = new SnCustomData();
-            if(snCustomDataOld != null) {
+            if(snCustomDataOld != null && !elementData.isIsNewPieceDataRow()) {
                 BeanUtils.copyProperties(snCustomDataOld, snCustomData);
                 snCustomData.setSnCustomDataPk(0);
+                snCustomData.setrStatus("A");
                 snCustomData.setRevision(snCustomData.getRevision() + 1);
             } else {
                 snCustomData.setRevision(1);     
@@ -1694,8 +1707,21 @@ public class CustomDataCaptureService {
                 snCustomData.setSnsn(moduleSn);
                 snCustomData.setSerialNum(elementData.getSerialNum());
                 snCustomData.setBusinessUnit(businessUnit);
+                snCustomData.setrStatus("A");
                 snCustomData.setGUiElementsFk(elementData.getGUiElementsFk());
                 snCustomData.setBatchNumber(batchNumber);
+                if (elementData.isIsNewPieceDataRow()) {
+                    String key = elementData.getSerialNum() + "#" + elementData.getPieceSequence();
+                    Long nextpieceSequenceNumber = null;
+                    if (lastUsedPieceSequence.size() == 0 || !lastUsedPieceSequence.containsKey(key)) {
+                        nextpieceSequenceNumber = customElementDao.getNextPieceSequenceNumber(moduleSn, batchNumber, businessUnit);
+                        lastUsedPieceSequence.put(key, nextpieceSequenceNumber );
+                    } else {
+                        nextpieceSequenceNumber =  lastUsedPieceSequence.get(key);
+                    }
+                    snCustomData.setPieceSequence(nextpieceSequenceNumber);
+                }
+//                snCustomData.setPieceSequence(elementData.getPieceSequence());
             }
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
@@ -3168,5 +3194,33 @@ public class CustomDataCaptureService {
                 customElementDao.saveOrUpdateObjects(updatedTimeLapseDataList);
             }
         }
+    }
+
+    public DeletePieceDataResponseDTO deleteSnPieceData(DeletePieceDataRequestDTO req) throws SQLException, Exception {
+        DeletePieceDataResponseDTO response = new DeletePieceDataResponseDTO();
+        boolean success = true;
+        if (req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
+            if (req.getElementId() != null && !req.getElementId().isEmpty()) {
+                List<Long> elementIdList = req.getElementId();
+                Long pieceSequence = null;
+                if (req.getCustomElementsData().get(0).getPieceSequence() != null) {
+                    pieceSequence = req.getCustomElementsData().get(0).getPieceSequence();
+                }
+
+                List<SnCustomData> savedDatafromDb = customElementDao.getSnCustomElementsPieceData(req.getModuleSn(), elementIdList, req.getBatchNumber(), req.getCustomElementsData().get(0).getSerialNum(), pieceSequence, req.getBusinessUnit(), req.getScreenName());
+                if (savedDatafromDb != null) {
+                    for (SnCustomData record : savedDatafromDb) {
+                        SnCustomData snCustomData = new SnCustomData();
+                        BeanUtils.copyProperties(record, snCustomData);
+                        snCustomData.setSnCustomDataPk(0);
+                        snCustomData.setrStatus("I");
+                        snCustomData.setRevision(snCustomData.getRevision() + 1);
+                        success = customElementDao.saveOrUpdateCustomData(snCustomData);
+                    }
+                }
+            }
+        }
+        response.setSuccess(success);
+        return response;
     }
 }
