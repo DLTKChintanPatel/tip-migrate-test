@@ -10751,4 +10751,6 @@ DATE_CONTAINMENT_DUE = Date Containment Due
 DATE_CONTAINMENT_COMPLETE = Date Containment Complete
 PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER = Please enter a valid Shipment Number
 PLEASE_ENTER_A_VALID_EMAIL = Please enter a valid Email
+CLOCKED_OFF_RECORDS_SUCCESS = You have successfully clocked off the selected Operations
 PLEASE_ENTER_A_VALID_EMAIL_LOGIN_ID = Please enter a valid Email Login Id
+CANCELING_DUPLICATE_PERSONNEL_ID_EXIST=Canceling Personnel ID entry as it already exists. The Personnel ID list will be updated.
