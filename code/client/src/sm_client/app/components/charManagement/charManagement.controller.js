@@ -1,0 +1,322 @@
+// LINT_TAG 1924022BFBA3BEC7D995CFF7CC8A23EE399F833534E09F90757993DBA97205C2
+'use strict';
+import ComponentController from '../components.controller';
+import lodash from 'lodash';
+
+class CharManagementController extends ComponentController {
+    constructor(name, charManagementService, dataService, $state, charManagementDomain, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        this.charManagementService = charManagementService;
+        this.dataService = dataService;
+        this.domain = charManagementDomain;
+        this.scope = $scope;
+        this.timeout = $timeout;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+
+        if (!this.vari) {
+            this.initLanguage(this.timeout);
+        }
+
+        let self = this;
+        this.scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        this.scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+    }
+
+    create() {
+        this.attachedDocuments = [];
+        this.documentNames = [];
+        let self = this;
+        //TODO: Duplication check
+        if (this.inputElem == null) {
+            this.inputElem = document.createElement("INPUT");
+            this.inputElem.setAttribute("type", "file");
+            this.inputElem.setAttribute("ng-model", "file");
+            this.inputElem.setAttribute("multiple", "true");
+            this.inputElem.addEventListener('change', function (evt) {
+                self.domain.fileRef = evt.target.files[0];
+                self.initNewRecord(self, self.domain.fileRef.name);
+            }, false);
+        }
+        this.inputElem.click();
+    }
+
+    initNewRecord(self, fileName) {
+        self.charManagementRecord = {
+            "drawingNo":        "",
+            "drawingRev":       "",
+            "firstarticle":     "F",
+            "lotByLot":         "T",
+            "engineering":      "F",
+            "periodicInsp":     "F",
+            "appliesToCertify": "F",
+            "sourceInsp":       "F",
+            "isComplete":       "F",
+            "periodType":       "N",
+            "rStatus":          "A",
+            "fileName":         fileName,
+            "businessUnit":     self.userData.businessUnit
+        };
+        self.setOriginalSelectedRecord(self.domain.currentSelectedRecord);
+        self.domain.currentSelectedRecord = angular.copy(self.charManagementRecord);
+        self.domain.newRecord = true;
+        self.domain.recordEdited = true;
+        self.navigateToFormView({}, 'CREATE_NEW');
+        self.scope.$broadcast('CREATE_NEW');
+    }
+
+    saveChanges() {
+        this.scope.$broadcast('SAVE_RECORD');
+    }
+
+    saveDataCompleted(charManagementRecord, insertNewRecord) {
+        this.resetEditFlags();
+        if (!this.objectIsEmpty(charManagementRecord)) {
+            if (insertNewRecord) {
+                this.insertRecordIntoGrid(charManagementRecord);
+            }
+            if (this.domain.isDeletingOrReactivating) {
+                this.domain.isDeletingOrReactivating = false;
+                this.removeRecordFromList(charManagementRecord);
+            } else {
+                this.updateSelectedListRow(charManagementRecord);
+            }
+        }
+    }
+
+    resetEditFlags() {
+        this.domain.newRecord = false;
+        this.domain.recordEdited = false;
+    }
+
+    insertRecordIntoGrid(charManagementRecord) {
+        this.domain.originalGridData.push(charManagementRecord);
+        this.domain.charManagementListGridData.push(charManagementRecord);
+        this.domain.currentRecordIndex = this.domain.charManagementListGridData.length - 1;
+    }
+
+    updateSelectedListRow(charManagementRecord) {
+        let selectedListRow = this.domain.currentSelectedRecord;
+        if (this.objectIsEmpty(selectedListRow)) {
+            selectedListRow = {};
+        }
+        lodash.merge(selectedListRow, charManagementRecord);
+        let matchFunction = (cmRec1, cmRec2) =>  cmRec1.gCharManagementPk == cmRec2.gCharManagementPk;
+        this.findAndMergeRecordOnList(this.getOriginalGridRecords(), charManagementRecord, matchFunction);
+        this.findAndMergeRecordOnList(this.getCurrentGridRecords(), charManagementRecord, matchFunction);
+        this.domain.currentSelectedRecord = selectedListRow;
+    }
+
+    findAndMergeRecordOnList(list, record, match = (a, b) => false ) {
+        let item = list.find(element =>  match(element, record));
+        if (item) {
+            lodash.merge(item, record);
+        }
+    }
+
+    getCurrentGridRecords() {
+        if (!this.domain.charManagementListGridData) {
+            this.domain.charManagementListGridData = [];
+        }
+        return this.domain.charManagementListGridData;
+    }
+
+    getOriginalGridRecords() {
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        return this.domain.originalGridData;
+    }
+
+    navigateToFormView (alternateBroadcastMessage = null) {
+        if (this.$state.current.name.includes('app.charmanagement.charmanagementformview')) {
+            if (alternateBroadcastMessage) {
+                this.scope.$broadcast(alternateBroadcastMessage);
+            }
+        } else {
+            this.$state.go('app.charmanagement.charmanagementformview');
+        }
+    }
+
+    navigateToList () {
+        this.$state.go('app.charmanagement.charmanagementlist');
+    }
+
+    navigateToQuery () {
+        this.$state.go('app.charmanagement.charmanagementquery');
+    }
+
+    allowPrev() {
+        return (this.domain.charManagementListGridData && !this.domain.recordEdited && this.domain.currentRecordIndex > 0);
+    }
+
+    allowNext() {
+        return (this.domain.charManagementListGridData && !this.domain.recordEdited && this.domain.currentRecordIndex < ( this.domain.charManagementListGridData.length - 1 ) );
+    }
+
+    canCreateRecord() {
+        return !this.domain.recordEdited && this.domain.userHasEditAccess;
+    }
+
+    canDeleteRecord() {
+        return !this.domain.recordEdited && this.domain.userHasEditAccess && !this.objectIsEmpty(this.domain.currentSelectedRecord);
+    }
+
+    prevRecord() {
+        this.navigateRecord(-1);
+    }
+
+    nextRecord() {
+        this.navigateRecord(1);
+    }
+
+    firstRecord() {
+        this.navigateRecord(0);
+    }
+
+    lastRecord() {
+        this.navigateRecord(this.domain.charManagementListGridData.length);
+    }
+
+    navigateRecord(indexMove) {
+        if (this.domain.charManagementListGridData) {
+            if (indexMove == 0) {
+                this.selectGridRow(0);
+            } else if (indexMove >= this.domain.charManagementListGridData.length - 1) {
+                this.selectGridRow(this.domain.charManagementListGridData.length - 1);
+            } else {
+                this.selectGridRow(this.domain.currentRecordIndex + indexMove);
+            }
+        }
+    }
+
+    selectGridRow(index) {
+        if (index > -1) {
+            this.domain.currentRecordIndex = index;
+            this.domain.currentSelectedRecord = this.domain.charManagementListGridData[this.domain.currentRecordIndex];
+            this.scope.$broadcast('RECORD_CHANGED');
+        }
+    }
+
+    saveRecord(record) {
+        let self = this;
+        if (this.validateHeader(record)) {
+            let params = {
+                "charManagement": record,
+                "newRecord":      this.domain.newRecord,
+                "businessUnit":   this.userData.businessUnit,
+                "bubbles":        this.domain.updatedBubbleList
+            };
+
+            this.charManagementService.saveOrUpdateCharManagement(params)
+                .then(data => {
+                    if (data.message) {
+                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.charManagement) {
+                            if (self.domain.newRecord) {
+                                let uploadParams = {
+                                    "charManagementPk": data.charManagement.gCharManagementPk,
+                                    "fileName":         data.charManagement.fileName,
+                                    "businessUnit":     self.userData.businessUnit
+                                };
+                                self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
+                                    .then(response => {
+                                        if (response.data.message) {
+                                            self.messageDialogBoxService.show(self.getVariMessage(response.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                                        }
+                                        self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+                                        self.domain.fileRef = null;
+                                    });
+                            } else {
+                                self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+                            }
+                        }
+                        this.domain.updatedBubbleList = [];
+                        this.domain.bubbleList = data.bubbles ? data.bubbles : [];
+                    }
+                });
+        }
+    }
+
+    setOriginalSelectedRecord(record) {
+        this.domain.originalSelectedRecord = angular.copy(record);
+    }
+
+    cancelChanges() {
+        if (this.domain.newRecord) {
+            this.domain.currentSelectedRecord = null;
+            this.navigateToQuery();
+        } else {
+            this.domain.currentSelectedRecord =  angular.copy(this.domain.originalSelectedRecord);
+            this.scope.$broadcast('RECORD_CHANGED');
+        }
+        this.resetEditFlags();
+    }
+
+    deleteOrRectivateRecord(deleting) {
+        let self = this;
+        let message = deleting ? "DELETE_RECORD_CONFIRM" : "REACTIVATE_CONFIRMATION_MESSAGE";
+        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            if (result == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                self.domain.isDeletingOrReactivating = true;
+                self.domain.currentSelectedRecord.rStatus = deleting ? "I" : "A";
+                self.saveRecord(self.domain.currentSelectedRecord);
+            }
+        });
+    }
+
+    removeRecordFromList(record) {
+        let index = this.domain.charManagementListGridData.findIndex(row => row.gCharManagementPk == record.gCharManagementPk);
+        if (index > -1) {
+            this.domain.charManagementListGridData.splice(index, 1);
+        }
+        index = this.domain.originalGridData.findIndex(row => row.gCharManagementPk == record.gCharManagementPk);
+        if (index > -1) {
+            this.domain.originalGridData.splice(index, 1);
+        }
+        if (this.domain.charManagementListGridData.length == 0) {
+            this.domain.currentSelectedRecord = null;
+            this.domain.currentRecordIndex = -1;
+            this.navigateToQuery();
+        } else {
+            this.currentRecordIndex = index - 1;
+            if (this.allowNext()) {
+                this.nextRecord();
+            } else {
+                this.firstRecord();
+            }
+        }
+    }
+
+    validateHeader(record) {
+        let fields = [ "drawingNo", "drawingRev", "partNumber", "partRevision" ];
+        let displayKey = [ "DRAWING_NO", "DRAWING_REV", "PART_NUMBER", "PART_REVISION" ];
+        for (let i = 0; i < fields.length; i++) {
+            if (this.isNullOrEmptyString(record[fields[i]])) {
+                let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
+                message = message.replace("%1%", this.getVariMessage(displayKey[i]));
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+export default CharManagementController;

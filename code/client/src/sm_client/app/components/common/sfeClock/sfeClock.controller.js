@@ -5,7 +5,7 @@ import ComponentController from '../../components.controller';
 import { openTwoPaneForm } from '../twoPaneForm/twoPaneForm.controller';
 import { openNonconformanceFindForm } from '../nonconformanceFindForm/nonconformanceFindForm.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 var parentScope = {};
 var scthis;
@@ -305,8 +305,28 @@ class SFEClockController extends ComponentController {
 
     sfeClockMultiOK() {
         $log.info("sfeClockMultiOK");
-        this.userId = this.loginid;
-        this.getState();
+        if (!this.onFlag && true) {
+            //NJP-TODO - Use new business unit parameter once it is created - "Allow Users to be clocked onto multiple Operations at the Same Time"
+            //If clocking off to multiple operation is allowded
+            let params = {};
+            let rows = gridGetSelectedRowsDataAll(this.sfeClockGridContainer);
+            if (rows && rows.length > 0) {
+                params.businessUnit = this.userData.businessUnit;
+                params.sfeClockList = rows;
+                this.dataService.saveMultiClockOffRecords(params).then( result => {
+                    $log.info("loginAuthenticate result: ", result);
+                    let data = result.data;
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.success) {
+                        this.messageDialogBoxService.show("CLOCKED_OFF_RECORDS_SUCCESS", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            }
+        } else {
+            this.userId = this.loginid;
+            this.getState();
+        }
     }
 
     sfeClockAuth() {
@@ -599,12 +619,44 @@ class SFEClockController extends ComponentController {
                         if (this.sfeDomain.offClockOffWarn) {
                             this.sfeClockYesNoYes();
                         } else {
-                            // do you want to clock off?
-                            let t = this.vari[0].CLOCK_OFF_WARNING_MSG;
-                            this.warningMessage = t.replace("%1%", this.clockState.operationCode);
-                            this.warningMessage = this.warningMessage.replace( "%2%", this.clockState.stepOrder);
-                            this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
-                            angular.element("#sfeClockYesNoModal").modal("show");
+                            if (true) { //NJP-TODO - Use new business unit parameter once it is created - "Allow Users to be clocked onto multiple Operations at the Same Time"
+                                //If clocking on to multiple operation is allowded
+                                let self = this;
+                                self.serverClockOn().then(data => {
+                                    if (data.data.message) {
+                                        self.warningMessage = self.getVariMessage(data.data.message);
+                                        self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                            // after OK actions
+                                            let val = {
+                                                "userId":    self.userId,
+                                                "message":   self.warningMessage,
+                                                "clockedOn": false
+                                            };
+                                            self.deferred.resolve(val);
+                                            angular.element('#sfeClockMultiModal').modal('hide');
+                                        });
+                                    } else {
+                                        if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
+                                            self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.clockedOnOperationStatus;
+                                        }
+                                        // resolve
+                                        let val = {
+                                            "userId":    self.userId,
+                                            "message":   null,
+                                            "clockedOn": true
+                                        };
+                                        self.deferred.resolve(val);
+                                        angular.element('#sfeClockMultiModal').modal('hide');
+                                    }
+                                });
+                            } else {
+                                //do you want to clock off?
+                                let t = this.vari[0].CLOCK_OFF_WARNING_MSG;
+                                this.warningMessage = t.replace("%1%", this.clockState.operationCode);
+                                this.warningMessage = this.warningMessage.replace( "%2%", this.clockState.stepOrder);
+                                this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
+                                angular.element("#sfeClockYesNoModal").modal("show");
+                            }
                         }
                     }
                 } else {
@@ -738,6 +790,7 @@ class SFEClockController extends ComponentController {
         this.loginid = "";
         this.password = "";
         this.loginAuthenticated = "";
+        this.canClockOffAnyUser = true;     //NJP-TODO - Check new SFE pwadmin parameter "Allow user to Clock Off other users"
         if (this.userData.businessUnitObj.activateTimeCharging != "T" || this.userData.businessUnitObj.allowMultiTime != "T" ) {
             let val = {
                 "userId":    null,
@@ -752,12 +805,15 @@ class SFEClockController extends ComponentController {
             angular.element('#sfeClockWarning').modal('show');
         } else {
             let params = {
-                "businessUnit":  this.userData.businessUnit,
-                "workOrder":     this.sfeDomain.selectedWorkOrderData.workOrder,
-                "operationCode": this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "stepOrder":     this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-                "stepOrderSub":  this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null
+                "businessUnit":              this.userData.businessUnit,
+                "workOrder":                 this.sfeDomain.selectedWorkOrderData.workOrder,
+                "operationCode":             this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "stepOrder":                 this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+                "stepOrderSub":              this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
+                "allowViewAllWorkOrderTime": this.pagescope.sfePwadmin.allowViewAllWorkOrderTime,
+                "loginId":                   this.userData.loginId
             };
+
             let self = this;
             this.dataService.getClockedInForWOStep(params).then( result => {
                 $log.info("getClockedInForWOStep result: ", result);
@@ -770,7 +826,7 @@ class SFEClockController extends ComponentController {
                     };
                     this.deferred.resolve(val);
                 } else {
-                    self.sfeClockGridData = data.sfeClockList ? data.sfeClockList : [];
+                    self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
                     let currentlyLoggedInUserClockRec = self.sfeClockGridData.find(rec => rec.loginid == self.userData.loginId);
                     if (currentlyLoggedInUserClockRec) {
                         let dataGrid = getGridInstance(self.sfeClockGridContainer);
@@ -833,18 +889,32 @@ class SFEClockController extends ComponentController {
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 250;
+        //gridConfig.height = 250;
 
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results'
         };
         gridConfig.selection = {
-            "mode": 'single'
+            "mode": 'multiple'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 15
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('sfeClock onContentReady', e);
             superOnContentReady(e, true);
+        };
+
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (e.rowType === "data" && e.column.command === 'select' && self.disabledValues.indexOf(e.data.ncLetter) > -1) {
+                    var instance = e.cellElement.find('.dx-select-checkbox').dxCheckBox("instance");
+                    instance.option("disabled", true);
+                    e.cellElement.off();
+                }
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('sfeClock onSelectionChanged', e);
@@ -867,6 +937,12 @@ class SFEClockController extends ComponentController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'fullName',
+                "dataType":  'string',
+                "caption":   lang.NAME
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'clockInOutTime',
                 "dataType":  'datetime',
                 "caption":   lang.CLOCK_IN_TIME
@@ -885,9 +961,33 @@ class SFEClockController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'clockFromMachine',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "dataType":  'number',
+                "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
                 "dataType":  'string',
-                "caption":   lang.MACHINE
+                "caption":   lang.STEP_ORDER_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "dataType":  'string',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workShift',
+                "dataType":  'string',
+                "caption":   lang.WORK_SHIFT
             }
 
         ];
