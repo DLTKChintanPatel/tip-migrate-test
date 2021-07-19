@@ -1,9 +1,9 @@
-// LINT_TAG D9958BD264A0751499734905BA87EB1E8D5CD23CB67933E1F7DF4A3B650C1899
+// LINT_TAG 7EC1E179C8849898F202792FD82C91FEB378013BFC8FDB51D16645C1CAA6A4E5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
-import com.tiptech.tipqadatamodel.dto.GetNcSubAssyStateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcSubAssyStateSettingsDTO;
+import com.tiptech.tipqadatamodel.dto.GetCollapsibleStateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CollapsiblePanelStateSettingsDTO;
 import com.tiptech.tipqaservices.dto.GetSplitterSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.SetSplitterSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.SplitterSettingsDTO;
@@ -59,29 +59,29 @@ public class UserLayoutCongurationController {
         return response;
     }
 
-    @RequestMapping(value = "/getNcSubAssyPanelStateSettings", method = RequestMethod.PUT)
-    public NcSubAssyStateSettingsDTO getNcSubAssyStateSettings(@RequestBody GetNcSubAssyStateRequestDTO req) {
-        NcSubAssyStateSettingsDTO response = null;
+    @RequestMapping(value = "/getCollapsiblePanelStateSettings", method = RequestMethod.PUT)
+    public CollapsiblePanelStateSettingsDTO getCollapsiblePanelStateSettings(@RequestBody GetCollapsibleStateRequestDTO req) {
+        CollapsiblePanelStateSettingsDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = userSettingsService.getNcSubAssyStateSettings(req);
+                response = userSettingsService.getCollapsiblePanelStateSettings(req);
                 return response;
             }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response = new NcSubAssyStateSettingsDTO();
+            response = new CollapsiblePanelStateSettingsDTO();
             response.setMessage(e.getMessage());
         }
         return response;
     }
 
-    @RequestMapping(value = "/setNcSubAssyPanelStateSettings", method = RequestMethod.PUT)
-    public SuccessDTO setNcSubAssyStateSettings(@RequestBody NcSubAssyStateSettingsDTO req) {
+    @RequestMapping(value = "/setCollapsiblePanelStateSettings", method = RequestMethod.PUT)
+    public SuccessDTO setCollapsiblePanelStateSettings(@RequestBody CollapsiblePanelStateSettingsDTO req) {
         SuccessDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = userSettingsService.setNcSubAssyStateSettings(req);
+                response = userSettingsService.setCollapsiblePanelStateSettings(req);
                 return response;
             }
         } catch (Exception e) {

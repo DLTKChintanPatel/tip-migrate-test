@@ -6,22 +6,22 @@ import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import java.sql.Clob;
 import java.sql.SQLException;
 
-public class NcSubAssyStateSettingsDTO extends BaseDTO {
+public class CollapsiblePanelStateSettingsDTO extends BaseDTO {
     protected long gUserSettingsPk;
     protected String loginId;
     protected String moduleId;
-    protected String screenName;
+    protected String genericName;
     protected String configName;
     protected String ldata;
 
-    public NcSubAssyStateSettingsDTO(){}
+    public CollapsiblePanelStateSettingsDTO(){}
 
-    public NcSubAssyStateSettingsDTO(GUserSettings gUserSettings) throws SQLException {
+    public CollapsiblePanelStateSettingsDTO(GUserSettings gUserSettings) throws SQLException {
         if (gUserSettings != null){
             this.gUserSettingsPk = gUserSettings.getGUserSettingsPk();
             this.loginId = gUserSettings.getLoginid();
             this.moduleId = gUserSettings.getModule();
-            this.screenName = gUserSettings.getGenericName();
+            this.genericName = gUserSettings.getGenericName();
             this.configName = gUserSettings.getSData();
             Clob clob = gUserSettings.getLData();
             this.ldata = clob.getSubString(1, (int) clob.length());
@@ -29,58 +29,58 @@ public class NcSubAssyStateSettingsDTO extends BaseDTO {
         else {
             this.loginId = null;
             this.moduleId = null;
-            this.screenName = null;
+            this.genericName = null;
             this.configName = null;
             this.ldata = null;
         }
-    }
-
-    public void setgUserSettingsPk(long gUserSettingsPk) {
-        this.gUserSettingsPk = gUserSettingsPk;
-    }
-
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
-    }
-
-    public void setModuleId(String moduleId) {
-        this.moduleId = moduleId;
-    }
-
-    public void setScreenName(String screenName) {
-        this.screenName = screenName;
-    }
-
-    public void setConfigName(String configName) {
-        this.configName = configName;
-    }
-
-    public void setLdata(String ldata) {
-        this.ldata = ldata;
     }
 
     public long getgUserSettingsPk() {
         return gUserSettingsPk;
     }
 
+    public void setgUserSettingsPk(long gUserSettingsPk) {
+        this.gUserSettingsPk = gUserSettingsPk;
+    }
+
     public String getLoginId() {
         return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
 
     public String getModuleId() {
         return moduleId;
     }
 
-    public String getScreenName() {
-        return screenName;
+    public void setModuleId(String moduleId) {
+        this.moduleId = moduleId;
+    }
+
+    public String getGenericName() {
+        return genericName;
+    }
+
+    public void setGenericName(String genericName) {
+        this.genericName = genericName;
     }
 
     public String getConfigName() {
         return configName;
     }
 
+    public void setConfigName(String configName) {
+        this.configName = configName;
+    }
+
     public String getLdata() {
         return ldata;
+    }
+
+    public void setLdata(String ldata) {
+        this.ldata = ldata;
     }
 
     @Override
