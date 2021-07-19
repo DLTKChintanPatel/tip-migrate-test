@@ -5,7 +5,8 @@
        date: 07/19/2021
    versions: 10.0.0.16
       issue: TWJ-2491
-       desc: New Table G_CHAR_MANAGEMENT and G_CHAR_MANAGEMENT_HIST 
+       desc: Add new tables G_CHAR_MANAGEMENT, G_CHAR_MANAGEMENT_HIST, G_CHAR_MANAGEMENT_DRAWING, 
+        G_CHAR_MNGMNT_BUBBLES, G_CHAR_MNGMNT_BUBBLES_HIST 
 */
 
 DECLARE @filename varchar(10)
