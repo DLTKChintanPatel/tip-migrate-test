@@ -1,4 +1,4 @@
-// LINT_TAG A27533155903AF20E86BD65471933CFB43D2F13019B7D8D1875A9D895F00E064
+// LINT_TAG 3AFDBD673EA3CE50B267D692C2761271D6EA9D847771EB7B61108A6F2C6B473D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -154,6 +154,7 @@ import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
@@ -378,6 +379,9 @@ public class SupplierMasterService {
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+
+    @Autowired
+    private NonconformanceService nonconformanceService;
 
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
@@ -1313,6 +1317,15 @@ public class SupplierMasterService {
     public VendorReportSetupSaveResponseDTO createOrUpdateVendorReportSetup ( VendorReportSetupSaveRequestDTO request ) throws Exception {
 
         VendorReportSetupSaveResponseDTO response = new VendorReportSetupSaveResponseDTO();
+
+        if (!isNullorEmpty(request.getRatingAlertUser())) {
+            validationAssignToDataResponseDTO invalidRatingAlertUser = nonconformanceService.validateLoginId(request.getRatingAlertUser());
+
+            if (!isNullorEmpty(invalidRatingAlertUser.getMessage())) {
+                response.setMessage("PLEASE_ENTER_A_VALID_EMAIL_LOGIN_ID");
+                return response;
+            }
+        }
 
         boolean isSuccess = false;
         boolean canSave = false;

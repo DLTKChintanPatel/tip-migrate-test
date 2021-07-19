@@ -1,4 +1,4 @@
-// LINT_TAG 10B16B3462E778A35007EFBF02FFEA07FD7CCF2ED34F3A056AC4D35E0DEA9A0
+// LINT_TAG 392438F1CBB2319D1F58C92A7F964E0C33F30E559D51319C18E101855B9B512
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
@@ -384,6 +385,20 @@ public class ShopFloorController {
                 req.getSfeClock().setClockFromMachine(machineName);
                 response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
             }
+        } catch (Exception e) {
+            response = new SfeClockOnOffResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Unexpected exception: " + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveMultiClockOffRecords", method = RequestMethod.PUT)
+    public @ResponseBody
+    SfeClockOnOffResponseDTO saveMultiClockOffRecords(@RequestBody SaveClockOffRequestDTO req) {
+        SfeClockOnOffResponseDTO response = null;
+        try {
+            response = shopFloorService.saveMultiClockOffRecords(req);
         } catch (Exception e) {
             response = new SfeClockOnOffResponseDTO();
             logger.error(e.getMessage(), e);

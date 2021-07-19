@@ -1,4 +1,4 @@
-// LINT_TAG D5B7A121CD946A3B40A730860747EFE10758729B332E350FFF9E9A929C637EF4
+// LINT_TAG DD4A3D3302C0356B3B582366F08049D78E5DE87CFA1C87BC1E8AE0265919B6F3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -677,7 +677,7 @@ public class GOperation  extends DomainBase {
     }
 
     public String getAllowEditPieceLevelData() {
-        return allowEditPieceLevelData;
+        return allowEditPieceLevelData == null ? "F" : allowEditPieceLevelData;
     }
 
     public void setAllowEditPieceLevelData(String allowEditPieceLevelData) {
