@@ -1,4 +1,4 @@
-// LINT_TAG 27D38DF7E83CF291D0A8F074381FD04A20F340C395E3F102EB5B75702029C94A
+// LINT_TAG A07C1AF74A5AFA2F0A0D9230B3C678E9AF234B3900E1774C768411D4F9096F2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4501,6 +4501,10 @@ class DataService {
 
     saveClockOnClockOffData(params) {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
+    }
+
+    saveMultiClockOffRecords(params) {
+        return this.doPut('sf/saveMultiClockOffRecords', params);
     }
 
     getClockedInForWOStep(params) {
@@ -10342,6 +10346,49 @@ class DataService {
 
     saveImCustomElementData(params) {
         return this.doPut("im/dataCapture/saveData", params);
+    }
+
+    saveOrUpdateCharManagement(params) {
+        return this.doPut('saveUpdateCharManagement', params);
+    }
+
+    updateCharManagementDrawing(file, additionalAttributes) {
+        return this.uploadFileMultipart('uploadCharManagementDrawing', file, additionalAttributes);
+    }
+
+    queryCharManagement(params) {
+        return this.doPut('queryCharManagement', params);
+    }
+
+    getCharManagementDrawingFile(params) {
+        return this.doPut('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getCharManagementBubbles(params) {
+        return this.doPut('getCharManagementBubbles', params);
+    }
+
+    getCollapsiblePanelStateSettings(loginId, genericName) {
+        const params = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName
+        };
+
+        return this.doPut('getCollapsiblePanelStateSettings', params, true).then(res => res.data);
+    }
+
+    setCollapsiblePanelStateSettings(loginId, genericName, panelState, configName) {
+        let settings = JSON.stringify(panelState);
+        const params = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName,
+            "configName":  configName,
+            "ldata":       settings
+        };
+
+        return this.doPut('setCollapsiblePanelStateSettings', params, true).then(res => res.data);
     }
 
     static factory($q, $http, restService) {
