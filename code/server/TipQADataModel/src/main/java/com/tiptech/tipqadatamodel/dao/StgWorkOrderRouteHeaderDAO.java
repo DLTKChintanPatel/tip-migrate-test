@@ -64,6 +64,7 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
         try {
             validateWoRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
             if (stgWorkOrderRouteHeader.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                session.detach(stgWorkOrderRouteHeader);
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
 
