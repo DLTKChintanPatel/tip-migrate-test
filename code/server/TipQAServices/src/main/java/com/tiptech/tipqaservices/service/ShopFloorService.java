@@ -4573,7 +4573,7 @@ public class ShopFloorService {
     private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk, String batchNumber, String screenName) {
         try{
             long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
-            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, screenName, batchNumber);
+            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, screenName, batchNumber, null);
             return customData != null ? customData.getDateValue() : null;
         } catch (NullPointerException e){
             return null;

@@ -79,46 +79,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber) {
-        Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
-        maxRevisionQuery.add(Restrictions.eq("snsn", snsn));
-        if(!StringHelper.isNullorEmpty(serialNum)) {
-            maxRevisionQuery.add(Restrictions.eq("serialNum", serialNum));
-        }
-        if(!StringHelper.isNullorEmpty(screenName)) {
-            maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        } else {
-            maxRevisionQuery.add(Restrictions.eq("screenName", "shopData"));
-        }
-        if(!StringHelper.isNullorEmpty(batchNumber)) {
-            maxRevisionQuery.add(Restrictions.eq("batchNumber", batchNumber));
-        }
-        maxRevisionQuery.setProjection(proj);
-        Criteria cr = session.createCriteria(SnCustomData.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("snsn", snsn));
-        if(!StringHelper.isNullorEmpty(serialNum)) {
-            cr.add(Restrictions.eq("serialNum", serialNum));
-        }
-        if(!StringHelper.isNullorEmpty(screenName)) {
-            cr.add(Restrictions.eq("screenName", screenName));
-        } else {
-            cr.add(Restrictions.eq("screenName", "shopData"));
-        }
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("batchNumber", batchNumber));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        SnCustomData result = (SnCustomData) cr.uniqueResult();
-        if(!isNull(result)) {
-           session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
-        }
-        return result;
-    }
-
-    public SnCustomData getAlreadySnSavedDataForElementbyPieceSeqyence(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber, Long pieceSequence) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber, Long pieceSequence) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
@@ -137,6 +98,8 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (pieceSequence != null) {
             maxRevisionQuery.add(Restrictions.eq("pieceSequence", pieceSequence));
+        }  else {
+            maxRevisionQuery.add(Restrictions.isNull("pieceSequence"));
         }
         maxRevisionQuery.setProjection(proj);
         Criteria cr = session.createCriteria(SnCustomData.class);
@@ -152,11 +115,15 @@ public class CustomElementDAO extends BaseDAO {
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("batchNumber", batchNumber));
-        cr.add(Restrictions.eq("pieceSequence", pieceSequence));
+        if (pieceSequence != null) {
+            cr.add(Restrictions.eq("pieceSequence", pieceSequence));
+        } else {
+            cr.add(Restrictions.isNull("pieceSequence"));
+        }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         SnCustomData result = (SnCustomData) cr.uniqueResult();
         if(!isNull(result)) {
-            session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
+           session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
         }
         return result;
     }
@@ -416,6 +383,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
+                        "AND ((A.PIECE_SEQUENCE  = B.PIECE_SEQUENCE) OR (A.PIECE_SEQUENCE IS NULL))\n" +
                         "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
