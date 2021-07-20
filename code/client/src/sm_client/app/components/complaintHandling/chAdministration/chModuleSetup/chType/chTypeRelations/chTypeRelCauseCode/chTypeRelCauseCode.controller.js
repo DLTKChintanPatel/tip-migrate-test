@@ -1,4 +1,4 @@
-// LINT_TAG 914D10735C1AAAB83B3C42814D2B06F4CB376C504FFD7F9C664811362CE61D40
+// LINT_TAG A6F8668D17CEDA2506F8E7F6B61DF6EBA3543BB3279AFEE6F6FA75428C8EE3CB
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -35,13 +35,14 @@ class ChTypeRelCauseCodeController extends ChTypeController {
             if (!self.domain.showHistory) {
                 self.loadGridData.call(self);
             }
+            self.setRelationTabAccess();
         });
         this.setRelationTabAccess();
         this.loadGridData();
     }
 
     setRelationTabAccess() {
-        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
