@@ -53,6 +53,11 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         List<StgWorkOrderRouteHeader> response = (List<StgWorkOrderRouteHeader>) cr.list();
+        if(response != null && !response.isEmpty()) {
+            for (StgWorkOrderRouteHeader sworh : response) {
+                session.detach(sworh);
+            }
+        }
         return response;
     }
     

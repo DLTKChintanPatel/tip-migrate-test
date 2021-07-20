@@ -6,8 +6,6 @@ import java.util.List;
 
 public class DeletePieceDataRequestDTO extends BaseDTO {
     private List<SnCustomElementDataDTO> customElementsData;
-    private String workOrder;
-    private String operationCode;
     private String batchNumber;
     private long moduleSn;
     private long moduleFk;
@@ -23,22 +21,6 @@ public class DeletePieceDataRequestDTO extends BaseDTO {
 
     public void setCustomElementsData(List<SnCustomElementDataDTO> customElementsData) {
         this.customElementsData = customElementsData;
-    }
-
-    public String getWorkOrder() {
-        return workOrder;
-    }
-
-    public void setWorkOrder(String workOrder) {
-        this.workOrder = workOrder;
-    }
-
-    public String getOperationCode() {
-        return operationCode;
-    }
-
-    public void setOperationCode(String operationCode) {
-        this.operationCode = operationCode;
     }
 
     public String getBatchNumber() {

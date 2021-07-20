@@ -1686,14 +1686,10 @@ public class CustomDataCaptureService {
 
         for(SnCustomElementDataDTO elementData : elementDataList){
             SnCustomData snCustomDataOld = new SnCustomData();
-            if(!elementData.isIsNewPieceDataRow()) {
-                if(elementData.getPieceSequence() != null) {
-                    snCustomDataOld = customElementDao.getAlreadySnSavedDataForElementbyPieceSeqyence(elementData.getElementId(), moduleSn,
-                            elementData.getSerialNum(), businessUnit, screenName, batchNumber, elementData.getPieceSequence());
-                } else {
-                    snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn,
-                            elementData.getSerialNum(), businessUnit, screenName, batchNumber);
-                }
+            if (!elementData.isIsNewPieceDataRow()) {
+                snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn,
+                        elementData.getSerialNum(), businessUnit, screenName, batchNumber, elementData.getPieceSequence());
+
             }
             SnCustomData snCustomData = new SnCustomData();
             if(snCustomDataOld != null && !elementData.isIsNewPieceDataRow()) {
@@ -1890,7 +1886,7 @@ public class CustomDataCaptureService {
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {
                     SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), 
                             elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(), 
-                            elementData.getBatchNumber());
+                            elementData.getBatchNumber(), elementData.getPieceSequence());
                     if(snCustomDataOld != null) {
                         //Create transaction record
                         SnCustomData snCustomDataTrans = new SnCustomData();
