@@ -10786,3 +10786,4 @@ MERGE=Merge
 MAP_TO_HEADER=Map to Header
 CHOOSE_HEADER_FIELD=Choose Header Field
 MERGE_ALL_SELECTED=Merge All Selected
+DUPLICATE_CH_TYPE_EXISTS = Duplicate CH Type Exists
