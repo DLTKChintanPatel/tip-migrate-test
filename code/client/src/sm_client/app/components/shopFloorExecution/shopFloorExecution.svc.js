@@ -1,4 +1,4 @@
-// LINT_TAG 8FC6F11E9BD4261E066AA4A9DA8D7FBC86D6E8180CF0D4015250CC2C486433D8
+// LINT_TAG F50EB7E367E6F8423EDA0A1AC493C1F278642BC3594BBB399C41F5820B24FDB1
 'use strict';
 import $log from 'hlog';
 
@@ -101,6 +101,10 @@ class ShopFloorExecutionService {
 
     getTraceableConfigList ( params ) {
         return this.dataService.getTraceableConfigList( params ).then( result => result.data );
+    }
+
+    deletePieceData ( params ) {
+        return this.dataService.deletePieceData( params ).then( result => result.data );
     }
 
     getWitnessHistListGridColumns(lang) {

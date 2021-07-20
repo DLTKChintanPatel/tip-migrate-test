@@ -5049,6 +5049,10 @@ class DataService {
         return this.doPut('sn/dataCapture/saveData', params);
     }
 
+    deletePieceData(params) {
+        return this.doPut('sn/dataCapture/deletePieceData', params);
+    }
+
     getSavedCustomElementDataForNc(params) {
         return this.doPut('nc/dataCapture/getSavedData', params);
     }
