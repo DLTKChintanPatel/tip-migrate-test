@@ -1731,12 +1731,13 @@ public class ShopFloorService {
     }
 
     public SFEClockDTO getClockState ( SFEClockRequestDTO req ) {
-
         SFEClockDTO response = new SFEClockDTO();
         SfeClock res = new SfeClock();
         if(req.getLoginId() == null ){
             res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );            
-        }else{
+        } else if (!StringHelper.isNullorEmpty(req.getOperationCode()) && req.getStepOrder() != null && req.getStepOrderSub() != null) {
+            res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
+        } else {
             res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit());
         }
         response.setClock( res );
