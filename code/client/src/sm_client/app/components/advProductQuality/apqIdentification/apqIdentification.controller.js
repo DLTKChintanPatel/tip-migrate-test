@@ -1,4 +1,4 @@
-// LINT_TAG 1CE2643A1A09FED849431C4E11FFAE4D512C40A17C2FC06F2AA1119624187B12
+// LINT_TAG 209C1A3F862BEA1CCDEE014D6634618C5995595C61EF59E3B7BAB0A3C1C8523E
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -869,7 +869,7 @@ class ApqIdentificationController extends AdvProductQualityController {
         return {
             "apqSummary":     this.makeApqTypeValidationFieldsObject(null, null, null, "forceApqSummary"),
             "apqPo":          this.makeApqTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null),
-            "apqLn":          this.makeApqTypeValidationFieldsObject("lockPoLineFld", "poNumberValidate", null),
+            "apqLn":          this.makeApqTypeValidationFieldsObject("lockPoLineFld", null, null),
             "apqSupplier":    this.makeApqTypeValidationFieldsObject("lockSupplierFld", "snValidate", null),
             "siteCode":       this.makeApqTypeValidationFieldsObject("lockSiteCode", null, null),
             "apqPn":          this.makeApqTypeValidationFieldsObject("lockPnFld", "pnValidate", null),
