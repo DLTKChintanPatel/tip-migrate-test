@@ -1,4 +1,4 @@
-// LINT_TAG 17D42AA144D6774DFEEE7AA89FD713D7F13AADD8A98B0E8B417291F921BC0591
+// LINT_TAG 22E479719E66CE7660C836C6BEE0D8C4EC0CA441C997F87FAB9E023702B3A109
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -106,70 +106,86 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     updateRecordsToElementsRelation () {
-        let isValidated = false;
-        isValidated = this.checkValidity(this.customDataCaptureView);
+        let saveOperationDataPromise = this.saveOperationData();
+        Promise.all([ saveOperationDataPromise ]).then(() => {
+            let isValidated = false;
+            isValidated = this.checkValidity(this.customDataCaptureView);
 
-        if ( isValidated ) {
-            if (this.enableCustomDataCapture && (!this.customDataCaptureView || this.customDataCaptureView.length == 0)) {
-                this.messageDialogBoxService.show(this.getVariMessage("THE_OPERATION_IS_ENABLED_FOR_CUSTOM_DATA_CAPTURE_BUT_NO_DATA_SEGMENT_HAS_BEEN_ASSOCIATED"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-            let elementSpecData = [];
-            let operationTimeLapseDataList = [];
-            for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
-                let elementSpec = {};
-                elementSpec.elementId = this.customDataCaptureView[i].elementId;
-                elementSpec.isRequired = this.customDataCaptureView[i].isRequired ? "T" : "F";
-                if (this.customDataCaptureView[i].elementType == "recordAsset") {
-                    elementSpec.recordAssetGroupsGrid = this.customDataCaptureView[i].recordAssetGroupsGrid;
-                    elementSpec.recordAssetGroupsGrid.forEach(item => {
-                        item.screenName = "shopData";
-                        item.GUiElementsId = this.customDataCaptureView[i].elementId;
-                    });
+            if ( isValidated ) {
+                if (this.enableCustomDataCapture && (!this.customDataCaptureView || this.customDataCaptureView.length == 0)) {
+                    this.messageDialogBoxService.show(this.getVariMessage("THE_OPERATION_IS_ENABLED_FOR_CUSTOM_DATA_CAPTURE_BUT_NO_DATA_SEGMENT_HAS_BEEN_ASSOCIATED"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
                 }
-                elementSpecData.push(elementSpec);
-            }
-            if ( this.isDataModified ) {
-                let params = {
-                    "enableDataCapture": this.enableCustomDataCapture,
-                    "moduleFk":          this.operationRecord.goperationPk,
-                    "moduleRev":         this.operationRecord.revision,
-                    "moduleName":        "SN",
-                    "loginId":           this.userData.loginId,
-                    "elementSpecData":   elementSpecData,
-                    "screenName":        "shopData",
-                    "businessUnit":      this.userData.businessUnit
-                };
-                this.saveConfiguration();
-                this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).then( data => {
-                    let message = data.message;
-                    if ( message ) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
-                    } else {
-                        this.operationRecord = data.operationRecord;
-                        this.updateGridResult(this.operationRecord);
+                let elementSpecData = [];
+                let operationTimeLapseDataList = [];
+                for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                    let elementSpec = {};
+                    elementSpec.elementId = this.customDataCaptureView[i].elementId;
+                    elementSpec.isRequired = this.customDataCaptureView[i].isRequired ? "T" : "F";
+                    if (this.customDataCaptureView[i].elementType == "recordAsset") {
+                        elementSpec.recordAssetGroupsGrid = this.customDataCaptureView[i].recordAssetGroupsGrid;
+                        elementSpec.recordAssetGroupsGrid.forEach(item => {
+                            item.screenName = "shopData";
+                            item.GUiElementsId = this.customDataCaptureView[i].elementId;
+                        });
+                    }
+                    elementSpecData.push(elementSpec);
+                }
+                if ( this.isDataModified ) {
+                    let params = {
+                        "enableDataCapture": this.enableCustomDataCapture,
+                        "moduleFk":          this.operationRecord.goperationPk,
+                        "moduleRev":         this.operationRecord.revision,
+                        "moduleName":        "SN",
+                        "loginId":           this.userData.loginId,
+                        "elementSpecData":   elementSpecData,
+                        "screenName":        "shopData",
+                        "businessUnit":      this.userData.businessUnit
+                    };
+                    this.saveConfiguration();
+                    this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).then( data => {
+                        let message = data.message;
+                        if ( message ) {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
+                        } else {
+                            this.operationRecord = data.operationRecord;
+                            this.updateGridResult(this.operationRecord);
 
-                        if ( data.customRecordDetail ) {
-                            this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                            this.dateModified = data.customRecordDetail.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm(data.customRecordDetail.dateModified) : null;
-                            this.whoModified = data.customRecordDetail.whoModified;
-                            this.customRecordRev = data.customRecordDetail.revision;
-                        }
+                            if ( data.customRecordDetail ) {
+                                this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                                this.dateModified = data.customRecordDetail.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm(data.customRecordDetail.dateModified) : null;
+                                this.whoModified = data.customRecordDetail.whoModified;
+                                this.customRecordRev = data.customRecordDetail.revision;
+                            }
 
-                        for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
-                            if ( this.customDataCaptureView[i].elementType === 'timeLapseEvent' ) {
-                                let operationTimeLapseData = [];
-                                operationTimeLapseData = this.getOperationTimeLapseDataList(this.customDataCaptureView[i]);
-                                if ( operationTimeLapseData && operationTimeLapseData.length > 0 ) {
-                                    operationTimeLapseDataList = operationTimeLapseDataList.concat(operationTimeLapseData);
+                            for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                                if ( this.customDataCaptureView[i].elementType === 'timeLapseEvent' ) {
+                                    let operationTimeLapseData = [];
+                                    operationTimeLapseData = this.getOperationTimeLapseDataList(this.customDataCaptureView[i]);
+                                    if ( operationTimeLapseData && operationTimeLapseData.length > 0 ) {
+                                        operationTimeLapseDataList = operationTimeLapseDataList.concat(operationTimeLapseData);
+                                    }
                                 }
                             }
-                        }
 
-                        if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
-                            this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
+                            if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
+                                this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
+                                    this.domain.saveDataDisable = true;
+                                    if (data.operationUpdated) {
+                                        this.updateOperationRevisionForTemplates(this.operationRecord);
+                                        // let formParams = {
+                                        //     "operationRecord": this.operationRecord
+                                        // };
+                                        // openOperationUpdateForm(this, formParams);
+                                    }
+                                    this.loadElements();
+                                });
+                            } else {
+                                this.isDataModified = false;
                                 this.domain.saveDataDisable = true;
+                                this.operationRecord = data.operationRecord;
+                                this.domain.currentSelectedOperationRecord = this.operationRecord;
                                 if (data.operationUpdated) {
                                     this.updateOperationRevisionForTemplates(this.operationRecord);
                                     // let formParams = {
@@ -177,25 +193,70 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                                     // };
                                     // openOperationUpdateForm(this, formParams);
                                 }
-                                this.loadElements();
-                            });
-                        } else {
-                            this.isDataModified = false;
-                            this.domain.saveDataDisable = true;
-                            this.operationRecord = data.operationRecord;
-                            this.domain.currentSelectedOperationRecord = this.operationRecord;
-                            if (data.operationUpdated) {
-                                this.updateOperationRevisionForTemplates(this.operationRecord);
-                                // let formParams = {
-                                //     "operationRecord": this.operationRecord
-                                // };
-                                // openOperationUpdateForm(this, formParams);
                             }
                         }
-                    }
-                } );
+                    } );
+                }
             }
+        });
+    }
+
+    saveOperationData() {
+        if (this.operationRecord && this.operationRecord.operationCode) {
+            if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
+                this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";
+                this.operationRecord.cloneAssociatedSpecInst = this.operationRecord.cloneAssociatedSpecInst == false ? "F" : "T";
+                this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
+                this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == true ? "T" : "F";
+                this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
+                let params = {
+                    "isOperationCodeDetailUpdated":   true,
+                    "isOpCodeToSkillLevelRelUpdated": false,
+                    "isOpCodeToDefectCodeRelUpdated": false,
+                    "operationRecord":                this.operationRecord,
+                    "opeartionCodeToSkillLevelList":  [],
+                    "operationCodeToDefectCodeList":  [],
+                    "requiredToolsList":              this.requiredToolsList
+                };
+                return this.operationCustomDataCaptureService.saveOrUpdateOperationCodeData(params).then(data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element("#operationCustomDataCaptureWarningModal").modal("show");
+                    } else {
+                        this.operationRecord = data.operationRecord;
+                        this.operationRecord.commonOperation = data.operationRecord.commonOperation == 'T' ? true : false;
+                        this.operationRecord.cloneAssociatedSpecInst = data.operationRecord.cloneAssociatedSpecInst == 'T' ? true : false;
+                        this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
+                        this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm(this.operationRecord.dateModified) : null;
+                        this.requiredToolsList = data.requiredToolsList;
+                        this.domain.currentSelectedOperationRecord = this.operationRecord;
+                        this.originalOperationRecord = angular.copy(this.operationRecord);
+                        this.isNew = false;
+                    }
+                });
+            } else {
+                deferred.resolve([]);
+                return deferred.promise;
+            }
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
         }
+    }
+
+    getOpRequiredToolsGridList(record) {
+        let params = {
+            "operationCode": record.operationCode,
+            "revision":      record.revision,
+            "businessUnit":  record.businessUnit
+        };
+        this.operationCustomDataCaptureService.getOpRequiredToolsGridList(params).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.requiredToolsList = res.opCritRequiredToolList ? res.opCritRequiredToolList : [];
+            }
+        });
     }
 
     updateOperationRevisionForTemplates(operationRecord) {
@@ -499,6 +560,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             { "id": 'spcDataEntry', "name": this.vari[0].SPC_DATA_ENTRY }
         ],
         this.selectedElementType = { "id": 'input', "name": this.vari[0].TEXT_FIELD }; //This sets the default value of the select in the ui
+
+        if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
+            this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
+        }
+
+        if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
+            this.getOpRequiredToolsGridList(this.domain.currentSelectedOperationRecord);
+        }
     }
 
     clickPlus () {
