@@ -1,4 +1,4 @@
-// LINT_TAG D3F7F94A031027AAF6ADAA6A81850E772BE4F0C7A0CE56CB0EB0BEF483F2BC4E
+// LINT_TAG 93ADC85DE6384085E1AAC75F593505B4345B217A07D13B5EBD65B5E9A38EA880
 'use strict';
 import $log from 'hlog';
 
@@ -25,6 +25,10 @@ class OperationCustomDataCaptureService {
 
     updateOpenWOWithOperationRoutingRecords ( params ) {
         return this.dataService.updateOpenWOWithOperationRoutingRecords( params ).then( result => result.data );
+    }
+
+    getOpRequiredToolsGridList(params) {
+        return this.dataService.getOpCriteriaReqToolList(params).then(result => result.data);
     }
 
     getAuditTrailListGridColumns ( lang ) {
