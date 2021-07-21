@@ -1,4 +1,4 @@
-// LINT_TAG 4182D447D2A779745C0578E29A6B59DA7DFEDE5191456F992D830077E3655DFF
+// LINT_TAG 1503B5CF43AB11FDA8DA799AF0A60ACFA7C4CF5B28BA2850EC1A7F3568CBB193
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -185,7 +185,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
             }
         };
 
-        if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig) {
+        if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
                 "disabled": true,
             };
@@ -384,6 +384,12 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 this.enableDisableFields();
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
+                    if (!this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                        this.disableValidationIcons(this.criticalView);
+                        this.disableValidationIcons(this.inventoryView);
+                        this.disableValidationIcons(this.contractView);
+                        this.disableValidationIcons(this.GTDrawerView);
+                    }
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
@@ -478,12 +484,14 @@ class GTMasterPropertyRecordController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
-        self.updateCustomElementValidations(self);
-        self.gttypedomain.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
-        self.gttypedomain.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
-        self.gttypedomain.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
+        if (self.gttypedomain && self.gttypedomain.screenIsViewOnly == false) {
+            self.updateCustomElementValidations(self);
+            self.gttypedomain.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
+            self.gttypedomain.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
+            self.gttypedomain.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
 
-        self.gttypedomain.setRecordEdited();
+            self.gttypedomain.setRecordEdited();
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
