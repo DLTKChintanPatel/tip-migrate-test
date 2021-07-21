@@ -1,4 +1,4 @@
-// LINT_TAG F6F1B746254A66AD18ABF4C14490C7BDB9F21CC4A74299B700B9244406F79A9F
+// LINT_TAG 49BA22808F707C5E88E647A8502B8A1A9EF5B8F5BA78ABBD276AB6901B30E356
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -3160,7 +3160,7 @@ class NonconformanceController extends ComponentController {
         $log.info("isElementValid --> " + element);
         let key = this.ncLineItem.ncLetter + (this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : '');
         let customElementData = this.customElementDataByLetter[key];
-        if (element.isRequired && element.isCustomElement && customElementData && this.isNullOrEmpty(customElementData[element.bindValue])) {
+        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
