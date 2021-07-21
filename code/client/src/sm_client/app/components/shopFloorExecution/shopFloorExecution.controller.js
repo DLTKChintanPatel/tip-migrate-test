@@ -2560,6 +2560,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     shopData() {
+        runClockOn( this.userData.loginId, this.domain, this).then( result => {
+            $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
+            if ( result.clockedOn ) {
+                this.getClockState();
+            }
         angular.element("#shopDataModal").modal("show");
         setTimeout(() => {
             angular.element('#mtffopnote').trigger('click');
@@ -2602,6 +2607,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.materialExpirViewOverrideGridData = [];
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
         this.filterChange(this);
+        });
     }
 
     applyValue () {
