@@ -2992,7 +2992,9 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key":             "PO_LINE_NUMBER"
+            "helpdoc_key":             "PO_LINE_NUMBER",
+            "integerLen":              10,
+            "floatLen":                0
         },
         {
             "id":                      "releaseNum",
@@ -3149,7 +3151,8 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER"
+            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
+            "maxlength":               10
         },
         {
             "id":                      "stepOrderSub",
@@ -3167,7 +3170,8 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER"
+            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
+            "maxlength":               10
         },
         {
             "id":                      "workCenter",
