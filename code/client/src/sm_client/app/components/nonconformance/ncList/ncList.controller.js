@@ -9,6 +9,7 @@ import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/mass
 import { setupConditionFormat, openConditionFormat } from '../../common/conditionFormat/conditionFormat.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 import moment from 'moment';
 
 class NcListController extends NonconformanceController {
@@ -640,7 +641,18 @@ class NcListController extends NonconformanceController {
                     this.domain.ncTypeObject = data.data.ncType;
                     this.domain.ncTypeExt = data.data.ncTypeExt;
                     if (navigateToPage && rowData) {
-                        self.navigateToIdentificationTab(rowData);
+                        if(this.domain.locus === 'SFE') {
+                            runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                                $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
+                                if ( result.clockedOn ) {
+                                    this.getClockState();
+                                }
+                                self.navigateToIdentificationTab(rowData);
+                            });
+                        } else {
+                            self.navigateToIdentificationTab(rowData);
+                        }
+                        
                     }
                 }
             });
