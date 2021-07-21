@@ -311,6 +311,19 @@ class SFEClockController extends ComponentController {
             let params = {};
             let rows = gridGetSelectedRowsDataAll(this.sfeClockGridContainer);
             if (rows && rows.length > 0) {
+                let rowsToDeslect = [];
+                for(let clockIndex in rows) {
+                    if(rows[clockIndex].loginid != this.loginid ) {
+                        rowsToDeslect.push(rows[clockIndex]);
+                    }
+                }
+                if(rowsToDeslect.length > 0) {
+                    let gridInstance = getGridInstance( this.sfeClockGridContainer );
+                    if( gridInstance ) {
+                        gridInstance.deselectRows(rowsToDeslect);
+                        this.messageDialogBoxService.show("ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
                 params.businessUnit = this.userData.businessUnit;
                 params.sfeClockList = rows;
                 this.dataService.saveMultiClockOffRecords(params).then( result => {
@@ -322,14 +335,16 @@ class SFEClockController extends ComponentController {
                         let gridInstance = getGridInstance( this.sfeClockGridContainer );
                         if( gridInstance ) {
                             gridInstance.deselectAll();
-                        this.messageDialogBoxService.show("CLOCKED_OFF_RECORDS_SUCCESS", this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.messageDialogBoxService.show("CLOCKED_OFF_RECORDS_SUCCESS", this.enums.MESSAGE_DIALOG_BOX.OK);
                             for(let row in rows) {
                                 rows[row].highlightGray = true;
-                    }
+                                }
                             gridInstance.repaint();
                         }
                     }
                 });
+            }
+                
             }
         } else {
             this.userId = this.loginid;
