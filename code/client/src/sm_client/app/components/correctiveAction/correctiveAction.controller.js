@@ -2264,7 +2264,7 @@ class CorrectiveActionController extends ComponentController {
     isCustomElementValid(element, chLetter) {
         $log.info("isElementValid --> " + element);
         let customElementData = this.customElementDataByLetter[chLetter];
-        if (element.isRequired && element.isCustomElement && customElementData && this.isNullOrEmpty(customElementData[element.bindValue])) {
+        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
