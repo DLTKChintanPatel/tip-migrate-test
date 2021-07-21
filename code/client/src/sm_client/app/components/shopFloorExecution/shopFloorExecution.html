@@ -927,8 +927,8 @@
                         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
                         <div class="pull-right" style="display:inline-block; margin-left:10px">
-                            <button class="btn" title="New" ng-if="vm.domain.currentOperationInfo.operation.allowEditPieceLevelData == 'F' && vm.pieceLevelElementsGridCanEdit"  ng-disabled="vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps" ng-click="vm.addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title= "delete" ng-if="vm.domain.currentOperationInfo.operation.allowEditPieceLevelData == 'F' && vm.pieceLevelElementsGridCanEdit"  ng-disabled="vm.isCustomElementEdited || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps" ng-click="vm.openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i>
+                            <button class="btn" title="New" ng-if="vm.domain.currentOperationInfo.operation.allowEditPieceLevelData == 'T' && vm.pieceLevelElementsGridCanEdit"  ng-disabled="vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps" ng-click="vm.addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title= "delete" ng-if="vm.domain.currentOperationInfo.operation.allowEditPieceLevelData == 'T' && vm.pieceLevelElementsGridCanEdit"  ng-disabled="vm.isCustomElementEdited || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps" ng-click="vm.openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <tipgrid 
