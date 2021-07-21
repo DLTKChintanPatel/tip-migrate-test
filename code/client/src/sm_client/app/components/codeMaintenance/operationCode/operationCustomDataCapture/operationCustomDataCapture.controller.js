@@ -1,4 +1,4 @@
-// LINT_TAG 22E479719E66CE7660C836C6BEE0D8C4EC0CA441C997F87FAB9E023702B3A109
+// LINT_TAG 848287E4FB2F7A860DBD755038D4B9D8B2215E32DBDFFB1E628E14CE6E691679
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -562,7 +562,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.selectedElementType = { "id": 'input', "name": this.vari[0].TEXT_FIELD }; //This sets the default value of the select in the ui
 
         if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
-            this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
+            this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
     }
 
         if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
