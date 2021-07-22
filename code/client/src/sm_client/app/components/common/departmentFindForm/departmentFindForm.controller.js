@@ -138,9 +138,9 @@ class DepartmentFindFormController {
 
 export function openDepartmentFindForm(pageScope) {
     angular.element('#departmentQuery').modal('show');
-    angular.element('#departmentQuery').trigger('click');
+    angular.element('#fndDeptQueryList').trigger('click');
     parentScope = pageScope;
-    openTab(event, 'findDepartmentQuery');
+    //openTab(event, 'findDepartmentQuery');
 }
 
 export default DepartmentFindFormController;
