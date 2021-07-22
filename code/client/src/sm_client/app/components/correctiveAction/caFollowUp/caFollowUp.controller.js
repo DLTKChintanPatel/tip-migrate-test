@@ -1,4 +1,4 @@
-// LINT_TAG 64DF1AEE4EA47B89F482164B6EB01B9473F3668939C2B2D71E6C5A0124E63D68
+// LINT_TAG 11FB0F19C5EF478DDAAACDE072F5413578CAE0F9CFED041F90004E6EEEEA173
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1293,7 +1293,7 @@ class CaFollowUpController extends CorrectiveActionController {
 
     isElementValid(element) {
         $log.info("isElementValid");
-        if (element.isRequired && (element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue]))) {
+        if (element.isRequired && (element.isCustomElement && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(this.customElementData[element.bindValue])))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
