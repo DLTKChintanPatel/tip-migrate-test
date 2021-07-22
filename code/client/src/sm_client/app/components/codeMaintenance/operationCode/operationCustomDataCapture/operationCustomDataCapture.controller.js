@@ -1,4 +1,4 @@
-// LINT_TAG 848287E4FB2F7A860DBD755038D4B9D8B2215E32DBDFFB1E628E14CE6E691679
+// LINT_TAG 9E2E3B125F6572800816C3E4D2528A1D1219359F4D5D085FE5A3A4288F34146C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -185,6 +185,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             this.isDataModified = false;
                             this.domain.saveDataDisable = true;
                             this.operationRecord = data.operationRecord;
+                                if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
+                                    this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
+                                }
                             this.domain.currentSelectedOperationRecord = this.operationRecord;
                             if (data.operationUpdated) {
                                 this.updateOperationRevisionForTemplates(this.operationRecord);
