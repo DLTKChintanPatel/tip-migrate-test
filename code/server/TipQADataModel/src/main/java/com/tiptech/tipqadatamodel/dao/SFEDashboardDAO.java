@@ -63,9 +63,7 @@ public class SFEDashboardDAO extends BaseDAO {
             sql.append("MAX(CLOCKIN) AS MAX_CLOCKIN, MAX(ISNULL(CLOCKOUT, '2999-12-31')) AS MAX_CLOCKOUT \n");
         }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("CAST(SUM((((COALESCE(X.CLOCKOUT, SYSDATE))- X.CLOCKIN) *1440))AS DECIMAL(10,2)) AS DURATION,\n");
-            //   sql.append("NVL(((S.CLOCK_OUT_TIME - S.CLOCK_IN_TIME)*1440),0) AS DURATION ,\n");
             sql.append("MAX(CLOCKIN) AS MAX_CLOCKIN, MAX(NVL(CLOCKOUT, TO_DATE('2999-12-31', 'YYYY-MM-DD'))) AS MAX_CLOCKOUT \n");
-            //sql.append("MAX(CLOCKIN) AS MAX_CLOCKIN, MAX(CLOCKOUT) AS MAX_CLOCKOUT \n");
         }
         sql.append("FROM ( \n");
         sql.append("SELECT LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, CLOCK_IN_OUT_TIME AS CLOCKIN, TRANSACT_TYPE, \n");
