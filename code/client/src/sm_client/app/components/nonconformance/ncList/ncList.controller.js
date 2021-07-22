@@ -641,18 +641,7 @@ class NcListController extends NonconformanceController {
                     this.domain.ncTypeObject = data.data.ncType;
                     this.domain.ncTypeExt = data.data.ncTypeExt;
                     if (navigateToPage && rowData) {
-                        if(this.domain.locus === 'SFE') {
-                            runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                                $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
-                                if ( result.clockedOn ) {
-                                    this.getClockState();
-                                }
-                                self.navigateToIdentificationTab(rowData);
-                            });
-                        } else {
-                            self.navigateToIdentificationTab(rowData);
-                        }
-                        
+                        self.navigateToIdentificationTab(rowData);
                     }
                 }
             });
@@ -914,20 +903,38 @@ class NcListController extends NonconformanceController {
         this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C') ? true : false;
     }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                // this.saveData();
-                if ((!super.getGoingToState().includes("app.nonconformance"))) {
-                    if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
-                        super.unlockNc(this.domain.getNcData().ncsn, true);
+                this.goingToStateWithoutSaving = super.getGoingToState();
+                this.goingToStateParam = super.getGoingToStateParams();
+                if (event && this.domain.isShopFloorNc && 
+                !this.alreadyWarnedForClockOn && 
+                (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
+                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                        this.alreadyWarnedForClockOn = true
+                        if ( result.clockedOn ) {
+                            this.getClockState();
+                        }
+                        this.timeout(() => {
+                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                        }, 100);
+                    });
+                    event.preventDefault();
+                    break;
+                } else {
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
+                    // this.saveData();
+                    if ((!super.getGoingToState().includes("app.nonconformance"))) {
+                        if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                            super.unlockNc(this.domain.getNcData().ncsn, true);
+                        }
                     }
+                    doLogout = false;
                 }
-                doLogout = false;
                 break;
             case "tip:download":
                 doLogout = false;

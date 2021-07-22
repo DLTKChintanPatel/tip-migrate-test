@@ -13563,20 +13563,26 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
-        let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
-        if (orderQty == this.domain.totalBatchQty) {
-            let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
-            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
-        if (!this.domain.isTimeLapseElementInStep || this.domain.workOrderSerializable) {
-            this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction);
-            return;
-        }
-        let dataGrid = getGridInstance(this.domain.timeLapseNonSerializedBatchSelectGridContainer);
-        dataGrid.deselectAll();
-        this.domain.currentSelectedTimeLapseBatchRecord = null;
-        angular.element('#timeLapseNonSerializedBatchSelectPrompt').modal('show');
+        runClockOn( this.userData.loginId, this.domain, this).then( result => {
+            $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+            if ( result.clockedOn ) {
+                this.getClockState();
+            }
+            let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
+            if (orderQty == this.domain.totalBatchQty) {
+                let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
+                this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+            if (!this.domain.isTimeLapseElementInStep || this.domain.workOrderSerializable) {
+                this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction);
+                return;
+            }
+            let dataGrid = getGridInstance(this.domain.timeLapseNonSerializedBatchSelectGridContainer);
+            dataGrid.deselectAll();
+            this.domain.currentSelectedTimeLapseBatchRecord = null;
+            angular.element('#timeLapseNonSerializedBatchSelectPrompt').modal('show');
+        });
     }
 
     selectSerialClicked(groupManagementInfo) {
@@ -14036,18 +14042,24 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkTraceability() {
-        let wparams = {
-            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.shopFloorExecutionService.getTraceableConfigList(wparams).then(data => {
-            let message = data.message;
-            if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#sfeWarningMess').modal('show');
-            } else {
-                this.recordTraceability();
+        runClockOn( this.userData.loginId, this.domain, this).then( result => {
+            $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+            if ( result.clockedOn ) {
+                this.getClockState();
             }
+            let wparams = {
+                "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.shopFloorExecutionService.getTraceableConfigList(wparams).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    this.recordTraceability();
+                }
+            });
         });
     }
 

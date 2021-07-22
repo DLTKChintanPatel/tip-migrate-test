@@ -1546,17 +1546,7 @@ class IpInspectController extends ComponentController {
                     default:
                         break;
                 }
-                if(this.domain.locus === 'SFE') {
-                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
-                        if ( result.clockedOn ) {
-                            this.getClockState();
-                        }
-                        this.$state.go( dest );
-                    });
-                } else {
-                    this.$state.go( dest );
-                }
+                this.$state.go( dest );
             }
         }
     }
