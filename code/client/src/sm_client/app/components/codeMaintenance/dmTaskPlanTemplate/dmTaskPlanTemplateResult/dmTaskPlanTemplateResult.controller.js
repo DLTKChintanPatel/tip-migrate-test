@@ -379,7 +379,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
                                     self.domain.relationRecordEdited = true;
+                                    options.data.taskCode = e.value.toUpperCase();
                                     self.refreshDataGrid();
+                                    self.findDmTaskCodes(options.data.taskCode);
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
@@ -842,6 +844,26 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    findDmTaskCodes(taskCode) {
+        this.taskCodeListGridData = [];
+        let params = {
+            "taskCode":     taskCode,
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        if(this.domain.fromModule == 'APQ') {
+            params.appliesToAPQ = 'T';
+        }
+        if(this.domain.fromModule == 'DM') {
+            params.appliesToDM = 'T';
+        }
+        this.dataService.getMDTaskCode(params).then(data => {
+            if (!data.data.message && data.data.dmTaskCodeList && data.data.dmTaskCodeList.length > 0) {
+                this.dmTaskCodeFindFormGridClickOK(data.data.dmTaskCodeList);
+            }
+        });
     }
 }
 
