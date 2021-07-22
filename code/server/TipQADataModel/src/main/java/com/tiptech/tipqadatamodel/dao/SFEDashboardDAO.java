@@ -131,14 +131,17 @@ public class SFEDashboardDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT * FROM ( \n");
         sql.append("SELECT DISTINCT Z.LOGINID,Z.WORK_ORDER,Z.OPERATION_CODE,Z.STEP_ORDER,  \n");
-        sql.append("Z.MAX_CLOCKIN, CASE WHEN Z.MAX_CLOCKOUT=TO_DATE('2999-12-31', 'YYYY-MM-DD') THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
-        sql.append("Z.DURATION , \n");
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("Z.MAX_CLOCKIN, CASE WHEN Z.MAX_CLOCKOUT='2999-12-31' THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
+            sql.append("Z.DURATION , \n");
             sql.append("ISNULL(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when ISNULL(W.OPERATION_HOURS,0) = 0 then 0 else \n");
             sql.append("CAST(Z.DURATION/(ISNULL(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA \n");
         }
         else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("Z.MAX_CLOCKIN, CASE WHEN Z.MAX_CLOCKOUT=TO_DATE('2999-12-31', 'YYYY-MM-DD') THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
+            sql.append("Z.DURATION , \n");
             sql.append("COALESCE(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when COALESCE(W.OPERATION_HOURS,0) = 0 then 0 else \n");
             sql.append("CAST(Z.DURATION/(COALESCE(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA \n");
