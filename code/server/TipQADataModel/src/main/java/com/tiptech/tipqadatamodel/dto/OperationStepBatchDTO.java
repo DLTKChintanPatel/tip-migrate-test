@@ -43,7 +43,7 @@ public class OperationStepBatchDTO {
     private BigDecimal closedNcCount;
     private BigDecimal openFailchainNcCount;
     private String manufacturingPlanRequired;
-
+    private String operator;
     private long gworkOrderOperStepsPk;
 
     //Group related fields
@@ -567,5 +567,13 @@ public class OperationStepBatchDTO {
 
     public void setSerialNum(String serialNum) {
         this.serialNum = serialNum;
+    }
+
+    public String getOperator() {
+        return operator;
+    }
+
+    public void setOperator(String operator) {
+        this.operator = operator;
     }
 }

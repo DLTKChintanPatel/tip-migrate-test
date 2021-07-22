@@ -37,7 +37,7 @@ public class SFEDashboardRecentActivityDataDTO  extends BaseDTO implements Seria
         this.stepOrder = (element[3] != null ) ? (BigDecimal) element[3] : BigDecimal.ZERO;
         this.clockOn = (Date) element[4];
         this.clockOff =(Date) element[5];
-        
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             this.duration = (element[6] != null) ? BigDecimal.valueOf(((Number) element[6]).longValue()) : BigDecimal.ZERO;
         } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
