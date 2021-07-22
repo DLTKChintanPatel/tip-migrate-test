@@ -1,4 +1,4 @@
-// LINT_TAG 24E962410728DEB9F1887EB9FEE6E5CF12F7FA81665EECCB5C406EB6587E0F59
+// LINT_TAG B2065290076E269A01F0F1A2410E82D9838C4565130DB7280D41B370416AC11E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6343,6 +6343,10 @@ public class InterfaceToTipQaDataService {
                 newRecord = true;
             } else if ("D".equals(stgReceiver.getTransType())) {
                 riRecord.setRStatus("I");
+                receivingDAO.saveRiRecord(riRecord);
+            } else if (stgReceiver.getLotQty() != null && stgReceiver.getLotQty().compareTo(BigDecimal.ZERO) == 0) {
+                riRecord.setRStatus("I");
+                riRecord.setLotQty(BigDecimal.ZERO);
                 receivingDAO.saveRiRecord(riRecord);
             }
 
