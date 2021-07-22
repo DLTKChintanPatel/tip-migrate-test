@@ -1,4 +1,4 @@
-// LINT_TAG 3F1D54F0567E2B41B7A79EC3646AF28525D2C1FE169D5B56067C1D28217AF89B
+// LINT_TAG 78442A2C7ADB59EBCDD76EEB781B0F328C252979F4BB52175CE99672FF7E43D
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -187,7 +187,7 @@ class GTMasterToolStatusController extends GTMasterController {
             }
         };
 
-        if (this.userData.isWebAdmin == false || !this.isFromGtMasterUIConfig) {
+        if (this.userData.isWebAdmin == false || !this.isFromGtMasterUIConfig || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
                 "disabled": true,
             };
@@ -435,6 +435,12 @@ class GTMasterToolStatusController extends GTMasterController {
 
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
+                    if (!this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                        this.disableValidationIcons(this.criticalView);
+                        this.disableValidationIcons(this.calibrationDueView);
+                        this.disableValidationIcons(this.commentView);
+                        this.disableValidationIcons(this.GTDrawerView);
+                    }
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
@@ -518,10 +524,12 @@ class GTMasterToolStatusController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
-        self.updateCustomElementValidations(self);
-        //does not seem to have any validations
-        self.gttypedomain.gtType.statusValidate = self.lookUpUIElementById.gtStatusCode.validationType;
-        self.gttypedomain.setRecordEdited();
+        if (self.gttypedomain && self.gttypedomain.screenIsViewOnly == false) {
+            self.updateCustomElementValidations(self);
+            //does not seem to have any validations
+            self.gttypedomain.gtType.statusValidate = self.lookUpUIElementById.gtStatusCode.validationType;
+            self.gttypedomain.setRecordEdited();
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

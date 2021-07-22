@@ -2588,47 +2588,53 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     shopData() {
-        angular.element("#shopDataModal").modal("show");
-        setTimeout(() => {
-            angular.element('#mtffopnote').trigger('click');
-        }, 1);
-        this.setFocusToBarcodeInput("barCodeInputShopDataModal");
-        this.loadPartNumberRecord();
-        this.customCalcNeedToBeSaved = false;
-        this.domain.currentSelectedBatchIndex = 0;
-        //Load custom data capture elements
-        let promise1 = this.loadCustomElements();
-        let promise2 = this.loadSnTransHist();
-        let promise3 = this.getWorkOrderSerialNumbers();
-        Promise.all([ promise1, promise2, promise3 ]).then(data => {
-            this.dataCaptureIndex = this.snTransHistSnList.length - 1;
-            if (this.domain.workOrderSerializable) {
-                this.validateNcWorkFlowHoldStatus({}, this.domain.workOrderSerialNumbers.map(item => item.serialnum));
+        runClockOn( this.userData.loginId, this.domain, this).then( result => {
+            $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
+            if ( result.clockedOn ) {
+                this.getClockState();
             }
-            this.getSavedElementsData();
-            this.loadUILayout();
-            this.loadPieceLevelDataCaptureGrid();
-            if (this.domain.workOrderSerializable) {
-                this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
-            } else {
-                this.domain.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
-            }
+            angular.element("#shopDataModal").modal("show");
+            setTimeout(() => {
+                angular.element('#mtffopnote').trigger('click');
+            }, 1);
+            this.setFocusToBarcodeInput("barCodeInputShopDataModal");
+            this.loadPartNumberRecord();
+            this.customCalcNeedToBeSaved = false;
+            this.domain.currentSelectedBatchIndex = 0;
+            //Load custom data capture elements
+            let promise1 = this.loadCustomElements();
+            let promise2 = this.loadSnTransHist();
+            let promise3 = this.getWorkOrderSerialNumbers();
+            Promise.all([ promise1, promise2, promise3 ]).then(data => {
+                this.dataCaptureIndex = this.snTransHistSnList.length - 1;
+                if (this.domain.workOrderSerializable) {
+                    this.validateNcWorkFlowHoldStatus({}, this.domain.workOrderSerialNumbers.map(item => item.serialnum));
+                }
+                this.getSavedElementsData();
+                this.loadUILayout();
+                this.loadPieceLevelDataCaptureGrid();
+                if (this.domain.workOrderSerializable) {
+                    this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
+                } else {
+                    this.domain.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
+                }
+            });
+            this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
+            this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
+            this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
+            this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly || this.domain.readonlyOpSteps;
+            this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
+            this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
+            this.lowerLevelTransactionTypeList = [];
+            this.lowerLevelTransactMaterialGridData = [];
+            this.domain.isTimeLapseElementInStep = false;
+            this.domain.timeLapseElementIndex = null;
+            //Load operation notes data
+            this.getOperationNotesData();
+            this.materialExpirViewOverrideGridData = [];
+            this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
+            this.filterChange(this);
         });
-        this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
-        this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
-        this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly || this.domain.readonlyOpSteps;
-        this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
-        this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
-        this.lowerLevelTransactionTypeList = [];
-        this.lowerLevelTransactMaterialGridData = [];
-        this.domain.isTimeLapseElementInStep = false;
-        this.domain.timeLapseElementIndex = null;
-        //Load operation notes data
-        this.getOperationNotesData();
-        this.materialExpirViewOverrideGridData = [];
-        this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
-        this.filterChange(this);
     }
 
     applyValue () {
@@ -13550,20 +13556,26 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     createBatchClicked(groupManagementInfo, isFromSfeInstruction) {
-        let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
-        if (orderQty == this.domain.totalBatchQty) {
-            let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
-            this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
-        if (!this.domain.isTimeLapseElementInStep || this.domain.workOrderSerializable) {
-            this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction);
-            return;
-        }
-        let dataGrid = getGridInstance(this.domain.timeLapseNonSerializedBatchSelectGridContainer);
-        dataGrid.deselectAll();
-        this.domain.currentSelectedTimeLapseBatchRecord = null;
-        angular.element('#timeLapseNonSerializedBatchSelectPrompt').modal('show');
+        runClockOn( this.userData.loginId, this.domain, this).then( result => {
+            $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+            if ( result.clockedOn ) {
+                this.getClockState();
+            }
+            let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
+            if (orderQty == this.domain.totalBatchQty) {
+                let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
+                this.domain.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+            if (!this.domain.isTimeLapseElementInStep || this.domain.workOrderSerializable) {
+                this.initiateNewBatchRecord(groupManagementInfo, isFromSfeInstruction);
+                return;
+            }
+            let dataGrid = getGridInstance(this.domain.timeLapseNonSerializedBatchSelectGridContainer);
+            dataGrid.deselectAll();
+            this.domain.currentSelectedTimeLapseBatchRecord = null;
+            angular.element('#timeLapseNonSerializedBatchSelectPrompt').modal('show');
+        });
     }
 
     selectSerialClicked(groupManagementInfo) {
@@ -14023,18 +14035,24 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkTraceability() {
-        let wparams = {
-            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.shopFloorExecutionService.getTraceableConfigList(wparams).then(data => {
-            let message = data.message;
-            if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#sfeWarningMess').modal('show');
-            } else {
-                this.recordTraceability();
+        runClockOn( this.userData.loginId, this.domain, this).then( result => {
+            $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
+            if ( result.clockedOn ) {
+                this.getClockState();
             }
+            let wparams = {
+                "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.shopFloorExecutionService.getTraceableConfigList(wparams).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    this.recordTraceability();
+                }
+            });
         });
     }
 
