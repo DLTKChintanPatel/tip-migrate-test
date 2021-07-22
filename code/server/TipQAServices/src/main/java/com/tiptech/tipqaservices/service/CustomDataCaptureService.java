@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.QChoice;
@@ -721,10 +722,12 @@ public class CustomDataCaptureService {
                     List<GOperation> oplist = operationDAO.getOperationCodeQueryResult(session, operationCodeRequest, businessUnits).getOperationCodeList();
                     if(oplist.size() > 0){
                         GOperation operation = oplist.get(0);
+                        List<OpCritRequiredTools> results = operationDAO.getOpCriteriaReqToolList(operation.getOperationCode(),
+                                operation.getRevision(), operation.getBusinessUnit());
                         operation.setRevision(operation.getRevision() + 1);
                         operation.setDateModified(currentDate);
                         operation.setWhoModified(request.getLoginId());
-                        operationDAO.saveOrUpdateOperationCode(session, operation, false);
+                        operationDAO.updateOperationCode(session, operation, results);
                         response.setOperationRecord(operation);
                         response.setOperationUpdated(Boolean.TRUE);
                     }
