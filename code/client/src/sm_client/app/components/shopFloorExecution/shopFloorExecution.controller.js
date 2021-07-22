@@ -2910,7 +2910,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         };
-       
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady - getPieceLevelElementsGridConfig' );
@@ -2952,7 +2952,7 @@ class ShopFloorExecutionController extends ComponentController {
         return gridConfig;
     }
 
-    addNewPieceData() { 
+    addNewPieceData() {
         let maxSequenceList = [];
         if (this.maxSequence == null) {
             for (let i = 0 ; i < this.customElementsDataFromDb.length; i++ ) {
@@ -3877,6 +3877,13 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'alternateGrp',
                 "caption":   lang.ALTERNATE_GROUP
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang.OPERATOR,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
@@ -6515,7 +6522,7 @@ class ShopFloorExecutionController extends ComponentController {
                     let serialNumber = (this.domain.currentBatchSerialNumbers && this.domain.currentBatchSerialNumbers[i]  && this.domain.currentBatchSerialNumbers[i].serialnum) ? this.domain.currentBatchSerialNumbers[i].serialnum : "Piece " + ( i + 1 );
                     if (serialNumber == dataFromDb[j].serialNum && batchNumber == dataFromDb[j].batchNumber && dataFromDb[j].pieceSequence != null && !peiceSequenceList.has(dataFromDb[j].pieceSequence)) {
                         let rowData = {
-                            "serialNum": 
+                            "serialNum":
                                     (this.domain.currentBatchSerialNumbers
                                     && this.domain.currentBatchSerialNumbers[i]
                                     && this.domain.currentBatchSerialNumbers[i].serialnum) ? this.domain.currentBatchSerialNumbers[i].serialnum : "Piece " + ( i + 1 ),
@@ -6526,7 +6533,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.pieceLevelElementsGridData.push(rowData);
                         peiceSequenceList.add(dataFromDb[j].pieceSequence);
                     }
-                }   
+                }
             }
             //Assign dataField in grid list
             for (let i = 0; i < this.pieceLevelDataCaptureView.length; i++) {
@@ -8794,7 +8801,7 @@ class ShopFloorExecutionController extends ComponentController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.sendWoMaterialTransactToOracle) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openItemNumberFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -16356,13 +16363,13 @@ class ShopFloorExecutionController extends ComponentController {
             <div class="row" style="padding-top: 5px;">
                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                     <!--+ element.id-->
-                    <tipgrid 
+                    <tipgrid
                         gridcontainer="vm.sfeTimeLapseInfoGridContainer + element.id"
                         gridconfig="vm.timeLapseInfoGridConfig"
-                        results="vm.timeLapseInfoGridDataCollection[element.id]" 
+                        results="vm.timeLapseInfoGridDataCollection[element.id]"
                         gridcanedit="false"
-                        stategenericname="vm.sfeTimeLapseInfoGridGenericName" 
-                        lang="vm.vari[0]" 
+                        stategenericname="vm.sfeTimeLapseInfoGridGenericName"
+                        lang="vm.vari[0]"
                         pagescope="vm">
                     </tipgrid>
                 </div>

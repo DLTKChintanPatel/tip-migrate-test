@@ -357,6 +357,13 @@ class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'alternateGrp',
                 "caption":   lang.ALTERNATE_GROUP
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang.OPERATOR,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
