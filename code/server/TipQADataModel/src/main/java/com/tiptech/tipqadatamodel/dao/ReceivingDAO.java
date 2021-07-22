@@ -1,4 +1,4 @@
-// LINT_TAG F73D141B2A0A7B0A2A411728E05993D227DF300B27EE22BF0BFC035C0D0D6018
+// LINT_TAG E0F1496C0AC9BBB837DFB60E21FB6A8935979EA227FB8902B3E283935719562D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2530,6 +2530,95 @@ public class ReceivingDAO extends BaseDAO {
         }
         return response;
     }
+
+
+    @Transactional
+    public List<RiTransact> getRiTransactForListActive(Session session, String partNum, List<String> buList, String receiverNum, List<String> serialNums) {
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append("SELECT rt.RECEIVER_NUM, rt.PART_NUMBER, rt.BEGINNING_SN, rt.ENDING_SN, rt.ACTION, rt.R_STATUS, \n"
+                + "       rt.WHO_RESP, rt.QTY_SN, rt.RI_NCSN, rt.DATE_TRANSACT, rt.RI_TRANSACT_SN, rt.BUSINESS_UNIT, rt.SUPPLIER_SN,  \n"
+                + "       rt.USED_IN_RECEIPT, rt.UID_CONFIRMED, rt.DATE_CONFIRMED, rt.WHO_CONFIRMED, rt.STORED_UID, rt.DATE_CODE, \n"
+                + "       rt.LOT_CODE, rt.HEAT_CODE, rt.TRACE_CODE, rt.RAW_UID, rt.CONCATENATED_UID, rt.HOST_SERIAL_LOT_SUB_KEY, \n"
+                + "       rt.HOST_TRANS_QTY, rt.REVISION, rt.MOD_LINK_TRANSACT_SN, rt.SITE_CODE, rt.ARD_NUMBER, rt.MANUFACTURER,\n"
+                + "       rt.SYSTEM_LOT, rt.HOST_ORDER_NUMBER, rt.RI_TRANSACT_PK, rt.SHELF_LIFE_EXPIRE, rt.INVENTORY_ITEM_NUMBER,\n"
+                + "       rt.CUSTOM1, rt.CUSTOM2, rt.CUSTOM3  \n"
+                + "       FROM RI_TRANSACT rt \n"
+                + "       LEFT JOIN RI_RECORD rr ON rr.RECEIVER_NUM = rt.RECEIVER_NUM AND rr.BUSINESS_UNIT = rt.BUSINESS_UNIT \n"
+                + "       LEFT JOIN SR_RECEIVER sr ON sr.RECEIVER_NUM = rt.RECEIVER_NUM AND sr.BUSINESS_UNIT = rt.BUSINESS_UNIT \n"
+                + "       WHERE rt.R_STATUS <> 'I' AND (rr.R_STATUS != 'I' OR rr.R_STATUS is NUll) AND (sr.R_STATUS  <> 'I' OR sr.R_STATUS is NULL) \n"
+                + "       AND rt.BUSINESS_UNIT IN (:buList) AND rt.PART_NUMBER = :partNumber AND rt.R_STATUS = 'A'\n");
+        if (serialNums != null && !serialNums.isEmpty()) {
+            sb.append("      AND rt.BEGINNING_SN  IN (:beginningSn)\n");
+        }
+        if (StringUtils.isNotEmpty(receiverNum)) {
+            sb.append("      AND rt.RECEIVER_NUM <> :receiverNum\n");
+        }
+
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("buList", buList);
+        query.setParameter("partNumber", partNum);
+        if (serialNums != null && !serialNums.isEmpty()) {
+            query.setParameterList("beginningSn", serialNums);
+        }
+        if (StringUtils.isNotEmpty(receiverNum)) {
+            query.setParameter("receiverNum", receiverNum);
+        }
+
+
+        List<Object[]> results = query.list();
+        List<RiTransact> response = new ArrayList<>();
+
+        if(!isNull(results) && !results.isEmpty()) {
+            for(Object[] result : results) {
+                RiTransact dto = new RiTransact();
+                dto.setReceiverNum((String)result[0]);
+                dto.setPartNumber((String)result[1]);
+                dto.setBeginningSn((String)result[2]);
+                dto.setEndingSn((String)result[3]);
+                dto.setAction((String)result[4]);
+                dto.setRStatus((String)result[5]);
+                dto.setWhoResp((String)result[6]);
+                dto.setQtySn(result[7] != null ? new BigDecimal(((Number)result[7]).toString()) : null);
+                dto.setRiNcsn(result[8] != null ? Long.parseLong(((Number)result[8]).toString()) : 0);
+                dto.setDateTransact((Date)result[9]);
+                dto.setRiTransactSn(result[10] != null ? Long.parseLong(((Number)result[10]).toString()) : 0);
+                dto.setBusinessUnit((String)result[11]);
+                dto.setSupplierSn((String)result[12]);
+                dto.setUsedInReceipt((String)result[13]);
+                dto.setUidConfirmed((String)result[14]);
+                dto.setDateConfirmed((Date)result[15]);
+                dto.setWhoConfirmed((String)result[16]);
+                dto.setStoredUid((String)result[17]);
+                dto.setDateCode((String)result[18]);
+                dto.setLotCode((String)result[19]);
+                dto.setHeatCode((String)result[20]);
+                dto.setTraceCode((String)result[21]);
+                dto.setRawUid((String)result[22]);
+                dto.setConcatenatedUid((String)result[23]);
+                dto.setHostSerialLotSubKey(result[24] != null ? Long.parseLong(((Number)result[24]).toString()) : 0);
+                dto.setHostTransQty(result[25] != null ? new BigDecimal(((Number)result[25]).toString()) : null);
+                dto.setRevision(result[26] != null ? Long.parseLong(((Number)result[26]).toString()) : 0);
+                dto.setModLinkTransactSn(result[27] != null ? Long.parseLong(((Number)result[27]).toString()) : 0);
+                dto.setSiteCode((String)result[28]);
+                dto.setArdNumber((String)result[29]);
+                dto.setManufacturer((String)result[30]);
+                dto.setSystemLot((String)result[31]);
+                dto.setHostOrderNumber((String)result[32]);
+                dto.setRiTransactPk(result[33] != null ? Long.parseLong(((Number)result[33]).toString()) : 0);
+                dto.setShelfLifeExpire((Date)result[34]);
+                dto.setInventoryItemNumber((String) result[35]);
+                dto.setCustom1((String) result[36]);
+                dto.setCustom2((String) result[37]);
+                dto.setCustom3((String) result[38]);
+                response.add(dto);
+            }
+        }
+
+        return response;
+    }
+
 
     @Transactional
     public RiSetupResponseDTO getRiSetup(String businessUnit) {
