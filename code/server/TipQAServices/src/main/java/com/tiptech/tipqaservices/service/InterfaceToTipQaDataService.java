@@ -4446,8 +4446,10 @@ public class InterfaceToTipQaDataService {
                         "Started Vendor");
                 try {
                     List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
-                    List<String> vendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnit);
-                    if (vendorTypeList != null) {
+                    List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+                    List<String> vendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits);
+                    vendorTypeList.replaceAll(String::trim);
+                    if (stgVendors != null) {
                         agentRecordProcessCount = stgVendors.size();
                     }
                     for (StgVendor stgVendor : stgVendors) {
