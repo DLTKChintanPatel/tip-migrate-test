@@ -352,6 +352,10 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND (MA.MODULE_TYPE in (:MODULES)) ");
         if (gtsnGroup != null && !gtsnGroup.isEmpty()) {
             sb.append("AND MA.AC_GTSN in (:GTSN) ");
+            sb.append("AND (MA.AC_MODULE_ACCESS_PK NOT IN ( ");
+            sb.append("SELECT AC_MODULE_ACCESS.AC_MODULE_ACCESS_PK FROM AC_MODULE_ACCESS ");
+            sb.append("LEFT JOIN AC_GT_ACCESS ON AC_MODULE_ACCESS.AC_GTSN = AC_GT_ACCESS.AC_GTSN AND AC_MODULE_ACCESS.BUSINESS_UNIT = AC_GT_ACCESS.BUSINESS_UNIT AND AC_MODULE_ACCESS.SECURITY_GROUP = AC_GT_ACCESS.SECURITY_GROUP ");
+            sb.append("WHERE AC_MODULE_ACCESS.MODULE_TYPE = 'GT' AND AC_GT_ACCESS.AC_GTSN IS NULL ))");
         }
         sb.append("AND (MNU.MENU_ITEM IS NOT NULL) ");
         sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
