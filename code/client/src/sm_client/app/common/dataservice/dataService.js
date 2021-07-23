@@ -5037,6 +5037,10 @@ class DataService {
     //     return this.doPut( 'dataCapture/activate', params );
     // }
 
+    getSavedCustomDataForAllRevision(params) {
+        return this.doPut('sn/dataCapture/getSavedCustomDataForAllRevision', params);
+    }
+
     getSavedCustomElementDataForSn(params) {
         return this.doPut('sn/dataCapture/getSavedData', params);
     }
