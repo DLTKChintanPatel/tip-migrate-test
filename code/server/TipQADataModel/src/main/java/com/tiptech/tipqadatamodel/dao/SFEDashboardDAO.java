@@ -272,46 +272,23 @@ public class SFEDashboardDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         String Interval = interval;
 
-        sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,I.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
+        sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,WOS.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
         sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE \n");
         sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
-        sql.append("LEFT JOIN SFE_CLOCK I ON I.OPERATION_CODE = WOS.OPERATION_CODE AND I.WORK_ORDER=WOS.WORK_ORDER \n");
-        sql.append("AND I.STEP_ORDER = WOS.STEP_ORDER AND I.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n");
-        sql.append("LEFT JOIN G_WORK_ORDERS WO ON  I.WORK_ORDER =WO.WORK_ORDER AND WOS.BUSINESS_UNIT = WO.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_WORK_ORDERS WO ON  WOS.WORK_ORDER =WO.WORK_ORDER AND WOS.BUSINESS_UNIT = WO.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN SFE_PRIORITY SP ON WO.WORK_ORDER = SP.WORK_ORDER AND WOS.BUSINESS_UNIT = SP.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN SFE_WORK_ORDER_PRIORITY SWOP ON SP.PRIORITY = SWOP.PRIORITY \n");
-        sql.append("LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID =I.LOGINID \n");
-        //sql.append("LEFT JOIN AC_IDS ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n");
         sql.append("LEFT JOIN G_OPERATION_TO_SKILL GOS ON WOS.OPERATION_CODE =GOS.OPERATION_CODE AND WOS.BUSINESS_UNIT = GOS.BUSINESS_UNIT \n");
-        sql.append(" WHERE AC_IDS_BUM.SUPERVISOR = :loginId AND WOS.BUSINESS_UNIT=:businessUnit \n");
+        sql.append("LEFT JOIN SFE_CLOCK I ON WOS.OPERATION_CODE = I.OPERATION_CODE \n");
+        sql.append(" WHERE  WOS.BUSINESS_UNIT=:businessUnit AND I.OPERATION_CODE IS NULL AND I.WORK_ORDER IS NULL\n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -7, GETDATE()) \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(DAY, -1, GETDATE()) \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(HOUR, -8, GETDATE()) \n");
-            } else {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= DATEADD(MONTH, -3, GETDATE()) \n");
-            }
-        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            if ("3M".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
-            } else if ("7D".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= SYSDATE - 7) \n");
-            } else if ("24H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= SYSDATE - 1) \n");
-            } else if ("8H".equals(Interval)) {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= (SYSDATE -8/24) \n");
-            } else {
-                sql.append("AND I.CLOCK_IN_OUT_TIME >= ADD_MONTHS(SYSDATE, -3)  \n");
-            }
+            sql.append("AND WOS.DATE_MODIFIED_STEP >= DATEADD(MONTH, -3, GETDATE()) \n");
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE))
+        {
+           sql.append("AND WOS.DATE_MODIFIED_STEP >= ADD_MONTHS(SYSDATE, -3)  \n");
         }
-
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("loginId", loginId);
+       // query.setParameter("loginId", loginId);
         query.setParameter("businessUnit", businessUnit);
         //Execute query and get response:
         List<Object[]> queryResult = query.list();
