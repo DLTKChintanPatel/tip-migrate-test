@@ -1,4 +1,4 @@
-// LINT_TAG E84580C41D0D32B8E7906A5AC4452449F41E55B93288BD69BAAF461DE43FEEB9
+// LINT_TAG 5931B4EEEAC6C40F91BB3FB9B8728F43B4BC5230549ECA009A47C0EEA2F757AB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -10,6 +10,7 @@ import { popTheMotdPopUp } from './components/accessControl/acAdministration/acG
 import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 import { getTreeListInstance } from './components/treeList/treeList.controller';
+import { openMultiOpClockWarningModal } from './components/common/sfeMultiOpClock/sfeMultiOpClock.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 var context = {};
 
@@ -1145,25 +1146,20 @@ class AppController extends ComponentController {
             $log.info("app.controller logout");
             if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
                 // check if we are clocked in
-                this.dataService.getSfeClockState().then(data => {
+                let clockOnRecParam = {
+                    "loginId":      this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit,
+                    "transactType": "I"
+                };
+                return this.dataService.getSfeMultipleOperationClockOnWarningData(clockOnRecParam).then(data => {
                     $log.info('getClockState: ', data);
                     if (data.data.message) {
                         self.warningMessage = data.data.message;
                         angular.element('#warningMess').modal('show');
+                    } else if (data.data.sfeClockData && data.data.sfeClockData.length > 0) {
+                        openMultiOpClockWarningModal(this, data.data.sfeClockData);
                     } else {
-                        self.clock = data.data.clock;
-                        if (self.clock) {
-                            if (self.clock.transactType === 'I') {
-                                self.warnClock = self.vari[0].CLOCKED_ON_WARNING + " " + self.clock.operationCode;
-                                self.warnClock = self.warnClock + ", " + self.clock.stepOrder + ", " + self.clock.stepOrderSub;
-                                self.warnClock = self.warnClock + ". " + self.vari[0].WISH_TO_CLOCK_OFF;
-                                angular.element('#warnClock').modal('show');
-                            } else {
-                                this.actuallyLogout(deleteFiles);
-                            }
-                        } else {
-                            this.actuallyLogout(deleteFiles);
-                        }
+                        this.actuallyLogout(true);
                     }
                 });
             } else {
@@ -6332,6 +6328,14 @@ class AppController extends ComponentController {
         } else if (self.sessionTimoutCounter == 0) {
             self.logout(false);
         }
+    }
+
+    multiOpClockModalClickYes() {
+        this.actuallyLogout(true);
+    }
+
+    multiOpClockModalClickNo() {
+        this.actuallyLogout(true);
     }
 }
 
