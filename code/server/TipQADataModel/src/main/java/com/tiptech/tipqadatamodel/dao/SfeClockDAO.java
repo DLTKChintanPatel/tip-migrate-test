@@ -321,6 +321,11 @@ public class SfeClockDAO extends BaseDAO {
         return result;
     }
 
+    public SfeClock getClockState ( String loginid, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getClockState(session, loginid, businessUnit, operationCode, stepOrder, stepOrderSub);
+    }
+
     public SfeClock getClockState ( Session session, String loginid, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
         StringBuilder sb = new StringBuilder( 1048 );
         sb.append( "SELECT * \n" );
