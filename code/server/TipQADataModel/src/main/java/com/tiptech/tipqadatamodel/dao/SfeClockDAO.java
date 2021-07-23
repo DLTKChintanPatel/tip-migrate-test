@@ -1,4 +1,4 @@
-// LINT_TAG 8595C99DBEF45125D01FEAC920374F2ED3FDC1719099C1FD56419ADDBC769367
+// LINT_TAG 2B1FE5CF2B2416B16CB87CEBDA60B4CE4B8FEE197C975C771AF47CEA37C09F5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -321,27 +321,29 @@ public class SfeClockDAO extends BaseDAO {
         return result;
     }
 
-    public SfeClock getClockState ( String loginid, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
+    public SfeClock getClockState ( String loginid, String businessUnit, String workOrder, String operationCode, Long stepOrder, Long stepOrderSub ) {
         Session session = sessionFactory.getCurrentSession();
-        return getClockState(session, loginid, businessUnit, operationCode, stepOrder, stepOrderSub);
+        return getClockState(session, loginid, businessUnit, workOrder, operationCode, stepOrder, stepOrderSub);
     }
 
-    public SfeClock getClockState ( Session session, String loginid, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
+    public SfeClock getClockState ( Session session, String loginid, String businessUnit, String workOrder, String operationCode, Long stepOrder, Long stepOrderSub ) {
         StringBuilder sb = new StringBuilder( 1048 );
         sb.append( "SELECT * \n" );
         sb.append( "FROM SFE_CLOCK \n" );
         sb.append( "WHERE LOGINID = :loginId \n" );
         sb.append( "AND BUSINESS_UNIT = :busUnit \n" );
+        sb.append( "AND WORK_ORDER = :workOrder \n" );
         sb.append( "AND STEP_ORDER = :stepOrder \n" );
         sb.append( "AND STEP_ORDER_SUB = :stepOrderSub \n" );
         sb.append( "AND OPERATION_CODE = :operationCode \n" );
-        sb.append( "AND CLOCK_SN = (SELECT MAX(CLOCK_SN) FROM SFE_CLOCK WHERE LOGINID = :loginId AND BUSINESS_UNIT = :busUnit AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :stepOrderSub AND OPERATION_CODE = :operationCode) \n" );
+        sb.append( "AND CLOCK_SN = (SELECT MAX(CLOCK_SN) FROM SFE_CLOCK WHERE LOGINID = :loginId AND BUSINESS_UNIT = :busUnit AND WORK_ORDER = :workOrder AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :stepOrderSub AND OPERATION_CODE = :operationCode) \n" );
 
         //Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( SfeClock.class );
         query.setParameter( "busUnit", businessUnit );
         query.setParameter( "loginId", loginid );
+        query.setParameter( "workOrder", workOrder );
         query.setParameter( "stepOrder", stepOrder );
         query.setParameter( "stepOrderSub", stepOrderSub );
         query.setParameter( "operationCode", operationCode );
