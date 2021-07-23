@@ -1,4 +1,4 @@
-// LINT_TAG 553964FDF7263502AA96C2A99CFBAAA3157E4A31DDF43F99045D2E8A2F07A8D1
+// LINT_TAG EC8377FE6AF43A4BE07C4356EA213EAF15CBDD6CF643059D50CED1D88C2A7307
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -89,16 +89,21 @@ class AssetTypeStockRoomSelectController {
                     this.timeout(() => {
                         let dataGrid = getGridInstance(this.assetTypeStockRoomListGridContainer);
                         dataGrid.refresh();
+                        this.selectedRow = null;
                         for (let gtStockRoom of this.gtStockRoomList) {
                             if (gtStockRoom.gtype == this.userData.gtData.gtype && gtStockRoom.stockRoom == this.userData.gtData.stockRoom) {
                                 this.timeout(() => {
-                                    dataGrid.selectRows(gtStockRoom, false);
                                     this.selectedRow = gtStockRoom;
-                                    this.isOKDisabled = false;
                                 }, 0);
                                 break;
                             }
                         }
+                        if (this.selectedRow == null) {
+                            this.selectedRow = this.gtStockRoomList[0];
+                            parentScope.assetTypeStockRoomSelectGridClickOK(this.selectedRow, this.gtStockRoomList);
+                        }
+                        dataGrid.selectRows(this.selectedRow, false);
+                        this.isOKDisabled = false;
                     }, 0);
                 } else {
                     if (this.userData.gtData) {

@@ -36,9 +36,9 @@
                 <canvas id="cornerPan"></canvas>
             </div>
             <div style="overflow: hidden;">
-                <ul class="bubbleRightClickOptions" id="list">
+                <ul id="rightClickMenu" class="bubbleRightClickOptions">
                     <li ng-click="vm.mapToHeaderField()">{{vm.vari[0].MAP_TO_HEADER}}</li>
-                    <li id="mergeLabel" ng-click="vm.changeCombineMode()">{{vm.mergeLabal}}</li>
+                    <li id="mergeLabel" ng-click="vm.changeCombineMode()">{{vm.mergeLabel}}</li>
                     <li ng-click="vm.removeBubbles()">{{vm.vari[0].DELETE}}</li>
                 </ul>
             </div>
