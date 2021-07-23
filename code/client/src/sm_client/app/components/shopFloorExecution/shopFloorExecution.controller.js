@@ -1,4 +1,4 @@
-// LINT_TAG 96B227959650A48F509AEE46DB86251153B5390EC4B3C401E73769AD457E85C6
+// LINT_TAG 2BC9450587E9F2D265ED0B90F7E77B4CB77D4D24AEFD447F430FC22985D59601
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -112,6 +112,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.printOneReportForEachSerial = false;
         this.lowerLevelRowsSelected = false;
         this.lowerLevelTransactMaterialRowsSelected = false;
+        this.disableDeletePieceRow = true;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -3036,6 +3037,11 @@ class ShopFloorExecutionController extends ComponentController {
                 if (keys.length == 0) {
                     e.component.selectRowsByIndexes(0);
                     this.currentSelectedPieceRecord = pieceLevelElementsGridData[0];
+                    if (this.currentSelectedPieceRecord  && this.currentSelectedPieceRecord.pieceSequence != null) {
+                        this.disableDeletePieceRow = false;
+                } else {
+                        this.disableDeletePieceRow = true;
+                    }
                 } else {
                     e.component.selectRows(this.currentSelectedPieceRecord, false);
                 }
@@ -3105,6 +3111,11 @@ class ShopFloorExecutionController extends ComponentController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
         dataGrid.selectRows(this.currentSelectedPieceRecord, false);
+        if (this.currentSelectedPieceRecord && this.currentSelectedPieceRecord.pieceSequence != null) {
+            this.disableDeletePieceRow = false;
+        } else {
+            this.disableDeletePieceRow = true;
+    }
     }
 
     refreshMapSource() {
