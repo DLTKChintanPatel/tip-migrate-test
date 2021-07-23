@@ -1,4 +1,4 @@
-// LINT_TAG AD75F1F54FEACED21A2DD58718ECE4FA34AB0D994FBF291D4B649EA62ED2739F
+// LINT_TAG 1B64A206D2E6E76A4A03484C5F4EC6395785CDBA9313D6D475D74330768E4D1A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2795,10 +2795,12 @@ class ShopFloorExecutionController extends ComponentController {
         }
         let pieceDataForCurrentBatch = dataFromDb.filter(item => item.batchNumber == batchNumber);
         let maxRevision = Math.max.apply(Math, pieceDataForCurrentBatch.map(item => item.revision));
+        let pieceLevelDataSegmentCount = this.pieceLevelDataCaptureView.filter(item => item.dataCaptureLevel == 'P').length;
         let qty = this.domain.currentSelectedBatch ? this.domain.currentSelectedBatch.quantity : this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         if (qty > 0) {
             for (let revision = maxRevision; revision >= 1; revision--) {
-                for (let i = 0; i < qty; i++) {
+                let rowNumber = (pieceDataForCurrentBatch.filter(item => item.revision === revision).length) / pieceLevelDataSegmentCount;
+                for (let i = 0; i < rowNumber; i++) {
                     let rowData = {
                         "serialNum":
                             (this.domain.currentBatchSerialNumbers
@@ -3099,11 +3101,6 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig['onRowUpdated'] = (e) => {
             this.customeElementDataUpdated();
-        };
-        gridConfig.onEditingStart = e => {
-            if (this.showPieceDataHistory) {
-                e.cancel = true;
-            }
         };
         return gridConfig;
     }
@@ -6666,6 +6663,7 @@ class ShopFloorExecutionController extends ComponentController {
             (this.domain.currentSelectedBatch ?
                 this.domain.currentSelectedBatch.quantity : this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty)
             : groupManagementInfo.quantity;
+        let pieceDataForCurrentBatch = dataFromDb.filter(item => item.batchNumber == batchNumber);
         if (qty > 0) {
             //Generate row for each serialnumber
             for (let i = 0; i < qty; i++ ) {
@@ -6679,7 +6677,9 @@ class ShopFloorExecutionController extends ComponentController {
                     "dateModified":  null,
                     "pieceSequence": null
                 };
-                this.pieceLevelElementsGridData.push(rowData);
+                if (this.showActiveCustomElementValue) {
+                    this.pieceLevelElementsGridData.push(rowData);
+                }
                 // populate manually added rows with same serialNum
                 let peiceSequenceList = new Set();
 
@@ -6700,6 +6700,12 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             }
+
+            if (!this.showActiveCustomElementValue) {
+                let inactiveSerialNumber = pieceDataForCurrentBatch.map(row => row.serialNum);
+                this.pieceLevelElementsGridData = this.pieceLevelElementsGridData.filter(item => inactiveSerialNumber.includes(item.serialNum));
+            }
+
             //Assign dataField in grid list
             for (let i = 0; i < this.pieceLevelDataCaptureView.length; i++) {
                 for (let j = 0; j < this.pieceLevelElementsGridData.length; j++) {
