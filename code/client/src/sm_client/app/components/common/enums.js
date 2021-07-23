@@ -1769,6 +1769,10 @@ class Enums {
         this.SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer';
         this.SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName';
 
+        //SFE multiple operation clocked warning modal grid
+        this.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER = "multipleOperationClockOnWarningGridContainer";
+        this.MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME = "multipleOperationClockOnWarningGridGenericName";
+
         //IP/RI Charecteristic Management
         this.CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer";
         this.CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName";

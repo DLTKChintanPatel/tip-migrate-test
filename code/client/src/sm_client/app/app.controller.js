@@ -1,4 +1,4 @@
-// LINT_TAG E84580C41D0D32B8E7906A5AC4452449F41E55B93288BD69BAAF461DE43FEEB9
+// LINT_TAG 7183BE599BED0349D4F91233291453C3D74C431E6E9677B2899B07EE0DFAA608
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -10,6 +10,7 @@ import { popTheMotdPopUp } from './components/accessControl/acAdministration/acG
 import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 import { getTreeListInstance } from './components/treeList/treeList.controller';
+import { openMultiOpClockWarningModal } from './components/common/sfeMultiOpClock/sfeMultiOpClock.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 var context = {};
 
@@ -1145,25 +1146,20 @@ class AppController extends ComponentController {
             $log.info("app.controller logout");
             if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
                 // check if we are clocked in
-                this.dataService.getSfeClockState().then(data => {
+                let clockOnRecParam = {
+                    "loginId":      this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit,
+                    "transactType": "I"
+                };
+                return this.dataService.getSfeMultipleOperationClockOnWarningData(clockOnRecParam).then(data => {
                     $log.info('getClockState: ', data);
                     if (data.data.message) {
                         self.warningMessage = data.data.message;
                         angular.element('#warningMess').modal('show');
+                    } else if (data.data.sfeClockData && data.data.sfeClockData.length > 0) {
+                        openMultiOpClockWarningModal(this, data.data.sfeClockData);
                     } else {
-                        self.clock = data.data.clock;
-                        if (self.clock) {
-                            if (self.clock.transactType === 'I') {
-                                self.warnClock = self.vari[0].CLOCKED_ON_WARNING + " " + self.clock.operationCode;
-                                self.warnClock = self.warnClock + ", " + self.clock.stepOrder + ", " + self.clock.stepOrderSub;
-                                self.warnClock = self.warnClock + ". " + self.vari[0].WISH_TO_CLOCK_OFF;
-                                angular.element('#warnClock').modal('show');
-                            } else {
-                                this.actuallyLogout(deleteFiles);
-                            }
-                        } else {
-                            this.actuallyLogout(deleteFiles);
-                        }
+                        this.actuallyLogout(true);
                     }
                 });
             } else {
@@ -2643,6 +2639,13 @@ class AppController extends ComponentController {
                                 "parentName": "app.receivinginspection",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRIInspect2 ? this.userData.menuAccessMap.RIfrmRIInspect2.accessType : "N"
                             },
+                            {
+                                "isVisible":  true,
+                                "name":       lang.CHARACTERISTIC_MANAGEMENT,
+                                "url":        "app.charmanagement.charmanagementquery",
+                                "parentName": "app.charmanagement",
+                                "accessType": "E"
+                            }
                         ]
                     },
                     {
@@ -2951,6 +2954,13 @@ class AppController extends ComponentController {
                                     "url":        "app.ipinspect.ipinspectlist",
                                     "parentName": "app.ipinspect",
                                     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpInspect4 ? this.userData.menuAccessMap.IPfrmIpInspect4.accessType : "N"
+                                },
+                                {
+                                    "isVisible":  true,
+                                    "name":       lang.CHARACTERISTIC_MANAGEMENT,
+                                    "url":        "app.charmanagement.charmanagementquery",
+                                    "parentName": "app.charmanagement",
+                                    "accessType": "E"
                                 }
                             ]
                         } ]
@@ -6332,6 +6342,14 @@ class AppController extends ComponentController {
         } else if (self.sessionTimoutCounter == 0) {
             self.logout(false);
         }
+    }
+
+    multiOpClockModalClickYes() {
+        this.actuallyLogout(true);
+    }
+
+    multiOpClockModalClickNo() {
+        this.actuallyLogout(true);
     }
 }
 

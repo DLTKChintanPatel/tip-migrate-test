@@ -1,4 +1,4 @@
-// LINT_TAG A07C1AF74A5AFA2F0A0D9230B3C678E9AF234B3900E1774C768411D4F9096F2F
+// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10354,6 +10354,10 @@ class DataService {
 
     saveImCustomElementData(params) {
         return this.doPut("im/dataCapture/saveData", params);
+    }
+
+    getSfeMultipleOperationClockOnWarningData(params) {
+        return this.doPut('sf/getMultipleOperationClockWarningData', params);
     }
 
     saveOrUpdateCharManagement(params) {
