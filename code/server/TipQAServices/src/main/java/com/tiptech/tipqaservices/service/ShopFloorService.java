@@ -1,4 +1,4 @@
-// LINT_TAG 7BE9B72606B83BE50AF53AA6528BBB1A7E5358127DF3D3364CDF46A87C29BB0C
+// LINT_TAG B0C67A3BB1CFF16CEAC748437F077309834031F6048BC956ABC07222EB9E6942
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,6 +119,7 @@ import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestD
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -754,7 +755,7 @@ public class ShopFloorService {
             allElementsByWo.addAll(customDataSegments.keySet().stream().map(Long::valueOf).collect(Collectors.toList()));
             customDataSegmentsResponse = new HashMap<>(customDataSegments);
             if(minStepSn != 0 && !allElementsByWo.isEmpty()) {
-                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, 0, allElementsByWo, row.getBusinessUnit(), null);
+                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, 0, allElementsByWo, row.getBusinessUnit(), null, null);
                 Map<String, SnCustomData> savedDataMap = new HashMap<>();
                 for (SnCustomData dataByElement : savedData) {
                     savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
@@ -6512,6 +6513,13 @@ public class ShopFloorService {
         }
 
         return true;
+    }
+
+    public GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(SFEClockRequestDTO req) {
+        GetSfeMultipleOperarionClockWarningDataResponseDTO response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
+        List<SfeClockSubDTO> sfeMultipleOperationClockWarningData = sfeClockDAO.getSfeMultipleOperationClockWarningData(req.getLoginId(), req.getBusinessUnit(), req.getTransactType());
+        response.setSfeClockData(sfeMultipleOperationClockWarningData);
+        return response;
     }
 }
 
