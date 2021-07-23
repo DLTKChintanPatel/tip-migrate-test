@@ -1,4 +1,4 @@
-// LINT_TAG F2AA68C5C1597AA74F14031824049CDC7FABA6B2990EBB004C03635916DB7AA5
+// LINT_TAG 988C1BB6EE2E3EE50B5A911559FDB1C0FC4ABC3308BF855297A1AAF582AD80B5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -236,7 +236,7 @@ class DmDocumentFindFormController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'filename',
+                "dataField": 'releasedFileName',
                 "caption":   lang.DOCUMENT
             },
             {

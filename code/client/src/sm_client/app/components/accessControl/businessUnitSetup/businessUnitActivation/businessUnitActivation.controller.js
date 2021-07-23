@@ -1,4 +1,4 @@
-// LINT_TAG F2915DBA6049FAC6F2C3F5F44E5B5F24065EB0DDC077D7C2CAA5BFCEDBFF0D56
+// LINT_TAG 102B31DB95E8C1909706F9F70AB34354C579F49B03222E2EFB967FD68EE91E9A
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -103,6 +103,7 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
     timeChargingModified() {
         if (this.domain.currentBuRecord.activateTimeCharging != 'T') {
             this.domain.currentBuRecord.allowMultiTime = 'F';
+            this.domain.currentBuRecord.allowClockMultipleOp = 'F';
         }
         this.dataModified();
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 2BC9450587E9F2D265ED0B90F7E77B4CB77D4D24AEFD447F430FC22985D59601
+// LINT_TAG 86B8C8550CC1F038A6B50F3D53D3E076B6CE0419E16C3E2D6FAB38CAF7C6CA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5181,19 +5181,19 @@ class ShopFloorExecutionController extends ComponentController {
                         if (this.ClockOffCompletingSFEOP) {
                             this.getClockState().then(() => {
                                 if (this.clockOnActive && data.data.isStepComplete == true) {
-                                    if (this.userData.businessUnitObj.allowMultiTime != "T") {
-                                        this.domain.offClockOffWarn = true;
-                                        this.clockOff().then(() => {
-                                            this.domain.offClockOffWarn = false;
-                                            this.advanceOperation(groupManagementInfo);
-                                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
-                                        });
-                                    } else {
-                                        this.performMultiClock().then(() => {
-                                            this.advanceOperation(groupManagementInfo);
-                                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
-                                        });
-                                    }
+                                    // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
+                                    this.domain.offClockOffWarn = true;
+                                    this.clockOff().then(() => {
+                                        this.domain.offClockOffWarn = false;
+                                        this.advanceOperation(groupManagementInfo);
+                                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                    });
+                                    // } else {
+                                    //     this.performMultiClock().then(() => {
+                                    //         this.advanceOperation(groupManagementInfo);
+                                    //         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                    //     });
+                                    // }
                                 } else {
                                     this.advanceOperation(groupManagementInfo);
                                     this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
@@ -14412,12 +14412,14 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 case 'clock':
                     if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || this.userData.businessUnitObj.allowMultiTime == 'T'
+                        || this.userData.businessUnitObj.allowClockMultipleOp == 'T'
                         || (this.domain.sfeClockState && this.domain.sfeClockState.transactType != 'O'))) {
                         this.performActionFromBarcode("clockOnButton", true);
                     } else if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || this.userData.businessUnitObj.allowMultiTime == 'T'
+                        || this.userData.businessUnitObj.allowClockMultipleOp == 'T'
                         || !this.domain.sfeClockState || this.domain.sfeClockState.transactType == 'O')) {
                         this.performActionFromBarcode("clockOffButton", true);
-                    } else if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || this.userData.businessUnitObj.allowMultiTime != 'T')) {
+                    } else if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || (this.userData.businessUnitObj.allowMultiTime != 'T' && this.userData.businessUnitObj.allowClockMultipleOp != 'T'))) {
                         this.performActionFromBarcode("multiTimeClockOnButton", true);
                     }
                     break;
