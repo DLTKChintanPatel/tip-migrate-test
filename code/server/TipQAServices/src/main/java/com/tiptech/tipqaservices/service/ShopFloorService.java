@@ -1,4 +1,4 @@
-// LINT_TAG B0C67A3BB1CFF16CEAC748437F077309834031F6048BC956ABC07222EB9E6942
+// LINT_TAG BEBBF5DA0057AEF9C83752DA61DDA2933B55405C485C4254230984F942BA4B7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1673,7 +1673,7 @@ public class ShopFloorService {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             for(SfeClock sfeClock : request.getSfeClockList()) {
-                SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
+                SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getWorkOrder(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
                 session.detach(newSfeClock);
                 if ( "O".equals(newSfeClock.getTransactType()) ) {
                     response.setMessage( "ALREADY_CLOCKED_ON" );
@@ -1741,8 +1741,8 @@ public class ShopFloorService {
         SfeClock res = new SfeClock();
         if(req.getLoginId() == null ){
             res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );            
-        } else if (!StringHelper.isNullorEmpty(req.getOperationCode()) && req.getStepOrder() != null && req.getStepOrderSub() != null) {
-            res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
+        } else if (!isNullorEmpty(req.getOperationCode()) && req.getStepOrder() != null && req.getStepOrderSub() != null) {
+            res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
         } else {
             res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit());
         }
@@ -5179,7 +5179,7 @@ public class ShopFloorService {
 
         if(!sfeClockList.isEmpty()) {
             List<SfeClockSubDTO> sfeClockListResp = new ArrayList<>();
-            if(!StringHelper.isNullorEmpty(req.getAllowViewAllWorkOrderTime()) && "T".equals(req.getAllowViewAllWorkOrderTime())) {
+            if(!isNullorEmpty(req.getAllowViewAllWorkOrderTime()) && "T".equals(req.getAllowViewAllWorkOrderTime())) {
                 sfeClockListResp.addAll(sfeClockList);
             } else {
                 for(SfeClockSubDTO sfeClock : sfeClockList) {
