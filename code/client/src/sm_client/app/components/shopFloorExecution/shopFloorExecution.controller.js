@@ -1,4 +1,4 @@
-// LINT_TAG 3F407EB615F1BC46E7E7A97B71B0533BF0CE10C0C2E331E93C12B70943AADB44
+// LINT_TAG 4A56EAC5DC10F1F59BAC9BB50ADF29027B55AA4FF3C168CBF28D370CA5981024
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5170,19 +5170,19 @@ class ShopFloorExecutionController extends ComponentController {
                         if (this.ClockOffCompletingSFEOP) {
                             this.getClockState().then(() => {
                                 if (this.clockOnActive && data.data.isStepComplete == true) {
-                                    if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
-                                        this.domain.offClockOffWarn = true;
-                                        this.clockOff().then(() => {
-                                            this.domain.offClockOffWarn = false;
-                                            this.advanceOperation(groupManagementInfo);
-                                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
-                                        });
-                                    } else {
-                                        this.performMultiClock().then(() => {
-                                            this.advanceOperation(groupManagementInfo);
-                                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
-                                        });
-                                    }
+                                    // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
+                                    this.domain.offClockOffWarn = true;
+                                    this.clockOff().then(() => {
+                                        this.domain.offClockOffWarn = false;
+                                        this.advanceOperation(groupManagementInfo);
+                                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                    });
+                                    // } else {
+                                    //     this.performMultiClock().then(() => {
+                                    //         this.advanceOperation(groupManagementInfo);
+                                    //         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                    //     });
+                                    // }
                                 } else {
                                     this.advanceOperation(groupManagementInfo);
                                     this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
