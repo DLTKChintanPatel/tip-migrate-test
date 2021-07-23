@@ -1,4 +1,4 @@
-// LINT_TAG AD75F1F54FEACED21A2DD58718ECE4FA34AB0D994FBF291D4B649EA62ED2739F
+// LINT_TAG 606CA14E71ABFCABC6F2DD540EE5D7EDD262032B5BDC722501FA1509F3D525D5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,7 +8,8 @@ import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMast
 import { openMaterialExpirationWarningMessages } from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
-import { runClockOff, runClockOn, runMultiClock } from '../common/sfeClock/sfeClock.controller';
+import { runClockOff, runClockOn, runMultiClock, multiClockOff } from '../common/sfeClock/sfeClock.controller';
+import { openMultiOpClockWarningModal } from '../common/sfeMultiOpClock/sfeMultiOpClock.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import ComponentController from '../components.controller';
@@ -144,6 +145,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
         }
         this.domain.disableReverseFunction = true;
+        this.domain.showCurrentStepOrderOnlySelected = false;
         this.witnessComments = "";
         this.witnessQuantity = 0;
         this.witnessCompleteQuantity = 0;
@@ -2461,7 +2463,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.height = 200;
+        gridConfig.height = 500;
         return gridConfig;
     }
 
@@ -2558,6 +2560,23 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             });
+        });
+    }
+
+    checkIfClockedOntoSelectedOpStep(clockOnRecord) {
+        return clockOnRecord && this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
+            && this.domain.currentOperationInfo.woOperationStepRecord.workOrder == clockOnRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrder == clockOnRecord.stepOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == clockOnRecord.stepOrderSub;
+    }
+
+    initiateClockOff() {
+        this.decideOnMultipleOperationClockOnWarning().then(() => {
+            if (this.domain.multipleOperationClockOnWarningGridData.length > 1
+                || (this.domain.multipleOperationClockOnWarningGridData.length == 1
+                    && !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0]))) {
+                openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
+            } else {
+                this.clockOff();
+            }
         });
     }
 
@@ -18307,6 +18326,57 @@ class ShopFloorExecutionController extends ComponentController {
             let message = this.getVariMessage("OPERATION_CANNOT_BE_REVERSED_AS_COMPLETIONS_RECORDED");
             this.domain.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+    }
+
+    decideOnMultipleOperationClockOnWarning() {
+        this.domain.multipleOperationClockOnWarningGridData = [];
+        if (this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
+            return Promise.resolve();
+        }
+        return this.fetchMultipleOperationClockOnWarningData();
+    }
+
+    fetchMultipleOperationClockOnWarningData() {
+        let warningDataFetchParam = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "transactType": "I"
+        };
+        return this.dataService.getSfeMultipleOperationClockOnWarningData(warningDataFetchParam).then(data => {
+            if (data.data.message) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.data.sfeClockData && data.data.sfeClockData.length > 0) {
+                this.domain.multipleOperationClockOnWarningGridData = data.data.sfeClockData;
+            }
+        });
+    }
+
+    toggleShowCurrentStepOrderOnly() {
+        console.log("Toggle-Clicked");
+        this.domain.showCurrentStepOrderOnlySelected = !this.domain.showCurrentStepOrderOnlySelected;
+        this.filterTimeGridData();
+    }
+
+    filterTimeGridData() {
+        //TODO: Need to test and implement properly
+
+        if (this.domain.showCurrentStepOrderOnlySelected) {
+            this.viewTimeGridData = this.viewTimeGridData.filter(record =>
+                (record.operationCode == this.domain.currentOperationInfo.woOperationStepRecord.operationCode) &&
+                (record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder) &&
+                (record.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub));
+        } else {
+            //Not Tested
+            this.getViewTimeData();
+        }
+    }
+
+    multiOpClockModalClickYes() {
+        //show soft-um-001 modal
+    }
+
+    multiOpClockModalClickNo() {
+
     }
 }
 

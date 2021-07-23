@@ -1,4 +1,4 @@
-// LINT_TAG 65B08DFE5ACE3908D717AE975D1B0504E5A80FD15E715CBF1C0020146219E025
+// LINT_TAG 70FE42356ED869E969F9CD62CCDDD94A6558440B3BA6F178BEE0111C6343412A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -689,6 +689,7 @@ class SFEClockController extends ComponentController {
                         if(openMultiClockModalBeforeClockOn) {
                             this.clockMulti(false, this.deferred);
                         } else {
+                            let self = this;
                             this.serverClockOn().then(data => {
                                 if (data.data.message) {
                                     self.warningMessage = self.getVariMessage(data.data.message);
