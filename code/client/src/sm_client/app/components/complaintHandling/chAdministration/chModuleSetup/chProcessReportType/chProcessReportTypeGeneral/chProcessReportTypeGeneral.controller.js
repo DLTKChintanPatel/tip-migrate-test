@@ -1,11 +1,11 @@
 // LINT_TAG AD6C9A5C462782B18928D88039752A46CB3D07241677D897BF644EAFFDE5CB31
 'use strict';
 import $log from 'hlog';
-import ChProcessReportTypeController from '../chProcessReportType.controller'
+import ChProcessReportTypeController from '../chProcessReportType.controller';
 
 class ChProcessReportTypeGeneralController extends ChProcessReportTypeController {
     constructor(chProcessReportTypeGeneralService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, chProcessReportTypeService, messageDialogBoxService) {
-        super("chProcessReportTypeGeneral", chProcessReportTypeService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chProcessReportTypeGeneral", chProcessReportTypeService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,8 +23,7 @@ class ChProcessReportTypeGeneralController extends ChProcessReportTypeController
     }
 
     preventNegative(e) {
-        if(e.keyCode == 107 || e.keyCode == 109 || e.keyCode == 187 || e.keyCode == 189) 
-        {
+        if (e.keyCode == 107 || e.keyCode == 109 || e.keyCode == 187 || e.keyCode == 189) {
             return false;
         }
     }

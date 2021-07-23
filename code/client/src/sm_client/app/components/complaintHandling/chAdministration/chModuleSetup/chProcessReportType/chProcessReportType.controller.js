@@ -97,21 +97,26 @@ class ChProcessReportTypeController extends ComponentController {
     }
 
     disableAdd() {
-        return this.domain.recordEdited || this.userData.menuAccessMap.CHfrmChProcessRptSetup506 == null || this.userData.menuAccessMap.CHfrmChProcessRptSetup506.accessType != 'E';
+        return (this.domain.recordEdited || this.userData.menuAccessMap.CHfrmChProcessRptSetup506 == null || this.userData.menuAccessMap.CHfrmChProcessRptSetup506.accessType != 'E');
     }
 
     disableDelete() {
-        return this.domain.recordEdited || this.domain.isScreenReadOnly;
+        return (!this.isSameBU() || this.domain.recordEdited || this.domain.isScreenReadOnly);
     }
 
     disableSaveOrCancel() {
-        return !this.domain.recordEdited || this.domain.isScreenReadOnly;
+        return (!this.isSameBU() || !this.domain.recordEdited || this.domain.isScreenReadOnly);
+    }
+
+    isSameBU() {
+        return (this.userData && this.domain && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit);
     }
 
     createNewChProcessReportType() {
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
         this.domain.currentSelectedRecord = this.getNewChProcessReportType();
+        this.setIsReadOnlyValue();
         this.$state.go('app.chprocessreporttype.chprocessreporttypegeneral');
     }
 
