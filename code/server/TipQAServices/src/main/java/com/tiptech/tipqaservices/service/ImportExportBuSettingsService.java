@@ -751,8 +751,8 @@ public class ImportExportBuSettingsService {
         String objectTypeDir = getObjectTypeDir(fileName);
         if(MigrationEnums.BU_MIGRATION_OBJECTS.NOTIFICATION_TEMPLATE.getFileName().equals(objectTypeDir)) {
             try {
-                List<GNotificationTemplate> templateList = com.tiptech.tipqadatamodel.util.FileUtils.readListFromInputStream(inputStream);
-                dto.setNotificationTemplateList( templateList);
+                //List<GNotificationTemplate> templateList = com.tiptech.tipqadatamodel.util.FileUtils.readListFromInputStream(inputStream);
+                //dto.setNotificationTemplateList( templateList);
             }catch (Exception ex) {
                 ex.printStackTrace();
             }
