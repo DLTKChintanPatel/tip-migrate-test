@@ -48,6 +48,7 @@ public class SnCustomData extends DomainBase {
     private String screenName;
     private String batchNumber;
     private String rStatus;
+    private Long pieceSequence;
 
     public String getScreenName() {
         return screenName;
@@ -215,5 +216,14 @@ public class SnCustomData extends DomainBase {
 
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
+    }
+
+
+    public Long getPieceSequence() {
+        return pieceSequence;
+    }
+
+    public void setPieceSequence(Long pieceSequence) {
+        this.pieceSequence = pieceSequence;
     }
 }

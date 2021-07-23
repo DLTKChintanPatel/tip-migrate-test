@@ -114,14 +114,21 @@ public class SupplierTypeDAO extends BaseDAO{
         return isSuccess;
     }
 
-    public List<String> getSupplierTypes(String businessUnit) {
+    public List<String> getSupplierTypes(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<String> query = builder.createQuery(String.class);
         Root<SrVendorType> root = query.from(SrVendorType.class);
-        List<Predicate> predicates = new ArrayList<>(1);
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        query.select(root.get("vendorType")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        CriteriaBuilder.In<String> inClause = builder.in(root.get("businessUnit"));
+        for (String bu : businessUnits) {
+            inClause.value(bu);
+        }
+        query.select(root.get("vendorType")).where(inClause);
         return session.createQuery(query).getResultList();
+
+
+
     }
 }

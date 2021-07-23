@@ -1,4 +1,4 @@
-// LINT_TAG ABE0A86C9F5992F0028CF9A01B5F73ACD7998D70BD66068DB5B65DA70507F3E3
+// LINT_TAG F9CA2CF4059745A392C572F0A0CDE83089E01958AD8C3B9D2226E1FC9193DA85
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAudit;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -287,5 +288,64 @@ public class GUserSettingsDAO extends BaseDAO{
             throw ex;
         }
         return (deleteCount > 0);
+    }
+
+    public GUserSettings getGUserCollapsiblePanelStateSettings(String loginId, String moduleId, long version,
+                                                   String genericName, String specificName) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGUserCollapsiblePanelStateSettings(session, loginId, moduleId, version, genericName, specificName);
+    }
+
+    public GUserSettings getGUserCollapsiblePanelStateSettings(Session session, String loginId, String moduleId, long version,
+                                                   String genericName, String specificName) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", moduleId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "version", version));
+        conditions.add(new QueryCondition(ConditionType.EQ, "genericName", genericName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "specificName", specificName));
+        conditions.add(new QueryCondition(ConditionType.NULL, "SData", null));
+        return querySingle(session, GUserSettings.class, conditions);
+    }
+
+    public boolean saveOrUpdateCollapsiblePanelStateGUserSettings(String loginId, String genericName, String configName, String ldata, String moduleId) {
+        long version = 3L;
+        String specificName = "COLLAPSIBLE_PANEL_STATE";
+        Session session = sessionFactory.getCurrentSession();
+        GUserSettings gUserSettings = getGUserCollapsiblePanelStateSettings(session, loginId, moduleId, version, genericName, specificName);
+        try {
+            if (gUserSettings == null) {
+                gUserSettings = prepareGUserSettingsForCollapsiblePanel(session, loginId, genericName, configName, ldata, moduleId, version, specificName);
+                session.save(gUserSettings);
+                return true;
+            } else {
+                StringBuilder sql = new StringBuilder(2048);
+                sql.append("UPDATE G_USER_SETTINGS ");
+                sql.append("SET L_DATA = :ldata ");
+                sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
+                NativeQuery query = session.createNativeQuery(sql.toString());
+                query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
+                query.setParameter("ldata", ldata);
+                int result = query.executeUpdate();
+                return result > 0;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private GUserSettings prepareGUserSettingsForCollapsiblePanel(Session session, String loginId, String genericName, String configName,
+                                                                String ldata, String moduleId, long version, String specificName) {
+        GUserSettings gUserSettings = new GUserSettings();
+        gUserSettings.setLoginid(loginId);
+        gUserSettings.setModule(moduleId);
+        gUserSettings.setSettingType("4");
+        gUserSettings.setGenericName(genericName);
+        gUserSettings.setSpecificName(specificName);
+        gUserSettings.setSData(configName);
+        gUserSettings.setVersion(version);
+        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+        gUserSettings.setLData(clob);
+        return gUserSettings;
     }
 }

@@ -1736,12 +1736,13 @@ public class ShopFloorService {
     }
 
     public SFEClockDTO getClockState ( SFEClockRequestDTO req ) {
-
         SFEClockDTO response = new SFEClockDTO();
         SfeClock res = new SfeClock();
         if(req.getLoginId() == null ){
             res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );            
-        }else{
+        } else if (!StringHelper.isNullorEmpty(req.getOperationCode()) && req.getStepOrder() != null && req.getStepOrderSub() != null) {
+            res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
+        } else {
             res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit());
         }
         response.setClock( res );
@@ -4721,7 +4722,7 @@ public class ShopFloorService {
     private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk, String batchNumber, String screenName) {
         try{
             long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
-            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, screenName, batchNumber);
+            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, screenName, batchNumber, null);
             return customData != null ? customData.getDateValue() : null;
         } catch (NullPointerException e){
             return null;
