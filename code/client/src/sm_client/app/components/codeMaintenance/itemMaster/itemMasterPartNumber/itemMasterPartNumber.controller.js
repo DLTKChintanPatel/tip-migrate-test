@@ -1,4 +1,4 @@
-// LINT_TAG E13840103A8E03FACB213AD197DB7FBC424365962D4C7BC8CCF648D9FB296581
+// LINT_TAG 6D5BF0BD1DF8C2D5DE9C0DA05E101601AFCD732337E230EF3579DFA41BA02D5B
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -1050,6 +1050,8 @@ class ItemMasterPartNumber extends ItemMasterController {
     updateUiConfig(scope) {
         let self = scope;
         // self.updateCustomElementValidations(self);
+
+        self.isCustomElementUpdated = true;
 
         self.uiConfig.lockPartNumber = self.lookUpUIElementById.partNumber.isLocked ? "T" : "F";
         self.uiConfig.lockPartRevision = self.lookUpUIElementById.partRevision.isLocked ? "T" : "F";

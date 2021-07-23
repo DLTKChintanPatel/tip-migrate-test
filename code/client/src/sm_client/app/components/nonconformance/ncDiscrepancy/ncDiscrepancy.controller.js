@@ -1,4 +1,4 @@
-// LINT_TAG 2BEA4282BC73BAB25B5AAA2E8626D38110DCC2BF80E22F268B074CDB6A76DAC5
+// LINT_TAG 4348F22C1AC414D61F11114EC361300CC63F56BDE0EB4814D7D467D34A326E4B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2889,6 +2889,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.expendOrHideSubAssyPanel();
             } );
         });
     }
@@ -3183,7 +3184,7 @@ class ncDiscrepancyController extends NonconformanceController {
     loadAllocateDeallocateAssign ( ncSerialMasterListBasedOnLetterForAssign ) {
         this.assignGridData = [];
         this.createSerialAssignDataAndPushToGrid(this.assignGridData, ncSerialMasterListBasedOnLetterForAssign);
-        this.serialAssignGridData = this.assignGridData;
+        this.serialAssignGridData = angular.copy(this.assignGridData);
         this.originalSerialAssignGridData = angular.copy(this.serialAssignGridData);
     }
 
@@ -3207,6 +3208,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     getAllocatedBasedOnLetter ( notUpdateViews ) {
+        let deferred = this.$q.defer();
         if ( (this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') && this.ncLineItem.ncLetter) {
             let self = this;
             let params = {
@@ -3250,10 +3252,13 @@ class ncDiscrepancyController extends NonconformanceController {
                     setTimeout( function () {
                         self.dataLoading = false;
                     }, 250 );
+                    deferred.resolve();
                 } );
         } else {
+            deferred.resolve();
             this.updateViews();
         }
+        return deferred.promise;
     }
 
     insertNcSerialCreate ( moveData, closeAllocateDeallocate ) {
@@ -3278,11 +3283,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 if ( data.message ) {
                     //blank
                 } else {
-                    this.getAllocatedBasedOnLetter(  );
-                    this.moveData = [];
-                    if ((this.autoAssignSerial && !this.shouldLoadDefaultDiscrepancyText()) || closeAllocateDeallocate) {
-                        this.closeAllocateDeallocate();
-                    }
+                    this.getAllocatedBasedOnLetter(  ).then(() => {
+                        this.moveData = [];
+                        if ((this.autoAssignSerial && !this.shouldLoadDefaultDiscrepancyText()) || closeAllocateDeallocate) {
+                            this.closeAllocateDeallocate();
+                        }
+                    });
                 }
             } );
     }
@@ -5007,6 +5013,14 @@ class ncDiscrepancyController extends NonconformanceController {
     processCodeChanged() {
         this.loadDefectCodeBasedOnProc();
         this.dataModified();
+    }
+
+    expendOrHideSubAssyPanel() {
+        if (this.ncLineItem && (this.ncLineItem.referenceDesignator || this.ncLineItem.dispPn || this.ncLineItem.dispPnSn)) {
+            $('#subAssayCollapse').collapse('show');
+        } else {
+            this.getCollapsiblePanelState(this.messageDialogBoxService, '#subAssayCollapse', this.enums.NC_DISCREPANCY_SUBASSY_PANEL);
+        }
     }
 }
 

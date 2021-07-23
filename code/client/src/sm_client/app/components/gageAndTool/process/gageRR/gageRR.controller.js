@@ -1,4 +1,4 @@
-// LINT_TAG ACB373712C783CB290758C5F96B9E443E26AB236ABE015B51957AE73E541A3AD
+// LINT_TAG 6C50E533EB715399344DD150383DFAEC3B1403D8BF5817B46E3B73CD34A0F635
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -26,7 +26,7 @@ class GageRRController extends ComponentController {
             this.initLanguage( $timeout );
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.viewOnly = this.userData.menuAccessMap.GTfrmGageRRAnalysis231.accessType == 'E' ? false : true;
+        this.domain.viewOnly = this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType == 'E' ? false : true;
 
         // this.gageRRListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
         // this.gageRRListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
@@ -142,7 +142,8 @@ class GageRRController extends ComponentController {
                 this.domain.details = null;
                 this.domain.origDetails = null;
                 if (this.domain.currentGridResults.length > 0) {
-                    this.firstRecord( "delete" );
+                    this.domain.currentGageRRRecordIndex = 0;
+                    this.setRecord( this.domain.currentGridResults[this.domain.currentGageRRRecordIndex], "delete" );
                 } else {
                     this.$state.go( "app.gagerr.gagerrquery", {},  { "reload": 'app.gagerr.gagerrquery' } );
                 }

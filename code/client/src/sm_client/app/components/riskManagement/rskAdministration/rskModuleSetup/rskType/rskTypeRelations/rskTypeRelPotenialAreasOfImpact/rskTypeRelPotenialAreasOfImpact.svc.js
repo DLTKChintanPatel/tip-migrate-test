@@ -18,13 +18,16 @@ class RskTypeRelPotenialAreasOfImpactService {
         return this.dataService.deleteRskTypePotentialAreasOfImpactRecord(params).then(result => result.data);
     }
 
-    getGridColumns(lang) {
+    getGridColumns(lang, rskTypeAreaOfImpactData) {
         let self = this;
         let columns = [
             {
                 "alignment": 'center',
                 "dataField": 'potentialAreasOfImpactName',
-                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT_NAME
+                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT_NAME,
+                "lookup":    {
+                    "dataSource": rskTypeAreaOfImpactData
+                }
             },
             {
                 "alignment":      'center',

@@ -9,6 +9,7 @@ import { getGridInstance, gridDoubleClick, getToolBarConfig,
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
+import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 
 class TcListController extends TraceableConfigurationController {
     constructor ( tcListService, traceableconfigurationservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, messageDialogBoxService ) {
@@ -863,6 +864,46 @@ class TcListController extends TraceableConfigurationController {
         let dataGrid = getGridInstance(this.tcListGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
         dataGrid.deselectRows(keys);
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                this.goingToStateWithoutSaving = super.getGoingToState();
+                this.goingToStateParam = super.getGoingToStateParams();
+                if (event && this.domain.isShopFloorTc && 
+                !this.alreadyWarnedForClockOn && 
+                (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
+                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                        this.alreadyWarnedForClockOn = true
+                        if ( result.clockedOn ) {
+                            this.getClockState();
+                        }
+                        this.$timeout(() => {
+                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                        }, 100);
+                    });
+                    event.preventDefault();
+                    break;
+                } else {
+                    super.cleanup();
+                    doLogout = false;
+                }
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

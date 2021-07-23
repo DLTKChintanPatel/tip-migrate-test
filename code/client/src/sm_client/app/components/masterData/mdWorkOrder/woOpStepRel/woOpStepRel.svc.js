@@ -281,6 +281,13 @@ class woOpStepRelService {
             },
             {
                 "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang.OPERATOR,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
                 "dataField":    'goperationHistPk',
                 "caption":      lang.PRIMARY_KEY_PK,
                 "allowEditing": false,

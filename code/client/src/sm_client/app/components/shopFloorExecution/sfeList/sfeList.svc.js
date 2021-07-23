@@ -466,6 +466,13 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'hostWorkOrderPriority',
                 "caption":   lang.HOST_WORK_ORDER_PRIORITY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang.OPERATOR,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

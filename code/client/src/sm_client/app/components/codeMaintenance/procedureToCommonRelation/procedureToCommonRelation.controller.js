@@ -1,4 +1,4 @@
-// LINT_TAG 3B48DF5E19636A9CFDF8B91F7E4279222DCAE00E24DCDDAC5AF8F0B28A15A43D
+// LINT_TAG 16A52CE1DEC2CBF3069B2ECAEBF89BA2BCB1D8994C8754246FF750AD43293F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,7 @@ class ProcedureToCommonRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.GTfrmGtCommToCrit477.accessType == "V" || !this.userData.menuAccessMap.GTfrmGtCommToCrit477.accessType ) {
+        if ( this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477.accessType == "V" || !this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }

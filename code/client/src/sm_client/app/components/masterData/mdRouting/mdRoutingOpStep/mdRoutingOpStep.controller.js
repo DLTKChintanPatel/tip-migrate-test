@@ -122,6 +122,8 @@ class mdRoutingOpStepController extends mdRoutingController {
         dataGrid.columnOption( "priorityOverrideType", "allowEditing", !self.domain.isRouteReadOnly );
         dataGrid.columnOption( "routingSequenceId", "allowEditing", !self.domain.isRouteReadOnly );
         dataGrid.columnOption( "alternateGrp", "allowEditing", !self.domain.isRouteReadOnly );
+        dataGrid.columnOption( "operator", "allowEditing", !self.domain.isRouteReadOnly );
+
         // Enabling a readonly column is not automatically removing the readonly css style. Removing it manually.
         if (!self.domain.isRouteReadOnly) {
             // We tried to remove only readonly css from the column but unable to access other applied css.
@@ -142,6 +144,8 @@ class mdRoutingOpStepController extends mdRoutingController {
             dataGrid.columnOption( "priorityOverrideType", "cssClass", "" );
             dataGrid.columnOption( "routingSequenceId", "cssClass", "" );
             dataGrid.columnOption( "alternateGrp", "cssClass", "" );
+            dataGrid.columnOption( "operator", "cssClass", "" );
+
         }
         dataGrid.endUpdate();
     }
@@ -166,7 +170,8 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "reworkStep":             'F',
                 "operationCode":          "",
                 "planNumber":             0,
-                "planRevision":           0
+                "planRevision":           0,
+                "operator":               ""
             };
             this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
             if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -518,7 +523,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                             });
                         let template = "";
                         if (!self.domain.screenIsViewOnly) {
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                         }
@@ -592,7 +597,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                             });
                         let template = "";
                         if (!self.domain.screenIsViewOnly) {
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
                             template += `</i>`;
                         }
@@ -1013,6 +1018,13 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "caption":      lang.ALTERNATE_GROUP,
                 "allowEditing": !this.domain.isRouteReadOnly,
                 "dataType":     'number'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang.OPERATOR,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',

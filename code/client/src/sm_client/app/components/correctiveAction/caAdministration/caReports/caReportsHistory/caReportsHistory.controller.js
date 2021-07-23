@@ -1,4 +1,4 @@
-// LINT_TAG 2A80FC21D9FF668E08223D57F7C1D463F7A9C52C1BF2811529B6ACFC88B2DF1A
+// LINT_TAG DA38EBD403A870BAA2C909D95108641707C72A8BCFB8DCE568686B3D4D0B667B
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -17,8 +17,8 @@ import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindF
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 
 class caReportsHistoryController extends caReportsController {
-    constructor(caReportsHistoryService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout) {
-        super('caReportsHistory', dataService, careportsdomain, caReportsHistoryService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(caReportsHistoryService, dataService, $state, careportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('caReportsHistory', dataService, careportsdomain, caReportsHistoryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = careportsdomain;
@@ -61,9 +61,11 @@ class caReportsHistoryController extends caReportsController {
     }
 
     chooseDownloadReportType() {
-        this.domain.downloadReportScope = this;
-        this.updateMRUs();
-        angular.element('#downloadCommentsModel').modal('show');
+        if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
+            this.domain.downloadReportScope = this;
+            this.updateMRUs();
+            angular.element('#downloadCommentsModel').modal('show');
+        }
     }
 
     downloadReport () {
