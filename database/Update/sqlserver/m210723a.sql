@@ -30,13 +30,13 @@ Begin
 	set @ex = dbo.columnExists('SFE_PWADMIN', 'ALLOW_CLOCK_OFF_OTHER_USER');
 	if @ex < 1
 	begin
-		ALTER TABLE SFE_PWADMIN ADD ALLOW_CLOCK_OFF_OTHER_USER nvarchar(1);
+		ALTER TABLE SFE_PWADMIN ADD ALLOW_CLOCK_OFF_OTHER_USER nvarchar(1) default 'F' with values;
 	end;
 	
    	set @ex = dbo.columnExists('G_BUSINESS_UNIT', 'ALLOW_CLOCK_MULTIPLE_OP');
     if @ex < 1
     begin
-        ALTER TABLE G_BUSINESS_UNIT ADD ALLOW_CLOCK_MULTIPLE_OP nvarchar(1);
+        ALTER TABLE G_BUSINESS_UNIT ADD ALLOW_CLOCK_MULTIPLE_OP nvarchar(1) default 'F' with values;
     end;
 	
 	-- ----------------------------------------------------------------------

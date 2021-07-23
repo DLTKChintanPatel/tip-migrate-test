@@ -33,14 +33,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 		
 		BEGIN
-	      Execute Immediate 'alter table SFE_PWADMIN add ALLOW_CLOCK_OFF_OTHER_USER varchar2(1 char)';
+	      Execute Immediate 'alter table SFE_PWADMIN add ALLOW_CLOCK_OFF_OTHER_USER varchar2(1 char) default ''F''';
 	    EXCEPTION
 	      WHEN column_exists THEN
 	        NULL;
 	    END;
 		
 		BEGIN
-	      Execute Immediate 'alter table G_BUSINESS_UNIT add ALLOW_CLOCK_MULTIPLE_OP varchar2(1 char)';
+	      Execute Immediate 'alter table G_BUSINESS_UNIT add ALLOW_CLOCK_MULTIPLE_OP varchar2(1 char) default ''F''';
 	    EXCEPTION
 	      WHEN column_exists THEN
 	        NULL;

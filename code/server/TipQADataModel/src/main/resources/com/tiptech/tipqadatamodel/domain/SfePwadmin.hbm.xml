@@ -86,7 +86,7 @@
       </column>
     </property>
     <property name="allowClockOffOtherUser" type="string">
-      <column name="ALLOW_CLOCK_OFF_OTHER_USER" length="1">
+      <column name="ALLOW_CLOCK_OFF_OTHER_USER" length="1" default="'F'">
         <comment>Allow an user to clock off other user</comment>
       </column>
     </property>
