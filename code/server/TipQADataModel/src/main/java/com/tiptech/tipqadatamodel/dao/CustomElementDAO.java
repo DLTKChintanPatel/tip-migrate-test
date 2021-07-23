@@ -1,4 +1,4 @@
-// LINT_TAG A1B935F02899B086C15B35FC9AAC8E7768ED52DAB8BF50FAADFED0FF8F8A7880
+// LINT_TAG A9AC0232E3E8B8AECB60D074039E7976269351AE3D16748182D9CB11AC79AAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,7 +45,6 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
-import org.hibernate.type.StandardBasicTypes;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -333,8 +332,28 @@ public class CustomElementDAO extends BaseDAO {
         List<GUiElementsData> result = query.list();
         return result;
     }
+
+    public List<SnCustomData> getSnCustomElementsDataForAllRevision(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnCustomData> criteria = builder.createQuery(SnCustomData.class);
+        Root<SnCustomData> root = criteria.from(SnCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("elementId")).value(elementIdList));
+        predicates.add(builder.equal(root.get("snsn"), snsn));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        if(!StringHelper.isNullorEmpty(screenName)) {
+            predicates.add(builder.equal(root.get("screenName"), screenName));
+        }
+        if(snTransHistSn != 0) {
+            predicates.add(builder.equal(root.get("snTransHistSnsn"), snTransHistSn));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SnCustomData> response = session.createQuery(criteria).list();
+        return response;
+    }
     
-     public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName) {
+     public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM SN_CUSTOM_DATA A\n" +
@@ -348,14 +367,17 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit\n" +
-                        "AND A.R_STATUS = 'A'\n");
+                        "AND A.BUSINESS_UNIT = :businessUnit\n ");
+                        //"AND A.R_STATUS = 'A'\n");
         if(snTransHistSn != 0) {
 //            sql.append("AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn \n");
 //            sql.append("AND A.SNSN = 0 \n");
               sql.append("AND (A.SNSN = :snsn AND A.SN_TRANS_HIST_SNSN = 0 AND A.SERIAL_NUM IS NOT NULL) OR (A.SNSN = 0 AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn) \n");
         } else {
             sql.append("AND A.SNSN = :snsn \n");
+        }
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            sql.append(" AND A.R_STATUS = :rStatus ");
         }
         sql.append("AND A.SCREEN_NAME = :screenName \n");
         
@@ -367,6 +389,11 @@ public class CustomElementDAO extends BaseDAO {
         if(snTransHistSn != 0) {
             query.setParameter("snTransHistSnsn", snTransHistSn);
         }
+
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
         query.setParameter("snsn", snsn);
         if(!StringHelper.isNullorEmpty(screenName)){
             query.setParameter("screenName", screenName);
@@ -390,7 +417,6 @@ public class CustomElementDAO extends BaseDAO {
                         "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
-                       // "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.BUSINESS_UNIT = :businessUnit\n");
         if(snTransHistSn != 0) {
 //            sql.append("AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn \n");
