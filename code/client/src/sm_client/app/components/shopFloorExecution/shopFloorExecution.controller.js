@@ -1,4 +1,4 @@
-// LINT_TAG 606CA14E71ABFCABC6F2DD540EE5D7EDD262032B5BDC722501FA1509F3D525D5
+// LINT_TAG 3F407EB615F1BC46E7E7A97B71B0533BF0CE10C0C2E331E93C12B70943AADB44
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5010,7 +5010,7 @@ class ShopFloorExecutionController extends ComponentController {
                         if (this.ClockOffCompletingSFEOP) {
                             this.getClockState().then(() => {
                                 if (this.clockOnActive && data.data.isStepComplete == true) {
-                                    if (this.userData.businessUnitObj.allowMultiTime != "T") {
+                                    if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
                                         this.domain.offClockOffWarn = true;
                                         this.clockOff().then(() => {
                                             this.domain.offClockOffWarn = false;
@@ -14229,12 +14229,14 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 case 'clock':
                     if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || this.userData.businessUnitObj.allowMultiTime == 'T'
+                        || this.userData.businessUnitObj.allowClockMultipleOp == 'T'
                         || (this.domain.sfeClockState && this.domain.sfeClockState.transactType != 'O'))) {
                         this.performActionFromBarcode("clockOnButton", true);
                     } else if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || this.userData.businessUnitObj.allowMultiTime == 'T'
+                        || this.userData.businessUnitObj.allowClockMultipleOp == 'T'
                         || !this.domain.sfeClockState || this.domain.sfeClockState.transactType == 'O')) {
                         this.performActionFromBarcode("clockOffButton", true);
-                    } else if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || this.userData.businessUnitObj.allowMultiTime != 'T')) {
+                    } else if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || (this.userData.businessUnitObj.allowMultiTime != 'T' && this.userData.businessUnitObj.allowClockMultipleOp != 'T'))) {
                         this.performActionFromBarcode("multiTimeClockOnButton", true);
                     }
                     break;
