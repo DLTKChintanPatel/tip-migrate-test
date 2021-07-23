@@ -1,4 +1,4 @@
-// LINT_TAG 80A43A68E8E822A826AB0AD8B69A12D781F70EBCF4A9A65CA51E6F6CCAE0A42F
+// LINT_TAG 761680F9D9CAA108AC5549321BF09CE60094CA4D0FBE3FE6E63035C11393726B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -134,6 +134,7 @@ class DashboardController extends ComponentController {
                 self.panStage.update();
             }
         });
+        this.charDimStage = new createjs.Stage("charDim");
     }
 
     prepareEaselCanvas() {
@@ -256,8 +257,8 @@ class DashboardController extends ComponentController {
         this.worker.recognize(bufferCanvas.toDataURL())
             .then(({ "data": { text } }) => {
                 if (text && text.length > 2) {
-                    text = text.replaceAll("À", ":");
-                    text = this.replaceSymbolChar(text);
+                    // text = text.replaceAll("À", ":");
+                    // text = this.replaceSymbolChar(text);
                     this.postDetection(text);
                 } else {
                     if (this.detectionParams.rectangle) {
@@ -306,6 +307,8 @@ class DashboardController extends ComponentController {
     }
 
     createBalloon(textVal, bx, by, rectangle, rectText) {
+        bx = Math.max(bx, 15);
+        by = Math.max(by, 15);
         let self = this;
         let circle = new createjs.Shape();
         circle.graphics.beginStroke("black").beginFill("#E50000").drawCircle(0, 0, 15);
@@ -348,9 +351,10 @@ class DashboardController extends ComponentController {
                     }
                     self.stage.update();
                 } else {
-                    angular.element("#myModal").modal("show");
-                    let modalText = document.getElementById("modalText");
-                    modalText.value = self.balloons[id].value;
+                    angular.element("#rdModal").modal("show");
+                    self.updateCharDim(self, self.balloons[id].value);
+                    // let modalText = document.getElementById("modalText");
+                    // modalText.value = self.balloons[id].value;
                     self.currentBalloon = id;
                 }
             } else {
@@ -360,9 +364,12 @@ class DashboardController extends ComponentController {
         });
         rectangle.on("mousedown", function (evt) {
             // alert("Balloon No: " + balloons[id].id + "\nValue: " + balloons[id].value);
-            angular.element("#myModal").modal("show");
-            let modalText = document.getElementById("modalText");
-            modalText.value = balloons[id].value;
+            // angular.element("#myModal").modal("show");
+            // let modalText = document.getElementById("modalText");
+            // modalText.value = balloons[id].value;
+
+            angular.element("#rdModal").modal("show");
+            self.updateCharDim(self, self.balloons[id].value);
             self.currentBalloon = id;
         });
         if (self.autoScans.length > 0)  {
@@ -716,8 +723,8 @@ class DashboardController extends ComponentController {
     }
 
     replaceSymbolChar(text) {
-        let gdt = [ "~", "!", "#", "$", "%", ">", "<", "?", "]", ";", "\\", "^", "&", "*", "[", "_", "{", "}" ];
-        let subst = [ "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
+        let gdt = [ ":", "~", "!", "#", "$", "%", ">", "<", "?", "]", ";", "\\", "^", "&", "*", "[", "_", "{", "}" ];
+        let subst = [ "À", "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
 
         for (let i = 0; i < gdt.length; i++) {
             if (text.includes(subst[i])) {
@@ -791,14 +798,145 @@ class DashboardController extends ComponentController {
     }
 
     modalOkClicked() {
-        var modalText = document.getElementById("modalText");
-        if (modalText) {
-            if (modalText.value != this.balloons[this.currentBalloon].value) {
-                this.balloons[this.currentBalloon].rectText.text = modalText.value;
-                this.balloons[this.currentBalloon].value = modalText.value;
+        // var modalText = document.getElementById("modalText");
+        // if (modalText) {
+        //     if (modalText.value != this.balloons[this.currentBalloon].value) {
+        //         this.balloons[this.currentBalloon].rectText.text = modalText.value;
+        //         this.balloons[this.currentBalloon].value = modalText.value;
+        //     }
+        // }
+        // this.stage.update();
+    }
+
+    updateCharDim(self, text) {
+        self.clearCharDimModal(self);
+        let textList = text.split('\n');
+        textList.pop();
+        let index = 1;
+        textList.forEach(t => {
+            self.addTextToCharDim(self, t, index++);
+        });
+        self.charDimStage.update();
+    }
+
+    addTextToCharDim(self, text, index) {
+        let html = document.createElement('div');
+        html.id = 'ab';
+        html.innerHTML = self.prepareGdtSymbol(text);
+        html.contentEditable = true;
+        html.style.height = '25px';
+        /* html.style.width =  "200px"; */
+        html.style.width =  text.length * 12 + "px";
+        html.style.position = "absolute";
+        html.style.top = 0;
+        html.style.left = 0;
+        html.style.border = "none";
+        html.style.resize = "none";
+        html.oninput = function(evt) {
+            html.style.width = self.replaceSpanTags(html.innerHTML).length * 12 + "px";
+            // html.style.width = html.value * 9 + "px"
+        };
+        html.onclick = function(evt) {
+            alert("Charecteristics: " + self.parseCharecteristics(text)
+                + "\nMulti: " + self.parseMulti(text)
+                + "\nTolerance: " + self.parseTolerance(text)
+                + "\nDatum: " + self.parseDatum(text)
+                + "\nTarget: " + self.parseTarget(text)
+                + "\nNotes: " + self.parseNotes(text));
+            // html.style.width = html.value * 9 + "px"
+        };
+        let charBody = document.getElementById('charBody');
+        charBody.appendChild(html);
+
+        let gg = new createjs.DOMElement(html);
+        gg.x = 20;
+        gg.y = 25 * index;
+        self.charDimStage.addChild(gg);
+    }
+
+    replaceSpanTags(text) {
+        return text.replace(/<\/?span[^>]*>/g, "");
+    }
+
+    clearCharDimModal(self) {
+        self.charDimStage.clear();
+        let charBody = document.getElementById('charBody');
+        while (charBody.childElementCount > 1) {
+            charBody.removeChild(charBody.lastElementChild);
+        }
+    }
+
+    prepareGdtSymbol(text) {
+        let gdt = [ ":", "~", "!", "#", "$", "%", ">", "<", "?", "]", ";", "\\", "^", "&", "*", "[", "_", "{", "}" ];
+        let subst = [ "À", "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
+
+        for (let i = 0; i < gdt.length; i++) {
+            if (text.includes(subst[i])) {
+                text = text.replaceAll(subst[i], "<span class='gdtSymbolSpan'>" + gdt[i] + "</span>");
             }
         }
-        this.stage.update();
+        return text;
+    }
+
+    //Finds and returns the first gdt symbol found in the string.
+    parseCharecteristics(text) {
+        let subst = [ "À", "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
+        for (let i = 0; i < text.length; i++) {
+            if (subst.includes(text[i])) {
+                return text[i];
+            }
+        }
+    }
+
+    //Finds and returns integer found before or after x/X.
+    //Example: "x2 123.113" will return 2
+    //Example: "ABC 12X 12.12" will return 12
+    parseMulti(text) {
+        let matches = text.match(/((\d+X)|(X\d+))/ig);
+        if (matches && matches.length > 0) {
+            return matches[0].match(/\d+/g)[0];
+        }
+        return "";
+    }
+
+    //Finds and returns integer or float found after +-
+    //Example: "x2 +-123.113" will return 123.113
+    //Example: "ABC 12X 10+-.12" will return .12
+    parseTolerance(text) {
+        let matches = text.match(/¶\.?\d+/g);
+        if (matches && matches.length > 0) {
+            return matches[0].match(/\.?\d+/g)[0];
+        }
+        return "";
+    }
+
+    //Finds Charecters given in last frames of feature control frame
+    //Example: "12|10.121|A|B|C" will return [A, B, C]
+    //Example: "12|10.12 D|A|C" will return [A, C]
+    parseDatum(text) {
+        let subStrList = text.split("|");
+        let datums = [];
+        if (subStrList && subStrList.length > 0) {
+            subStrList.forEach(subStr => {
+                if (subStr.length === 1 && subStr.match(/[a-z]/ig)) {
+                    datums.push(subStr);
+                }
+            });
+        }
+        return datums;
+    }
+
+    //Finds the first number in the string that is not tolerance or multi
+    //Example: "x2 123.113" will return 123.113
+    //Example: "ABC 12X 10+-.12" will return 10
+    parseTarget(text) {
+        let matches = text.match(/(?!(x|¶))(\d*\.?\d+|\d+)(?!x)/ig);
+        return matches && matches.length > 0 ? matches[0] : "";
+    }
+
+    parseNotes(text) {
+        let matches = text.match(/([a-z][a-z]([a-z]|\s)*)/ig);
+        return matches && matches.length > 0 ? matches[0] : "";
     }
 }
 export default DashboardController;

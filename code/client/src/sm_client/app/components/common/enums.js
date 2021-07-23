@@ -1,4 +1,4 @@
-// LINT_TAG F8815030A087AE736A9F910CBDECCAB524A9D948596D22BBBD941D2683C397C4
+// LINT_TAG A68397E82B308A6E779A45DA528D299E5F2683C67E47966EFDD3C585EF2FF9D7
 'use strict';
 
 class Enums {
@@ -1772,6 +1772,18 @@ class Enums {
         //SFE multiple operation clocked warning modal grid
         this.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER = "multipleOperationClockOnWarningGridContainer";
         this.MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME = "multipleOperationClockOnWarningGridGenericName";
+
+        //IP/RI Charecteristic Management
+        this.CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer";
+        this.CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName";
+
+        //Collapsible Panel State
+        this.COLLAPSIBLE_PANEL_STATE = {
+            "EXPANDED":  "expanded",
+            "COLLAPSED": "collapsed"
+        };
+        this.NC_DISCREPANCY_SUBASSY_PANEL = 'ncDiscrepancySubAssyPanel';
+        this.NC_DISPOSITION_SUBASSY_PANEL = 'ncDispositionSubAssyPanel';
     }
 }
 

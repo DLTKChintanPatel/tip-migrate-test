@@ -1,4 +1,4 @@
-// LINT_TAG 985BDD0503B90E5AC35FA727D792FB91C484677C6097FEDAE5069D068FDAE7A3
+// LINT_TAG 18348F59B6FE4AC9BF5D057682FBF6962B8DA062E8BCBCEF01EADFA36BCAF589
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -48,17 +48,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         }
         this.defaultAccessType = "N";
         this.viewonlyAccessType = "V";
-        //this.accessTypeOptions = [ "E", "V", "N" ];
-        this.accessTypeOptions = [ {
-            "id":   'E',
-            "name": this.vari[0].EDIT_ACCESS
-        }, {
-            "id":   'V',
-            "name": this.vari[0].VIEW_ONLY_ACCESS
-        }, {
-            "id":   'N',
-            "name": this.vari[0].NO_ACCESS
-        } ];
+        this.setAccessOptions();
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
             $state.go('app.accesscontrol.menuitemaccess.securitygrouplist');
@@ -87,7 +77,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             self.initializeGrid();
         });
         $scope.$on('SECURITY_GROUP_RECORD_CHANGED', function (event, arg) {
-            //TODO - Selva check and define the array - accessTypeOptions
+            self.setAccessOptions();
             self.initializeGrid();
         });
 
@@ -108,6 +98,42 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 self.springlogout();
             }
         });
+    }
+
+    setAccessOptions() {
+        if (this.domain &&
+            this.domain.currentSelectedSecurityGroupRecord &&
+            this.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == "T") {
+            this.accessTypeOptions = [ {
+                "id":   'V',
+                "name": this.vari[0].VIEW_ONLY_ACCESS
+            }, {
+                "id":   'N',
+                "name": this.vari[0].NO_ACCESS
+            } ];
+            this.accessTypes = [
+                { "dbValue": "V", "dispValue": "View Only Access" },
+                { "dbValue": "N", "dispValue": "No Access" }
+            ];
+            this.viewonlysecgrp = true;
+        } else {
+            this.accessTypeOptions = [ {
+                "id":   'E',
+                "name": this.vari[0].EDIT_ACCESS
+            }, {
+                "id":   'V',
+                "name": this.vari[0].VIEW_ONLY_ACCESS
+            }, {
+                "id":   'N',
+                "name": this.vari[0].NO_ACCESS
+            } ];
+            this.accessTypes = [
+                { "dbValue": "E", "dispValue": "Edit Access" },
+                { "dbValue": "V", "dispValue": "View Only Access" },
+                { "dbValue": "N", "dispValue": "No Access" }
+            ];
+            this.viewonlysecgrp = false;
+        }
     }
 
     initializeGrid() {
@@ -133,13 +159,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             if (menuItem.menuType == 'S' || menuItem.menuType == 'M') {
                 return menuItem;
             }
-            if (self.domain &&
-                self.domain.currentSelectedSecurityGroupRecord &&
-                self.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == "T") {
-                menuItem.accessType = this.viewonlyAccessType;
-            } else {
-                menuItem.accessType = this.defaultAccessType;
-            }
+            menuItem.accessType = this.defaultAccessType;
             return menuItem;
         });
         this.domain.accessTypeChanged = true;
@@ -303,7 +323,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     listGetGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.menuItemAccessDetailsService.getListGridColumns(self.vari[0], self.viewonlysecgrp);
+        gridConfig.columns = self.menuItemAccessDetailsService.getListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = false;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = false;
@@ -410,6 +430,16 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                     column.cssClass = "keepSpaces";
                 } else if (column.dataField === 'accessType') {
                     column.allowEditing = true;
+                    column.lookup = {
+                        "dataSource": function () {
+                            var dataSourceConfiguration = {
+                                "store": self.accessTypes
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'dbValue',
+                        "displayExpr": 'dispValue'
+                    };
                 }
             });
         };

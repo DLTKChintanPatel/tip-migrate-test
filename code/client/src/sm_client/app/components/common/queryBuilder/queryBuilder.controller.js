@@ -1,4 +1,4 @@
-// LINT_TAG 12BE7EA5380237BBB959C7974606A7AC2C4990089E30ADA714EAE6F387CAFF5C
+// LINT_TAG 8B198BC25DDDA8E15D845071536547957FB32D1257840A1D8914DCF8F1BC4447
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -257,7 +257,7 @@ class QueryBuilderController extends ComponentController {
         if (this.qbContext && this.qbContext.clearFunction) {
             $log.info("clear called");
             $log.info("clearFunction: " + typeof this.qbContext.clearFunction);
-            this.qbContext.clearFunction.call();
+            this.qbContext.clearFunction.call(this.qbContext.ctx);
         }
     }
 

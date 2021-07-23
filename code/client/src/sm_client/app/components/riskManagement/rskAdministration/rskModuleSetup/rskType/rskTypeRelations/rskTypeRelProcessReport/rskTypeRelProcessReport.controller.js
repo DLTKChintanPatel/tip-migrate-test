@@ -43,21 +43,59 @@ class RskTypeRelProcessReportController extends RskTypeController {
         this.loadGridData();
     }
 
+    // loadGridData() {
+    //     this.gridConfig = this.getGridConfig();
+    //     if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+    //         let params = {
+    //             "type":         this.domain.currentSelectedRecord.type,
+    //             "businessUnit": this.domain.currentSelectedRecord.businessUnit
+    //         };
+
+    //         this.rskTypeRelProcessReportService.getRskProcessReportList(params).then(data => {
+    //             if (data.message) {
+    //                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //             } else {
+    //                 if (data.rskTypeProcessCdRelList != null) {
+    //                     this.gridData = data.rskTypeProcessCdRelList;
+    //                 } else {
+    //                     this.gridData = [];
+    //                 }
+    //             }
+    //         });
+    // //     }
+    // }
+
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+        if (this.processRepeortTypes.length < 1) {
             let params = {
-                "type":         this.domain.currentSelectedRecord.type,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.chTypeRelProcessReportTypeService.getChProcessReportList(params).then(data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.processRepeortTypes = data.rskProcessReportList.map(item => item.rskRptType);
+                    this.gridConfig = this.getGridConfig();
+                }
+            });
+        } else {
+            this.gridConfig = this.getGridConfig();
+        }
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
+            let params = {
+                "chType":       this.domain.currentSelectedRecord.chType,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
-            this.rskTypeRelProcessReportService.getRskTypeRelProcessReportList(params).then(data => {
+            this.chTypeRelProcessReportTypeService.getRskTypeToProcessReportTypeList(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.rskTypeProcessCdRelList != null) {
-                        this.gridData = data.rskTypeProcessCdRelList;
+                    if (data.chTypeRptTypeRelList != null) {
+                        this.gridData = data.chTypeRptTypeRelList;
                     } else {
                         this.gridData = [];
                     }
@@ -183,7 +221,7 @@ class RskTypeRelProcessReportController extends RskTypeController {
                     col.validationRules = [
                         {
                             "type":    "required",
-                            "message": self.vari[0].PLEASE_ENTER_VALID_PROCESS_CODE
+                            "message": self.vari[0].PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING
                         },
                     ];
                 }
@@ -324,7 +362,7 @@ class RskTypeRelProcessReportController extends RskTypeController {
                 }
             });
         } else {
-            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_PROCESS_CODE;
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }

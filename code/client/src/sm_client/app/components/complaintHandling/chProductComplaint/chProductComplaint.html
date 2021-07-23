@@ -58,12 +58,12 @@
             <div ng-class="{'col-md-12' : vm.isChNonTraceable, 'col-md-10' : !vm.isChNonTraceable}">
                 <div>
                     <ul class="nav nav-tabs" role="tablist">
-                        <li id="productTab" role="presentation" class="tablinks active" onclick="openTab(event, 'product', 'productComplaintTab')" ng-if="vm.domain.userCanViewProduct">
+                        <li id="productTab" role="presentation" class="productComplaintTablinks active"  onclick="openTab(event, 'product', 'productComplaintTab', 'productComplaintTablinks')" ng-if="vm.domain.userCanViewProduct">
                             <a id="productTabId" ng-attr-title="{{vm.vari[0].PRODUCT}}" ng-click="vm.complaintVisible = false" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].PRODUCT}}
                             </a>
                         </li>
-                        <li id="complaintTab" role="presentation" class="tablinks" onclick="openTab(event, 'complaint', 'productComplaintTab')" ng-if="vm.domain.userCanViewComplaint">
+                        <li id="complaintTab" role="presentation" class="productComplaintTablinks" onclick="openTab(event, 'complaint', 'productComplaintTab', 'productComplaintTablinks')" ng-if="vm.domain.userCanViewComplaint">
                             <a id="complaintTabId" ng-attr-title="{{vm.vari[0].COMPLAINT}}" ng-click="vm.complaintVisible = true" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].COMPLAINT}}
                             </a>

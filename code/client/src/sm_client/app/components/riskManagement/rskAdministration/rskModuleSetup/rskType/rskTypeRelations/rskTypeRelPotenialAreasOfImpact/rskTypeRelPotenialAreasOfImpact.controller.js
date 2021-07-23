@@ -23,6 +23,8 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
         this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.gridData = [];
+        this.rskTypeAreaOfImpactData = [];
+        this.rskTypeAreaOfImpactDataMap = [];
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
         this.selectedRelationIndex = 0;
@@ -42,7 +44,24 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
     }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
+
+        if (this.rskTypeAreaOfImpactData.length < 1) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.rskTypeRelPotentialAreasOfImpactService.getRskTypePotentialAreasOfImpactList(params).then(data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.rskTypeAreaOfImpactDataMap = data.rskTypePotAreaOfImpactRelList.reduce((acc, item) => Object.assign(acc, { [item.type]: item }), {});
+                    this.rskTypeAreaOfImpactData = data.rskTypePotAreaOfImpactRelList.map(item => item.type);
+                    this.gridConfig = this.getGridConfig();
+                }
+            });
+        } else {
+            this.gridConfig = this.getGridConfig();
+        }
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
