@@ -1,6 +1,12 @@
-// LINT_TAG FACCF59B8D8D6F5D9F200D6F3C046D624CE3BB70B4120CAE951A06DDCAC6A791
+// LINT_TAG 767EC142B637F5CBFF835E48A7FCDE024DC652D37B0DE48EA0E088D2995D95A5
 package com.tiptech.tipqaservices.service.migration;
 
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.service.MemoService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.GTaskCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
@@ -9,16 +15,32 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
+
 @Service(value = "GTaskCodeMigrationService")
-public class GTaskCodeMigrationService {
+public class GTaskCodeMigrationService extends BaseMigrationService {
     final String recordType = "Task Code";
+    final String ImportExportKeyForList = "gTaskCodeList";
 
     @Autowired
-    GTaskCodeDAO gTaskCodeDAO;
+    private GTaskCodeDAO gTaskCodeDAO;
+
+    @Autowired
+    private MemoService memoService;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private UserInfo userInfo;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> taskCodes, List<String> businessUnitList) {
         boolean success = true;
@@ -27,6 +49,10 @@ public class GTaskCodeMigrationService {
             try {
                 List<GTaskCode> gTaskCodeList = gTaskCodeDAO.getGTaskCodeList(new ArrayList<>(filteredTaskCodes), businessUnitList, null);
                 for (GTaskCode gTaskCode : gTaskCodeList) {
+
+                    MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("G", gTaskCode.getRStatus(), gTaskCode.getTaskPlanMtsn()), gTaskCode.getBusinessUnit());
+                    gTaskCode.setStringTaskPlanMtsn(resp.getMemoHtml());
+
                     resultantMigrationDTO.getgTaskCodeList().add(gTaskCode);
                     exportTracker.getTaskCodeSet().add(gTaskCode.getTaskCode());
                     filteredTaskCodes.remove(gTaskCode.getTaskCode());
@@ -34,12 +60,57 @@ public class GTaskCodeMigrationService {
                 for (String taskCode : filteredTaskCodes) {
                     exportTracker.logExportFailure(recordType, taskCode + ", " + moduleType, null);
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredTaskCodes), ex);
                 success = false;
             }
         }
         return success;
+    }
+
+    private Map<String, GTaskCode> getExistingTaskCodeMap(List<GTaskCode> taskCodeToExportList, List<String> businessUnitList) {
+        List<String> taskCodes = taskCodeToExportList.stream().map(GTaskCode::getTaskCode).collect(Collectors.toList());
+        List<GTaskCode> existingTaskCodeList = gTaskCodeDAO.getGTaskCodeList(taskCodes, businessUnitList, null);
+        Map<String, GTaskCode> existingTaskCodeMap = new HashMap<>();
+        if (!isNull(existingTaskCodeList)) {
+            existingTaskCodeMap = existingTaskCodeList.stream().collect(Collectors.toMap(GTaskCode::getTaskCode, Function.identity()));
+        }
+        return existingTaskCodeMap;
+    }
+
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && !isNull(resultantMigrationDTO.getgTaskCodeList())
+                && !resultantMigrationDTO.getgTaskCodeList().isEmpty()) {
+
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Map<String, GTaskCode> existingTaskCodeMap = getExistingTaskCodeMap(resultantMigrationDTO.getgTaskCodeList(), businessUnitList);
+
+            for (GTaskCode gTaskCode : resultantMigrationDTO.getgTaskCodeList()) {
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskCodeMap.get(gTaskCode.getTaskCode()) != null, importTracker);
+                if (!isNull(operationType)) {
+                    try {
+                        gTaskCode.setDateModified(currentDate);
+                        gTaskCode.setWhoModified(userInfo.getLoginId());
+                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                            gTaskCode.setBusinessUnit(existingTaskCodeMap.get(gTaskCode.getTaskCode()).getBusinessUnit());
+                        } else {
+                            gTaskCode.setBusinessUnit(userInfo.getBusinessUnit());
+                        }
+                        gTaskCode.setTaskPlanMtsn(memoService.saveMemoHtml(
+                                "G",
+                                gTaskCode.getBusinessUnit(),
+                                gTaskCode.getStringTaskPlanMtsn(),
+                                gTaskCode.getTaskPlanMtsn()));
+
+                        gTaskCodeDAO.saveOrUpdate(gTaskCode);
+
+                    } catch (Exception ex) {
+                        importTracker.logException(recordType, gTaskCode.getTaskCode(), operationType, ex);
+                    }
+                }
+            }
+        }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 906980D8ADE5C023DFF3D79FE6656FFAAAA27B10DEB65CB701741B9CB7110D58
+// LINT_TAG 3B21DB42B23BC13B94682FA34AE4E328270131A1CC7CE6B1DED470E46C60FB98
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -22,7 +22,6 @@ import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
-import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
@@ -60,7 +59,6 @@ public class ResultantMigrationDTO {
     private List<ChSource> chSourceCodeList = new ArrayList<>();
     private List<SrQICCodes> srQicCodeList = new ArrayList<>();
     private List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = new ArrayList<>();
-    private List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList = new ArrayList<>();
     private List<GProcessCodes> gProcessCodesList = new ArrayList<>();
     private List<GStandardText> gStandardTextList = new ArrayList<>();
     private List<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperList = new ArrayList<>();
@@ -261,14 +259,6 @@ public class ResultantMigrationDTO {
 
     public void setgTaskPlanTemplateUpperList(List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList) {
         this.gTaskPlanTemplateUpperList = gTaskPlanTemplateUpperList;
-    }
-
-    public List<GTaskPlanTemplateLower> getgTaskPlanTemplateLowerList() {
-        return gTaskPlanTemplateLowerList;
-    }
-
-    public void setgTaskPlanTemplateLowerList(List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList) {
-        this.gTaskPlanTemplateLowerList = gTaskPlanTemplateLowerList;
     }
 
     public List<GProcessCodes> getgProcessCodesList() {

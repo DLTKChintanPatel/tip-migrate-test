@@ -1,24 +1,35 @@
-// LINT_TAG FBA64B19D1B45D217667E35288486961B0ADDE2B0A2DC7138BAD8D0BAE41D2F3
+// LINT_TAG 4AB0601A76DB59D3B354AE4114C0839A19403BDA73749CB24A7B987D108E42DC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
+
 @Service(value = "GtStockRoomMigrationService")
-public class GtStockRoomMigrationService {
+public class GtStockRoomMigrationService extends BaseMigrationService {
     final String recordType = "GT Stock Room";
+    final String ImportExportKeyForList = "gtStockRoomList";
 
     @Autowired
-    GtStockRoomDAO gtStockRoomDAO;
+    private GtStockRoomDAO gtStockRoomDAO;
+
+    @Autowired
+    private UserInfo userInfo;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> stockRooms, List<String> businessUnitList) {
         boolean success = true;
@@ -40,5 +51,43 @@ public class GtStockRoomMigrationService {
             }
         }
         return success;
+    }
+
+    private Map<String, GtStockRoom> getExistingStockRoomMap(List<GtStockRoom> stockRoomToExportList, List<String> businessUnitList) {
+        List<String> stockRooms = stockRoomToExportList.stream().map(GtStockRoom::getStockRoom).collect(Collectors.toList());
+        List<GtStockRoom> existingStockRoomList = gtStockRoomDAO.getGtStockRoomList(stockRooms, businessUnitList, null);
+        Map<String, GtStockRoom> existingStockRoomMap = new HashMap<>();
+        if (!isNull(existingStockRoomList)) {
+            existingStockRoomMap = existingStockRoomList.stream().collect(Collectors.toMap(GtStockRoom::getStockRoom, Function.identity()));
+        }
+        return existingStockRoomMap;
+    }
+
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && !isNull(resultantMigrationDTO.getGtStockRoomList())
+                && !resultantMigrationDTO.getGtStockRoomList().isEmpty()) {
+
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            Map<String, GtStockRoom> existingStockRoomMap = getExistingStockRoomMap(resultantMigrationDTO.getGtStockRoomList(), businessUnitList);
+            for (GtStockRoom gtStockRoom : resultantMigrationDTO.getGtStockRoomList()) {
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStockRoomMap.get(gtStockRoom.getStockRoom()) != null, importTracker);
+                if (!isNull(operationType)) {
+                    try {
+                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                            GtStockRoom previousRecord = existingStockRoomMap.get(gtStockRoom.getStockRoom());
+                            gtStockRoom.setGtStockRoomPk(previousRecord.getGtStockRoomPk());
+                            gtStockRoom.setBusinessUnit(previousRecord.getBusinessUnit());
+                        } else {
+                            gtStockRoom.setGtStockRoomPk(0);
+                            gtStockRoom.setBusinessUnit(userInfo.getBusinessUnit());
+                        }
+                        gtStockRoomDAO.saveOrUpdate(gtStockRoom);
+                    } catch (Exception ex) {
+                        importTracker.logException(recordType, gtStockRoom.getStockRoom(), operationType, ex);
+                    }
+                }
+            }
+        }
     }
 }

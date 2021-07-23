@@ -1,24 +1,40 @@
-// LINT_TAG 970DB7E4B940A953671E8EF2FB877F69D01EA78D20BAB3E74F744AB9EF99FF30
+// LINT_TAG B40B68AA491E01D44EDD55BBF5A90F98C583F353A6A20F13C097AF4E56764C16
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.domain.GCategory;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
+
 @Service(value = "GCategoryMigrationService")
-public class GCategoryMigrationService {
+public class GCategoryMigrationService extends BaseMigrationService {
     final String recordType = "Category Code";
+    final String ImportExportKeyForList = "gCategoryList";
 
     @Autowired
-    GCategoryDAO gCategoryDAO;
+    private GCategoryDAO gCategoryDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private UserInfo userInfo;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> categoryCodes, List<String> businessUnitList) {
         boolean success = true;
@@ -34,12 +50,52 @@ public class GCategoryMigrationService {
                 for (String categoryCode : filteredCategoryCodes) {
                     exportTracker.logExportFailure(recordType, categoryCode + ", " + moduleType, null);
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCategoryCodes), ex);
                 success = false;
             }
         }
         return success;
+    }
+
+    private Map<String, GCategory> getExistingCategoryCodeMap(List<GCategory> categoryCodeExportList, List<String> businessUnitList) {
+        List<String> categoryCodes = categoryCodeExportList.stream().map(GCategory::getCategory).collect(Collectors.toList());
+        List<GCategory> existingCategoryCodes = gCategoryDAO.getGCategoryList(categoryCodes, businessUnitList, null);
+        Map<String, GCategory> existingCategoryCodeMap = new HashMap<>();
+        if (!isNull(existingCategoryCodes)) {
+            existingCategoryCodeMap = existingCategoryCodes.stream().collect(Collectors.toMap(GCategory::getCategory, Function.identity()));
+        }
+        return existingCategoryCodeMap;
+    }
+
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && !isNull(resultantMigrationDTO.getgCategoryList())
+                && !resultantMigrationDTO.getgCategoryList().isEmpty()) {
+
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Map<String, GCategory> existingCategoryCodeMap = getExistingCategoryCodeMap(resultantMigrationDTO.getgCategoryList(), businessUnitList);
+            for (GCategory gCategory : resultantMigrationDTO.getgCategoryList()) {
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCategoryCodeMap.get(gCategory.getCategory()) != null, importTracker);
+                if (!isNull(operationType)) {
+                    try {
+                        gCategory.setDateRevised(currentDate);
+                        gCategory.setRevisedBy(userInfo.getLoginId());
+                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                            GCategory previousRecord = existingCategoryCodeMap.get(gCategory.getCategory());
+                            gCategory.setGCategoryPk(previousRecord.getGCategoryPk());
+                            gCategory.setBusinessUnit(previousRecord.getBusinessUnit());
+                        } else {
+                            gCategory.setGCategoryPk(0);
+                            gCategory.setBusinessUnit(userInfo.getBusinessUnit());
+                        }
+                        gCategoryDAO.saveOrUpdate(gCategory);
+                    } catch (Exception ex) {
+                        importTracker.logException(recordType, gCategory.getCategory(), operationType, ex);
+                    }
+                }
+            }
+        }
     }
 }

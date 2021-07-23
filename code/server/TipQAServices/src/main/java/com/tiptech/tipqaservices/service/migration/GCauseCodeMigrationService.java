@@ -1,4 +1,4 @@
-// LINT_TAG B7BA5AF8EA43CBC7AC6DB6CE0B8D8ADB8E6120C7DE452152D5841B6E41A3BF63
+// LINT_TAG 38D2411474EC6C3329E94068841B909014A35C204CA555F7A52493CAD3932840
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -60,10 +60,10 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
 
     private Map<String, GCauseCodes> getExistingCauseCodeMap(List<GCauseCodes> causeCodesToExportList, List<String> businessUnitList) {
         List<String> causeCodes = causeCodesToExportList.stream().map(GCauseCodes::getCauseCode).collect(Collectors.toList());
-        List<GCauseCodes> exisitingCauseCodeList = gCauseCodesDAO.getGCauseCodesList(causeCodes, businessUnitList, null);
+        List<GCauseCodes> existingCauseCodeList = gCauseCodesDAO.getGCauseCodesList(causeCodes, businessUnitList, null);
         Map<String, GCauseCodes> existingCauseCodeMap = new HashMap<>();
-        if (!isNull(exisitingCauseCodeList)) {
-            existingCauseCodeMap = exisitingCauseCodeList.stream().collect(Collectors.toMap(GCauseCodes::getCauseCode, Function.identity()));
+        if (!isNull(existingCauseCodeList)) {
+            existingCauseCodeMap = existingCauseCodeList.stream().collect(Collectors.toMap(GCauseCodes::getCauseCode, Function.identity()));
         }
         return existingCauseCodeMap;
     }
@@ -80,9 +80,12 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
                         gCauseCodes.setDateRevised(currentDate);
                         gCauseCodes.setRevisedBy(userInfo.getLoginId());
                         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            gCauseCodes.setGCauseCodesPk(existingCauseCodeMap.get(gCauseCodes.getCauseCode()).getGCauseCodesPk());
+                            GCauseCodes previousRecord = existingCauseCodeMap.get(gCauseCodes.getCauseCode());
+                            gCauseCodes.setGCauseCodesPk(previousRecord.getGCauseCodesPk());
+                            gCauseCodes.setBusinessUnit(previousRecord.getBusinessUnit());
                         } else {
                             gCauseCodes.setGCauseCodesPk(0);
+                            gCauseCodes.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         gCauseCodesDAO.saveOrUpdate(gCauseCodes);
                     } catch (Exception ex) {
