@@ -10786,3 +10786,7 @@ MERGE=Merge
 MAP_TO_HEADER=Map to Header
 CHOOSE_HEADER_FIELD=Choose Header Field
 MERGE_ALL_SELECTED=Merge All Selected
+ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT = You can not clock off multiple users at the same time. We have automatically deselected rows for other login ids. Review the selection and perform Clock Off action again.
+DUPLICATE_CH_TYPE_EXISTS = Duplicate CH Type Exists
+RSK_TYPE_APPR_GROUP_REL_NOT_FOUND=RSK Type to Approval Group Relationship not found.
+DUPLICATE_RSK_TYPE_TO_APPR_GROUP_REL=A duplicate RSK Type to Approval Group Relationship already exists. Please select a different relationship.

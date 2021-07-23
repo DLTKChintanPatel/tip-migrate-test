@@ -9,6 +9,9 @@ public class SFEClockRequestDTO {
     private String workOrder;
     private String loginId;
     private String businessUnit;
+    private String operationCode;
+    private Long stepOrder;
+    private Long stepOrderSub;
 
     public SFEClockRequestDTO () {
     }
@@ -37,5 +40,27 @@ public class SFEClockRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
 }

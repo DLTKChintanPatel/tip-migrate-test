@@ -1,4 +1,4 @@
-// LINT_TAG A75407475BBF7AA43DC6715E3A1BBD715107EFE7B853AA3CBCF2362BC7EFAD5E
+// LINT_TAG 2F57DD436B39836F2D91AF749F100970860DE3389945010E4425C67BD762DFBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.CollapsiblePanelStateSettingsDTO;
+import com.tiptech.tipqadatamodel.dto.GetCollapsibleStateRequestDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSplitterSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.SetSplitterSettingsResponseDTO;
@@ -183,5 +186,28 @@ public class UserSettingsService {
         SetSplitterSettingsResponseDTO setSplitterSettingsResponseDTO = new SetSplitterSettingsResponseDTO();
         setSplitterSettingsResponseDTO.setSuccess(success);
         return setSplitterSettingsResponseDTO;
+    }
+
+    public CollapsiblePanelStateSettingsDTO getCollapsiblePanelStateSettings(GetCollapsibleStateRequestDTO requestDTO) throws Exception {
+        long version = 3L;
+        String specificName = "COLLAPSIBLE_PANEL_STATE";
+        String loginId = requestDTO.getLoginId();
+        String moduleId = requestDTO.getModuleId();
+        String genericName = requestDTO.getGenericName();
+        GUserSettings gUserSettings = gUserSettingDAO.getGUserCollapsiblePanelStateSettings(loginId, moduleId, version, genericName, specificName);
+        CollapsiblePanelStateSettingsDTO response = new CollapsiblePanelStateSettingsDTO(gUserSettings);
+        return response;
+    }
+
+    public SuccessDTO setCollapsiblePanelStateSettings(CollapsiblePanelStateSettingsDTO requestDTO) {
+        String loginId = requestDTO.getLoginId();
+        String moduleId = requestDTO.getModuleId();
+        String genericName = requestDTO.getGenericName();
+        String configName = requestDTO.getConfigName();
+        String ldata = requestDTO.getLdata();
+        boolean success = gUserSettingDAO.saveOrUpdateCollapsiblePanelStateGUserSettings(loginId, genericName, configName, ldata, moduleId);
+        SuccessDTO responseDto = new SuccessDTO();
+        responseDto.setSuccess(success);
+        return responseDto;
     }
 }

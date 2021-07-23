@@ -2,13 +2,13 @@
 package com.tiptech.tipqadatamodel.dto;
 
 public class RskProcessReportTypeRelListRequestDTO extends BaseRequestDTO {
-    private String rskRptType;
+    private String rskType;
 
-    public String getRskRptType() {
-        return rskRptType;
+    public String getRskType() {
+        return rskType;
     }
 
-    public void setRskRptType(String rskRptType) {
-        this.rskRptType = rskRptType;
+    public void setRskType(String rskType) {
+        this.rskType = rskType;
     }
 }

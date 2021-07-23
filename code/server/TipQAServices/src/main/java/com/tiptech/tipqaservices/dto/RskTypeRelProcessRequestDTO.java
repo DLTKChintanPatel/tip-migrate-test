@@ -10,12 +10,14 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
  *
- * @author lgh
+ * @author selva
  */
-public class RskTypeProcessCdRelRequestDTO extends BaseRequestDTO {
+public class RskTypeRelProcessRequestDTO extends BaseRequestDTO {
 
     private String rskType;
-    private String processCode;
+    private String reportSetupType;
+    private String businessUnit;
+
 
     public String getRskType() {
         return rskType;
@@ -25,12 +27,22 @@ public class RskTypeProcessCdRelRequestDTO extends BaseRequestDTO {
         this.rskType = rskType;
     }
 
-    public String getProcessCode() {
-        return processCode;
+    public String getReportSetupType() {
+        return reportSetupType;
     }
 
-    public void setProcessCode(String processCode) {
-        this.processCode = processCode;
+    public void setReportSetupType(String reportSetupType) {
+        this.reportSetupType = reportSetupType;
+    }
+
+    @Override
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    @Override
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     @Override
