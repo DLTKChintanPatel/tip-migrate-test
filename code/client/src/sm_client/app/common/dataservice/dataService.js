@@ -9584,6 +9584,10 @@ class DataService {
         return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
     }
 
+    deleteRskTypeApprGroupRelRecord(params) {
+        return this.doPut('rsk/deleteRskTypeApprGroupRelRecord', params);
+    }
+
     queryApqList(params) {
         return this.doPut('apq/queryApqList', params);
     }
