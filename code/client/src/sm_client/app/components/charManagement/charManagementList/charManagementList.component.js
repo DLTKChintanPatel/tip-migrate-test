@@ -1,4 +1,4 @@
-// LINT_TAG D4FF4C12344D064F5F2BA28AF9F8D25A8570FA72FAF67EFFA253B3351F999D2F
+// LINT_TAG E2BBC419232A33208B6677B9CA29783909FF77219306783BE895C1E1C37D1023
 'use strict';
 import template from './charManagementList.html!text';
 import controller from './charManagementList.controller';

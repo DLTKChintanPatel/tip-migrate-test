@@ -1,4 +1,4 @@
-// LINT_TAG 6DCE6BCE041C6A9B711561DE0D45FBA435C410EF38FB119B9ECF947C55CB7E9A
+// LINT_TAG 3C949BF7A8EFA96A50BF733C0B4B90748B13DDAB2072C18A4D744620B0D10A26
 'use strict';
 import template from './charManagementFormView.html!text';
 import controller from './charManagementFormView.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 8E98B0D4300786E0FA9870C105522CC0270F55B20576644B12D1E59D456041D
+// LINT_TAG A07C1AF74A5AFA2F0A0D9230B3C678E9AF234B3900E1774C768411D4F9096F2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5049,6 +5049,10 @@ class DataService {
         return this.doPut('sn/dataCapture/saveData', params);
     }
 
+    deletePieceData(params) {
+        return this.doPut('sn/dataCapture/deletePieceData', params);
+    }
+
     getSavedCustomElementDataForNc(params) {
         return this.doPut('nc/dataCapture/getSavedData', params);
     }
@@ -9580,6 +9584,10 @@ class DataService {
         return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
     }
 
+    deleteRskTypeApprGroupRelRecord(params) {
+        return this.doPut('rsk/deleteRskTypeApprGroupRelRecord', params);
+    }
+
     queryApqList(params) {
         return this.doPut('apq/queryApqList', params);
     }
@@ -10362,6 +10370,29 @@ class DataService {
 
     getCharManagementBubbles(params) {
         return this.doPut('getCharManagementBubbles', params);
+    }
+
+    getCollapsiblePanelStateSettings(loginId, genericName) {
+        const params = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName
+        };
+
+        return this.doPut('getCollapsiblePanelStateSettings', params, true).then(res => res.data);
+    }
+
+    setCollapsiblePanelStateSettings(loginId, genericName, panelState, configName) {
+        let settings = JSON.stringify(panelState);
+        const params = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName,
+            "configName":  configName,
+            "ldata":       settings
+        };
+
+        return this.doPut('setCollapsiblePanelStateSettings', params, true).then(res => res.data);
     }
 
     static factory($q, $http, restService) {

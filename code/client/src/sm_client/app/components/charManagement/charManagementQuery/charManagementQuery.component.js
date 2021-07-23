@@ -1,4 +1,4 @@
-// LINT_TAG 4698C37EC873019D1F831D91C48E7032F2BB91D2A61B2220CD47ACC65534D9F7
+// LINT_TAG 7296E32396BCA829DEF9B9F8816C76309F5E8716C9BDE7DFF458E0D7FD53BC24
 'use strict';
 import template from './charManagementQuery.html!text';
 import controller from './charManagementQuery.controller';

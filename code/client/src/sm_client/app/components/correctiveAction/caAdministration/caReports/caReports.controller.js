@@ -1,4 +1,4 @@
-// LINT_TAG 411B1A4F78721DAB5B98D96DDB68EF1E9203C9D17917F0A757C18BA847D72E38
+// LINT_TAG E362CA0B934228B2FE25C462926E879DF92EF849A8980FB86D28C157DB358EA7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -69,8 +69,6 @@ class CaReportsController extends ComponentController {
             this.domain.downloadReportScope.downloadReport();
         }
     }
-
-    
 
     validateDates(dateFrom, dateTo, focusId) {
         if (this.validateDateRange(dateFrom, dateTo) < 0) {

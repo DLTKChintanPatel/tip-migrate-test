@@ -1172,6 +1172,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T";
             this.disallowDefectFreeComments = false;
         }
+        this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments || this.inspectionViewOnly;
     }
 
     defectToggle(e) {
@@ -1200,6 +1201,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.dataObject.defectCodeDesc = tempCode.defLongDesc;
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
+        this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments || this.inspectionViewOnly;
         this.setupRedborders(tempCode);
         if (tempCode) {
             this.setVisibleComponent(tempCode);
