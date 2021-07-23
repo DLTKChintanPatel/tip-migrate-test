@@ -1,4 +1,4 @@
-// LINT_TAG 5931B4EEEAC6C40F91BB3FB9B8728F43B4BC5230549ECA009A47C0EEA2F757AB
+// LINT_TAG 7183BE599BED0349D4F91233291453C3D74C431E6E9677B2899B07EE0DFAA608
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2639,6 +2639,13 @@ class AppController extends ComponentController {
                                 "parentName": "app.receivinginspection",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRIInspect2 ? this.userData.menuAccessMap.RIfrmRIInspect2.accessType : "N"
                             },
+                            {
+                                "isVisible":  true,
+                                "name":       lang.CHARACTERISTIC_MANAGEMENT,
+                                "url":        "app.charmanagement.charmanagementquery",
+                                "parentName": "app.charmanagement",
+                                "accessType": "E"
+                            }
                         ]
                     },
                     {
@@ -2947,6 +2954,13 @@ class AppController extends ComponentController {
                                     "url":        "app.ipinspect.ipinspectlist",
                                     "parentName": "app.ipinspect",
                                     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpInspect4 ? this.userData.menuAccessMap.IPfrmIpInspect4.accessType : "N"
+                                },
+                                {
+                                    "isVisible":  true,
+                                    "name":       lang.CHARACTERISTIC_MANAGEMENT,
+                                    "url":        "app.charmanagement.charmanagementquery",
+                                    "parentName": "app.charmanagement",
+                                    "accessType": "E"
                                 }
                             ]
                         } ]

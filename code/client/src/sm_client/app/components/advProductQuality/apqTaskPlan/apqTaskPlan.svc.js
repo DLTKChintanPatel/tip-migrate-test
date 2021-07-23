@@ -1,4 +1,4 @@
-// LINT_TAG EF4FEE352D64AFC67485FB1C5092461ECCC9F5C4E672D5D481553B73BAA0EA82
+// LINT_TAG ADD973EB1DC0DBF0EC9FFA6F32A8436306313F335AC45D6AC47633798FF72C9A
 'use strict';
 
 class ApqTaskPlanService {
@@ -32,7 +32,7 @@ class ApqTaskPlanService {
             {
                 "alignment": 'center',
                 "dataField": 'gtaskPlanTemplateUpper.templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
+                "caption":   lang.TASK_PLAN_TEMPLATE_NAME
             },
             {
                 "alignment": 'center',
