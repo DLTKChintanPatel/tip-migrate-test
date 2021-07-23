@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
@@ -1565,6 +1566,20 @@ public class ShopFloorController {
         } catch(Exception ex) {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getMultipleOperationClockWarningData", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(@RequestBody SFEClockRequestDTO req) {
+        GetSfeMultipleOperarionClockWarningDataResponseDTO response = null;
+        try {
+            response = shopFloorService.getSfeMultipleOperarionClockWarningData(req);
+        } catch (Exception e) {
+            response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }
