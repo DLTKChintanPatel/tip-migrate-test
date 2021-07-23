@@ -1,4 +1,4 @@
-// LINT_TAG 25A0CC4E7C994F4917C8DB8BE26687A2A4279716AB457583B08E33821870EF3D
+// LINT_TAG 4144AD8F21179B0207507D29442D7FDD3A84CC13BC85E1D0CA9E3A3E6023C37D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -62,19 +62,17 @@ class TipDateFieldController {
         }
 
         const validate = (e, callback) => {
-            this.$timeout(() => {
-                this.sanitizeNgModel();
-                if (!e.component.option('isValid')) {
-                    const message = this.getOutOfRangeMessageOfComponent(e.component);
-                    if (this.showMessageInModal && message) {
-                        this.showWarning(message, e.component);
-                    } else {
-                        e.component.focus();
-                    }
-                } else if (callback) {
-                    callback(e);
+            this.sanitizeNgModel();
+            if (!e.component.option('isValid')) {
+                const message = this.getOutOfRangeMessageOfComponent(e.component);
+                if (this.showMessageInModal && message) {
+                    this.showWarning(message, e.component);
+                } else {
+                    e.component.focus();
                 }
-            }, 10);
+            } else if (callback) {
+                callback(e);
+            }
         };
 
         if (this.min) {
