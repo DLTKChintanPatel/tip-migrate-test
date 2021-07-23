@@ -1,4 +1,4 @@
-// LINT_TAG DC417103DB6E7F62D2E37573236DDDF228651EA38A860C2D029846DF960B3172
+// LINT_TAG EC8377FE6AF43A4BE07C4356EA213EAF15CBDD6CF643059D50CED1D88C2A7307
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -100,8 +100,7 @@ class AssetTypeStockRoomSelectController {
                         }
                         if (this.selectedRow == null) {
                             this.selectedRow = this.gtStockRoomList[0];
-                            this.userData.gtData.gtype = this.selectedRow.gtype;
-                            this.userData.gtData.stockRoom = this.selectedRow.stockRoom;
+                            parentScope.assetTypeStockRoomSelectGridClickOK(this.selectedRow, this.gtStockRoomList);
                         }
                         dataGrid.selectRows(this.selectedRow, false);
                         this.isOKDisabled = false;
