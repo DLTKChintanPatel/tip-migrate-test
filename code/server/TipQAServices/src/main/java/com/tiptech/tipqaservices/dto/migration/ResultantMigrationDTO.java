@@ -1,6 +1,7 @@
-// LINT_TAG 62F2952BDAB9614C94E53303D99763F2B36A3C1480F076CF883EA6483A2596D7
+// LINT_TAG 906980D8ADE5C023DFF3D79FE6656FFAAAA27B10DEB65CB701741B9CB7110D58
 package com.tiptech.tipqaservices.dto.migration;
 
+import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
@@ -68,6 +69,7 @@ public class ResultantMigrationDTO {
     private List<GtStockRoom> gtStockRoomList = new ArrayList<>();
     private List<CaProcessReport> caProcessReportList = new ArrayList<>();
     private List<AttachmentRequestDTO> attachments = new ArrayList<>();
+    private List<ApqProcessReport> apqProcessReportList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -331,5 +333,13 @@ public class ResultantMigrationDTO {
 
     public void setAttachments(List<AttachmentRequestDTO> attachments) {
         this.attachments = attachments;
+    }
+
+    public List<ApqProcessReport> getApqProcessReportList() {
+        return apqProcessReportList;
+    }
+
+    public void setApqProcessReportList(List<ApqProcessReport> apqProcessReportList) {
+        this.apqProcessReportList = apqProcessReportList;
     }
 }
