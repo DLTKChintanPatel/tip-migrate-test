@@ -1,4 +1,4 @@
-// LINT_TAG D0F80152C018F16E436F3779FFA41CE3EF6E3C2DD664B8C1173E0962DA02934D
+// LINT_TAG 483DC654DB2711E250E9EA6B57C907DD4C816A3BDCA3659CAB38AC075A9627B1
 
 'use strict';
 import $log from 'hlog';
@@ -384,8 +384,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "caCategoryCode",
                 "bindValue":               "caCategory",
-                "codePropertyName":        "caCategory",
-                "descriptionPropertyName": "caCategoryDesc",
+                "codePropertyName":        "category",
+                "descriptionPropertyName": "categoryDesc",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
@@ -904,9 +904,9 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     populateCodes () {
         this.caLineItem.caCategoryCode = [];
-        if ( this.caDiscrepancyData.caCategories ) {
-            this.caLineItem.caCategoryCode = this.caDiscrepancyData.caCategories;
-            this.caLineItem.caCategoryCode.sort((a, b) => (a.caCategory > b.caCategory) ? 1 : -1);
+        if ( this.caDiscrepancyData.gcategories ) {
+            this.caLineItem.caCategoryCode = this.caDiscrepancyData.gcategories;
+            this.caLineItem.caCategoryCode.sort((a, b) => (a.category > b.category) ? 1 : -1);
         }
         this.caLineItem.caProcessCode = [];
         if ( this.caDiscrepancyData.caProcessCodes ) {
