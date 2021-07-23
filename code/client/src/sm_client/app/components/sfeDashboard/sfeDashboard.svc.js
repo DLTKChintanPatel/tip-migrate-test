@@ -115,15 +115,15 @@ class SfeDashboardService  {
                     if (options.data.timeSpentPercentage > '100') {
                         container.addClass('tip-red-background');
                         container[0].innerText = options.data.timeSpentPercentage + "%";
-                    } else if (options.data.timeSpentPercentage > '90') {
+                    } else if (options.data.timeSpentPercentage >= '90' && options.data.timeSpentPercentage < 100)  {
                         container.addClass('tip-yellow-background');
                         container[0].innerText = options.data.timeSpentPercentage + "%";
-                    } else if (options.data.timeSpentPercentage <= 80 ) {
+                    } else if (options.data.timeSpentPercentage < 90 ) {
                         container.addClass('tip-green-background');
                         container[0].innerText = options.data.timeSpentPercentage + "%";
                     }
+                }
             }
-         }
         ];
         return columns;
     }
@@ -181,15 +181,15 @@ class SfeDashboardService  {
                     if (options.data.timeSpentPercentage > '100') {
                         container.addClass('tip-red-background');
                         container[0].innerText = options.data.timeSpentPercentage + "%";
-                    } else if (options.data.timeSpentPercentage > '90') {
+                    } else if (options.data.timeSpentPercentage >= '90' && options.data.timeSpentPercentage < 100)  {
                         container.addClass('tip-yellow-background');
                         container[0].innerText = options.data.timeSpentPercentage + "%";
-                    } else if (options.data.timeSpentPercentage <= 80 ) {
+                    } else if (options.data.timeSpentPercentage < 90 ) {
                         container.addClass('tip-green-background');
                         container[0].innerText = options.data.timeSpentPercentage + "%";
                     }
+                }
             }
-         }
 
         ];
         return columns;

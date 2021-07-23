@@ -5,6 +5,7 @@ import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 
 class IpInspectListController extends IpInspectController {
     constructor ( ipInspectListService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, messageDialogBoxService, notificationService ) {
@@ -151,7 +152,7 @@ class IpInspectListController extends IpInspectController {
         super.activate();
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
@@ -160,10 +161,28 @@ class IpInspectListController extends IpInspectController {
                 doLogout = false;
                 break;
             case "stateChange": {
-                super.cleanup();
-                let goingTo = super.getGoingToState();
-                $log.info( "goingtostate=", goingTo );
-                doLogout = false;
+                this.goingToStateWithoutSaving = super.getGoingToState();
+                this.goingToStateParam = super.getGoingToStateParams();
+                if(event && this.domain.locus == 'SFE' && 
+                !this.alreadyWarnedForClockOn && 
+                (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect"))) {
+                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                        this.alreadyWarnedForClockOn = true
+                        $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
+                        if ( result.clockedOn ) {
+                            this.getClockState();
+                        }
+                        this.timeout(() => {
+                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                        }, 100);
+                    });
+                    event.preventDefault();
+                    break;
+                } else {
+                    super.cleanup();
+                    $log.info( "goingtostate=", this.goingToStateWithoutSaving );
+                    doLogout = false;
+                }
                 break;
             }
             case "tip:download":

@@ -311,11 +311,18 @@ class WOOpStepRelController extends WorkInstructionController {
             },
             {
                 "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang.OPERATOR,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
                 "dataField":    'goperationHistPk',
                 "caption":      lang.PRIMARY_KEY_PK,
                 "allowEditing": false,
                 "dataType":     'number'
-            },
+            }
         ];
         return columns;
     }
@@ -938,7 +945,7 @@ class WOOpStepRelController extends WorkInstructionController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -1700,11 +1707,18 @@ class WOOpStepRelController extends WorkInstructionController {
         },
         {
             "alignment":    'center',
+            "dataField":    'operator',
+            "caption":      lang.OPERATOR,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
             "dataField":    'goperationHistPk',
             "caption":      lang.PRIMARY_KEY_PK,
             "allowEditing": false,
             "dataType":     'number'
-        },
+        }
         ];
         return columns;
     }

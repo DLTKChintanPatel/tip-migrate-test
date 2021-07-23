@@ -1,4 +1,4 @@
-// LINT_TAG 418539CE3E73AC5A3BAA499C0BDF8B8BC92ECDF8BF990939FF999B48337D2599
+// LINT_TAG A68397E82B308A6E779A45DA528D299E5F2683C67E47966EFDD3C585EF2FF9D7
 'use strict';
 
 class Enums {
@@ -1768,6 +1768,18 @@ class Enums {
         //Supplier Category list grid
         this.SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer';
         this.SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName';
+
+        //IP/RI Charecteristic Management
+        this.CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer";
+        this.CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName";
+
+        //Collapsible Panel State
+        this.COLLAPSIBLE_PANEL_STATE = {
+            "EXPANDED":  "expanded",
+            "COLLAPSED": "collapsed"
+        };
+        this.NC_DISCREPANCY_SUBASSY_PANEL = 'ncDiscrepancySubAssyPanel';
+        this.NC_DISPOSITION_SUBASSY_PANEL = 'ncDispositionSubAssyPanel';
     }
 }
 

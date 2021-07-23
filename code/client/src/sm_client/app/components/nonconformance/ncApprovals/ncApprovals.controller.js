@@ -1,4 +1,4 @@
-// LINT_TAG 9DFE855FF4EB5318AAC81332BE9586A43587D5CBE2CB9872D691CB6F8AB6D4CA
+// LINT_TAG E6E633DB1AEF15B167D66280C91314FC3B49E60CCA195169CC2173107DD7A880
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class NcApprovalsController extends NonconformanceController {
     constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {

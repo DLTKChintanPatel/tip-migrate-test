@@ -1,4 +1,4 @@
-// LINT_TAG 342F3E8487AAFB7CB295C98A8234F0A68AB8FB820B35A524B58D1445C603B8D2
+// LINT_TAG F50EB7E367E6F8423EDA0A1AC493C1F278642BC3594BBB399C41F5820B24FDB1
 'use strict';
 import $log from 'hlog';
 
@@ -101,6 +101,10 @@ class ShopFloorExecutionService {
 
     getTraceableConfigList ( params ) {
         return this.dataService.getTraceableConfigList( params ).then( result => result.data );
+    }
+
+    deletePieceData ( params ) {
+        return this.dataService.deletePieceData( params ).then( result => result.data );
     }
 
     getSavedCustomDataForAllRevision(params) {
@@ -357,6 +361,13 @@ class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'alternateGrp',
                 "caption":   lang.ALTERNATE_GROUP
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang.OPERATOR,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

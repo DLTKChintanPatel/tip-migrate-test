@@ -1,4 +1,4 @@
-// LINT_TAG 37FF20CAC1EAD5171A8E26A37F6698D1ECDE8FDB9E72DEC8F37BFD46FB4FD2F
+// LINT_TAG 3032A2312D3DD5AB1C1159036FDD05329CB1504079C46A1D5A33FA303185A1C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -191,7 +191,7 @@ class TmClassController extends TmClassSchedulingController {
     isIntructorInfoReadOnly() {
         let isReadOnly = false;
 
-        if (this.domain.tmPwadmin && this.domain.tmPwadmin.editInstructorInfo == 'T' && this.userData.personnelId != this.record.instructorId) {
+        if (this.domain.tmPwadmin && this.domain.tmPwadmin.editInstructorInfo != 'T' && this.userData.personnelId != this.record.instructorId) {
             isReadOnly = true;
         }
 
