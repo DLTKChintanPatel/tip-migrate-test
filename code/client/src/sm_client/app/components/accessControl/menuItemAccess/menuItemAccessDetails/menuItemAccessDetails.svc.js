@@ -1,4 +1,4 @@
-// LINT_TAG 52B269153649D0B2F2ACD601622EA8DCE0304C53CB6F3508F22729CD6DD57FCE
+// LINT_TAG FDCAFCB283F8AAD171F564AACECBB415AD8C453EBD01A4DE942091C1284209F8
 'use strict';
 
 class MenuItemAccessDetailsService {
@@ -7,43 +7,33 @@ class MenuItemAccessDetailsService {
     }
 
     getListGridColumns(lang) {
-        var accessTypes = [
-            { "dbValue": "E", "dispValue": "Edit Access" },
-            { "dbValue": "V", "dispValue": "View Only Access" },
-            { "dbValue": "N", "dispValue": "No Access" }
-        ];
         let defaultColumnConfig = {
-            allowFiltering: false,
-            allowGrouping: false,
-            allowReordering: false,
-            allowSearch: false,
-            allowSorting: false
+            "allowFiltering":  false,
+            "allowGrouping":   false,
+            "allowReordering": false,
+            "allowSearch":     false,
+            "allowSorting":    false
         };
-        let columns = [{
-            alignment: 'left',
-            dataField: 'menuItemDesc',
-            caption: lang.MENU_ITEM,
+        let columns = [ {
+            "alignment": 'left',
+            "dataField": 'menuItemDesc',
+            "caption":   lang.MENU_ITEM,
             ...defaultColumnConfig
         }, {
-            alignment: 'left',
-            dataField: 'menuTypeDefinition',
-            caption: lang.ITEM_TYPE,
+            "alignment": 'left',
+            "dataField": 'menuTypeDefinition',
+            "caption":   lang.ITEM_TYPE,
             ...defaultColumnConfig
         }, {
-            alignment: 'left',
-            dataField: 'accessType',
-            caption: lang.ACCESS_TYPE,
-            lookup:{
-                dataSource: accessTypes,
-                valueExpr:   'dbValue',
-                displayExpr: 'dispValue'
-            },
+            "alignment": 'left',
+            "dataField": 'accessType',
+            "caption":   lang.ACCESS_TYPE,
             ...defaultColumnConfig
-        }];
+        } ];
         return columns;
     }
 
-        // All the service functions for MenuItemAccess will go here.
+    // All the service functions for MenuItemAccess will go here.
     getAllowedModules(params) {
         return this.dataService
             .getAllowedModules(params)
@@ -63,5 +53,5 @@ class MenuItemAccessDetailsService {
     }
 }
 
-MenuItemAccessDetailsService.factory.$inject = ['dataService'];
+MenuItemAccessDetailsService.factory.$inject = [ 'dataService' ];
 export default MenuItemAccessDetailsService;

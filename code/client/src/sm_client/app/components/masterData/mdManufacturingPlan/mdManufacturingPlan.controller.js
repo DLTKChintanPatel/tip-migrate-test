@@ -1,4 +1,4 @@
-// LINT_TAG BF9123EA2850A7A81D37C610ED740FCA34E2B05D62F69D0B14650FC9C9DA3670
+// LINT_TAG F5E223B59ACEF46A6CCEFA96978D1C761517151477A14B4178ACC5E020BF25C0
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -161,7 +161,8 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     setRecord() {
-        this.domain.currentSelectedRecordOriginalData = this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex];
+        this.domain.currentSelectedRecordOriginalData = this.domain.manufacturingPlanListGridDataResult.length > 0 ?
+            this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex] : {};
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.getManufacturingPlanRouteCodeData();
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;

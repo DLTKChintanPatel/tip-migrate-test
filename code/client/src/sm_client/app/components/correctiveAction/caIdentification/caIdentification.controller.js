@@ -4713,15 +4713,17 @@ class CaIdentificationController extends CorrectiveActionController {
             "casn":         this.caRecord.casn,
             "businessUnit": this.caRecord.businessUnit
         };
-        this.caIdentificationService.getCaAssociatedPartNumbersList(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.associatedPartNumbersList = data.caAssociatedPartsList ? data.caAssociatedPartsList : [];
-                this.associatedPartNumbersListBeforeInsert = angular.copy(this.associatedPartNumbersList);
-                angular.element('#associatedPartNumbersModal').modal('show');
-            }
-        });
+        if (params.casn && params.businessUnit) {
+            this.caIdentificationService.getCaAssociatedPartNumbersList(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.associatedPartNumbersList = data.caAssociatedPartsList ? data.caAssociatedPartsList : [];
+                    this.associatedPartNumbersListBeforeInsert = angular.copy(this.associatedPartNumbersList);
+                    angular.element('#associatedPartNumbersModal').modal('show');
+                }
+            });
+        }
     }
 
     changeSelectedRow(gridContainer, index) {
