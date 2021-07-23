@@ -1,4 +1,4 @@
-// LINT_TAG C27063C5806B19546AA52DDD2C29272B10E4E4834C558F100097414D171D18B6
+// LINT_TAG A9AC0232E3E8B8AECB60D074039E7976269351AE3D16748182D9CB11AC79AAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,6 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
-import org.hibernate.type.StandardBasicTypes;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -365,8 +364,8 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit\n" +
-                        "AND A.R_STATUS = 'A'\n");
+                        "AND A.BUSINESS_UNIT = :businessUnit\n ");
+                        //"AND A.R_STATUS = 'A'\n");
         if(snTransHistSn != 0) {
 //            sql.append("AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn \n");
 //            sql.append("AND A.SNSN = 0 \n");
@@ -374,12 +373,8 @@ public class CustomElementDAO extends BaseDAO {
         } else {
             sql.append("AND A.SNSN = :snsn \n");
         }
-        if(StringHelper.isNullorEmpty(rStatus) || "A".equals(rStatus)) {
-            rStatus = "A";
-            sql.append(" AND (A.R_STATUS = :rStatus OR A.R_STATUS IS NULL ) ");
-        } else {
-            rStatus = "I";
-            sql.append("  AND A.R_STATUS = :rStatus ");
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            sql.append(" AND A.R_STATUS = :rStatus ");
         }
         sql.append("AND A.SCREEN_NAME = :screenName \n");
         
@@ -392,7 +387,9 @@ public class CustomElementDAO extends BaseDAO {
             query.setParameter("snTransHistSnsn", snTransHistSn);
         }
 
-        query.setParameter("rStatus", rStatus);
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
 
         query.setParameter("snsn", snsn);
         if(!StringHelper.isNullorEmpty(screenName)){
@@ -417,7 +414,6 @@ public class CustomElementDAO extends BaseDAO {
                         "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
-                       // "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.BUSINESS_UNIT = :businessUnit\n");
         if(snTransHistSn != 0) {
 //            sql.append("AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn \n");
