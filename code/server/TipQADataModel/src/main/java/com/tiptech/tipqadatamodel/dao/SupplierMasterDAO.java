@@ -1,4 +1,4 @@
-// LINT_TAG F9736BD90B64E4693F4DCD3AA42B76248ECC9659799257C8AF411A80E6E34550
+// LINT_TAG 9D8D253AA29418B167B2B34A6E6D40D3568A944324A00CD989D22D674E371918
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -307,7 +307,10 @@ public class SupplierMasterDAO {
         }
         sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
 
-        sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP gvrs on gvrs.SUPPLIER = vr.V_NUMBER and  gvrs.BUSINESS_UNIT = vr.BUSINESS_UNIT AND gvrs.SITE_CODE = G_VENDOR_SITES.SITE_CODE  \n");
+        sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP gvrs on gvrs.SUPPLIER = vr.V_NUMBER and  gvrs.BUSINESS_UNIT = vr.BUSINESS_UNIT  ");
+        if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            sql.append(" AND gvrs.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+        }
 
         sql.append(" LEFT JOIN G_VENDOR_SURVEY G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
