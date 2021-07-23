@@ -1,4 +1,4 @@
-// LINT_TAG 7685C9B5037FE31AFA56322CC9962C72DE6045A08BD98BBF83E761695050FCDC
+// LINT_TAG F1965F64284D82B2F4848047031F9038118035B4FA2917A07CABDE6D0C20641A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -174,8 +174,10 @@ class AllocationStatusController extends ComponentController {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = {};
             this.setRecord(this.domain.currentSelectedRecord);
-        } else if (this.domain.currentRecordIndex == this.domain.currentAllocationStatusGridResults.length) {
-            this.domain.currentRecordIndex--;
+        } else {
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
             this.setRecord(this.domain.currentAllocationStatusGridResults[this.domain.currentRecordIndex]);
         }
     }
