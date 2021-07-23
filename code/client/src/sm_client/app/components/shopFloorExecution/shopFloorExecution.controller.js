@@ -1,4 +1,4 @@
-// LINT_TAG AD75F1F54FEACED21A2DD58718ECE4FA34AB0D994FBF291D4B649EA62ED2739F
+// LINT_TAG 606CA14E71ABFCABC6F2DD540EE5D7EDD262032B5BDC722501FA1509F3D525D5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9,6 +9,7 @@ import { openMaterialExpirationWarningMessages } from '../common/materialExpirat
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { runClockOff, runClockOn, runMultiClock, multiClockOff } from '../common/sfeClock/sfeClock.controller';
+import { openMultiOpClockWarningModal } from '../common/sfeMultiOpClock/sfeMultiOpClock.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 import ComponentController from '../components.controller';
@@ -99,8 +100,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessHistContainer = this.enums.SFE_WITNESS_HISTORY_GRID_CONTAINER;
         this.duplicateInventoryForTcLowerGridContainer = this.enums.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER;
         this.duplicateInventoryForTcLowerGridGenericName = this.enums.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME;
-        this.domain.multipleOperationClockOnWarningGridContainer = this.enums.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER;
-        this.domain.multipleOperationClockOnWarningGridGenericName = this.enums.MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME;
         this.duplicateInventoryModalGridData = [];
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
@@ -621,12 +620,6 @@ class ShopFloorExecutionController extends ComponentController {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
                     this.notificationService.unsubscribe(this.createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit));
                 }
-                this.decideOnMultipleOperationClockOnWarning().then(() => {
-                    if (this.domain.multipleOperationClockOnWarningGridData.length > 0) {
-                        event.preventDefault();
-                        this.openMultipleOperationClockWarningModal();
-                    }
-                });
                 super.cleanup();
                 break;
             }
@@ -640,12 +633,6 @@ class ShopFloorExecutionController extends ComponentController {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
                     this.notificationService.unsubscribe(this.createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit));
                 }
-                this.decideOnMultipleOperationClockOnWarning().then(() => {
-                    if (this.domain.multipleOperationClockOnWarningGridData.length > 0) {
-                        event.preventDefault();
-                        this.openMultipleOperationClockWarningModal();
-                    }
-                });
                 break;
             }
             default:
@@ -2573,6 +2560,23 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             });
+        });
+    }
+
+    checkIfClockedOntoSelectedOpStep(clockOnRecord) {
+        return clockOnRecord && this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
+            && this.domain.currentOperationInfo.woOperationStepRecord.workOrder == clockOnRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrder == clockOnRecord.stepOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == clockOnRecord.stepOrderSub;
+    }
+
+    initiateClockOff() {
+        this.decideOnMultipleOperationClockOnWarning().then(() => {
+            if (this.domain.multipleOperationClockOnWarningGridData.length > 1
+                || (this.domain.multipleOperationClockOnWarningGridData.length == 1
+                    && !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0]))) {
+                openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
+            } else {
+                this.clockOff();
+            }
         });
     }
 
@@ -18326,6 +18330,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     decideOnMultipleOperationClockOnWarning() {
         this.domain.multipleOperationClockOnWarningGridData = [];
+        if (this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
+            return Promise.resolve();
+        }
         return this.fetchMultipleOperationClockOnWarningData();
     }
 
@@ -18342,104 +18349,6 @@ class ShopFloorExecutionController extends ComponentController {
                 this.domain.multipleOperationClockOnWarningGridData = data.data.sfeClockData;
             }
         });
-    }
-
-    openMultipleOperationClockWarningModal() {
-        this.domain.clockedOperationsFromDifferentdWo = this.domain.multipleOperationClockOnWarningGridData.filter(record => record.workOrder != this.domain.currentOperationInfo.woOperationStepRecord.workOrder);
-        this.domain.clockPksFromDifferentWo = this.domain.clockedOperationsFromDifferentdWo.map(record => record.sfeClockPk);
-        this.domain.mutiOpClockWarningSelectedRows = angular.copy(this.domain.multipleOperationClockOnWarningGridData);
-        this.domain.multipleOperationClockOnWarningGridConfig = this.getMultipeOperationClockOnWarningGridConfig(this);
-        angular.element('#multipleOperationClockOnWarning').modal('show');
-        this.timeout(() => {
-            this.selectMultipleOpClockOnWarningGridRows(true);
-        }, 500);
-    }
-
-    getMultipeOperationClockOnWarningGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getMultipleOperationClockOnWarningGridColumns();
-        gridConfig['bindingOptions'] = {
-            "dataSource": 'vm.results',
-        };
-
-        gridConfig['selection'] = {
-            "mode": 'multiple'
-        };
-
-        gridConfig['onSelectionChanged'] = (e) => {
-            if (e.currentDeselectedRowKeys && e.currentDeselectedRowKeys.length > 0 && self.domain.clockPksFromDifferentWo.length > 0) {
-                let needReSelect = false;
-                for (let i = 0; i < e.currentDeselectedRowKeys.length; i++) {
-                    if (self.domain.clockPksFromDifferentWo.includes(e.currentDeselectedRowKeys[i].sfeClockPk)) {
-                        needReSelect = true;
-                        break;
-                    }
-                }
-                if (needReSelect) {
-                    this.selectMultipleOpClockOnWarningGridRows();
-                }
-            }
-            self.domain.mutiOpClockWarningSelectedRows = e.selectedRowsData;
-        };
-
-        gridConfig['stateStoring'] = initGridStateStoring(self, self.domain.multipleOperationClockOnWarningGridContainer, self.domain.multipleOperationClockOnWarningGridGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.domain.multipleOperationClockOnWarningGridContainer, self.domain.multipleOperationClockOnWarningGridGenericName, self.gridConfigList, self.vari[0]);
-        };
-        return gridConfig;
-    }
-
-    getMultipleOperationClockOnWarningGridColumns() {
-        return [
-            {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   this.vari[0].WORK_ORDER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'clockInOutTime',
-                "dataType":  'datetime',
-                "caption":   this.vari[0].CLOCK_IN_OUT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'stepOrder',
-                "caption":   this.vari[0].STEP_ORDER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'stepOrderSub',
-                "caption":   this.vari[0].SUB_STEP_ORDER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'stepOrderDesc',
-                "caption":   this.vari[0].STEP_ORDER_DESC
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'operationCode',
-                "caption":   this.vari[0].OPERATION_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'altOperation',
-                "caption":   this.vari[0].OPERATION_METHOD
-            }
-        ];
-    }
-
-    selectMultipleOpClockOnWarningGridRows(selectAll) {
-        let dataGrid = getGridInstance(this.domain.multipleOperationClockOnWarningGridContainer);
-        if (dataGrid ) {
-            if (selectAll) {
-                dataGrid.selectRows(this.domain.multipleOperationClockOnWarningGridData, false);
-            } else if (this.domain.clockedOperationsFromDifferentdWo.length > 0) {
-                dataGrid.selectRows(this.domain.clockedOperationsFromDifferentdWo, true);
-            }
-        }
-        this.domain.programmaticMultiOpClockWarningRowSelection = true;
     }
 
     toggleShowCurrentStepOrderOnly() {
@@ -18462,12 +18371,12 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    clockOffSelectedRecords() {
-        if (this.domain.mutiOpClockWarningSelectedRows.length > 0) {
-            multiClockOff(this, this.domain.mutiOpClockWarningSelectedRows).then(() => {
-                //do following stuffs
-            });
-        }
+    multiOpClockModalClickYes() {
+        //show soft-um-001 modal
+    }
+
+    multiOpClockModalClickNo() {
+
     }
 }
 
