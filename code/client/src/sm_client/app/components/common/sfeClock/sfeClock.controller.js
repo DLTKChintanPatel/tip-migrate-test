@@ -1,4 +1,4 @@
-// LINT_TAG FAC7AA4701C17FCF6F40252E401BAD1644A094AE2AE14E738AD8ABE46D89E7F
+// LINT_TAG 70FE42356ED869E969F9CD62CCDDD94A6558440B3BA6F178BEE0111C6343412A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -689,6 +689,7 @@ class SFEClockController extends ComponentController {
                         if(openMultiClockModalBeforeClockOn) {
                             this.clockMulti(false, this.deferred);
                         } else {
+                            let self = this;
                             this.serverClockOn().then(data => {
                                 if (data.data.message) {
                                     self.warningMessage = self.getVariMessage(data.data.message);
@@ -1087,34 +1088,6 @@ class SFEClockController extends ComponentController {
             }
         }
     }
-
-    clockOffMultipleRecords(selectedClockRecords) {
-        let deferred = this.$q.defer();
-        if (selectedClockRecords && selectedClockRecords.length > 0) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "sfeClockList": selectedClockRecords
-            };
-            this.dataService.saveMultiClockOffRecords(params).then(data => {
-                let message = null;
-                if (data.data.message) {
-                    message = data.data.message;
-                } else if (data.data.success) {
-                    message = "CLOCKED_OFF_RECORDS_SUCCESS";
-                }
-                if (message) {
-                    this.messageDialogBoxService.show(this.getVariMessage("CLOCKED_OFF_RECORDS_SUCCESS"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        deferred.resolve();
-                    });
-                } else {
-                    deferred.resolve();
-                }
-            });
-        } else {
-            deferred.resolve();
-        }
-        return deferred.promise;
-    }
 }
 
 export function runClockOn(userId, domain, pageScope) {
@@ -1149,15 +1122,6 @@ export function runMultiClock(pageScope) {
     scthis.vari = pageScope.vari;
     scthis.userData = pageScope.userData;
     return scthis.clockMulti(true);
-}
-
-export function multiClockOff(pageScope, selectedClockRecords) {
-    $log.info("multiClockOff");
-    parentScope = pageScope;
-    scthis.setSfeDomain(pageScope.domain);
-    scthis.vari = pageScope.vari;
-    scthis.userData = pageScope.userData;
-    return scthis.clockOffMultipleRecords(selectedClockRecords);
 }
 
 export default SFEClockController;
