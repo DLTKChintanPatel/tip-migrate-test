@@ -8,7 +8,7 @@ class RskTypeDomain {
         this.clear();
         this.dataToConvert = [
             "alwVdFromNew",
-            "alwVdFromWca",
+            "alwVdFromWp",
             "alwVdFromWa",
             "alwVdFromWcl",
             "alwVdFromCls",
@@ -190,7 +190,10 @@ class RskTypeDomain {
             "calcWflDueWithDefFlwDays",
             "subtierSupplierValidate",
             "statusForTaskEmail",
-            "editPrevDescOnCauseTab"
+            "editPrevDescOnCauseTab",
+            "transferTextForCa",
+            "useRskTypeToCaTypeRel",
+            "reqAllLinkedCaCls",
         ];
     }
 
