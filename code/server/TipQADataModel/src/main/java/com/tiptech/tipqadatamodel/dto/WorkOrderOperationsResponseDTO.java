@@ -92,6 +92,7 @@ public class WorkOrderOperationsResponseDTO {
     private String cloneAssociatedSpecInst;
     private long changeEventNum;
     private Long GOperationHistPk;
+    private String operator;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -159,6 +160,7 @@ public class WorkOrderOperationsResponseDTO {
         this.alternateGrp = (element[58] != null) ? ( (BigDecimal) element[58]).longValue() : null;
         this.changeEventNum = ( element[59] != null ) ? ( (BigDecimal) element[59] ).longValue() : 0;
         this.GOperationHistPk = ( element[60] == null ) ? null : ((BigDecimal) element[60]).longValue();
+        this.operator = (String) element[61];
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -704,5 +706,13 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setGOperationHistPk(Long GOperationHistPk) {
         this.GOperationHistPk = GOperationHistPk;
+    }
+
+    public String getOperator() {
+        return operator;
+    }
+
+    public void setOperator(String operator) {
+        this.operator = operator;
     }
 }

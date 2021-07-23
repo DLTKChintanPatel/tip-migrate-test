@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.RskType;
@@ -68,6 +69,23 @@ public class RskTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(RskTypeRptTypeRel.class, conditions);
+    }
+
+    public RskTypeRptTypeRel getRskTypeRptTypeRel(String rskType, String rptSetupType, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>(3);
+        conditions.add(new QueryCondition(ConditionType.EQ, "rptSetupType", rptSetupType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return querySingle(RskTypeRptTypeRel.class, conditions);
+    }
+
+    public void saveUpdateRskTypeRelProcessReportType(RskTypeRptTypeRel rskTypeProcessReportRelRecord) {
+        saveOrUpdate(rskTypeProcessReportRelRecord);
+    }
+
+    public void deleteRskTypeRelProcessReportType(RskTypeRptTypeRel  rskTypeProcessReportRelRecord) {
+        deleteObject(rskTypeProcessReportRelRecord);
     }
 
     public List<RskTypeCaTypeRel> getRskTypeCaTypeRelList(List<String> businessUnitList, String caType, String rskType){
@@ -308,7 +326,7 @@ public class RskTypeDAO extends BaseDAO {
         return true;
     }
 
-    public List<RskTypeRptTypeRel> getRskTypeReportTypeRelList(String rskType, List<String> businessUnitList) {
+    public List<RskTypeRptTypeRel> getRskTypeRelProcessReportList(String rskType, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));

@@ -67,6 +67,12 @@
         <property name="batchNumber" type="string">
             <column name="BATCH_NUMBER" length="3"/>
         </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="pieceSequence" type="java.lang.Long">
+            <column name="PIECE_SEQUENCE" precision="10" scale="0" />
+        </property>
     </class>
 
   <database-object>
