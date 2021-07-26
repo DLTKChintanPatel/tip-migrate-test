@@ -1,4 +1,4 @@
-// LINT_TAG 93FC48F01950772D5486CEE08C72823FF5D3E23AAE11C771A5D0FEA38F8DC410
+// LINT_TAG C7B21A6C98B88228A5204DA0FA75C9FD685A7EE931D7DC10DB4A7ADB02D56055
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -115,6 +115,9 @@ class CharManagementFormViewController extends CharManagementController {
                     self.listElement.style.display = "block";
                     self.listElement.style.top = (e.layerY - 10) + "px";
                     self.listElement.style.left = (e.layerX) + "px";
+                }
+                if (!self.bubbleClicked && e.layerX < 820 && self.charDimensionPaneVisible) {
+                    self.hideCharDimensionPanel();
                 }
                 let ignore = self.manualMode || self.combineMode || self.bubbleClicked;
                 self.bubbleClicked = false;
@@ -255,6 +258,11 @@ class CharManagementFormViewController extends CharManagementController {
 
         this.charDropDownList = [
             {
+                "name":       "",
+                "symbol":     "",
+                "fontSymbol": "",
+            },
+            {
                 "name":       "Straightness",
                 "symbol":     "¥",
                 "fontSymbol": "_",
@@ -323,6 +331,11 @@ class CharManagementFormViewController extends CharManagementController {
                 "name":       "Total runout",
                 "symbol":     "Þ",
                 "fontSymbol": "\\",
+            },
+            {
+                "name":       "Diameter",
+                "symbol":     "À",
+                "fontSymbol": ":",
             }
         ];
 
@@ -2006,9 +2019,11 @@ class CharManagementFormViewController extends CharManagementController {
 
     completeOk(moduleType) {
         let params = {
-            "charManagementPk": this.charManagementRecord.gCharManagementPk,
-            "businessUnit":     this.charManagementRecord.businessUnit,
-            "moduleType":       moduleType
+            "charManagement": this.charManagementRecord,
+            "newRecord":      false,
+            "businessUnit":   this.userData.businessUnit,
+            "bubbles":        this.domain.bubbleList,
+            "moduleType":     moduleType
         };
         this.charManagementFormViewService.completeCharManagement(params)
             .then(data => {

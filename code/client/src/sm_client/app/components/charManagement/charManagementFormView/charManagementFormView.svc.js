@@ -1,4 +1,4 @@
-// LINT_TAG 2B054A64EEBB48F6E18DDAE7D44EC444A5BCCA74DDA95753E40132C5C51F6D94
+// LINT_TAG EBFD5CA2097912CBC2C7EB58B978E858586847D5322F9B0ABEDBBED7F2CF10D7
 'use strict';
 
 class CharManagementFormViewService {
@@ -20,6 +20,10 @@ class CharManagementFormViewService {
 
     getCharManagementBubbles(params) {
         return this.dataService.getCharManagementBubbles(params).then(result => result.data);
+    }
+
+    completeCharManagement(params) {
+        return this.dataService.completeCharManagement(params).then(result => result.data);
     }
 
     static factory (dataService) {

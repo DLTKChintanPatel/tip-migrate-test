@@ -506,10 +506,12 @@
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vm.vari[0].CREATE_IP_OR_RI_INSPECTION_CRITERIA}}</h5>
             </div>
-            <div class="modal-body">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('RI')" data-dismiss="modal">{{vm.vari[0].RECEIVING_INSPECTION}}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('IP')" data-dismiss="modal">{{vm.vari[0].INPROCESS_INSPECTION}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>   
+            <div class="modal-footer">
+                <div class="col-sm-12">
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('RI')" data-dismiss="modal">{{vm.vari[0].RECEIVING_INSPECTION}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('IP')" data-dismiss="modal">{{vm.vari[0].INPROCESS_INSPECTION}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>   
+                </div>
             </div>
         </div>
     </div>
