@@ -14,15 +14,15 @@ public class InterfaceRestService {
     private RestTemplate restTemplate;
     private HttpHeaders httpHeaders;
     private String httpServer;
-    private final String _AIR_KEY = "Application-Interface-Key";
-    private final String _AIR_KEY_VALUE = "5ic1y3am";
+    private final String _SAP_AIR_KEY = "Application-Interface-Key";
+    private final String _SAP_AIR_TIPWEB_KEY_VALUE = "5ic1y3am";
 
     public InterfaceRestService() {
         restTemplate = new RestTemplate();
         httpHeaders = new HttpHeaders();
         httpHeaders.add("Content-Type", MediaType.APPLICATION_JSON);
         httpHeaders.add("Accept", MediaType.APPLICATION_JSON);
-        httpHeaders.add(_AIR_KEY, _AIR_KEY_VALUE);
+        httpHeaders.add(_SAP_AIR_KEY, _SAP_AIR_TIPWEB_KEY_VALUE);
     }
 
     public void setHttpServer(String httpServer) {
