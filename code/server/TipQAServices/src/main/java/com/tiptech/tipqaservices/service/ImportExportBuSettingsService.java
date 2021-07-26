@@ -13,8 +13,13 @@ import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqType;
+import com.tiptech.tipqadatamodel.domain.CaProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
@@ -27,21 +32,36 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCategory;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GClassCode;
+import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GStandardText;
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.RskType;
+import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.dto.*;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.file.Files;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -49,8 +69,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -58,7 +76,6 @@ import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.BuSettingsTypeRelationDTO;
 import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
@@ -76,6 +93,10 @@ import com.tiptech.tipqaservices.dto.SrCategoryDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.GAqlSampleMigrationDTO;
+import com.tiptech.tipqaservices.dto.migration.GAutoLevelMigrationDTO;
+import com.tiptech.tipqaservices.dto.migration.GSampleLevelMigrationDTO;
+import com.tiptech.tipqaservices.dto.migration.GSamplePlanMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportConfiguration;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
@@ -89,6 +110,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.ServletContext;
 
+import static com.tiptech.tipqadatamodel.util.FileUtils.readListFromFile;
 import static com.tiptech.tipqadatamodel.util.FileUtils.writeNonEmptyListAsJsonFile;
 import static com.tiptech.tipqaservices.service.ReportService.convertToZipIncludingSubFolders;
 import static java.util.Objects.isNull;
@@ -277,29 +299,29 @@ public class ImportExportBuSettingsService {
         return response;
     }
 
-    public ExportTypeSettingsResponseDTO exportBuSettings(ExportBuSettingsRequestDTO request) throws Exception {
-        ExportTypeSettingsResponseDTO responseDTO = new ExportTypeSettingsResponseDTO();
-        responseDTO.setBuSettingsTypeRelation(new BuSettingsTypeRelationDTO());
-        String businessUnit = request.getBusinessUnit();
-        List<String> buList = new ArrayList<>();
-        buList.add(businessUnit);
-        List<String> approvalKeys = new ArrayList<>();
-        Set<String> notificationTemplateSet = new HashSet<>();
-
-        if ("T".equals(request.getExportDmType())) {
-            responseDTO.setDmTypeDataList(exportDmData(request.getDmTypeList(), approvalKeys, notificationTemplateSet, responseDTO, businessUnit));
-        }
-
-        if (!approvalKeys.isEmpty()) {
-            exportApprovalGroup(responseDTO, approvalKeys, buList);
-        }
-
-        if(!notificationTemplateSet.isEmpty()) {
-            exportNotificationTemplate(responseDTO, notificationTemplateSet, businessUnit);
-        }
-
-        return responseDTO;
-    }
+//    public ExportTypeSettingsResponseDTO exportBuSettings(ExportBuSettingsRequestDTO request) throws Exception {
+//        ExportTypeSettingsResponseDTO responseDTO = new ExportTypeSettingsResponseDTO();
+//        responseDTO.setBuSettingsTypeRelation(new BuSettingsTypeRelationDTO());
+//        String businessUnit = request.getBusinessUnit();
+//        List<String> buList = new ArrayList<>();
+//        buList.add(businessUnit);
+//        List<String> approvalKeys = new ArrayList<>();
+//        Set<String> notificationTemplateSet = new HashSet<>();
+//
+//        if ("T".equals(request.getExportDmType())) {
+//            responseDTO.setDmTypeDataList(exportDmData(request.getDmTypeList(), approvalKeys, notificationTemplateSet, responseDTO, businessUnit));
+//        }
+//
+//        if (!approvalKeys.isEmpty()) {
+//            exportApprovalGroup(responseDTO, approvalKeys, buList);
+//        }
+//
+//        if(!notificationTemplateSet.isEmpty()) {
+//            exportNotificationTemplate(responseDTO, notificationTemplateSet, businessUnit);
+//        }
+//
+//        return responseDTO;
+//    }
 
     private void getApprovalKeysFromDmCatToApprovals(List<DmCatToAprovals> dmCatToApprovalsList, List<String> approvalKeys) {
         List<String> newApprovalKeys = dmCatToApprovalsList.stream()
@@ -432,16 +454,16 @@ public class ImportExportBuSettingsService {
         responseDTO.getBuSettingsTypeRelation().setgApprGroups(gApprGroupsList);
         responseDTO.getBuSettingsTypeRelation().setGroupsToLoginRels(groupsToLoginRels);
     }
-
-    public BaseDTO importBuSettings(ExportTypeSettingsResponseDTO importObject) throws Throwable{
-        BaseDTO response = new BaseDTO();
-
-        if (!isNull(importObject.getDmTypeDataList())) {
-            importDmData(importObject);
-        }
-
-        return response;
-    }
+//
+//    public BaseDTO importBuSettings(ExportTypeSettingsResponseDTO importObject) throws Throwable{
+//        BaseDTO response = new BaseDTO();
+//
+//        if (!isNull(importObject.getDmTypeDataList())) {
+//            importDmData(importObject);
+//        }
+//
+//        return response;
+//    }
 
     private void importDmData(ExportTypeSettingsResponseDTO importObject ) throws Throwable {
         List<DmTypeDataDTO> dmTypeDataList = importObject.getDmTypeDataList();
@@ -695,7 +717,15 @@ public class ImportExportBuSettingsService {
         }
     }
 
-    public byte[] exportBuSettings2(ExportBuSettingsRequestDTO req) throws IOException {
+    private void exportDataFromDbToMigrationDto(ResultantMigrationDTO migrationDTO, ExportTracker exportTracker) {
+        // TODO: export types
+    }
+
+    private void importDataFromMigrationDtoToDb(ResultantMigrationDTO migrationDTO, ImportTracker importTracker) {
+        // TODO: import types
+    }
+
+    public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws IOException {
         ExportTracker tracker = new ExportTracker();
         tracker.setBusinessUnit(req.getBusinessUnit());
         tracker.setParentDirPath(getParentDirForMigration());
@@ -706,25 +736,24 @@ public class ImportExportBuSettingsService {
         byte[] zipByteArr;
         if (zipDir.mkdirs() && parentDir.exists() && parentDir.canWrite()) {
             ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-            GNotificationTemplate t = new GNotificationTemplate();
-            t.setDescription("Notification Template Desc");
-            t.setDateRevised(new Date());
-            t.setgNotificationTemplatePk(50);
-            migrationDTO.getNotificationTemplateList().add(t);
-            // populate the migrationDTO from db in separate function and call
+            exportDataFromDbToMigrationDto(migrationDTO, tracker);
 
-            exportFilesIntoZip(tracker.getTemporaryZipDirPath(), migrationDTO);
+            File zipFile = null;
+            try {
+                exportFilesIntoZip(tracker.getTemporaryZipDirPath(), migrationDTO);
 
-            ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(tracker.getTemporaryZipDirPath() + ".zip"));
-            convertToZipIncludingSubFolders(zipDir, zipOutputStream, tracker.getTemporaryZipDirPath());
-            zipOutputStream.close();
-            File zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
-            zipByteArr = Files.readAllBytes(zipFile.toPath());
-            if (zipDir.exists()) {
-                FileUtils.forceDelete(zipDir);
-            }
-            if (zipFile.exists()) {
-                FileUtils.forceDelete(zipFile);
+                ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(tracker.getTemporaryZipDirPath() + ".zip"));
+                convertToZipIncludingSubFolders(zipDir, zipOutputStream, tracker.getTemporaryZipDirPath());
+                zipOutputStream.close();
+                zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
+                zipByteArr = Files.readAllBytes(zipFile.toPath());
+            } finally {
+                if (zipDir.exists()) {
+                    FileUtils.forceDelete(zipDir);
+                }
+                if (zipFile != null && zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                }
             }
         } else {
             throw new IOException("No write permission");
@@ -732,35 +761,34 @@ public class ImportExportBuSettingsService {
         return zipByteArr;
     }
 
-    public void importBuSettings2(MultipartFile file, ImportConfiguration importConfiguration) throws IOException {
+    public void importBuSettings(MultipartFile file, ImportConfiguration importConfiguration) throws IOException {
         importConfiguration.setBusinessUnit(userInfo.getBusinessUnit());
         ImportTracker importTracker = new ImportTracker();
         importTracker.setConfiguration(importConfiguration);
-        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-        populateResultantMigrationDtoFromZip(file, migrationDTO);
-        System.out.println(migrationDTO);
-    }
+        String parentDirPath = getParentDirForMigration();
+        importTracker.setTemporaryExtractDirPath(getTemporaryFolderNameForBuSettings(importConfiguration.getBusinessUnit(),
+                parentDirPath, false));
 
-    private String getObjectTypeDir( String fileName) {
-        return fileName.startsWith(MigrationEnums.BU_MIGRATION_OBJECTS.ATTACHMENT_DIR.getFileName())
-                ? MigrationEnums.BU_MIGRATION_OBJECTS.ATTACHMENT_DIR.getFileName()
-                : fileName.replace(".json", "");
-    }
-
-    private void populateResultantDtoFromFile(ResultantMigrationDTO dto, String fileName, InputStream inputStream) throws IOException {
-        String objectTypeDir = getObjectTypeDir(fileName);
-        if(MigrationEnums.BU_MIGRATION_OBJECTS.NOTIFICATION_TEMPLATE.getFileName().equals(objectTypeDir)) {
+        File parentDir = new File(parentDirPath);
+        File extractDir = new File(importTracker.getTemporaryExtractDirPath());
+        if(parentDir.exists() && parentDir.canWrite() && extractDir.mkdirs()) {
             try {
-                //List<GNotificationTemplate> templateList = com.tiptech.tipqadatamodel.util.FileUtils.readListFromInputStream(inputStream);
-                //dto.setNotificationTemplateList( templateList);
-            }catch (Exception ex) {
-                ex.printStackTrace();
+                com.tiptech.tipqadatamodel.util.FileUtils.unzip(file, importTracker.getTemporaryExtractDirPath());
+                ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+                populateMigrationDtoFromExtractedFolder(importTracker, migrationDTO);
+                importDataFromMigrationDtoToDb(migrationDTO, importTracker);
+            } catch (IOException | ClassNotFoundException e) {
+                e.printStackTrace();
+                importTracker.getMigrationLoggerService().error("Cannot Extract / Read / Parse files", e);
+            } finally {
+                // delete the temporary directory
+                if(extractDir.exists()) {
+                    FileUtils.forceDelete(extractDir);
+                }
             }
+        } else {
+            throw new IOException("No write permission");
         }
-    }
-
-    private void exportFilesIntoZip(String absolutePath, ResultantMigrationDTO migrationDTO) throws IOException {
-        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getNotificationTemplateList(), MigrationEnums.BU_MIGRATION_OBJECTS.NOTIFICATION_TEMPLATE.getFileName());
     }
 
     private String getParentDirForMigration() {
@@ -774,16 +802,78 @@ public class ImportExportBuSettingsService {
         return subFolderForMigration + File.separator + businessUnit + "-SETTINGS" + "_" + strDate;
     }
 
-    public void populateResultantMigrationDtoFromZip(MultipartFile file, ResultantMigrationDTO migrationDTO) throws IOException {
-        ZipInputStream zipInputStream = new ZipInputStream(file.getInputStream());
-        try {
-            ZipEntry entry;
-            while ((entry = zipInputStream.getNextEntry()) != null) {
-                populateResultantDtoFromFile(migrationDTO, entry.getName(), zipInputStream);
-            }
-        } finally {
-            zipInputStream.close();
-        }
+    private void exportFilesIntoZip(String absolutePath, ResultantMigrationDTO migrationDTO) throws IOException {
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getNotificationTemplateList(), MigrationEnums.BU_MIGRATION_OBJECTS.GNotificationTemplate.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgTaskCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GTaskCode.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgCauseCodesList(), MigrationEnums.BU_MIGRATION_OBJECTS.GCauseCodes.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgComplaintCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GComplaintCode.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgCategoryList(), MigrationEnums.BU_MIGRATION_OBJECTS.GCategory.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgCaCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GCaCode.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getNcTaskPlanTemplateUpperList(), MigrationEnums.BU_MIGRATION_OBJECTS.NcTaskPlanTemplateUpper.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getNcTaskPlanTemplateLowerList(), MigrationEnums.BU_MIGRATION_OBJECTS.NcTaskPlanTemplateLower.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgDefectLocationList(), MigrationEnums.BU_MIGRATION_OBJECTS.GDefectLocation.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApprGroupList(), MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroups.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApprGroupsToLoginRelList(), MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroupsToLoginRel.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmCategoryList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmCategory.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmCatToApprovalsList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmCatToAprovals.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmProcessReport.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDefectCodesList(), MigrationEnums.BU_MIGRATION_OBJECTS.GDefectCodes.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getClassCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GClassCode.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgAutoLevelList(), MigrationEnums.BU_MIGRATION_OBJECTS.GAutoLevelMigrationDTO.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgSampleLevelList(), MigrationEnums.BU_MIGRATION_OBJECTS.GSampleLevelMigrationDTO.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgAqlSampleList(), MigrationEnums.BU_MIGRATION_OBJECTS.GAqlSampleMigrationDTO.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgSamplePlanList(), MigrationEnums.BU_MIGRATION_OBJECTS.GSamplePlanMigrationDTO.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgOperationStatusList(), MigrationEnums.BU_MIGRATION_OBJECTS.GOperationStatus.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getChSourceCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.ChSource.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getSrQicCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.SrQICCodes.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgTaskPlanTemplateUpperList(), MigrationEnums.BU_MIGRATION_OBJECTS.GTaskPlanTemplateUpper.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgProcessCodesList(), MigrationEnums.BU_MIGRATION_OBJECTS.GProcessCodes.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgStandardTextList(), MigrationEnums.BU_MIGRATION_OBJECTS.GStandardText.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCaTaskPlanTemplateUpperList(), MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateUpper.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCaTaskPlanTemplateLowerList(), MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateLower.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getGtToolFamilyList(), MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getGtStockRoomList(), MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCaProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getAttachments(), MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApqProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName());
+    }
+
+    public void populateMigrationDtoFromExtractedFolder(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) throws IOException, ClassNotFoundException {
+        String directory = importTracker.getTemporaryExtractDirPath();
+        migrationDTO.setNotificationTemplateList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GNotificationTemplate.getFileName() + ".json", GNotificationTemplate.class));
+        migrationDTO.setgTaskCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GTaskCode.getFileName() + ".json", GTaskCode.class));
+        migrationDTO.setgCauseCodesList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GCauseCodes.getFileName() + ".json", GCauseCodes.class));
+        migrationDTO.setgComplaintCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GComplaintCode.getFileName() + ".json", GComplaintCode.class));
+        migrationDTO.setgCategoryList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GCategory.getFileName() + ".json", GCategory.class));
+        migrationDTO.setgCaCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GCaCode.getFileName() + ".json", GCaCode.class));
+        migrationDTO.setNcTaskPlanTemplateUpperList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.NcTaskPlanTemplateUpper.getFileName() + ".json", NcTaskPlanTemplateUpper.class));
+        migrationDTO.setNcTaskPlanTemplateLowerList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.NcTaskPlanTemplateLower.getFileName() + ".json", NcTaskPlanTemplateLower.class));
+        migrationDTO.setgDefectLocationList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GDefectLocation.getFileName() + ".json", GDefectLocation.class));
+        migrationDTO.setApprGroupList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroups.getFileName() + ".json", GApprGroups.class));
+        migrationDTO.setApprGroupsToLoginRelList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroupsToLoginRel.getFileName() + ".json", GApprGroupsToLoginRel.class));
+        migrationDTO.setDmCategoryList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmCategory.getFileName() + ".json", DmCategory.class));
+        migrationDTO.setDmCatToApprovalsList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmCatToAprovals.getFileName() + ".json", DmCatToAprovals.class));
+        migrationDTO.setDmProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmProcessReport.getFileName() + ".json", DmProcessReport.class));
+        migrationDTO.setDefectCodesList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GDefectCodes.getFileName() + ".json", GDefectCodes.class));
+        migrationDTO.setClassCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GClassCode.getFileName() + ".json", GClassCode.class));
+        migrationDTO.setgAutoLevelList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GAutoLevelMigrationDTO.getFileName() + ".json", GAutoLevelMigrationDTO.class));
+        migrationDTO.setgSampleLevelList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GSampleLevelMigrationDTO.getFileName() + ".json", GSampleLevelMigrationDTO.class));
+        migrationDTO.setgAqlSampleList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GAqlSampleMigrationDTO.getFileName() + ".json", GAqlSampleMigrationDTO.class));
+        migrationDTO.setgSamplePlanList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GSamplePlanMigrationDTO.getFileName() + ".json", GSamplePlanMigrationDTO.class));
+        migrationDTO.setgOperationStatusList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GOperationStatus.getFileName() + ".json", GOperationStatus.class));
+        migrationDTO.setChSourceCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ChSource.getFileName() + ".json", ChSource.class));
+        migrationDTO.setSrQicCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.SrQICCodes.getFileName() + ".json", SrQICCodes.class));
+        migrationDTO.setgTaskPlanTemplateUpperList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GTaskPlanTemplateUpper.getFileName() + ".json", GTaskPlanTemplateUpper.class));
+        migrationDTO.setgProcessCodesList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GProcessCodes.getFileName() + ".json", GProcessCodes.class));
+        migrationDTO.setgStandardTextList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GStandardText.getFileName() + ".json", GStandardText.class));
+        migrationDTO.setCaTaskPlanTemplateUpperList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateUpper.getFileName() + ".json", CaTaskPlanTemplateUpper.class));
+        migrationDTO.setCaTaskPlanTemplateLowerList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateLower.getFileName() + ".json", CaTaskPlanTemplateLower.class));
+        migrationDTO.setGtToolFamilyList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily.getFileName() + ".json", GtToolFamily.class));
+        migrationDTO.setGtStockRoomList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom.getFileName() + ".json", GtStockRoom.class));
+        migrationDTO.setCaProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport.getFileName() + ".json", CaProcessReport.class));
+        migrationDTO.setAttachments(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO.getFileName() + ".json", AttachmentRequestDTO.class));
+        migrationDTO.setApqProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName() + ".json", ApqProcessReport.class));
+        System.out.println(migrationDTO);
     }
 
 }

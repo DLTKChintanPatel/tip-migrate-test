@@ -1,4 +1,4 @@
-// LINT_TAG 1B76D5FFA4671D6A5CE081D8D786FAF475336EDE552B5CD30BCFA73DEE8161BF
+// LINT_TAG 97955AA4A7F1E3106208CEF2CFE587EBC890E00641767D65843E2EDAE247ECA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
-import com.fasterxml.jackson.core.JsonFactory;
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
@@ -17,18 +14,17 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.BufferedOutputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
@@ -188,33 +184,20 @@ public final class FileUtils {
         }
     }
 
-    public static <T> List<T> readListFromInputStream(InputStream inputStream, Class<T> className) throws IOException, ClassNotFoundException {
-        // TODO: extract zip first and then try to locate file and do stuff
-        JsonFactory jsonFactory = new JsonFactory();
-        ByteArrayOutputStream a = new ByteArrayOutputStream();
-        byte[] buffer = new byte[0xFFFF];
-        for (int len = inputStream.read(buffer); len != -1; len = inputStream.read(buffer)) {
-            a.write(buffer, 0, len);
+    public static <T> List<T> readListFromFile(String directory, String fileName, Class<T> className) throws IOException, ClassNotFoundException {
+        File file = new File(directory + File.separator + fileName);
+        if(file.exists()) {
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
+            Class<T[]> arrayClass = (Class<T[]>) Class.forName("[L" + className.getName() + ";");
+            T[] objects = mapper.readValue(file, arrayClass);
+            return Arrays.asList(objects);
         }
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
-        Class<T[]> arrayClass = (Class<T[]>) Class.forName("[L" + className.getName() + ";");
-        T[] objects = mapper.readValue(a.toByteArray(), arrayClass);
-        return Arrays.asList(objects);
+        return new ArrayList<>();
     }
 
-    public static <T> T readObjectFromInputStream(InputStream inputStream, Class<T> className) throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
-        ByteArrayOutputStream a = new ByteArrayOutputStream();
-        byte[] buffer = new byte[0xFFFF];
-        for (int len = inputStream.read(buffer); len != -1; len = inputStream.read(buffer)) {
-            a.write(buffer, 0, len);
-        }
-        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
-        return mapper.readValue(a.toByteArray(), className);
-    }
-
-    public void unzip(MultipartFile file, String destDirectory) throws IOException {
+    //https://www.codejava.net/java-se/file-io/programmatically-extract-a-zip-file-using-java
+    public static void unzip(MultipartFile file, String destDirectory) throws IOException {
         File destDir = new File(destDirectory);
         if (!destDir.exists()) {
             destDir.mkdir();
@@ -243,7 +226,7 @@ public final class FileUtils {
      * @param filePath
      * @throws IOException
      */
-    private void extractFile(ZipInputStream zipIn, String filePath) throws IOException {
+    private static void extractFile(ZipInputStream zipIn, String filePath) throws IOException {
         BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(filePath));
         byte[] bytesIn = new byte[2048];
         int read;

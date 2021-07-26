@@ -1,4 +1,4 @@
-// LINT_TAG DACBCE9B8542B2FD62E8BA9929D9D1006C51AEA191EA97944D99DE1F4E80B5EF
+// LINT_TAG FD939A1ABC5EF6C50FB5A45011E3605BB7B0B7FF32F1B5F64F8A76EE71442ECD
 package com.tiptech.tipqaservices.dto.migration;
 
 import java.util.HashSet;
@@ -17,9 +17,19 @@ public class ImportTracker {
             this.PastParticiple = pastParticiple;
         }
     }
+
+    private String temporaryExtractDirPath;
     private Set<String> importedNodeSet = new HashSet<>();
     private ImportConfiguration configuration = new ImportConfiguration();
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
+
+    public String getTemporaryExtractDirPath() {
+        return temporaryExtractDirPath;
+    }
+
+    public void setTemporaryExtractDirPath(String temporaryExtractDirPath) {
+        this.temporaryExtractDirPath = temporaryExtractDirPath;
+    }
 
     public Set<String> getImportedNodeSet() {
         return importedNodeSet;
