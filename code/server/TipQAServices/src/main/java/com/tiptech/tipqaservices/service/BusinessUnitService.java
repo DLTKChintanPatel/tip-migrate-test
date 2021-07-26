@@ -218,7 +218,7 @@ public class BusinessUnitService {
         if (gBusinessUnit != null) {
             String allowQueryLbuCodeMaint = !isNull(userInfo) && !isNull(userInfo.getConsolidatedSecurityGroup()) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
             if (gBusinessUnit.getParentBu() != null) {
-                if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
+                if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
                     if ("T".equals(allowQueryLbuCodeMaint)) {
                         List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
                         for (GBusinessUnit bu : childBusinessUnits) {
