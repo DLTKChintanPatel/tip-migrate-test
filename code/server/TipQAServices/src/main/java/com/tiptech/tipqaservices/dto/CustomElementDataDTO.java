@@ -145,7 +145,7 @@ public class CustomElementDataDTO {
         return isNewPieceDataRow;
     }
 
-    public void setNewPieceDataRow(boolean isNewPieceDataRow) {
+    public void setIsNewPieceDataRow(boolean isNewPieceDataRow) {
         this.isNewPieceDataRow = isNewPieceDataRow;
     }
 
