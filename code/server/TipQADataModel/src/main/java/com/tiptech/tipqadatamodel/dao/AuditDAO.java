@@ -1,4 +1,4 @@
-// LINT_TAG 40ACD6445640EC5DA79D8C45161F6F3484FD61E34508983C393B557F84AA85BE
+// LINT_TAG C97C14940928C21ADEDB2309EE28D4956460323908C3F06C2307BCEE006CA3E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3166,16 +3166,15 @@ public class AuditDAO extends BaseDAO{
         }
         if (!StringHelper.isNullorEmpty(req.getExcludeSupplier())) {
             query.setParameter("excludeStatus", req.getExcludeSupplier());
-        }
-
-        if (!StringHelper.isNullorEmpty(req.getExcludeSupplier()) && !"T".equals(buInfo.getActivateSupplierBySiteCode())) {
-            String defaultSiteCode = null;
-            if (StringHelper.isNullorEmpty(buInfo.getDefaultSiteCode())) {
-                defaultSiteCode = "N/A";
-            } else {
-                defaultSiteCode = buInfo.getDefaultSiteCode();
+            if (!"T".equals(buInfo.getActivateSupplierBySiteCode())) {
+                String defaultSiteCode = null;
+                if (StringHelper.isNullorEmpty(buInfo.getDefaultSiteCode())) {
+                    defaultSiteCode = "N/A";
+                } else {
+                    defaultSiteCode = buInfo.getDefaultSiteCode();
+                }
+                query.setParameter("defaultSiteCode", defaultSiteCode);
             }
-            query.setParameter("defaultSiteCode", defaultSiteCode);
         }
 
         List<Object[]> queryResponse = query.list();
