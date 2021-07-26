@@ -1,4 +1,4 @@
-// LINT_TAG 949FDAC1CB5E033AD26FF4327B9A3FA463EF4056C4EEA6082C5739D100582D19
+// LINT_TAG 9ED6860042F12FBAF96ABA8AECE3176F82AA4AABEDDB8BBC6BC57A822EAFAB8C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
@@ -73,6 +74,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
@@ -284,6 +286,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private GProcessCodesDAO gProcessCodesDAO;
+
+    @Autowired
+    private GCategoryDAO gCategoryDAO;
 
     @Autowired
     private DefectLocationDAO defectLocationDAO;
@@ -874,9 +879,9 @@ public class CorrectiveActionService extends BaseDAO {
 
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
 
-        List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
+        List<GCategory> caCategory = gCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
         if(!isNull(caCategory) && caCategory.size() > 0){
-            CaCategory caCat = new CaCategory(0, "", "", "A", "");
+            GCategory caCat = new GCategory(0, "", "", "A", "");
             caCategory.add(caCat);
         }
         List<GProcessCodes> caProcessCodes = gProcessCodesDAO.getCaProcessCodes(businessUnitList, caTypes.getType(), caTypes.getUseCaToProcess());
@@ -967,7 +972,7 @@ public class CorrectiveActionService extends BaseDAO {
         response.setCaCode(caCode);
         response.setCaDefectLocation(caDefectLocation);
         response.setCaProcessCodes(caProcessCodes);
-        response.setCaCategories(caCategory);
+        response.setGCategories(caCategory);
         response.setCaDocuments(caDocuments);
         response.setCaTypes(caTypes);
         response.setSubtierSuppliers(subtierSuppliers);
