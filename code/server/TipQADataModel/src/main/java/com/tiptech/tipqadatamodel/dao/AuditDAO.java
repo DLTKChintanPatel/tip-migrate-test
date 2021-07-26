@@ -1,4 +1,4 @@
-// LINT_TAG 3B2A525C39F0CB2B6F91938EA936C8E970E19E68C0CE204F208AA6D0539FE633
+// LINT_TAG 40ACD6445640EC5DA79D8C45161F6F3484FD61E34508983C393B557F84AA85BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.AmTypeExt;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -45,7 +46,6 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -2996,7 +2996,7 @@ public class AuditDAO extends BaseDAO{
         return sql.toString();
     }
     
-    public List<auditScheduleDataDTO> auditScheduleReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList, String loginId, SupplierBySiteCodeDTO buInfo) {
+    public List<auditScheduleDataDTO> auditScheduleReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList, String loginId, GBusinessUnit buInfo) {
         
         StringBuilder sql = new StringBuilder(512);
 
@@ -3153,7 +3153,7 @@ public class AuditDAO extends BaseDAO{
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
         query.setParameter("loginId", loginId);
@@ -3167,6 +3167,17 @@ public class AuditDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(req.getExcludeSupplier())) {
             query.setParameter("excludeStatus", req.getExcludeSupplier());
         }
+
+        if (!StringHelper.isNullorEmpty(req.getExcludeSupplier()) && !"T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            String defaultSiteCode = null;
+            if (StringHelper.isNullorEmpty(buInfo.getDefaultSiteCode())) {
+                defaultSiteCode = "N/A";
+            } else {
+                defaultSiteCode = buInfo.getDefaultSiteCode();
+            }
+            query.setParameter("defaultSiteCode", defaultSiteCode);
+        }
+
         List<Object[]> queryResponse = query.list();
         List<auditScheduleDataDTO> response = new ArrayList<>();
         for (Object item[] : queryResponse) {
@@ -4078,19 +4089,19 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
 
-    private void getExcludedSupplierSql(StringBuilder sql, SupplierBySiteCodeDTO buInfo) {
+    private void getExcludedSupplierSql(StringBuilder sql, GBusinessUnit buInfo) {
         sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.SR_STAT_CHANGE_PK in ( \n");
         sql.append(" SELECT max(ss1.SR_STAT_CHANGE_PK) FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = AM_RECORD.SUPPLIER AND ss1.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT \n");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(" AND ss1.SITE_CODE = AM_RECORD.SITE_CODE \n");
         } else {
-            sql.append(" AND ss1.SITE_CODE = 'N/A' \n");
+            sql.append(" AND ss1.SITE_CODE = :defaultSiteCode \n");
         }
         sql.append(" AND ss1.C_DATETIME = (SELECT MAX(ss2.C_DATETIME) FROM SR_STAT_CHANGE ss2 WHERE ss2.V_NUMBER = AM_RECORD.SUPPLIER AND ss2.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT \n");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(" AND ss2.SITE_CODE = AM_RECORD.SITE_CODE )) \n");
         } else {
-            sql.append(" AND ss2.SITE_CODE = 'N/A' )) \n");
+            sql.append(" AND ss2.SITE_CODE = :defaultSiteCode )) \n");
         }
     }
 }
