@@ -1,4 +1,4 @@
-// LINT_TAG BDC0033E234371F82C19F0A7E6A55447F25971E8D9DA5D3E674DFCC4A6B260
+// LINT_TAG 620EC784742DD58EA56FBB82CE93FE95965657A570236A4B6C33AEC86439C9CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionSummaryGroupsDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleCalendarReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.auditCompletionAmsnReport;
 import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
@@ -68,6 +70,9 @@ public class AuditReportService {
     
     @Autowired
     private AuditDAO auditDAO;
+
+    @Autowired
+    private SupplierMasterDAO supplierMasterDAO;
     
     public ReportResponseDTO generateAmToCaRelReport(AmToCaRelReportDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -391,7 +396,8 @@ public class AuditReportService {
     private List<auditScheduleDataDTO> fillAuditScheduleData(AuditScheduleReportRequestDTO req){
         List<auditScheduleDataDTO> response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId());
+        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
+        response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId(), buInfo);
         return response;
     }
     
