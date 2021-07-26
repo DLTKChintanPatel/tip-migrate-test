@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChSource;
@@ -815,7 +814,6 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApprGroupList(), MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroups.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApprGroupsToLoginRelList(), MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroupsToLoginRel.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmCategoryList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmCategory.getFileName());
-        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmCatToApprovalsList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmCatToAprovals.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmProcessReport.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDefectCodesList(), MigrationEnums.BU_MIGRATION_OBJECTS.GDefectCodes.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getClassCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GClassCode.getFileName());
@@ -830,7 +828,6 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgProcessCodesList(), MigrationEnums.BU_MIGRATION_OBJECTS.GProcessCodes.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgStandardTextList(), MigrationEnums.BU_MIGRATION_OBJECTS.GStandardText.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCaTaskPlanTemplateUpperList(), MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateUpper.getFileName());
-        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCaTaskPlanTemplateLowerList(), MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateLower.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getGtToolFamilyList(), MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getGtStockRoomList(), MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCaProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport.getFileName());
@@ -852,7 +849,6 @@ public class ImportExportBuSettingsService {
         migrationDTO.setApprGroupList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroups.getFileName() + ".json", GApprGroups.class));
         migrationDTO.setApprGroupsToLoginRelList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroupsToLoginRel.getFileName() + ".json", GApprGroupsToLoginRel.class));
         migrationDTO.setDmCategoryList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmCategory.getFileName() + ".json", DmCategory.class));
-        migrationDTO.setDmCatToApprovalsList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmCatToAprovals.getFileName() + ".json", DmCatToAprovals.class));
         migrationDTO.setDmProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmProcessReport.getFileName() + ".json", DmProcessReport.class));
         migrationDTO.setDefectCodesList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GDefectCodes.getFileName() + ".json", GDefectCodes.class));
         migrationDTO.setClassCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GClassCode.getFileName() + ".json", GClassCode.class));
@@ -867,7 +863,6 @@ public class ImportExportBuSettingsService {
         migrationDTO.setgProcessCodesList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GProcessCodes.getFileName() + ".json", GProcessCodes.class));
         migrationDTO.setgStandardTextList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GStandardText.getFileName() + ".json", GStandardText.class));
         migrationDTO.setCaTaskPlanTemplateUpperList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateUpper.getFileName() + ".json", CaTaskPlanTemplateUpper.class));
-        migrationDTO.setCaTaskPlanTemplateLowerList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateLower.getFileName() + ".json", CaTaskPlanTemplateLower.class));
         migrationDTO.setGtToolFamilyList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily.getFileName() + ".json", GtToolFamily.class));
         migrationDTO.setGtStockRoomList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom.getFileName() + ".json", GtStockRoom.class));
         migrationDTO.setCaProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport.getFileName() + ".json", CaProcessReport.class));

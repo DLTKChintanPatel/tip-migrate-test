@@ -1,4 +1,4 @@
-// LINT_TAG E822141B4878D52161F8B8E9A88BA68964FB11C70CDBA2D231B529416CFF771D
+// LINT_TAG 99321CCF115EDD18E377B61EF7D00C8420446A89894593EA833DBC2039518EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2885,13 +2885,24 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public Boolean deleteAllCaTaskUpperDataFromLower(Long templateUlsn) {
+        return deleteAllCaTaskUpperDataFromLower(templateUlsn, null);
+    }
+
+    public Boolean deleteAllCaTaskUpperDataFromLower(Long templateUlsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_LOWER \n"
                 + "WHERE TEMPLATE_ULSN = :TEMPLATE_ULSN");
+
+        if (!isNullorEmpty(businessUnit)) {
+            sb.append(" AND BUSINESS_UNIT = :businessUnit");
+        }
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("TEMPLATE_ULSN", templateUlsn);
+        if (!isNullorEmpty(businessUnit)) {
+            query.setParameter("businessUnit", businessUnit);
+        }
         query.executeUpdate();
         return true;
     }
@@ -4361,5 +4372,39 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "caRptType", reportTypeList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(CaProcessReport.class, conditions);
+    }
+
+    public boolean saveOrUpdateCaTaskPlanTemplate(CaTaskPlanTemplateUpper caTaskPlanTemplateUpper) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (caTaskPlanTemplateUpper.getTemplateUlsn() == 0) {
+                ZNextId zNextId = getNext("CA_TASK_PLAN_TEMPLATE_UPPER", caTaskPlanTemplateUpper.getBusinessUnit(), "TEMPLATE_ULSN");
+                caTaskPlanTemplateUpper.setTemplateUlsn(zNextId.getNextId());
+            }
+            session.saveOrUpdate(caTaskPlanTemplateUpper);
+            tx.commit();
+            if (caTaskPlanTemplateUpper.getCaTaskPlanTemplateLowerList() == null) {
+                caTaskPlanTemplateUpper.setCaTaskPlanTemplateLowerList(new ArrayList<CaTaskPlanTemplateLower>());
+            }
+            for (CaTaskPlanTemplateLower caTaskPlanTemplateLower : caTaskPlanTemplateUpper.getCaTaskPlanTemplateLowerList()) {
+                caTaskPlanTemplateLower.setTemplateUlsn(caTaskPlanTemplateUpper.getTemplateUlsn());
+                if (caTaskPlanTemplateLower.getTemplateLlsn() == 0) {
+                    ZNextId zNextId = getNext("CA_TASK_PLAN_TEMPLATE_LOWER", caTaskPlanTemplateLower.getBusinessUnit(), "TEMPLATE_LLSN");
+                    caTaskPlanTemplateLower.setTemplateLlsn(zNextId.getNextId());
+                }
+                session.saveOrUpdate(caTaskPlanTemplateLower);
+                tx.commit();
+            }
+            session.close();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
     }
 }

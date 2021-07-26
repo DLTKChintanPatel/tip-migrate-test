@@ -1,43 +1,74 @@
-// LINT_TAG 8B1C9B23D39CE710D86350496C88331FED11B3FF438037A906AB29FCF8A080B9
+// LINT_TAG 886D1294E28F8D110C2B015C8B3931C826A2A33876115D0DA1590EC2EDC84D93
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
+import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
+
 @Service(value = "DmCategoryCodeMigrationService")
-public class DmCategoryCodeMigrationService {
+public class DmCategoryCodeMigrationService extends BaseMigrationService {
+    final String recordType = "DM Category Code";
+    final String ImportExportKeyForList = "dmCategoryList";
+
     @Autowired
-    DMCategoryDAO dmCategoryDAO;
+    private DMCategoryDAO dmCategoryDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private UserInfo userInfo;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                 List<String> dmCategoryCodes, List<String> businessUnitList) {
+                               List<String> dmCategoryCodes, List<String> businessUnitList) {
         boolean isSuccess = true;
         if (dmCategoryCodes.isEmpty()) {
             return isSuccess;
         }
 
-        List<String> newDmCategoryCodes = dmCategoryCodes.stream()
+        Set<String> newDmCategoryCodes = dmCategoryCodes.stream()
                 .filter(item -> !exportTracker.getDmCategoryCodeSet().contains(item))
-                .collect(Collectors.toList());
+                .collect(Collectors.toSet());
 
-        exportTracker.getApprovalGroupSet().addAll(newDmCategoryCodes);
         try {
-            List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(newDmCategoryCodes, businessUnitList);
-            List<DmCatToAprovals> dmCatToApprovalsList = dmCategoryDAO.getDmCatToApprovals(newDmCategoryCodes, businessUnitList);
-            resultantMigrationDTO.setDmCategoryList(dmCategoryList);
-            resultantMigrationDTO.setDmCatToApprovalsList(dmCatToApprovalsList);
+            List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(new ArrayList<>(newDmCategoryCodes), businessUnitList);
+            List<DmCatToAprovals> dmCatToApprovalsList = dmCategoryDAO.getDmCatToApprovals(new ArrayList<>(newDmCategoryCodes), businessUnitList);
+            for (DmCategory dmCategory : dmCategoryList) {
+                List<DmCatToAprovals> catToAprovals = dmCatToApprovalsList.stream().
+                        filter(catToAppr -> catToAppr.getDmCategory().equals(dmCategory.getDmCategory())).
+                        collect(Collectors.toList());
 
-            addApprovalKeysFromDmCatToApprovals(dmCatToApprovalsList, exportTracker);
+                addApprovalKeysFromDmCatToApprovals(catToAprovals, exportTracker);
+                dmCategory.setDmCatToApprovalsList(catToAprovals);
+
+                resultantMigrationDTO.getDmCategoryList().add(dmCategory);
+                exportTracker.getCauseCodeSet().add(dmCategory.getDmCategory());
+                newDmCategoryCodes.remove(dmCategory.getDmCategory());
+            }
+            for (String dmCategory : newDmCategoryCodes) {
+                exportTracker.logExportFailure(recordType, dmCategory + ", DM", null);
+            }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            exportTracker.logExportFailure(recordType + "(DM)", String.join(", ", newDmCategoryCodes), ex);
             isSuccess = false;
         }
         return  isSuccess;
@@ -49,10 +80,72 @@ public class DmCategoryCodeMigrationService {
             return;
         }
         List<String> approvalKeys = dmCatToApprovalsList.stream()
-                .map(item -> item.getApprovalGroup())
+                .map(DmCatToAprovals::getApprovalGroup)
                 .collect(Collectors.toList());
 
         resultantExportSet.getApprovalGroupSet().addAll(approvalKeys);
     }
 
+    private Map<String, DmCategory> getExistingDmCategoryCodeMap(List<DmCategory> categoryCodesToExportList, List<String> businessUnitList) {
+        List<String> categoryCodes = categoryCodesToExportList.stream().map(DmCategory::getDmCategory).collect(Collectors.toList());
+        List<DmCategory> categoryList = dmCategoryDAO.getDMCategoryList(categoryCodes, businessUnitList);
+        Map<String, DmCategory> existingCategoryCodeMap = new HashMap<>();
+        if (!isNull(categoryList)) {
+            existingCategoryCodeMap = categoryList.stream().collect(Collectors.toMap(DmCategory::getDmCategory, Function.identity()));
+        }
+        return existingCategoryCodeMap;
+    }
+
+    private void saveOrUpdateDmCategory(DmCategory dmCategory,
+                                        Date currentDate,
+                                        ImportTracker.OPERATION_TYPE operationType,
+                                        Map<String, DmCategory> existingCategoryCodeMap,
+                                        List<String> businessUnitList) throws Exception {
+
+        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+            DmCategory previousRecord = existingCategoryCodeMap.get(dmCategory.getDmCategory());
+            dmCategory.setDmCategoryPk(previousRecord.getDmCategoryPk());
+            dmCategory.setBusinessUnit(previousRecord.getBusinessUnit());
+            // Delete Existing Category to Approval relations when overwriting
+            dmCategoryDAO.deleteDmCatToApproval(previousRecord.getDmCategoryPk());
+        } else {
+            dmCategory.setDmCategoryPk(0);
+            dmCategory.setBusinessUnit(userInfo.getBusinessUnit());
+        }
+        // Save DM Category
+        dmCategoryDAO.saveOrUpdate(dmCategory);
+        if (dmCategory.getDmCategoryPk() == 0) {
+            DmCategory updatedDmCategory = dmCategoryDAO.getDMCategory(businessUnitList, dmCategory.getDmCategory());
+            dmCategory.setDmCategoryPk(updatedDmCategory.getDmCategoryPk());
+        }
+        // Save DM Category Ext
+        DmCategoryExt dmCategoryExt = new DmCategoryExt(dmCategory.getDmCategoryPk(), userInfo.getLoginId(), currentDate, dmCategory.getBusinessUnit());
+        dmCategoryDAO.saveOrUpdate(dmCategoryExt);
+        // Save DM Category To Approval Relations
+        for (DmCatToAprovals dmCatToAprovals : dmCategory.getDmCatToApprovalsList()) {
+            dmCatToAprovals.setBusinessUnit(dmCategory.getBusinessUnit());
+            dmCategoryDAO.saveOrUpdate(dmCatToAprovals);
+        }
+    }
+
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && !isNull(resultantMigrationDTO.getDmCategoryList())
+                && !resultantMigrationDTO.getDmCategoryList().isEmpty()) {
+
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Map<String, DmCategory> existingCategoryCodeMap = getExistingDmCategoryCodeMap(resultantMigrationDTO.getDmCategoryList(), businessUnitList);
+            for (DmCategory dmCategory : resultantMigrationDTO.getDmCategoryList()) {
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCategoryCodeMap.get(dmCategory.getDmCategory()) != null, importTracker);
+                if (!isNull(operationType)) {
+                    try {
+                        saveOrUpdateDmCategory(dmCategory, currentDate, operationType, existingCategoryCodeMap, businessUnitList);
+                    } catch (Exception ex) {
+                        importTracker.logException(recordType, dmCategory.getDmCategory(), operationType, ex);
+                    }
+                }
+            }
+        }
+    }
 }

@@ -1,11 +1,9 @@
-// LINT_TAG 3B21DB42B23BC13B94682FA34AE4E328270131A1CC7CE6B1DED470E46C60FB98
+// LINT_TAG 1A612799D3B5ACCBC18AE345C0FADC33DE90D90C5E286FE2CCC0DBB289655FB
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -47,7 +45,6 @@ public class ResultantMigrationDTO {
     private List<GApprGroups> apprGroupList = new ArrayList<>();
     private List<GApprGroupsToLoginRel> apprGroupsToLoginRelList = new ArrayList<>();
     private List<DmCategory> dmCategoryList = new ArrayList<>();
-    private List<DmCatToAprovals> dmCatToApprovalsList = new ArrayList<>();
     private List<DmProcessReport> dmProcessReportList = new ArrayList<>();
     private List<GDefectCodes> defectCodesList = new ArrayList<>();
     private List<GClassCode> classCodeList = new ArrayList<>();
@@ -62,7 +59,6 @@ public class ResultantMigrationDTO {
     private List<GProcessCodes> gProcessCodesList = new ArrayList<>();
     private List<GStandardText> gStandardTextList = new ArrayList<>();
     private List<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperList = new ArrayList<>();
-    private List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerList = new ArrayList<>();
     private List<GtToolFamily> gtToolFamilyList = new ArrayList<>();
     private List<GtStockRoom> gtStockRoomList = new ArrayList<>();
     private List<CaProcessReport> caProcessReportList = new ArrayList<>();
@@ -163,14 +159,6 @@ public class ResultantMigrationDTO {
 
     public void setDmCategoryList(List<DmCategory> dmCategoryList) {
         this.dmCategoryList = dmCategoryList;
-    }
-
-    public List<DmCatToAprovals> getDmCatToApprovalsList() {
-        return dmCatToApprovalsList;
-    }
-
-    public void setDmCatToApprovalsList(List<DmCatToAprovals> dmCatToApprovalsList) {
-        this.dmCatToApprovalsList = dmCatToApprovalsList;
     }
 
     public List<DmProcessReport> getDmProcessReportList() {
@@ -283,14 +271,6 @@ public class ResultantMigrationDTO {
 
     public void setCaTaskPlanTemplateUpperList(List<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperList) {
         this.caTaskPlanTemplateUpperList = caTaskPlanTemplateUpperList;
-    }
-
-    public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerList() {
-        return caTaskPlanTemplateLowerList;
-    }
-
-    public void setCaTaskPlanTemplateLowerList(List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerList) {
-        this.caTaskPlanTemplateLowerList = caTaskPlanTemplateLowerList;
     }
 
     public List<GtToolFamily> getGtToolFamilyList() {

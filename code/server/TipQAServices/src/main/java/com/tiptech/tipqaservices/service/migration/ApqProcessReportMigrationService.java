@@ -1,4 +1,4 @@
-// LINT_TAG 12B290E093DF6AD2B19F730366FBFE567B0F009D258762CF6F0C71D7B41CD20F
+// LINT_TAG 7021E99CDD2D88C09E193409A47987B74FF84E44A15F28C50E893201EB4C6DCD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -6,25 +6,37 @@ import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.service.MemoService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.isNull;
+
 @Service(value = "ApqProcessReportMigrationService")
-public class ApqProcessReportMigrationService {
+public class ApqProcessReportMigrationService extends BaseMigrationService {
     final String recordType = "APQ Process Report";
+    final String ImportExportKeyForList = "apqProcessReportList";
 
     @Autowired
     private ApqProcessReportDAO apqProcessReportDAO;
 
     @Autowired
     private MemoService memoService;
+
+    @Autowired
+    private UserInfo userInfo;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> reportTypes, List<String> businessUnitList) {
         boolean success = true;
@@ -65,6 +77,76 @@ public class ApqProcessReportMigrationService {
         if (apqProcessReport.getPageFooterMtsn() > 0) {
             MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("APQ", "A", apqProcessReport.getPageFooterMtsn()), apqProcessReport.getBusinessUnit());
             apqProcessReport.setPageFooterText(resp.getMemoHtml());
+        }
+    }
+
+    private Map<String, ApqProcessReport> getExistingApqProcessReportMap(List<ApqProcessReport> apqProcessReportToExport, List<String> businessUnitList) {
+        List<String> reportTypes = apqProcessReportToExport.stream().map(ApqProcessReport::getApqRptType).collect(Collectors.toList());
+        List<ApqProcessReport> existingReportList = apqProcessReportDAO.getApqProcessReportListByReportTypes(reportTypes, businessUnitList);
+        Map<String, ApqProcessReport> existingReportMap = new HashMap<>();
+        if (!isNull(existingReportList)) {
+            existingReportMap = existingReportList.stream().collect(Collectors.toMap(ApqProcessReport::getApqRptType, Function.identity()));
+        }
+        return existingReportMap;
+    }
+
+    private void saveOrUpdateApqProcessReport(ApqProcessReport apqProcessReport,
+                                              ImportTracker.OPERATION_TYPE operationType,
+                                              Map<String, ApqProcessReport> existingReportMap) throws IOException, IOException {
+
+        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+            ApqProcessReport previousRecord = existingReportMap.get(apqProcessReport.getApqRptType());
+            apqProcessReport.setApqProcessReportPk(previousRecord.getApqProcessReportPk());
+            apqProcessReport.setBusinessUnit(previousRecord.getBusinessUnit());
+        } else {
+            apqProcessReport.setApqProcessReportPk(0);
+            apqProcessReport.setBusinessUnit(userInfo.getBusinessUnit());
+        }
+
+        apqProcessReport.setIntroMtsn(memoService.saveMemoHtml(
+                "APQ",
+                apqProcessReport.getBusinessUnit(),
+                apqProcessReport.getIntroText(),
+                apqProcessReport.getIntroMtsn()));
+
+        apqProcessReport.setCloseMtsn(memoService.saveMemoHtml(
+                "APQ",
+                apqProcessReport.getBusinessUnit(),
+                apqProcessReport.getCloseText(),
+                apqProcessReport.getCloseMtsn()));
+
+        apqProcessReport.setPageHeaderMtsn(memoService.saveMemoHtml(
+                "APQ",
+                apqProcessReport.getBusinessUnit(),
+                apqProcessReport.getPageHeaderText(),
+                apqProcessReport.getPageHeaderMtsn()));
+
+        apqProcessReport.setPageFooterMtsn(memoService.saveMemoHtml(
+                "APQ",
+                apqProcessReport.getBusinessUnit(),
+                apqProcessReport.getPageFooterText(),
+                apqProcessReport.getPageFooterMtsn()));
+
+        apqProcessReportDAO.saveOrUpdate(apqProcessReport);
+    }
+
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && !isNull(resultantMigrationDTO.getApqProcessReportList())
+                && !resultantMigrationDTO.getApqProcessReportList().isEmpty()) {
+
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            Map<String, ApqProcessReport> existingReportMap = getExistingApqProcessReportMap(resultantMigrationDTO.getApqProcessReportList(), businessUnitList);
+            for (ApqProcessReport apqProcessReport : resultantMigrationDTO.getApqProcessReportList()) {
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(apqProcessReport.getApqRptType()) != null, importTracker);
+                if (!isNull(operationType)) {
+                    try {
+                        saveOrUpdateApqProcessReport(apqProcessReport, operationType, existingReportMap);
+                    } catch (Exception ex) {
+                        importTracker.logException(recordType, apqProcessReport.getApqRptType(), operationType, ex);
+                    }
+                }
+            }
         }
     }
 }

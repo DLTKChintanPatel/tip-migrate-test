@@ -1,4 +1,4 @@
-// LINT_TAG 8C8B4D2FC98134F15F3F5F5FE5ADABF0BF5D2AF7E82691DF19698E0393DC7387
+// LINT_TAG BEB8DDD27C04D7B7EC44323889F061BD56BC90FE869DA40240E5441F7224DDBE
 package com.tiptech.tipqaservices.enums;
 
 public final class MigrationEnums {
@@ -15,7 +15,6 @@ public final class MigrationEnums {
         GApprGroups("gapprgroups"),
         GApprGroupsToLoginRel("gapprgroupstologinrel"),
         DmCategory("dmcategory"),
-        DmCatToAprovals("dmcattoaprovals"),
         DmProcessReport("dmprocessreport"),
         GDefectCodes("gdefectcodes"),
         GClassCode("gclasscode"),
@@ -30,7 +29,6 @@ public final class MigrationEnums {
         GProcessCodes("gprocesscodes"),
         GStandardText("gstandardtext"),
         CaTaskPlanTemplateUpper("cataskplantemplateupper"),
-        CaTaskPlanTemplateLower("cataskplantemplatelower"),
         GtToolFamily("gttoolfamily"),
         GtStockRoom("gtstockroom"),
         CaProcessReport("caprocessreport"),
