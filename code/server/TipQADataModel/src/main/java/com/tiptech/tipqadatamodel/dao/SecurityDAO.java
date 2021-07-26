@@ -1,4 +1,4 @@
-// LINT_TAG F193D4BE5561AF8F5FE55664D4307B7C32323FB13C4FFEFB1E4107C07C05ADF8
+// LINT_TAG FB5BF3A618B57B4481067AB9736BAAF283FEED621AC9B321A8A83DB3E6EA8E46
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -336,7 +336,7 @@ public class SecurityDAO extends BaseDAO {
         if (modules == null || modules.isEmpty()) {
             modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
                     "NC", "RI", "SFE", "SN", "MD",
-                    "AC", "SPC", "TM","TCM", "APQ","RSK"));
+                    "AC", "SPC", "TM","TCM", "APQ","RSK", "FME"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
