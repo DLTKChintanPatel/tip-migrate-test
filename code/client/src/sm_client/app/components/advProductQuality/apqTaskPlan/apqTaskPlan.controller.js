@@ -1,4 +1,4 @@
-// LINT_TAG 26FEBD8EA8E3864B53B3FE50A10EA795E55D80493EDD99F7A42963AF6853092A
+// LINT_TAG A3B09B0C0E1BF8F24B7C6705799A70C1ECF191B4A043994F6025CEC4D938276
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -804,7 +804,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.taskPlanTemplateLowerGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            let found = this.taskPlanTemplateLower.find(element => element.taskCode === keys.taskCode);
+            if (keys.length == 0 || !found) {
                 e.component.selectRowsByIndexes(0);
                 let apqTaskCodeRowData = e.component.getSelectedRowsData(0)[0];
                 if (apqTaskCodeRowData) {
