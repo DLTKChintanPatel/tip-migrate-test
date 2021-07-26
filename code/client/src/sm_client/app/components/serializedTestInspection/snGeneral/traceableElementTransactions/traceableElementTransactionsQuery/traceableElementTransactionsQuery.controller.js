@@ -1,4 +1,4 @@
-// LINT_TAG 78E61D68C53389D8C2E43998642066257C9BE40DCE27A19F9FF7E8486834BB38
+// LINT_TAG 8E2D5C2EABE71029B6EA65C1306EBA2EE582706604B4AA38DE6279838A83ECAA
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -144,6 +144,9 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.domain.queryObject.priority = "";
         this.domain.queryObject.workShift = "";
         this.domain.queryObject.groupNumber = "";
+        this.domain.queryObject.engineering = undefined;
+        this.domain.queryObject.phantom = undefined;
+        this.domain.queryObject.manufacturing = undefined;
     }
 
     performQuery() {

@@ -1,4 +1,4 @@
-// LINT_TAG 5C7D4454AB6025947031B1653A5F9F52F599262BFB5D02FB637C8324D00C83
+// LINT_TAG 9C1A6D783574FF1F7E59674C9D5CD8122A7EB77B263F21D5688AAE2953D97DFA
 /**
  * Base controller class
  */
@@ -2762,6 +2762,37 @@ class ComponentController {
                 'display': 'block'
             });
         }, 0);
+    }
+
+    setFocusOnAParticularCellOfGrid(indexOfTheRow, gridContainer, cellName, timeout) {
+        let dataGrid = getGridInstance(gridContainer);
+        timeout(() => {
+            dataGrid.editCell(indexOfTheRow, cellName);
+        }, 0);
+    }
+
+    getCollapsiblePanelState(messageDialogBoxService, collapsibleDivId, genericName) {
+        this.dataService.getCollapsiblePanelStateSettings(this.userData.loginId, genericName).then(data => {
+            if (data.message) {
+                messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
+                    $(collapsibleDivId).collapse('show');
+                } else {
+                    $(collapsibleDivId).collapse('hide');
+                }
+            }
+        });
+    }
+
+    collapsiblePanelStateChanged(collapsibleDivId, genericName) {
+        let panelLastStateWasExpanded = $(collapsibleDivId).is(":visible");
+        if ( panelLastStateWasExpanded ) {
+            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
+        } else {
+            this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
+        }
     }
 }
 

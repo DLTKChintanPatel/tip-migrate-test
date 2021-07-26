@@ -1,4 +1,4 @@
-// LINT_TAG 769964E621BFB77B4A53F9F7BD92B54DE1F773E8F002F4E4CD95E305754DF1E3
+// LINT_TAG A68397E82B308A6E779A45DA528D299E5F2683C67E47966EFDD3C585EF2FF9D7
 'use strict';
 
 class Enums {
@@ -1764,6 +1764,26 @@ class Enums {
         //TM Parameter Grid
         this.TM_SETUP_LIST_GRID_CONTAINER = "tmSetupListGridContainer";
         this.TM_SETUP_LIST_GRID_GENERIC_NAME = "tmSetupListGenericName";
+
+        //Supplier Category list grid
+        this.SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer';
+        this.SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName';
+
+        //SFE multiple operation clocked warning modal grid
+        this.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER = "multipleOperationClockOnWarningGridContainer";
+        this.MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME = "multipleOperationClockOnWarningGridGenericName";
+
+        //IP/RI Charecteristic Management
+        this.CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer";
+        this.CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName";
+
+        //Collapsible Panel State
+        this.COLLAPSIBLE_PANEL_STATE = {
+            "EXPANDED":  "expanded",
+            "COLLAPSED": "collapsed"
+        };
+        this.NC_DISCREPANCY_SUBASSY_PANEL = 'ncDiscrepancySubAssyPanel';
+        this.NC_DISPOSITION_SUBASSY_PANEL = 'ncDispositionSubAssyPanel';
     }
 }
 

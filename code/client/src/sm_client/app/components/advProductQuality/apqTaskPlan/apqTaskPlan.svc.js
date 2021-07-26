@@ -1,4 +1,4 @@
-// LINT_TAG 11159FFBCDC09832CD749B3773E1BA3E2AAE5E5AA11825AEE9C33EB1D1D76B08
+// LINT_TAG ADD973EB1DC0DBF0EC9FFA6F32A8436306313F335AC45D6AC47633798FF72C9A
 'use strict';
 
 class ApqTaskPlanService {
@@ -32,7 +32,7 @@ class ApqTaskPlanService {
             {
                 "alignment": 'center',
                 "dataField": 'gtaskPlanTemplateUpper.templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
+                "caption":   lang.TASK_PLAN_TEMPLATE_NAME
             },
             {
                 "alignment": 'center',
@@ -196,6 +196,18 @@ class ApqTaskPlanService {
                         cellElement.append($compile(template)($scope));
                     }
                 }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'riskAssessmentReq',
+                "caption":            lang.RISK_ASSESMENT_REQUIRED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.riskAssessmentReq == 'T') ? true : false;
+                    return cellvalue;
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',

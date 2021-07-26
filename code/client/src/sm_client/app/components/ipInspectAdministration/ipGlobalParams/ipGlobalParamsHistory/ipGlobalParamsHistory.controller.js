@@ -1,8 +1,8 @@
-// LINT_TAG 96C04230A854516DCB2D753A4730990C36405FFDB8863275C00BFBED1F9FA4E
+// LINT_TAG 60CEC88170DD2D48410C92C24D4218F58C992B9E1D91752120D5CD083EBF1A49
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
-import GridController from '../../../grid/grid.controller';
+import GridController, { getAllSortOptions } from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class IpGlobalParamsHistoryController extends IpGlobalParamsController {
@@ -13,6 +13,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         this.fromState = $stateParams.fromState;
         this.$state = $state;
         this.domain = ipglobalparamsdomain;
+        this.timeout = $timeout;
         this.ipGlobalParamsHistoryService = ipGlobalParamsHistoryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
@@ -29,7 +30,6 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
-        this.firstLoad = true;
 
         var self = this;
 
@@ -70,9 +70,10 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
     }
 
     loadListData() {
+        this.firstLoad = true;
         if (this.domain.globalParamsGridData && this.domain.globalParamsGridData.length > 0 && this.$state.previousState.name.includes("ipglobalparams")) {
             this.ipGlobalParamsHistory = this.domain.globalParamsGridData ? angular.copy(this.domain.globalParamsGridData) : [];
-            this.resetGridSettings();
+            this.createMapSource();
         } else {
             let params = {
                 "businessUnit": this.userData.businessUnit
@@ -87,16 +88,16 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                     }
                     this.domain.globalParamsGridData = data.ipSetupList;
                     this.ipGlobalParamsHistory = angular.copy(this.domain.globalParamsGridData);
-                    this.resetGridSettings();
+                    this.createMapSource();
                 }
             });
         }
     }
 
-    resetGridSettings() {
+    createMapSource() {
         let self_ = this;
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.ipGlobalParamsHistory,
+        this.domain.mapSource = new DevExpress.data.DataSource( {
+            "store":    self_.ipGlobalParamsHistory.slice(),
             "paginate": false
         } );
         if (this.domain.newQueryExecuted) {
@@ -105,6 +106,9 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
             this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
+        this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     listGetGridConfig ( self ) {
@@ -122,7 +126,10 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        gridConfig.pageSize = 10;
+        gridConfig.paging = {
+            "enabled":  true,
+            "pageSize": 8
+        };
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -131,63 +138,47 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
 
-            if ( this.domain.globalParamsGridData && this.domain.globalParamsGridData.length > 0 && this.firstLoad ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.ipGlobalParamsHistoryGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                if (lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.ipGlobalRowData = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.setSelectedListRow( self.ipGlobalRowData );
-                    this.domain.currentIpGlobalParamsRecordIndex = this.domain.globalParamsGridData.indexOf( self.ipGlobalRowData );
-                    this.setSelectedRow();
-                    // self.updateHeaderInfo(self.ipGlobalRowData);
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
-                    this.setSelectedRow();
+            if ( self.domain.globalParamsGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length === 0 && self.domain.selectedListRow == null) {
+                        self.domain.selectedListRow = self.domain.currentGridResults[0];
+                    }
+                    self.domain.currentIpGlobalParamsRecordIndex = self.domain.currentGridResults.findIndex(row => row.ipSetupPk == self.domain.selectedListRow.ipSetupPk);
+                    self.domain.selectedListRow = self.domain.currentGridResults[self.domain.currentIpGlobalParamsRecordIndex];
+                    if (self.domain.currentIpGlobalParamsRecordIndex >= 0) {
+                        self.changeSelectedRow();
+                    }
                 }
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
 
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                this.setSelectedRow();
-                                self_.domain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
-                }
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-                //     self.loadSelectedListRow( self.domain.selectedListRow );
-                // }
-
-                if ( self.repaintGrid ) { // grid isn't always loading showing all data
-                    self.repaintGrid = false;
-                    dataGrid.repaint();
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
                 }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -226,10 +217,35 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         return gridConfig;
     }
 
+    clearGridSelection() {
+        this.domain.currentIpGlobalParamsRecordIndex = -1;
+        this.domain.selectedListRow = null;
+        let dataGrid = getGridInstance(this.ipGlobalParamsHistoryGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+        if (this.domain.currentIpGlobalParamsRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentIpGlobalParamsRecordIndex = 0;
+                this.domain.selectedListRow = this.domain.currentGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
+    }
+
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.ipGlobalParamsHistoryGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.currentIpGlobalParamsRecordIndex );
+        this.timeout(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentIpGlobalParamsRecordIndex);
+        }, 100);
     }
 
     setSelectedRow() {

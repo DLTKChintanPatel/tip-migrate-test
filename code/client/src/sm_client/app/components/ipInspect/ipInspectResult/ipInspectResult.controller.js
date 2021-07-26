@@ -1,4 +1,4 @@
-// LINT_TAG 65719184D15411623E2B297748A5A28713A64D6DAA7679F738B3A9709F7C013A
+// LINT_TAG 14230AC0A5564219D10C42E40463111061E68B355E5902E8C2C35EA13CFE277D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -954,16 +954,21 @@ class IpInspectResultController extends IpInspectController {
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
                 || this.validateRequiredTools(false)) {
                 if (ignorePassFailValidation || this.performPassFailValidation(false)) {
-                    if (this.completionValidations() == true) {
-                        //check Open nc's then save
-                        this.checkOpenNc();
-                    } else {
-                        angular.element('#ipWarningMessageResult').modal('show');
-                    }
+                    if (this.requireTextValidation(this.inspectionData.ipTypeObj, this.inspectionData.specificCriteriaDTOList).then(res => {
+                        if (this.completionValidations() == true) {
+                            //check Open nc's then save
+                            this.checkOpenNc();
+                        } else {
+                            angular.element('#ipWarningMessageResult').modal('show');
+                        }
+                    }, reason => {
+                        if (reason) {
+                            this.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    }));
                 }
             }
         } else {
-            //this.warningMessage = this.vari[0];
             this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
         }

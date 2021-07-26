@@ -1,4 +1,4 @@
-// LINT_TAG 856C22AC579E3B5A4772B62DED7D52141F7D506419B45C4D2240E38A87B15C70
+// LINT_TAG A3B09B0C0E1BF8F24B7C6705799A70C1ECF191B4A043994F6025CEC4D938276
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -220,6 +220,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 } else {
                     e.component.columnOption("dateCompleted", "allowEditing", false);
                 }
+                if (e.column && (!e.column.type || e.column.type != "selection")) {
+                    e.component.selectRowsByIndexes( e.rowIndex );
+                }
             }
         };
 
@@ -351,6 +354,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
         if (row) {
             if (row.isHeader == "T" && !this.isAssociatedTaskPlansOfHeaderCompleted(row)) {
                 this.showMessageBox('ONE_OR_MORE_TASKS_ASSOCIATED_TO_THIS_HEADER_TASK_ARE_NOT_COMPLETE', this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (row.riskAssessmentReq == "T" && (!row.riskAssessmentLevel || row.riskAssessmentLevel == "" || row.riskAssessmentLevel == undefined)) {
+                this.showMessageBox('RSK_ASSESSMENT_EVALUATION_REQUIRED_FOR_TASK', this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 row.taskReopening = row.taskComplete;
                 row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
@@ -721,9 +726,13 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 "revision":              0,
                 "taskId":                1,
                 "escsn":                 1,
-                "scheduleStatus":        ""
+                "scheduleStatus":        "",
+                "riskAssessmentReq":     this.isNullOrEmpty(selectedRows[i].riskAssessmentReq ) || selectedRows[i].riskAssessmentReq != "T" ? "F" : "T",
             };
-
+            //coming from single task select using fully spelled out name
+            if (selectedRows[i].riskAssesmentRequired && selectedRows[i].riskAssesmentRequired == "T" ) {
+                taskObject.riskAssessmentReq = "T";
+            }
             nullFields.forEach(field => {
                 taskObject[field] = null;
             });
@@ -795,7 +804,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.taskPlanTemplateLowerGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            let found = this.taskPlanTemplateLower.find(element => element.taskCode === keys.taskCode);
+            if (keys.length == 0 || !found) {
                 e.component.selectRowsByIndexes(0);
                 let apqTaskCodeRowData = e.component.getSelectedRowsData(0)[0];
                 if (apqTaskCodeRowData) {
@@ -1187,6 +1197,23 @@ class ApqTaskPlanController extends AdvProductQualityController {
             let rows = gridGetSelectedRowsDataAll(this.taskPlanTemplateUpperGridContainer);
             this.taskPlanTemplateLower = rows[0].gtaskPlanTemplateLower;
         }, 100);
+    }
+
+    completeDisabled() {
+        if (this.isScreenViewOnly || this.isTaskPlanRestrictToClose) {
+            return true;
+        }
+        let dataGrid = getGridInstance(this.apqTaskPlanGridContainer);
+        if (dataGrid) {
+            let rows = dataGrid.getSelectedRowsData();
+            if (rows.length != 1) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
     }
 }
 

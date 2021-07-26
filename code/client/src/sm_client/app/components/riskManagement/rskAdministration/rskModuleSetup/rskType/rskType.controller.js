@@ -258,7 +258,7 @@ class RskTypeController extends ComponentController {
             "approveAssignmnt":            null,
             "waitClsAssignmnt":            null,
             "alwVdFromNew":                true,
-            "alwVdFromWca":                true,
+            "alwVdFromWp":                 true,
             "alwVdFromWa":                 true,
             "alwVdFromWcl":                true,
             "alwVdFromCls":                true,
@@ -492,7 +492,9 @@ class RskTypeController extends ComponentController {
             "alwTaskPlanCompleteWoCa":     'N',
             "reqClsCaForTaskPlanComp":     'N',
             "transferTextForCa":           'T',
-            "useRSKTypeToCaTypeRel":       'F'
+            "useRskTypeToCaTypeRel":       'F',
+            "limitTaskPlanComplete":       'N',
+            "specifiedRpn":                0
         };
     }
 

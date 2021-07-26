@@ -197,6 +197,8 @@
         </div>
 
         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
+        <input type="checkbox" ng-model="vm.operationRecord.allowEditPieceLevelData" style="margin-left: 100px;"  ng-change="vm.dataModified()" ng-attr-title="{{vm.vari[0].ALLOW_USER_TO_EDIT_PIECE_LEVEL_DATA}}" ng-disabled="vm.screenIsViewOnly || vm.domain.currentSelectedOperationRecord.allowGroupOpCompletion === 'T' || vm.enableCustomDataCapture != true || vm.disableEditPieceLevelData == true" ng-change="vm.dataModified()"/>
+        <label> {{vm.vari[0].ALLOW_USER_TO_EDIT_PIECE_LEVEL_DATA}}</label>
         <hr style="margin-top: 0px;"/>
         <div ng-show="vm.viewPieceGrid">
             <tipgrid 

@@ -4503,6 +4503,10 @@ class DataService {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
     }
 
+    saveMultiClockOffRecords(params) {
+        return this.doPut('sf/saveMultiClockOffRecords', params);
+    }
+
     getClockedInForWOStep(params) {
         return this.doPut('sfe/getClockedInForWOStep', params);
     }
@@ -5033,6 +5037,10 @@ class DataService {
     //     return this.doPut( 'dataCapture/activate', params );
     // }
 
+    getSavedCustomDataForAllRevision(params) {
+        return this.doPut('sn/dataCapture/getSavedCustomDataForAllRevision', params);
+    }
+
     getSavedCustomElementDataForSn(params) {
         return this.doPut('sn/dataCapture/getSavedData', params);
     }
@@ -5043,6 +5051,10 @@ class DataService {
 
     saveCustomElementDataForSn(params) {
         return this.doPut('sn/dataCapture/saveData', params);
+    }
+
+    deletePieceData(params) {
+        return this.doPut('sn/dataCapture/deletePieceData', params);
     }
 
     getSavedCustomElementDataForNc(params) {
@@ -9576,6 +9588,10 @@ class DataService {
         return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
     }
 
+    deleteRskTypeApprGroupRelRecord(params) {
+        return this.doPut('rsk/deleteRskTypeApprGroupRelRecord', params);
+    }
+
     queryApqList(params) {
         return this.doPut('apq/queryApqList', params);
     }
@@ -9655,7 +9671,6 @@ class DataService {
     getApqVoidList(params) {
         return this.doPut('apq/getApqVoidData', params);
     }
-
 
     getRskVoidList(params) {
         return this.doPut('rsk/getRskVoidData', params);
@@ -10339,6 +10354,53 @@ class DataService {
 
     saveImCustomElementData(params) {
         return this.doPut("im/dataCapture/saveData", params);
+    }
+
+    getSfeMultipleOperationClockOnWarningData(params) {
+        return this.doPut('sf/getMultipleOperationClockWarningData', params);
+    }
+
+    saveOrUpdateCharManagement(params) {
+        return this.doPut('saveUpdateCharManagement', params);
+    }
+
+    updateCharManagementDrawing(file, additionalAttributes) {
+        return this.uploadFileMultipart('uploadCharManagementDrawing', file, additionalAttributes);
+    }
+
+    queryCharManagement(params) {
+        return this.doPut('queryCharManagement', params);
+    }
+
+    getCharManagementDrawingFile(params) {
+        return this.doPut('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getCharManagementBubbles(params) {
+        return this.doPut('getCharManagementBubbles', params);
+    }
+
+    getCollapsiblePanelStateSettings(loginId, genericName) {
+        const params = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName
+        };
+
+        return this.doPut('getCollapsiblePanelStateSettings', params, true).then(res => res.data);
+    }
+
+    setCollapsiblePanelStateSettings(loginId, genericName, panelState, configName) {
+        let settings = JSON.stringify(panelState);
+        const params = {
+            "loginId":     loginId,
+            "moduleId":    'WEB',
+            "genericName": genericName,
+            "configName":  configName,
+            "ldata":       settings
+        };
+
+        return this.doPut('setCollapsiblePanelStateSettings', params, true).then(res => res.data);
     }
 
     static factory($q, $http, restService) {

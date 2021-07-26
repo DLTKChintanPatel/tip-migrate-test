@@ -1,5 +1,5 @@
 
-// LINT_TAG 20BB3A60B77E8B294B3F5C8C3E8943CA9BCF028EB6B9BC89BC331F1DE055CE45
+// LINT_TAG 4F930BD83C02733A59B0A1B8C3B6F62C905E2DDC98702B3CD174D63D81C54B5F
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -36,13 +36,14 @@ class ChTypeRelProductSubGroupController extends ChTypeController {
             if (!self.domain.showHistory) {
                 self.loadGridData.call(self);
             }
+            self.setRelationTabAccess();
         });
         this.setRelationTabAccess();
         this.loadGridData();
     }
 
     setRelationTabAccess() {
-        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;

@@ -1,4 +1,4 @@
-// LINT_TAG D3DD651C0AD72F603AB85A9DD2DE7B4003A91EA1848B1F19FAE89C116F045C8
+// LINT_TAG 19362949E2E928321B0988617819A380BD6FBD4C6F3B9491E02864696C90A261
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -17,6 +17,7 @@ import { openProcedureCodeFindForm } from '../../common/procedureCodeFindForm/pr
 import { openAssetStatusFindForm } from '../../common/assetStatusFindForm/assetStatusFindForm.controller';
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import moment from 'moment';
 
 class gtCalibrationScheduleController extends CodeMaintenanceController {
     constructor(gtCalibrationScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -48,22 +49,12 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
         }
     }
 
-    monthDiff(d1, d2) {
-        var months;
-        months = (d2.getFullYear() - d1.getFullYear()) * 12;
-        months -= d1.getMonth() + 1;
-        months += d2.getMonth();
-        return months <= 0 ? 0 : months;
-    }
-
     triggerReport() {
-        let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
-        console.log(month);
-        if (month >= 0) {
-            this.downloadReport();
-        } else {
+        if (this.record.dateCreatedFrom && this.record.dateCreatedTo && moment(this.record.dateCreatedFrom).isAfter(this.record.dateCreatedTo)) {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
+        } else {
+            this.downloadReport();
         }
     }
 
