@@ -10,7 +10,7 @@ import java.util.List;
  */
 public class SFEClockResponseDTO extends BaseDTO {
 
-    private List<SfeClock> sfeClockList;    //NJP-TODO - Remove this once we start using sfeClockData in getClockedTime
+    private List<SfeClock> sfeClockList;
     private List<SfeClockSubDTO> sfeClockData;
 
     public SFEClockResponseDTO () {
