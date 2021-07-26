@@ -1,5 +1,6 @@
 // LINT_TAG 5931B4EEEAC6C40F91BB3FB9B8728F43B4BC5230549ECA009A47C0EEA2F757AB
 'use strict';
+// LINT_TAG FA4972AA683E5984764231149092F7C05F0F24313FAC8C78F341512A8396114C
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
@@ -651,6 +652,15 @@ class AppController extends ComponentController {
             }
         };
 
+        this.initiateChangeBU = () => {
+            if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
+                this.sfePreventCheckFrom = "changeBu";
+                this.checkForSfeClockOnPrevention();
+            } else {
+                this.changeBU();
+            }
+        };
+
         this.changeBU = () => {
             self.updateBU(self.userData.businessUnit);
             var gridConfig = new GridController().getGridDefaultConfig();
@@ -1129,24 +1139,9 @@ class AppController extends ComponentController {
         this.logout = () => {
             $log.info("app.controller logout");
             if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
-                // check if we are clocked in
-                let clockOnRecParam = {
-                    "loginId":      this.userData.loginId,
-                    "businessUnit": this.userData.businessUnit,
-                    "transactType": "I"
-                };
-                return this.dataService.getSfeMultipleOperationClockOnWarningData(clockOnRecParam).then(data => {
-                    $log.info('getClockState: ', data);
-                    if (data.data.message) {
-                        self.warningMessage = data.data.message;
-                        angular.element('#warningMess').modal('show');
-                    } else if (data.data.sfeClockData && data.data.sfeClockData.length > 0) {
-                        openMultiOpClockWarningModal(this, data.data.sfeClockData);
+                this.sfePreventCheckFrom = "logout";
+                this.checkForSfeClockOnPrevention();
                     } else {
-                        this.actuallyLogout(true);
-                            }
-                });
-            } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
                 console.log("app.controller logout invoked");
             }
@@ -6001,11 +5996,39 @@ class AppController extends ComponentController {
     }
 
     multiOpClockModalClickYes() {
-        this.actuallyLogout(true);
+        this.sfePreventionCheckOverMethod();
     }
 
     multiOpClockModalClickNo() {
+        this.sfePreventionCheckOverMethod();
+    }
+
+    checkForSfeClockOnPrevention() {
+        // check if we are clocked in
+        let clockOnRecParam = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "transactType": "I"
+        };
+        return this.dataService.getSfeMultipleOperationClockOnWarningData(clockOnRecParam).then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
+                self.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else if (data.data.sfeClockData && data.data.sfeClockData.length > 0) {
+                openMultiOpClockWarningModal(this, data.data.sfeClockData);
+            } else {
+                this.sfePreventionCheckOverMethod();
+            }
+        });
+    }
+
+    sfePreventionCheckOverMethod() {
+        if (this.sfePreventCheckFrom == "logout") {
         this.actuallyLogout(true);
+        } else if (this.sfePreventCheckFrom == "changeBu") {
+            this.changeBU();
+    }
     }
 }
 

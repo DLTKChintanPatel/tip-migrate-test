@@ -1,4 +1,4 @@
-// LINT_TAG 16BF218B0B6BF6CFB2FD8876CAB492D897C178DCD29A84C384A32BA324063B22
+// LINT_TAG DE9BD340307531BC6616B8BB4452E9AAE04DD46C039F520FCFC72CEFFCA19F2B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -179,6 +179,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.opQuickGridDoNotSelectRow = false;
         this.productIdentReport = {};
         this.issuedQuantityMap = new Map();
+        this.domain.sfeClockWarningShownOnStateChange = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -604,13 +605,22 @@ class ShopFloorExecutionController extends ComponentController {
         switch (eventType) {
             case "stateChange": {
                 const goingToState = super.getGoingToState();
-                if (this.notificationService && !goingToState.startsWith('app.shopfloorexecution')) {
+                if (!goingToState.startsWith('app.shopfloorexecution')) {
+                    this.domain.clockMode = null;
+                    if (!this.domain.sfeClockWarningShownOnStateChange) {
+                        this.domain.stateChangeGoingState = goingToState;
+                        this.domain.sfeClockWarningShownOnStateChange = true;
+                        event.preventDefault();
+                        this.takeActionOnClockSelection(true);
+                    }
+                    if (this.notificationService) {
                     //if leaving shop floor add side bar back in
                     angular.element("#stickySidebar").show();
                     angular.element("#shopFloorUiTop").show();
                     angular.element('#pageContent').removeClass("no-margin");
                     //User going to leave the page, unscubscribe
                     this.notificationService.unsubscribe(this.userData.businessUnit, this);
+                }
                 }
                 if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
@@ -2505,9 +2515,19 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
+    initiateMultiClock() {
+        this.domain.clockMode = "multiOn";
+        this.takeActionOnClockSelection();
+    }
+
     performMultiClock() {
         $log.info("performMultiClock");
         return runMultiClock(this);
+    }
+
+    initiateClockOn() {
+        this.domain.clockMode = "on";
+        this.takeActionOnClockSelection();
     }
 
     performClockOn() {
@@ -2545,16 +2565,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initiateClockOff() {
-        this.decideOnMultipleOperationClockOnWarning().then(() => {
-            if (this.domain.multipleOperationClockOnWarningGridData.length > 1
-                || (this.domain.multipleOperationClockOnWarningGridData.length == 1
-                    && !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0]))) {
-                openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
-            } else {
-                this.clockOff();
+        this.domain.clockMode = "off";
+        this.takeActionOnClockSelection();
             }
-        });
-    }
 
     clockOff() {
         let self = this;
@@ -18434,9 +18447,6 @@ class ShopFloorExecutionController extends ComponentController {
 
     decideOnMultipleOperationClockOnWarning() {
         this.domain.multipleOperationClockOnWarningGridData = [];
-        if (this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
-            return Promise.resolve();
-        }
         return this.fetchMultipleOperationClockOnWarningData();
     }
 
@@ -18491,11 +18501,38 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     multiOpClockModalClickYes() {
-        //show soft-um-001 modal
+        this.sfeClockMultiOpCheckOverMethod(true);
         }
 
     multiOpClockModalClickNo() {
+        if (this.isNullOrEmpty(this.domain.clockMode)) {
+            this.sfeClockMultiOpCheckOverMethod(true);
+        }
+    }
 
+    takeActionOnClockSelection(fromStateChange) {
+        return this.decideOnMultipleOperationClockOnWarning().then(() => {
+            if ((this.domain.multipleOperationClockOnWarningGridData.length > 0 && fromStateChange)
+                || this.domain.multipleOperationClockOnWarningGridData.length > 1
+                || (this.domain.multipleOperationClockOnWarningGridData.length == 1
+                    && !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0]))) {
+                openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
+            } else {
+                this.sfeClockMultiOpCheckOverMethod();
+    }
+        });
+    }
+
+    sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal) {
+        if (this.isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
+            this.$state.go(this.domain.stateChangeGoingState);
+        } else if (this.domain.clockMode == "multiOn") {
+            this.performMultiClock();
+        } else if (this.domain.clockMode == "on") {
+            this.performClockOn();
+        } else if (this.domain.clockMode == "off" && !fromMutliOpClocModal) {
+            this.clockOff();
+        }
     }
 }
 
