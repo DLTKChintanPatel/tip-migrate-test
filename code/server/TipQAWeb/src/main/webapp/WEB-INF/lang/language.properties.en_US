@@ -10797,3 +10797,4 @@ CHARACTERISTIC_MANAGEMENT=Characteristic Management
 SHOW_HISTORY = Show History
 SHOW_CURRENT = Show Current
 EXPORT_LICENSE_PREPARE_EXPIRE_WARN = The Date Prepared should be less than or equal to License Valid Until.
+CREATE_IP_OR_RI_INSPECTION_CRITERIA=Create IP or RI Inspection Criteria

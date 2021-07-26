@@ -239,6 +239,11 @@
     <property name="currentLevel" type="string">
       <column length="8" name="CURRENT_LEVEL"/>
     </property>
+    <property name="charDimensionProperties" type="clob">
+      <column name="CHAR_DIMENSION_PROPERTIES">
+        <comment>Characteristics Dimensions Properties: the characteristic dimension specific values for the criteria. </comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

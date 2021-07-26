@@ -1,4 +1,4 @@
-// LINT_TAG ECF0C361F6E2A07663DF3E4ECD5F0EB56099805F9A8692E21ADB14CB155AB61
+// LINT_TAG 24B1A511D1AD5FE00183331D4AECB99051E6926D3F1C213AB60109CCED158128
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -73,6 +74,7 @@ public class IpResultAudit  extends DomainBase {
      private BigDecimal fValue;
      private BigDecimal kQualityIndex;
      private BigDecimal fCriterion;
+    private Clob charDimensionProperties;
 
     public IpResultAudit() {
         super();
@@ -468,5 +470,13 @@ public class IpResultAudit  extends DomainBase {
 
     public void setfCriterion(BigDecimal fCriterion) {
         this.fCriterion = fCriterion;
+    }
+
+    public Clob getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(Clob charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
     }
 }

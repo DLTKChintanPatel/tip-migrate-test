@@ -1,9 +1,10 @@
-// LINT_TAG DF3EC88A6540E24831D7D09398ADFA6079BDA9222C3AA8AE30BA575A9CCC8226
+// LINT_TAG FC5BC1EA04AEB63ACB2441E63CD31844257AF9BBB62C2E3632C9E9B029C38D81
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -66,6 +67,7 @@ public class IpResult  extends DomainBase {
      private BigDecimal fValue;
      private BigDecimal kQualityIndex;
      private BigDecimal fCriterion;
+    private Clob charDimensionProperties;
      
     public IpResult() {
         super();
@@ -462,5 +464,13 @@ public class IpResult  extends DomainBase {
 
     public void setfCriterion(BigDecimal fCriterion) {
         this.fCriterion = fCriterion;
+    }
+
+    public Clob getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(Clob charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
     }
 }

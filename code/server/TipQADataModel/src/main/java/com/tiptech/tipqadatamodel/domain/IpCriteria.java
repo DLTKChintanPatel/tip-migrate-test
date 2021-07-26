@@ -1,4 +1,4 @@
-// LINT_TAG E71FD90BABBACBA5C95F9E3D19F5B135FD4C964BB76C9F70AD9CFEC7CA1C17ED
+// LINT_TAG 20EE2388E25A3E87E70C0CF34E923758A4B3683DAEADDFE7C43F6BA14DB21DED
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 import java.util.List;
 
@@ -121,6 +122,7 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
      private String validateAlphanumVal;
      private String alphaNumericTarget;
      private String configurationReportable;
+     private Clob charDimensionProperties;
      // Non DB field
      private String error;
 
@@ -1034,5 +1036,13 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
 
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
+    }
+
+    public Clob getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(Clob charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
     }
 }

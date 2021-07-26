@@ -1,4 +1,4 @@
-// LINT_TAG CE0DB62D8D902DF9643129489673DC6BC9E55E93FEBBE82336D945DD7A2CB758
+// LINT_TAG 63817AF73A9D21341F8D0CB7F75FE6518F8256267F541248FD1E3D44C45B514A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -63,6 +64,7 @@ public class ReceiverResult extends DomainBase {
      private BigDecimal kQualityIndex;
      private BigDecimal fCriterion;
      private long riResultPk;
+    private Clob charDimensionProperties;
 
     public ReceiverResult() {
         super();
@@ -411,6 +413,14 @@ public class ReceiverResult extends DomainBase {
 
     public void setRiResultPk(long riResultPk) {
         this.riResultPk = riResultPk;
+    }
+
+    public Clob getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(Clob charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
     }
 
     @Override

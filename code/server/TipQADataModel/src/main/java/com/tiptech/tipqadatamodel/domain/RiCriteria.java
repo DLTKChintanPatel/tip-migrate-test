@@ -1,4 +1,4 @@
-// LINT_TAG 85E7E7B2BF8B9D32204D48C7763BEFA85A817DB9E27D814847A6D90AF950EACD
+// LINT_TAG 386FF2F48757E02534FF4090CB5AFEE86F4967D8AD77B19DD64DED892A55EBA6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -110,6 +111,9 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private String machineDataRetrievalMethod;
      private String machineDataDeviceId;
      private String machineDataTestName;
+     private Clob charDimensionProperties;
+     //non-db field
+    private String charDimensionPropertiesString;
      
     public RiCriteria() {
     }
@@ -783,7 +787,23 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
     }
-    
+
+    public Clob getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(Clob charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
+    }
+
+    public String getCharDimensionPropertiesString() {
+        return charDimensionPropertiesString;
+    }
+
+    public void setCharDimensionPropertiesString(String charDimensionPropertiesString) {
+        this.charDimensionPropertiesString = charDimensionPropertiesString;
+    }
+
     @Override
     public long getPk() {
         return this.riCriteriaPk;

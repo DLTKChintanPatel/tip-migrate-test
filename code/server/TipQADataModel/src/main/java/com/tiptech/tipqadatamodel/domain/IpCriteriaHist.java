@@ -1,10 +1,11 @@
-// LINT_TAG 8A175B490AFECD00863A0BDDBDB8F5D5880631C5C390E8792A5321AF61772D71
+// LINT_TAG 8B410BC484689244A9653D728DBC1391706306C259E26886EE8E36515560345A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -93,6 +94,7 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
      private String validateAlphanumVal;
      private String alphaNumericTarget;
      private String configurationReportable;
+    private Clob charDimensionProperties;
 
     public String getConfigurationReportable() {
         return configurationReportable;
@@ -790,5 +792,12 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
     }
-    
+
+    public Clob getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(Clob charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
+    }
 }

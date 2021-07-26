@@ -1,4 +1,4 @@
-// LINT_TAG 2D76881F91424DBCA0219C42113277FC519E3990575F7F7BBCB910BC13BA8DC
+// LINT_TAG A4DEE88B7488DF6DD941E3EEE1E4022B0F9FD1472063EDD3D1A9D2BF44EFDEDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
@@ -30,6 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "PoLineItemDAO")
 @Transactional
 public class PoLineItemDAO extends BaseDAO{
+    final static Logger logger = LogManager.getLogger(PoLineItemDAO.class);
     
     public List<RiPoLineItemDTO> getPoNumberPerModule(List<String> buList, FindFormPoListRequestDTO req){
       
@@ -209,6 +213,16 @@ public class PoLineItemDAO extends BaseDAO{
         query.setParameter( "HOST_ORGANIZATION", poLineItem.getHostOrganization());
         query.addEntity(RiCriteria.class);
         response = query.list();
+        if (!isNull(response) && !response.isEmpty()) {
+            response.stream().forEach(crit -> {
+                try {
+                    crit.setCharDimensionPropertiesString(StringHelper.clobToString(crit.getCharDimensionProperties()));
+                    crit.setCharDimensionProperties(null);
+                } catch (Exception e) {
+                    logger.error("Exception occurred when preparing char dimension property string from clob.", e);
+                }
+            });
+        }
         return response;
     }
     
