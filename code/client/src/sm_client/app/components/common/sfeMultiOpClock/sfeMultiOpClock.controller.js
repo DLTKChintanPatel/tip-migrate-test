@@ -1,4 +1,4 @@
-// LINT_TAG FAC7AA4701C17FCF6F40252E401BAD1644A094AE2AE14E738AD8ABE46D89E7F
+// LINT_TAG 7A86F4053AF57D4B90F2E8BD2E0D54112C587B5952AF3DB7488A654EFB04B6A8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,7 +22,7 @@ class SfeMultiOpClockController extends ComponentController {
 
         this.multipleOperationClockOnWarningGridConfig = null;
         this.multipleOperationClockOnWarningGridData = [];
-        
+
         this.multipleOperationClockOnWarningGridContainer = this.enums.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER;
         this.multipleOperationClockOnWarningGridGenericName = this.enums.MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME;
 
@@ -32,7 +32,7 @@ class SfeMultiOpClockController extends ComponentController {
     openMultipleOperationClockWarningModal(gridData) {
         this.multipleOperationClockOnWarningGridData = gridData ? gridData : this.multipleOperationClockOnWarningGridData;
         this.clockedOperationsFromDifferentdWo = [];
-        if(this.sfeDomain) {
+        if (this.sfeDomain) {
             this.clockedOperationsFromDifferentdWo = this.multipleOperationClockOnWarningGridData.filter(record => record.workOrder != this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder);
         }
         this.clockPksFromDifferentWo = this.clockedOperationsFromDifferentdWo.map(record => record.sfeClockPk);
@@ -133,14 +133,20 @@ class SfeMultiOpClockController extends ComponentController {
     }
 
     clockOffSelectedRecords() {
+        angular.element('#multipleOperationClockOnWarning').modal('hide');
+        let dataGrid = getGridInstance(this.multipleOperationClockOnWarningGridContainer);
+        this.mutiOpClockWarningSelectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
         if (this.mutiOpClockWarningSelectedRows.length > 0) {
             this.clockOffMultipleRecords(this.mutiOpClockWarningSelectedRows).then(() => {
                 parentScope.multiOpClockModalClickYes();
             });
+        } else {
+            parentScope.multiOpClockModalClickYes();
         }
     }
 
     closeMultiOpClockModal() {
+        angular.element('#multipleOperationClockOnWarning').modal('hide');
         parentScope.multiOpClockModalClickNo();
     }
 
@@ -148,7 +154,6 @@ class SfeMultiOpClockController extends ComponentController {
         this.sfeDomain = domain;
     }
 
-    
     clockOffMultipleRecords(selectedClockRecords) {
         let deferred = this.$q.defer();
         if (selectedClockRecords && selectedClockRecords.length > 0) {

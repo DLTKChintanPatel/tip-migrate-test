@@ -1,4 +1,4 @@
-// LINT_TAG 86B8C8550CC1F038A6B50F3D53D3E076B6CE0419E16C3E2D6FAB38CAF7C6CA
+// LINT_TAG DE9BD340307531BC6616B8BB4452E9AAE04DD46C039F520FCFC72CEFFCA19F2B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -146,7 +146,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
         }
         this.domain.disableReverseFunction = true;
-        this.domain.showCurrentStepOrderOnlySelected = false;
+        this.domain.showCurrentStepOrderOnlySelected = this.getCachedCurrentStepOrderOnlySelectedValue();
         this.witnessComments = "";
         this.witnessQuantity = 0;
         this.witnessCompleteQuantity = 0;
@@ -184,6 +184,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.opQuickGridDoNotSelectRow = false;
         this.productIdentReport = {};
         this.issuedQuantityMap = new Map();
+        this.domain.sfeClockWarningShownOnStateChange = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -609,13 +610,22 @@ class ShopFloorExecutionController extends ComponentController {
         switch (eventType) {
             case "stateChange": {
                 const goingToState = super.getGoingToState();
-                if (this.notificationService && !goingToState.startsWith('app.shopfloorexecution')) {
-                    //if leaving shop floor add side bar back in
-                    angular.element("#stickySidebar").show();
-                    angular.element("#shopFloorUiTop").show();
-                    angular.element('#pageContent').removeClass("no-margin");
-                    //User going to leave the page, unscubscribe
-                    this.notificationService.unsubscribe(this.userData.businessUnit, this);
+                if (!goingToState.startsWith('app.shopfloorexecution')) {
+                    this.domain.clockMode = null;
+                    if (!this.domain.sfeClockWarningShownOnStateChange) {
+                        this.domain.stateChangeGoingState = goingToState;
+                        this.domain.sfeClockWarningShownOnStateChange = true;
+                        event.preventDefault();
+                        this.takeActionOnClockSelection(true);
+                    }
+                    if (this.notificationService) {
+                        //if leaving shop floor add side bar back in
+                        angular.element("#stickySidebar").show();
+                        angular.element("#shopFloorUiTop").show();
+                        angular.element('#pageContent').removeClass("no-margin");
+                        //User going to leave the page, unscubscribe
+                        this.notificationService.unsubscribe(this.userData.businessUnit, this);
+                    }
                 }
                 if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
@@ -2413,7 +2423,11 @@ class ShopFloorExecutionController extends ComponentController {
                             this.viewTimeGridData = [];
                         }
                         var dataGrid = getGridInstance(this.viewTimeGridContainer);
+                        var self = this;
                         setTimeout(function () {
+                            if (self.domain.showCurrentStepOrderOnlySelected) {
+                                self.filterTimeGridData();
+                            }
                             dataGrid.refresh();
                         }, 300);
                     }
@@ -2464,7 +2478,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.height = 500;
+        gridConfig.height = 670;
         return gridConfig;
     }
 
@@ -2530,9 +2544,19 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
+    initiateMultiClock() {
+        this.domain.clockMode = "multiOn";
+        this.takeActionOnClockSelection();
+    }
+
     performMultiClock() {
         $log.info("performMultiClock");
         return runMultiClock(this);
+    }
+
+    initiateClockOn() {
+        this.domain.clockMode = "on";
+        this.takeActionOnClockSelection();
     }
 
     performClockOn() {
@@ -2570,15 +2594,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initiateClockOff() {
-        this.decideOnMultipleOperationClockOnWarning().then(() => {
-            if (this.domain.multipleOperationClockOnWarningGridData.length > 1
-                || (this.domain.multipleOperationClockOnWarningGridData.length == 1
-                    && !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0]))) {
-                openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
-            } else {
-                this.clockOff();
-            }
-        });
+        this.domain.clockMode = "off";
+        this.takeActionOnClockSelection();
     }
 
     clockOff() {
@@ -18515,9 +18532,6 @@ class ShopFloorExecutionController extends ComponentController {
 
     decideOnMultipleOperationClockOnWarning() {
         this.domain.multipleOperationClockOnWarningGridData = [];
-        if (this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
-            return Promise.resolve();
-        }
         return this.fetchMultipleOperationClockOnWarningData();
     }
 
@@ -18536,32 +18550,74 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    getCachedCurrentStepOrderOnlySelectedValue() {
+        let dataKey = 'isCurrentStepOrderOnly_' + this.userData.loginId;
+        if (localStorage.getItem(dataKey) === null) {
+            localStorage[dataKey] = "true";
+        }
+
+        return JSON.parse(localStorage[dataKey]) === true ? true : false;
+    }
+
+    setCachedCurrentStepOrderOnlySelectedValue(value) {
+        let dataKey = 'isCurrentStepOrderOnly_' + this.userData.loginId;
+        localStorage[dataKey] = value.toString();
+    }
+
     toggleShowCurrentStepOrderOnly() {
-        console.log("Toggle-Clicked");
         this.domain.showCurrentStepOrderOnlySelected = !this.domain.showCurrentStepOrderOnlySelected;
+        this.setCachedCurrentStepOrderOnlySelectedValue(this.domain.showCurrentStepOrderOnlySelected);
         this.filterTimeGridData();
     }
 
     filterTimeGridData() {
-        //TODO: Need to test and implement properly
-
-        if (this.domain.showCurrentStepOrderOnlySelected) {
+        if (this.domain.showCurrentStepOrderOnlySelected && this.viewTimeGridData.length > 0) {
             this.viewTimeGridData = this.viewTimeGridData.filter(record =>
+                (record.workOrder == this.domain.currentOperationInfo.woOperationStepRecord.workOrder) &&
                 (record.operationCode == this.domain.currentOperationInfo.woOperationStepRecord.operationCode) &&
                 (record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder) &&
                 (record.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub));
+
+            var dataGrid = getGridInstance(this.viewTimeGridContainer);
+            dataGrid.refresh();
         } else {
-            //Not Tested
             this.getViewTimeData();
         }
     }
 
     multiOpClockModalClickYes() {
-        //show soft-um-001 modal
+        this.sfeClockMultiOpCheckOverMethod(true);
     }
 
     multiOpClockModalClickNo() {
+        if (this.isNullOrEmpty(this.domain.clockMode)) {
+            this.sfeClockMultiOpCheckOverMethod(true);
+        }
+    }
 
+    takeActionOnClockSelection(fromStateChange) {
+        return this.decideOnMultipleOperationClockOnWarning().then(() => {
+            if ((this.domain.multipleOperationClockOnWarningGridData.length > 0 && fromStateChange)
+                || this.domain.multipleOperationClockOnWarningGridData.length > 1
+                || (this.domain.multipleOperationClockOnWarningGridData.length == 1
+                    && !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0]))) {
+                openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
+            } else {
+                this.sfeClockMultiOpCheckOverMethod();
+            }
+        });
+    }
+
+    sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal) {
+        if (this.isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
+            this.$state.go(this.domain.stateChangeGoingState);
+        } else if (this.domain.clockMode == "multiOn") {
+            this.performMultiClock();
+        } else if (this.domain.clockMode == "on") {
+            this.performClockOn();
+        } else if (this.domain.clockMode == "off" && !fromMutliOpClocModal) {
+            this.clockOff();
+        }
     }
 }
 
