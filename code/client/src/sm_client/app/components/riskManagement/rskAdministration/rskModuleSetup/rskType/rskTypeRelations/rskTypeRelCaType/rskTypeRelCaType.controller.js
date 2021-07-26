@@ -229,8 +229,8 @@ class RskTypeRelCaTypeController extends RskTypeController {
     saveRelationChanges() {
         let params = {
             "rskTypeReportTypeRelRecord": this.selectedRelation,
-            "isNew":                     this.isCreatingNewRelation,
-            "businessUnit":              this.userData.businessUnit
+            "isNew":                      this.isCreatingNewRelation,
+            "businessUnit":               this.userData.businessUnit
         };
 
         if (params.rskTypeReportTypeRelRecord.caType) {
