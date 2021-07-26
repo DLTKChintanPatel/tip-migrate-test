@@ -1,4 +1,4 @@
-// LINT_TAG EE546B9B6D18AE914A1F1D24857E99C5FEAD930755B8E3D523949C1B72656EA4
+// LINT_TAG 75D404B08067076C5160B7F89ED9FB49648DB1653DB4174A5799DFCD1D139C1B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
@@ -47,6 +47,7 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getgOperationStatusList().add(gOperationStatus);
                     resultantExportSet.getgOperationStatusSet().add(gOperationStatus.getStatusCode());
                     operationStatusList.remove(gOperationStatus.getStatusCode());
+                    exportTracker.logExportSuccess(recordType, gOperationStatus.getStatusCode() + ", " + moduleType);
                 }
 
                 for (String gOperationStatus : operationStatusList) {
@@ -95,6 +96,7 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
                             gOperationStatus.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         gOperationStatusDAO.saveOrUpdate(gOperationStatus);
+                        importTracker.logSaveSuccessful(recordType, gOperationStatus.getStatusCode(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gOperationStatus.getStatusCode(), operationType, ex);
                     }

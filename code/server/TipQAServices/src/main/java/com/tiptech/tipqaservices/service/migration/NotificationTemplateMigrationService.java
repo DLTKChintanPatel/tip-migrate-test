@@ -1,4 +1,4 @@
-// LINT_TAG 6DC60EEF9A3DF74EB0FEB6AD646459DBA36DCFD11912C86A8D702BAC64A9FDF7
+// LINT_TAG 9CB1F177E701AF99DA7878C9ABC8300907CFA48A84E96EE86D9BEC7DBDB29103
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
@@ -62,6 +62,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                 exportTracker.getNotificationTemplateSet().add(getKey(template.getDescription(), template.getModuleType()));
                 resultantMigrationDTO.getNotificationTemplateList().add(template);
                 filteredDescriptions.remove(template.getDescription());
+                exportTracker.logExportSuccess(recordType, template.getDescription() + ", " + moduleType);
             }
             for (String description : filteredDescriptions) {
                 exportTracker.logExportFailure(recordType, description + ", " + moduleType, null);
@@ -111,6 +112,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
             template.setRevisedBy(utilService.getCurrentLoginId());
             try {
                 notificationTemplateDAO.saveNotificationTemplate(template);
+                importTracker.logSaveSuccessful(recordType, template.getDescription(), operationType);
             } catch (Exception ex) {
                 importTracker.logException(recordType, getRecordDetails(template), operationType, ex);
                 return null;

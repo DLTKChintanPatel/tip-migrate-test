@@ -1,4 +1,4 @@
-// LINT_TAG 7DCD831B729380BDB1A37B81697426CE485AECFCA112131072FB72D05E30489A
+// LINT_TAG 5369D3D1335836E0AF91ADEF6FE9E95069F304851A0D0D6D1E12076FE428D1AA
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -65,6 +65,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getCaTaskPlanTemplateUpperList().add(caTaskPlanTemplateUpper);
                     exportTracker.getCaTaskPlanTemplateSet().add(caTaskPlanTemplateUpper.getTemplateName());
                     filteredTemplateNames.remove(caTaskPlanTemplateUpper.getTemplateName());
+                    exportTracker.logExportSuccess(recordType, caTaskPlanTemplateUpper.getTemplateName() + ", CA");
                 }
                 for (String templateName : filteredTemplateNames) {
                     exportTracker.logExportFailure(recordType, templateName + ", CA", null);
@@ -132,6 +133,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateTaskPlanTemplate(operationType, upper, existingTaskPlanTempMap, currentDate);
+                        importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, upper.getTemplateName(), operationType, ex);
                     }

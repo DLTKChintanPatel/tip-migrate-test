@@ -1,4 +1,4 @@
-// LINT_TAG 4812C003F60F6F0A2C5361D24031AE75634219507EDFD44D9E1222F2ED7FFC9E
+// LINT_TAG 8A7A499E791094EC48BD3EC3F5AB6B855AC4923F1E20B9A1225D3758711925F7
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
@@ -54,6 +54,7 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getgStandardTextList().add(gStandardText);
                     exportTracker.getStandardTextDescriptionSet().add(gStandardText.getShortDesc());
                     filteredDescriptions.remove(gStandardText.getShortDesc());
+                    exportTracker.logExportSuccess(recordType, gStandardText.getShortDesc() + ", " + moduleType);
                 }
                 for (String description : filteredDescriptions) {
                     exportTracker.logExportFailure(recordType, description + ", " + moduleType, null);
@@ -117,6 +118,7 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateStandardText(operationType, gStandardText, existingStandardTextMap, currentDate);
+                        importTracker.logSaveSuccessful(recordType, gStandardText.getShortDesc(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gStandardText.getShortDesc(), operationType, ex);
                     }

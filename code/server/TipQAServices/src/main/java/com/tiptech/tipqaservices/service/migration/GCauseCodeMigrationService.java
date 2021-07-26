@@ -1,4 +1,4 @@
-// LINT_TAG 38D2411474EC6C3329E94068841B909014A35C204CA555F7A52493CAD3932840
+// LINT_TAG 5F60D2953DAA19FDFA0F827A234778C081088E3E857DB7E03D41F90188372F5F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -46,6 +46,7 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getgCauseCodesList().add(gCauseCodes);
                     exportTracker.getCauseCodeSet().add(gCauseCodes.getCauseCode());
                     filteredCauseCodes.remove(gCauseCodes.getCauseCode());
+                    exportTracker.logExportSuccess(recordType, gCauseCodes.getCauseCode() + ", " + moduleType);
                 }
                 for (String causeCode : filteredCauseCodes) {
                     exportTracker.logExportFailure(recordType, causeCode + ", " + moduleType, null);
@@ -88,6 +89,7 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
                             gCauseCodes.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         gCauseCodesDAO.saveOrUpdate(gCauseCodes);
+                        importTracker.logSaveSuccessful(recordType, gCauseCodes.getCauseCode(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gCauseCodes.getCauseCode(), operationType, ex);
                     }

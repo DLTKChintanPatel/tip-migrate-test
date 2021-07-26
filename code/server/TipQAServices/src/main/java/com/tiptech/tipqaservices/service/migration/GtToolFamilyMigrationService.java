@@ -1,4 +1,4 @@
-// LINT_TAG 754D11B83A8CA87FB128CDE5D4DED5F708BF35CEA3E5CF3EFE59838551954B1F
+// LINT_TAG 2A6DADBA528168AABD457C15E9F526115478C4620107123E5968FA59C28017FC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
@@ -46,6 +46,7 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getGtToolFamilyList().add(gtToolFamily);
                     exportTracker.getGtToolFamilySet().add(gtToolFamily.getToolFamily());
                     filteredToolFamily.remove(gtToolFamily.getToolFamily());
+                    exportTracker.logExportSuccess(recordType, gtToolFamily.getToolFamily() + ", GT");
                 }
                 for (String tool : filteredToolFamily) {
                     exportTracker.logExportFailure(recordType, tool + ", GT", null);
@@ -93,6 +94,7 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
                             gtToolFamily.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         gtToolFamilyDAO.saveOrUpdate(gtToolFamily);
+                        importTracker.logSaveSuccessful(recordType, gtToolFamily.getToolFamily(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gtToolFamily.getToolFamily(), operationType, ex);
                     }

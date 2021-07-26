@@ -1,4 +1,4 @@
-// LINT_TAG 9B6B69D14A18467A6CF6BEF9755EF500EEB05521B7EE83C1E78290D8ED588F7C
+// LINT_TAG 67CCD5A79A6368B5DD909B254A9509E44515255F61065270DF0FFE6757216354
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -49,6 +49,7 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getCaProcessReportList().add(caProcessReport);
                     exportTracker.getCaProcessReportSet().add(caProcessReport.getCaRptType());
                     filteredReportTypes.remove(caProcessReport.getCaRptType());
+                    exportTracker.logExportSuccess(recordType, caProcessReport.getCaRptType() + ", CA");
                 }
                 for (String reportType : filteredReportTypes) {
                     exportTracker.logExportFailure(recordType, reportType + ", CA", null);
@@ -142,6 +143,7 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateCaProcessReport(caProcessReport, operationType, existingReportMap);
+                        importTracker.logSaveSuccessful(recordType, caProcessReport.getCaRptType(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, caProcessReport.getCaRptType(), operationType, ex);
                     }

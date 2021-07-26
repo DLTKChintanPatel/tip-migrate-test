@@ -1,4 +1,4 @@
-// LINT_TAG DA3672825C427C95BB24268BEB6F4D87B7E2E47CF66FB8BF5881535240092B1F
+// LINT_TAG 10D11788310327BBB871BA7920FA5491FD2A8FFA3787EEDC5F12B7B0AB5E66F2
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
@@ -46,6 +46,7 @@ public class GCaCodeMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getgCaCodeList().add(gCaCode);
                     exportTracker.getCorrectCodeSet().add(gCaCode.getCorrectCode());
                     filteredCorrectCodes.remove(gCaCode.getCorrectCode());
+                    exportTracker.logExportSuccess(recordType, gCaCode.getCorrectCode() + ", " + moduleType);
                 }
                 for (String correctCode : filteredCorrectCodes) {
                     exportTracker.logExportFailure(recordType, correctCode + ", " + moduleType, null);
@@ -91,6 +92,7 @@ public class GCaCodeMigrationService extends BaseMigrationService {
                             gCaCode.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         gCaCodeDAO.saveOrUpdate(gCaCode);
+                        importTracker.logSaveSuccessful(recordType, gCaCode.getCorrectCode(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gCaCode.getCorrectCode(), operationType, ex);
                     }

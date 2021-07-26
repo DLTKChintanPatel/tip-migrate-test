@@ -1,4 +1,4 @@
-// LINT_TAG 8A461C264547204A61B6D444EEB5E1A567CD32F279FAFF6863455B8555D0B2C
+// LINT_TAG B30D6F5A9E6B0445BE02D5239358BCD1AD12623B21D735E9FB950635CFBA49DC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
@@ -11,10 +11,12 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -35,22 +37,29 @@ public class GDefectCodeMigrationService extends BaseMigrationService {
     private UserInfo userInfo;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                 List<String> defectCodes, List<String> businessUnitList) {
+                                 List<String> defectCodes, String moduleType, List<String> businessUnitList) {
         boolean isSuccess = true;
         if (defectCodes.isEmpty()) {
             return isSuccess;
         }
 
-        List<String> newDefectCodes = defectCodes.stream()
+        Set<String> newDefectCodes = defectCodes.stream()
                 .filter(item -> !exportTracker.getDefectCodeSet().contains(item))
-                .collect(Collectors.toList());
+                .collect(Collectors.toSet());
 
-        exportTracker.getApprovalGroupSet().addAll(newDefectCodes);
         try {
-            List<GDefectCodes> defectCodeList = defectCodesDAO.getDefectCodeList(newDefectCodes, businessUnitList);
-            resultantMigrationDTO.setDefectCodesList(defectCodeList);
+            List<GDefectCodes> defectCodeList = defectCodesDAO.getDefectCodeList(new ArrayList<>(newDefectCodes), businessUnitList);
+            for (GDefectCodes gDefectCodes : defectCodeList) {
+                resultantMigrationDTO.getDefectCodesList().add(gDefectCodes);
+                exportTracker.getDefectCodeSet().add(gDefectCodes.getDefectCode());
+                newDefectCodes.remove(gDefectCodes.getDefectCode());
+                exportTracker.logExportSuccess(recordType, gDefectCodes.getDefectCode() + ", " + moduleType);
+            }
+            for (String correctCode : newDefectCodes) {
+                exportTracker.logExportFailure(recordType, correctCode + ", " + moduleType, null);
+            }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", newDefectCodes), ex);
             isSuccess = false;
         }
         return  isSuccess;
@@ -90,6 +99,7 @@ public class GDefectCodeMigrationService extends BaseMigrationService {
                             defectCode.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         defectCodesDAO.saveOrUpdate(defectCode);
+                        importTracker.logSaveSuccessful(recordType, defectCode.getDefectCode(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, defectCode.getDefectCode(), operationType, ex);
                     }

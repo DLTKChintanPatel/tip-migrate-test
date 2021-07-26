@@ -1,4 +1,4 @@
-// LINT_TAG 9C166DC2439C800D373B9D902D11B0D598DCE67D1BFD39641CB935264A3BFABC
+// LINT_TAG AA9F910ECA03068FB5BD6920C106DD7AED4032BEA1C4470E68643DA97C2692A5
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -63,6 +63,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getgTaskPlanTemplateUpperList().add(gTaskPlanTemplateUpper);
                     exportTracker.getDmTaskPlanTemplateSet().add(gTaskPlanTemplateUpper.getTemplateName());
                     filteredTemplateNames.remove(gTaskPlanTemplateUpper.getTemplateName());
+                    exportTracker.logExportSuccess(recordType, gTaskPlanTemplateUpper.getTemplateName() + ", DM");
                 }
                 for (String templateName : filteredTemplateNames) {
                     exportTracker.logExportFailure(recordType, templateName + ", DM", null);
@@ -135,6 +136,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateTaskPlanTemplate(operationType, upper, existingTaskPlanTempUpperMap, currentDate);
+                        importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, upper.getTemplateName(), operationType, ex);
                     }

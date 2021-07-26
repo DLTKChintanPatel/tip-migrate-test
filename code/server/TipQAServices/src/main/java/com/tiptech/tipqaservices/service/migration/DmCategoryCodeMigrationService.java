@@ -1,4 +1,4 @@
-// LINT_TAG 886D1294E28F8D110C2B015C8B3931C826A2A33876115D0DA1590EC2EDC84D93
+// LINT_TAG E3B4B73A6771EE16F24CC778B1016364CC9F7153072A80D2B63E0D8D28F1565B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -63,6 +63,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
                 resultantMigrationDTO.getDmCategoryList().add(dmCategory);
                 exportTracker.getCauseCodeSet().add(dmCategory.getDmCategory());
                 newDmCategoryCodes.remove(dmCategory.getDmCategory());
+                exportTracker.logExportSuccess(recordType, dmCategory.getDmCategory() + ", DM");
             }
             for (String dmCategory : newDmCategoryCodes) {
                 exportTracker.logExportFailure(recordType, dmCategory + ", DM", null);
@@ -141,6 +142,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateDmCategory(dmCategory, currentDate, operationType, existingCategoryCodeMap, businessUnitList);
+                        importTracker.logSaveSuccessful(recordType, dmCategory.getDmCategory(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, dmCategory.getDmCategory(), operationType, ex);
                     }

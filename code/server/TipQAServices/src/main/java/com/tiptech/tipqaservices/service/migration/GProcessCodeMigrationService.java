@@ -1,4 +1,4 @@
-// LINT_TAG 55CB5EC5FC5EC0B5C39FF6C9E094685E60D1D8458ECBAA9ADB5C26E80B83120D
+// LINT_TAG 1AD90A996D208725C59A811A8DFB5728C233A3E665939D415370D0AE7976D607
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -46,6 +46,7 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getgProcessCodesList().add(gProcessCodes);
                     exportTracker.getProcessCodeSet().add(gProcessCodes.getProcessCode());
                     filteredProcessCodes.remove(gProcessCodes.getProcessCode());
+                    exportTracker.logExportSuccess(recordType, gProcessCodes.getProcessCode() + ", " + moduleType);
                 }
                 for (String processCode : filteredProcessCodes) {
                     exportTracker.logExportFailure(recordType, processCode + ", " + moduleType, null);
@@ -91,6 +92,7 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
                             gProcessCode.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         gProcessCodesDAO.saveOrUpdate(gProcessCode);
+                        importTracker.logSaveSuccessful(recordType, gProcessCode.getProcessCode(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gProcessCode.getProcessCode(), operationType, ex);
                     }

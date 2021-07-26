@@ -1,4 +1,4 @@
-// LINT_TAG B40B68AA491E01D44EDD55BBF5A90F98C583F353A6A20F13C097AF4E56764C16
+// LINT_TAG D1F77845BD5BCEF583987698D55952F4089C2C27052C5D7A16DD7D6B337EDE9F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
@@ -46,6 +46,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getgCategoryList().add(gCategory);
                     exportTracker.getCategoryCodeSet().add(gCategory.getCategory());
                     filteredCategoryCodes.remove(gCategory.getCategory());
+                    exportTracker.logExportSuccess(recordType, gCategory.getCategory() + ", " + moduleType);
                 }
                 for (String categoryCode : filteredCategoryCodes) {
                     exportTracker.logExportFailure(recordType, categoryCode + ", " + moduleType, null);
@@ -91,6 +92,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
                             gCategory.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         gCategoryDAO.saveOrUpdate(gCategory);
+                        importTracker.logSaveSuccessful(recordType, gCategory.getCategory(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gCategory.getCategory(), operationType, ex);
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG 5E0725D0E6DE85C8D58A34C916FF9C08E8794685A4B2092455B81A5AB867030C
+// LINT_TAG E2762D20EA2A6024AFDE7232A41224049CAD40A49D572C200176E4ADC82AC8D2
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
@@ -61,6 +61,7 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
                 resultantMigrationDTO.getDmProcessReportList().add(dmProcessReport);
                 exportTracker.getCaProcessReportSet().add(dmProcessReport.getRptHeader());
                 newDmProcessReportHeaderSet.remove(dmProcessReport.getRptHeader());
+                exportTracker.logExportSuccess(recordType, dmProcessReport.getRptHeader() + ", DM");
             }
             for (String reportHeader : newDmProcessReportHeaderSet) {
                 exportTracker.logExportFailure(recordType, reportHeader + ", DM", null);
@@ -136,6 +137,7 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateDmProcessReport(dmProcessReport, currentDate, operationType, existingReportMap);
+                        importTracker.logSaveSuccessful(recordType, dmProcessReport.getRptHeader(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, dmProcessReport.getRptHeader(), operationType, ex);
                     }

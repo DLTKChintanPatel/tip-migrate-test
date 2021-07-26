@@ -1,4 +1,4 @@
-// LINT_TAG 3DB716A2AC7FD949F26FCDDEDE2E6B8E685127AC37DA5FFD01D8F44A688AED71
+// LINT_TAG 66CA980B4F2F531784F73400A904BF07D8ACE017BF9DFC800BAE1734E9B99514
 package com.tiptech.tipqaservices.dto.migration;
 
 import java.util.HashSet;
@@ -79,6 +79,10 @@ public class ExportTracker {
 
     public void logExportFailure(String recordType, String recordDetails, Exception ex) {
         migrationLoggerService.error(recordType + " (" + recordDetails + ") cannot be exported.", ex);
+    }
+
+    public void logExportSuccess(String recordType, String recordDetails) {
+        migrationLoggerService.log(recordType + " (" + recordDetails + ") has been exported.");
     }
      
     public Set<String> getTaskCodeSet() {

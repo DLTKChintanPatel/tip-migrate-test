@@ -1,4 +1,4 @@
-// LINT_TAG 4AB0601A76DB59D3B354AE4114C0839A19403BDA73749CB24A7B987D108E42DC
+// LINT_TAG C4D8DB4F38123367F18D31DC11D069619ECA65AE5FDB285C05673896F872B380
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
@@ -41,6 +41,7 @@ public class GtStockRoomMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getGtStockRoomList().add(gtStockRoom);
                     exportTracker.getGtToolFamilySet().add(gtStockRoom.getStockRoom());
                     filteredStockRooms.remove(gtStockRoom.getStockRoom());
+                    exportTracker.logExportSuccess(recordType, gtStockRoom.getStockRoom() + ", GT");
                 }
                 for (String stockRoom : filteredStockRooms) {
                     exportTracker.logExportFailure(recordType, stockRoom + ", GT", null);
@@ -83,6 +84,7 @@ public class GtStockRoomMigrationService extends BaseMigrationService {
                             gtStockRoom.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         gtStockRoomDAO.saveOrUpdate(gtStockRoom);
+                        importTracker.logSaveSuccessful(recordType, gtStockRoom.getStockRoom(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gtStockRoom.getStockRoom(), operationType, ex);
                     }

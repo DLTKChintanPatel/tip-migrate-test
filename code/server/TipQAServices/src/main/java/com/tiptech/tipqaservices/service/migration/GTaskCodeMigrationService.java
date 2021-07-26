@@ -1,4 +1,4 @@
-// LINT_TAG 767EC142B637F5CBFF835E48A7FCDE024DC652D37B0DE48EA0E088D2995D95A5
+// LINT_TAG DE35685F5E688B79E7D96AEE97704DAA512DDB199ECA12A0BEDBB40EE772EC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -56,6 +56,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getgTaskCodeList().add(gTaskCode);
                     exportTracker.getTaskCodeSet().add(gTaskCode.getTaskCode());
                     filteredTaskCodes.remove(gTaskCode.getTaskCode());
+                    exportTracker.logExportSuccess(recordType, gTaskCode.getTaskCode() + ", " + moduleType);
                 }
                 for (String taskCode : filteredTaskCodes) {
                     exportTracker.logExportFailure(recordType, taskCode + ", " + moduleType, null);
@@ -105,7 +106,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                                 gTaskCode.getTaskPlanMtsn()));
 
                         gTaskCodeDAO.saveOrUpdate(gTaskCode);
-
+                        importTracker.logSaveSuccessful(recordType, gTaskCode.getTaskCode(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gTaskCode.getTaskCode(), operationType, ex);
                     }
