@@ -1,4 +1,4 @@
-// LINT_TAG 7BE9B72606B83BE50AF53AA6528BBB1A7E5358127DF3D3364CDF46A87C29BB0C
+// LINT_TAG BEBBF5DA0057AEF9C83752DA61DDA2933B55405C485C4254230984F942BA4B7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,6 +119,7 @@ import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestD
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSpecInstOperationInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -754,7 +755,7 @@ public class ShopFloorService {
             allElementsByWo.addAll(customDataSegments.keySet().stream().map(Long::valueOf).collect(Collectors.toList()));
             customDataSegmentsResponse = new HashMap<>(customDataSegments);
             if(minStepSn != 0 && !allElementsByWo.isEmpty()) {
-                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, 0, allElementsByWo, row.getBusinessUnit(), null);
+                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, 0, allElementsByWo, row.getBusinessUnit(), null, null);
                 Map<String, SnCustomData> savedDataMap = new HashMap<>();
                 for (SnCustomData dataByElement : savedData) {
                     savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
@@ -1672,7 +1673,7 @@ public class ShopFloorService {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             for(SfeClock sfeClock : request.getSfeClockList()) {
-                SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
+                SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getWorkOrder(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
                 session.detach(newSfeClock);
                 if ( "O".equals(newSfeClock.getTransactType()) ) {
                     response.setMessage( "ALREADY_CLOCKED_ON" );
@@ -1740,8 +1741,8 @@ public class ShopFloorService {
         SfeClock res = new SfeClock();
         if(req.getLoginId() == null ){
             res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );            
-        } else if (!StringHelper.isNullorEmpty(req.getOperationCode()) && req.getStepOrder() != null && req.getStepOrderSub() != null) {
-            res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
+        } else if (!isNullorEmpty(req.getOperationCode()) && req.getStepOrder() != null && req.getStepOrderSub() != null) {
+            res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
         } else {
             res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit());
         }
@@ -5178,7 +5179,7 @@ public class ShopFloorService {
 
         if(!sfeClockList.isEmpty()) {
             List<SfeClockSubDTO> sfeClockListResp = new ArrayList<>();
-            if(!StringHelper.isNullorEmpty(req.getAllowViewAllWorkOrderTime()) && "T".equals(req.getAllowViewAllWorkOrderTime())) {
+            if(!isNullorEmpty(req.getAllowViewAllWorkOrderTime()) && "T".equals(req.getAllowViewAllWorkOrderTime())) {
                 sfeClockListResp.addAll(sfeClockList);
             } else {
                 for(SfeClockSubDTO sfeClock : sfeClockList) {
@@ -6512,6 +6513,13 @@ public class ShopFloorService {
         }
 
         return true;
+    }
+
+    public GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(SFEClockRequestDTO req) {
+        GetSfeMultipleOperarionClockWarningDataResponseDTO response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
+        List<SfeClockSubDTO> sfeMultipleOperationClockWarningData = sfeClockDAO.getSfeMultipleOperationClockWarningData(req.getLoginId(), req.getBusinessUnit(), req.getTransactType());
+        response.setSfeClockData(sfeMultipleOperationClockWarningData);
+        return response;
     }
 }
 

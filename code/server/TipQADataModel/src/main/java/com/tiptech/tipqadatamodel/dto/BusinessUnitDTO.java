@@ -1,4 +1,4 @@
-// LINT_TAG AFB1E7F90D0E14DC0EB8FA37A0575CFCC73B08D1DC9E58CAA19E2F13691E5E88
+// LINT_TAG AAF6A611AAD8383C84258CE9B9A2AA4DC118A29F939258A50A5380B653991930
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -185,6 +185,7 @@ public class BusinessUnitDTO{
     private String activateOpWitness;
     private String mrpDispositionCode;
     private Long purgeDbRecordsOlderThan;
+    private String allowClockMultipleOp;
      
      // Non db field for tree list AC
      private String parentId;
@@ -1522,6 +1523,14 @@ public class BusinessUnitDTO{
 
     public void setPurgeDbRecordsOlderThan(Long purgeDbRecordsOlderThan) {
         this.purgeDbRecordsOlderThan = purgeDbRecordsOlderThan;
+    }
+
+    public String getAllowClockMultipleOp() {
+        return allowClockMultipleOp;
+    }
+
+    public void setAllowClockMultipleOp(String allowClockMultipleOp) {
+        this.allowClockMultipleOp = allowClockMultipleOp;
     }
 
     @Override
