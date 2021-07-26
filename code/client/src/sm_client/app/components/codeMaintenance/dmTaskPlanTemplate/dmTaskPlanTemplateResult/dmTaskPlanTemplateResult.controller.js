@@ -1,4 +1,4 @@
-// LINT_TAG 68CE79DE8C602F371EC2C48DA90D5DBFED14B589FCB22C32BF2361C3E2EE2D0C
+// LINT_TAG 16324474021EC3D1F16EC4E9C6365C6A99774315C7D9DB292FC1C1A66101FD2A
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -152,7 +152,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     loadAttachmentSettings() {
         this.taskCodeAttachSettings = {
             "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.currentSelectedRecord.rstatus != 'A'  || this.domain.recordEdited  || this.domain.screenReadOnly || this.domain.currentSelectedRelation.businessUnit != this.userData.businessUnit,
-            "moduleType":          "G",
+            "moduleType":          'G',
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -388,7 +388,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
                                     self.domain.relationRecordEdited = true;
+                                    options.data.taskCode = e.value.toUpperCase();
                                     self.refreshDataGrid();
+                                    self.findDmTaskCodes(options.data.taskCode);
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
@@ -515,7 +517,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.domain.currentSelectedRelation.taskCode = data[0].taskCode;
             this.domain.currentSelectedRelation.taskDesc = data[0].taskDesc;
             this.domain.currentSelectedRelation.header = data[0].header;
+            this.domain.currentSelectedRelation.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
             this.domain.relationRecordEdited = true;
+            this.loadMemoAndAttachments();
             if (this.templateText == "" || this.templateText == null || this.templateText == undefined) {
                 this.findFormMtsn = data[0].taskPlanMtsn;
                 this.replaceText();
@@ -868,6 +872,26 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    findDmTaskCodes(taskCode) {
+        this.taskCodeListGridData = [];
+        let params = {
+            "taskCode":     taskCode,
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        if(this.domain.fromModule == 'APQ') {
+            params.appliesToAPQ = 'T';
+        }
+        if(this.domain.fromModule == 'DM') {
+            params.appliesToDM = 'T';
+        }
+        this.dataService.getMDTaskCode(params).then(data => {
+            if (!data.data.message && data.data.dmTaskCodeList && data.data.dmTaskCodeList.length > 0) {
+                this.dmTaskCodeFindFormGridClickOK(data.data.dmTaskCodeList);
+            }
+        });
     }
 }
 

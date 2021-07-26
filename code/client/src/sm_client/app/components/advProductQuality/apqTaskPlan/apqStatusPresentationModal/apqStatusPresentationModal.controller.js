@@ -1,4 +1,4 @@
-// LINT_TAG 1498216F0D7D4D4CFB9F39ABE574A0D27B3D9C93C43662000560279CC96E9FD5
+// LINT_TAG 2B4B263BC0DBC6E74EE00856D9C86CE3B7943BD1F98CEC88211E32C3724DDEF7
 'use strict';
 import $log from 'hlog';
 
@@ -111,9 +111,10 @@ class ApqStatusPresentationController {
     }
 
     showPresentationModal() {
+        let self = this;
         this.gridVisible = false;
         this.$timeout(() => {
-            this.gridVisible = true;
+            self.gridVisible = true;
             angular.element("#apqStatusPresentationModal").modal("show");
         }, 10);
     }

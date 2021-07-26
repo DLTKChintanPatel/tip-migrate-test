@@ -1,4 +1,4 @@
-// LINT_TAG 13294C4092A924AB00A81AC67C3E9E6B507EBC5A0182B7D2EFE71AF48885A772
+// LINT_TAG AB78071D07AB0DBB678ADE0237F7BA77A33EBA07B92EB5FE4D1C977F6809908B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -988,7 +988,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         };
         this.ncCaCoService.processToNextNcStatus( params )
             .then( data => {
-                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
+                    self.warningMessage = self.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(self.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else if (data.message && data.message.includes(self.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {

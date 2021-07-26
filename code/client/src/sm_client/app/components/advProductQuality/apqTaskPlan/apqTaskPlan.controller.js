@@ -1,4 +1,4 @@
-// LINT_TAG DB45FC7E3000F1441D1D993963FF2691164A97885672115BC325A974370AA988
+// LINT_TAG A3B09B0C0E1BF8F24B7C6705799A70C1ECF191B4A043994F6025CEC4D938276
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -220,6 +220,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 } else {
                     e.component.columnOption("dateCompleted", "allowEditing", false);
                 }
+                if (e.column && (!e.column.type || e.column.type != "selection")) {
+                    e.component.selectRowsByIndexes( e.rowIndex );
+                }
             }
         };
 
@@ -351,6 +354,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
         if (row) {
             if (row.isHeader == "T" && !this.isAssociatedTaskPlansOfHeaderCompleted(row)) {
                 this.showMessageBox('ONE_OR_MORE_TASKS_ASSOCIATED_TO_THIS_HEADER_TASK_ARE_NOT_COMPLETE', this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (row.riskAssessmentReq == "T" && (!row.riskAssessmentLevel || row.riskAssessmentLevel == "" || row.riskAssessmentLevel == undefined)) {
+                this.showMessageBox('RSK_ASSESSMENT_EVALUATION_REQUIRED_FOR_TASK', this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 row.taskReopening = row.taskComplete;
                 row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
@@ -678,7 +683,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 }
             }
         }
-        this.insertTask(selectedRows, lastSequence);
+        let selectedRowsCopy = angular.copy(selectedRows);
+        this.cloneAttachments(selectedRowsCopy, lastSequence);
     }
 
     insertTask(selectedRows, lastSequence) {
@@ -720,9 +726,13 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 "revision":              0,
                 "taskId":                1,
                 "escsn":                 1,
-                "scheduleStatus":        ""
+                "scheduleStatus":        "",
+                "riskAssessmentReq":     this.isNullOrEmpty(selectedRows[i].riskAssessmentReq ) || selectedRows[i].riskAssessmentReq != "T" ? "F" : "T",
             };
-
+            //coming from single task select using fully spelled out name
+            if (selectedRows[i].riskAssesmentRequired && selectedRows[i].riskAssesmentRequired == "T" ) {
+                taskObject.riskAssessmentReq = "T";
+            }
             nullFields.forEach(field => {
                 taskObject[field] = null;
             });
@@ -759,36 +769,11 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.taskPlanTemplateUpper = data.taskPlanTemplates ? data.taskPlanTemplates : [];
+                    this.getApqTypeTaskPlanTempRelList();
                 }
             });
-            angular.element('#ApqTaskPlanTemplateModal').modal('show');
-        }
-
-        if (this.currentSelectedRecordApqType != this.domain.getApqType().type) {
-            this.currentSelectedRecordApqType = this.domain.getApqType().type;
-            let params = {
-                "type":         this.currentSelectedRecordApqType,
-                "businessUnit": this.userData.businessUnit
-            };
-
-            this.apqTaskPlanService.getApqTypeTaskPlanTempRelList(params).then(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.apqTypeTaskPlanTempRelList != null) {
-                        this.apqTypeTaskPlanTempRelList = data.apqTypeTaskPlanTempRelList;
-                    } else {
-                        this.apqTypeTaskPlanTempRelList = [];
-                    }
-                }
-                if (this.apqTypeTaskPlanTempRelList.length > 0) {
-                    this.taskPlanTemplateUpper = this.taskPlanTemplateUpper.filter(item => {
-                        return this.apqTypeTaskPlanTempRelList.find(element =>  {
-                            return element.templateName === item.gtaskPlanTemplateUpper.templateName;
-                        });
-                    });
-                }
-            });
+        } else {
+            this.getApqTypeTaskPlanTempRelList();
         }
     }
 
@@ -819,7 +804,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.taskPlanTemplateLowerGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            let found = this.taskPlanTemplateLower.find(element => element.taskCode === keys.taskCode);
+            if (keys.length == 0 || !found) {
                 e.component.selectRowsByIndexes(0);
                 let apqTaskCodeRowData = e.component.getSelectedRowsData(0)[0];
                 if (apqTaskCodeRowData) {
@@ -866,7 +852,37 @@ class ApqTaskPlanController extends AdvProductQualityController {
         selectedRowsCopy.sort((a, b)=>{
             return a.taskSequence - b.taskSequence;
         });
-        this.insertTask(selectedRowsCopy, lastSequence);
+        this.cloneAttachments(selectedRowsCopy, lastSequence);
+    }
+
+    cloneAttachments( selectedRows, lastSequence ) {
+        var promiseList = [];
+        let self = this;
+        selectedRows.forEach( function ( rowData ) {
+            if (rowData.attachGrpTaskPlan) {
+                var copyAttachmentsDTO = {
+                    "copyFromAttachmentDTO": {},
+                    "copyToAttachmentDTO":   {}
+                };
+                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'G';
+                copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = rowData.businessUnit;
+                copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = rowData.attachGrpTaskPlan;
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'APQ';
+                copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
+                copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+                let promise = self.dataService.copyAttachments( copyAttachmentsDTO )
+                    .then( result => {
+                        rowData.attachGrpTaskPlan = result.data;
+                    } );
+                promiseList.push(promise);
+            }
+        } );
+        //Memo texts are being handled on the server
+        Promise.all( promiseList ).then( function () {
+            self.insertTask( selectedRows, lastSequence );
+        } );
     }
 
     navBackToApqProcessing() {
@@ -1138,6 +1154,66 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
         }
         return isCompleted;
+    }
+
+    getApqTypeTaskPlanTempRelList() {
+        if (this.currentSelectedRecordApqType != this.domain.getApqType().type) {
+            this.currentSelectedRecordApqType = this.domain.getApqType().type;
+            let params = {
+                "type":         this.currentSelectedRecordApqType,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.apqTaskPlanService.getApqTypeTaskPlanTempRelList(params).then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.apqTypeTaskPlanTempRelList != null) {
+                        this.apqTypeTaskPlanTempRelList = data.apqTypeTaskPlanTempRelList;
+                    } else {
+                        this.apqTypeTaskPlanTempRelList = [];
+                    }
+                    if (this.apqTypeTaskPlanTempRelList.length > 0) {
+                        this.taskPlanTemplateUpper = this.taskPlanTemplateUpper.filter(item => {
+                            return this.apqTypeTaskPlanTempRelList.find(element =>  {
+                                return element.templateName === item.gtaskPlanTemplateUpper.templateName;
+                            });
+                        });
+                    }
+                    this.showApqTaskPlanTemplateModal();
+                }
+            });
+        } else {
+            this.showApqTaskPlanTemplateModal();
+        }
+    }
+
+    showApqTaskPlanTemplateModal() {
+        angular.element('#ApqTaskPlanTemplateModal').modal('show');
+        setTimeout(() => {
+            let dataGrid = getGridInstance(this.taskPlanTemplateUpperGridContainer);
+            dataGrid.selectRowsByIndexes(0);
+            this.apqTaskTemplateText = '';
+            let rows = gridGetSelectedRowsDataAll(this.taskPlanTemplateUpperGridContainer);
+            this.taskPlanTemplateLower = rows[0].gtaskPlanTemplateLower;
+        }, 100);
+    }
+
+    completeDisabled() {
+        if (this.isScreenViewOnly || this.isTaskPlanRestrictToClose) {
+            return true;
+        }
+        let dataGrid = getGridInstance(this.apqTaskPlanGridContainer);
+        if (dataGrid) {
+            let rows = dataGrid.getSelectedRowsData();
+            if (rows.length != 1) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
     }
 }
 

@@ -55,6 +55,20 @@ class TraceableConfigurationController extends ComponentController {
         }
     }
 
+    getClockState() {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
+                self.warningMessage = self.getVariMessage(data.data.message);
+                angular.element('#warningMessageTc').modal('show');
+            } else {
+                self.domain.sfeClockState = data.data.clock;
+                self.domain.externalDomain.sfeClockState = data.data.clock;
+            }
+        });
+    }
+
     getSnPwadmin () {
         if ( this.domain.isShopFloorTc && this.domain.externalDomain && this.domain.externalDomain.snPwadmin ) {
             this.domain.snPwadmin = this.domain.externalDomain.snPwadmin;

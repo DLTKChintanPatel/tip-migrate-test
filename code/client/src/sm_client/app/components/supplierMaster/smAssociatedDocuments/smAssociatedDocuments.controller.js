@@ -1,4 +1,4 @@
-// LINT_TAG 50B47E25C4491E049306259BA23FB73D635805F85FA78AC95F53EA42A28B61A4
+// LINT_TAG CC88FABE40CB97143071FEEE0B35E9BFBE9BC0420F1EE1B1ACCC67223D9A3AFB
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -431,7 +431,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.findFormLoaded.dmTemplateFindForm = true;
         this.timeout(() => {
             angular.element('#dmDocumentFindFormModal').modal('show');
-            openDmDocumentFindForm(this, false);
+            openDmDocumentFindForm(this, null);
         }, 0);
     }
 

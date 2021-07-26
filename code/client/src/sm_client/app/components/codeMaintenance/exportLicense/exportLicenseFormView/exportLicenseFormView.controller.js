@@ -1,4 +1,4 @@
-// LINT_TAG 3220E1C5C2194B11C7EA5DA41085A17263F02487E3E0D043CE7C5990E870693D
+// LINT_TAG C625D6355CF42E49FCCD14843B0F32B1B10D1836D3BFB635ABA9973E9BF95BDC
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -139,7 +139,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         if (!this.domain.currentSelectedRecord || this.domain.accessType != "E" ||
         (this.domain.currentSelectedRecord.acExportLicensePk > 0 && this.domain.currentSelectedRecord.rstatus != "A") ||
         this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||
-        !(this.userData.menuAccessMap.ACtsExportLicense746 && this.userData.menuAccessMap.ACtsExportLicense746.accessType == "E")) {
+        !(this.userData.menuAccessMap.ACfrmExportLicense330 && this.userData.menuAccessMap.ACfrmExportLicense330.accessType == "E")) {
             this.isScreenReadOnly = true;
         }
         this.exportLicenseFormViewAttachSettings.isViewOnly = this.isScreenReadOnly;

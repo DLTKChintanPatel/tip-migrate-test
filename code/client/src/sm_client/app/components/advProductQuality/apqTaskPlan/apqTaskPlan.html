@@ -72,7 +72,7 @@
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()"
-                   ng-disabled="vm.isScreenViewOnly || vm.isTaskPlanRestrictToClose">{{vm.vari[0].COMPLETE_REOPEN}}</button>
+                   ng-disabled="vm.completeDisabled()">{{vm.vari[0].COMPLETE_REOPEN}}</button>
             </div>
         </div>
     </div>
@@ -268,4 +268,3 @@
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.loginId"></tipreassigneefindform>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tipdmtaskcodefindform lang="vm.vari[0]" pagescope="vm"></tipdmtaskcodefindform>
-<apq-status-presentation-modal lang="vm.vari[0]"></apq-status-presentation-modal>

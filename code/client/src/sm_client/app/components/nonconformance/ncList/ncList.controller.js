@@ -1,4 +1,4 @@
-// LINT_TAG C5E8081185BFA5928D17EA1AE6CD37682D4D20F8C7607FF3A000AB67895B3114
+// LINT_TAG B74E950F90F90FFFD4E1E0708DAFE8B6EE59ADBE911535322B17A3EEE366B5A4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,6 +9,7 @@ import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/mass
 import { setupConditionFormat, openConditionFormat } from '../../common/conditionFormat/conditionFormat.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 import moment from 'moment';
 
 class NcListController extends NonconformanceController {
@@ -865,7 +866,8 @@ class NcListController extends NonconformanceController {
         if (rowIndex >= 0) {
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor(rowIndex / pgSize);
-            if (pageIndex !== dataGrid.pageIndex()) {
+            let gridPageIndex = dataGrid.pageIndex();
+            if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
                 dataGrid.pageIndex(pageIndex);
             }
         }
@@ -901,20 +903,38 @@ class NcListController extends NonconformanceController {
         this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C') ? true : false;
     }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                // this.saveData();
-                if ((!super.getGoingToState().includes("app.nonconformance"))) {
-                    if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
-                        super.unlockNc(this.domain.getNcData().ncsn, true);
+                this.goingToStateWithoutSaving = super.getGoingToState();
+                this.goingToStateParam = super.getGoingToStateParams();
+                if (event && this.domain.isShopFloorNc && 
+                !this.alreadyWarnedForClockOn && 
+                (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
+                    runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                        this.alreadyWarnedForClockOn = true
+                        if ( result.clockedOn ) {
+                            this.getClockState();
+                        }
+                        this.timeout(() => {
+                            this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                        }, 100);
+                    });
+                    event.preventDefault();
+                    break;
+                } else {
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
+                    // this.saveData();
+                    if ((!super.getGoingToState().includes("app.nonconformance"))) {
+                        if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                            super.unlockNc(this.domain.getNcData().ncsn, true);
+                        }
                     }
+                    doLogout = false;
                 }
-                doLogout = false;
                 break;
             case "tip:download":
                 doLogout = false;

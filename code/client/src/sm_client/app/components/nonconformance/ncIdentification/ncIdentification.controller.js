@@ -1,4 +1,4 @@
-// LINT_TAG 79B56086FAE6DE9B5461C7557BD635C0752388D836B40DD576D990AD11FBB668
+// LINT_TAG BFD3248FCDEFBBFF046773F11A13140C5FF28F8F050647ECC30C46DA230866FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2386,7 +2386,7 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Set element state based on NC type */
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
-        if (readOnlyValue == 'T' || (this.getIsStatusViewOnly())) {
+        if (readOnlyValue == 'T' || (this.getIsStatusViewOnly() && !(element == "customerNcnumber" || element == "ncSummary"))) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T'));
@@ -2439,7 +2439,7 @@ class NcIdentificationController extends NonconformanceController {
         let lotQtyReadonly = ((this.ncType.lockNcLotQty == 'T') ? 'T' : 'F');
         let statusList = [ "WA", "WCL", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
-        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD" ]));
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editCustomerWoReverse, statusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditiableOnWaWclCls(this.ncType.editDateDueWoReverse, statusList));
         this.setElementState("dmDocRev", "T", "O", "F");
@@ -2465,7 +2465,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncQtyNc", "F", "O", "T");
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
-        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD" ]));
+        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editSupplierWoReverse, statusList));
         this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");
@@ -2992,7 +2992,9 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
-            "helpdoc_key":             "PO_LINE_NUMBER"
+            "helpdoc_key":             "PO_LINE_NUMBER",
+            "integerLen":              10,
+            "floatLen":                0
         },
         {
             "id":                      "releaseNum",
@@ -3149,7 +3151,8 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER"
+            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
+            "maxlength":               10
         },
         {
             "id":                      "stepOrderSub",
@@ -3167,7 +3170,8 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER"
+            "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
+            "maxlength":               10
         },
         {
             "id":                      "workCenter",

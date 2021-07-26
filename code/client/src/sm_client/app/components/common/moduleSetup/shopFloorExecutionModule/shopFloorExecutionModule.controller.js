@@ -1,4 +1,4 @@
-// LINT_TAG 239C565A176BD82D2C182E0CB5CB1D45F807025BCFAA57E9A65F2DE3B0D0539F
+// LINT_TAG FD6352EE11E03B4A13B7068417EA829D6304999B934B31DC52F417453A66C751
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -44,6 +44,7 @@ class ShopFloorExecutionModuleController {
         data.sfePwadmin.allowApprovalOverride = data.sfePwadmin.allowApprovalOverride == 'T' ? true : false;
         data.sfePwadmin.alwEditWorkOrder = data.sfePwadmin.alwEditWorkOrder == 'T' ? true : false;
         data.sfePwadmin.alwEditApprType = data.sfePwadmin.alwEditApprType == 'T' ? true : false;
+        data.sfePwadmin.allowClockOffOtherUser = data.sfePwadmin.allowClockOffOtherUser == 'T' ? true : false;
         return data;
     }
 
@@ -65,6 +66,7 @@ class ShopFloorExecutionModuleController {
         shopFloorExecution.allowApprovalOverride = shopFloorExecution.allowApprovalOverride == true ? 'T' : 'F';
         shopFloorExecution.alwEditWorkOrder = shopFloorExecution.alwEditWorkOrder == true ? 'T' : 'F';
         shopFloorExecution.alwEditApprType = shopFloorExecution.alwEditApprType == true ? 'T' : 'F';
+        shopFloorExecution.allowClockOffOtherUser = shopFloorExecution.allowClockOffOtherUser == true ? 'T' : 'F';
 
         if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!shopFloorExecution.businessUnit) shopFloorExecution.businessUnit = this.userData.businessUnit;

@@ -1,4 +1,4 @@
-// LINT_TAG D218986C1405D6F78268006540B67FF488888257F2D1DCC563C1615E09799F41
+// LINT_TAG EE791CE66F6D57794A5B99A69964419E5E4A416174D993BFB812FB5F2D267E6B
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -174,6 +174,12 @@ class InventoryStatusListController extends InventoryStatusController {
             }
             self.domain.setBrowseModeBtnState();
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+        };
+
         return gridConfig;
     }
 }

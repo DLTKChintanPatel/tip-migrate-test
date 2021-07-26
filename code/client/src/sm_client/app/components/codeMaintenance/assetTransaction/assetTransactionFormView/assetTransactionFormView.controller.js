@@ -1,4 +1,4 @@
-// LINT_TAG F55D2E57005AFE2E5003BE84479F308C8BB80A26D108920AC89EE1CD4E34E951
+// LINT_TAG C18BBDEC24E298D8EEF3A9460D9CEB9B9758EC74EEBF61C00F85C3BF01462EE1
 'use strict';
 import AssetTransactionController from '../assetTransaction.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
@@ -15,8 +15,8 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         this.assetTransactionService = assettransactionservice;
         this.domain = assettransactiondomain;
         this.warningMessOkClickAction = null;
-        this.isScreenViewOnly = this.userData.gtData.gtPwadmin.allowEditViewTransaction == "F" ||
-                            this.userData.menuAccessMap.GTfrmViewToolGTTransactions233.accessType == "V";
+        this.isScreenReadOnly = this.userData.gtData.gtPwadmin.allowEditViewTransaction == "F" ||
+                            this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233.accessType == "V";
 
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {

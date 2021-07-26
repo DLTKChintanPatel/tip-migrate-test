@@ -1,4 +1,4 @@
-// LINT_TAG 4C846B4D10D3468300660338E6366285B9DB850AFB81D0974ABE1BCEA8950662
+// LINT_TAG BF5A34FA33121551DB541974767C55E249DAF57D2465A6AE3347106CB41D0C49
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -28,30 +28,26 @@ class CaTypeRelReportTypeController extends CaTypeController {
         this.isAddingReportTypeRelation = true;
         this.gridContainer = "caTypeRelReportType";
         this.caTypeRelReportTypeListGenericName = this.enums.CA_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME;
-
-        this.setEditingBasedOnMenuItemAccess();
-
-        if (!this.relationIsScreenReadOnly) {
-            this.relationIsScreenReadOnly = this.domain.showHistory;
-        }
+        this.setEditingAccess();
 
         this.scope.$on('CA_SHOW_HISTORY_CHANGED', () => {
-            if (!this.relationIsScreenReadOnly) {
-                this.relationIsScreenReadOnly = this.domain.showHistory;
-            } else {
-                this.setEditingBasedOnMenuItemAccess();
-            }
+            self.setEditingAccess();
         });
 
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
+            self.setEditingAccess();
             self.loadGridData.call(self);
         });
         this.loadReportTypeList();
     }
 
-    setEditingBasedOnMenuItemAccess() {
+    setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.relationIsScreenReadOnly = true;
+            }
         } else {
             this.relationIsScreenReadOnly = true;
         }

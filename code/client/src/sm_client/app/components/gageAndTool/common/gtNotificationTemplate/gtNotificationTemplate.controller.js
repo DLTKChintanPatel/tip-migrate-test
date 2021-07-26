@@ -1,4 +1,4 @@
-// LINT_TAG 95685D2CA2E52DA7CD61FA09016F5F705D5BB9CBDDCF393330B6B28594FD2081
+// LINT_TAG 7F0C9CF0F2ADBCD64A6CC651784F3D4983047B5910E53F4CE9934C9805CACD38
 
 'use strict';
 import ComponentController from '../../../components.controller';
@@ -11,7 +11,7 @@ class gtNotificationTemplateController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.segmentScope = $scope;
 
-        this.viewOnly = !this.userData.menuAccessMap["GTfrmNotificationTemplate475"] || this.userData.menuAccessMap["GTfrmNotificationTemplate475"].accessType !== 'E';
+        this.viewOnly = !this.userData.gtData.gtAccessMap.GTfrmNotificationTemplate475 || this.userData.gtData.gtAccessMap.GTfrmNotificationTemplate475.accessType !== 'E';
 
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;

@@ -1,4 +1,4 @@
-// LINT_TAG 4EEE6EBD66E6D959EDFC5825D44FA268A5166E892A2F27B9B2A8FA877722F482
+// LINT_TAG 8B198BC25DDDA8E15D845071536547957FB32D1257840A1D8914DCF8F1BC4447
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -241,7 +241,7 @@ class QueryBuilderController extends ComponentController {
 
         this.onColumnChange("column-1", -3);
 
-        this.selectQueryId = "";
+        this.selectQueryId = 0;
         if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom && this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T') {
             // clear type/stockroom fields
             this.qbContext.addCol.gtTypeStockroom.gtType = '';
@@ -257,7 +257,7 @@ class QueryBuilderController extends ComponentController {
         if (this.qbContext && this.qbContext.clearFunction) {
             $log.info("clear called");
             $log.info("clearFunction: " + typeof this.qbContext.clearFunction);
-            this.qbContext.clearFunction.call();
+            this.qbContext.clearFunction.call(this.qbContext.ctx);
         }
     }
 

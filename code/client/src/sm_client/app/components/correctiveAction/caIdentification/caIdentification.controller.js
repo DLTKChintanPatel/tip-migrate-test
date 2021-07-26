@@ -1,4 +1,4 @@
-// LINT_TAG 25B554C9D510AB1E7E5EB5032CBE1A21F6D278EA331DBAF33A61B0356BD7F3BB
+// LINT_TAG E285D7A994B45391880708BC6CEB85C5E3042A14A20F2F9073495188D943F542
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2193,7 +2193,7 @@ class CaIdentificationController extends CorrectiveActionController {
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = (this.caRecord && this.caRecord.typeRev) ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
-            let caTypeBusinessUnit = (this.caRecord && this.caRecord.caType) ? this.caRecord.businessUnit : (this.domain.getCaType() ? this.domain.getCaType().businessUnit : null);
+            let caTypeBusinessUnit = this.domain.getCaType() ? this.domain.getCaType().businessUnit : null;
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   'caIdentification',
@@ -4713,15 +4713,17 @@ class CaIdentificationController extends CorrectiveActionController {
             "casn":         this.caRecord.casn,
             "businessUnit": this.caRecord.businessUnit
         };
-        this.caIdentificationService.getCaAssociatedPartNumbersList(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.associatedPartNumbersList = data.caAssociatedPartsList ? data.caAssociatedPartsList : [];
-                this.associatedPartNumbersListBeforeInsert = angular.copy(this.associatedPartNumbersList);
-                angular.element('#associatedPartNumbersModal').modal('show');
-            }
-        });
+        if (params.casn && params.businessUnit) {
+            this.caIdentificationService.getCaAssociatedPartNumbersList(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.associatedPartNumbersList = data.caAssociatedPartsList ? data.caAssociatedPartsList : [];
+                    this.associatedPartNumbersListBeforeInsert = angular.copy(this.associatedPartNumbersList);
+                    angular.element('#associatedPartNumbersModal').modal('show');
+                }
+            });
+        }
     }
 
     changeSelectedRow(gridContainer, index) {

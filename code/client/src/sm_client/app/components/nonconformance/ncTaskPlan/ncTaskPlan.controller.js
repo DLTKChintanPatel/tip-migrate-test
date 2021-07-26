@@ -1,4 +1,4 @@
-// LINT_TAG 6D9A869162507C6E738DC3AFF1A5A161FF54C407C08FDF2A6F17802053779DC2
+// LINT_TAG C7FF4BCD21AF8AC29DEF04CCC35E9F18DBD94940ABFA5BD8DC9A3A7AC3004928
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -258,7 +258,7 @@ class NcTaskPlanController extends NonconformanceController {
                         if (options.data.isEditable == false) {
                             options.isEditing = false;
                         } else {
-                            $('<div>')
+                            $('<div class="col-sm-8">')
                                 .appendTo(cellElement)
                                 .dxTextBox({
                                     "value":          options.data.assignTo,
@@ -268,9 +268,12 @@ class NcTaskPlanController extends NonconformanceController {
                                     }
                                 });
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
-                            template += `</i>`;
+                            template += `</i></div>`;
+                            template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                            template += `</i></div>`;
                             cellElement.append(self1.$compile(template)(self1.ncscope));
                         }
                     };
@@ -518,6 +521,8 @@ class NcTaskPlanController extends NonconformanceController {
                         e.cancel = false;
                     }
                 }
+            } else {
+                e.cancel = true;
             }
         };
         gridConfig.onCellPrepared = ( e ) =>{
@@ -1540,6 +1545,19 @@ class NcTaskPlanController extends NonconformanceController {
                 this.dispoTaskInsAttachSettings.isViewOnly = true;
                 this.resultsAttachSettings.isViewOnly = true;
             } else if (keys.length == 1) {
+                //Skill Validation if user does not have skill always return true and lock text area.
+                let clickedRow = datagrid.getSelectedRowsData().length == 1 ? datagrid.getSelectedRowsData()[0] : null;
+                let hasSkillz = clickedRow && !clickedRow.skillLevel;
+                if ( clickedRow && clickedRow.skillLevel ) {
+                    if ( this.skillLevels.indexOf( clickedRow.skillLevel ) >= 0 ) {
+                        hasSkillz = true;
+                    }
+                }
+                if ( ( !hasSkillz && this.ncPwadmin.allowTaskPlanWoSkill == '1' && this.ncRecord.ncStatus == 'WCL' ) || ( !hasSkillz && this.ncPwadmin.allowTaskPlanWoSkill == '0' ) ) {
+                    this.dispoTaskInsAttachSettings.isViewOnly = true;
+                    this.resultsAttachSettings.isViewOnly = true;
+                    return true;
+                }
                 isDisabled = keys[0].taskComplete == "T" ? true : isDisabled;
                 if (isInstruction) {
                     this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;

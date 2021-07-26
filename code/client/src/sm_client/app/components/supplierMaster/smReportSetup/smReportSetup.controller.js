@@ -1,4 +1,4 @@
-// LINT_TAG 724777A0FE27C0D380B57A13884777DEC026FA82F907B4D494CA3E656576B03F
+// LINT_TAG A501BD63192FEA6E8E54A31A557396FB5ED7ECC1F8A62263FDA90DD252E5886A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -694,24 +694,25 @@ class SmReportSetupController extends SupplierMasterController {
     }
 
     saveData() {
+        var self = this;
         if (this.validateRequiredField()) {
             //this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
+            if (this.smRecord.vqualEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
+                self.warningMessage = self.getVariMessage(this.vari[0].PLEASE_ENTER_A_VALID_EMAIL);
+                angular.element('#warningMess').modal('show');
+                return;
+            }
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.domain.getSupplierBusinessUnit();
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
             smRecordParams.siteCode = this.activateBySiteCode == true ? this.domain.getCurrentSiteCode() : "N/A";
             smRecordParams.rstatus = 'A';
-            var self = this;
             this.dataService.saveReportSetupRecord(smRecordParams)
                 .then(data => {
                     $log.info('Received: ', data);
                     let message = data.data.message;
                     if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            self.warningMessage = message;
-                        } else {
-                            self.warningMessage = self.vari[0][message];
-                        }
+                        self.warningMessage = self.getVariMessage(message);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.saveCustomElementsData(data.data.smRecord).then(() => {

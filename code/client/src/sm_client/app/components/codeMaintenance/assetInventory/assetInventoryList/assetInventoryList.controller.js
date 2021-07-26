@@ -1,4 +1,4 @@
-// LINT_TAG E9BF2A13AF50186949DE088FE62A657FB11467DB93560087F85B725A5C85E712
+// LINT_TAG 2DA4862F0FE2EFCE0AEBEB5F91E9DEC1C825F1560DD6A5DF2889A0EBA554899F
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -78,7 +78,9 @@ class AssetInventoryListController extends AssetInventoryController {
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+        });
     }
 
     cancelChanges() {
@@ -226,7 +228,7 @@ class AssetInventoryListController extends AssetInventoryController {
                 "updatedRecord":    "T",
                 "toolNum":          data.toolNum,
                 "toolNumRev":       data.toolNumRev,
-                "gtStatusCode":     data.gtStatusCode,
+                "toolNumStatus":    data.gtStatusCode,
                 "VNumber":          data.VNumber,
                 "location":         data.location,
                 "invDate":          data.invDate,
@@ -252,9 +254,10 @@ class AssetInventoryListController extends AssetInventoryController {
             };
         }
         this.domain.assetListGridData.push(row);
+        this.domain.currentGridResults.push(row);
         this.domain.currentSelectedRecord = row;
+        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
         this.updateGridRow();
-        this.findCurrentRecordIndex();
     }
 
     findCurrentRecordIndex () {
@@ -302,16 +305,19 @@ class AssetInventoryListController extends AssetInventoryController {
                 this.addToolRow(data);
             }
             this.domain.newRecord = false;
+            this.domain.toolNum = "";
         } else if (self.domain.newRecord) {
             let warningMessage = this.vari[0].DUPLICATE_ASSET_NUMBER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.domain.toolNum = "";
         }
     }
 
     updateNewRecord(data) {
         this.domain.currentSelectedRecord.toolNum = data.toolNum;
         this.domain.currentSelectedRecord.toolNumRev = data.toolNumRev;
-        this.domain.currentSelectedRecord.gtStatusCode = data.gtStatusCode;
+        this.domain.currentSelectedRecord.toolNumStatus = data.gtStatusCode;
         this.domain.currentSelectedRecord.VNumber = data.VNumber;
         this.domain.currentSelectedRecord.location = data.location;
         this.domain.currentSelectedRecord.invDate = data.invDate;
@@ -345,8 +351,10 @@ class AssetInventoryListController extends AssetInventoryController {
             "mode":          'cell',
             "allowUpdating": !this.domain.viewOnly
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.assetListGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
@@ -410,7 +418,9 @@ class AssetInventoryListController extends AssetInventoryController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
+        let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns(columns);
             if ( refreshColumnOnly ) {
                 return;
             }
@@ -457,7 +467,7 @@ class AssetInventoryListController extends AssetInventoryController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'location',
+                "dataField":    'locationCode',
                 "caption":      lang.LOCATION_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly',
@@ -506,7 +516,7 @@ class AssetInventoryListController extends AssetInventoryController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'stockRoom',
+                "dataField":    'location',
                 "caption":      lang.STOCK_ROOM_LOCATION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
@@ -595,7 +605,7 @@ class AssetInventoryListController extends AssetInventoryController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'stockRoom',
+                "dataField":    'location',
                 "caption":      lang.STOCK_ROOM_LOCATION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
@@ -664,7 +674,7 @@ class AssetInventoryListController extends AssetInventoryController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'stockRoom',
+                "dataField":    'location',
                 "caption":      lang.STOCK_ROOM_LOCATION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
