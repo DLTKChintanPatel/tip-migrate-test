@@ -1,4 +1,4 @@
-// LINT_TAG A3B09B0C0E1BF8F24B7C6705799A70C1ECF191B4A043994F6025CEC4D938276
+// LINT_TAG 62CA59AD70DA07274F053F5017315BFE6A44EB2859682A036AD4AD8DB44FA1AA
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -143,8 +143,19 @@ class ApqTaskPlanController extends AdvProductQualityController {
             if ( keys.length == 0) {
                 self.selectedApqTaskPlanRowIndex = self.selectedApqTaskPlanRowIndex ? self.selectedApqTaskPlanRowIndex : 0;
                 console.log("selecting from contentReady", self.selectedApqTaskPlanRowIndex);
-                e.component.selectRowsByIndexes(self.selectedApqTaskPlanRowIndex);
+                if (self.selectedApqTaskPlanRowIndex >= 0)
+                    e.component.selectRowsByIndexes(self.selectedApqTaskPlanRowIndex);
+                else if (self.apqTaskPlanGridData && self.apqTaskPlanGridData.length > 0) {
+                    self.selectedApqTaskPlanRowIndex = 0;
+                    e.component.selectRowsByIndexes(0);
+                }
                 self.updateViews();
+            } else if (self.apqTaskPlanGridData) {
+                let index = self.apqTaskPlanGridData.findIndex(element => element.taskCode === keys[0].taskCode);
+                if (index >= 0) {
+                    self.selectedApqTaskPlanRowIndex = index;
+                    e.component.selectRowsByIndexes(index);
+                }
             }
             self.initDragging( e.element, this );
         };
