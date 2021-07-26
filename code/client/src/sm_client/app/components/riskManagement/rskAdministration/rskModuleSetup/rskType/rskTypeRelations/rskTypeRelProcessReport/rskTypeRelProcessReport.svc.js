@@ -6,24 +6,32 @@ class RskTypeRelProcessReportService {
         this.dataService = dataService;
     }
 
+    getRskProcessReportList(params) {
+        return this.dataService.getRskProcessReportList(params).then(result => result.data);
+    }
+
+
     getRskTypeRelProcessReportList (params) {
         return this.dataService.getRskTypeRelProcessReportList (params).then(result => result.data);
     }
 
-    updateSaveRskTypeProcessCdRelRecord(params) {
-        return this.dataService.updateSaveRskTypeProcessCdRelRecord(params).then(result => result.data);
+    updateSaveRskTypeRelProcessReportRecord(params) {
+        return this.dataService.updateSaveRskTypeRelProcessReportRecord(params).then(result => result.data);
     }
 
-    deleteRskTypeProcessCdRelRecord(params) {
-        return this.dataService.deleteRskTypeProcessCdRelRecord(params).then(result => result.data);
+    deleteRskTypeRelProcessReportType(params) {
+        return this.dataService.deleteRskTypeRelProcessReportType(params).then(result => result.data);
     }
 
-    getGridColumns(lang) {
+    getGridColumns(lang,processRepeortTypes) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'reportSetupType',
-                caption: lang.REPORT_SETUP_TYPE
+                caption: lang.REPORT_SETUP_TYPE,
+                "lookup":    {
+                    "dataSource": processRepeortTypes
+                }
             },
             {
                 alignment: 'center',
