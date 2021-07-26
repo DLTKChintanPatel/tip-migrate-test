@@ -1,4 +1,4 @@
-// LINT_TAG 606CA14E71ABFCABC6F2DD540EE5D7EDD262032B5BDC722501FA1509F3D525D5
+// LINT_TAG BB0274658EC9283DEC9079E9423EF5A1FB3CB11CAEC5E71D3113ECD8CC296E5D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -141,7 +141,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
         }
         this.domain.disableReverseFunction = true;
-        this.domain.showCurrentStepOrderOnlySelected = false;
+        this.domain.showCurrentStepOrderOnlySelected = true;
         this.witnessComments = "";
         this.witnessQuantity = 0;
         this.witnessCompleteQuantity = 0;
@@ -2384,7 +2384,11 @@ class ShopFloorExecutionController extends ComponentController {
                             this.viewTimeGridData = [];
                         }
                         var dataGrid = getGridInstance(this.viewTimeGridContainer);
+                        var self = this;
                         setTimeout(function () {
+                            if (self.domain.showCurrentStepOrderOnlySelected) {
+                                self.filterTimeGridData();
+                            }
                             dataGrid.refresh();
                         }, 300);
                     }
@@ -2435,7 +2439,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.height = 500;
+        gridConfig.height = 670;
         return gridConfig;
     }
 
@@ -18452,21 +18456,21 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     toggleShowCurrentStepOrderOnly() {
-        console.log("Toggle-Clicked");
         this.domain.showCurrentStepOrderOnlySelected = !this.domain.showCurrentStepOrderOnlySelected;
         this.filterTimeGridData();
     }
 
     filterTimeGridData() {
-        //TODO: Need to test and implement properly
-
-        if (this.domain.showCurrentStepOrderOnlySelected) {
+        if (this.domain.showCurrentStepOrderOnlySelected && this.viewTimeGridData.length > 0) {
             this.viewTimeGridData = this.viewTimeGridData.filter(record =>
+                (record.workOrder == this.domain.currentOperationInfo.woOperationStepRecord.workOrder) &&
                 (record.operationCode == this.domain.currentOperationInfo.woOperationStepRecord.operationCode) &&
                 (record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder) &&
                 (record.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub));
+
+            var dataGrid = getGridInstance(this.viewTimeGridContainer);
+            dataGrid.refresh();
         } else {
-            //Not Tested
             this.getViewTimeData();
         }
     }
