@@ -107,6 +107,10 @@ class ShopFloorExecutionService {
         return this.dataService.deletePieceData( params ).then( result => result.data );
     }
 
+    getSavedCustomDataForAllRevision(params) {
+        return this.dataService.getSavedCustomDataForAllRevision(params).then(result => result.data);
+    }
+
     getWitnessHistListGridColumns(lang) {
         let columns = [
             {

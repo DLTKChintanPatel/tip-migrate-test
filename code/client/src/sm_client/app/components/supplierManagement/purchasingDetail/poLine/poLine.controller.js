@@ -1,4 +1,4 @@
-// LINT_TAG B1CE52BF9B2D3B006F18E1B4B51FA3C4EA8F7570E1B2BDF5AB53811F13BA691C
+// LINT_TAG 65A0AEB257CC82E8C289BA6F865B23D59C7E8D956DF7F73F55D5659F0A0B61B6
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -181,7 +181,7 @@ class PoLineController extends PurchasingDetailController {
         let self = this;
 
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        let isShipmentReadOnly = (this.poLineService.currentPOLine.shipments.length == 0);
+        let isShipmentReadOnly = (!this.poLineService.currentPOLine.shipments || this.poLineService.currentPOLine.shipments.length == 0);
         gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0], isShipmentReadOnly);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -216,10 +216,11 @@ class PoLineController extends PurchasingDetailController {
         };
 
         gridConfig['onSelectionChanged'] = (e) => {
-            this.getClauseNote(e.selectedRowsData[0]);
             if (!this.objectIsEmpty(e.selectedRowsData[0])) {
-                this.clauseNotesAttachSettings.attachmentGrp = e.selectedRowsData[0].attachmentGrp;
-                this.clauseNotesAttachSettings.businessUnit = e.selectedRowsData[0].businessUnit;
+                let clauseInfo = this.poLineService.clauseList.find(element => element.clauseCode === e.selectedRowsData[0].clauseCode);
+                this.getClauseNote(clauseInfo);
+                this.clauseNotesAttachSettings.attachmentGrp = clauseInfo.attachmentGrp;
+                this.clauseNotesAttachSettings.businessUnit = clauseInfo.businessUnit;
             }
             $log.info('onSelectionChanged', e);
         };
@@ -271,13 +272,13 @@ class PoLineController extends PurchasingDetailController {
             $log.info('onInitNewRow', e);
             e.data.releaseNumber = this.poLineService.currentPOLine.releaseNumber;
             e.data.poLine = this.poLineService.currentPOLine.poLine;
-            e.data.shipmentNumber = (this.poLineService.currentPOLine.shipments.length > 0) ? this.poLineService.currentPOLine.shipments[0].shipmentNumber : 0;
+            e.data.shipmentNumber = (this.poLineService.currentPOLine.shipments && this.poLineService.currentPOLine.shipments.length > 0) ? this.poLineService.currentPOLine.shipments[0].shipmentNumber : 0;
         };
 
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
             if (e.column && e.column.dataField == 'shipmentNumber') {
-                if (this.poLineService.currentPOLine.shipments.length == 0) {
+                if (!this.poLineService.currentPOLine.shipments || this.poLineService.currentPOLine.shipments.length == 0) {
                     e.cancel = true;
                 }
             }
@@ -299,6 +300,8 @@ class PoLineController extends PurchasingDetailController {
                     this.selectedClauseNote.descriptionText = data.text;
                 }, 0);
             });
+        } else {
+            this.selectedClauseNote.descriptionText = "";
         }
     }
 
@@ -431,6 +434,8 @@ class PoLineController extends PurchasingDetailController {
             e.row.data.purchaseNotesMtsn = clauseInfo.clauseMtsn;
             e.row.data.attachmentGrp = clauseInfo.attachmentGrp;
 
+            this.getClauseNote(clauseInfo);
+
             break;
         }
     }
@@ -459,7 +464,7 @@ class PoLineController extends PurchasingDetailController {
         params.poNumber = po;
         params.masterBusinessUnit = dataGrid.cellValue(0, "origBusinessUnit");
         params.shipmentNum = dataGrid.cellValue(0, "shipmentNumber");
-        if (this.poLineService.currentPOLine.shipments.length > 0) {
+        if (!this.poLineService.currentPOLine.shipments && this.poLineService.currentPOLine.shipments.length > 0) {
             let found = this.poLineService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
             if (!found) {
                 let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER;

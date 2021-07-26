@@ -1,4 +1,4 @@
-// LINT_TAG E346CA4D119A5DB4B1D304DE4E296F653360BE7B7B2B04CF959BA589D387D956
+// LINT_TAG 6EFA73E51420ABBC041B4534DC04D775508568BA536127F011EC4D0C63F297A1
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -226,7 +226,7 @@ class mdRoutingController extends masterDataController {
         this.newRouteCode = "";
         this.newRouteCodeDesc = "";
         this.newRouteCodeNumber = "";
-        this.mrpRouteRev = "";
+        this.mrpRouteRev = null;
         this.copyRoute = angular.copy(this.domain.routingData.routeCode);
         this.copyRoute.planNumber = null;
         this.copyRoute.planRevision = null;

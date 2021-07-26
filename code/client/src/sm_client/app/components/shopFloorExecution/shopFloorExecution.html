@@ -263,10 +263,9 @@
         <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement() || vm.domain.readonlyOpSteps"  ng-click="vm.groupManagementClicked()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
 	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.performReversedOperationStatusFromStarted()"> {{ vm.vari[0].REVERSE }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
-            <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || vm.domain.readonlyOpSteps" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
-            <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()" ng-disabled="!vm.domain.userHasSkill"> <span class="glyphicon glyphicon-time"></button>
-            <button id="clockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || !vm.domain.userHasSkill || vm.domain.readonlyOpSteps" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
-            <!-- NJP-TODO - Check new SFE pwadmin parameter "Allow Users to be clocked onto multiple Operations at the Same Time"     -->
+            <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || vm.domain.readonlyOpSteps" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || (vm.userData.businessUnitObj.allowMultiTime != 'T' && vm.userData.businessUnitObj.allowClockMultipleOp != 'T')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.initiateMultiClock()"> <span class="glyphicon glyphicon-time"></button>
+            <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' ||  vm.userData.businessUnitObj.allowClockMultipleOp == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.initiateClockOff()" ng-disabled="!vm.domain.userHasSkill"> <span class="glyphicon glyphicon-time"></button>
+            <button id="clockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || !vm.domain.userHasSkill || vm.domain.readonlyOpSteps" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' ||  vm.userData.businessUnitObj.allowClockMultipleOp == 'T' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.initiateClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
@@ -562,7 +561,7 @@
 
 <!--View Time Modal-->
 <div class="modal" id="viewClockedTime" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px; width: 1400px">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].VIEW_CLOCKED_TIME}}">
@@ -571,6 +570,14 @@
                         <input id="barCodeInputViewTimeModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'viewClockedTime')" ng-model="vm.barCodeInput" autofocus />
                     </div> 
                 </h5>
+                <div class="pull-right">
+                    <label>{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
+                    <label class="switch" style="vertical-align: middle;">
+                        <input id="showCurrentStepOrderOnly" type="checkbox" ng-click="vm.toggleShowCurrentStepOrderOnly()" ng-checked="vm.domain.showCurrentStepOrderOnlySelected"/>
+                        <span class="slider round"></span>
+                    </label>
+                    <button type="button" class="btn btn-primary" ng-click="vm.viewTimeModalClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                </div>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -609,9 +616,7 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary fixed-footer-button" ng-click="vm.viewTimeModalClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
+            <div class="modal-footer"></div>
         </div>
     </div>
 </div>
@@ -923,12 +928,18 @@
                         </div>
                     </div>
 
-                    <div ng-if="vm.enableCustomDataCapture && vm.pieceLevelElementsGridData && vm.pieceLevelElementsGridData.length > 0 && vm.pieceLevelDataCaptureView && vm.pieceLevelDataCaptureView.length > 0">
+                    <div ng-if="vm.enableCustomDataCapture && vm.pieceLevelElementsGridData  && vm.pieceLevelDataCaptureView && vm.pieceLevelDataCaptureView.length > 0">
                         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
+                        <div  style="display:inline-block; margin-left:10px">
+                            <input type="checkbox" ng-disabled="vm.showPieceDataHistory" ng-click="vm.getSavedPieceLevelData()" ng-model="vm.showActiveCustomElementValue" />
+                            <label>{{vm.vari[0].ACTIVE}}</label>
+                            <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.showPieceDataHistory" ng-click="vm.showPieceLevelDataHistory()">{{ vm.vari[0].SHOW_HISTORY }}</button>
+                            <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.showPieceDataHistory" ng-click="vm.showCurrentPieceLevelData()">{{ vm.vari[0].SHOW_CURRENT }}</button>
+                        </div>
                         <div class="pull-right" style="display:inline-block; margin-left:10px">
-                            <button class="btn" title="New" ng-if="vm.domain.currentOperationInfo.operation.allowEditPieceLevelData == 'T' && vm.pieceLevelElementsGridCanEdit"  ng-disabled="vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps" ng-click="vm.addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title= "delete" ng-if="vm.domain.currentOperationInfo.operation.allowEditPieceLevelData == 'T' && vm.pieceLevelElementsGridCanEdit"  ng-disabled="vm.isCustomElementEdited || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps" ng-click="vm.openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i>
+                            <button class="btn" title="New" ng-if="vm.domain.currentOperationInfo.operation.allowEditPieceLevelData == 'T' && vm.pieceLevelElementsGridCanEdit"  ng-disabled="vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps  || vm.showPieceDataHistory || !vm.showActiveCustomElementValue" ng-click="vm.addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title= "delete" ng-if="vm.domain.currentOperationInfo.operation.allowEditPieceLevelData == 'T' && vm.pieceLevelElementsGridCanEdit"  ng-disabled="vm.isCustomElementEdited || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps || vm.showPieceDataHistory || !vm.showActiveCustomElementValue || vm.disableDeletePieceRow" ng-click="vm.openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <tipgrid 
@@ -3150,5 +3161,7 @@
     </div>
 </div>
 
+
 <tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.formLoaded.ncWorkFlowHoldStatus"></tipncworkflowholdstatusprompt>
 <tipritraceselect lang="vm.vari[0]" pagescope="vm"></tipritraceselect> <!-- Note: no formLoaded because this has to be able to be opened from within Traceable Configuration-->
+<tipsfemultiopclock lang='vm.vari[0]' pagescope='vm'></tipsfemultiopclock>
