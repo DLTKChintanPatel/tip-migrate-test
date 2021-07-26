@@ -70,7 +70,7 @@ class PotentialAreasOfImpactController extends ComponentController {
             "gCategory":    angular.copy(record),
             "businessUnit": this.userData.businessUnit
         };
-        this.potentialAreasOfImpactService.saveUpdateGCategory(params).then(data => {
+        this.potentialAreasOfImpactService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(data => {
             $log.info("updateApprovalGroup:", data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
