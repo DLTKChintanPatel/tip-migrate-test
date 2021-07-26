@@ -1,4 +1,4 @@
-// LINT_TAG FDC715B6B9644573689BD0DB4BA4DB87863F347BB883E8B5F3E00E47FCF542CF
+// LINT_TAG A348A453BEAF3AB8F73E25CAE7B6A75B4D2C3DEE912DD53E44DB1CE25900819
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -86,6 +86,13 @@ class TmClassSchedulingController extends ComponentController {
 
     saveData(record) {
         if (record && this.validateData(record)) {
+            if (record.minAttendees && record.maxAttendees) {
+                if (record.minAttendees > record.maxAttendees) {
+                    let warningMessage = this.vari[0].MAX_ATTENDEES_MUST_BE_GREATER_THAN_OR_EQUAL_TO_MIN_ATTENDEES;
+                    this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
+            }
             saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
                 record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
