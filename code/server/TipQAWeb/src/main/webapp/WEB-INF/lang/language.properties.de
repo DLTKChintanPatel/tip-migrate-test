@@ -4129,6 +4129,7 @@ LOCK_MANUFACTURING_PROCESS_REFERENCE_FIELD=Lock Manufacturing Process Referenzfe
 PLEASER_SELECT_A_RECORD_BEFORE_SAVING=Bitte wählen Sie eine Bilanz durchzuführen, um und zu aktualisieren.
 EXTERNALLY_MANAGED=äußerlich Managed
 DUPLICATE_AQL_LOT_REACTIVATE=Eine doppelte AQL und Lot-Code vorhanden ist, möchten Sie es reaktivieren?
+DUPLICATE_SERIALIZED_TC_RECORD_EXIST=Ein Duplikat Upper Level-Konfiguration (aktiv oder inaktiv) ist bereits vorhanden. Bitte erneut eingeben.
 BY_COMMODITY_CODE=Von Commodity-Code
 ACTIVATE_FIRST_PASS_YIELD_DATA_COLLECTION_CAPABILITY=Aktivieren First Pass Yield Datenerfassung Capability
 STEP_ORDER_DESCRIPTION=Schritt Auftrag Beschreibung

@@ -4129,6 +4129,7 @@ LOCK_MANUFACTURING_PROCESS_REFERENCE_FIELD=El campo de referencia de proceso de 
 PLEASER_SELECT_A_RECORD_BEFORE_SAVING=Por favor, seleccione un registro con el fin de realizar y actualización.
 EXTERNALLY_MANAGED=externamente Gestionado
 DUPLICATE_AQL_LOT_REACTIVATE=Un duplicado NCA y el número de lote existe, ¿le gustaría volver a ponerlo?
+DUPLICATE_SERIALIZED_TC_RECORD_EXIST=Un duplicado de configuración de nivel superior (activo o inactivo) ya existe. Por favor, vuelva a entrar.
 BY_COMMODITY_CODE=Por Código de mercancía
 ACTIVATE_FIRST_PASS_YIELD_DATA_COLLECTION_CAPABILITY=Capacidad Activar Primer Paso recopilación de datos de rendimiento
 STEP_ORDER_DESCRIPTION=Paso Solicitar Descripción

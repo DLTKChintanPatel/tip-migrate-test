@@ -4129,6 +4129,7 @@ LOCK_MANUFACTURING_PROCESS_REFERENCE_FIELD=Processus de fabrication verrouillage
 PLEASER_SELECT_A_RECORD_BEFORE_SAVING=S'il vous plaît sélectionner un enregistrement afin d'effectuer et mise à jour.
 EXTERNALLY_MANAGED=Géré à l'extérieur
 DUPLICATE_AQL_LOT_REACTIVATE=Un double AQL et code de lot existe, voulez-vous le réactiver?
+DUPLICATE_SERIALIZED_TC_RECORD_EXIST=Un double niveau supérieur Configuration (actif ou inactif) existe déjà. S'il vous plaît entrez de nouveau.
 BY_COMMODITY_CODE=Par code de produit
 ACTIVATE_FIRST_PASS_YIELD_DATA_COLLECTION_CAPABILITY=Activer rendement de premier passage capacité de collecte de données
 STEP_ORDER_DESCRIPTION=Étape ordonner la description
