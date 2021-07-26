@@ -1,4 +1,4 @@
-// LINT_TAG BB0274658EC9283DEC9079E9423EF5A1FB3CB11CAEC5E71D3113ECD8CC296E5D
+// LINT_TAG 16BF218B0B6BF6CFB2FD8876CAB492D897C178DCD29A84C384A32BA324063B22
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -141,7 +141,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
         }
         this.domain.disableReverseFunction = true;
-        this.domain.showCurrentStepOrderOnlySelected = true;
+        this.domain.showCurrentStepOrderOnlySelected = this.getCachedCurrentStepOrderOnlySelectedValue();
         this.witnessComments = "";
         this.witnessQuantity = 0;
         this.witnessCompleteQuantity = 0;
@@ -18455,8 +18455,23 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    getCachedCurrentStepOrderOnlySelectedValue() {
+        let dataKey = 'isCurrentStepOrderOnly_' + this.userData.loginId;
+        if (localStorage.getItem(dataKey) === null) {
+            localStorage[dataKey] = "true";
+        }
+
+        return JSON.parse(localStorage[dataKey]) === true ? true : false;
+    }
+
+    setCachedCurrentStepOrderOnlySelectedValue(value) {
+        let dataKey = 'isCurrentStepOrderOnly_' + this.userData.loginId;
+        localStorage[dataKey] = value.toString();
+    }
+
     toggleShowCurrentStepOrderOnly() {
         this.domain.showCurrentStepOrderOnlySelected = !this.domain.showCurrentStepOrderOnlySelected;
+        this.setCachedCurrentStepOrderOnlySelectedValue(this.domain.showCurrentStepOrderOnlySelected);
         this.filterTimeGridData();
     }
 
