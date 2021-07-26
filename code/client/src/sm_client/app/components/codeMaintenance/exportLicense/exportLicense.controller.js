@@ -1,4 +1,4 @@
-// LINT_TAG 1FD774EB54816B76CFFDB2A42EAF9CB3335D21C93CB03CAECE1DE02BFBBEE62E
+// LINT_TAG 7A92CE9D5D40F1A17390DF66E0CABA9135731378A22BB4EBD1FBE295DDFE7315
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -151,7 +151,7 @@ class ExportLicenseController extends ComponentController {
     }
 
     isValidExpLicenceExpireDate(prepareDate, expireDate) {
-        return !prepareDate || !expireDate || !(prepareDate > expireDate);
+        return !prepareDate || !expireDate || !(this.frmtDateToDateWithoutTime(prepareDate) > this.frmtDateToDateWithoutTime(expireDate));
     }
 
     validateCreatingData() {
