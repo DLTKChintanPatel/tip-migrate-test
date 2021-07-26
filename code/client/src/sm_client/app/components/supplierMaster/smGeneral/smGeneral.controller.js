@@ -1,4 +1,4 @@
-// LINT_TAG 364BF1F87FE48D7D3736D7F15F155FB3283940B4895736D4E574710B11E019D0
+// LINT_TAG 30A9F00E118F92B5C0FA33CDB98D9D4B7F0083A2AFEF043DD5E414EBC921085C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -882,7 +882,7 @@ class SmGeneralController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if ((this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V")) {
+        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }
