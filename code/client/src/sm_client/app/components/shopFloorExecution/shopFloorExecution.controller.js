@@ -1,4 +1,4 @@
-// LINT_TAG 606CA14E71ABFCABC6F2DD540EE5D7EDD262032B5BDC722501FA1509F3D525D5
+// LINT_TAG 86B8C8550CC1F038A6B50F3D53D3E076B6CE0419E16C3E2D6FAB38CAF7C6CA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -117,6 +117,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.printOneReportForEachSerial = false;
         this.lowerLevelRowsSelected = false;
         this.lowerLevelTransactMaterialRowsSelected = false;
+        this.disableDeletePieceRow = true;
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -3092,6 +3093,11 @@ class ShopFloorExecutionController extends ComponentController {
                 if (keys.length == 0) {
                     e.component.selectRowsByIndexes(0);
                     this.currentSelectedPieceRecord = pieceLevelElementsGridData[0];
+                    if (this.currentSelectedPieceRecord  && this.currentSelectedPieceRecord.pieceSequence != null) {
+                        this.disableDeletePieceRow = false;
+                    } else {
+                        this.disableDeletePieceRow = true;
+                    }
                 } else {
                     e.component.selectRows(this.currentSelectedPieceRecord, false);
                 }
@@ -3156,6 +3162,11 @@ class ShopFloorExecutionController extends ComponentController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
         dataGrid.selectRows(this.currentSelectedPieceRecord, false);
+        if (this.currentSelectedPieceRecord && this.currentSelectedPieceRecord.pieceSequence != null) {
+            this.disableDeletePieceRow = false;
+        } else {
+            this.disableDeletePieceRow = true;
+        }
     }
 
     refreshMapSource() {
@@ -5170,19 +5181,19 @@ class ShopFloorExecutionController extends ComponentController {
                         if (this.ClockOffCompletingSFEOP) {
                             this.getClockState().then(() => {
                                 if (this.clockOnActive && data.data.isStepComplete == true) {
-                                    if (this.userData.businessUnitObj.allowMultiTime != "T") {
-                                        this.domain.offClockOffWarn = true;
-                                        this.clockOff().then(() => {
-                                            this.domain.offClockOffWarn = false;
-                                            this.advanceOperation(groupManagementInfo);
-                                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
-                                        });
-                                    } else {
-                                        this.performMultiClock().then(() => {
-                                            this.advanceOperation(groupManagementInfo);
-                                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
-                                        });
-                                    }
+                                    // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
+                                    this.domain.offClockOffWarn = true;
+                                    this.clockOff().then(() => {
+                                        this.domain.offClockOffWarn = false;
+                                        this.advanceOperation(groupManagementInfo);
+                                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                    });
+                                    // } else {
+                                    //     this.performMultiClock().then(() => {
+                                    //         this.advanceOperation(groupManagementInfo);
+                                    //         this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                    //     });
+                                    // }
                                 } else {
                                     this.advanceOperation(groupManagementInfo);
                                     this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
@@ -14401,12 +14412,14 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 case 'clock':
                     if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || this.userData.businessUnitObj.allowMultiTime == 'T'
+                        || this.userData.businessUnitObj.allowClockMultipleOp == 'T'
                         || (this.domain.sfeClockState && this.domain.sfeClockState.transactType != 'O'))) {
                         this.performActionFromBarcode("clockOnButton", true);
                     } else if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || this.userData.businessUnitObj.allowMultiTime == 'T'
+                        || this.userData.businessUnitObj.allowClockMultipleOp == 'T'
                         || !this.domain.sfeClockState || this.domain.sfeClockState.transactType == 'O')) {
                         this.performActionFromBarcode("clockOffButton", true);
-                    } else if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || this.userData.businessUnitObj.allowMultiTime != 'T')) {
+                    } else if (!(this.userData.businessUnitObj.activateTimeCharging == 'F' || (this.userData.businessUnitObj.allowMultiTime != 'T' && this.userData.businessUnitObj.allowClockMultipleOp != 'T'))) {
                         this.performActionFromBarcode("multiTimeClockOnButton", true);
                     }
                     break;
