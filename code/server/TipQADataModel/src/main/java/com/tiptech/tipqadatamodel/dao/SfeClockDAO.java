@@ -1,4 +1,4 @@
-// LINT_TAG 2B1FE5CF2B2416B16CB87CEBDA60B4CE4B8FEE197C975C771AF47CEA37C09F5C
+// LINT_TAG 25F01269AFE2E3911962BD0743DF2A8A96C0DE5F3E88E5A1FD9B274BB3393FC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,7 +66,7 @@ public class SfeClockDAO extends BaseDAO {
 
     public List<SfeClockSubDTO> getSfeMultipleOperationClockWarningData(String loginId, String businessUnit, String transactType) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("Select\n");
+        sb.append("Select DISTINCT\n");
         sb.append("sc.WORK_ORDER,\n");  //0
         sb.append("sc.OPERATION_CODE,\n");
         sb.append("sc.CLOCK_SN,\n");
