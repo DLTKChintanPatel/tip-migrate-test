@@ -1,4 +1,4 @@
-// LINT_TAG 73B2201F8792A7F485278ACE5A70BD90D75947F513B4978FE61202CABAFC0C41
+// LINT_TAG 36CDF581FF332AC7756866E14005AC1E88B02324CB5BE89B7FA6DAEEFB3D67E9
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -395,7 +395,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.domain.accessMap.tsSubtierlist7 == "V") {
+        if (this.domain.accessMap.tsSubtierlist7 == "V") {
             this.setScreenViewOnly();
         }
     }

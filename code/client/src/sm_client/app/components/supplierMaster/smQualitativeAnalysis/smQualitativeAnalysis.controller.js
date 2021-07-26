@@ -1,4 +1,4 @@
-// LINT_TAG FADBFD0613C047DA222918F6E2CE0C35F67FA8AC45BD642EB9554C35A0516923
+// LINT_TAG D1F7667747AA75A683CA88EA9344C6FE437460630B3FD5DB28F55F333200FA1C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -384,7 +384,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }
