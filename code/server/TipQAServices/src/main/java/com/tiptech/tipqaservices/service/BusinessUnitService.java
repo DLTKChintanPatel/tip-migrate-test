@@ -1,4 +1,4 @@
-// LINT_TAG DB6EC7C18465261DE049EDD7E8F0AFF4C0B73D7686FBC7F4FFFD4B9DF85F8A9F
+// LINT_TAG 4B37F2E3A3E63EFC12E8BE475C251301AEEFB370CEB09C92D54BDFA5DC647F2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -218,7 +218,7 @@ public class BusinessUnitService {
         if (gBusinessUnit != null) {
             String allowQueryLbuCodeMaint = !isNull(userInfo) && !isNull(userInfo.getConsolidatedSecurityGroup()) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
             if (gBusinessUnit.getParentBu() != null) {
-                if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
+                if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
                     if ("T".equals(allowQueryLbuCodeMaint)) {
                         List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
                         for (GBusinessUnit bu : childBusinessUnits) {

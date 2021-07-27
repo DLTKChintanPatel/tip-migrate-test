@@ -10802,3 +10802,4 @@ DUPLICATE_RSK_TYPE_TO_PROCESS_REPORT_TYPE_REL=A duplicate RSK Type to Process Re
 ENTER_FME_TYPE=Enter an FME Type
 REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD = Require a linked CA to be Closed when Completing an individual Task Plan Record
 FME_SUMMARY = Summary
+ACTIVATE_MULTI_CLOCK_WARNING=You have selected to "Allow Users to be clocked onto multiple Operations at the Same Time". Once this parameter is checked, it cannot be unchecked.
