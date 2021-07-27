@@ -16,7 +16,7 @@ public class SfeClockSubDTO extends SfeClock {
         super(element);
         this.firstname = (String) element[16];
         this.lastname = (String) element[17];
-        this.lastname = (String) element[18];
+        this.stepOrderDesc = (String) element[18];
     }
 
     public String getFirstname() {
