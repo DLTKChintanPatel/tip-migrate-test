@@ -14,7 +14,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o210723a';
+  filename := 'o210727b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -29,7 +29,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 		
 		BEGIN
-	      Execute Immediate 'alter table FME_TYPE_HIST modify BUSINESS_UNIT varchar2(3 char);
+	      Execute Immediate 'alter table FME_TYPE_HIST modify BUSINESS_UNIT varchar2(3 char)';
 	    EXCEPTION
 	      WHEN column_not_exists THEN
 	        NULL;
