@@ -1,4 +1,4 @@
-// LINT_TAG 9E2E3B125F6572800816C3E4D2528A1D1219359F4D5D085FE5A3A4288F34146C
+// LINT_TAG DD9019259614F35E54CDE10D7B30B49D7D69F545854408B7173C94451A95E802
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -26,7 +26,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
         this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.viewPieceGrid = false;
-        this.disableEditPieceLevelData = true;
         this.customRecordRev = "";
         this.originalTimeLapseEvents = [];
         this.invItemNumberGridData = [];
@@ -40,6 +39,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             if (self.domain.currentSelectedOperationRecord.goperationPk) {
                 self.screenIsViewOnly = false;
                 self.viewPieceGrid = false;
+                self.disableEditPieceLevelData = true;
                 self.loadElements();
             } else {
                 self.screenIsViewOnly = true;
@@ -62,6 +62,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.initializeVariables();
         if (this.domain.currentSelectedOperationRecord.goperationPk) {
             this.screenIsViewOnly = false;
+            this.disableEditPieceLevelData = true;
             this.initializeCustomVariable();
             this.loadElements();
         } else {
