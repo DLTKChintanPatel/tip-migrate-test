@@ -10658,7 +10658,6 @@ REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_A_RSK_RECORD = Require All 
 TRANSFER_TASK_PLAN_RECORD_TEXT_WHEN_CREATING_A_CA = Transfer Task Plan Record Text When Creating a CA
 USE_RSK_TYPE_TO_CA_TYPE_RELATION = Use RSK Type to CA Type Relation
 ALLOW_INDIVIDUAL_RSK_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_RECORD_REQUIRES_AS_CA_AND_NO_CA_HAS_BEEN_CREATED = Allow Individual RSK Task Plan Records to be Completed when Record Requires as CA and no CA has been created.
-REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD = Require_a_linked_CA_to_be_Closed_when_Completing_an_individual_Task_Plan_Record
 ENTER_VALID_MODULE = Please enter a valid Module before continuing.
 ENTER_VALID_DOCUMENT_NUMBER = Please enter a valid Document Number before continuing.
 LANGUAGE = Language
@@ -10800,4 +10799,5 @@ EXPORT_LICENSE_PREPARE_EXPIRE_WARN = The Date Prepared should be less than or eq
 MAX_ATTENDEES_MUST_BE_GREATER_THAN_OR_EQUAL_TO_MIN_ATTENDEES = Max. Attendees must be greater than or equal to Min. Attendees
 RSK_TYPE_CA_TYPE_REL_NOT_FOUND=RSK Type to CA Type Relationship not found.
 DUPLICATE_RSK_TYPE_TO_PROCESS_REPORT_TYPE_REL=A duplicate RSK Type to Process Report Type Relationship already exists in the database. Please re-enter.
-
+ENTER_FME_TYPE=Enter an FME Type
+REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD = Require a linked CA to be Closed when Completing an individual Task Plan Record
