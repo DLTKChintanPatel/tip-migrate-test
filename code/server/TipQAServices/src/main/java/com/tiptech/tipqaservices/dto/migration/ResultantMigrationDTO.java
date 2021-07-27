@@ -1,4 +1,4 @@
-// LINT_TAG 1A612799D3B5ACCBC18AE345C0FADC33DE90D90C5E286FE2CCC0DBB289655FB
+// LINT_TAG 9AEC3B684A28C7C7D5DB8F9026DB1BA0AEA2F40EDEA463B08A16B26AE22C95D1
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -27,7 +27,6 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,7 +61,7 @@ public class ResultantMigrationDTO {
     private List<GtToolFamily> gtToolFamilyList = new ArrayList<>();
     private List<GtStockRoom> gtStockRoomList = new ArrayList<>();
     private List<CaProcessReport> caProcessReportList = new ArrayList<>();
-    private List<AttachmentRequestDTO> attachments = new ArrayList<>();
+    private List<MigrationAttachmentDTO> attachments = new ArrayList<>();
     private List<ApqProcessReport> apqProcessReportList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
@@ -295,13 +294,13 @@ public class ResultantMigrationDTO {
 
     public void setCaProcessReportList(List<CaProcessReport> caProcessReportList) {
         this.caProcessReportList = caProcessReportList;
-    } 
+    }
 
-    public List<AttachmentRequestDTO> getAttachments() {
+    public List<MigrationAttachmentDTO> getAttachments() {
         return attachments;
     }
 
-    public void setAttachments(List<AttachmentRequestDTO> attachments) {
+    public void setAttachments(List<MigrationAttachmentDTO> attachments) {
         this.attachments = attachments;
     }
 

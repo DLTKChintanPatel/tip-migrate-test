@@ -1,4 +1,4 @@
-// LINT_TAG 66CA980B4F2F531784F73400A904BF07D8ACE017BF9DFC800BAE1734E9B99514
+// LINT_TAG 1E572665E691027545AB5E1795C84170F9D218C2FD9075D4B338A5D89B567C89
 package com.tiptech.tipqaservices.dto.migration;
 
 import java.util.HashSet;
@@ -37,6 +37,7 @@ public class ExportTracker {
     private Set<String> stockRoomSet = new HashSet<>();
     private Set<String> caProcessReportSet = new HashSet<>();
     private Set<String> apqProcessReportSet = new HashSet<>();
+    private Set<String> attachmentSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -299,5 +300,13 @@ public class ExportTracker {
 
     public void setApqProcessReportSet(Set<String> apqProcessReportSet) {
         this.apqProcessReportSet = apqProcessReportSet;
+    }
+
+    public Set<String> getAttachmentSet() {
+        return attachmentSet;
+    }
+
+    public void setAttachmentSet(Set<String> attachmentSet) {
+        this.attachmentSet = attachmentSet;
     }
 }

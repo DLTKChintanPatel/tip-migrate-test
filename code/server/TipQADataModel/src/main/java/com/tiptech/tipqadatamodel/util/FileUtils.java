@@ -1,4 +1,4 @@
-// LINT_TAG 97955AA4A7F1E3106208CEF2CFE587EBC890E00641767D65843E2EDAE247ECA4
+// LINT_TAG 86E890E95E81DD6CC1E7F29D75100DCF2653B676F5A402A999BA2C0C911DF778
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -196,7 +196,6 @@ public final class FileUtils {
         return new ArrayList<>();
     }
 
-    //https://www.codejava.net/java-se/file-io/programmatically-extract-a-zip-file-using-java
     public static void unzip(MultipartFile file, String destDirectory) throws IOException {
         File destDir = new File(destDirectory);
         if (!destDir.exists()) {
@@ -206,6 +205,7 @@ public final class FileUtils {
         ZipEntry entry = zipIn.getNextEntry();
         // iterates over entries in the zip file
         while (entry != null) {
+            validateZipEntry(destDir, entry);
             String filePath = destDirectory + File.separator + entry.getName();
             if (!entry.isDirectory()) {
                 // if the entry is a file, extracts it
@@ -227,6 +227,11 @@ public final class FileUtils {
      * @throws IOException
      */
     private static void extractFile(ZipInputStream zipIn, String filePath) throws IOException {
+        File file = new File(filePath);
+        File parent = file.getParentFile();
+        if(!parent.isDirectory()) {
+            parent.mkdirs();
+        }
         BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(filePath));
         byte[] bytesIn = new byte[2048];
         int read;
@@ -234,6 +239,18 @@ public final class FileUtils {
             bos.write(bytesIn, 0, read);
         }
         bos.close();
+    }
+
+    private static void validateZipEntry(File destinationDir, ZipEntry zipEntry) throws IOException {
+        File destFile = new File(destinationDir, zipEntry.getName());
+
+        String destDirPath = destinationDir.getCanonicalPath();
+        String destFilePath = destFile.getCanonicalPath();
+        // This will guard against writing files to the file system outside of the target folder.
+        // This vulnerability is called Zip Slip and you can read more about it here: https://snyk.io/research/zip-slip-vulnerability
+        if (!destFilePath.startsWith(destDirPath + File.separator)) {
+            throw new IOException("Entry is outside of the target dir: " + zipEntry.getName());
+        }
     }
 
 }

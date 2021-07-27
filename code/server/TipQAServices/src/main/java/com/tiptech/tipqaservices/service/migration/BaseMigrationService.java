@@ -1,10 +1,10 @@
-// LINT_TAG 33D8F9E9A44D36C0CF62AC5030D70D2FBA25AB5E3ABE75398935B2C13D4A14E6
+// LINT_TAG 92B17AF2D5E0CBE6566272C9A464B2449227A393C8BB50FEAFED4277FBB665B7
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 
 public class BaseMigrationService {
-    public ImportTracker.OPERATION_TYPE getOperationType(boolean recordExists, ImportTracker tracker) {
+    protected ImportTracker.OPERATION_TYPE getOperationType(boolean recordExists, ImportTracker tracker) {
         return !recordExists ? ImportTracker.OPERATION_TYPE.INSERT
                     : (tracker.getConfiguration().isOverwriteIfRecordExists() ? ImportTracker.OPERATION_TYPE.OVERWRITE: null);
     }

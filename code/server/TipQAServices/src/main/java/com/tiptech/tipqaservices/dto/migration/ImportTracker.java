@@ -1,7 +1,10 @@
-// LINT_TAG FD939A1ABC5EF6C50FB5A45011E3605BB7B0B7FF32F1B5F64F8A76EE71442ECD
+// LINT_TAG D3BC99C697E6FD4C0165DEEEA7A6AD744DD65D2FE113DF4B3C8D4A69174582EA
 package com.tiptech.tipqaservices.dto.migration;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class ImportTracker {
@@ -12,6 +15,7 @@ public class ImportTracker {
         OVERWRITE("overwriting", "overwritten");
         public final String Continuous;
         public final String PastParticiple;
+
         OPERATION_TYPE(String continuous, String pastParticiple) {
             this.Continuous = continuous;
             this.PastParticiple = pastParticiple;
@@ -20,6 +24,8 @@ public class ImportTracker {
 
     private String temporaryExtractDirPath;
     private Set<String> importedNodeSet = new HashSet<>();
+    private Map<String, List<MigrationAttachmentDTO>> attachmentListByAttachmentKey = new HashMap<>();
+    private Map<String, Long> importedAttachmentGrpMap = new HashMap<>();
     private ImportConfiguration configuration = new ImportConfiguration();
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -29,6 +35,22 @@ public class ImportTracker {
 
     public void setTemporaryExtractDirPath(String temporaryExtractDirPath) {
         this.temporaryExtractDirPath = temporaryExtractDirPath;
+    }
+
+    public Map<String, List<MigrationAttachmentDTO>> getAttachmentListByAttachmentKey() {
+        return attachmentListByAttachmentKey;
+    }
+
+    public void setAttachmentListByAttachmentKey(Map<String, List<MigrationAttachmentDTO>> attachmentListByAttachmentKey) {
+        this.attachmentListByAttachmentKey = attachmentListByAttachmentKey;
+    }
+
+    public Map<String, Long> getImportedAttachmentGrpMap() {
+        return importedAttachmentGrpMap;
+    }
+
+    public void setImportedAttachmentGrpMap(Map<String, Long> importedAttachmentGrpMap) {
+        this.importedAttachmentGrpMap = importedAttachmentGrpMap;
     }
 
     public Set<String> getImportedNodeSet() {
@@ -56,7 +78,7 @@ public class ImportTracker {
     }
 
     public void logSaveSuccessful(String recordType, String recordDetails, OPERATION_TYPE opType) {
-        this.migrationLoggerService.info(recordType + "(" + recordDetails + ") has been "+ opType.PastParticiple + " successfully.");
+        this.migrationLoggerService.info(recordType + "(" + recordDetails + ") has been " + opType.PastParticiple + " successfully.");
     }
 
     public void logDuplicate(String recordType, String recordDetails) {
@@ -64,6 +86,6 @@ public class ImportTracker {
     }
 
     public void logException(String recordType, String recordDetails, OPERATION_TYPE opType, Exception ex) {
-        this.migrationLoggerService.error("Error encountered while "+ opType.Continuous + " " + recordType + " (" + recordDetails + ").", ex);
+        this.migrationLoggerService.error("Error encountered while " + opType.Continuous + " " + recordType + " (" + recordDetails + ").", ex);
     }
 }

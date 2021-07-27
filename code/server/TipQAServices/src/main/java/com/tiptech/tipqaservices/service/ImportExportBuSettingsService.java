@@ -98,8 +98,10 @@ import com.tiptech.tipqaservices.dto.migration.GSampleLevelMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GSamplePlanMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportConfiguration;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.MigrationAttachmentDTO;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
+import com.tiptech.tipqaservices.service.migration.AttachmentMigrationService;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -183,6 +185,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private SupplierCategoryService supplierCategoryService;
+
+    @Autowired
+    private AttachmentMigrationService attachmentMigrationService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -775,6 +780,7 @@ public class ImportExportBuSettingsService {
                 com.tiptech.tipqadatamodel.util.FileUtils.unzip(file, importTracker.getTemporaryExtractDirPath());
                 ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
                 populateMigrationDtoFromExtractedFolder(importTracker, migrationDTO);
+                attachmentMigrationService.populateAttachmentGrpMapForImport(importTracker, migrationDTO);
                 importDataFromMigrationDtoToDb(migrationDTO, importTracker);
             } catch (IOException | ClassNotFoundException e) {
                 e.printStackTrace();
@@ -866,7 +872,7 @@ public class ImportExportBuSettingsService {
         migrationDTO.setGtToolFamilyList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily.getFileName() + ".json", GtToolFamily.class));
         migrationDTO.setGtStockRoomList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom.getFileName() + ".json", GtStockRoom.class));
         migrationDTO.setCaProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport.getFileName() + ".json", CaProcessReport.class));
-        migrationDTO.setAttachments(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO.getFileName() + ".json", AttachmentRequestDTO.class));
+        migrationDTO.setAttachments(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO.getFileName() + ".json", MigrationAttachmentDTO.class));
         migrationDTO.setApqProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName() + ".json", ApqProcessReport.class));
         System.out.println(migrationDTO);
     }

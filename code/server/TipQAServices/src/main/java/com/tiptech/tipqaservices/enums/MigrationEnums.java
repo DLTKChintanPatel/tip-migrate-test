@@ -1,8 +1,9 @@
-// LINT_TAG BEB8DDD27C04D7B7EC44323889F061BD56BC90FE869DA40240E5441F7224DDBE
+// LINT_TAG F5D03BF783438F16839BEF101376AB6296C8C66149CBCD848018B0FF6CD9B5B6
 package com.tiptech.tipqaservices.enums;
 
 public final class MigrationEnums {
     public enum BU_MIGRATION_OBJECTS {
+        AttachmentDir("attachments"),
         GNotificationTemplate("gnotificationtemplate"),
         GTaskCode("gtaskcode"),
         GCauseCodes("gcausecodes"),
