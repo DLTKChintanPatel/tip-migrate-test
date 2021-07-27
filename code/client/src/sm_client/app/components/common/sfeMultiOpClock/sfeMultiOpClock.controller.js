@@ -1,4 +1,4 @@
-// LINT_TAG 7A86F4053AF57D4B90F2E8BD2E0D54112C587B5952AF3DB7488A654EFB04B6A8
+// LINT_TAG 8030461949112CC9B1729BA706E0CF867F8058F0C0C1FB7041FCBA924C286628
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -32,7 +32,7 @@ class SfeMultiOpClockController extends ComponentController {
     openMultipleOperationClockWarningModal(gridData) {
         this.multipleOperationClockOnWarningGridData = gridData ? gridData : this.multipleOperationClockOnWarningGridData;
         this.clockedOperationsFromDifferentdWo = [];
-        if (this.sfeDomain) {
+        if (this.sfeDomain && this.sfeDomain.currentOperationInfo && this.sfeDomain.currentOperationInfo.woOperationStepRecord) {
             this.clockedOperationsFromDifferentdWo = this.multipleOperationClockOnWarningGridData.filter(record => record.workOrder != this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder);
         }
         this.clockPksFromDifferentWo = this.clockedOperationsFromDifferentdWo.map(record => record.sfeClockPk);
@@ -70,11 +70,6 @@ class SfeMultiOpClockController extends ComponentController {
                 }
             }
             self.mutiOpClockWarningSelectedRows = e.selectedRowsData;
-        };
-
-        gridConfig['stateStoring'] = initGridStateStoring(self, self.multipleOperationClockOnWarningGridContainer, self.multipleOperationClockOnWarningGridGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.multipleOperationClockOnWarningGridContainer, self.multipleOperationClockOnWarningGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
