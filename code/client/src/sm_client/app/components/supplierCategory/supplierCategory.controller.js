@@ -1,4 +1,4 @@
-// LINT_TAG 298756B6C1E73F6847CC4F815BA30ECD7DFBC0AF2F5B5456412CCA4A4182AE11
+// LINT_TAG 1D7B24F57818B6598F845E91D1EF701A5806909A06C8299C663528D43FA1635B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -948,6 +948,7 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
             e.component.columnOption("qicCode", "allowEditing", false);
+            this.updateQualitativeGridEditFlags();
         };
         qualitativeGridConfig['onRowUpdating'] = (e) => {
             $log.info('onRowUpdating', e);
@@ -959,15 +960,14 @@ class SupplierCategoryController extends ComponentController {
             //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
             //     angular.element('#warningMess').modal('show');
             // }
-            this.isQicWeightsUpdating = true;
-            this.domain.saveDataDisable = false;
+            this.updateQualitativeGridEditFlags();
         };
         qualitativeGridConfig['onRowRemoving'] = (e) => {
             //using direct calculation on removing instead of qualitativeTotal
             //reason explained in comment block for "onRowInserting" AEF 3/14/2018
             $log.info('onRowRemoving', e);
             this.qiTotal = parseInt(this.qiTotal) - parseInt(e.data.qicWeight);
-            this.isQicWeightsUpdating = true;
+            this.updateQualitativeGridEditFlags();
             // if ( self.qiTotal != 100 ) {
             //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
             //     angular.element('#warningMess').modal('show');
@@ -982,6 +982,7 @@ class SupplierCategoryController extends ComponentController {
             e.component.columnOption("qicCode", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.srCategory = angular.uppercase(this.srCategory);
+            this.updateQualitativeGridEditFlags();
         };
         qualitativeGridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
@@ -995,7 +996,7 @@ class SupplierCategoryController extends ComponentController {
                 this.qiTotal = 0;
             }
             this.qiTotal = parseInt(this.qiTotal) + parseInt(e.data.qicWeight);
-            this.isQicWeightsUpdating = true;
+            this.updateQualitativeGridEditFlags();
             // if ( self.qiTotal != 100 ) {
             //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
             //     angular.element('#warningMess').modal('show');
@@ -1003,9 +1004,8 @@ class SupplierCategoryController extends ComponentController {
         };
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
-            this.isQicWeightsUpdating = true;
             this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
-            this.domain.saveDataDisable = false;
+            this.updateQualitativeGridEditFlags();
         };
 
         qualitativeGridConfig.stateStoring = initGridStateStoring(self, self.qicWeightsGridContainer, self.qicWeightsGridGenericName);
@@ -1014,6 +1014,11 @@ class SupplierCategoryController extends ComponentController {
         };
 
         return qualitativeGridConfig;
+    }
+
+    updateQualitativeGridEditFlags() {
+        this.isQicWeightsUpdating = true;
+        this.domain.dataModified();
     }
 
     parseFloat(val) {
@@ -1114,12 +1119,13 @@ class SupplierCategoryController extends ComponentController {
 
     cancelData() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.setUpdatingFlagsToFalse();
-            this.domain.resetDataModifiedFlags();
-            this.domain.isCategoryCreating = false;
             this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
             this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
             this.updateCategoryInfo();
+            this.refreshUpdatedGrids();
+            this.setUpdatingFlagsToFalse();
+            this.domain.resetDataModifiedFlags();
+            this.domain.isCategoryCreating = false;
             this.$timeout(()=>{
                 this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
             }, 100);
@@ -1689,6 +1695,13 @@ class SupplierCategoryController extends ComponentController {
         this.isQicWeightsUpdating = false;
         this.isCommentsUpdating = false;
         this.isAttachmentUpdating = false;
+    }
+
+    refreshUpdatedGrids() {
+        if (this.isQicWeightsUpdating) {
+            let dataGrid = getGridInstance(this.qicWeightsGridContainer);
+            dataGrid.refresh();
+        }
     }
 
     commentUpdated() {

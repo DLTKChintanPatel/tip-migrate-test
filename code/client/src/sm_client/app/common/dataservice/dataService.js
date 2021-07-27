@@ -9636,6 +9636,14 @@ class DataService {
         return this.doPut('rsk/getRskTypeRelProcessReportList', params);
     }
 
+    updateSaveRskTypeRelProcessReportRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypeRelProcessReportRecord', params);
+    }
+
+    deleteRskTypeRelProcessReportType(params) {
+        return this.doPut('rsk/deleteRskTypeRelProcessReportType', params);
+    }
+
     getRskTypeReportTypeRelList(params) {
         return this.doPut('rsk/getRskTypeReportTypeRelList', params);
     }

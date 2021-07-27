@@ -1,4 +1,4 @@
-// LINT_TAG 102B31DB95E8C1909706F9F70AB34354C579F49B03222E2EFB967FD68EE91E9A
+// LINT_TAG 4B292DA2393B736AC1CA1966C19919AADE8C415535C871818808AED1F689CD6F
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -106,6 +106,19 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
             this.domain.currentBuRecord.allowClockMultipleOp = 'F';
         }
         this.dataModified();
+    }
+
+    showClockWarningMessage() {
+        if (this.domain.currentBuRecord.allowClockMultipleOp == 'T') {
+            this.messageDialogBoxService.show(this.vari[0].ACTIVATE_MULTI_CLOCK_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.domain.currentBuRecord.allowClockMultipleOp = 'F';
+                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.dataModified();
+                    }
+                });
+        }
     }
 
     //Find Form Start
