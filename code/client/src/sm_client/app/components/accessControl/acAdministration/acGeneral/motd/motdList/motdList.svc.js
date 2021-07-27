@@ -106,6 +106,11 @@ class motdListService {
                 "dataField": 'gMotdExt.appliesToApq',
                 "caption":   lang.APPLIES_TO_APQ
             },
+            {
+                "alignment": "center",
+                "dataField": 'gMotdExt.appliesToRsk',
+                "caption":   lang.APPLIES_TO_RSK
+            },
             // {
             //     "alignment": "center",
             //     "dataField": 'appliesToSpr',
