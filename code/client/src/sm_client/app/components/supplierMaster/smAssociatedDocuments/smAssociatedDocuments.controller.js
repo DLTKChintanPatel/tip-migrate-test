@@ -1,4 +1,4 @@
-// LINT_TAG CC88FABE40CB97143071FEEE0B35E9BFBE9BC0420F1EE1B1ACCC67223D9A3AFB
+// LINT_TAG 576DE2A3A2E6DD031CAB8009E47615FFC95AB518E8E3804356811EA293173C7A
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -713,7 +713,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
           For accessType == "E" default permissions will apply*/
         /*If user is restrictSupplier, they have no permission to edit docs regardless of menu security*/
 
-        if ( this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
+        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
             this.setScreenViewOnly();
         }
     }
