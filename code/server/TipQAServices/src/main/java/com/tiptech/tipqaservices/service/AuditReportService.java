@@ -1,4 +1,4 @@
-// LINT_TAG BDC0033E234371F82C19F0A7E6A55447F25971E8D9DA5D3E674DFCC4A6B260
+// LINT_TAG E6FB81498099C595A1FC0288AD2B12B7CF3E6FD6DD93C7A44364A200B1F8A0CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
@@ -68,6 +70,9 @@ public class AuditReportService {
     
     @Autowired
     private AuditDAO auditDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     public ReportResponseDTO generateAmToCaRelReport(AmToCaRelReportDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -391,7 +396,8 @@ public class AuditReportService {
     private List<auditScheduleDataDTO> fillAuditScheduleData(AuditScheduleReportRequestDTO req){
         List<auditScheduleDataDTO> response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId());
+        GBusinessUnit buInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId(), buInfo);
         return response;
     }
     

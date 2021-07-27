@@ -10797,4 +10797,8 @@ CHARACTERISTIC_MANAGEMENT=Characteristic Management
 SHOW_HISTORY = Show History
 SHOW_CURRENT = Show Current
 EXPORT_LICENSE_PREPARE_EXPIRE_WARN = The Date Prepared should be less than or equal to License Valid Until.
+MAX_ATTENDEES_MUST_BE_GREATER_THAN_OR_EQUAL_TO_MIN_ATTENDEES = Max. Attendees must be greater than or equal to Min. Attendees
+RSK_TYPE_CA_TYPE_REL_NOT_FOUND=RSK Type to CA Type Relationship not found.
+DUPLICATE_RSK_TYPE_TO_PROCESS_REPORT_TYPE_REL=A duplicate RSK Type to Process Report Type Relationship already exists in the database. Please re-enter.
 CREATE_IP_OR_RI_INSPECTION_CRITERIA=Create IP or RI Inspection Criteria
+
