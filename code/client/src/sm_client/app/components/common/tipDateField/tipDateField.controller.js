@@ -1,4 +1,4 @@
-// LINT_TAG 4144AD8F21179B0207507D29442D7FDD3A84CC13BC85E1D0CA9E3A3E6023C37D
+// LINT_TAG 909B4348D3252F5AD3A035CC129B1B545A06837170C4C4F4439E1F64391A3CE8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -46,10 +46,16 @@ class TipDateFieldController {
         return component.option('dateOutOfRangeMessage');
     }
 
+    isNullOrEmpty(field) {
+        return field == undefined || field == null || field === "";
+    }
+
     showWarning(message, focusElement) {
         if (!this.showingWarning) {
             this.showingWarning = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                let validDate = this.isNullOrEmpty(this.min) ? (this.isNullOrEmpty(this.max) ? new Date() : new Date(this.max)) : new Date(this.min);
+                focusElement.option('value', validDate);
                 focusElement.focus();
                 this.showingWarning = false;
             });
@@ -88,8 +94,6 @@ class TipDateFieldController {
         }
 
         configuration.onValueChanged = (e) => validate(e);
-
-        configuration.onFocusOut = (e) => validate(e, this.onFocusOut);
     }
 
     setEventsInConfiguration(configuration) {
