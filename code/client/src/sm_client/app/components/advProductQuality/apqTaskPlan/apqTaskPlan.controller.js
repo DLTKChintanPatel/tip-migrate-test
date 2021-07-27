@@ -1,4 +1,4 @@
-// LINT_TAG 62CA59AD70DA07274F053F5017315BFE6A44EB2859682A036AD4AD8DB44FA1AA
+// LINT_TAG 361364C9F1A1E1D1033D1BAA253FCF389D7359248903F01A67F650952159563
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -149,7 +149,6 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     self.selectedApqTaskPlanRowIndex = 0;
                     e.component.selectRowsByIndexes(0);
                 }
-                self.updateViews();
             } else if (self.apqTaskPlanGridData) {
                 let index = self.apqTaskPlanGridData.findIndex(element => element.taskCode === keys[0].taskCode);
                 if (index >= 0) {
@@ -157,6 +156,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     e.component.selectRowsByIndexes(index);
                 }
             }
+            self.updateViews();
             self.initDragging( e.element, this );
         };
         gridConfig.onEditingStart = ( e ) => {
@@ -1042,10 +1042,18 @@ class ApqTaskPlanController extends AdvProductQualityController {
     updateViews() {
         let row = this.getSelectedRow();
         if (row) {
-            this.updateMemoText(row);
-            this.taskDescriptionAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
-            this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
+            let index = this.apqTaskPlanGridData.findIndex(element => element.taskCode === row.taskCode);
+            if (index >= 0) {
+                this.updateMemoText(row);
+                this.taskDescriptionAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
+                this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
+                return;
+            }
         }
+        this.taskDescText = '';
+        this.taskResultsText = '';
+        this.taskDescriptionAttachSettings.attachmentGrp = 0;
+        this.taskResultsAttachSettings.attachmentGrp = 0;
     }
 
     updateMemoText (row) {
