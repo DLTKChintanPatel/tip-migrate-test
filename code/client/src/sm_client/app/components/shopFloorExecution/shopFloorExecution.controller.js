@@ -1,4 +1,4 @@
-// LINT_TAG 37B34E788E9F73C048150A8427D7DB3EF7BC01E033D146188313DD3A228C68C6
+// LINT_TAG 9C2FCD7B5A0F285A1A764E7735BD13AAE24D0E64499F6C26BAF8316636D55B6D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -103,6 +103,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.duplicateInventoryModalGridData = [];
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
+        this.originalViewTimeGridData = [];
         this.viewTimeGridData = [];
         this.shopToolsGridData = [];
         this.customElementMaterialAllocation = {};
@@ -2418,16 +2419,17 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element("#viewClockedTime").modal("show");
                         this.setFocusToBarcodeInput("barCodeInputViewTimeModal");
                         if (data.data.sfeClockList) {
-                            this.viewTimeGridData = data.data.sfeClockList;
+                            this.originalViewTimeGridData = data.data.sfeClockList;
                         } else {
-                            this.viewTimeGridData = [];
+                            this.originalViewTimeGridData = [];
                         }
+                        this.viewTimeGridData = angular.copy(this.originalViewTimeGridData);
+                        if (this.domain.showCurrentStepOrderOnlySelected) {
+                            this.filterTimeGridData();
+                        }
+
                         var dataGrid = getGridInstance(this.viewTimeGridContainer);
-                        var self = this;
                         setTimeout(function () {
-                            if (self.domain.showCurrentStepOrderOnlySelected) {
-                                self.filterTimeGridData();
-                            }
                             dataGrid.refresh();
                         }, 300);
                     }
@@ -18576,11 +18578,6 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    decideOnMultipleOperationClockOnWarning() {
-        this.domain.multipleOperationClockOnWarningGridData = [];
-        return this.fetchMultipleOperationClockOnWarningData();
-    }
-
     fetchMultipleOperationClockOnWarningData() {
         let warningDataFetchParam = {
             "loginId":      this.userData.loginId,
@@ -18597,7 +18594,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getCachedCurrentStepOrderOnlySelectedValue() {
-        let dataKey = 'isCurrentStepOrderOnly_' + this.userData.loginId;
+        let dataKey = 'viewTimeIsCurrentStepOrderOnly_' + this.userData.loginId;
         if (localStorage.getItem(dataKey) === null) {
             localStorage[dataKey] = "true";
         }
@@ -18606,8 +18603,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setCachedCurrentStepOrderOnlySelectedValue(value) {
-        let dataKey = 'isCurrentStepOrderOnly_' + this.userData.loginId;
-        localStorage[dataKey] = value.toString();
+        let dataKey = 'viewTimeIsCurrentStepOrderOnly_' + this.userData.loginId;
+        localStorage[dataKey] = JSON.stringify(value);
     }
 
     toggleShowCurrentStepOrderOnly() {
@@ -18617,18 +18614,18 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     filterTimeGridData() {
-        if (this.domain.showCurrentStepOrderOnlySelected && this.viewTimeGridData.length > 0) {
-            this.viewTimeGridData = this.viewTimeGridData.filter(record =>
+        if (this.domain.showCurrentStepOrderOnlySelected && this.originalViewTimeGridData.length > 0) {
+            this.viewTimeGridData = this.originalViewTimeGridData.filter(record =>
                 (record.workOrder == this.domain.currentOperationInfo.woOperationStepRecord.workOrder) &&
                 (record.operationCode == this.domain.currentOperationInfo.woOperationStepRecord.operationCode) &&
                 (record.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder) &&
                 (record.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub));
-
-            var dataGrid = getGridInstance(this.viewTimeGridContainer);
-            dataGrid.refresh();
         } else {
-            this.getViewTimeData();
+            this.viewTimeGridData = angular.copy(this.originalViewTimeGridData);
         }
+
+        let dataGrid = getGridInstance(this.viewTimeGridContainer);
+        dataGrid.refresh();
     }
 
     multiOpClockModalClickYes() {
@@ -18642,7 +18639,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     takeActionOnClockSelection(fromStateChange) {
-        return this.decideOnMultipleOperationClockOnWarning().then(() => {
+        this.domain.multipleOperationClockOnWarningGridData = [];
+        return this.fetchMultipleOperationClockOnWarningData().then(() => {
             if ((this.domain.multipleOperationClockOnWarningGridData.length > 0 && fromStateChange)
                 || this.domain.multipleOperationClockOnWarningGridData.length > 1
                 || (this.domain.multipleOperationClockOnWarningGridData.length == 1
