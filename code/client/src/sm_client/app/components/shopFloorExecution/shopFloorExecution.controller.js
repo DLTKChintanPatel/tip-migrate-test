@@ -1,4 +1,4 @@
-// LINT_TAG D020166EA9F145405CDB677993CCB0FD4FA264846218EA250F6F7A076A31D10
+// LINT_TAG 9C2FCD7B5A0F285A1A764E7735BD13AAE24D0E64499F6C26BAF8316636D55B6D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18447,11 +18447,6 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    decideOnMultipleOperationClockOnWarning() {
-        this.domain.multipleOperationClockOnWarningGridData = [];
-        return this.fetchMultipleOperationClockOnWarningData();
-    }
-
     fetchMultipleOperationClockOnWarningData() {
         let warningDataFetchParam = {
             "loginId":      this.userData.loginId,
@@ -18513,7 +18508,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     takeActionOnClockSelection(fromStateChange) {
-        return this.decideOnMultipleOperationClockOnWarning().then(() => {
+        this.domain.multipleOperationClockOnWarningGridData = [];
+        return this.fetchMultipleOperationClockOnWarningData().then(() => {
             if ((this.domain.multipleOperationClockOnWarningGridData.length > 0 && fromStateChange)
                 || this.domain.multipleOperationClockOnWarningGridData.length > 1
                 || (this.domain.multipleOperationClockOnWarningGridData.length == 1
