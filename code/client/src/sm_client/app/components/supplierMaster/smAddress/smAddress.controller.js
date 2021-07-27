@@ -1,4 +1,4 @@
-// LINT_TAG F42DBB93D354DA436DCA8885E35598FF367BD4CCB70A14FE3C160B3DD101BE4C
+// LINT_TAG 10383A16C8C7AA157A188B7DC554952083448E298C7873AB4B8503C711A0727C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1118,7 +1118,7 @@ class SmAddressController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" || !this.userCanEdit) {
+        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" || !this.userCanEdit) {
             this.setScreenViewOnly();
         }
     }
