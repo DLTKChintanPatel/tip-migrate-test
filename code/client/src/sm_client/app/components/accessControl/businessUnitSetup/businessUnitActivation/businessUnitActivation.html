@@ -501,7 +501,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowClockMultipleOp" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.allowClockMultipleOp == 'T'" ng-change="vm.showClockWarningMessage()">
                                 </div>
                             </div>
                         </div>

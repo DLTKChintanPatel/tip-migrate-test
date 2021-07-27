@@ -1,4 +1,4 @@
-// LINT_TAG 4B85B71B1586874E2468FD54E199C963C68AA58A9CC68C5C106634BE2C3D3518
+// LINT_TAG 479239B78FBCD10E0C9DACF67DDA28FBF1F46885341B9850C314BA7F14FCAE85
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -211,10 +211,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
         gridConfig.sorting = {
             "mode": 'none'
         };
-        gridConfig.headerFilter = {
-            "visible":     false,
-            "allowSearch": false
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -357,17 +353,126 @@ class GtProcessToolCriteriaController extends GtProcessController {
             e.component.selectRowsByIndexes( currentRow );
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
-            if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
-                // e.editorOptions.disabled = true;
-                e.cancel = true;
-            } else {
-                if (e.dataField == "attribute" || e.dataField == "operationStatus") {
-                    e.editorOptions.onFocusIn = function (e1) {
-                        if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
-                            if (e1.component.open) {
-                                e1.component.open();
+            if (e.parentType == 'dataRow') {
+                $log.info( 'onEditorPreparing', e );
+                if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                    // e.editorOptions.disabled = true;
+                    e.cancel = true;
+                } else {
+                    if (e.dataField == "attribute" || e.dataField == "operationStatus") {
+                        e.editorOptions.onFocusIn = function (e1) {
+                            if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                                if (e1.component.open) {
+                                    e1.component.open();
+                                }
+                                if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
+                                    let params = {
+                                        "value":     e.row.data.critCode,
+                                        "valueSn":   e.row.data.gtCalResultPk,
+                                        "valueType": "gtCriteria"
+                                    };
+                                    self.validationData = e.row.data;
+                                    self.checkSkillValidation(params);
+                                }
                             }
+                        };
+                    } else if (e.dataField == "measure") {
+                        e.editorOptions.onKeyDown = (args) => {
+                            if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                                let measureValue = args.event.target.value;
+                                e.setValue(measureValue);
+                                e.component.saveEditData().done(() => {
+                                    let index = e.component.getRowIndexByKey(e.row.key);
+                                    self.onMeasurementChange(e.row.key, measureValue);
+                                    if (args.event.keyCode == 38) {
+                                        e.component.cancelEditData();
+                                        index--;
+                                    } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                                        e.component.cancelEditData();
+                                        index++;
+                                    }
+                                    if (index >= 0 && index < e.component.totalCount()) {
+                                        this.timeout(() => {
+                                            e.component.beginUpdate();
+                                            e.component.selectRowsByIndexes([ index ]);
+                                            $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
+                                            e.component.focus(e.component.getCellElement(index, e.dataField));
+                                            e.component.editCell(index, e.dataField);
+                                            e.component.endUpdate();
+                                        }, 0);
+                                    }
+                                });
+                                args.event.preventDefault();
+                                args.event.stopPropagation();
+                            }
+                        };
+                    }
+                    e.editorOptions.onValueChanged = function (args) {
+                        if (self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                            if (e.dataField == "passFail") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.passFail = args.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
+                                self.processMatchCrit(e.row.data);
+                            }
+                            if (e.dataField == "piece") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.piece = args.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
+                            }
+                            if (e.dataField == "beforeCal") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.beforeCal = args.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
+                                self.processMatchCrit(e.row.data);
+                            }
+                            if (e.dataField == "afterCal") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.afterCal = args.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
+                                self.processMatchCrit(e.row.data);
+                            }
+                            if (e.dataField == "operationStatus") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.operationStatus = args.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
+                                self.processMatchCrit(e.row.data);
+                            }
+                            if (e.dataField == "measure") {
+                                $log.info('onValueChanged', args);
+                                self.onMeasurementChange(e.row.data, args.value);
+                            }
+                            if (e.dataField == "attribute") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.attribute = args.value;
+                                if (e.row.data.attribute) {
+                                    if (e.row.data.attribute == "PASS") {
+                                        e.row.data.passFail = 'P';
+                                    } else {
+                                        e.row.data.passFail = 'F';
+                                    }
+                                }
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
+                            }
+                            if (e.dataField == "actionCode") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.actionCode = args.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
+                            }
+                            if (e.dataField == "findingCode") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.findingCode = args.value;
+                                e.row.data.isEdited = true;
+                                self.setHasChanged();
+                            }
+                        } else {
                             if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                                 let params = {
                                     "value":     e.row.data.critCode,
@@ -379,117 +484,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             }
                         }
                     };
-                } else if (e.dataField == "measure") {
-                    e.editorOptions.onKeyDown = (args) => {
-                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                            let measureValue = args.event.target.value;
-                            e.setValue(measureValue);
-                            e.component.saveEditData().done(() => {
-                                let index = e.component.getRowIndexByKey(e.row.key);
-                                self.onMeasurementChange(e.row.key, measureValue);
-                                if (args.event.keyCode == 38) {
-                                    e.component.cancelEditData();
-                                    index--;
-                                } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
-                                    e.component.cancelEditData();
-                                    index++;
-                                }
-                                if (index >= 0 && index < e.component.totalCount()) {
-                                    this.timeout(() => {
-                                        e.component.beginUpdate();
-                                        e.component.selectRowsByIndexes([ index ]);
-                                        $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
-                                        e.component.focus(e.component.getCellElement(index, e.dataField));
-                                        e.component.editCell(index, e.dataField);
-                                        e.component.endUpdate();
-                                    }, 0);
-                                }
-                            });
-                            args.event.preventDefault();
-                            args.event.stopPropagation();
-                        }
-                    };
                 }
-                e.editorOptions.onValueChanged = function (args) {
-                    if (self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
-                        if (e.dataField == "passFail") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.passFail = args.value;
-                            e.row.data.isEdited = true;
-                            self.setHasChanged();
-                            self.processMatchCrit(e.row.data);
-                        }
-                        if (e.dataField == "piece") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.piece = args.value;
-                            e.row.data.isEdited = true;
-                            self.setHasChanged();
-                        }
-                        if (e.dataField == "beforeCal") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.beforeCal = args.value;
-                            e.row.data.isEdited = true;
-                            self.setHasChanged();
-                            self.processMatchCrit(e.row.data);
-                        }
-                        if (e.dataField == "afterCal") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.afterCal = args.value;
-                            e.row.data.isEdited = true;
-                            self.setHasChanged();
-                            self.processMatchCrit(e.row.data);
-                        }
-                        if (e.dataField == "operationStatus") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.operationStatus = args.value;
-                            e.row.data.isEdited = true;
-                            self.setHasChanged();
-                            self.processMatchCrit(e.row.data);
-                        }
-                        if (e.dataField == "measure") {
-                            $log.info('onValueChanged', args);
-                            self.onMeasurementChange(e.row.data, args.value);
-                        }
-                        if (e.dataField == "attribute") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.attribute = args.value;
-                            if (e.row.data.attribute) {
-                                if (e.row.data.attribute == "PASS") {
-                                    e.row.data.passFail = 'P';
-                                } else {
-                                    e.row.data.passFail = 'F';
-                                }
-                            }
-                            e.row.data.isEdited = true;
-                            self.setHasChanged();
-                        }
-                        if (e.dataField == "actionCode") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.actionCode = args.value;
-                            e.row.data.isEdited = true;
-                            self.setHasChanged();
-                        }
-                        if (e.dataField == "findingCode") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.findingCode = args.value;
-                            e.row.data.isEdited = true;
-                            self.setHasChanged();
-                        }
-                    } else {
-                        if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
-                            let params = {
-                                "value":     e.row.data.critCode,
-                                "valueSn":   e.row.data.gtCalResultPk,
-                                "valueType": "gtCriteria"
-                            };
-                            self.validationData = e.row.data;
-                            self.checkSkillValidation(params);
-                        }
-                    }
-                };
-            }
-            if (e.parentType == 'dataRow' && e.dataField == 'actionCode') {
-                e.editorOptions.maxLength = 20;
+                if (e.parentType == 'dataRow' && e.dataField == 'actionCode') {
+                    e.editorOptions.maxLength = 20;
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gtToolCriteriaGridContainer, self.gtToolCriteriaGenericName);
