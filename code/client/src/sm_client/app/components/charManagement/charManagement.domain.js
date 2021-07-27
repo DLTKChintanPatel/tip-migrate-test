@@ -1,4 +1,4 @@
-// LINT_TAG F729E95C19811B9C98964AF688F10C56D6EA39E2E7D124E04829E9A72D6C575
+// LINT_TAG 42C30DB69DE739ECCC5132777D0BD2B50712182E0402D3AE12B2E6F2D3927E38
 'use strict';
 import $log from 'hlog';
 
@@ -24,6 +24,7 @@ class CharManagementDomain {
         this.userHasEditAccess = true;
         this.bubbleList = [];
         this.updatedBubbleList = [];
+        this.tesseractWorker = null;
     }
 
     clear () {

@@ -492,6 +492,21 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-md-3 col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-md-6 col-sm-10">
+                                    <label style="float:right">{{vm.vari[0].ALLOW_USER_TO_BE_CLOCKED_ONTO_MULTIPLE_OPERATIONS_AT_THE_SAME_TIME}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-2">
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowClockMultipleOp" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.allowClockMultipleOp == 'T'" ng-change="vm.showClockWarningMessage()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </fieldset>
         </div>
     </div>

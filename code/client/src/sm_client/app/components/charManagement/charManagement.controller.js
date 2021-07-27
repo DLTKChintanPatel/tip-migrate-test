@@ -1,4 +1,4 @@
-// LINT_TAG 1924022BFBA3BEC7D995CFF7CC8A23EE399F833534E09F90757993DBA97205C2
+// LINT_TAG D925546A2B5FC51C9D69467BC07C7A38761D20543B9C7FB5009B001A444790F0
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -14,6 +14,9 @@ class CharManagementController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        if (!this.domain.tesseractWorker) {
+            this.createTesseractWorker();
+        }
 
         if (!this.vari) {
             this.initLanguage(this.timeout);
@@ -36,6 +39,24 @@ class CharManagementController extends ComponentController {
                 this.springlogout();
             }
         });
+    }
+
+    createTesseractWorker() {
+        let self = this;
+        self.domain.tesseractWorker = Tesseract.createWorker({
+            "langPath": './scripts',
+            "gzip":     false,
+            "logger":   m => console.log(m)
+        });
+
+        (async () => {
+            $("#myLoadPanel").dxLoadPanel("instance").show();
+            await self.domain.tesseractWorker.load();
+            await self.domain.tesseractWorker.loadLanguage('gdt_model_16');
+            await self.domain.tesseractWorker.initialize('gdt_model_16');
+            self.languageLoaded = true;
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
+        })();
     }
 
     create() {
@@ -223,7 +244,7 @@ class CharManagementController extends ComponentController {
                 "bubbles":        this.domain.updatedBubbleList
             };
 
-            this.charManagementService.saveOrUpdateCharManagement(params)
+            return this.charManagementService.saveOrUpdateCharManagement(params)
                 .then(data => {
                     if (data.message) {
                         self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);

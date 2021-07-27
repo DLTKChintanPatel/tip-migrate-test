@@ -1,4 +1,4 @@
-// LINT_TAG 26FEBD8EA8E3864B53B3FE50A10EA795E55D80493EDD99F7A42963AF6853092A
+// LINT_TAG 62CA59AD70DA07274F053F5017315BFE6A44EB2859682A036AD4AD8DB44FA1AA
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -143,8 +143,19 @@ class ApqTaskPlanController extends AdvProductQualityController {
             if ( keys.length == 0) {
                 self.selectedApqTaskPlanRowIndex = self.selectedApqTaskPlanRowIndex ? self.selectedApqTaskPlanRowIndex : 0;
                 console.log("selecting from contentReady", self.selectedApqTaskPlanRowIndex);
-                e.component.selectRowsByIndexes(self.selectedApqTaskPlanRowIndex);
+                if (self.selectedApqTaskPlanRowIndex >= 0)
+                    e.component.selectRowsByIndexes(self.selectedApqTaskPlanRowIndex);
+                else if (self.apqTaskPlanGridData && self.apqTaskPlanGridData.length > 0) {
+                    self.selectedApqTaskPlanRowIndex = 0;
+                    e.component.selectRowsByIndexes(0);
+                }
                 self.updateViews();
+            } else if (self.apqTaskPlanGridData) {
+                let index = self.apqTaskPlanGridData.findIndex(element => element.taskCode === keys[0].taskCode);
+                if (index >= 0) {
+                    self.selectedApqTaskPlanRowIndex = index;
+                    e.component.selectRowsByIndexes(index);
+                }
             }
             self.initDragging( e.element, this );
         };
@@ -804,7 +815,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.taskPlanTemplateLowerGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            let found = this.taskPlanTemplateLower.find(element => element.taskCode === keys.taskCode);
+            if (keys.length == 0 || !found) {
                 e.component.selectRowsByIndexes(0);
                 let apqTaskCodeRowData = e.component.getSelectedRowsData(0)[0];
                 if (apqTaskCodeRowData) {

@@ -1,4 +1,4 @@
-// LINT_TAG F2915DBA6049FAC6F2C3F5F44E5B5F24065EB0DDC077D7C2CAA5BFCEDBFF0D56
+// LINT_TAG 4B292DA2393B736AC1CA1966C19919AADE8C415535C871818808AED1F689CD6F
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -103,8 +103,22 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
     timeChargingModified() {
         if (this.domain.currentBuRecord.activateTimeCharging != 'T') {
             this.domain.currentBuRecord.allowMultiTime = 'F';
+            this.domain.currentBuRecord.allowClockMultipleOp = 'F';
         }
         this.dataModified();
+    }
+
+    showClockWarningMessage() {
+        if (this.domain.currentBuRecord.allowClockMultipleOp == 'T') {
+            this.messageDialogBoxService.show(this.vari[0].ACTIVATE_MULTI_CLOCK_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.domain.currentBuRecord.allowClockMultipleOp = 'F';
+                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.dataModified();
+                    }
+                });
+        }
     }
 
     //Find Form Start

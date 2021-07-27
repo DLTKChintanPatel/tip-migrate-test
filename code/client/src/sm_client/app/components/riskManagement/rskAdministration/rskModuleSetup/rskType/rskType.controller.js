@@ -42,9 +42,24 @@ class RskTypeController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedRecordOriginalData = record;
-        this.domain.currentSelectedRecord = angular.copy(record);
+        this.domain.currentSelectedRecord = record;
+        this.setAccess();
+        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.scope.$broadcast('RSK_TYPE_RECORD_CHANGED');
+    }
+
+    setAccess() {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            if (!this.domain.showHistory) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+            this.domain.savedIsScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+            this.domain.savedIsScreenReadOnly = true;
+        }
     }
 
     dataModified() {
