@@ -290,16 +290,29 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     }
 
     public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(List<String> templateNameList, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "templateName", templateNameList));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return queryList(GTaskPlanTemplateUpper.class, conditions);
+        // List<QueryCondition> conditions = new ArrayList<>();
+        // conditions.add(new QueryCondition(ConditionType.IN, "templateName", templateNameList));
+        // conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        // return queryList(GTaskPlanTemplateUpper.class, conditions);
+        // TODO: businessUnit property is part of GTaskPlanTemplateUpper's composite id, that's why QueryConditon throws Exception
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GTaskPlanTemplateUpper.class);
+        ca.add(Restrictions.in("templateName", templateNameList));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        return ca.list();
     }
 
     public List<GTaskPlanTemplateLower> getGTaskPlanTemplateLowerListByUlsn(List<Long> ulsnList, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "templateULSN", ulsnList));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return queryList(GTaskPlanTemplateLower.class, conditions);
+        // List<QueryCondition> conditions = new ArrayList<>();
+        // conditions.add(new QueryCondition(ConditionType.IN, "templateULSN", ulsnList));
+        // conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        // return queryList(GTaskPlanTemplateLower.class, conditions);
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GTaskPlanTemplateLower.class);
+        ca.add(Restrictions.in("templateULSN", ulsnList));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        return ca.list();
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 756BE5761803428CFB0EA3BE34393A2EDB5705410E17955D8910C3DA855DE258
+// LINT_TAG 14A47F25D9E437E8E93EF8EB25B1ECEC22BEA9E1521E0AB0600B2513B5AF6CE8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -28,7 +28,7 @@ public class ApqProcessReportDAO extends BaseDAO{
 
     public List<ApqProcessReport> getApqProcessReportListByReportTypes(List<String> reportTypeList, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "caRptType", reportTypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "apqRptType", reportTypeList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(ApqProcessReport.class, conditions);
     }

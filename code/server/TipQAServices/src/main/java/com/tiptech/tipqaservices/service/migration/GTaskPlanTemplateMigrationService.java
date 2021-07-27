@@ -1,4 +1,4 @@
-// LINT_TAG AA9F910ECA03068FB5BD6920C106DD7AED4032BEA1C4470E68643DA97C2692A5
+// LINT_TAG 4F3B678560FF8974358EC81ABD973CD5DD08B7BCAC02C078CFF1818A111EEE74
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -43,7 +43,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
     @Autowired
     private MemoService memoService;
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, List<String> businessUnitList) {
+    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, String moduleType, List<String> businessUnitList) {
         boolean success = true;
         Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getDmTaskPlanTemplateSet().contains(template)).collect(Collectors.toSet());
         if (!filteredTemplateNames.isEmpty()) {
@@ -63,13 +63,13 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                     resultantMigrationDTO.getgTaskPlanTemplateUpperList().add(gTaskPlanTemplateUpper);
                     exportTracker.getDmTaskPlanTemplateSet().add(gTaskPlanTemplateUpper.getTemplateName());
                     filteredTemplateNames.remove(gTaskPlanTemplateUpper.getTemplateName());
-                    exportTracker.logExportSuccess(recordType, gTaskPlanTemplateUpper.getTemplateName() + ", DM");
+                    exportTracker.logExportSuccess(recordType, gTaskPlanTemplateUpper.getTemplateName() + ", " + moduleType);
                 }
                 for (String templateName : filteredTemplateNames) {
-                    exportTracker.logExportFailure(recordType, templateName + ", DM", null);
+                    exportTracker.logExportFailure(recordType, templateName + ", " + moduleType, null);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(DM)", String.join(", ", filteredTemplateNames), ex);
+                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredTemplateNames), ex);
                 success = false;
             }
         }
@@ -121,8 +121,6 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
     }
 
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) throws Throwable {
-        // Make sure Task Code has been imported
-
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
                 && !isNull(resultantMigrationDTO.getgTaskPlanTemplateUpperList())
                 && !resultantMigrationDTO.getgTaskPlanTemplateUpperList().isEmpty()) {
