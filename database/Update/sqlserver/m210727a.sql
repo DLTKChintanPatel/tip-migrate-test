@@ -40,12 +40,6 @@ Begin
             INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('aToD', NULL);
         End;
 
-		select @cnt = count(1) from q_op_group where name = 'aToD';
-        if @cnt < 1
-        BEGIN
-            INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('aToD', NULL);
-        End;
-
 		select @cnt = count(1) from q_op_group where name = 'scheduleStatus';
         if @cnt < 1
         BEGIN
