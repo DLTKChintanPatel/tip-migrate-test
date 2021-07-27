@@ -1,4 +1,4 @@
-// LINT_TAG 25F01269AFE2E3911962BD0743DF2A8A96C0DE5F3E88E5A1FD9B274BB3393FC1
+// LINT_TAG 443ACBCF36A8B39AE52CA387EF1F11F05DBD69C439F47F476F7AF0C332ABC818
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,11 +119,11 @@ public class SfeClockDAO extends BaseDAO {
                 SfeClockSubDTO warningData = new SfeClockSubDTO();
                 warningData.setWorkOrder((String) queryResponse[i++]);
                 warningData.setOperationCode((String) queryResponse[i++]);
-                warningData.setClockSn(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0L);
+                warningData.setClockSn(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0);
                 i++;
-                warningData.setSfeClockPk(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0L);
+                warningData.setSfeClockPk(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0);
                 i++;
-                warningData.setStepOrder(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0L);
+                warningData.setStepOrder(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0);
                 i++;
                 warningData.setStepOrderSub(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : null);
                 i++;
