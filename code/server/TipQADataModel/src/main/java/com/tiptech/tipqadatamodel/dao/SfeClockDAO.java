@@ -1,4 +1,4 @@
-// LINT_TAG 2B1FE5CF2B2416B16CB87CEBDA60B4CE4B8FEE197C975C771AF47CEA37C09F5C
+// LINT_TAG 443ACBCF36A8B39AE52CA387EF1F11F05DBD69C439F47F476F7AF0C332ABC818
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,7 +66,7 @@ public class SfeClockDAO extends BaseDAO {
 
     public List<SfeClockSubDTO> getSfeMultipleOperationClockWarningData(String loginId, String businessUnit, String transactType) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("Select\n");
+        sb.append("Select DISTINCT\n");
         sb.append("sc.WORK_ORDER,\n");  //0
         sb.append("sc.OPERATION_CODE,\n");
         sb.append("sc.CLOCK_SN,\n");
@@ -119,11 +119,11 @@ public class SfeClockDAO extends BaseDAO {
                 SfeClockSubDTO warningData = new SfeClockSubDTO();
                 warningData.setWorkOrder((String) queryResponse[i++]);
                 warningData.setOperationCode((String) queryResponse[i++]);
-                warningData.setClockSn(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0L);
+                warningData.setClockSn(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0);
                 i++;
-                warningData.setSfeClockPk(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0L);
+                warningData.setSfeClockPk(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0);
                 i++;
-                warningData.setStepOrder(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0L);
+                warningData.setStepOrder(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : 0);
                 i++;
                 warningData.setStepOrderSub(queryResponse[i] != null ? ((BigDecimal)queryResponse[i]).longValue() : null);
                 i++;

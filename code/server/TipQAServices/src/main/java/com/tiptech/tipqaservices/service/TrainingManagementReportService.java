@@ -1,4 +1,4 @@
-// LINT_TAG 9ECAA9EB607550F76306FC38DA8ED6413778E94AEE24C1626F0BCD7A99F632BD
+// LINT_TAG C2C2AEE7CE8CD081C12102DC64D2036E126B8A69098C4DA500767AFE174E4B33
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
@@ -125,7 +125,7 @@ public class TrainingManagementReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<TmSkillLevelByPersonnelReportDTO> skillLevelByPersonnelReportData = trainingManagementDAO.getSkillLevelByPersonnelReportData(request);
         if(skillLevelByPersonnelReportData.isEmpty()) {
-            response.setFilename("Skill Level by Personnel.pdf");
+            response.setMessage("NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED");
             return response;
         }
         JRBeanCollectionDataSource skillLevelByPersonnelDataSource = new JRBeanCollectionDataSource(skillLevelByPersonnelReportData);
