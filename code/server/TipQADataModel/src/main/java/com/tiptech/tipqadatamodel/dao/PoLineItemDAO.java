@@ -1,4 +1,4 @@
-// LINT_TAG A4DEE88B7488DF6DD941E3EEE1E4022B0F9FD1472063EDD3D1A9D2BF44EFDEDE
+// LINT_TAG 642E7B25E6D20EDCECC20C274923D64E2DBF2F13474C222806EE619EB9A6E9B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -213,16 +213,6 @@ public class PoLineItemDAO extends BaseDAO{
         query.setParameter( "HOST_ORGANIZATION", poLineItem.getHostOrganization());
         query.addEntity(RiCriteria.class);
         response = query.list();
-        if (!isNull(response) && !response.isEmpty()) {
-            response.stream().forEach(crit -> {
-                try {
-                    crit.setCharDimensionPropertiesString(StringHelper.clobToString(crit.getCharDimensionProperties()));
-                    crit.setCharDimensionProperties(null);
-                } catch (Exception e) {
-                    logger.error("Exception occurred when preparing char dimension property string from clob.", e);
-                }
-            });
-        }
         return response;
     }
     

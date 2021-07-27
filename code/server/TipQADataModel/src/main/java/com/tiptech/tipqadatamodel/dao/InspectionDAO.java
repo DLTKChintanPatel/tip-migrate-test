@@ -1,4 +1,4 @@
-// LINT_TAG 223B27CB67E82C91E151F41BA6C06D00045F82E603FDBFABA4E95EADFB198347
+// LINT_TAG 2C76A92977ABAD8850E015B768FDA10838BD9E46D361A1781B0FB749DDFCEBBC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2137,14 +2137,6 @@ public class InspectionDAO extends BaseDAO {
         RiCriteria riCriteria = null;
 
         riCriteria = (RiCriteria) cr.uniqueResult();
-        if(!isNull(riCriteria)) {
-            try {
-                riCriteria.setCharDimensionPropertiesString(StringHelper.clobToString(riCriteria.getCharDimensionProperties()));
-                riCriteria.setCharDimensionProperties(null);
-            } catch (Exception e) {
-                logger.error("Exception occurred when preparing char dimension property string from clob.", e);
-            }
-        }
         return riCriteria;
     }
 

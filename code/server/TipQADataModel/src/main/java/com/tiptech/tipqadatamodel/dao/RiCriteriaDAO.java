@@ -1,4 +1,4 @@
-// LINT_TAG F8DE88DF98FBBE546EAAD1DB24B5FFD3D65CECB08F107EDC4C8D01C92C31933F
+// LINT_TAG 9126FBA9BCEBABB9AE97EF88A7321CE913D93AB5ABF4BEB9FF08BDFCB0AEC719
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -68,7 +67,6 @@ public class RiCriteriaDAO extends BaseDAO{
                 builder.equal(root.get("critRev"), critRev)
         );
         List<RiCriteria> critList = session.createQuery(criteria).getResultList();
-        updateCriteriaListClobValueToString(critList);
         if(!critList.isEmpty()) {
             return critList.get(0);
         }
@@ -88,7 +86,6 @@ public class RiCriteriaDAO extends BaseDAO{
                 builder.equal(root.get("riCriteriaPk"), riCriteriaPk)
         );
         List<RiCriteria> critList = session.createQuery(criteria).getResultList();
-        updateCriteriaListClobValueToString(critList);
         if(!critList.isEmpty()) {
             return critList.get(0);
         }
@@ -144,7 +141,6 @@ public class RiCriteriaDAO extends BaseDAO{
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<RiCriteria> critList = session.createQuery(criteria).getResultList();
-        updateCriteriaListClobValueToString(critList);
         if(!critList.isEmpty()) {
             return critList.get(0);
         }
@@ -164,7 +160,6 @@ public class RiCriteriaDAO extends BaseDAO{
                 builder.equal(root.get("riCriteriaPk"), riCriteriaPk)
         );
         List<RiCriteria> critList = session.createQuery(criteria).getResultList();
-        updateCriteriaListClobValueToString(critList);
         if(!critList.isEmpty()) {
             return critList.get(0);
         }
@@ -356,8 +351,6 @@ public class RiCriteriaDAO extends BaseDAO{
                 query.setParameter("revisedDateTo", DateUtils.truncate(dateUtils.addDay(revisedDateTo, 1)));
             }
             responseList = query.list();
-
-            updateCriteriaListClobValueToString(responseList);
 
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
@@ -664,7 +657,6 @@ public class RiCriteriaDAO extends BaseDAO{
             orderList.add(builder.desc(root.get("critRev")));
             criteria.orderBy(orderList);
             responseList = session.createQuery(criteria).getResultList();
-            updateCriteriaListClobValueToString(responseList);
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
         }
@@ -687,7 +679,6 @@ public class RiCriteriaDAO extends BaseDAO{
             cr.add(Restrictions.le("businessUnit", businessUnit));
             cr.add(Subqueries.propertyEq("critRev", maxRevisionQuery));
             response = (RiCriteria) cr.uniqueResult();
-            updateCriteriaClobValueToString(response);
             return response;
         } catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);
@@ -823,7 +814,6 @@ public class RiCriteriaDAO extends BaseDAO{
 //        }
 //        else{
             RiCriteria riCriteria = (RiCriteria) query.uniqueResult();
-            updateCriteriaClobValueToString(riCriteria);
 //        }
         
         return riCriteria;
@@ -982,7 +972,6 @@ public class RiCriteriaDAO extends BaseDAO{
                 builder.equal(root.get("RStatus"), "A")
         );
         List<RiCriteria> critList = session.createQuery(criteria).getResultList();
-        updateCriteriaListClobValueToString(critList);
         
         if(!critList.isEmpty()) {
             RiCriteria riCriteria = critList.get(0);
@@ -1083,7 +1072,6 @@ public class RiCriteriaDAO extends BaseDAO{
         query.addEntity(RiCriteria.class);
 
         RiCriteria riCriteria = (RiCriteria) query.uniqueResult();
-        updateCriteriaClobValueToString(riCriteria);
        
         return riCriteria;
     }
@@ -1124,7 +1112,6 @@ public class RiCriteriaDAO extends BaseDAO{
         }
         
         List<RiCriteria> recordList = queryList(RiCriteria.class, conditions);
-        updateCriteriaListClobValueToString(recordList);
         return recordList;
     }
 
@@ -1132,25 +1119,6 @@ public class RiCriteriaDAO extends BaseDAO{
         ZNextId zNextIdRiCrit = getNext("RI_CRITERIA", riSpecCriteria.getBusinessUnit(), "CRIT_SN");
         riSpecCriteria.setCritSn(zNextIdRiCrit.getNextId());
         session.save( riSpecCriteria );
-    }
-
-    private void updateCriteriaListClobValueToString(List <RiCriteria> critList) {
-        if (!isNull(critList) && !critList.isEmpty()) {
-            critList.stream().forEach(crit -> {
-                updateCriteriaClobValueToString(crit);
-            });
-        }
-    }
-
-    private void updateCriteriaClobValueToString(RiCriteria criteria) {
-        if (!isNull(criteria)) {
-            try {
-                criteria.setCharDimensionPropertiesString(StringHelper.clobToString(criteria.getCharDimensionProperties()));
-                criteria.setCharDimensionProperties(null);
-            } catch (Exception e) {
-                logger.error("Exception occurred when preparing char dimension property string from clob.", e);
-            }
-        }
     }
     
 }

@@ -1,8 +1,9 @@
-// LINT_TAG 386FF2F48757E02534FF4090CB5AFEE86F4967D8AD77B19DD64DED892A55EBA6
+// LINT_TAG 43E43DF759FA460589FF2AE9C1BEF36DBFF6683D59CFBD9711578D7A2A6E8851
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
@@ -10,6 +11,11 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
@@ -101,7 +107,12 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private String customerNumber;
      private String hostOrganization;
      private String defectLocation;
-     private Long minimumDecimalPrecision;   
+     private Long minimumDecimalPrecision;
+     @JsonIgnore
+     @Lob
+     @Basic(fetch = FetchType.EAGER)
+     @Column(name = "CHAR_DIMENSION_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+     private Clob charDimensionPropertiesClob;
     // non DB fields
      private String isApprovedByModified;
      private String isInstTextRevised;
@@ -111,10 +122,8 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private String machineDataRetrievalMethod;
      private String machineDataDeviceId;
      private String machineDataTestName;
-     private Clob charDimensionProperties;
-     //non-db field
-    private String charDimensionPropertiesString;
-     
+     private String charDimensionProperties;
+
     public RiCriteria() {
     }
 
@@ -788,20 +797,20 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
         this.machineDataTestName = machineDataTestName;
     }
 
-    public Clob getCharDimensionProperties() {
-        return charDimensionProperties;
+    public Clob getCharDimensionPropertiesClob() {
+        return charDimensionPropertiesClob;
     }
 
-    public void setCharDimensionProperties(Clob charDimensionProperties) {
-        this.charDimensionProperties = charDimensionProperties;
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+        this.charDimensionPropertiesClob = charDimensionPropertiesClob;
     }
 
     public String getCharDimensionPropertiesString() {
-        return charDimensionPropertiesString;
+        return charDimensionProperties;
     }
 
     public void setCharDimensionPropertiesString(String charDimensionPropertiesString) {
-        this.charDimensionPropertiesString = charDimensionPropertiesString;
+        this.charDimensionProperties = charDimensionPropertiesString;
     }
 
     @Override

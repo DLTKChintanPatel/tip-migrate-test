@@ -1,12 +1,18 @@
-// LINT_TAG 24B1A511D1AD5FE00183331D4AECB99051E6926D3F1C213AB60109CCED158128
+// LINT_TAG 12741EC42C6F7DB9307BB6A2594F3D071C113FC2F02BA98D1313DE33A0EB5E43
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
@@ -74,7 +80,12 @@ public class IpResultAudit  extends DomainBase {
      private BigDecimal fValue;
      private BigDecimal kQualityIndex;
      private BigDecimal fCriterion;
-    private Clob charDimensionProperties;
+     @JsonIgnore
+     @Lob
+     @Basic(fetch = FetchType.EAGER)
+     @Column(name = "CHAR_DIMENSION_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+     private Clob charDimensionPropertiesClob;
+     private String charDimensionProperties;
 
     public IpResultAudit() {
         super();
@@ -472,11 +483,19 @@ public class IpResultAudit  extends DomainBase {
         this.fCriterion = fCriterion;
     }
 
-    public Clob getCharDimensionProperties() {
+    public Clob getCharDimensionPropertiesClob() {
+        return charDimensionPropertiesClob;
+    }
+
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+        this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+    }
+
+    public String getCharDimensionProperties() {
         return charDimensionProperties;
     }
 
-    public void setCharDimensionProperties(Clob charDimensionProperties) {
+    public void setCharDimensionProperties(String charDimensionProperties) {
         this.charDimensionProperties = charDimensionProperties;
     }
 }

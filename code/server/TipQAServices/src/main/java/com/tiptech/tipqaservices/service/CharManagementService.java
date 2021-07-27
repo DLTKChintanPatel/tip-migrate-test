@@ -1,4 +1,4 @@
-// LINT_TAG 51C27143D676A96A0400C0BEA09FCA98BBA50FB0E4146185E18778219D4F5989
+// LINT_TAG A864E1F1FFA223B52A67D33002FA978BB36346AA9ADC76A3DE454BFAAB67BACB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -232,7 +232,7 @@ public class CharManagementService {
                     }
                     riCodeMaintenanceService.setRiCriteriaDefaults(riCriteria);
                     riCriteria.setCritCode(critCode.asText());
-                    riCriteria.setCharDimensionProperties(StringHelper.stringToClob(critRow.toString()));
+                    riCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(critRow.toString()));
                     riCriteria.setDateApproved(null);
                     riCriteria.setCritStatus("W");
                     riCriteria.setApprovedBy(null);

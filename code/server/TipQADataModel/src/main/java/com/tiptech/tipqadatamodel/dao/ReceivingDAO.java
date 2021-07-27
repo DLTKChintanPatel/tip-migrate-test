@@ -1,4 +1,4 @@
-// LINT_TAG 73991386BFA673903EEAABB1BE5E4DCF8478E9750DE692A9100EBBE3D45C697E
+// LINT_TAG 90D65DB2DABE8FE6226931C8F01D66DEE8231C94074BF1528F128510A085EE7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3335,14 +3335,6 @@ public class ReceivingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         RiCriteria response = querySingle(RiCriteria.class, conditions);
-        if(!isNull(response)) {
-            try {
-                response.setCharDimensionPropertiesString(StringHelper.clobToString(response.getCharDimensionProperties()));
-                response.setCharDimensionProperties(null);
-            } catch (Exception e) {
-                logger.error("Exception occurred when preparing char dimension property string from clob.", e);
-            }
-        }
         return response;
     }
     
@@ -4089,15 +4081,8 @@ public class ReceivingDAO extends BaseDAO {
 
         RiCriteria result = null;
         List<RiCriteria> list = session.createQuery(criteria).getResultList();
-
         if (!list.isEmpty()) {
             result = list.get(0);
-            try {
-                result.setCharDimensionPropertiesString(StringHelper.clobToString(result.getCharDimensionProperties()));
-                result.setCharDimensionProperties(null);
-            } catch (Exception e) {
-                logger.error("Exception occurred when preparing char dimension property string from clob.", e);
-            }
         }
         return result;
     }

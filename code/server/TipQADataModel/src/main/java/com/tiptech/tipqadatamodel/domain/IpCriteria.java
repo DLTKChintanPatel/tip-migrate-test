@@ -1,8 +1,9 @@
-// LINT_TAG 20EE2388E25A3E87E70C0CF34E923758A4B3683DAEADDFE7C43F6BA14DB21DED
+// LINT_TAG 3C252C71E0DC199FF33DF6B1A966B76AAAAA932A3C703801B17BE3408E504983
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
@@ -10,6 +11,11 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
@@ -122,9 +128,14 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
      private String validateAlphanumVal;
      private String alphaNumericTarget;
      private String configurationReportable;
-     private Clob charDimensionProperties;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CHAR_DIMENSION_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+     private Clob charDimensionPropertiesClob;
      // Non DB field
      private String error;
+     private String charDimensionProperties;
 
     public String getConfigurationReportable() {
         return configurationReportable;
@@ -1038,11 +1049,19 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
         this.machineDataTestName = machineDataTestName;
     }
 
-    public Clob getCharDimensionProperties() {
+    public Clob getCharDimensionPropertiesClob() {
+        return charDimensionPropertiesClob;
+    }
+
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+        this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+    }
+
+    public String getCharDimensionProperties() {
         return charDimensionProperties;
     }
 
-    public void setCharDimensionProperties(Clob charDimensionProperties) {
+    public void setCharDimensionProperties(String charDimensionProperties) {
         this.charDimensionProperties = charDimensionProperties;
     }
 }
