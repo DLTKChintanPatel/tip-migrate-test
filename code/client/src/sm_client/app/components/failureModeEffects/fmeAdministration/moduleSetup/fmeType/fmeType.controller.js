@@ -1,4 +1,4 @@
-// LINT_TAG 87202C3FE52DEE119EDA95E787042315D18955BF03AE5328F2FD8B3382163C66
+// LINT_TAG 2C9A9EB70C78F8A5577DBD77DC4DCCBC0E712DBC83F5D0708B41B4F396427172
 'use strict';
 
 import $log from 'hlog';
@@ -314,8 +314,8 @@ class FmeTypeController extends ComponentController {
             "lockPoLineFld":             false,
             "lockSiteCode":              false,
             "lockBuyerFld":              false,
-            // "poNumberValidate":          'O',
-            // "snValidate":                'O',
+            "poNumberValidate":          'O',
+            "snValidate":                'O',
             "pnValidate":                'O',
             "contractValidate":          'O',
             "projectValidate":           'O',

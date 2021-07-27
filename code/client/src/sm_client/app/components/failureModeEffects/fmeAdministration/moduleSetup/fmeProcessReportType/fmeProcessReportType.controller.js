@@ -1,4 +1,4 @@
-// LINT_TAG 113D75078A4125D795213A277753B85B4B9B8C00CA988EA4DD628E475E597DCD
+// LINT_TAG 2664560CD1B1C0816E98847D1680C42AE9CD21F3DCEE7D7A0E1E99B7E0AA3FFB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -44,7 +44,7 @@ class FmeProcessReportTypeController extends ComponentController {
 
     setIsReadOnlyValue() {
         //TODO: add menu access parameters
-        let menuAccess = this.getMenuAccess('FMEfmeProcessReportType');
+        let menuAccess = this.getMenuAccess('FMEfrmFmeProcessReportType');
         if (menuAccess.accessType != 'N') {
             this.domain.isScreenReadOnly = menuAccess.accessType != 'E';
         } else {
