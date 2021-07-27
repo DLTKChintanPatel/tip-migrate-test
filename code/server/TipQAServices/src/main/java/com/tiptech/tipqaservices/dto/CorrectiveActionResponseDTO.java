@@ -1,4 +1,4 @@
-// LINT_TAG 2D9EAF827D166C928528CC5BC561F1A252458BF29B8F7FD4ADF058488373636C
+// LINT_TAG 916DA6D16ED9F8298102485C0B655470A1AB9DC750C4A8C50B8BD6E049CE4E8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
@@ -41,6 +42,16 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private CaTypeHist caTypes;
     private List<CaLinkedDocuments> caDocuments;
     private List<CaCategory> CaCategories;
+    private List<GCategory> GCategories;
+
+    public List<GCategory> getGCategories() {
+        return GCategories;
+    }
+
+    public void setGCategories(List<GCategory> GCategories) {
+        this.GCategories = GCategories;
+    }
+
     private List<GProcessCodes> caProcessCodes;
     private List<GDefectLocation> caDefectLocation;
     private List<GCaCode> caCode;

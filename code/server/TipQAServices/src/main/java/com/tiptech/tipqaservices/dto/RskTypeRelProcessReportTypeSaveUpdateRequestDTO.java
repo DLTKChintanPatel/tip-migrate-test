@@ -6,13 +6,13 @@ import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 public class RskTypeRelProcessReportTypeSaveUpdateRequestDTO extends BaseRequestDTO {
-    private RskTypeRptTypeRel rskTypeProcessReportRelRecord;
+    private RskTypeRptTypeRel rskTypeRptTypeRel;
 
-    public RskTypeRptTypeRel getRskTypeProcessReportRelRecord() {
-        return rskTypeProcessReportRelRecord;
+    public RskTypeRptTypeRel getRskTypeRptTypeRel() {
+        return rskTypeRptTypeRel;
     }
 
-    public void setRskTypeProcessReportRelRecord(RskTypeRptTypeRel rskTypeProcessReportRelRecord) {
-        this.rskTypeProcessReportRelRecord = rskTypeProcessReportRelRecord;
+    public void setRskTypeRptTypeRel(RskTypeRptTypeRel rskTypeRptTypeRel) {
+        this.rskTypeRptTypeRel = rskTypeRptTypeRel;
     }
 }
