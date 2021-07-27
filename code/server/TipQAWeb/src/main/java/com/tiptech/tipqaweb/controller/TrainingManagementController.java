@@ -1,4 +1,4 @@
-// LINT_TAG B0EF06201000C5ED5D8E3A28E97073E0C9114BA9300389FD8FB35E4A649F55D3
+// LINT_TAG C39D92371613BCA54C21D6E6462B7D0896B93E0F1BCDAF9702CEDCFA8610EE63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -665,8 +665,7 @@ public class TrainingManagementController {
                     headers.setContentDispositionFormData("", "");
                     byte[] contents = new byte[0];
                     response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-                }
-                else {
+                } else {
                     byte[] contents = attachment.getAttachment();
                     HttpHeaders headers = new HttpHeaders();
                     headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
