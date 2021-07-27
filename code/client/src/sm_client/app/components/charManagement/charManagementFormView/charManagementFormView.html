@@ -69,7 +69,8 @@
                     <label class="pull-right"> {{ vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.critCode" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                    <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.critCode" 
+                    ng-class="{'required-field': true}" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -507,10 +508,42 @@
                 <h5 class="modal-title text-center">{{vm.vari[0].CREATE_IP_OR_RI_INSPECTION_CRITERIA}}</h5>
             </div>
             <div class="modal-footer">
-                <div class="col-sm-12">
+                <div class="col-sm-12 text-center">
                     <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('RI')" data-dismiss="modal">{{vm.vari[0].RECEIVING_INSPECTION}}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-click="vm.completeOk('IP')" data-dismiss="modal">{{vm.vari[0].INPROCESS_INSPECTION}}</button>
                     <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Created Criteria List modal -->
+<div class="modal" id="criteriaListModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width: 70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].CREATED_CRITERIA_RECORDS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row col-md-12">
+                    <tipgrid 
+                    gridcontainer="vm.charMangementCritListContainer" 
+                    gridconfig="vm.charMangementCritListConfig" 
+                    results="vm.criteriaList"
+                    stategenericname="vm.charMangementCritListGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.charMangementCritListContainer]"
+                    lang= "vm.vari[0]"
+                    securitygroups= "vm.securityGroups"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    pagescope= "vm"></tipgrid>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-sm-12 text-center">
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>   
                 </div>
             </div>
         </div>

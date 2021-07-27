@@ -1,4 +1,4 @@
-// LINT_TAG C7B21A6C98B88228A5204DA0FA75C9FD685A7EE931D7DC10DB4A7ADB02D56055
+// LINT_TAG FB4118962D8F929685D435BFD8576474D42A5ECD24ABC6B164D2BDBA46DC75CA
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -12,6 +12,8 @@ import { openProcessCodeFindForm } from '../../common/processCodeFindForm/proces
 import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import GridController from './../../grid/grid.controller';
+import { initGridStateStoring, getToolBarConfig } from './../../grid/grid.controller';
 import lodash, { find } from 'lodash';
 
 class CharManagementFormViewController extends CharManagementController {
@@ -24,9 +26,13 @@ class CharManagementFormViewController extends CharManagementController {
         this.dataService = dataService;
         this.timeout = $timeout;
         this.toggledOverlay = false;
-        this.loadData();
         this.initUi();
+        this.loadData();
         this.currentBubbleRecord = {};
+        this.charMangementCritListContainer = this.enums.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER;
+        this.charMangementCritListGenericName = this.enums.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME;
+        this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs(self);
+        this.loadBubbleNeeded = true;
 
         let self = this;
 
@@ -67,12 +73,15 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     initUi() {
+        this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
+        this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
         this.timeout(() => {
             this.initDropDownLists();
             this.initEventListeners();
             this.initBubbleCanvas();
             this.initHeaderDrawer();
             this.getAdditionalDropdownValues();
+            this.setViewOnly();
         }, 10);
     }
 
@@ -219,39 +228,39 @@ class CharManagementFormViewController extends CharManagementController {
         this.qtyTypeList = [ "", "P", "L" ];
         this.toleranceTypeList = [
             {
-                "id":   "ATT",
+                "id":   "A",
                 "name": this.getVariMessage("ATTRIBUTE")
             },
             {
-                "id":   "BIL",
+                "id":   "B",
                 "name": this.getVariMessage("BI_LATETERAL")
             },
             {
-                "id":   "UNI",
+                "id":   "U",
                 "name": this.getVariMessage("UNILATERAL")
             },
             {
-                "id":   "UMN",
+                "id":   "N",
                 "name": this.getVariMessage("UNILATERAL_MIN_ONLY")
             },
             {
-                "id":   "UMX",
+                "id":   "X",
                 "name": this.getVariMessage("UNILATERAL_MAX_ONLY")
             },
             {
-                "id":   "UMM",
+                "id":   "M",
                 "name": this.getVariMessage("UNILATERAL_MIN_MAX")
             },
             {
-                "id":   "TO",
+                "id":   "T",
                 "name": this.getVariMessage("TARGET_ONLY")
             },
             {
-                "id":   "DC",
+                "id":   "D",
                 "name": this.getVariMessage("DATA_COLLECTION")
             },
             {
-                "id":   "POS",
+                "id":   "P",
                 "name": this.getVariMessage("POSITION")
             }
         ];
@@ -336,6 +345,11 @@ class CharManagementFormViewController extends CharManagementController {
                 "name":       "Diameter",
                 "symbol":     "À",
                 "fontSymbol": ":",
+            },
+            {
+                "name":       "Radius",
+                "symbol":     "R",
+                "fontSymbol": "R",
             }
         ];
 
@@ -969,6 +983,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "id":                "drawingNo",
                 "elementType":       "input",
                 "displayLabelID":    "DRAWING_NO",
+                "drawRedBorder":     true,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
@@ -981,6 +996,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "id":                "drawingRev",
                 "elementType":       "input",
                 "displayLabelID":    "DRAWING_REV",
+                "drawRedBorder":     true,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
@@ -993,6 +1009,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "id":                "partNumber",
                 "elementType":       "searchableinput",
                 "displayLabelID":    "PART_NUMBER",
+                "drawRedBorder":     true,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
@@ -1006,6 +1023,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "id":                "partRevision",
                 "elementType":       "input",
                 "displayLabelID":    "PART_REVISION",
+                "drawRedBorder":     true,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
@@ -1320,8 +1338,6 @@ class CharManagementFormViewController extends CharManagementController {
 
     loadData() {
         let self = this;
-        this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
-        this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
         if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
             let params = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
@@ -1349,21 +1365,26 @@ class CharManagementFormViewController extends CharManagementController {
     loadBubbles() {
         let self = this;
         if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
-            let params = {
-                "charManagementPk": this.charManagementRecord.gCharManagementPk,
-                "businessUnit":     this.charManagementRecord.businessUnit
-            };
-            this.charManagementFormViewService.getCharManagementBubbles(params)
-                .then(data => {
-                    if (data.message) {
-                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.bubblesList && data.bubblesList.length > 0) {
-                            self.domain.bubbleList = data.bubblesList;
-                            self.drawBubbles(self);
+            if (self.loadBubbleNeeded) {
+                let params = {
+                    "charManagementPk": this.charManagementRecord.gCharManagementPk,
+                    "businessUnit":     this.charManagementRecord.businessUnit
+                };
+                this.charManagementFormViewService.getCharManagementBubbles(params)
+                    .then(data => {
+                        if (data.message) {
+                            self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (data.bubblesList && data.bubblesList.length > 0) {
+                                self.domain.bubbleList = data.bubblesList;
+                                self.drawBubbles(self);
+                            }
                         }
-                    }
-                });
+                    });
+            } else {
+                self.loadBubbleNeeded = true;
+                self.drawBubbles(self);
+            }
         }
     }
 
@@ -1524,13 +1545,11 @@ class CharManagementFormViewController extends CharManagementController {
 
     drawBubbles(self) {
         self.domain.bubbleList.forEach(bubble => {
-            self.timeout(() => {
-                this.newBubbleNo = bubble.bubbleNo;
-                let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
-                self.detectionParams = bubbleLocation;
-                self.detectionParams.bubbleState = bubble.bubbleState;
-                self.postDetection(bubble.bubbleTextString, true);
-            }, 10);
+            this.newBubbleNo = bubble.bubbleNo;
+            let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
+            self.detectionParams = bubbleLocation;
+            self.detectionParams.bubbleState = bubble.bubbleState;
+            self.postDetection(bubble.bubbleTextString, true);
         });
     }
 
@@ -1940,6 +1959,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.domain.updatedBubbleList.push(b);
         });
         this.saveRecord(this.charManagementRecord).then(() => {
+            self.loadBubbleNeeded = false;
             self.initUi();
             self.loadData();
         });
@@ -2018,6 +2038,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     completeOk(moduleType) {
+        let self = this;
         let params = {
             "charManagement": this.charManagementRecord,
             "newRecord":      false,
@@ -2027,8 +2048,62 @@ class CharManagementFormViewController extends CharManagementController {
         };
         this.charManagementFormViewService.completeCharManagement(params)
             .then(data => {
-
+                if (data.message) {
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.criteriaList = data.riCriteriaList ? data.riCriteriaList : [];
+                    self.criteriaList = data.ipCriteriaList ? data.ipCriteriaList : self.criteriaList;
+                    self.loadBubbleNeeded = false;
+                    self.saveDataCompleted(data.charManagement, false);
+                    angular.element("#criteriaListModal").modal("show");
+                    self.clearBUbbles(self);
+                    self.domain.bubbleList = data.bubbles ? data.bubbles : [];
+                    self.drawBubbles(self);
+                }
             });
+    }
+
+    getCharManagementCritListGridConfigs() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.charManagementFormViewService.getCritListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.charMangementCritListContainer, self.charMangementCritListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.charMangementCritListContainer, self.charMangementCritListGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    setViewOnly() {
+        this.isScreenReadOnly = false;
+        if (this.charManagementRecord.isComplete == "T") {
+            this.setScreenViewOnly([ this.charManageDrawerView ]);
+            this.isScreenReadOnly = true;
+        }
+    }
+
+    clearBUbbles(self) {
+        self.bubbleElements.forEach(element => {
+            this.stage.removeChild(element.rectangle);
+            this.stage.removeChild(element.container);
+        });
+        self.domain.bubbleElement = [];
+        self.bubbleElements = [];
+        self.domain.updatedBubbleList = [];
     }
 }
 
