@@ -1,4 +1,4 @@
-// LINT_TAG F0F81A6703EFD321C0A674E6B2E0D69F65BD3C5916A5B2DB0BF09CA9B964C7B1
+// LINT_TAG A3AF02DAE971D1E6F2E8EC7D6C6852B2C6E05BB86C1A90CCBAF14F21A17E8032
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -44,6 +44,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.loadData();
         this.testAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
         this.hasCanceledAttachmentBars = false;
+        this.isAfterNcCreation = false;
         if (this.testAccess.accessType === "V") {
             this.inspectionViewOnly = true;
         } else {
@@ -199,16 +200,26 @@ class TetsInspectionCreateController extends TestInspectController {
                 this.operation = this.domain.operation;
                 // this.isMultiple = this.domain.isMultiple;
                 this.workOrder = this.domain.workOrder;
-                // if (this.$stateParams.ncStatus == 'CLS') {
-                if (this.domain.snSetup.clearAllTiFields == 'T') {
-                    this.clearPartial();
+
+                if (!this.isNullOrUndefined(this.$stateParams.ncsn)
+                    && this.$stateParams.ncsn > 0) {
+                    this.dataObject.ncsn = this.$stateParams.ncsn;
+                    this.isAfterNcCreation = true;
+                    this.doTestInspectComplete();
+                } else {
+                    if (this.domain.snSetup.clearAllTiFields == 'T') {
+                        this.clearPartial();
+                    }
+                    this.resetDefaultFlagsAfterNcCreation();
                 }
-                this.dataObject.isPass = true;
-                this.isMultiple = false;
-                this.dataObject.defectQty = 0;
-                //
             }
         });
+    }
+
+    resetDefaultFlagsAfterNcCreation() {
+        this.dataObject.isPass = true;
+        this.isMultiple = false;
+        this.dataObject.defectQty = 0;
     }
 
     setupAttachBars(settings) {
@@ -606,9 +617,13 @@ class TetsInspectionCreateController extends TestInspectController {
                             this.clearPartial();
                         } else {
                             this.clearComponents();
+                            if (this.isAfterNcCreation) {
+                                this.resetDefaultFlagsAfterNcCreation();
+                            }
                         }
                     }
                 }
+                this.isAfterNcCreation = false;
             });
             this.showCompletionModal();
             // this.$scope.$emit('UPDATE_OP_STATUS');
