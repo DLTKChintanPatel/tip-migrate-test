@@ -1,4 +1,4 @@
-// LINT_TAG 6518A9316D1CB910C66148DF8323DFB5AC8797AFAFB32B2F5754CD3E0FDAEC77
+// LINT_TAG 83AF87CC882712BA17884547C21ED2105EE8A8EE76873011FE9C1B7512DCEE2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -78,7 +78,7 @@ class SupplierMasterController extends ComponentController {
             this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
             this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
             this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
-            if ( this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
+            if ( this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
                 this.domain.accessMap.qic = "V";
             } else {
                 this.domain.accessMap.qic = "E";
