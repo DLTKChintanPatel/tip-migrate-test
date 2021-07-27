@@ -1,4 +1,4 @@
-// LINT_TAG 95FCCCAE63F992436F632056D6BCEC9C71D50D37FB16AE4E62A25B6F4183176B
+// LINT_TAG 903250CBA94BEEB26746F33A66013F9C27234E71820B0DF762ED55A4D5E3DE62
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,8 +35,8 @@ class SupplierCategoryService {
                 } ],
                 "caption":       lang.NC_SCALE_FACTOR, //'Scale Factor'
                 "editorOptions": {
-                    "min": 0.999,
-                    "max": 9.999
+                    "min": 0.99,
+                    "max": 9.99
                 }
             }
         ];
@@ -122,8 +122,8 @@ class SupplierCategoryService {
                     "type": 'required'
                 } ],
                 "editorOptions": {
-                    "min": 0.999,
-                    "max": 9.999
+                    "min": 0.99,
+                    "max": 9.99
                 }
             }
         ];
@@ -160,8 +160,8 @@ class SupplierCategoryService {
                     "type": 'required'
                 } ],
                 "editorOptions": {
-                    "min": 0.999,
-                    "max": 9.999
+                    "min": 0.99,
+                    "max": 9.99
                 }
             }
         ];
