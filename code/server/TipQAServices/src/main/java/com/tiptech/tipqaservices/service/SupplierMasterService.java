@@ -1,4 +1,4 @@
-// LINT_TAG 3AFDBD673EA3CE50B267D692C2761271D6EA9D847771EB7B61108A6F2C6B473D
+// LINT_TAG 98F5C5B086B377AC2F2FE48FEBFB1A9FEFF83740206EF7912786EE6F3D85C2DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -736,11 +736,12 @@ public class SupplierMasterService {
                     }
                     //save rank
                     qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(),
-                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision());
+                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision(), userInfo.getLoginId(), dateUtils.getCurrentDBDate());
                 }
             }
             //delete old ranks
-            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit());
+            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), false);
+            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), true);
             
             tx.commit();
             session.close ();
