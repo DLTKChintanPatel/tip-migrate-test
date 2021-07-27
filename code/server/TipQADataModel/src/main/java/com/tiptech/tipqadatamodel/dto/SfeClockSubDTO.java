@@ -1,4 +1,4 @@
-// LINT_TAG 7F3A43CAC02950C645F364782710B6F498D846D6AC692D479DEE95270D7EC9B3
+// LINT_TAG 9C9EF4AF661BC00F31C6E7358E646E522F12302C375B94B06BA95618E4F8DE33
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -7,7 +7,7 @@ public class SfeClockSubDTO extends SfeClock {
 
     private String firstname;
     private String lastname;
-    private String fullName;
+    private String fullName; //NOPMD
     private String stepOrderDesc;
 
     public SfeClockSubDTO () {
