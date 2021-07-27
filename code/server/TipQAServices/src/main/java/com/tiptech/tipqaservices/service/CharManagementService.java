@@ -1,18 +1,22 @@
-// LINT_TAG A864E1F1FFA223B52A67D33002FA978BB36346AA9ADC76A3DE454BFAAB67BACB
+// LINT_TAG 61AEACF2796CBD2020C36E775835452E3DCFCEEF37BE0DF838986A8D4A6711D7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CharManagementDrawingDAO;
 import com.tiptech.tipqadatamodel.dao.GCharMngmntBubbleDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
 import com.tiptech.tipqadatamodel.domain.GCharManagementDrawing;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.GCharMngmntBubbleResultDTO;
+import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
@@ -41,6 +45,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Service(value = "CharManagementService")
@@ -62,10 +67,10 @@ public class CharManagementService {
     private RiCriteriaDAO riCriteriaDAO;
 
     @Autowired
-    private ReceivingInspectionCodeMaintenanceService riCodeMaintenanceService;
+    private MemoService memoService;
 
     @Autowired
-    private MemoService memoService;
+    private InspectionDAO inspectionDAO;
 
     @Autowired
     private UserInfo userInfo;
@@ -196,12 +201,20 @@ public class CharManagementService {
         charManagementDAO.saveOrUpdateCharManagement(session, record, false, bubblesToSave);
 
         if ("RI".equals(request.getModuleType())) {
-            response.setRiCriteriaList(createRiCriteriaRecords(session, bubblesList, record));
+            response = createRiCriteriaRecords(session, bubblesList, record, curDate);
+        } else {
+            response = createIpCriteriaRecords(session, bubblesList, record, curDate);
         }
+
+        response.setCharManagement(record);
+        response.setBubbles(gCharMngmntBubbleDAO.getCharManagementBubbles(request.getCharManagement().getgCharManagementPk(),
+                request.getCharManagement().getBusinessUnit()));
         return response;
     }
 
-    private List<RiCriteria> createRiCriteriaRecords(Session session, List<GCharMngmntBubbleResultDTO> bubblesList, GCharManagement record) throws Exception {
+    private CharManagementCompleteResponseDTO createRiCriteriaRecords(Session session, List<GCharMngmntBubbleResultDTO> bubblesList,
+                                                     GCharManagement record, Date curDate) throws Exception {
+        CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
         List<RiCriteria> criteriaList = new ArrayList<>();
         RiSetup riSetup = riCriteriaDAO.getRiSetup(record.getBusinessUnit());
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
@@ -214,42 +227,138 @@ public class CharManagementService {
                 for (int i = 0; i < critRows.size(); i++) {
                     JsonNode critRow = critRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
-                    if (!isNull(critCode) && StringHelper.isNullorEmpty(critCode.asText())) {
-                        //TODO: Error
-                        continue;
-                    }
                     RiCriteria riCriteria;
                     riCriteria = riCriteriaDAO.getRiSpecificCrit(critCode.asText(),record.getPartNumber(), record.getSupplier(),
                             record.getPartRevision(), record.getCustomerNumber(), record.getSiteCode(), record.getManufacturer(),
                             record.getPoNumber(), record.getPoLine(), record.getBusinessUnit());
                     if(!isNull(riCriteria)){
-                        //TODO: Error
+                        response.setMessage("RI_SPEC_CRIT_EXIST");
+                        return response;
                     }
                     riCriteria = new RiCriteria();
                     BeanUtils.copyProperties(record, riCriteria);
                     if ("T".equals(riSetup.getIgnorePartRev())) {
-                        riCriteria.setPartRevision(StringHelper.isNullorEmpty(riSetup.getSubstPartRev()) ? "N/A" : riSetup.getSubstPartRev());
+                        riCriteria.setPartRevision(isNullorEmpty(riSetup.getSubstPartRev()) ? "N/A" : riSetup.getSubstPartRev());
                     }
-                    riCodeMaintenanceService.setRiCriteriaDefaults(riCriteria);
                     riCriteria.setCritCode(critCode.asText());
-                    riCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(critRow.toString()));
-                    riCriteria.setDateApproved(null);
-                    riCriteria.setCritStatus("W");
-                    riCriteria.setApprovedBy(null);
+//                    riCriteria.setCharDimensionPropertiesClob(stringToClob(critRow.toString()));
                     riCriteria.setCritRev(1L);
-                    riCriteria.setCritDate(dateUtils.getCurrentDBDate());
-                    riCriteria.setWhoModified(userInfo.getLoginId());
-                    riCriteria.setMeasurementReq("F");
-                    riCriteria.setAccountability("C");
-                    riCriteria.setToolNumbersRequired("F");
-                    riCriteria.setAllowAttributeSpecs("F");
                     setValuesFromJson(riCriteria, null, critRow, record.getBusinessUnit());
+                    setCriteriaDefaultValues(riCriteria, null);
+                    setRiCriteriaApproval(riCriteria, riSetup, curDate);
                     riCriteriaDAO.saveRiSpecCriteria(session, riCriteria);
                     criteriaList.add(riCriteria);
                 }
             }
         }
-        return criteriaList;
+        response.setRiCriteriaList(criteriaList);
+        return response;
+    }
+
+    private CharManagementCompleteResponseDTO createIpCriteriaRecords(Session session, List<GCharMngmntBubbleResultDTO> bubblesList,
+                                                     GCharManagement record, Date curDate) throws Exception {
+        CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
+        List<IpCriteria> criteriaList = new ArrayList<>();
+        IpSetup ipSetup = inspectionDAO.getIpSetup(record.getBusinessUnit());
+        if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
+            for (GCharMngmntBubbleResultDTO bubble : bubblesList) {
+                if ("H".equals(bubble.getBubbleType())) {
+                    continue;
+                }
+                JsonNode critRows = JsonHelper.stringToJSON(bubble.getCharDimPropertiesString());
+
+                for (int i = 0; i < critRows.size(); i++) {
+                    JsonNode critRow = critRows.get(i);
+                    JsonNode critCode = critRow.get("critCode");
+                    if(!checkDuplicateIpCriteria(record, critCode.asText(), ipSetup)){
+                        response.setMessage("IP_CRIT_EXIST");
+                        return response;
+                    }
+                    IpCriteria ipCriteria = new IpCriteria();
+                    BeanUtils.copyProperties(record, ipCriteria);
+                    if ("T".equals(ipSetup.getIgnorePartRev())) {
+                        ipCriteria.setPartRevision("N/A");
+                    }
+                    ipCriteria.setCritCode(critCode.asText());
+                    ipCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(critRow.toString()));
+                    ipCriteria.setCritRev(1L);
+                    setValuesFromJson(null, ipCriteria, critRow, record.getBusinessUnit());
+                    setCriteriaDefaultValues(null, ipCriteria);
+                    setIpCriteriaApproval(ipCriteria, ipSetup, curDate);
+                    inspectionDAO.saveOnlyIpCriteriaAndHist(session, ipCriteria);
+                    criteriaList.add(ipCriteria);
+                }
+            }
+        }
+        response.setIpCriteriaList(criteriaList);
+        return response;
+    }
+
+    private void setCriteriaDefaultValues(RiCriteria riCriteria, IpCriteria ipCriteria) {
+        RiCriteria criteria = new RiCriteria();
+        if (!isNull(ipCriteria)) {
+            BeanUtils.copyProperties(ipCriteria, criteria);
+        } else {
+            BeanUtils.copyProperties(riCriteria, criteria);
+        }
+        if(isNull(criteria.getPeriodicInsp())) {
+            criteria.setPeriodicInsp("F");
+        }
+        if(isNull(criteria.getAppliesToCertify())) {
+            criteria.setAppliesToCertify("F");
+        }
+        if(isNull(criteria.getSourceInsp())) {
+            criteria.setSourceInsp("F");
+        }
+        if(isNull(criteria.getRStatus())) {
+            criteria.setRStatus("A");
+        }
+        if(isNull(criteria.getMeasurementReq())) {
+            criteria.setMeasurementReq("F");
+        }
+        if(isNull(criteria.getAccountability())) {
+            criteria.setAccountability("C");
+        }
+        if(isNull(criteria.getToolNumbersRequired())) {
+            criteria.setToolNumbersRequired("F");
+        }
+        if(isNull(criteria.getAllowAttributeSpecs())) {
+            criteria.setAllowAttributeSpecs("F");
+        }
+        if(isNull(criteria.getToleranceType())) {
+            criteria.setToleranceType("D");
+        }
+        criteria.setCritDate(dateUtils.getCurrentDBDate());
+        criteria.setWhoModified(userInfo.getLoginId());
+        if (!isNull(ipCriteria)) {
+            BeanUtils.copyProperties(criteria, ipCriteria);
+            if (isNull(ipCriteria.getOperationCode())) {
+                ipCriteria.setOperationCode("");    //Not nullable column and legacy also supports the same by populating an empty string
+            }
+            if (isNull(ipCriteria.getProcessCode())) {
+                ipCriteria.setProcessCode("");    //Not nullable column and legacy also supports the same by populating an empty string
+            }
+            if (isNull(ipCriteria.getRework())) {
+                ipCriteria.setRework("F");
+            }
+            if (isNull(ipCriteria.getRequireRevision())) {
+                ipCriteria.setRequireRevision("F");
+            }
+            if (isNull(ipCriteria.getIsReviewTextRevised())) {
+                ipCriteria.setIsReviewTextRevised("F");
+            }
+            if (isNull(ipCriteria.getPrvntIfPriorCritIncmp())) {
+                ipCriteria.setPrvntIfPriorCritIncmp("F");
+            }
+            if (isNull(ipCriteria.getValidateAlphanumVal())) {
+                ipCriteria.setValidateAlphanumVal("F");
+            }
+            if (isNull(ipCriteria.getConfigurationReportable())) {
+                ipCriteria.setConfigurationReportable("F");
+            }
+        } else {
+            BeanUtils.copyProperties(criteria, riCriteria);
+        }
     }
 
     private void setValuesFromJson(RiCriteria riCriteria, IpCriteria ipCriteria, JsonNode node, String businessUnit) {
@@ -268,28 +377,28 @@ public class CharManagementService {
         if (node.has("valueType")) {
             criteria.setMeasurementType(node.get("valueType").asText());
         }
-        if (node.has("target") && !StringHelper.isNullorEmpty(node.get("target").asText())) {
+        if (node.has("target") && !isNullorEmpty(node.get("target").asText())) {
             criteria.setTarget(new BigDecimal(node.get("target").asText()));
         }
-        if (node.has("bilateralTolerance") && !StringHelper.isNullorEmpty(node.get("bilateralTolerance").asText())) {
+        if (node.has("bilateralTolerance") && !isNullorEmpty(node.get("bilateralTolerance").asText())) {
             criteria.setBilateralTolerance(new BigDecimal(node.get("bilateralTolerance").asText()));
         }
-        if (node.has("minimum") && !StringHelper.isNullorEmpty(node.get("minimum").asText())) {
+        if (node.has("minimum") && !isNullorEmpty(node.get("minimum").asText())) {
             criteria.setSpecMin(new BigDecimal(node.get("minimum").asText()));
         }
-        if (node.has("maximum") && !StringHelper.isNullorEmpty(node.get("maximum").asText())) {
+        if (node.has("maximum") && !isNullorEmpty(node.get("maximum").asText())) {
             criteria.setSpecMax(new BigDecimal(node.get("maximum").asText()));
         }
-        if (node.has("negativeTolerance") && !StringHelper.isNullorEmpty(node.get("negativeTolerance").asText())) {
+        if (node.has("negativeTolerance") && !isNullorEmpty(node.get("negativeTolerance").asText())) {
             criteria.setNegativeTolerance(new BigDecimal(node.get("negativeTolerance").asText()));
         }
-        if (node.has("positiveTolerance") && !StringHelper.isNullorEmpty(node.get("positiveTolerance").asText())) {
+        if (node.has("positiveTolerance") && !isNullorEmpty(node.get("positiveTolerance").asText())) {
             criteria.setPositiveTolerance(new BigDecimal(node.get("positiveTolerance").asText()));
         }
         if (node.has("UoM")) {
             criteria.setUnits2(node.get("UoM").asText());
         }
-        if (node.has("multi") && !StringHelper.isNullorEmpty(node.get("multi").asText())) {
+        if (node.has("multi") && !isNullorEmpty(node.get("multi").asText())) {
             Long multi = Long.parseLong(node.get("multi").asText());
             if (multi > 1L) {
                 criteria.setPreloadQtyType("S");
@@ -306,6 +415,85 @@ public class CharManagementService {
             BeanUtils.copyProperties(criteria, ipCriteria);
         } else {
             BeanUtils.copyProperties(criteria, riCriteria);
+        }
+    }
+
+    private boolean checkDuplicateIpCriteria(GCharManagement record, String critCode, IpSetup ipSetup) {
+        IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
+        critRequest.setCritCode(critCode);
+        critRequest.setOperationCode(record.getOperationCode());
+        critRequest.setPartNumber(record.getPartNumber());
+        critRequest.setProcessCode(record.getProcessCode());
+        critRequest.setStepOrder(record.getStepOrder());
+        critRequest.setStepOrderSub(record.getStepOrderSub());
+        critRequest.setCustomer(record.getCustomerNumber());
+        critRequest.setPartRevision(record.getPartRevision());
+        critRequest.setBusinessUnit(record.getBusinessUnit());
+        String dfltKeyValue = ipSetup.getDfltKeyValue();
+        if(isNullorEmpty(critRequest.getPartNumber())){
+            critRequest.setPartNumber(dfltKeyValue);
+        }
+        if(isNullorEmpty(critRequest.getOperationCode())){
+            critRequest.setOperationCode(dfltKeyValue);
+        }
+        if(isNullorEmpty(critRequest.getProcessCode())){
+            critRequest.setProcessCode(dfltKeyValue);
+        }
+        if(isNullorEmpty(critRequest.getCustomer())){
+            critRequest.setCustomer(dfltKeyValue);
+        }
+        GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true);
+        if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
+            return false;
+        }
+        return true;
+    }
+
+    private void setIpCriteriaApproval(IpCriteria ipCriteria, IpSetup ipSetup, Date curDate) {
+        if("F".equals(ipSetup.getReqCritApproval())){
+            ipCriteria.setDateApproved(curDate);
+            ipCriteria.setCritStatus("A");
+            ipCriteria.setApprovedBy("system");
+            ipCriteria.setIsApprovedByModified("F");
+            ipCriteria.setCompletedBy("system");
+            ipCriteria.setDateCompleted(curDate);
+        } else if(!isNull(ipCriteria.getIsApprovedByModified()) && ipCriteria.getIsApprovedByModified().equals("T")) {
+            ipCriteria.setDateApproved(curDate);
+            ipCriteria.setCritStatus("A");
+            ipCriteria.setApprovedBy(userInfo.getLoginId());
+            ipCriteria.setIsApprovedByModified("F");
+        } else {
+            if("T".equals(ipSetup.getReqNewCritReadyAppr())) {
+                ipCriteria.setDateApproved(null);
+                ipCriteria.setApprovedBy("");
+                ipCriteria.setCritStatus("N");
+                ipCriteria.setCompletedBy(null);
+                ipCriteria.setDateCompleted(null);
+            } else {
+                ipCriteria.setDateApproved(null);
+                ipCriteria.setCritStatus("W");
+                ipCriteria.setApprovedBy(null);
+                ipCriteria.setCompletedBy("system");
+                ipCriteria.setDateCompleted(curDate);
+            }
+        }
+    }
+
+    private void setRiCriteriaApproval(RiCriteria riCriteria, RiSetup riSetup, Date curDate) {
+        if("F".equals(riSetup.getReqCritApproval())){
+            riCriteria.setDateApproved(curDate);
+            riCriteria.setCritStatus("A");
+            riCriteria.setApprovedBy("system");
+            riCriteria.setIsApprovedByModified("F");
+        } else if(!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T")) {
+            riCriteria.setDateApproved(curDate);
+            riCriteria.setCritStatus("A");
+            riCriteria.setApprovedBy(userInfo.getLoginId());
+            riCriteria.setIsApprovedByModified("F");
+        } else {
+            riCriteria.setDateApproved(null);
+            riCriteria.setCritStatus("W");
+            riCriteria.setApprovedBy(null);
         }
     }
 }

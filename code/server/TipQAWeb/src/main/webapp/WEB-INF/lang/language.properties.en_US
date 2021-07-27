@@ -10801,4 +10801,4 @@ MAX_ATTENDEES_MUST_BE_GREATER_THAN_OR_EQUAL_TO_MIN_ATTENDEES = Max. Attendees mu
 RSK_TYPE_CA_TYPE_REL_NOT_FOUND=RSK Type to CA Type Relationship not found.
 DUPLICATE_RSK_TYPE_TO_PROCESS_REPORT_TYPE_REL=A duplicate RSK Type to Process Report Type Relationship already exists in the database. Please re-enter.
 CREATE_IP_OR_RI_INSPECTION_CRITERIA=Create IP or RI Inspection Criteria
-
+CREATED_CRITERIA_RECORDS=Created Criteria Records
