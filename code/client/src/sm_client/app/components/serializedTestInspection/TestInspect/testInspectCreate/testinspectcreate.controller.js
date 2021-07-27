@@ -1,4 +1,4 @@
-// LINT_TAG BAEF7F9D48C086C5757CEA5E698354BD5C678783CB6B548F228CDEF7974D81FC
+// LINT_TAG F0F81A6703EFD321C0A674E6B2E0D69F65BD3C5916A5B2DB0BF09CA9B964C7B1
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -237,6 +237,9 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.workOrder = data.workOrder;
         this.dataObject.workOrderpartRevision = data.partRevision;
         this.lastWorkOrder = this.dataObject.workOrder;
+        this.dataObject.partNumber = data.partNumber;
+        this.dataObject.itemMasterPartRev = data.partRevision;
+        this.lastPartNumber = this.dataObject.partNumber;
         // this.openWorkOrderOperationStepFindForm();
     }
 
@@ -776,8 +779,8 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.defectQty = 0;
         this.dataObject.workOrder = null;
         // this.dataObject.operationCode = null;
-        // this.dataObject.stepOrderSub = null;
-        // this.dataObject.stepOrder = null;
+        this.dataObject.stepOrderSub = null;
+        this.dataObject.stepOrder = null;
         // this.operation = null;
         this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
         this.selectDefectCode();
@@ -2237,6 +2240,11 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.dataObject.workOrderpartRevision = workOrderRecord.partRevision;
             this.workOrder = workOrderRecord;
+            this.dataObject.workOrder = workOrderRecord.workOrder;
+            this.lastWorkOrder = this.dataObject.workOrder;
+            this.dataObject.partNumber = workOrderRecord.partNumber;
+            this.dataObject.itemMasterPartRev = workOrderRecord.partRevision;
+            this.lastPartNumber = this.dataObject.partNumber;
             // this.openWorkOrderOperationStepFindForm();
         }
     }
