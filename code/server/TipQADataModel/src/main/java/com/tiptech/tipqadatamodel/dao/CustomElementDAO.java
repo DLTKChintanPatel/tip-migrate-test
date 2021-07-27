@@ -1,4 +1,4 @@
-// LINT_TAG A9AC0232E3E8B8AECB60D074039E7976269351AE3D16748182D9CB11AC79AAA
+// LINT_TAG 9D3E60976FD7F47446E9A95681340E752C1A8A72BCB3CFD16C2EB79886769A4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -401,7 +401,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
      
-    public List<SnCustomData> getSnCustomElementsDataAll(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName) {
+    public List<SnCustomData> getSnCustomElementsDataAll(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM SN_CUSTOM_DATA A\n" +
@@ -425,6 +425,9 @@ public class CustomElementDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(screenName)){
             sql.append("AND A.SCREEN_NAME = :screenName \n");
         }
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            sql.append("AND A.R_STATUS = :rStatus \n");
+        }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(SnCustomData.class);
@@ -436,6 +439,9 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("snsn", snsn);
         if(!StringHelper.isNullorEmpty(screenName)){
             query.setParameter("screenName", screenName);
+        }
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
         }
         List<SnCustomData> result = query.list();
         return result;

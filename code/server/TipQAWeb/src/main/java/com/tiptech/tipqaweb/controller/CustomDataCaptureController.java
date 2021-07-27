@@ -1,4 +1,4 @@
-// LINT_TAG E3C7E472B00DE309705AC86F198E69F6A5EE312DA787D27443C95B2A56662E49
+// LINT_TAG 83F280704C23059F3527E5C3917630654013C76F7296F3B6D299F56045D4C3EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataSaveRequestDTO;
@@ -47,8 +46,6 @@ import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.ProgramProjectDataResponseDTO;
-import com.tiptech.tipqaservices.dto.ProgramProjectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
@@ -162,16 +159,16 @@ public class CustomDataCaptureController {
     }
     
     @RequestMapping(value = "sn/dataCapture/getSavedCustomDataForAllRevision", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedCustomElementDataForAllRecision(@RequestBody CustomElementGetSaveDataRequestDTO request) {
+    public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedCustomElementDataForAllRevision(@RequestBody CustomElementGetSaveDataRequestDTO request) {
         CustomElementGetSaveDataResponseDTO response = null;
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.getSnCustomElementsDataForAllRevision(request);
             }
-        } catch (Exception e) {
+        } catch (Exception ex) {
             response = new CustomElementGetSaveDataResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

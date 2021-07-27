@@ -1026,7 +1026,6 @@ public class CustomDataCaptureService {
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
             List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataForAllRevision(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), request.getScreenName());
-
             response.setCustomElementsData(savedData);
         }
         return response;
@@ -1036,7 +1035,7 @@ public class CustomDataCaptureService {
     public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataAll(CustomElementGetSaveDataRequestDTO request) throws SQLException{
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         List<Long> elementIdList = request.getElementId();
-        List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null);
+        List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null, request.getrStatus());
         List<SnAssetCustomData> availableRecordAssetData = getAssetCustomDataIfAvailable(elementIdList, savedData);
         if(availableRecordAssetData != null && !availableRecordAssetData.isEmpty()) {
             response.setAssetCustomData(availableRecordAssetData);
