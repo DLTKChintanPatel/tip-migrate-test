@@ -1,4 +1,4 @@
-// LINT_TAG 2BC9450587E9F2D265ED0B90F7E77B4CB77D4D24AEFD447F430FC22985D59601
+// LINT_TAG 21B53CC13FCEB199B5828755CB2E274BF35BEA28D4CA961272B93729EE16BA3F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2696,10 +2696,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getSavedPieceLevelData() {
+        this.pieceLevelGridDataChanged = true;
         this.getSavedElementsData();
     }
 
     showPieceLevelDataHistory() {
+        this.pieceLevelGridDataChanged = true;
         this.showPieceDataHistory = true;
         this.getPieceLevelHistoryData();
     }
@@ -2773,9 +2775,31 @@ class ShopFloorExecutionController extends ComponentController {
                                 ? this.domain.currentBatchSerialNumbers[i].serialnum : "Piece " + (i + 1),
                         "whoModified":  null,
                         "dateModified": null,
-                        "revision":     revision
+                        "revision":      revision,
+                        "pieceSequence": null
                     };
                     this.pieceLevelElementsGridData.push(rowData);
+
+                    let peiceSequenceList = new Set();
+
+                    for ( let j = 0; j < dataFromDb.length; j++ ) {
+                        let serialNumber = (this.domain.currentBatchSerialNumbers && this.domain.currentBatchSerialNumbers[i]  && this.domain.currentBatchSerialNumbers[i].serialnum) ? this.domain.currentBatchSerialNumbers[i].serialnum : "Piece " + ( i + 1 );
+                        if (serialNumber == dataFromDb[j].serialNum && batchNumber == dataFromDb[j].batchNumber && dataFromDb[j].pieceSequence != null
+                            && !peiceSequenceList.has(dataFromDb[j].pieceSequence)  && dataFromDb[j].revision == revision) {
+                            let rowData = {
+                                "serialNum":
+                                    (this.domain.currentBatchSerialNumbers
+                                        && this.domain.currentBatchSerialNumbers[i]
+                                        && this.domain.currentBatchSerialNumbers[i].serialnum) ? this.domain.currentBatchSerialNumbers[i].serialnum : "Piece " + ( i + 1 ),
+                                "whoModified":   null,
+                                "dateModified":  null,
+                                "revision":      revision,
+                                "pieceSequence": dataFromDb[j].pieceSequence
+                            };
+                            this.pieceLevelElementsGridData.push(rowData);
+                            peiceSequenceList.add(dataFromDb[j].pieceSequence);
+                }
+            }
                 }
             }
             for (let i = 0; i < this.pieceLevelDataCaptureView.length; i++) {
@@ -2792,7 +2816,7 @@ class ShopFloorExecutionController extends ComponentController {
             for (let j = 0; j < this.pieceLevelElementsGridData.length; j++) {
                 for (let i = 0; i < dataFromDb.length; i++) {
                     if (this.pieceLevelElementsGridData[j].hasOwnProperty(dataFromDb[i].elementId) && this.pieceLevelElementsGridData[j].serialNum == dataFromDb[i].serialNum
-                        && dataFromDb[i].batchNumber == batchNumber  && dataFromDb[i].revision == this.pieceLevelElementsGridData[j].revision) {
+                        && dataFromDb[i].batchNumber == batchNumber  && dataFromDb[i].revision == this.pieceLevelElementsGridData[j].revision && this.pieceLevelElementsGridData[j].pieceSequence == dataFromDb[i].pieceSequence) {
                         this.pieceLevelElementsGridData[j].whoModified = dataFromDb[i].whoModified;
                         this.pieceLevelElementsGridData[j].dateModified = dataFromDb[i].dateModified;
                         switch (this.elementMap[dataFromDb[i].elementId].elementType) {
@@ -2830,7 +2854,8 @@ class ShopFloorExecutionController extends ComponentController {
                     for (let j = 0; j < this.pieceLevelElementsGridData.length; j++) {
                         if (this.pieceLevelElementsGridData[j].serialNum == dataFromDb[i].serialNum
                             && dataFromDb[i].batchNumber == batchNumber
-                            && this.pieceLevelElementsGridData[j].revision == dataFromDb[i].revision) { //Do this only for operation level elements
+                            && this.pieceLevelElementsGridData[j].revision == dataFromDb[i].revision
+                            && this.pieceLevelElementsGridData[j].pieceSequence == dataFromDb[i].pieceSequence) { //Do this only for operation level elements
                             this.pieceLevelElementsGridData[j].dataField = dataFromDb[i].elementId;
                         }
                     }
@@ -2840,6 +2865,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     showCurrentPieceLevelData() {
+        this.pieceLevelGridDataChanged = true;
         this.showPieceDataHistory = false;
         this.getSavedElementsData();
     }
@@ -3005,10 +3031,14 @@ class ShopFloorExecutionController extends ComponentController {
             this.oldData = angular.copy(this.currentSelectedPieceRecord);
             this.changeSelectedRow();
             e.cancel = true;
+            if (this.showPieceDataHistory || !this.showActiveCustomElementValue) {
+                e.cancel = true;
+                return;
+            }
             if (e.column && e.column.dataField && e.column.dataField != 'serialNum') {
                 e.cancel = false;
             }
-            if (e.column.dataField == 'serialNum' || e.column.dataField == 'whoModified' || e.column.dataField == 'dateModified') {
+            if (e.column.dataField == 'serialNum' || e.column.dataField == 'whoModified' || e.column.dataField == 'dateModified' ||  e.column.dataField == 'revision') {
                 e.cancel = true;
             } else if (!this.incompleteSerialNumbers.includes(e.data.serialNum)) {
                 if (this.serialNumbersGridData && this.serialNumbersGridData.length > 0) {
@@ -3034,7 +3064,8 @@ class ShopFloorExecutionController extends ComponentController {
             let pieceLevelElementsGridData = e.component.getVisibleRows().map(row => row.data);
             if (pieceLevelElementsGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0) {
+                if (keys.length == 0 || this.pieceLevelGridDataChanged) {
+                    this.pieceLevelGridDataChanged = false;
                     e.component.selectRowsByIndexes(0);
                     this.currentSelectedPieceRecord = pieceLevelElementsGridData[0];
                     if (this.currentSelectedPieceRecord  && this.currentSelectedPieceRecord.pieceSequence != null) {
@@ -3176,6 +3207,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     generateColumnsFromElements() {
         let customDataCaptureView = this.pieceLevelDataCaptureView;
+        let self = this;
         let columns = [
             {
                 "alignment":       'center',
@@ -3217,6 +3249,13 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             columnHeader.append(`${customDataCaptureView[i].label}<span class="red-color">*</div>`);
                         }
+                    },
+                    "calculateCellValue": function ( data ) {
+                        let cellField = (customDataCaptureView[i].elementId).toString();
+                        if (self.getColumnDataTypeByElement(customDataCaptureView[i].elementType) == "boolean") {
+                            return  data[cellField]  ===  true;
+                    }
+                        return  data[cellField];
                     }
                 };
                 columns.push(column);
@@ -3332,6 +3371,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.scope.$broadcast('BATCH_NUMBER_UPDATE');
             } else {
                 Promise.all([ promise1 ]).then(data1 => {
+                            this.showPieceDataHistory = false;
                     this.updateView(this.customElementsDataFromDb, null, this.domain.currentSelectedBatch, false, groupManagementInfo);
                     if (this.customElementsDataFromDb) {
                         this.updatePieceLevelElementsData(this.customElementsDataFromDb, this.domain.currentSelectedBatch);
