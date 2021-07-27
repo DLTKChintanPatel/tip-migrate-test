@@ -56,9 +56,7 @@ public class GCategoryDAO extends BaseDAO {
         sql.append("    G_CATEGORY.REVISED_BY, \n");
         sql.append("    G_CATEGORY.DATE_REVISED, \n");
         sql.append("    G_CATEGORY.APPLIES_TO_CA , \n");
-        sql.append("    G_CATEGORY.APPLIES_TO_APQ , \n");
-        sql.append("    G_CATEGORY.APPLIES_TO_FME, \n");
-        sql.append("    G_CATEGORY.APPLIES_TO_RSK \n");
+        sql.append("    G_CATEGORY.APPLIES_TO_APQ \n");
         sql.append("    FROM G_CATEGORY \n");
         if(useCaToCategory.equalsIgnoreCase("T")){
             sql.append("    LEFT JOIN CA_TYPE_CATEGORY_CD_REL\n");
