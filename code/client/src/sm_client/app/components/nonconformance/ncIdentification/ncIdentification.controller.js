@@ -1,4 +1,4 @@
-// LINT_TAG BFD3248FCDEFBBFF046773F11A13140C5FF28F8F050647ECC30C46DA230866FF
+// LINT_TAG 42F5B62271CF6C9083DE7FBE1AD6124F1CED4E91454C0B59362BBDB143C76D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2244,7 +2244,7 @@ class NcIdentificationController extends NonconformanceController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements();
+        let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromNcUIConfig);
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
