@@ -1,4 +1,4 @@
-// LINT_TAG A79DA0FAB84ECFD7ECA4ADB7F81E17B34EF0586E2E18CB259A813D216AA361D6
+// LINT_TAG 19883EA402CCB689BEDE2F7A13DC9CE766F50CF7C0B01DA34EC70F39130EB5E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2343,6 +2343,9 @@ class ComplaintHandlingController extends ComponentController {
 
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
 
         if (this.name == "chIdentification") {
@@ -2586,6 +2589,7 @@ class ComplaintHandlingController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -3109,6 +3113,22 @@ class ComplaintHandlingController extends ComponentController {
         let dataGrid = getGridInstance(this.chTypeListGridContainer);
         let selectedRows = dataGrid ? dataGrid.getSelectedRowsData(0) : null;
         return !selectedRows || selectedRows.length == 0;
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
     }
 }
 

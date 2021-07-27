@@ -1,4 +1,4 @@
-// LINT_TAG DD7817D6510B5E17ADC9F126150EC10A6C5F76DD40C80ED284815F15AF521D8B
+// LINT_TAG CABB89A157345711B7D253A027528C95F5BC334F0608DB342309A9ACECF3724C
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -2820,6 +2820,11 @@ class ItemMasterPartNumber extends ItemMasterController {
                 this[elementToView.ngChangeEventName]();
             };
         }
+
+        if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
+        }
     }
 
     getAttachmentSettings() {
@@ -2977,6 +2982,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
                             break;
                         default:
@@ -3019,6 +3025,22 @@ class ItemMasterPartNumber extends ItemMasterController {
                     this.isCustomElementUpdated = false;
                 }
             });
+        }
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
         }
     }
 }

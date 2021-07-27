@@ -1,4 +1,4 @@
-// LINT_TAG 9942F38E22EF992A5BD8AEC72E630B39F76D5CCC7F9C6992261501F8C0B32D0E
+// LINT_TAG B8F877A6E52DCD2D8F232AC82ACFEA4D567CBE682C51F8AEA143673043138457
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1349,6 +1349,9 @@ class CorrectiveActionController extends ComponentController {
         elementToView.canDelete = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
         //Convert String to JSON object
         if (elementToView.attributes) {
@@ -2424,6 +2427,7 @@ class CorrectiveActionController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -2730,6 +2734,22 @@ class CorrectiveActionController extends ComponentController {
         let setup = this.domain.getCaType();
         let currentLoginId = this.userData.loginId;
         return !(record && setup && currentLoginId && record.caStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.caWhoResp);
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
     }
 }
 

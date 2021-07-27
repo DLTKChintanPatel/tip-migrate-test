@@ -1,4 +1,4 @@
-// LINT_TAG B3A98562C5FA90185213BD805096DD56178C4D8137896C6FB096D3010A099929
+// LINT_TAG D899B657EA9EC21FF014B09568E0ABFFFEBC9926FB677C3E6BB3AFC34C1A9B6E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -549,6 +549,9 @@ class IpInspectController extends ComponentController {
         elementToView.canDelete = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
         //Convert String to JSON object
         if (elementToView.attributes) {
@@ -4609,6 +4612,7 @@ class IpInspectController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -5492,6 +5496,22 @@ class IpInspectController extends ComponentController {
                 resolve( true );
             }
         });
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
     }
 }
 

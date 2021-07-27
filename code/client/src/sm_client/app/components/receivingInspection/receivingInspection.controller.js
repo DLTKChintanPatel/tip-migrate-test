@@ -1,4 +1,4 @@
-// LINT_TAG 2741F568800BF0EA229A43DC1B995A73D781D0F0D696DE2C609B580B6BEE64F
+// LINT_TAG C99AAF0FD1105010C36593B20EAE038B6B0B10B5EFB8F45C7CEB17F12F784F33
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -244,6 +244,9 @@ class ReceivingInspectionController extends ComponentController {
 
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
 
         if (this.name == "receivingInspectionIdentification") {
@@ -527,6 +530,7 @@ class ReceivingInspectionController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.domain.customElementData[key] ? this.frmtDateDetailedToDate( this.domain.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -1361,6 +1365,22 @@ class ReceivingInspectionController extends ComponentController {
     flowItemMasterCustomDataToRiRec(flowableCustomElementsData) {
         flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
         this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
     }
 }
 
