@@ -1,4 +1,4 @@
-// LINT_TAG 2E16E45B3ABE623CC3081C38A629AA60F3F849D23ABCC8EC6F4351ACBE0DA5CD
+// LINT_TAG 392438F1CBB2319D1F58C92A7F964E0C33F30E559D51319C18E101855B9B512
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1571,16 +1571,15 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/getMultipleOperationClockWarningData", method = RequestMethod.PUT)
-    public GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(@RequestBody SFEClockRequestDTO req) {
+    public @ResponseBody
+    GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(@RequestBody SFEClockRequestDTO req) {
         GetSfeMultipleOperarionClockWarningDataResponseDTO response = null;
         try {
-            if(req != null && req.validate()) {
-                response = shopFloorService.getSfeMultipleOperarionClockWarningData(req);
-            }
+            response = shopFloorService.getSfeMultipleOperarionClockWarningData(req);
         } catch (Exception e) {
             response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }

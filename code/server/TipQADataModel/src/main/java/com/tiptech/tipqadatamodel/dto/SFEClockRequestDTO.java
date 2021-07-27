@@ -1,11 +1,11 @@
-// LINT_TAG A95F945BD7CF2D3676A7EF3E2E276EEAFE68EC7564BC7A4E0EB7EBF71B8F2CC3
+// LINT_TAG D43B36AFA967249F6ECF614B2B7D3E6323D2681D6FBD56B15DA450E460BAA18C
 package com.tiptech.tipqadatamodel.dto;
 
 /**
  *
  * @author Anand
  */
-public class SFEClockRequestDTO extends BaseRequestDTO {
+public class SFEClockRequestDTO {
     
     private String workOrder;
     private String loginId;
