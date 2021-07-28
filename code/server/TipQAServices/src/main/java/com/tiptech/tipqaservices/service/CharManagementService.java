@@ -1,4 +1,4 @@
-// LINT_TAG DD44A75DBEF6320F2B3A6AF6494255E3CF21644C363A389898813055E3EF6A17
+// LINT_TAG 9FC6467E18E0FE326D5F860D7A8A004A33F7A7B2ED6A92811496F2638B763516
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -234,8 +234,9 @@ public class CharManagementService {
                             record.getPartRevision(), record.getCustomerNumber(), record.getSiteCode(), record.getManufacturer(),
                             record.getPoNumber(), record.getPoLine(), record.getBusinessUnit());
                     if(!isNull(riCriteria)){
-                        response.setMessage("RI_SPEC_CRIT_EXIST");
-                        return response;
+//                        response.setMessage("RI_SPEC_CRIT_EXIST");
+//                        return response;
+                        continue;
                     }
                     riCriteria = new RiCriteria();
                     BeanUtils.copyProperties(record, riCriteria);
@@ -273,8 +274,9 @@ public class CharManagementService {
                     JsonNode critRow = critRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
                     if(!checkDuplicateIpCriteria(record, critCode.asText(), ipSetup)){
-                        response.setMessage("IP_CRIT_EXIST");
-                        return response;
+//                        response.setMessage("IP_CRIT_EXIST");
+//                        return response;
+                        continue;
                     }
                     IpCriteria ipCriteria = new IpCriteria();
                     BeanUtils.copyProperties(record, ipCriteria);
