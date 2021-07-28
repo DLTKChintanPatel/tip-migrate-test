@@ -1,4 +1,4 @@
-// LINT_TAG 87AC16849A1FF0F36F4884172DC20767BBE7B0305AA5825F2E73686FCFE50433
+// LINT_TAG 824E9905F3DD68D543894822A6CE2FDF4AEFA2B3DB172D8A9EA2C357E28B2497
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6702,6 +6702,8 @@ class ShopFloorExecutionController extends ComponentController {
         let batchNumber = null;
         if (!this.objectIsEmpty(batchRecord)) {
             batchNumber = batchRecord.batchNumber;
+            this.domain.currentSelectedBatch = batchRecord;
+            this.setCurrentBatchSerialNumbers(groupManagementInfo);
         }
         this.pieceLevelElementsGridData = [];
         let qty = this.objectIsEmpty(groupManagementInfo) ?
