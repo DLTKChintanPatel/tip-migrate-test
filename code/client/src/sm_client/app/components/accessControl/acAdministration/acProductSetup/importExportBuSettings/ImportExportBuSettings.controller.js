@@ -1,4 +1,4 @@
-// LINT_TAG 1AA108BB47E09330726129BA00B36504795B011F5B8DD6A77A01D072A2851800
+// LINT_TAG E735AAA73BDD22EB65A331BF88054C5E1338D7969C728D3925A8955A24DF3275
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -449,11 +449,15 @@ class ImportExportBuSettingsController extends ComponentController {
             });
         });
 
-
         this.messageDialogBoxService.show("If the destination Business Unit has the same record, would you like to override it?", this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(data => {
-            this.dataService.importBuSettings(this.attachedDocuments[0].file);
-        })
+            .then(res => {
+                // hitting escape will cancel
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES || res == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.dataService.importBuSettings(this.attachedDocuments[0].file,
+                        res == this.enums.MESSAGE_DIALOG_BOX.YES,
+                        this.userData.businessUnit);
+                }
+            });
     }
 
     promptOverrideModal() {

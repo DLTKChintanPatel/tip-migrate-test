@@ -10419,8 +10419,8 @@ class DataService {
         return this.doPut("importexportbusettings/typelists", params);
     }
 
-    importBuSettings(file, documentStoredAs = 'P') {
-        return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { documentStoredAs });
+    importBuSettings(file, overwriteSettings, businessUnit) {
+        return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
     }
 
     static factory($q, $http, restService) {
