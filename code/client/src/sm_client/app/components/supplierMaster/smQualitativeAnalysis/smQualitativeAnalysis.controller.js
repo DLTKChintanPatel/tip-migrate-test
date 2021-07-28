@@ -1,4 +1,4 @@
-// LINT_TAG 490A94EFC2DEC8EFB583ADC24B1C447B310857EE09E21541B64FCFD67E9C89C7
+// LINT_TAG D1F7667747AA75A683CA88EA9344C6FE437460630B3FD5DB28F55F333200FA1C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -319,13 +319,8 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.smQAGridData = angular.copy(this.originalSmQAGridData);
             this.domain.recordEdited = false;
-            let dataGrid = getGridInstance(this.smQAContainer);
-            if (dataGrid) {
-                dataGrid.refresh();
-            }
-            this.timeout(() => {
-                this.scope.$apply();
-            }, 100);
+            dataGrid.refresh();
+            this.scope.$apply();
         });
     }
 
