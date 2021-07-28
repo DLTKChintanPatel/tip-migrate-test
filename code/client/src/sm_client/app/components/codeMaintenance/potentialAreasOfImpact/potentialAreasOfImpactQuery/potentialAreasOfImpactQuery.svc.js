@@ -6,8 +6,8 @@ class PotentialAreasOfImpactQueryService {
         this.dataService = dataService;
     }
 
-    getGCategoryList(params) {
-        return this.dataService.getGCategoryList(params).then(result => result.data);
+    getPotentialAreasOfImpactList(params) {
+        return this.dataService.getPotentialAreasOfImpactList(params).then(result => result.data);
     }
 
     static factory(dataService) {
