@@ -9,7 +9,6 @@
                              RISK_EVAL_IMPROBABLE,RISK_EVAL_POSSIBLE,RISK_EVAL_PROBABLE,RISK_PRIORITY_SPEC_RATIO
  */
 
-set serveroutput on;
 DECLARE
   filename varchar(10);
   res NUMBER;
