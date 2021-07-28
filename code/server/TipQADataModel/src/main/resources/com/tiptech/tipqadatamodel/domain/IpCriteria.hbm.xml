@@ -30,7 +30,7 @@
       </column>
     </property>
     <property name="critCode" type="string">
-      <column length="20" name="CRIT_CODE"/>
+      <column length="20" name="CRIT_CODE" not-null="true"/>
     </property>
     <property name="critRev" type="java.lang.Long">
       <column name="CRIT_REV" precision="10" scale="0">

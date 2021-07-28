@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SrPnCertAuditExt" optimistic-lock="version" table="SR_PN_CERT_AUDIT_EXT">
     <comment>Supplier to Part Certification Relationship History Extension Table. Each Supplier revision can be associated to multiple Part Number.</comment>
     <id name="srPnCertAuditPk" type="long">
-      <column name="SR_PN_CERT_AUDIT_PK" precision="10" scale="0"/>
+      <column name="SR_PN_CERT_AUDIT_PK" precision="10" scale="0" not-null="true"/>
       <generator class="foreign">
         <param name="property">srPnCertAudit</param>
       </generator>
