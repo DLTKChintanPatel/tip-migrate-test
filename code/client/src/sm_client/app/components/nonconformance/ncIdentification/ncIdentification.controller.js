@@ -1,4 +1,4 @@
-// LINT_TAG 134D509BD9EA5E4E2DEB246347A793A6A499E572C3789B288D5DEF6880E90C80
+// LINT_TAG 332787CEAF3CAC238C181180E43024DBAEE85032AC7E9E6C824E1B116D062E40
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -329,6 +329,7 @@ class NcIdentificationController extends NonconformanceController {
                     "ncsn":           0,
                     "isNcViewOnly":   false,
                     "securityGroups": this.userData.securityGroups,
+                    "ncType":         this.ncRecord.ncType
                 };
                 this.ncIdentificationService.getNcRecord(request).then(data => {
                     if (data.message) {
