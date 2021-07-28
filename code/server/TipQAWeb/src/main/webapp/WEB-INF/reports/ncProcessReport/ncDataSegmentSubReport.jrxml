@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDataSegmentSubReport" printOrder="Horizontal" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.7715610000000013"/>
@@ -33,15 +34,8 @@
 				<textFieldExpression><![CDATA[$F{fieldValue}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="31">
+		<band height="59" splitType="Stretch">
 			<printWhenExpression><![CDATA[new Boolean($F{attachmentType})]]></printWhenExpression>
-			<subreport>
-				<reportElement positionType="Float" x="0" y="15" width="555" height="15" uuid="b271d3aa-0a21-4ce1-8339-f99a70995efb">
-					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames} != null)]]></printWhenExpression>
-				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachmentNames})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
-			</subreport>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="fee4dc81-6a0e-42ac-a21c-f033fa160276">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -52,6 +46,10 @@
 				</textElement>
 				<text><![CDATA[Attachment]]></text>
 			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="0" y="15" width="555" height="15" uuid="af2ace13-0d08-423f-9e0c-caddc4befe82"/>
+				<textFieldExpression><![CDATA[ (String.join(", ", $F{attachmentNames}).length() > 280 ? String.join(", ", $F{attachmentNames}).substring(0, 280) + "...." : String.join(", ", $F{attachmentNames}))]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>
