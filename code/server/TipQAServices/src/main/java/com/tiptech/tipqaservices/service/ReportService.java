@@ -1,4 +1,4 @@
-// LINT_TAG 37C77A3B5E6AE0422FB842BD10812311CA64AFDC5113E3CF528A7926BCF7C5F8
+// LINT_TAG 56CF27ACE64CB4782CDB79B211C9E0A5D5150F2701A18B59102BBAF770FADBD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1422,7 +1422,7 @@ public class ReportService {
         timeLapseDto.setOperationCodeCollectionPk(operation != null ? operation.getOperationCode() : "");
     }
 
-    private String getValueForSingleValueCustomElement(SnCustomData snCustomData, String elementType) {
+    public String getValueForSingleValueCustomElement(SnCustomData snCustomData, String elementType) {
         if (isNull(snCustomData)) {
             return "";
         } else {

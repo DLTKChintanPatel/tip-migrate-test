@@ -17,6 +17,16 @@ public class RskTypeCaTypeRel extends DomainBase {
     public RskTypeCaTypeRel() {
     }
 
+    public RskTypeCaTypeRel(long rskTypeCaTypeRelPk, String rskType, String caType, String riskImpact, String businessUnit,String revisedBy, Date dateRevised) {
+        this.rskTypeCaTypeRelPk = rskTypeCaTypeRelPk;
+        this.rskType = rskType;
+        this.caType = caType;
+        this.riskImpact = riskImpact;
+        this.businessUnit = businessUnit;
+        this.revisedBy = revisedBy;
+        this.dateRevised = dateRevised;
+    }
+
     public long getRskTypeCaTypeRelPk() {
         return rskTypeCaTypeRelPk;
     }

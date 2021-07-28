@@ -1,17 +1,19 @@
-// LINT_TAG 915CA13C65DEFBC2E5B168BDF1AB8C0DB78FBBC6D8C97ABB53C017F160DD8AE2
+// LINT_TAG 6BB6AFECB96787113B808EDCBD3151734DA608A92EB1A16A93DD48FCE19E3308
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
 import com.tiptech.tipqadatamodel.domain.AcMemoText;
 import com.tiptech.tipqadatamodel.domain.AmMemoHist;
 import com.tiptech.tipqadatamodel.domain.AmMemoText;
-import com.tiptech.tipqadatamodel.domain.ApqMemoText;
 import com.tiptech.tipqadatamodel.domain.ApqMemoHist;
+import com.tiptech.tipqadatamodel.domain.ApqMemoText;
 import com.tiptech.tipqadatamodel.domain.CaMemoText;
 import com.tiptech.tipqadatamodel.domain.ChMemoHist;
 import com.tiptech.tipqadatamodel.domain.ChMemoText;
 import com.tiptech.tipqadatamodel.domain.DmMemoHist;
 import com.tiptech.tipqadatamodel.domain.DmMemoText;
+import com.tiptech.tipqadatamodel.domain.FmeMemoHist;
+import com.tiptech.tipqadatamodel.domain.FmeMemoText;
 import com.tiptech.tipqadatamodel.domain.GMemoHist;
 import com.tiptech.tipqadatamodel.domain.GMemoText;
 import com.tiptech.tipqadatamodel.domain.GtMemoHist;
@@ -29,17 +31,13 @@ import com.tiptech.tipqadatamodel.domain.SnMemoText;
 import com.tiptech.tipqadatamodel.domain.SpcMemoHist;
 import com.tiptech.tipqadatamodel.domain.SpcMemoText;
 import com.tiptech.tipqadatamodel.domain.SrMemoText;
-import com.tiptech.tipqadatamodel.domain.TmMemoHist;
-import com.tiptech.tipqadatamodel.domain.TmMemoText;
 import com.tiptech.tipqadatamodel.domain.TcmMemoHist;
 import com.tiptech.tipqadatamodel.domain.TcmMemoText;
+import com.tiptech.tipqadatamodel.domain.TmMemoHist;
+import com.tiptech.tipqadatamodel.domain.TmMemoText;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import java.io.BufferedReader;
-import java.sql.Clob;
-import java.util.HashMap;
-import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -50,6 +48,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.BufferedReader;
+import java.sql.Clob;
+import java.util.HashMap;
+import java.util.Map;
 
 @Repository(value = "MemosDAO")
 public class MemosDAO extends BaseDAO {
@@ -94,6 +97,8 @@ public class MemosDAO extends BaseDAO {
         memoTextTableMap.put("APQ_MEMO_HIST", ApqMemoHist.class);
         memoTextTableMap.put("RSK_MEMO_TEXT", RskMemoText.class);
         memoTextTableMap.put("RSK_MEMO_HIST", RskMemoHist.class);
+        memoTextTableMap.put("FME_MEMO_TEXT", FmeMemoText.class);
+        memoTextTableMap.put("FME_MEMO_HIST", FmeMemoHist.class);
     }
 
     private long getMemoSN(String moduleType, String businessUnit) {

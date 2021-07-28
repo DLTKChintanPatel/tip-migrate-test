@@ -1,4 +1,4 @@
-// LINT_TAG 3ED9C38ABA2565684B1FE9E898655DEE693A8AFE37086CBBA336FF3906B92B51
+// LINT_TAG 52B23E87BBF85ECDE9266215147C23E8B01D622445D177694B7C10BC2F519622
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,8 @@ import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.PieceLevelSerialDTO;
+import com.tiptech.tipqadatamodel.dto.PieceLevelSerialDataSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
@@ -194,6 +196,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -2594,6 +2597,7 @@ public class WorkOrderService {
 
                 CustomElementGetSaveDataRequestDTO custElementDataGetRequest = new CustomElementGetSaveDataRequestDTO(elementIdList,
                         minStepSn, businessUnit);
+                custElementDataGetRequest.setrStatus("A");
                 CustomElementGetSaveDataResponseDTO customElementDataList = customDataCaptureService.getSnCustomElementsDataAll(custElementDataGetRequest);
 
                 CustomElementDTO timeLapseElement = elementInCustomElementList(customElementList.getElements(), "timeLapseEvent");
@@ -2674,7 +2678,7 @@ public class WorkOrderService {
                         if (!isNull(customElementList.getElements())) {
                             for (int i = 0; i < customElementList.getElements().size(); i++) {
                                 CustomElementDTO customElement = customElementList.getElements().get(i);
-                                if (!isNull(customElement)) {
+                                if (!isNull(customElement) && !"P".equals(customElement.getDataCaptureLevel())) {
                                     SnCustomData customData = null;
                                     if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
                                         customData = customElementDataList.getCustomElementsData().stream().
@@ -2724,6 +2728,7 @@ public class WorkOrderService {
                 }
                 shopDataBatch.setQuantity(batchRecord.getQuantity());
                 shopDataBatch.setWorkorderQty(orderQty);
+                shopDataBatch.setPieceLevelSerialDTOList(getPieceLevelDataSegments(batchRecord.getBatchNumber(), customElementList, customElementDataList));
                 shopDataBatchList.add(shopDataBatch);
             } else {
                 //Handle custom elements of Shop Data
@@ -2737,7 +2742,7 @@ public class WorkOrderService {
                                 JsonNode uiElement = uiElementList.get(i);
                                 CustomElementDTO customElement = customElementList.getElements().stream()
                                         .filter(elem -> elem.getElementId() == uiElement.get("id").asLong()).findFirst().orElse(null);
-                                if (!isNull(customElement)) {
+                                if (!isNull(customElement) && !"P".equals(customElement.getDataCaptureLevel())) {
                                     SnCustomData customData = null;
                                     if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
                                         customData = customElementDataList.getCustomElementsData().stream().
@@ -2787,11 +2792,83 @@ public class WorkOrderService {
                 }
                 shopDataBatch.setQuantity(batchRecord.getQuantity());
                 shopDataBatch.setWorkorderQty(orderQty);
+                shopDataBatch.setPieceLevelSerialDTOList(getPieceLevelDataSegments(batchRecord.getBatchNumber(), customElementList, customElementDataList));
                 shopDataBatchList.add(shopDataBatch);
             }
         }
 
         return shopDataBatchList;
+    }
+
+    private List<PieceLevelSerialDTO> getPieceLevelDataSegments(String batchNumber, CustomElementGetResponseDTO customElementList, CustomElementGetSaveDataResponseDTO customElementDataList) {
+        List<PieceLevelSerialDTO> pieceLevelSerialDTOList = new ArrayList<>();
+
+        if (!isNull(customElementList)) {
+            List<CustomElementDTO> elementList = customElementList.getElements();
+            if (!isNull(elementList) && !elementList.isEmpty()) {
+                for (CustomElementDTO customElement : elementList) {
+                    if (!isNull(customElement) && "P".equals(customElement.getDataCaptureLevel())) {
+
+                        List<SnCustomData> customElementsDataList = new ArrayList<>();
+                        if (!isNull(customElementDataList.getCustomElementsData()) && !customElementDataList.getCustomElementsData().isEmpty()) {
+                            customElementsDataList = customElementDataList.getCustomElementsData().stream().filter(element ->
+                                    element.getElementId() == customElement.getElementId() && batchNumber.equals(element.getBatchNumber())
+                            ).collect(Collectors.toList());
+                        }
+
+                        for (SnCustomData customData : customElementsDataList) {
+                            boolean found = false;
+                            for (int i = 0; i < pieceLevelSerialDTOList.size(); ++i) {
+                                if (pieceLevelSerialDTOList.get(i).getSerialNumber().equals(customData.getSerialNum())) {
+                                    pieceLevelSerialDTOList.get(i).getPieceLevelSerialDataSegmentDTOList().add(
+                                            new PieceLevelSerialDataSegmentDTO(reportService.getValueForSingleValueCustomElement(customData, customElement.getElementType()), customElement.getLabel())
+                                    );
+                                    found = true;
+                                    break;
+                                }
+                            }
+                            if (!found) {
+                                PieceLevelSerialDTO pieceLevelSerial = new PieceLevelSerialDTO();
+                                pieceLevelSerial.setSerialNumber(customData.getSerialNum());
+                                pieceLevelSerial.setPieceLevelSerialDataSegmentDTOList(new ArrayList<>());
+                                pieceLevelSerial.getPieceLevelSerialDataSegmentDTOList().add(
+                                        new PieceLevelSerialDataSegmentDTO(reportService.getValueForSingleValueCustomElement(customData, customElement.getElementType()), customElement.getLabel())
+                                );
+                                pieceLevelSerialDTOList.add(pieceLevelSerial);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        for (PieceLevelSerialDTO pieceLevelSerial : pieceLevelSerialDTOList) {
+            Collections.sort(pieceLevelSerial.getPieceLevelSerialDataSegmentDTOList(), new Comparator() {
+                @Override
+                public int compare(Object o1, Object o2) {
+                    PieceLevelSerialDataSegmentDTO customData1 = (PieceLevelSerialDataSegmentDTO)o1;
+                    PieceLevelSerialDataSegmentDTO customData2 = (PieceLevelSerialDataSegmentDTO)o2;
+                    return (customData1.getCustomDataProperty().compareTo(customData2.getCustomDataProperty()));
+                }
+            });
+        }
+
+        pieceLevelSerialDTOList = sortPieceLevelSerialList(pieceLevelSerialDTOList);
+
+        return pieceLevelSerialDTOList;
+    }
+
+    private List<PieceLevelSerialDTO> sortPieceLevelSerialList(List<PieceLevelSerialDTO> pieceLevelSerialDTOList) {
+        Collections.sort(pieceLevelSerialDTOList, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                PieceLevelSerialDTO pieceLevel1 = (PieceLevelSerialDTO)o1;
+                PieceLevelSerialDTO pieceLevel2 = (PieceLevelSerialDTO)o2;
+                return (pieceLevel1.getSerialNumber().compareTo(pieceLevel2.getSerialNumber()));
+            }
+        });
+
+        return pieceLevelSerialDTOList;
     }
 
     private CustomElementDTO elementInCustomElementList(List<CustomElementDTO> elementList, String elementType) {
