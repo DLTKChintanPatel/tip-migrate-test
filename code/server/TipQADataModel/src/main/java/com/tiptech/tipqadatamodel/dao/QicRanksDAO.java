@@ -1,4 +1,4 @@
-// LINT_TAG BBF8144FE9D7EF3BA358FD27B75B9FEDE4A8F93880A4256521D712D21D331CA9
+// LINT_TAG E492A23D87F4D0F81AD1A3FE8FCBF9D99D9413A616155BFFB043F376C7CA5E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicRanksAudit;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -19,6 +21,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -99,8 +102,10 @@ public class QicRanksDAO extends BaseDAO{
         }
     }
     
-    public Boolean deleteQicOnCategoryUpdate(String srCategory, String qicCode, String businessUnit){
-        String sql = "delete from SR_QIC_RANKS \n"
+    public Boolean deleteQicOnCategoryUpdate(String srCategory, String qicCode, String businessUnit, boolean deleteAuditTable) {
+        String tableName = deleteAuditTable ? "SR_QIC_RANKS_AUDIT" : "SR_QIC_RANKS";
+        String sql = "delete from "
+                + tableName
                 +" where BUSINESS_UNIT = :businessUnit \n"
                 +" and SR_CATEGORY = :srCategory \n"
                 +" and QIC_CODE = :qicCode";
@@ -136,10 +141,13 @@ public class QicRanksDAO extends BaseDAO{
         return true;
     }
     
-    public Boolean changeQicOnCategoryUpdate(String srCategory, String qicCode, String businessUnit, long qicWeight){
+    public Boolean changeQicOnCategoryUpdate(String srCategory, String qicCode, String businessUnit, long qicWeight, String revisedBy, Date dateRevised) {
         String sql = "update SR_QIC_RANKS\n" +
                     " set \n" +
                     " QIC_WEIGHT = :qicWeight\n" +
+                    ", REVISION = REVISION + 1 \n" +
+                    ", REVISED_BY = :revisedBy \n" +
+                    ", DATE_REVISED = :dateRevised \n" +
                     " where\n"+
                     " BUSINESS_UNIT = :businessUnit AND \n"+
                     " QIC_CODE = :qicCode AND \n"+
@@ -150,30 +158,16 @@ public class QicRanksDAO extends BaseDAO{
         query.setParameter("srCategory", srCategory);
         query.setParameter("qicCode", qicCode);
         query.setParameter("qicWeight", qicWeight);
+        query.setParameter("revisedBy", revisedBy);
+        query.setParameter("dateRevised", dateRevised);
         query.executeUpdate();
         return true;
     }
     
-    public Boolean addQicOnCategoryUpdate(String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode, long attachmentGrp, long revision){
-        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE, ATTACHMENT_GRP, REVISION) \n"+
-                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode, :attachmentGrp, :revision)";
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql);
-        query.setParameter("supplierNumber", supplierNumber);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("srCategory", srCategory);
-        query.setParameter("qicCode", qicCode);
-        query.setParameter("qicRank", 100);
-        query.setParameter("qicWeight", qicWeight);
-        query.setParameter("siteCode", siteCode);
-        query.setParameter("attachmentGrp", attachmentGrp);
-        query.setParameter("revision", revision);
-        query.executeUpdate();
-        return true;
-    }
-    
-    public void deleteQicPerSupplier(Session session, String supplierNumber, String srCategory, String businessUnit){
-        String sql = "delete from SR_QIC_RANKS \n"
+    public void deleteQicPerSupplier(Session session, String supplierNumber, String srCategory, String businessUnit, boolean deleteAuditTable) {
+        String tableName = deleteAuditTable ? "SR_QIC_RANKS_AUDIT" : "SR_QIC_RANKS";
+        String sql = "delete from  "
+                + tableName
                 +" where BUSINESS_UNIT = :businessUnit \n"
                 +" and SR_CATEGORY = :srCategory \n"
                 +" and SUPPLIER_NUMBER = :supplierNumber "; 
@@ -183,11 +177,11 @@ public class QicRanksDAO extends BaseDAO{
         query.setParameter("supplierNumber", supplierNumber);
         query.executeUpdate();
     }
-    
-    public void addQicOnCategoryUpdate(Session session, String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode, long rank, long attachmentGrp , long revision){
-        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE, ATTACHMENT_GRP, REVISION) \n"+
-                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode, :attachmentGrp, :revision)";
-        SQLQuery query = session.createSQLQuery(sql);
+
+    public void addQicOnCategoryUpdate(Session session, String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode, long rank, long attachmentGrp, long revision, String revisedBy, Date currentDate) {
+        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE, ATTACHMENT_GRP, REVISION, DATE_REVISED, REVISED_BY) \n"+
+                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode, :attachmentGrp, :revision, :currentDate, :revisedBy)";
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("supplierNumber", supplierNumber);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("srCategory", srCategory);
@@ -197,7 +191,11 @@ public class QicRanksDAO extends BaseDAO{
         query.setParameter("siteCode", siteCode);
         query.setParameter("attachmentGrp", attachmentGrp);
         query.setParameter("revision", revision);
+        query.setParameter("currentDate", currentDate);
+        query.setParameter("revisedBy", revisedBy);
         query.executeUpdate();
+        addQicRankAuditRecord(session, supplierNumber, srCategory, qicCode, businessUnit, qicWeight,
+                siteCode, rank, null, attachmentGrp, revision, revisedBy, currentDate);
     }
     
     public boolean migrateQicRanks(Session session, String srCategory, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<SrQicRanks> qicRanks, List<String> qicList) {
@@ -210,7 +208,10 @@ public class QicRanksDAO extends BaseDAO{
                     BeanUtils.copyProperties(qicRank, qicRankWithSite);
                     qicRankWithSite.setSiteCode(siteCode);
                     qicRankWithSite.setRevision(qicRankWithSite.getRevision() + 1);
+                    SrQicRanksAudit srQicRanksAudit = new SrQicRanksAudit();
+                    PropertyHelper.copyProperties(qicRankWithSite, srQicRanksAudit);
                     session.save(qicRankWithSite);
+                    session.save(srQicRanksAudit);
                 }
             }
             response = true;
@@ -222,5 +223,45 @@ public class QicRanksDAO extends BaseDAO{
         
         return response;
     }
-    
+
+    public void addQicRankAuditRecord(Session session, String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode, long rank, Long commentsMtsn, long attachmentGrp, long revision, String revisedBy, Date currentDate) {
+        String sql = "INSERT INTO SR_QIC_RANKS_AUDIT (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE, COMMENTS_MTSN, ATTACHMENT_GRP, REVISION, DATE_REVISED, REVISED_BY) \n"+
+                "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode, :commentsMtsn, :attachmentGrp, :revision, :currentDate, :revisedBy)";
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("supplierNumber", supplierNumber);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("srCategory", srCategory);
+        query.setParameter("qicCode", qicCode);
+        query.setParameter("qicRank", rank);
+        query.setParameter("qicWeight", qicWeight);
+        query.setParameter("siteCode", siteCode);
+        query.setParameter("commentsMtsn", commentsMtsn);
+        query.setParameter("attachmentGrp", attachmentGrp);
+        query.setParameter("revision", revision);
+        query.setParameter("currentDate", currentDate);
+        query.setParameter("revisedBy", revisedBy);
+        query.executeUpdate();
+    }
+
+    public List<SrQicRanks> getSrQICRankListByCategoryAndQicCode(String srCategory, String qicCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQicRanks.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("srCategory", srCategory));
+        cr.add(Restrictions.eq("qicCode", qicCode));
+        List<SrQicRanks> qicRanksList = cr.list();
+        return qicRanksList;
+    }
+
+    public void addQicRankAuditRecordForUpdatedRanks(List <SrQicRanks> updatedSrQicRanksList) {
+        List <SrQicRanksAudit> qicRanksAuditListToSave = new ArrayList<>();
+        for(SrQicRanks ranks : updatedSrQicRanksList) {
+            SrQicRanksAudit ranksAudit = new SrQicRanksAudit();
+            BeanUtils.copyProperties(ranks, ranksAudit);
+            qicRanksAuditListToSave.add(ranksAudit);
+        }
+        if (!qicRanksAuditListToSave.isEmpty()) {
+            saveObjects(qicRanksAuditListToSave);
+        }
+    }
 }
