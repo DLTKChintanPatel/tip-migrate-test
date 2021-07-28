@@ -10806,6 +10806,7 @@ ACTIVATE_MULTI_CLOCK_WARNING=You have selected to "Allow Users to be clocked ont
 FME_NEW_MULTI_SELECT=NEW | New FME Document
 PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING=Please select FME Type before continuing
 PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING=Please select FME Status before continuing
+SUPPLIER_MASTER_AUDIT_TRAIL = Supplier Master Audit Trail
 CREATE_IP_OR_RI_INSPECTION_CRITERIA=Create IP or RI Inspection Criteria
 CREATED_CRITERIA_RECORDS=Created Criteria Records
 ONE_OR_MORE_BUBBLES_HAVE_NOT_BEEN_ACCEPTED = One or more non header bubbles have not been accepted.

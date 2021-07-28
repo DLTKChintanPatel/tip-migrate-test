@@ -1,4 +1,4 @@
-// LINT_TAG 9D8D253AA29418B167B2B34A6E6D40D3568A944324A00CD989D22D674E371918
+// LINT_TAG 93C8729B8145A1323923E93244D5BB158CF9766129F98110E9E6165BD6E5EDCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1080,6 +1080,7 @@ public class SupplierMasterDAO {
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS_AUDIT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_QIC_RANKS", "SUPPLIER_NUMBER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_QIC_RANKS_AUDIT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_DM_VENDOR_REL_HIST", "SUPPLIER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_DM_VENDOR_REL", "SUPPLIER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "CA_SUPREC_POP_DETAIL", "SUPPLIER", false);
