@@ -1,4 +1,4 @@
-// LINT_TAG 7F3A43CAC02950C645F364782710B6F498D846D6AC692D479DEE95270D7EC9B3
+// LINT_TAG 9C9EF4AF661BC00F31C6E7358E646E522F12302C375B94B06BA95618E4F8DE33
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -7,6 +7,8 @@ public class SfeClockSubDTO extends SfeClock {
 
     private String firstname;
     private String lastname;
+    private String fullName; //NOPMD
+    private String stepOrderDesc;
 
     public SfeClockSubDTO () {
     }
@@ -15,6 +17,7 @@ public class SfeClockSubDTO extends SfeClock {
         super(element);
         this.firstname = (String) element[16];
         this.lastname = (String) element[17];
+        this.stepOrderDesc = (String) element[18];
     }
 
     public String getFirstname() {
@@ -31,5 +34,21 @@ public class SfeClockSubDTO extends SfeClock {
 
     public void setLastname(String lastname) {
         this.lastname = lastname;
+    }
+
+    public String getFullName() {
+        return lastname == null ? (firstname != null ? firstname : "") : (firstname != null ? firstname + " " + lastname : lastname);
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getStepOrderDesc() {
+        return stepOrderDesc;
+    }
+
+    public void setStepOrderDesc(String stepOrderDesc) {
+        this.stepOrderDesc = stepOrderDesc;
     }
 }

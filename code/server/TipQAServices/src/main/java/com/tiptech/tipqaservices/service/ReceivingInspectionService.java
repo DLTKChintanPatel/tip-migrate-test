@@ -1,4 +1,4 @@
-// LINT_TAG A75784A2EC692EA647004F70245ECEA6AB5D6F7601222E77703125F77A660C9B
+// LINT_TAG ECFA05547F76BCAD3EBD56471576252BE521DF578B5621CECDD5BB33F4E0093D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2561,7 +2561,7 @@ public class ReceivingInspectionService {
                 if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
                     List<String> serialNumbers = getSerialList(req.getSerialList());
                     if (serialNumbers != null && !serialNumbers.isEmpty()) {
-                        List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                        List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
 
                         if (!curList.isEmpty()) {
                             if ("M".equals(riSetup.getCheckDupPnSn())) {
@@ -3819,6 +3819,8 @@ public class ReceivingInspectionService {
 
         copyProperties(dtoRec, riRecord, ignoreArray);
 
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(riRecord.getBusinessUnit());
+
         if("T".equals(dtoRec.getIsTextRevised())) {
             riRecord.setAuditCommentsMtsn(memoService.saveMemoHtml("RI", dtoRec.getBusinessUnit(), dto.getAuditCommentsText(), dtoRec.getAuditCommentsMtsn()));
         }
@@ -3838,7 +3840,7 @@ public class ReceivingInspectionService {
         }
 
         if("R".equals(riRecord.getInspOrigin()) || "S".equals(riRecord.getInspOrigin())) {
-            GItemMaster itemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+            GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), businessUnitList);
             if(isNull(itemMaster)) {
                 response.setMessage("ENTER_VALID_PART_NUMBER");
                 return response;
@@ -4841,7 +4843,7 @@ public class ReceivingInspectionService {
                 (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
             if(serialNumbers != null && !serialNumbers.isEmpty()) {
-                List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
                 if (!curList.isEmpty()) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);

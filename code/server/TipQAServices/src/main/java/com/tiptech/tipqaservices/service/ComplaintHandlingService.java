@@ -1,4 +1,4 @@
-// LINT_TAG DAB11880303E45D53DCAB3DD2727B6EBF9637D3BC9E3BE11495A99D09BECAB08
+// LINT_TAG B4305BA40E3A01D01A539E90FA1C78544A9614D95498628B64A27E354234F18A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3968,6 +3968,12 @@ public class ComplaintHandlingService {
                 chType.setWhoModified(userInfo.getLoginId());
                 chType.setDateRevised(dateUtils.getCurrentDBDate());
                 chTypeListToSave.add(oldChType);
+            } else {
+                ChType histCheck = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+                if(histCheck != null) {
+                    response.setMessage("DUPLICATE_CH_TYPE_EXISTS");
+                    return response;
+                }
             }
             validateChTypeAndAssignee(chType, businessUnit);
             String message = validateChTypeNotificationTemplate(chType.getChTypeExt(), businessUnit);

@@ -1,19 +1,10 @@
 // LINT_TAG FDB58F6C9EF2F7E4C669D1B803198BAA65301035AD9D8A8D9E7C5183CCF8511A
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.aspect.LoggableList;
-import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ApqListForEscResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ApqTypeToRptTypeRelListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
+
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiskManagementModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskListEscalationRequestDTO;
@@ -55,6 +46,8 @@ import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -62,12 +55,14 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.RskAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RskCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RskProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeRelProcessReportTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
@@ -261,6 +256,21 @@ public class RiskManagementController {
         return response;
     }
 
+    @RequestMapping(value = "/rsk/deleteRskProcessReportRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteRskProcessReportRecord(@RequestBody RskProcessReportDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riskManagementReportService.deleteRskProcessReportRecord(request);
+            }
+        } catch (Exception e) {
+            response = new ChTypeToCaTypeSaveUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "rsk/getRskVoidData", method = RequestMethod.PUT)
     public RskVoidDataResponseDTO getRskVoidData(@RequestBody RskVoidDataRequestDTO req) {
         RskVoidDataResponseDTO response = null;
@@ -310,19 +320,19 @@ public class RiskManagementController {
     }
 
 
-    @RequestMapping(value = "rsk/getRskTypeRelProcessReportList", method = RequestMethod.PUT)
-    public RskTypeRelProcessReportListResponseDTO getRskTypeRelProcessReportList(@RequestBody RskTypeRelProcessReportListRequestDTO request){
-        RskTypeRelProcessReportListResponseDTO response = null;
-        try {
-            response = rskTypeService.getRskTypeRelProcessReportList(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new RskTypeRelProcessReportListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
+//    @RequestMapping(value = "rsk/getRskTypeRelProcessReportList", method = RequestMethod.PUT)
+//    public RskTypeRelProcessReportListResponseDTO getRskTypeRelProcessReportList(@RequestBody RskTypeRelProcessReportListRequestDTO request){
+//        RskTypeRelProcessReportListResponseDTO response = null;
+//        try {
+//            response = rskTypeService.getRskTypeRelProcessReportList(request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new RskTypeRelProcessReportListResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
 
     @RequestMapping(value = "rsk/getRskTaskPlanList", method = RequestMethod.PUT)
     public RskTaskPlanListResponseDTO getRskTaskPlanList(@RequestBody RskTaskPlanListRequestDTO req) {
@@ -333,6 +343,22 @@ public class RiskManagementController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/rsk/getPotentialAreasOfImpactList", method = RequestMethod.PUT)
+    public FindFormWorkCenterResponseDTO getPotentialAreasOfImpactList(@RequestBody FindFormWorkCenterRequestDTO req) {
+        FindFormWorkCenterResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+             //   response = riskManagementService.getPotentialAreasOfImpactList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormWorkCenterResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

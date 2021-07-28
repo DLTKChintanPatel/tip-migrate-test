@@ -1,4 +1,4 @@
-// LINT_TAG 5222BA25B975A8D7ADCAE2423C3FF75B496276F39677994BEF50F2BC374F4425
+// LINT_TAG D60762205F9D2236FF753E6FE3D1C13506D8E5114F860050BBA2141510D60F82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.chilkatsoft.CkCrypt2;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.PropertyNamingStrategy;
-import com.fasterxml.jackson.databind.cfg.MapperConfig;
-import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GAuditHourlyCnt;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -98,6 +93,14 @@ public class LicenseDAO extends BaseDAO {
 
         }
         return licenseInfo;
+    }
+
+    public Boolean getUserAlreadyLoggedIn(String sessionId) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAudit.class);
+        cr.add(Restrictions.eq("sessionName", sessionId));
+        List<GAudit> gAudits = cr.list();
+        return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
     }
 
     public Boolean getUserAlreadyLoggedIn(String loginId, String machine, String moduleId) {
@@ -245,6 +248,14 @@ public class LicenseDAO extends BaseDAO {
             if(gAuditList.isEmpty() && !StringHelper.isNullorEmpty(sessionId)) {
                 cr = session.createCriteria(GAudit.class);
                 cr.add(Restrictions.eq("sessionName", sessionId));
+                cr.addOrder(Order.desc("lastPingTime"));
+                gAuditList = cr.list();
+            }
+
+            if(gAuditList.isEmpty() && !StringHelper.isNullorEmpty(sessionId)) {
+                cr = session.createCriteria(GAudit.class);
+                cr.add(Restrictions.eq("machine", client));
+                cr.add(Restrictions.eq("loginid", loginId));
                 cr.addOrder(Order.desc("lastPingTime"));
                 gAuditList = cr.list();
             }

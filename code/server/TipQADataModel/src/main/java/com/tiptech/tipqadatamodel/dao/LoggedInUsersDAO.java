@@ -1,4 +1,4 @@
-// LINT_TAG 95AAA6A6331BA336AFBD622BB00C8B5875C6ACC00348455FB142A3B9B1564E9B
+// LINT_TAG 87F10C7250F038C5E13025F1D250524497D6FB1118078E033B178C065ED44395
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
@@ -14,7 +14,6 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -74,7 +73,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         return response;
     }
 
-    public void saveOrUpdateLoggedInUsers(GLoggedInUsers request, boolean isLoginApi) {
+    public void saveOrUpdateLoggedInUsers(GLoggedInUsers request, boolean isLoginApi, String client) {
         Session session = sessionFactory.openSession();
         try {
             Criteria cr = session.createCriteria(GLoggedInUsers.class);
@@ -84,15 +83,33 @@ public class LoggedInUsersDAO extends BaseDAO {
             cr.add(Restrictions.eq("sessionId", request.getSessionId()));
             GLoggedInUsers response =  (GLoggedInUsers) cr.uniqueResult();
 
+            if (response == null) {
+                cr = session.createCriteria(GLoggedInUsers.class);
+                cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+                cr.add(Restrictions.eq("loginid", request.getLoginid()));
+                cr.add(Restrictions.eq("machine", client));
+                response =  (GLoggedInUsers) cr.uniqueResult();
+            }
+
+            if (response == null) {
+                cr = session.createCriteria(GLoggedInUsers.class);
+                cr.add(Restrictions.eq("loginid", request.getLoginid()));
+                cr.add(Restrictions.eq("machine", client));
+                List<GLoggedInUsers> loggedInUsers = cr.list();
+                if (!loggedInUsers.isEmpty()) {
+                    response = loggedInUsers.get(0);
+                }
+            }
+
             /*User already exists with same sessionId*/
             if (response != null) {
                 request.setgLoggedInUsersPk(response.getgLoggedInUsersPk());
                 request.setConnectTime((isLoginApi) ? date : response.getConnectTime());
-                request.setMachine(InetAddress.getLocalHost().getHostName());
+                request.setMachine(client);
                 request.setLastActive(date);
             } else {
                 request.setConnectTime(date);
-                request.setMachine(InetAddress.getLocalHost().getHostName());
+                request.setMachine(client);
                 request.setLastActive(date);
             }
 //            else {

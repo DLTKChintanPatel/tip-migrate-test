@@ -1,4 +1,4 @@
-// LINT_TAG CC213DB113BA0CE062BDE6AE1ADC4AC174C62238A1CD21B5D777088FCDB7ABEC
+// LINT_TAG BAF7DC4A2F28C80544EAA854BB95D2C9D78F28DCB7F99177C869E688CB7DA9E0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -43,7 +43,10 @@ public class RecordLockingDAO extends BaseDAO{
         sql.append("    FROM AC_IDS \n");
         sql.append("    WHERE LOGINID = G.LOCK_BY) \n");
         sql.append("    AS NAME, ");
-        sql.append("    G.SESSION_ID \n");
+        sql.append("    G.SESSION_ID, \n");
+        sql.append("    G.LOCK_SN, \n");
+        sql.append("    G.MODULE_CODE, \n");
+        sql.append("    G.BUSINESS_UNIT \n");
         sql.append("FROM G_LOCK_FILE G \n");
         sql.append("WHERE LOCK_SN = :LOCKSN \n");
         sql.append("AND MODULE_CODE = :MODULE_CODE \n");

@@ -1,4 +1,4 @@
-// LINT_TAG 1A04CF09150DEF73B1BD5DF39D6CF3988824F9D2BAD53A183AF7B0FA72DE2693
+// LINT_TAG 83F280704C23059F3527E5C3917630654013C76F7296F3B6D299F56045D4C3EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,8 @@ import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
+import com.tiptech.tipqaservices.dto.DeletePieceDataRequestDTO;
+import com.tiptech.tipqaservices.dto.DeletePieceDataResponseDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
@@ -158,6 +160,21 @@ public class CustomDataCaptureController {
             response = new CustomElementGetSaveDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/dataCapture/getSavedCustomDataForAllRevision", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedCustomElementDataForAllRevision(@RequestBody CustomElementGetSaveDataRequestDTO request) {
+        CustomElementGetSaveDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getSnCustomElementsDataForAllRevision(request);
+            }
+        } catch (Exception ex) {
+            response = new CustomElementGetSaveDataResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
@@ -716,6 +733,23 @@ public class CustomDataCaptureController {
         }
         return response;
     }
+
+    @RequestMapping(value = "sn/dataCapture/deletePieceData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DeletePieceDataResponseDTO deletePieceData(@RequestBody DeletePieceDataRequestDTO request) {
+        DeletePieceDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.deleteSnPieceData(request);
+            }
+        } catch (Throwable e) {
+            response = new DeletePieceDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 
     @RequestMapping(value = "apq/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody ApqCustomDataGetResponseDTO getSavedCustomElementDataForApq(@RequestBody ApqCustomDataGetRequestDTO request) {

@@ -1,4 +1,4 @@
-// LINT_TAG 192116296EB3B15E66583C196334C3035D3701FC6B0FF7004057E77D05B58B55
+// LINT_TAG ACFFEF8F2786A2DE56F8139465510AD420909749889FD6E92A260AD27161AD01
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -866,6 +866,28 @@ public class OperationDAO extends BaseDAO {
         
         return Boolean.TRUE;
     }
+
+    public Boolean updateOperationCode(Session session, GOperation operationRecord, List<OpCritRequiredTools> requiredToolList) {
+        GOperationHist gOperationHist = new GOperationHist();
+
+        GOperationExt extensionProperties = new GOperationExt();
+        session.update(operationRecord);
+        BeanUtils.copyProperties(operationRecord, gOperationHist, new String[]{ "GOperationHistPk" });
+        BeanUtils.copyProperties(operationRecord, extensionProperties, new String[]{ "GOperationHistPk" });
+        session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
+        session.save(gOperationHist);
+
+        if(requiredToolList != null && requiredToolList.size() > 0) {
+            for(OpCritRequiredTools item : requiredToolList){
+                item.setOperationCode(operationRecord.getOperationCode());
+                item.setRevision(operationRecord.getRevision());
+                item.setBusinessUnit(operationRecord.getBusinessUnit());
+                session.save(item);
+            }
+        }
+
+        return Boolean.TRUE;
+    }
     
     public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew, GManufacturingChangeRecord changeEvent, List<OpCritRequiredTools> requiredToolList) {
         Transaction tx = null;
@@ -1544,7 +1566,7 @@ public class OperationDAO extends BaseDAO {
     public String getGOperationExtSelectFields(String nameSpace){
         List<String> columnNames = new ArrayList<>(Arrays.asList("REQ_SFE_WITNESS", "COMMON_OPERATION", "PLAN_APPROVAL_STATUS",
                 "APPROVAL_MTSN", "ATTACH_GRP_APPR", "OPERATION_EXT_ID", "ALLOW_PROCESS_PRERELEASE_TCM", "ALLOW_GROUP_OP_COMPLETION",
-                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP"));
+                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP", "ALLOW_EDIT_PIECE_LEVEL_DATA"));
         return convertColumnsToSelectQueryString(columnNames, nameSpace);
     }
 
@@ -1882,6 +1904,7 @@ public class OperationDAO extends BaseDAO {
             opCode.setAppliesToMfg((String) queryResult[50]);
             opCode.setCloneAssociatedSpecInst((String) queryResult[51]);
             opCode.setApprovalGroup((String) queryResult[52]);
+            opCode.setAllowEditPieceLevelData((String) queryResult[53]);
 
             operationList.add(opCode);
         }

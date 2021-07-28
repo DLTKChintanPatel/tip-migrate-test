@@ -1,4 +1,4 @@
-// LINT_TAG D837B2517031AE35481AC300503B04BE3A05329F9CA62EC422C1CC2155426918
+// LINT_TAG C39D92371613BCA54C21D6E6462B7D0896B93E0F1BCDAF9702CEDCFA8610EE63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -655,17 +657,27 @@ public class TrainingManagementController {
         try {
             if(request != null && request.validate()) {
                 ReportResponseDTO attachment = trainingManagementReportService.generateSkillLevelByPersonnelReport(request);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                String message = attachment.getMessage();
+                if (!isNullorEmpty(message)) {
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.add("Warning", message);
+                    headers.add("Access-Control-Expose-Headers", "Warning");
+                    headers.setContentDispositionFormData("", "");
+                    byte[] contents = new byte[0];
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                } else {
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);

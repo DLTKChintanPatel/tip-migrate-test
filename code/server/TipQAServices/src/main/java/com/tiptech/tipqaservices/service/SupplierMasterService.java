@@ -1,4 +1,4 @@
-// LINT_TAG 998D2D86C5C3ED5CCCE86EC2F63093DD0ED952C990E49F30A60EC3374796B0B
+// LINT_TAG 285B122C68ADD8D958925F8676D1AAE792A036AA98E28A2527218781557FA942
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -154,6 +154,7 @@ import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
@@ -379,6 +380,9 @@ public class SupplierMasterService {
     @Autowired
     private ExportLicenseService exportLicenseSvc;
 
+    @Autowired
+    private NonconformanceService nonconformanceService;
+
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
         columns.add("G_VENDOR_SITES.ENTID_D_CAGE_CODE");
@@ -405,17 +409,27 @@ public class SupplierMasterService {
         QOperation op = curr.getOp();
         String template = op.getTemplate();
         template = template.replace("col", "V_NUMBER");
-        String temp = ((String) curr.getValues().get(0)).replace("'", "''");
-        template = template.replace("snip", temp);
-        
-        sql.append("G_VENDOR.V_NUMBER IN \n");
-        sql.append("    (SELECT V_NUMBER FROM G_VENDOR_SITES \n");
-        sql.append("     WHERE G_VENDOR_SITES_PK IN \n");
-        sql.append("        (SELECT G_VENDOR_SITES_PK FROM G_VENDOR_SUBTIERS \n");
-        sql.append("         WHERE G_VENDOR_PK IN \n");
-        sql.append("            (SELECT G_VENDOR_PK FROM G_VENDOR \n");
-        sql.append("             WHERE BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("             AND ").append(template).append(" ))) \n");
+        if (!isNull(curr.getValues())) {
+            String temp = ((String) curr.getValues().get(0)).replace("'", "''");
+            template = template.replace("snip", temp);
+        }
+
+        if ("5".equals(op.getId()) ) {
+            sql.append("G_VENDOR.V_NUMBER NOT IN \n");
+            sql.append("    (SELECT V_NUMBER FROM G_VENDOR_SITES \n");
+            sql.append("     WHERE G_VENDOR_SITES_PK IN \n");
+            sql.append("        (SELECT G_VENDOR_SITES_PK FROM G_VENDOR_SUBTIERS)) \n");
+        }
+        else {
+            sql.append("G_VENDOR.V_NUMBER IN \n");
+            sql.append("    (SELECT V_NUMBER FROM G_VENDOR_SITES \n");
+            sql.append("     WHERE G_VENDOR_SITES_PK IN \n");
+            sql.append("        (SELECT G_VENDOR_SITES_PK FROM G_VENDOR_SUBTIERS \n");
+            sql.append("         WHERE G_VENDOR_PK IN \n");
+            sql.append("            (SELECT G_VENDOR_PK FROM G_VENDOR \n");
+            sql.append("             WHERE BUSINESS_UNIT IN ( :buList ) \n");
+            sql.append("             AND ").append(template).append(" ))) \n");
+        }
     }
             
     private void specialHandlingJoins(QueryOptionsDTO qOptions) {
@@ -688,6 +702,7 @@ public class SupplierMasterService {
             tx.setTimeout(1000);
             GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(smRecord.getBusinessUnit());
             List<GVendorSites> siteList;
+            Date currentDate = dateUtils.getCurrentDBDate();
             if (businessUnit.getActivateSupplierBySiteCode().equals("F")) {
                 GVendorSites site = new GVendorSites();
                 site.setSiteCode("N/A");
@@ -722,11 +737,12 @@ public class SupplierMasterService {
                     }
                     //save rank
                     qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(),
-                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision());
+                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision(), userInfo.getLoginId(), currentDate);
                 }
             }
             //delete old ranks
-            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit());
+            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), false);
+            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), true);
             
             tx.commit();
             session.close ();
@@ -1303,6 +1319,15 @@ public class SupplierMasterService {
     public VendorReportSetupSaveResponseDTO createOrUpdateVendorReportSetup ( VendorReportSetupSaveRequestDTO request ) throws Exception {
 
         VendorReportSetupSaveResponseDTO response = new VendorReportSetupSaveResponseDTO();
+
+        if (!isNullorEmpty(request.getRatingAlertUser())) {
+            validationAssignToDataResponseDTO invalidRatingAlertUser = nonconformanceService.validateLoginId(request.getRatingAlertUser());
+
+            if (!isNullorEmpty(invalidRatingAlertUser.getMessage())) {
+                response.setMessage("PLEASE_ENTER_A_VALID_EMAIL_LOGIN_ID");
+                return response;
+            }
+        }
 
         boolean isSuccess = false;
         boolean canSave = false;

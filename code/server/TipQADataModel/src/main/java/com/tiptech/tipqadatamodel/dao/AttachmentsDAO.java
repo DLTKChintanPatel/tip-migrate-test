@@ -1,4 +1,4 @@
-// LINT_TAG 7F001F5C6990AE9200A1B5D7731B87A982297C6DE224ECD03355139987BD7852
+// LINT_TAG AC787B2032CC624FAFFEB31F1178E80C36A206E39AB359384446DA6CBFE34940
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -680,7 +680,8 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("d.PRIORITY_RATING, ");
         sql.append("d.DATE_RELEASED, ");       
         sql.append("dr.DOCUMENT_STORED_AS, ");        
-        sql.append("d.PROGRAM_CODE "); 
+        sql.append("d.PROGRAM_CODE, ");
+        sql.append("dr.FILENAME rfn ");
         sql.append("FROM DM_DOCUMENT d, DM_TYPE t, DM_RELEASED dr ");
         sql.append("WHERE d.DM_STATUS = 'REL' ");
         sql.append("  AND dr.DMSN = d.DMSN ");
@@ -733,10 +734,12 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("       WHERE (KEYWORD LIKE :keyword) ");
             sql.append("         AND BUSINESS_UNIT = d.BUSINESS_UNIT) ");
         }
-        if(req.isFindFillInTemplates()) {
-            sql.append("  AND d.IS_FILL_IN_TEMPLATE = 'T' ");
-        } else {
-            sql.append("  AND d.IS_FILL_IN_TEMPLATE <> 'T' ");
+        if (req.isFindFillInTemplates() != null) {
+            if(req.isFindFillInTemplates()) {
+                sql.append("  AND d.IS_FILL_IN_TEMPLATE = 'T' ");
+            } else {
+                sql.append("  AND d.IS_FILL_IN_TEMPLATE <> 'T' ");
+            }
         }
         
         if(!isNullorEmpty(req.getIdentifier())) {
@@ -930,6 +933,11 @@ public class AttachmentsDAO extends BaseDAO {
             entry.setDmrsn((BigDecimal)row[9]);
             entry.setBusinessUnit((String)row[10]);
             entry.setDmStatus((String)row[11]);
+            if(isNull(row[28])) {
+                entry.setReleasedFileName((String) row[3]);
+            } else {
+                entry.setReleasedFileName((String) row[28]);
+            }
             response.add(entry);
         }
         return response;

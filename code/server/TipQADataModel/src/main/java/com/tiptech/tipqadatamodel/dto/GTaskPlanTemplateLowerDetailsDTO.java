@@ -1,4 +1,4 @@
-// LINT_TAG 4864BB5987E801DE71497167CE8B3545E485B01FDE108970C9A6A43118E3E823
+// LINT_TAG 614B4A724A1F65227876EB247ED44C0DD7393B2AC1C0759969646A14DAD1913C
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -17,6 +17,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
      private String assignTo;
      private String taskCompletion;
      private String header;
+     private String riskAssessmentReq;
 
     public GTaskPlanTemplateLowerDetailsDTO() {
     }
@@ -35,8 +36,16 @@ public class GTaskPlanTemplateLowerDetailsDTO {
         this.assignTo = (String) element[10];
         this.taskCompletion = (String) element[11];
         this.header = (element[12] == null) ? "F" : (String) element[12];
+        this.riskAssessmentReq = (element[13] == null) ? "F" : (String) element[13];
     }
-    
+
+    public String getRiskAssessmentReq() {
+        return riskAssessmentReq;
+    }
+
+    public void setRiskAssessmentReq(String riskAssessmentReq) {
+        this.riskAssessmentReq = riskAssessmentReq;
+    }
 
     public long getTemplateLLSN() {
         return templateLLSN;
