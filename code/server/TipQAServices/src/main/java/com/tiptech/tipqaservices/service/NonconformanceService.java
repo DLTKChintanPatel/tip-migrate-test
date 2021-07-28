@@ -1,4 +1,4 @@
-// LINT_TAG D9F81B505D5F0ED6541A930E6A3D37A670CD2358CDF15FBF37940FB30C0AE1B8
+// LINT_TAG 56538C67C227D71F37F0EA5D1D09E7011F61D404FBA6AEEC3A3C827447BEF0E2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3500,8 +3500,10 @@ public class NonconformanceService {
            siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? aRequest.getSiteCode() : bu.getDefaultSiteCode();
            subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), siteCode, aRequest.getBusinessUnit());
         } else {
+            if (nonconformance != null) {
             siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? nonconformance.getSiteCode() : bu.getDefaultSiteCode();
             subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
+        }
         }
 
         List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnits);
