@@ -1,9 +1,17 @@
-// LINT_TAG D98B9FF876D6B1ABB120F47E4047A683F7AD6233FC5A48B35EBAE7F852F3EB74
+// LINT_TAG E7E0A2B0E56C87A232B8B1CD9A7C7D2C25D0FF24D9CC92CE756BDB90724A0863
 package com.tiptech.tipqaservices.dto.migration;
 
 public class ImportConfiguration {
     private String businessUnit;
     private boolean overwriteIfRecordExists;
+
+    public ImportConfiguration() {
+    }
+
+    public ImportConfiguration(String businessUnit, boolean overwriteIfRecordExists) {
+        this.businessUnit = businessUnit;
+        this.overwriteIfRecordExists = overwriteIfRecordExists;
+    }
 
     public boolean isOverwriteIfRecordExists() {
         return overwriteIfRecordExists;

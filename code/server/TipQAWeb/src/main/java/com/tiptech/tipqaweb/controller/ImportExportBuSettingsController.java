@@ -1,4 +1,4 @@
-// LINT_TAG AFFDF1BA27C8A8E8BF4162A39C991E0B645389F15502569BEC8AA161DA6207F9
+// LINT_TAG A318166368BAEB82BADD7B15865B346055CDB62DEA49D0CE4F884949168BB89F
 
 package com.tiptech.tipqaweb.controller;
 
@@ -73,10 +73,12 @@ public class ImportExportBuSettingsController {
     }
 
     @RequestMapping(value = "/importexportbuSettings/importbusettings", method = RequestMethod.POST, consumes = {"multipart/form-data"})
-    public BaseDTO importBuSettings(@RequestParam(name = "file", required = false) MultipartFile file, @RequestParam(name = "documentStoredAs", required = false) String documentStoredAs) {
+    public BaseDTO importBuSettings(@RequestParam(name = "file") MultipartFile file,
+                                    @RequestParam(name = "overwriteSettings") boolean overwriteSettings,
+                                    @RequestParam(name = "businessUnit") String businessUnit) {
         BaseDTO response = null;
         try {
-            importExportBuSettingsService.importBuSettings(file, new ImportConfiguration());
+            importExportBuSettingsService.importBuSettings(file, new ImportConfiguration(businessUnit, overwriteSettings));
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new DmCreateAttachmentWithoutContentDTO();
