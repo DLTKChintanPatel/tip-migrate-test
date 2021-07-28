@@ -1,4 +1,4 @@
-// LINT_TAG 9D3E60976FD7F47446E9A95681340E752C1A8A72BCB3CFD16C2EB79886769A4A
+// LINT_TAG 615E06FDFFB16E8AC29E562C3F4B39374E905D7BF3F4EE97010336472A367536
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1948,5 +1948,12 @@ public class CustomElementDAO extends BaseDAO {
         }
         List<SnCustomData> result = query.list();
         return result;
+    }
+
+    public List<GUiElements> getAllElementsByLabel(List<String> labels, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "label", labels));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GUiElements.class, conditions);
     }
 }

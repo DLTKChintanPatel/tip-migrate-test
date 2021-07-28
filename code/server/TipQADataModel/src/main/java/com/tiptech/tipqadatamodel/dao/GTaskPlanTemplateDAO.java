@@ -1,4 +1,4 @@
-// LINT_TAG 689A860508A2B172B67D1AA60FCBD6E1D6319137D8071E0AD06C36D6D89356E0
+// LINT_TAG 581977C5BF286DEA4A3BAE37F511ED7AD858E8DDDDFAAD810493E82B1D1E6169
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -290,12 +290,6 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     }
 
     public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(List<String> templateNameList, List<String> businessUnitList) {
-        // List<QueryCondition> conditions = new ArrayList<>();
-        // conditions.add(new QueryCondition(ConditionType.IN, "templateName", templateNameList));
-        // conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        // return queryList(GTaskPlanTemplateUpper.class, conditions);
-        // TODO: businessUnit property is part of GTaskPlanTemplateUpper's composite id, that's why QueryConditon throws Exception
-
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GTaskPlanTemplateUpper.class);
         ca.add(Restrictions.in("templateName", templateNameList));
@@ -304,11 +298,6 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     }
 
     public List<GTaskPlanTemplateLower> getGTaskPlanTemplateLowerListByUlsn(List<Long> ulsnList, List<String> businessUnitList) {
-        // List<QueryCondition> conditions = new ArrayList<>();
-        // conditions.add(new QueryCondition(ConditionType.IN, "templateULSN", ulsnList));
-        // conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        // return queryList(GTaskPlanTemplateLower.class, conditions);
-
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GTaskPlanTemplateLower.class);
         ca.add(Restrictions.in("templateULSN", ulsnList));

@@ -1,4 +1,4 @@
-// LINT_TAG 5BBAD4451092EB74E2AE5759FFE86781DBEEAC5C9819CAA8969F2B5E45366B91
+// LINT_TAG B4AE11EBE3277B8658BF44405C712520011D45784711A4B43CFE41CA843369D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
@@ -13,6 +17,7 @@ import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutResponseDTO;
+import org.apache.commons.lang.NumberUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +26,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
+import java.sql.SQLException;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -95,6 +103,33 @@ public class UiLayoutService {
         }
         response.setIsSuccess(isUpdateSuccess);
         return response;
-    }     
-     
+    }
+
+    public void replaceOldIdtoNewIdOfCustomElements(GUiLayout gUiLayout, Map<Long, Long> oldIdToNewId) throws SQLException {
+        Clob layoutClobObject = gUiLayout.getLayout();
+        String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
+        JsonObject layoutJsonObject = new JsonParser().parse(layoutString).getAsJsonObject();
+
+        if (layoutJsonObject != null) {
+            Set<Map.Entry<String, JsonElement>> entries = layoutJsonObject.entrySet();
+            for (Map.Entry<String, JsonElement> entry : entries) {
+                JsonArray elements = entry.getValue().getAsJsonArray();
+                for (JsonElement element : elements) {
+                    JsonObject elementJsonObject = element.getAsJsonObject();
+                    if (elementJsonObject != null) {
+                        String oldID = elementJsonObject.get("id").toString();
+                        if (NumberUtils.isNumber(oldID) && oldIdToNewId.get(Long.parseLong(oldID)) != null) {
+                            Long newID = oldIdToNewId.get(Long.parseLong(oldID));
+                            elementJsonObject.addProperty("id", newID);
+                            elementJsonObject.addProperty("bindValue2", newID + "ev2");
+                            elementJsonObject.addProperty("bindValue3", newID + "ev3");
+                        }
+                    }
+                }
+            }
+            Session session = sessionFactory.getCurrentSession();
+            Clob modifiedLayout = org.hibernate.Hibernate.getLobCreator(session).createClob(layoutJsonObject.toString());
+            gUiLayout.setLayout(modifiedLayout);
+        }
+    }
 }

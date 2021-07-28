@@ -1,4 +1,4 @@
-// LINT_TAG 9AEC3B684A28C7C7D5DB8F9026DB1BA0AEA2F40EDEA463B08A16B26AE22C95D1
+// LINT_TAG 9D41ABFA062B556AC6DA1E9CF0FF9CECAFB6857DA99C10807DB41946B081CC1F
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -16,11 +16,13 @@ import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
@@ -63,6 +65,8 @@ public class ResultantMigrationDTO {
     private List<CaProcessReport> caProcessReportList = new ArrayList<>();
     private List<MigrationAttachmentDTO> attachments = new ArrayList<>();
     private List<ApqProcessReport> apqProcessReportList = new ArrayList<>();
+    private List<GFactoryCode> gFactoryCodeList = new ArrayList<>();
+    private List<GUiElements> gUiElementsList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -310,5 +314,21 @@ public class ResultantMigrationDTO {
 
     public void setApqProcessReportList(List<ApqProcessReport> apqProcessReportList) {
         this.apqProcessReportList = apqProcessReportList;
+    }
+
+    public List<GUiElements> getgUiElementsList() {
+        return gUiElementsList;
+    }
+
+    public void setgUiElementsList(List<GUiElements> gUiElementsList) {
+        this.gUiElementsList = gUiElementsList;
+    }
+
+    public List<GFactoryCode> getgFactoryCodeList() {
+        return gFactoryCodeList;
+    }
+
+    public void setgFactoryCodeList(List<GFactoryCode> gFactoryCodeList) {
+        this.gFactoryCodeList = gFactoryCodeList;
     }
 }
