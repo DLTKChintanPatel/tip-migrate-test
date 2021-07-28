@@ -1,4 +1,4 @@
-// LINT_TAG 3C53AED80F526C2FE76A801C805BF57D0D73194BD2193971184DCDA905BFC68
+// LINT_TAG 285678DB5DDC36A884896CF903A54621361B9F42AD31431EEC87B5FCFE088B16
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -350,7 +350,8 @@ class SmStatusUpdateController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ||
+            this.userData.menuAccessMap.SRtsStatusUpdates7.accessType == "V") {
             this.setScreenViewOnly();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 970D701C099B6085DE5CC1226E3BAE403AA0F98201F62CFEF4EF5DC9C680238B
+// LINT_TAG 2741F568800BF0EA229A43DC1B995A73D781D0F0D696DE2C609B580B6BEE64F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -277,16 +277,16 @@ class ReceivingInspectionController extends ComponentController {
             //this.domain.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
             elementToView.attachmentSaveEvent = () => {
                 this[elementToView.ngChangeEventName]();
             };
         }
     }
 
-    getAttachmentSettings() {
+    getAttachmentSettings(isFieldReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          isFieldReadOnly,
             "moduleType":          "RI",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

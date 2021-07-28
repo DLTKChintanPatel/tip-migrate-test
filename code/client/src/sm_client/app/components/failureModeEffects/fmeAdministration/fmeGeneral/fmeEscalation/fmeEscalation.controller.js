@@ -1,4 +1,4 @@
-// LINT_TAG 1141AB41FEF2928A4B231362751B0DFAE9E65ED2CB7AA4CE8602C8BA57AA1650
+// LINT_TAG A911BF45FA31E0BD8D8F261EE8F35E33589739E0FF2074C436677B0E56EB5844
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,7 +21,7 @@ class FMEEscalationController extends ComponentController {
             this.initLanguage($timeout);
         }
 
-        let menuAccess = this.getMenuAccess('FMEfrmEmeEscalation');
+        let menuAccess = this.getMenuAccess('FMEfrmFmeEscalation');
 
         if (menuAccess.accessType != 'N') {
             if (menuAccess.accessType == 'E') {

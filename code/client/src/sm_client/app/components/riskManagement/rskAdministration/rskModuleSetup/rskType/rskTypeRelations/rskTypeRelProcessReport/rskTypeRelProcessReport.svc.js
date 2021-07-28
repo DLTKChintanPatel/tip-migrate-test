@@ -6,42 +6,51 @@ class RskTypeRelProcessReportService {
         this.dataService = dataService;
     }
 
+    getRskProcessReportList(params) {
+        return this.dataService.getRskProcessReportList(params).then(result => result.data);
+    }
+
+
     getRskTypeRelProcessReportList (params) {
         return this.dataService.getRskTypeRelProcessReportList (params).then(result => result.data);
     }
 
-    updateSaveRskTypeProcessCdRelRecord(params) {
-        return this.dataService.updateSaveRskTypeProcessCdRelRecord(params).then(result => result.data);
+    updateSaveRskTypeRelProcessReportRecord(params) {
+        return this.dataService.updateSaveRskTypeRelProcessReportRecord(params).then(result => result.data);
     }
 
-    deleteRskTypeProcessCdRelRecord(params) {
-        return this.dataService.deleteRskTypeProcessCdRelRecord(params).then(result => result.data);
+    deleteRskTypeRelProcessReportType(params) {
+        return this.dataService.deleteRskTypeRelProcessReportType(params).then(result => result.data);
     }
 
-    getGridColumns(lang) {
+    getGridColumns(lang,processRepeortTypes) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'reportSetupType',
-                caption: lang.REPORT_SETUP_TYPE
+                "alignment": 'center',
+                "dataField": 'reportSetupType',
+                "caption":   lang.REPORT_SETUP_TYPE,
+                "lookup":    {
+                    "dataSource": processRepeortTypes
+                }
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED,
-                dataType: 'date'
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date'
             }
         ]
         return columns;

@@ -165,7 +165,7 @@
                                 <a href="#" ng-click="vm.openAboutModal()">{{vm.vari[0].ABOUT}}</a>
                             </li>
                             <li>
-                                <a href="#" data-toggle="modal" ng-click="vm.changeBU()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</a>
+                                <a href="#" data-toggle="modal" ng-click="vm.initiateChangeBU()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</a>
                             </li>
 
                             <li>
@@ -330,6 +330,14 @@
                             <span class="title">{{vm.vari[0].DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
+                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('FME') && vm.userData.licenseInfo.fme && vm.isFMEEnabled">
+                        <a ng-click="vm.megaMenu('FME', 'images/icons/failure_mode_effects.png')" id="fmeMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/failure_mode_effects.png" title="Failure Mode & Effects">
+                            </span>
+                            <span class="title">{{vm.vari[0].FAILURE_MODE_EFFECTS}}</span>
+                        </a>
+                    </li>
                     <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.gt && vm.isGTEnabled && !vm.disableGT">
                         <a ng-click="vm.megaMenu('GT', 'images/icons/gage_tool.png')" id="gtMenuLink">
                             <span class="left-menu-icon">
@@ -375,9 +383,9 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.RSK) && vm.hasModuleAccess('RSK') && vm.userData.licenseInfo.rsk &&  vm.isRSKEnabled">
-                        <a ng-click="vm.megaMenu('RSK', 'images/icons/access_control.png','rskMenuLink')" id="rskMenuLink">
+                        <a ng-click="vm.megaMenu('RSK', 'images/icons/risk_management.png','rskMenuLink')" id="rskMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/access_control.png" title="{{vm.vari[0].RISK_MANAGEMENT}}">
+                                <img src="images/icons/risk_management.png" title="{{vm.vari[0].RISK_MANAGEMENT}}">
                             </span>
                             <span class="title">{{vm.vari[0].RISK_MANAGEMENT}}</span>
                         </a>

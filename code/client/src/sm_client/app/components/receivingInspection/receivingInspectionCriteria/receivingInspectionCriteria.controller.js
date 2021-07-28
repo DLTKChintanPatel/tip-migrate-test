@@ -1,4 +1,4 @@
-// LINT_TAG 420D8619A371874F63C3C3CD27B73B80DC7946FA15EE1E8C66D14DF912409764
+// LINT_TAG 5D134A1D7D56894DF4522C6087BBD0C1B993AD8B99B8C4F21829B11360A48C43
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -563,10 +563,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         gridConfig.sorting = {
             "mode": 'none'
         };
-        gridConfig.headerFilter = {
-            "visible":     false,
-            "allowSearch": false
-        };
         gridConfig.height = 300;
 
         // Drop Down
@@ -684,31 +680,171 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
-            if (e.dataField == 'defectCode' && e.parentType == 'dataRow' && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1 && e.row.data.failQty > 0) || e.row.data.isMeasurementFailed || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
-                e.cancel = true;
-                return;
-            }
-            // if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1 && (e.row.data.passQty > 0 || e.row.data.failQty > 0)) || e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
-            //     e.cancel = true;
-            //     return;
-            // }
-            if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
-                e.cancel = true;
-                return;
-            }
-            if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
-                e.cancel = true;
-                return;
-            }
-            if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
-                // e.editorOptions.disabled = true;
-                e.cancel = true;
-            } else {
-                if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
-                    e.editorOptions.onFocusIn = function (e1) {
-                        if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
-                            e1.component.open();
+            if (e.parentType == 'dataRow') {
+                $log.info('onEditorPreparing', e);
+                if (e.dataField == 'defectCode' && e.parentType == 'dataRow' && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1 && e.row.data.failQty > 0) || e.row.data.isMeasurementFailed || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
+                    e.cancel = true;
+                    return;
+                }
+                // if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1 && (e.row.data.passQty > 0 || e.row.data.failQty > 0)) || e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
+                //     e.cancel = true;
+                //     return;
+                // }
+                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                    e.cancel = true;
+                    return;
+                }
+                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                    e.cancel = true;
+                    return;
+                }
+                if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
+                    // e.editorOptions.disabled = true;
+                    e.cancel = true;
+                } else {
+                    if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
+                        e.editorOptions.onFocusIn = function (e1) {
+                            if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
+                                e1.component.open();
+                                if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
+                                    let params = {
+                                        "value":     e.row.data.critCode,
+                                        "valueSn":   e.row.data.riResultPk,
+                                        "valueType": "riCriteria"
+                                    };
+                                    self.validationData = e.row.data;
+                                    self.checkSkillValidation(params);
+                                }
+                            }
+                        };
+                        if (e.dataField == "defectCode") {
+                            e.editorOptions.onOpened = (f) => {
+                                f.component._popup.option('width', 250);
+                            };
+                        }
+                    } else if (e.dataField == "measure") {
+                        e.editorOptions.onKeyDown = (args) => {
+                            if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                                e.row.data.measure = parseFloat(args.event.target.value);
+                                if (isNaN(e.row.data.measure)) {
+                                    e.row.data.measure = null;
+                                }
+                                self.dataModified();
+                                self.calculatePassFailQty(e.row.data);
+                                self.handleKeys(e, args);
+                            }
+                        };
+                    } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
+                        e.editorOptions.onKeyDown = (args) => {
+                            if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                                e.row.data[e.dataField] = args.event.target.value;
+                                self.dataModified();
+                                self.processRIResultFields(e.dataField, args.event.target.value, e);
+                                for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                                    if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                                        self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                        self.attributeUpdate(self.domain.RICriteriaListData[c]);
+                                    }
+                                }
+                                self.handleKeys(e, args);
+                            }
+                        };
+                    }
+                    e.editorOptions.onValueChanged = function (args) {
+                        if (self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
+                            if (e.dataField == "serialNum") {
+                                $log.info('onValueChanged', args);
+                                if (self.checkPieceSerialCombo(args.value, e.row.data.piece, e.row.data.critCode, e.row.data.critType)) {
+                                    e.row.data.serialNum = args.value;
+                                    self.dataModified();
+                                }
+                            }
+
+                            if (e.dataField == "piece") {
+                                $log.info('onValueChanged', args);
+                                if (self.checkPieceSerialCombo(e.row.data.serialNum, args.value, e.row.data.critCode, e.row.data.critType)) {
+                                    e.row.data.piece = args.value;
+                                    self.dataModified();
+                                }
+                            }
+
+                            if (e.dataField == "faiComplete") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.faiComplete = args.value ? 'T' : 'F';
+                                self.dataModified();
+                                self.processRIResultFields('faiComplete', e.row.data.faiComplete, e);
+                            }
+
+                            if (e.dataField == "measure") {
+                                $log.info('onValueChanged', args);
+                                if (e.row.data.measurementType === 'A') {
+                                    e.cancel = true;
+                                }
+                                e.row.data.measure = args.value;
+                                self.dataModified();
+                                self.calculatePassFailQty(e.row.data);
+                            }
+
+                            if (e.dataField == "attribute") {
+                                $log.info('onValueChanged', args);
+                                if (e.row.data.measurementType === 'V') {
+                                    e.cancel = true;
+                                }
+                                e.row.data.attribute = args.value;
+                                if (args.value != args.previousValue) {
+                                    self.dataModified();
+                                }
+                                self.calculatePassFailQty(e.row.data);
+                            }
+
+                            if (e.dataField == "passQty") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.passQty = args.value;
+                                self.dataModified();
+                                self.processRIResultFields('passQty', args.value, e);
+                                for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                                    if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                                        self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                        self.attributeUpdate(self.domain.RICriteriaListData[c]);
+                                    }
+                                }
+                            }
+                            if (e.dataField == "failQty") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.failQty = args.value;
+                                self.dataModified();
+                                self.processRIResultFields('failQty', args.value, e);
+                                for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                                    if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                                        self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                        self.attributeUpdate(self.domain.RICriteriaListData[c]);
+                                    }
+                                }
+                            }
+                            if (e.dataField == "operationStatus") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.operationStatus = args.value;
+                                self.dataModified();
+                                self.processRIResultFields('operationStatus', args.value, e);
+                            }
+                            if (e.dataField == "defectCode") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.defectCode = args.value;
+                                self.dataModified();
+                                self.processRIResultFields('defectCode', args.value, e);
+                            }
+                            if (e.dataField == "actionCode") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.actionCode = args.value;
+                                self.dataModified();
+                            }
+                            if (e.dataField == "findingCode") {
+                                $log.info('onValueChanged', args);
+                                e.row.data.findingCode = args.value;
+                                self.dataModified();
+                            }
+                        } else {
+                            // e.component.cancelEditData();
                             if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
                                 let params = {
                                     "value":     e.row.data.critCode,
@@ -719,147 +855,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 self.checkSkillValidation(params);
                             }
                         }
-                    };
-                    if (e.dataField == "defectCode") {
-                        e.editorOptions.onOpened = (f) => {
-                            f.component._popup.option('width', 250);
-                        };
-                    }
-                } else if (e.dataField == "measure") {
-                    e.editorOptions.onKeyDown = (args) => {
-                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                            e.row.data.measure = parseFloat(args.event.target.value);
-                            if (isNaN(e.row.data.measure)) {
-                                e.row.data.measure = null;
-                            }
-                            self.dataModified();
-                            self.calculatePassFailQty(e.row.data);
-                            self.handleKeys(e, args);
-                        }
-                    };
-                } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
-                    e.editorOptions.onKeyDown = (args) => {
-                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                            e.row.data[e.dataField] = args.event.target.value;
-                            self.dataModified();
-                            self.processRIResultFields(e.dataField, args.event.target.value, e);
-                            for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
-                                if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
-                                    self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
-                                    self.attributeUpdate(self.domain.RICriteriaListData[c]);
-                                }
-                            }
-                            self.handleKeys(e, args);
-                        }
+                        e.component.selectRows([ e.row.data ], false);
                     };
                 }
-                e.editorOptions.onValueChanged = function (args) {
-                    if (self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
-                        if (e.dataField == "serialNum") {
-                            $log.info('onValueChanged', args);
-                            if (self.checkPieceSerialCombo(args.value, e.row.data.piece, e.row.data.critCode, e.row.data.critType)) {
-                                e.row.data.serialNum = args.value;
-                                self.dataModified();
-                            }
-                        }
-
-                        if (e.dataField == "piece") {
-                            $log.info('onValueChanged', args);
-                            if (self.checkPieceSerialCombo(e.row.data.serialNum, args.value, e.row.data.critCode, e.row.data.critType)) {
-                                e.row.data.piece = args.value;
-                                self.dataModified();
-                            }
-                        }
-
-                        if (e.dataField == "faiComplete") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.faiComplete = args.value ? 'T' : 'F';
-                            self.dataModified();
-                            self.processRIResultFields('faiComplete', e.row.data.faiComplete, e);
-                        }
-
-                        if (e.dataField == "measure") {
-                            $log.info('onValueChanged', args);
-                            if (e.row.data.measurementType === 'A') {
-                                e.cancel = true;
-                            }
-                            e.row.data.measure = args.value;
-                            self.dataModified();
-                            self.calculatePassFailQty(e.row.data);
-                        }
-
-                        if (e.dataField == "attribute") {
-                            $log.info('onValueChanged', args);
-                            if (e.row.data.measurementType === 'V') {
-                                e.cancel = true;
-                            }
-                            e.row.data.attribute = args.value;
-                            if (args.value != args.previousValue) {
-                                self.dataModified();
-                            }
-                            self.calculatePassFailQty(e.row.data);
-                        }
-
-                        if (e.dataField == "passQty") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.passQty = args.value;
-                            self.dataModified();
-                            self.processRIResultFields('passQty', args.value, e);
-                            for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
-                                if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
-                                    self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
-                                    self.attributeUpdate(self.domain.RICriteriaListData[c]);
-                                }
-                            }
-                        }
-                        if (e.dataField == "failQty") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.failQty = args.value;
-                            self.dataModified();
-                            self.processRIResultFields('failQty', args.value, e);
-                            for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
-                                if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
-                                    self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
-                                    self.attributeUpdate(self.domain.RICriteriaListData[c]);
-                                }
-                            }
-                        }
-                        if (e.dataField == "operationStatus") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.operationStatus = args.value;
-                            self.dataModified();
-                            self.processRIResultFields('operationStatus', args.value, e);
-                        }
-                        if (e.dataField == "defectCode") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.defectCode = args.value;
-                            self.dataModified();
-                            self.processRIResultFields('defectCode', args.value, e);
-                        }
-                        if (e.dataField == "actionCode") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.actionCode = args.value;
-                            self.dataModified();
-                        }
-                        if (e.dataField == "findingCode") {
-                            $log.info('onValueChanged', args);
-                            e.row.data.findingCode = args.value;
-                            self.dataModified();
-                        }
-                    } else {
-                        // e.component.cancelEditData();
-                        if (self.getInspStatus() != 'W' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.riResultPk)) {
-                            let params = {
-                                "value":     e.row.data.critCode,
-                                "valueSn":   e.row.data.riResultPk,
-                                "valueType": "riCriteria"
-                            };
-                            self.validationData = e.row.data;
-                            self.checkSkillValidation(params);
-                        }
-                    }
-                    e.component.selectRows([ e.row.data ], false);
-                };
             }
         };
 

@@ -113,7 +113,8 @@ class MotdController extends ComponentController {
             "businessUnit": motdData.businessUnit,
             "motdSn":       motdData.motdSn,
             "gmotdPk":      motdData.gmotdPk,
-            "appliesToApq": false
+            "appliesToApq": false,
+            "appliesToRsk": false
         };
     }
 
@@ -124,7 +125,9 @@ class MotdController extends ComponentController {
         return {
             ...record.gMotdExt,
             "appliesToApq": record.gMotdExt.appliesToApq == true ? 'T' : 'F',
+            "appliesToRsk": record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
         };
+
     }
 
     processResponseExtensionForUI(motd) {
@@ -132,6 +135,7 @@ class MotdController extends ComponentController {
             motd.gMotdExt = {};
         }
         motd.gMotdExt.appliesToApq = motd.gMotdExt.appliesToApq == 'T' ? true : false;
+        motd.gMotdExt.appliesToRsk = motd.gMotdExt.appliesToRsk == 'T' ? true : false;
     }
 
     addMotd() {
