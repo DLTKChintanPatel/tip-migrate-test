@@ -1,4 +1,4 @@
-// LINT_TAG 824E9905F3DD68D543894822A6CE2FDF4AEFA2B3DB172D8A9EA2C357E28B2497
+// LINT_TAG 6AAD3F590180E39F11191CC2AE1F5F34BFE86B142840BB442E147605BCB256E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3345,11 +3345,10 @@ class ShopFloorExecutionController extends ComponentController {
                 "dataType":  'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'revision',
-                "caption":      this.vari[0].REVISION,
-                "allowEditing": false,
-                "dataType":     'number'
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   this.vari[0].REVISION,
+                "dataType":  'number'
             }
         ];
         return columns;
@@ -11637,6 +11636,10 @@ class ShopFloorExecutionController extends ComponentController {
             var element = this.customDataCaptureView.find(x => x.elementType == 'timeControlled');
             var showMaterialExpirationPrompt = element && element.requireInventoryItems == 'T' ? true : false;
             this.loadPromptInventoryGridData(showMaterialExpirationPrompt);
+            let pieceLevelDataGridInstance = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+            if (pieceLevelDataGridInstance) {
+                pieceLevelDataGridInstance.refresh();
+            }
         }
     }
 
