@@ -1,4 +1,4 @@
-// LINT_TAG A68397E82B308A6E779A45DA528D299E5F2683C67E47966EFDD3C585EF2FF9D7
+// LINT_TAG A2F2F5BD10BD12DA59FB6EBC902B80BC340B2F6487B1A3D61CF89528F891084B
 'use strict';
 
 class Enums {
@@ -1751,7 +1751,7 @@ class Enums {
 
         // RSK Type Relation CA Type Grid
         this.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER = "rskTypeRelCaTypeGridContainer";
-        this.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "apqTypeRelCaTypeGridGenericName";
+        this.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "rskTypeRelCaTypeGridGenericName";
 
         // RSK Type Relation Process Report Grid
         this.RSK_TYPE_REL_PROCESS_REPORT_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";
@@ -1784,6 +1784,10 @@ class Enums {
         };
         this.NC_DISCREPANCY_SUBASSY_PANEL = 'ncDiscrepancySubAssyPanel';
         this.NC_DISPOSITION_SUBASSY_PANEL = 'ncDispositionSubAssyPanel';
+
+        //IP/RI Charecteristic Management Criteria List
+        this.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer";
+        this.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME = "charManagementCritListGenericName";
     }
 }
 
