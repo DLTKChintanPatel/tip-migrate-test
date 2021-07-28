@@ -1,11 +1,15 @@
-// LINT_TAG CD395A22ECE536C3CA58E81D211F20C4579E1FD1CBB9CC1F05AEEF0814697B4A
+// LINT_TAG 3092308AFCD954D88A082AE0447D560A4EDB98152B5976D8F88EAB7A04712284
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -529,5 +533,33 @@ public class NotificationTemplateDAO extends BaseDAO {
 
         List<GNotificationTemplate> gNotificationTemplates = queryList(GNotificationTemplate.class, conditions);
         return gNotificationTemplates;
+    }
+
+    public Map<String, Long> getNotificationTemplatePkByDescriptionForModule(
+            List<String> descriptionList,
+            String moduleType,
+            List<String> businessUnitList
+    ) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("SELECT G_NOTIFICATION_TEMPLATE_PK, "
+                + "DESCRIPTION "
+                + "FROM G_NOTIFICATION_TEMPLATE ");
+        sb.append(" WHERE BUSINESS_UNIT IN :businessUnit ");
+        sb.append(" AND MODULE_TYPE = :moduleType ");
+        sb.append(" AND DESCRIPTION in :descriptionList ");
+        NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(sb.toString());
+        query.setParameterList("businessUnit", businessUnitList);
+        query.setParameter("moduleType", moduleType);
+        query.setParameterList("descriptionList", descriptionList);
+
+        Map<String, Long> resultMap = new HashMap<>();
+        List<Object[]> response = query.list();
+        for(Object[] row: response) {
+            resultMap.put(
+                    StringHelper.getStringValueFromQueryResult(row[1]),
+                    (row[0] != null) ? ((BigDecimal) row[0]).longValueExact() : 0L
+            );
+        }
+        return resultMap;
     }
 }

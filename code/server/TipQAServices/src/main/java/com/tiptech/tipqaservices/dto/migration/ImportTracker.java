@@ -1,4 +1,4 @@
-// LINT_TAG D3BC99C697E6FD4C0165DEEEA7A6AD744DD65D2FE113DF4B3C8D4A69174582EA
+// LINT_TAG 71F9C83D7D8F61021900CC31FC8EAD7D22D167E659E9FE376A44B818A5C3AD51
 package com.tiptech.tipqaservices.dto.migration;
 
 import java.util.HashMap;
@@ -87,5 +87,9 @@ public class ImportTracker {
 
     public void logException(String recordType, String recordDetails, OPERATION_TYPE opType, Exception ex) {
         this.migrationLoggerService.error("Error encountered while " + opType.Continuous + " " + recordType + " (" + recordDetails + ").", ex);
+    }
+
+    public void logException(String recordType, String recordDetails, Exception ex) {
+        this.migrationLoggerService.error("Error encountered while processing " + recordType + " (" + recordDetails + ") for import.", ex);
     }
 }
