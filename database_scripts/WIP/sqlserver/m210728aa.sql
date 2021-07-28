@@ -2,16 +2,16 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 05/09/2019
+       date: 28/07/2021
    versions: WEB
       issue: 
-       desc: Create GD_PROGRAM_TO_LOGIN table
+       desc: Make MRP_VERSION of G_HOST_INFO to not nullable. 
  New Fields: 	
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm190509a'
+select @filename = 'm210728a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
 if @res = 1
@@ -33,7 +33,7 @@ go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm190509a'
+select @filename = 'm210728a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
 if @res = 0
@@ -48,7 +48,7 @@ go
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm190509a'
+select @filename = 'm210728a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
 if @res = 0
