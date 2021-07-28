@@ -10803,3 +10803,6 @@ ENTER_FME_TYPE=Enter an FME Type
 REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD = Require a linked CA to be Closed when Completing an individual Task Plan Record
 FME_SUMMARY = Summary
 ACTIVATE_MULTI_CLOCK_WARNING=You have selected to "Allow Users to be clocked onto multiple Operations at the Same Time". Once this parameter is checked, it cannot be unchecked.
+FME_NEW_MULTI_SELECT=NEW | New FME Document
+PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING=Please select FME Type before continuing
+PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING=Please select FME Status before continuing
