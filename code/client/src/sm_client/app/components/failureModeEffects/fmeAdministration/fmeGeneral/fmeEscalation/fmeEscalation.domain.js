@@ -1,4 +1,4 @@
-// LINT_TAG 115703E3EEBA04890F63064DA3E6D10B91B4B63DAE60F51E74634F1F6F42B59
+// LINT_TAG 13DAB7D81D471CF62E82E0E4270ECB8663C43EC69573EA875C8E2F7208604474
 'use strict';
 import $log from 'hlog';
 
@@ -10,8 +10,8 @@ class fmeEscalationDomain {
 
     clear () {
         AP.set( this, {} );
-        this.originalGridData = {};
-        this.currentGridResults = {};
+        this.originalGridData = [];
+        this.currentGridResults = [];
     }
 
     dumpToLog () {

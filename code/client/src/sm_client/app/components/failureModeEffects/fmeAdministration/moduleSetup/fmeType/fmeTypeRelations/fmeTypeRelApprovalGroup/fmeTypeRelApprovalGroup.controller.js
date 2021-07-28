@@ -1,4 +1,4 @@
-// LINT_TAG B19858105DC590344D03DDDB18B27BF20C46EFE09AB443EEEF36CC6D0954B1A2
+// LINT_TAG 8F453EA6D177775F0BEB5E1C0B74C03847C60118F0F6106DE89DBB443168FD29
 'use strict';
 
 import $log from 'hlog';
@@ -24,18 +24,22 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = this.enums.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
-        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
         this.createMapSource();
         this.loadGridData();
-        let self = this;
 
         this.scope.$on('FME_TYPE_RECORD_CHANGED', (event, arg) => {
-            self.loadGridData.call(self);
+            this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.loadGridData();
         });
     }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
+        if (!this.gridConfig) {
+            this.gridConfig = this.getGridConfig();
+        } else {
+            getGridInstance(this.gridContainer).option('columns', this.getGridColumns());
+        }
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
@@ -63,17 +67,21 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         });
     }
 
-    getGridConfig() {
-        let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();
-        let gridColumns = self.fmeTypeRelApprovalGroupService.getGridColumns(this.vari[0]);
-        if (!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
+    getGridColumns () {
+        let gridColumns = this.fmeTypeRelApprovalGroupService.getGridColumns(this.vari[0]);
+        if (!this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.enableApprovalRelationValue) {
             let locationCodeColumnIndex = gridColumns.findIndex(item => item.dataField == 'locateCode');
             if (locationCodeColumnIndex != -1) {
                 gridColumns.splice(locationCodeColumnIndex, 1);
             }
         }
-        gridConfig.columns = gridColumns;
+        return gridColumns;
+    }
+
+    getGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getGridColumns();
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

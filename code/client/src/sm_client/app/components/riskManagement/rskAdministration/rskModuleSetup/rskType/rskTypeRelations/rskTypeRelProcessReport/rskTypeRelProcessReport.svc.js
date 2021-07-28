@@ -26,30 +26,31 @@ class RskTypeRelProcessReportService {
     getGridColumns(lang,processRepeortTypes) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'reportSetupType',
-                caption: lang.REPORT_SETUP_TYPE,
+                "alignment": 'center',
+                "dataField": 'reportSetupType',
+                "caption":   lang.REPORT_SETUP_TYPE,
                 "lookup":    {
                     "dataSource": processRepeortTypes
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED,
-                dataType: 'date'
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date'
             }
         ]
         return columns;

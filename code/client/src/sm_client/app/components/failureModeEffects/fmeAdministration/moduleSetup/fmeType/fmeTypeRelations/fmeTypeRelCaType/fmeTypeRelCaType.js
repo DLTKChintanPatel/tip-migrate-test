@@ -1,4 +1,4 @@
-// LINT_TAG CB18FADD79E7D4A07B9995A7B53775BBE31C099D74AD6D89AE801E7ABC1FC65F
+// LINT_TAG 5C744DE94A40B56C6D4AC5A6B9D372970515FF076B726D63E2289334401A98E6
 'use strict';
 
 import angular from 'angular';
@@ -20,12 +20,12 @@ let fmeTypeRelCaType = angular.module('fmeTypeRelCaType', [
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
         $stateProvider
-            .state('app.fmetype.fmetyperelations.fmetyperelprocessreport', {
-                "url":      '/fmetyperelprocessreport',
-                "template": '<fmetyperelprocessreport></fmetyperelprocessreport>'
+            .state('app.fmetype.fmetyperelations.fmetyperelcatype', {
+                "url":      '/fmetyperelcatype',
+                "template": '<fmetyperelcatype></fmetyperelcatype>'
             });
     })
-    .directive('fmetyperelprocessreport', fmeTypeRelCaTypeComponent)
+    .directive('fmetyperelcatype', fmeTypeRelCaTypeComponent)
     .factory('fmeTypeRelCaTypeService', fmeTypeRelCaTypeService.factory);
 
 export default fmeTypeRelCaType;

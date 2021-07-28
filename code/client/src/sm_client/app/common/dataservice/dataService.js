@@ -9648,6 +9648,10 @@ class DataService {
         return this.doPut('rsk/getRskTypeReportTypeRelList', params);
     }
 
+    getRskTypeRelCaTypeList(params) {
+        return this.doPut('rsk/getRskTypeRelCaTypeList', params);
+    }
+
     updateSaveApqReportTypeRelRecord(params) {
         return this.doPut('apq/updateSaveApqReportTypeRelRecord', params);
     }

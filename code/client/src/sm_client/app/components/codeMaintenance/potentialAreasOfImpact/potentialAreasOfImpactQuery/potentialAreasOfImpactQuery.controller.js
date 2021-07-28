@@ -35,45 +35,75 @@ class PotentialAreasOfImpactQueryController extends PotentialAreasOfImpactContro
         this.setAppliesToCheckBox();
     }
 
-    performQuery() {
-        let params = {
-            "category":     this.domain.queryData.category,
-            "categoryDesc": this.domain.queryData.categoryDesc,
-            "businessUnit": this.userData.businessUnit,
-            "RStatus":      this.domain.active ? "A" : "I",
-            "appliesToCa":  this.domain.queryData.appliesToCa != null ? (this.domain.queryData.appliesToCa ? "T" : "F") : null,
-            "appliesToApq": this.domain.queryData.appliesToApq != null ? (this.domain.queryData.appliesToApq ? "T" : "F") : null,
-            "appliesToFme": this.domain.queryData.appliesToFme != null ? (this.domain.queryData.appliesToFme ? "T" : "F") : null,
-            "appliesToRsk": this.domain.queryData.appliesToRsk != null ? (this.domain.queryData.appliesToRsk ? "T" : "F") : null
-        };
-        this.potentialAreasOfImpactQueryService.getGCategoryList(params).then(data =>{
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.potentialAreasOfImpactGridData = data.gCategoryList ? data.gCategoryList : [];
-                this.domain.firstLoad = true;
-                this.domain.currentSelectedRecord = null;
-                this.$state.go("app.codemaintenance.potentialareasofimpact.potentialareasofimpactlist");
-            }
-        });
-    }
-
-    clear() {
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = [];
         this.domain.active = true;
-        this.domain.clearQueryData();
-        this.setAppliesToCheckBox();
     }
 
-    setAppliesToCheckBox() {
-        switch (this.domain.module) {
-            case "CA":
-                this.domain.queryData.appliesToCa = true;
-                break;
-            case "APQ":
-                this.domain.queryData.appliesToApq = true;
-                break;
-        }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params = {
+            "workCenter":   this.domain.queryData.potentialAreasOfImpact,
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      this.domain.active == true ? "A" : "I",
+        };
+        this.dataService.getPotentialAreasOfImpactList( params )
+            .then( data => {
+                $log.info( 'getPotentialAreasOfImpactList: ', data );
+                if ( data.data.message ) {
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.originalGridData = data.data.potentialAreasOfImpactList;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+                    this.domain.gridSettings = {};
+                    this.navToListTab();
+                }
+            } );
     }
+
+    // performQuery() {
+    //     let params = {
+    //         "category":     this.domain.queryData.category,
+    //         "categoryDesc": this.domain.queryData.categoryDesc,
+    //         "businessUnit": this.userData.businessUnit,
+    //         "RStatus":      this.domain.active ? "A" : "I",
+    //         "appliesToCa":  this.domain.queryData.appliesToCa != null ? (this.domain.queryData.appliesToCa ? "T" : "F") : null,
+    //         "appliesToApq": this.domain.queryData.appliesToApq != null ? (this.domain.queryData.appliesToApq ? "T" : "F") : null,
+    //         "appliesToFme": this.domain.queryData.appliesToFme != null ? (this.domain.queryData.appliesToFme ? "T" : "F") : null,
+    //         "appliesToRsk": this.domain.queryData.appliesToRsk != null ? (this.domain.queryData.appliesToRsk ? "T" : "F") : null
+    //     };
+    //     this.potentialAreasOfImpactQueryService.getGCategoryList(params).then(data =>{
+    //         if (data.message) {
+    //             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    //         } else {
+    //             this.domain.potentialAreasOfImpactGridData = data.gCategoryList ? data.gCategoryList : [];
+    //             this.domain.firstLoad = true;
+    //             this.domain.currentSelectedRecord = null;
+    //             this.$state.go("app.codemaintenance.potentialareasofimpact.potentialareasofimpactlist");
+    //         }
+    //     });
+    // }
+
+    // clear() {
+    //     this.domain.active = true;
+    //     this.domain.clearQueryData();
+    //     this.setAppliesToCheckBox();
+    // }
+
+    // setAppliesToCheckBox() {
+    //     switch (this.domain.module) {
+    //         case "CA":
+    //             this.domain.queryData.appliesToCa = true;
+    //             break;
+    //         case "APQ":
+    //             this.domain.queryData.appliesToApq = true;
+    //             break;
+    //     }
+    // }
 }
 
 export default PotentialAreasOfImpactQueryController;

@@ -1,4 +1,4 @@
-// LINT_TAG 1F5464E7C773D31E609DD71C1C69B3C7BCCD126FAAD5EDD324A5F6572CBDB244
+// LINT_TAG ADFD55CBE450102F8A92064DE014B3C81029D7DEA05C5BDF627962E22807A6C4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -205,6 +205,12 @@ import rskReports from './riskManagement/rskReports/rskReports';
 import rskVoid from './codeMaintenance/rskVoid/rskVoid';
 import rskEscalation from './riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation';
 import rskProcessReportType from './riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType';
+import failureModeEffects from './failureModeEffects/failureModeEffects';
+import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
+import fmeReports from './failureModeEffects/fmeReports/fmeReports';
+import fmeVoid from './codeMaintenance/fmeVoid/fmeVoid';
+import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
+import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -413,6 +419,12 @@ export default angular.module('app.components', [
     "app.datasegmentexport",
     lotCertificationLetter.name,
     'bubble',
-    'app.charmanagement'
+    'app.charmanagement',
+    failureModeEffects.name,
+    fmeType.name,
+    fmeReports.name,
+    fmeVoid.name,
+    fmeEscalation.name,
+    fmeProcessReportType.name
 ])
     .controller('ComponentController', ComponentController);

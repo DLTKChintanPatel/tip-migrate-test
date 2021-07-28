@@ -1,4 +1,4 @@
-// LINT_TAG 1EECE920D0614610E2B5B084C75D060F00E99DC388EEE02A4775C77147E593D3
+// LINT_TAG D153B99CD42AE70A08072E418B0458004A22CC6BE6E1427231F3682D7F16FF42
 'use strict';
 import $log from 'hlog';
 
@@ -18,12 +18,13 @@ import { openProductGroupFindForm } from '../../../common/productGroupFindForm/p
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 
 class FmeTrackingReportController extends FmeReportsController {
-    constructor(dataService, $state, $q, $scope, fmeReportsDomain, fmeReportsService, fmeTrackingReportService, messageDialogBoxService) {
+    constructor(dataService, $state, $q, $scope, fmeReportsDomain, fmeReportsService, fmeTrackingReportService, messageDialogBoxService, $timeout) {
         super('fmeTrackingReport', dataService, $state, $q, $scope, fmeReportsDomain, fmeReportsService, messageDialogBoxService);
 
         let self = this;
         this.record = {};
         this.scope = $scope;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.domain = fmeReportsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -44,7 +45,7 @@ class FmeTrackingReportController extends FmeReportsController {
             }
         });
 
-        let menuAccess = this.getMenuAccess('FMEfmeFmeTracking');
+        let menuAccess = this.getMenuAccess('FMEfrmFmeTracking');
         if (menuAccess.accessType == 'N') {
             // access state error, you shouldn't have gotten here
             this.domain.isScreenReadOnly = true;
@@ -62,8 +63,6 @@ class FmeTrackingReportController extends FmeReportsController {
             this.record.fmeType = angular.copy(this.fmeTypes);
             this.includeExcludeInactiveFmeTypes();
         });
-
-        this.getRiskAssessmentLevelList();
 
         this.fmeStatuses = [
             { "value": 'NEW', "text": this.vari[0].FME_NEW_MULTI_SELECT },
@@ -336,7 +335,7 @@ class FmeTrackingReportController extends FmeReportsController {
     }
 
     OpenModelNumberFindForm() {
-        setTimeout(() => {
+        this.timeout(() => {
             angular.element('#modelNumberQuery').modal('show');
             openModelNumberFindForm(this);
         }, 0);

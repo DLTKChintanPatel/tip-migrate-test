@@ -87,6 +87,10 @@ class MotdDetailService {
                 pwAdminPromise = this.dataService.getApqPwAdmin(params);
                 pwAdminPropertyName = "apqPwadmin";
                 break;
+            case "RSK":
+                pwAdminPromise = this.dataService.getRskPwAdmin(params);
+                pwAdminPropertyName = "rskPwadmin";
+                break;
             case "GT":
                 pwAdminPromise = this.dataService.getAllGtPwadminList(params).then(result => {
                     result.data.pwadmin = {
@@ -97,9 +101,9 @@ class MotdDetailService {
                 pwAdminPropertyName = "pwadmin";
                 break;
             case "RSK":
-                    pwAdminPromise = this.dataService.getRskPwAdmin(params);
-                    pwAdminPropertyName = "rskPwadmin";
-                    break;
+                pwAdminPromise = this.dataService.getRskPwAdmin(params);
+                pwAdminPropertyName = "rskPwadmin";
+                break;
             default:
                 break;
         }
