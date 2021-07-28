@@ -72,14 +72,14 @@ Begin
     IF @ex < 1
     BEGIN
         INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	VALUES (1128, 'RI', 103, 2, 'F', 'frmRiCharacteristicManagement', 'CHARACTERISTIC_MANAGEMENT');
+       	VALUES (1127, 'RI', 103, 2, 'F', 'frmRiCharacteristicManagement', 'CHARACTERISTIC_MANAGEMENT');
     End;
 
     SELECT @ex = COUNT(1) FROM AC_MENU_WEB WHERE MENU_ID = 1129;
     IF @ex < 1
     BEGIN
         INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	VALUES (1129, 'IP', 11, 4, 'F', 'frmIpCharacteristicManagement', 'CHARACTERISTIC_MANAGEMENT');
+       	VALUES (1128, 'IP', 11, 4, 'F', 'frmIpCharacteristicManagement', 'CHARACTERISTIC_MANAGEMENT');
     End;
 
     

@@ -89,7 +89,7 @@ BEGIN
           INSERT INTO AC_MENU_WEB 
           (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
             VALUES 
-          (1128, 'RI', 103, 2, 'F', 'frmRiCharacteristicManagement', 'CHARACTERISTIC_MANAGEMENT');
+          (1127, 'RI', 103, 2, 'F', 'frmRiCharacteristicManagement', 'CHARACTERISTIC_MANAGEMENT');
       EXCEPTION
           WHEN DUP_VAL_ON_INDEX THEN
             NULL;
@@ -99,7 +99,7 @@ BEGIN
           INSERT INTO AC_MENU_WEB 
           (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
             VALUES 
-          (1129, 'IP', 11, 4, 'F', 'frmIpCharacteristicManagement', 'CHARACTERISTIC_MANAGEMENT');
+          (1128, 'IP', 11, 4, 'F', 'frmIpCharacteristicManagement', 'CHARACTERISTIC_MANAGEMENT');
       EXCEPTION
           WHEN DUP_VAL_ON_INDEX THEN
             NULL;
