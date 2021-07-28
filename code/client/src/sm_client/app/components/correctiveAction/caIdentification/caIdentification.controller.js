@@ -1,4 +1,4 @@
-// LINT_TAG BEC5592A00546B996624D3C1F3B5A003298DA2DAA023122690B8D2493ED7E843
+// LINT_TAG 2B4BA18B917C10CDF7DAED9F2789DC66CA69033A4F89B69385F3D837A4B38FED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1930,6 +1930,7 @@ class CaIdentificationController extends CorrectiveActionController {
         $log.info("isElementValid");
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+                (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') ||
                 (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.caRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
