@@ -1,4 +1,4 @@
-// LINT_TAG 55B9FCA02E87E02B7437608A0024E376BFD781F89B84DB098A9706767C7E97E3
+// LINT_TAG DD44A75DBEF6320F2B3A6AF6494255E3CF21644C363A389898813055E3EF6A17
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -175,7 +175,7 @@ public class CharManagementService {
     @Transactional
     public CharManagementCompleteResponseDTO completeCharManagement(CharManagementSaveRequestDTO request) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
+        CharManagementCompleteResponseDTO response;
         Date curDate = dateUtils.getCurrentDBDate();
         GCharManagement record = request.getCharManagement();
         record.setRevision(record.getRevision() + 1L);
@@ -243,7 +243,7 @@ public class CharManagementService {
                         riCriteria.setPartRevision(isNullorEmpty(riSetup.getSubstPartRev()) ? "N/A" : riSetup.getSubstPartRev());
                     }
                     riCriteria.setCritCode(critCode.asText());
-//                    riCriteria.setCharDimensionPropertiesClob(stringToClob(critRow.toString()));
+                    riCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(critRow.toString()));
                     riCriteria.setCritRev(1L);
                     setValuesFromJson(riCriteria, null, critRow, record.getBusinessUnit());
                     setCriteriaDefaultValues(riCriteria, null);
