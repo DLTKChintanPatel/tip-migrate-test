@@ -1,4 +1,4 @@
-// LINT_TAG 332787CEAF3CAC238C181180E43024DBAEE85032AC7E9E6C824E1B116D062E40
+// LINT_TAG 66077DE282C92280D47F51FAD44402E6A85385AE5B5F7B514CEF2458B697CAF3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1122,6 +1122,7 @@ class NcIdentificationController extends NonconformanceController {
 
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+              (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') ||
                 (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
