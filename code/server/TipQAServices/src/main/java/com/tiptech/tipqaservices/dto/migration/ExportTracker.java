@@ -1,4 +1,4 @@
-// LINT_TAG 1E572665E691027545AB5E1795C84170F9D218C2FD9075D4B338A5D89B567C89
+// LINT_TAG 742C762BD547EE197BBABD13C24781F7B76A50414A83684670C4636A3F17F701
 package com.tiptech.tipqaservices.dto.migration;
 
 import java.util.HashSet;
@@ -38,6 +38,8 @@ public class ExportTracker {
     private Set<String> caProcessReportSet = new HashSet<>();
     private Set<String> apqProcessReportSet = new HashSet<>();
     private Set<String> attachmentSet = new HashSet<>();
+    private Set<String> factoryCodeSet = new HashSet<>();
+    private Set<Long> customeElementPkSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -308,5 +310,21 @@ public class ExportTracker {
 
     public void setAttachmentSet(Set<String> attachmentSet) {
         this.attachmentSet = attachmentSet;
+    }
+    
+    public Set<Long> getCustomeElementPkSet() {
+        return customeElementPkSet;
+    }
+
+    public void setCustomeElementPkSet(Set<Long> customeElementPkSet) {
+        this.customeElementPkSet = customeElementPkSet;
+    }
+
+    public Set<String> getFactoryCodeSet() {
+        return factoryCodeSet;
+    }
+
+    public void setFactoryCodeSet(Set<String> factoryCodeSet) {
+        this.factoryCodeSet = factoryCodeSet;
     }
 }

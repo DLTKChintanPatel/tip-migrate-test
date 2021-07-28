@@ -1,4 +1,4 @@
-// LINT_TAG 71F9C83D7D8F61021900CC31FC8EAD7D22D167E659E9FE376A44B818A5C3AD51
+// LINT_TAG B1ED73761E3B3C51A5396CE1FEFD3950FC2731DD9AAD4244B150C39B57658F44
 package com.tiptech.tipqaservices.dto.migration;
 
 import java.util.HashMap;
@@ -23,6 +23,7 @@ public class ImportTracker {
     }
 
     private String temporaryExtractDirPath;
+    private Map<Long, Long> exportElementPkToImportPk = new HashMap<>();
     private Set<String> importedNodeSet = new HashSet<>();
     private Map<String, List<MigrationAttachmentDTO>> attachmentListByAttachmentKey = new HashMap<>();
     private Map<String, Long> importedAttachmentGrpMap = new HashMap<>();
@@ -91,5 +92,13 @@ public class ImportTracker {
 
     public void logException(String recordType, String recordDetails, Exception ex) {
         this.migrationLoggerService.error("Error encountered while processing " + recordType + " (" + recordDetails + ") for import.", ex);
+    }
+
+    public Map<Long, Long> getExportElementPkToImportPk() {
+        return exportElementPkToImportPk;
+    }
+
+    public void setExportElementPkToImportPk(Map<Long, Long> exportElementPkToImportPk) {
+        this.exportElementPkToImportPk = exportElementPkToImportPk;
     }
 }

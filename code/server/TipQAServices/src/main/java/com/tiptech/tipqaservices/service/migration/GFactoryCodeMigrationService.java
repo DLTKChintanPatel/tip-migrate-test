@@ -1,0 +1,104 @@
+// LINT_TAG 656E56914BC68ED85029E4F32C2E91AEDA83396A5B7720A8D15F49D3F851CFB1
+package com.tiptech.tipqaservices.service.migration;
+
+import com.tiptech.tipqadatamodel.dao.FactoryDAO;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
+
+@Service(value = "GFactoryCodeMigrationService")
+public class GFactoryCodeMigrationService extends BaseMigrationService {
+    final String recordType = "Factory Code";
+    final String ImportExportKeyForList = "gFactoryCodeList";
+
+    @Autowired
+    private FactoryDAO factoryDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> factoryCodes, List<String> businessUnitList) {
+        boolean success = true;
+        Set<String> filteredFactoryCodes = factoryCodes.stream().filter(factoryCode -> !exportTracker.getFactoryCodeSet().contains(factoryCode)).collect(Collectors.toSet());
+        if (!filteredFactoryCodes.isEmpty()) {
+            try {
+                List<GFactoryCode> gFactoryCodeList = factoryDAO.getFactoryCodeList(new ArrayList<>(filteredFactoryCodes), businessUnitList);
+                for (GFactoryCode factoryCode : gFactoryCodeList) {
+                    resultantMigrationDTO.getgFactoryCodeList().add(factoryCode);
+                    exportTracker.getFactoryCodeSet().add(factoryCode.getFactoryCode());
+                    filteredFactoryCodes.remove(factoryCode.getFactoryCode());
+                    exportTracker.logExportSuccess(recordType, factoryCode.getFactoryCode() + ", " + moduleType);
+                }
+                for (String factoryCode : filteredFactoryCodes) {
+                    exportTracker.logExportFailure(recordType, factoryCode + ", " + moduleType, null);
+                }
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredFactoryCodes), ex);
+                success = false;
+            }
+        }
+        return success;
+    }
+
+    private Map<String, GFactoryCode> getExistingFactoryCodeMap(List<GFactoryCode> factoryCodesToExportList, List<String> businessUnitList) {
+        List<String> factoryCodes = factoryCodesToExportList.stream().map(GFactoryCode::getFactoryCode).collect(Collectors.toList());
+        List<GFactoryCode> existingFactoryCodeList = factoryDAO.getFactoryCodeList(factoryCodes, businessUnitList);
+        Map<String, GFactoryCode> existingFactoryCodeMap = new HashMap<>();
+        if (!isNull(existingFactoryCodeList)) {
+            existingFactoryCodeMap = existingFactoryCodeList.stream().collect(Collectors.toMap(GFactoryCode::getFactoryCode, Function.identity()));
+        }
+        return existingFactoryCodeMap;
+    }
+
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && !isNull(resultantMigrationDTO.getgFactoryCodeList())
+                && !resultantMigrationDTO.getgFactoryCodeList().isEmpty()) {
+
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Map<String, GFactoryCode> existingFactoryCodeMap = getExistingFactoryCodeMap(resultantMigrationDTO.getgFactoryCodeList(), businessUnitList);
+
+            for (GFactoryCode gFactoryCode : resultantMigrationDTO.getgFactoryCodeList()) {
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingFactoryCodeMap.get(gFactoryCode.getFactoryCode()) != null, importTracker);
+                if (!isNull(operationType)) {
+                    try {
+                        gFactoryCode.setDateRevised(currentDate);
+                        gFactoryCode.setRevisedBy(userInfo.getLoginId());
+                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                            GFactoryCode previousRecord = existingFactoryCodeMap.get(gFactoryCode.getFactoryCode());
+                            gFactoryCode.setGFactoryCodePk(previousRecord.getGFactoryCodePk());
+                            gFactoryCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                        } else {
+                            gFactoryCode.setGFactoryCodePk(0);
+                            gFactoryCode.setBusinessUnit(userInfo.getBusinessUnit());
+                        }
+                        factoryDAO.saveOrUpdate(gFactoryCode);
+                        importTracker.logSaveSuccessful(recordType, gFactoryCode.getFactoryCode(), operationType);
+                    } catch (Exception ex) {
+                        importTracker.logException(recordType, gFactoryCode.getFactoryCode(), operationType, ex);
+                    }
+                }
+            }
+        }
+    }
+}

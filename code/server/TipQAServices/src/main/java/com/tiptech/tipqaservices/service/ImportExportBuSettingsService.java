@@ -38,12 +38,14 @@ import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtType;
@@ -839,6 +841,8 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCaProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getAttachments(), MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApqProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgFactoryCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GFactoryCode.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgUiElementsList(), MigrationEnums.BU_MIGRATION_OBJECTS.GUiElements.getFileName());
     }
 
     public void populateMigrationDtoFromExtractedFolder(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) throws IOException, ClassNotFoundException {
@@ -874,6 +878,8 @@ public class ImportExportBuSettingsService {
         migrationDTO.setCaProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport.getFileName() + ".json", CaProcessReport.class));
         migrationDTO.setAttachments(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO.getFileName() + ".json", MigrationAttachmentDTO.class));
         migrationDTO.setApqProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName() + ".json", ApqProcessReport.class));
+        migrationDTO.setgFactoryCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GFactoryCode.getFileName() + ".json", GFactoryCode.class));
+        migrationDTO.setgUiElementsList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GUiElements.getFileName() + ".json", GUiElements.class));
         System.out.println(migrationDTO);
     }
 

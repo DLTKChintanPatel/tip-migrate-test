@@ -1,4 +1,4 @@
-// LINT_TAG 38BC707F35D02E281099CDFF8EC5045A79618F086E7249D9D5D9301DD80F6769
+// LINT_TAG BADDFECFD4C0063C70ADE40DBA4FC02777AFF29833A1D6882BDFEF55AEAC11FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,7 +181,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -1464,8 +1463,8 @@ public class CustomDataCaptureService {
         uiElement.setElementType(request.getElementType());
         uiElement.setRStatus("A");
         uiElement.setRevision(1);
-        uiElement.setWhoModified(request.getLoginId());
-        uiElement.setDateModified(dateUtils.getCurrentDBDate());
+        uiElement.setWhoModified(isNull(request.getWhoModified()) ? request.getLoginId() : request.getWhoModified());
+        uiElement.setDateModified(isNull(request.getDateModified()) ? dateUtils.getCurrentDBDate() : request.getDateModified());
         uiElement.setMruCapable(request.getMruCapable());
         uiElement.setGroupName(request.getGroupName());
         uiElement.setBusinessUnit(request.getBusinessUnit());
