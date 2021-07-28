@@ -1,4 +1,4 @@
-// LINT_TAG 6D5BF0BD1DF8C2D5DE9C0DA05E101601AFCD732337E230EF3579DFA41BA02D5B
+// LINT_TAG DD7817D6510B5E17ADC9F126150EC10A6C5F76DD40C80ED284815F15AF521D8B
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -2824,7 +2824,7 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     getAttachmentSettings() {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isScreenReadOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

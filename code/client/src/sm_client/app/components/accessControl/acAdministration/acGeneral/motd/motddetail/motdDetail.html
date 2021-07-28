@@ -32,8 +32,8 @@
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vm.vari[0].MOTD_APPLIES_TO}}</legend>
         <div class="row margin-btn-rows">
-            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-hide="!vm.toggledCheck" ng-click="vm.checkAll()" ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly" >{{vm.vari[0].MOTD_CHECK_ALL}}</button>     
-            <button class="btn" title="{{vm.vari[0].MOTD_UNCHECK_ALL}}" ng-hide="vm.toggledCheck" ng-click="vm.uncheckAll()" ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly" >{{vm.vari[0].MOTD_UNCHECK_ALL}}</button> 
+            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-hide="!vm.toggledCheck" ng-click="vm.checkAll()" ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly" >{{vm.vari[0].MOTD_CHECK_ALL}}</button>
+            <button class="btn" title="{{vm.vari[0].MOTD_UNCHECK_ALL}}" ng-hide="vm.toggledCheck" ng-click="vm.uncheckAll()" ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.recordIsReadOnly" >{{vm.vari[0].MOTD_UNCHECK_ALL}}</button>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
@@ -137,13 +137,18 @@
                     <div id="appliesToApq" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.APQ.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
                     ng-model="vm.record.gMotdExt.appliesToApq" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')"></div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="rsk" ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">{{vm.vari[0].RSK_MODULE}}</label>
+                    <div id="appliesToRsk" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.RSK.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
+                    ng-model="vm.record.gMotdExt.appliesToRsk" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].RSK_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                </div>
                 <!-- <div class="row margin-btn-rows">
                     <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
                     <div id="appliesToSpr" dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-model="vm.record.appliesToSpr" ng-change="vm.valueChanged()"></div>
                 </div> -->
             </div>
         </div>
-    </fieldset>    
+    </fieldset>
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vm.vari[0].MOTD_SETTINGS_FOR_DM_VIEWER}}</legend>
         <div class="row margin-btn-rows">

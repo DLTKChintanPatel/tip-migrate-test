@@ -22,14 +22,17 @@ class RskTypeRelCaTypeController extends RskTypeController {
         let self = this;
         this.gridData = [];
         this.isCreatingNewRelation = false;
+        this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.isAddingReportTypeRelation = true;
         //this.gridContainer = "rskTypeRelCaType";
-        this.rskTypeRelCaTypeListgridContainer = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER;
-        this.rskTypeRelCaTypeListGenericName = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
-        if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
+        this.gridContainer = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER;
+        this.gridGenericName = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
+        // this.rskTypeRelCaTypeListgridContainer = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER;
+        //this.rskTypeRelCaTypeListGenericName = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
+        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -37,22 +40,22 @@ class RskTypeRelCaTypeController extends RskTypeController {
         this.scope.$on('RSK_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
         });
-        this.loadReportTypeList();
+        this.loadCaTypeList();
     }
 
-    loadReportTypeList() {
+    loadCaTypeList() {
         let params = {
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.rskTypeRelCaTypeService.getCaTypeCurrentList(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.caReportTypeList != null) {
-                    this.reportTypeList = data.caReportTypeList;
+                if (data.caTypeList != null) {
+                    this.caTypeList = data.caTypeList;
                 } else {
-                    this.reportTypeList = [];
+                    this.caTypeList = [];
                 }
                 this.loadGridData();
             }
@@ -65,14 +68,15 @@ class RskTypeRelCaTypeController extends RskTypeController {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
+
             };
-            this.rskTypeRelCaTypeService.getRskTypeReportTypeRelList(params).then(data => {
+            this.rskTypeRelCaTypeService.getRskTypeRelCaTypelList(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.rskTypeReportTypeRelList != null) {
-                        this.gridData = data.rskTypeReportTypeRelList;
+                    if (data.rskTypeRelCaTypeList != null) {
+                        this.gridData = data.rskTypeRelCaTypeList;
                     } else {
                         this.gridData = [];
                     }
@@ -186,9 +190,9 @@ class RskTypeRelCaTypeController extends RskTypeController {
             }
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.rskTypeRelCaTypeListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridContainer, self.rskTypeRelCaTypeListGenericName, self.gridConfigList, self.vari[0], false);
+            getToolBarConfig(e, self, self.gridContainer, self.gridGenericName, self.gridConfigList, self.vari[0], false);
         };
 
         return gridConfig;
