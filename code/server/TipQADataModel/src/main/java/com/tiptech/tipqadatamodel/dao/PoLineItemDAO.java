@@ -1,4 +1,4 @@
-// LINT_TAG 2D76881F91424DBCA0219C42113277FC519E3990575F7F7BBCB910BC13BA8DC
+// LINT_TAG 642E7B25E6D20EDCECC20C274923D64E2DBF2F13474C222806EE619EB9A6E9B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
@@ -30,6 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "PoLineItemDAO")
 @Transactional
 public class PoLineItemDAO extends BaseDAO{
+    final static Logger logger = LogManager.getLogger(PoLineItemDAO.class);
     
     public List<RiPoLineItemDTO> getPoNumberPerModule(List<String> buList, FindFormPoListRequestDTO req){
       
