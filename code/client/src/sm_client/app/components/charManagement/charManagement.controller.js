@@ -1,10 +1,10 @@
-// LINT_TAG D925546A2B5FC51C9D69467BC07C7A38761D20543B9C7FB5009B001A444790F0
+// LINT_TAG EDCB37754255F8253A3C06FF65491E3406B2C2663F54A02C625F4B1577A376CB
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
 
 class CharManagementController extends ComponentController {
-    constructor(name, charManagementService, dataService, $state, charManagementDomain, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.charManagementService = charManagementService;
         this.dataService = dataService;
@@ -21,6 +21,8 @@ class CharManagementController extends ComponentController {
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
+
+        this.domain.userHasEditAccess = $stateParams && $stateParams.accessType == 'E';
 
         let self = this;
         this.scope.$on('UPDATE_LANG', function (event, arg) {
