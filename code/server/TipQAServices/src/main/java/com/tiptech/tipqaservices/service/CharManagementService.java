@@ -1,4 +1,4 @@
-// LINT_TAG 61AEACF2796CBD2020C36E775835452E3DCFCEEF37BE0DF838986A8D4A6711D7
+// LINT_TAG 55B9FCA02E87E02B7437608A0024E376BFD781F89B84DB098A9706767C7E97E3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -186,16 +186,18 @@ public class CharManagementService {
         List<GCharMngmntBubbles> bubblesToSave = new ArrayList<>();
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
             for (GCharMngmntBubbleResultDTO bubble : bubblesList) {
-                GCharMngmntBubbles bubbleToSave = new GCharMngmntBubbles();
-                BeanUtils.copyProperties(bubble, bubbleToSave);
-                bubbleToSave.setBubbleLocation(StringHelper.stringToClob(bubble.getBubbleLocationString()));
-                bubbleToSave.setBubbleText(StringHelper.stringToClob(bubble.getBubbleTextString()));
-                bubbleToSave.setCharDimProperties(StringHelper.stringToClob(bubble.getCharDimPropertiesString()));
-                bubbleToSave.setRevision(bubbleToSave.getRevision() + 1L);
-                bubbleToSave.setWhoModified(userInfo.getLoginId());
-                bubbleToSave.setDateModified(curDate);
-                bubbleToSave.setBubbleState("A");
-                bubblesToSave.add(bubbleToSave);
+                if (!"A".equals(bubble.getBubbleState())) {
+                    GCharMngmntBubbles bubbleToSave = new GCharMngmntBubbles();
+                    BeanUtils.copyProperties(bubble, bubbleToSave);
+                    bubbleToSave.setBubbleLocation(StringHelper.stringToClob(bubble.getBubbleLocationString()));
+                    bubbleToSave.setBubbleText(StringHelper.stringToClob(bubble.getBubbleTextString()));
+                    bubbleToSave.setCharDimProperties(StringHelper.stringToClob(bubble.getCharDimPropertiesString()));
+                    bubbleToSave.setRevision(bubbleToSave.getRevision() + 1L);
+                    bubbleToSave.setWhoModified(userInfo.getLoginId());
+                    bubbleToSave.setDateModified(curDate);
+                    bubbleToSave.setBubbleState("A");
+                    bubblesToSave.add(bubbleToSave);
+                }
             }
         }
         charManagementDAO.saveOrUpdateCharManagement(session, record, false, bubblesToSave);
@@ -395,8 +397,11 @@ public class CharManagementService {
         if (node.has("positiveTolerance") && !isNullorEmpty(node.get("positiveTolerance").asText())) {
             criteria.setPositiveTolerance(new BigDecimal(node.get("positiveTolerance").asText()));
         }
-        if (node.has("UoM")) {
+        if (node.has("UoM") && !isNullorEmpty(node.get("UoM").asText())) {
             criteria.setUnits2(node.get("UoM").asText());
+        }
+        if (node.has("charOthers") && !isNullorEmpty(node.get("positiveTolerance").asText())) {
+            criteria.setGdtDescription(node.get("charOthers").asText());
         }
         if (node.has("multi") && !isNullorEmpty(node.get("multi").asText())) {
             Long multi = Long.parseLong(node.get("multi").asText());

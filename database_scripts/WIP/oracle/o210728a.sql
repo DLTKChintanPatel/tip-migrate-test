@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: tab
-       date: 07/DD/2020
+       date: 07/28/2020
    versions: 10.0.0.16
       issue: TWJ-2491
        desc: Add CHAR_DIMENSION_PROPERTIES field in IP_CRITERIA and RI_CRITERIA table, Add menu item in AC_MENU_WEB for Characteristic Management screen
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o2107DDx';
+  filename := 'o210728a';
   
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then

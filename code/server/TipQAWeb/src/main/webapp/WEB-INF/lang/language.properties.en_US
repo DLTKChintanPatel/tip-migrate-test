@@ -10808,3 +10808,5 @@ PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING=Please select FME Type before continuin
 PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING=Please select FME Status before continuing
 CREATE_IP_OR_RI_INSPECTION_CRITERIA=Create IP or RI Inspection Criteria
 CREATED_CRITERIA_RECORDS=Created Criteria Records
+ONE_OR_MORE_BUBBLES_HAVE_NOT_BEEN_ACCEPTED = One or more non header bubbles have not been accepted.
+RESET_CANVAS_SIZE=Reset Canvas Size
