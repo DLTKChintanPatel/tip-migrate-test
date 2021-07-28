@@ -1,4 +1,4 @@
-// LINT_TAG 598845F025211967F5B41A32BCA6010D1947632CF925BBA609BFE843704FF03F
+// LINT_TAG 40226B8D1DDD6CEFD57969B48A7C235EEBA702A38250B2D340739A365C515C36
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -10,7 +10,7 @@ import java.util.List;
  */
 public class SFEClockResponseDTO extends BaseDTO {
 
-    private List<SfeClock> sfeClockList;    //NJP-TODO - Remove this once we start using sfeClockData in getClockedTime
+    private List<SfeClock> sfeClockList;
     private List<SfeClockSubDTO> sfeClockData;
 
     public SFEClockResponseDTO () {
