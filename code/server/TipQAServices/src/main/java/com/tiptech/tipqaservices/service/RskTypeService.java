@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.RskTypeRelCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeRelCaTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeRelProcessReportListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeRelProcessReportListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToProcessReportTypeListResponseDTO;
@@ -236,6 +237,21 @@ public class RskTypeService {
 //        response.setRskTypeReportTypeRelList(rskTypeDAO.getRskTypeProcessReportRelList(request.getRskType(),request.rptSetupType(), businessUnitList));
 //        return response;
 //    }
+
+    public RskTypeToCaTypeRelListResponseDTO getRskTypeRelCaTypeList(
+            RskProcessReportTypeRelListRequestDTO request) {
+        RskTypeToCaTypeRelListResponseDTO response = new RskTypeToCaTypeRelListResponseDTO();
+        String rskType = request.getRskType();
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+
+        List<RskTypeCaTypeRel> rskTypeCaTypeRelList = rskTypeDAO
+                .getRskTypeRelCaTypeList(rskType, businessUnitList);
+
+        response.setRskTypeToRskCaTypeList(rskTypeCaTypeRelList);
+        return response;
+    }
+
 
     public RskProcessReportTypeRelListResponseDTO getRskTypeRelProcessReportList(
             RskProcessReportTypeRelListRequestDTO request) {

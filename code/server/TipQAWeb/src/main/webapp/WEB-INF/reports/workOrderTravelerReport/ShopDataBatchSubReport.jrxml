@@ -35,6 +35,7 @@
 	<field name="workorderQty" class="java.math.BigDecimal"/>
 	<field name="batchSerials" class="java.lang.String"/>
 	<field name="quantity" class="java.lang.Long"/>
+	<field name="pieceLevelSerialDTOList" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -75,6 +76,22 @@
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Serial Numbers: " + $F{batchSerials}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="50">
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="18" width="752" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0799ed25-6d45-459f-b192-daaf0ea0125e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{pieceLevelSerialDTOList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ShopDataPieceLevelSubReport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="306" y="4" width="150" height="15" backcolor="#C2C2C2" uuid="36584a48-d1fb-4220-8def-35cb05da9e1a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Piece Level Data"]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

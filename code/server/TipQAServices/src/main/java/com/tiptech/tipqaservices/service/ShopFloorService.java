@@ -1,4 +1,4 @@
-// LINT_TAG BEBBF5DA0057AEF9C83752DA61DDA2933B55405C485C4254230984F942BA4B7A
+// LINT_TAG 906F79437982049121DAF40A61B8D624AE61434D9A246EF16F2C66F4174619E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1602,8 +1602,8 @@ public class ShopFloorService {
             
             SfeClock lastClock = sfeClockDAO.getClockState( loginId, busUnit );
             if ( lastClock != null ) {
-                SfePwadmin sfePwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), request.getSfeClock().getBusinessUnit(), SfePwadmin.class);
-                if(sfePwAdmin != null && true) { //NJP-TODO - Check new SFE pwadmin parameter "Allow Users to be clocked onto multiple Operations at the Same Time"
+                GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( busUnit );
+                if(gBusinessUnit != null && "T".equals(gBusinessUnit.getAllowClockMultipleOp())) {
                     //Don't prevent multi clock on. Prevent only if clocking on the same wo/operation/step/substep
                     if ( lastClock.getTransactType().equals(newClock.getTransactType()) &&
                             lastClock.getOperationCode().equals(newClock.getOperationCode()) &&
@@ -5171,7 +5171,7 @@ public class ShopFloorService {
 
         List<SfeClockSubDTO> sfeClockList = null;
 
-        if (busUnit != null && true) {    //NJP-TODO check new sfe parameter - "Allow Users to be clocked onto multiple Operations at the Same Time"
+        if (busUnit != null && "T".equals(busUnit.getAllowClockMultipleOp())) {
             sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), null, null, null, null);
         } else {
             sfeClockList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), null);
