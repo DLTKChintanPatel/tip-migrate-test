@@ -1,4 +1,4 @@
-// LINT_TAG 9C2FCD7B5A0F285A1A764E7735BD13AAE24D0E64499F6C26BAF8316636D55B6D
+// LINT_TAG 87AC16849A1FF0F36F4884172DC20767BBE7B0305AA5825F2E73686FCFE50433
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2765,7 +2765,12 @@ class ShopFloorExecutionController extends ComponentController {
         this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
         this.showPieceDataHistory = false;
         this.pieceLevelElementsConfigGenericName = 'pieceLevelDataCapture' + (!this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode);
+        this.pieceLevelGridFirstRender = true;
         this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
+        let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+        if (dataGrid) {
+            dataGrid.refresh();
+        }
     }
 
     getSavedPieceLevelData() {
@@ -3084,7 +3089,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getPieceLevelElementsGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.generateColumnsFromElements();
+        gridConfig['columns'] = this.getDefaultColumnsForPieceLevelDataSegments();
         gridConfig.editing = {
             "mode": 'cell'
         };
@@ -3141,6 +3146,46 @@ class ShopFloorExecutionController extends ComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady - getPieceLevelElementsGridConfig' );
+            if (this.pieceLevelGridFirstRender && this.pieceLevelDataCaptureView && this.pieceLevelDataCaptureView.length > 0) {
+                this.pieceLevelGridFirstRender = false;
+
+                //delete dynamic columns from previous setup
+                let defaultColumnDataFields = this.getDefaultColumnsForPieceLevelDataSegments().map(column => column.dataField);
+                let dynamicColumnsFromPreviousSetup = e.component.getVisibleColumns().filter(column => !defaultColumnDataFields.includes(column.dataField));
+                dynamicColumnsFromPreviousSetup.forEach(column => {
+                    e.component.deleteColumn(column.dataField);
+                });
+
+                //add dynamic column from current piece capture view
+                let customDataCaptureView = this.pieceLevelDataCaptureView;
+                for ( let i = 0; i < customDataCaptureView.length; i++ ) {
+                    if (customDataCaptureView[i].dataCaptureLevel == 'P') {
+                        let column = {
+                            "alignment":          'center',
+                            "dataField":          (customDataCaptureView[i].elementId).toString(),
+                            "caption":            customDataCaptureView[i].label,
+                            "dataType":           this.getColumnDataTypeByElement(customDataCaptureView[i].elementType),
+                            "dropDownListItems":  customDataCaptureView[i].elementType == 'dropdown' ? customDataCaptureView[i].dropdownselection : null,
+                            "displaySelectBox":   customDataCaptureView[i].elementType == 'dropdown' ? true : false,
+                            "headerCellTemplate": (columnHeader) => {
+                                if (!customDataCaptureView[i].isRequired) {
+                                    columnHeader.append(customDataCaptureView[i].label);
+                                } else {
+                                    columnHeader.append(`${customDataCaptureView[i].label}<span class="red-color">*</div>`);
+                                }
+                            },
+                            "calculateCellValue": function ( data ) {
+                                let cellField = (customDataCaptureView[i].elementId).toString();
+                                if (self.getColumnDataTypeByElement(customDataCaptureView[i].elementType) == "boolean") {
+                                    return  data[cellField]  ===  true;
+                                }
+                                return  data[cellField];
+                            }
+                        };
+                        e.component.addColumn(column);
+                    }
+                }
+            }
             let pieceLevelElementsGridData = e.component.getVisibleRows().map(row => row.data);
             if (pieceLevelElementsGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -3280,9 +3325,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    generateColumnsFromElements() {
-        let customDataCaptureView = this.pieceLevelDataCaptureView;
-        let self = this;
+    getDefaultColumnsForPieceLevelDataSegments() {
         let columns = [
             {
                 "alignment":       'center',
@@ -3309,33 +3352,6 @@ class ShopFloorExecutionController extends ComponentController {
                 "dataType":     'number'
             }
         ];
-        for ( let i = 0; i < customDataCaptureView.length; i++ ) {
-            if (customDataCaptureView[i].dataCaptureLevel == 'P') {
-                let column = {
-                    "alignment":          'center',
-                    "dataField":          (customDataCaptureView[i].elementId).toString(),
-                    "caption":            customDataCaptureView[i].label,
-                    "dataType":           this.getColumnDataTypeByElement(customDataCaptureView[i].elementType),
-                    "dropDownListItems":  customDataCaptureView[i].elementType == 'dropdown' ? customDataCaptureView[i].dropdownselection : null,
-                    "displaySelectBox":   customDataCaptureView[i].elementType == 'dropdown' ? true : false,
-                    "headerCellTemplate": (columnHeader) => {
-                        if (!customDataCaptureView[i].isRequired) {
-                            columnHeader.append(customDataCaptureView[i].label);
-                        } else {
-                            columnHeader.append(`${customDataCaptureView[i].label}<span class="red-color">*</div>`);
-                        }
-                    },
-                    "calculateCellValue": function ( data ) {
-                        let cellField = (customDataCaptureView[i].elementId).toString();
-                        if (self.getColumnDataTypeByElement(customDataCaptureView[i].elementType) == "boolean") {
-                            return  data[cellField]  ===  true;
-                        }
-                        return  data[cellField];
-                    }
-                };
-                columns.push(column);
-            }
-        }
         return columns;
     }
 
@@ -6170,6 +6186,7 @@ class ShopFloorExecutionController extends ComponentController {
             'disabled':    true
         };
         this.customDataCaptureView = [];
+        this.pieceLevelGridFirstRender = true;
         this.pieceLevelDataCaptureView = [];
         this.pieceLevelElementsGridData = [];
         this.customElementData = {};
