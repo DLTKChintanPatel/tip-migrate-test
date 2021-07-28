@@ -1276,6 +1276,56 @@
                     specified required data fields before processing to the next status.</comment>
             </column>
         </property>
+
+        <property name="riskEvalAcceptable" type="java.lang.Long">
+            <column name="RISK_EVAL_ACCEPTABLE" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Evaluation Acceptable.</comment>
+            </column>
+        </property>
+
+        <property name="riskEvalTolerable" type="java.lang.Long">
+            <column name="RISK_EVAL_TOLERABLE" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Evaluation Tolerable.</comment>
+            </column>
+        </property>
+        <property name="riskEvalUndesirable" type="java.lang.Long">
+            <column name="RISK_EVAL_UNDESIRABLE" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Evaluation Undesirable.</comment>
+            </column>
+        </property>
+        <property name="riskEvalIntolerable" type="java.lang.Long">
+            <column name="RISK_EVAL_INTOLERABLE" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Evaluation Intolerable.</comment>
+            </column>
+        </property>
+        <property name="riskEvalRare" type="java.lang.Long">
+            <column name="RISK_EVAL_RARE" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Evaluation Rare.</comment>
+            </column>
+        </property>
+
+        <property name="riskEvalImprobable" type="java.lang.Long">
+            <column name="RISK_EVAL_IMPROBABLE" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Evaluation Improbable.</comment>
+            </column>
+        </property>
+
+        <property name="riskEvalPossible" type="java.lang.Long">
+            <column name="RISK_EVAL_POSSIBLE" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Evaluation Possible.</comment>
+            </column>
+        </property>
+
+        <property name="riskEvalProbable" type="java.lang.Long">
+            <column name="RISK_EVAL_PROBABLE" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Evaluation Probable.</comment>
+            </column>
+        </property>
+        <property name="riskPrioritySpecRatio" type="java.lang.Long">
+            <column name="RISK_PRIORITY_SPEC_RATIO" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority Specific Ratio.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

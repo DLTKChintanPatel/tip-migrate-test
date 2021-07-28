@@ -1,4 +1,4 @@
-// LINT_TAG 3AFDBD673EA3CE50B267D692C2761271D6EA9D847771EB7B61108A6F2C6B473D
+// LINT_TAG 285B122C68ADD8D958925F8676D1AAE792A036AA98E28A2527218781557FA942
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -702,6 +702,7 @@ public class SupplierMasterService {
             tx.setTimeout(1000);
             GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(smRecord.getBusinessUnit());
             List<GVendorSites> siteList;
+            Date currentDate = dateUtils.getCurrentDBDate();
             if (businessUnit.getActivateSupplierBySiteCode().equals("F")) {
                 GVendorSites site = new GVendorSites();
                 site.setSiteCode("N/A");
@@ -736,11 +737,12 @@ public class SupplierMasterService {
                     }
                     //save rank
                     qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(),
-                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision());
+                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision(), userInfo.getLoginId(), currentDate);
                 }
             }
             //delete old ranks
-            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit());
+            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), false);
+            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), true);
             
             tx.commit();
             session.close ();
