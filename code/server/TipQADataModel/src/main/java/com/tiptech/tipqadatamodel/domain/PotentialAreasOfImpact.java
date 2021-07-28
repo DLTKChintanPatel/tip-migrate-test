@@ -14,7 +14,7 @@ public class PotentialAreasOfImpact  extends DomainBase {
 
      private long rskTypePotAreaOfImpactPk;
      private String rskType;
-     private String potentialAreasOfImpactName;
+     private String potAreasOfImpactName;
 //     @JsonProperty("RStatus")
 //     private String RStatus;
      private String businessUnit;
@@ -24,10 +24,10 @@ public class PotentialAreasOfImpact  extends DomainBase {
     }
 
 
-    public PotentialAreasOfImpact(long rskTypePotAreaOfImpactPk, String rskType, String potentialAreasOfImpactName, String businessUnit) {
+    public PotentialAreasOfImpact(long rskTypePotAreaOfImpactPk, String rskType, String potAreasOfImpactName, String businessUnit) {
         this.rskTypePotAreaOfImpactPk = rskTypePotAreaOfImpactPk;
         this.rskType = rskType;
-        this.potentialAreasOfImpactName = potentialAreasOfImpactName;
+        this.potAreasOfImpactName = potAreasOfImpactName;
         this.businessUnit = businessUnit;
     }
 
@@ -47,12 +47,12 @@ public class PotentialAreasOfImpact  extends DomainBase {
         this.rskType = rskType;
     }
 
-    public String getPotentialAreasOfImpactName() {
-        return potentialAreasOfImpactName;
+    public String getPotAreasOfImpactName() {
+        return potAreasOfImpactName;
     }
 
-    public void setPotentialAreasOfImpactName(String potentialAreasOfImpactName) {
-        this.potentialAreasOfImpactName = potentialAreasOfImpactName;
+    public void setPotAreasOfImpactName(String potAreasOfImpactName) {
+        this.potAreasOfImpactName = potAreasOfImpactName;
     }
 
     public String getBusinessUnit() {
