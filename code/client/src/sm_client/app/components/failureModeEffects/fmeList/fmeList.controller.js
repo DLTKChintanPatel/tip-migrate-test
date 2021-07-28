@@ -1,4 +1,4 @@
-// LINT_TAG D667A2662AC8366628E23887CAE3B057ED3366B887AB845F91AD0425E87A4748
+// LINT_TAG A8A872EB13E090AEEE01DCA91511FCB24E0BC28CE76443911B008B133081DFBA
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -38,22 +38,22 @@ class FmeListController extends FailureModeEffectsController {
             "loadFunction": this.loadFmeList,
             "autoLoad":     this.autoload,
             "ctx":          this,
-            "addCol":       addCol
+            "addCol":       this.addCol
         };
 
-        var self = this;
+        let self = this;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "fmeList tip:logout" );
-            self.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
             if ( doLogout ) {
-                self.logout( true );
+                this.logout( true );
             } else {
-                self.springlogout();
+                this.springlogout();
             }
         } );
 
@@ -77,20 +77,20 @@ class FmeListController extends FailureModeEffectsController {
                 "pageSize": 8
             } );
             setTimeout(() => {
-                self.buildAdditionalGridColumns(self);
+                this.buildAdditionalGridColumns(this);
             }, 0);
             this.domain.currentGridResults = this.fmeListGridData;
         } else {
             this.refreshData();
         }
 
-        $scope.$on( 'SEND_QB_PREP', function () {
+        $scope.$on( 'SEND_QB_PREP', () => {
             $log.info( "Broadcast for prep_querybuilder" );
-            $scope.$broadcast( "PREP_QUERYBUILDER", self.queryArg );
+            $scope.$broadcast( "PREP_QUERYBUILDER", this.queryArg );
         } );
 
         $scope.$on( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED, () => {
-            self.changeSelectedRow(false);
+            this.changeSelectedRow(false);
             this.subscribeForRecordLockNotification();
         } );
 
