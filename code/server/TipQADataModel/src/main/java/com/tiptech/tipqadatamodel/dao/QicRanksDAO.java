@@ -1,4 +1,4 @@
-// LINT_TAG 8C24ED55D621F4A8A748A99A3E6F2742598FB587EE1AC10061BBF5E15E071FA9
+// LINT_TAG E492A23D87F4D0F81AD1A3FE8FCBF9D99D9413A616155BFFB043F376C7CA5E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicRanksAudit;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -101,7 +102,7 @@ public class QicRanksDAO extends BaseDAO{
         }
     }
     
-    public Boolean deleteQicOnCategoryUpdate(String srCategory, String qicCode, String businessUnit, boolean deleteAuditTable) { //TODO: done
+    public Boolean deleteQicOnCategoryUpdate(String srCategory, String qicCode, String businessUnit, boolean deleteAuditTable) {
         String tableName = deleteAuditTable ? "SR_QIC_RANKS_AUDIT" : "SR_QIC_RANKS";
         String sql = "delete from "
                 + tableName
@@ -252,27 +253,15 @@ public class QicRanksDAO extends BaseDAO{
         return qicRanksList;
     }
 
-    public Boolean saveSrQicRankAuditList(List <SrQicRanksAudit> qicRanksAuditListToSave){
-        Transaction tx = null;
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(5000);
-            for (SrQicRanksAudit ranksAudit : qicRanksAuditListToSave) {
-                session.save(ranksAudit);
-            }
-            tx.commit();
-            isSuccess = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            isSuccess = false;
-            throw e;
-        } finally {
-            session.close();
+    public void addQicRankAuditRecordForUpdatedRanks(List <SrQicRanks> updatedSrQicRanksList) {
+        List <SrQicRanksAudit> qicRanksAuditListToSave = new ArrayList<>();
+        for(SrQicRanks ranks : updatedSrQicRanksList) {
+            SrQicRanksAudit ranksAudit = new SrQicRanksAudit();
+            BeanUtils.copyProperties(ranks, ranksAudit);
+            qicRanksAuditListToSave.add(ranksAudit);
         }
-        return isSuccess;
+        if (!qicRanksAuditListToSave.isEmpty()) {
+            saveObjects(qicRanksAuditListToSave);
+        }
     }
 }

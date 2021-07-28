@@ -1,4 +1,4 @@
-// LINT_TAG 97A6E470A553E61ED3E8D08FAA956EAA7E4264E7D5D03A69E8513CF0D2883DFB
+// LINT_TAG 1D6372F03356AF17983E1D3532A2E56A39F4FBCB5EA3B3255C16D8DA4906C410
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,6 @@ import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
-import com.tiptech.tipqadatamodel.domain.SrQicRanksAudit;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
@@ -305,6 +304,7 @@ public class SupplierCategoryService {
         if(request.isIsQicWeightsUpdating() && isSuccess){
             List<SrQicWeights> newSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
             Map<String, Long> newWeights = new HashMap<>();
+            Date currentDate = dateUtils.getCurrentDBDate();
             for (SrQicWeights scale : newSrQicWeights) {
                 newWeights.put(scale.getQicCode(), scale.getQicWeight());
             }
@@ -315,9 +315,9 @@ public class SupplierCategoryService {
                     qicRanksDao.deleteQicOnCategoryUpdate(request.getSrCategory(), qicCode, request.getBusinessUnit(), true);
                 }else if (!newWeights.get(qicCode).equals(oldWeights.get(qicCode))) {
                     //Change the QIC weight in all supplier master record
-                    qicRanksDao.changeQicOnCategoryUpdate(request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), userInfo.getLoginId(), dateUtils.getCurrentDBDate());
+                    qicRanksDao.changeQicOnCategoryUpdate(request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), userInfo.getLoginId(), currentDate);
                     List <SrQicRanks> updatedSrQicRanksList = qicRanksDao.getSrQICRankListByCategoryAndQicCode(request.getSrCategory(), qicCode, request.getBusinessUnit());
-                    addQicRankAuditRecordForUpdatedRanks(updatedSrQicRanksList);
+                    qicRanksDao.addQicRankAuditRecordForUpdatedRanks(updatedSrQicRanksList);
                 }
             }
             for(String qicCode : newWeights.keySet()){
@@ -332,14 +332,14 @@ public class SupplierCategoryService {
                             
                             for(GVendorSites gVendorSites: gVendorSitesList){
                                 if(!gVendorSites.getSiteCode().equalsIgnoreCase(buObj.getDefaultSiteCode())){ // Do not insert record with N/A Site Code 
-                                    SrQicRanks newSrQicRanks = prepareSrQicRanksRecord(gVendorSites.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), 100, newWeights.get(qicCode), gVendorSites.getSiteCode(), 0L, 1L, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+                                    SrQicRanks newSrQicRanks = prepareSrQicRanksRecord(gVendorSites.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), 100, newWeights.get(qicCode), gVendorSites.getSiteCode(), 0L, 1L, currentDate, userInfo.getLoginId());
                                     qicRanksDao.saveSrQICRanksRecord(newSrQicRanks);
                                 }
                             }
                         }
                         else {
                             String siteCode = buObj.getDefaultSiteCode();
-                            SrQicRanks newSrQicRanks = prepareSrQicRanksRecord(gVendor.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), 100, newWeights.get(qicCode), siteCode, 0L, 1L, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+                            SrQicRanks newSrQicRanks = prepareSrQicRanksRecord(gVendor.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), 100, newWeights.get(qicCode), siteCode, 0L, 1L, currentDate, userInfo.getLoginId());
                             qicRanksDao.saveSrQICRanksRecord(newSrQicRanks);
                         }
                         
@@ -355,6 +355,7 @@ public class SupplierCategoryService {
         
         List<SrQicWeights> newSrQicWeights = srSetupDao.getQicWeights(srCategory, businessUnit);
         Map<String, Long> newWeights = new HashMap<>();
+        Date currentDate = dateUtils.getCurrentDBDate();
         for (SrQicWeights scale : newSrQicWeights) {
             newWeights.put(scale.getQicCode(), scale.getQicWeight());
         }
@@ -363,13 +364,13 @@ public class SupplierCategoryService {
             GBusinessUnit buObj = businessUnitDao.getGBusinessUnit(businessUnit);
             if(buObj.getActivateSupplierBySiteCode().equals("T")){
                 if(!siteCode.equalsIgnoreCase(buObj.getDefaultSiteCode())){ // Do not insert record with N/A Site Code 
-                    SrQicRanks newSrQicRanks = prepareSrQicRanksRecord(supplier, srCategory, qicCode, businessUnit, 100, newWeights.get(qicCode), siteCode, 0L, 1L, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+                    SrQicRanks newSrQicRanks = prepareSrQicRanksRecord(supplier, srCategory, qicCode, businessUnit, 100, newWeights.get(qicCode), siteCode, 0L, 1L, currentDate, userInfo.getLoginId());
                     qicRanksDao.saveSrQICRanksRecord(newSrQicRanks);
                 }
             }
             else {
                 String defaultSiteCode = buObj.getDefaultSiteCode();
-                SrQicRanks newSrQicRanks = prepareSrQicRanksRecord(supplier, srCategory, qicCode, businessUnit, 100, newWeights.get(qicCode), defaultSiteCode, 0L, 1L, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+                SrQicRanks newSrQicRanks = prepareSrQicRanksRecord(supplier, srCategory, qicCode, businessUnit, 100, newWeights.get(qicCode), defaultSiteCode, 0L, 1L, currentDate, userInfo.getLoginId());
                 qicRanksDao.saveSrQICRanksRecord(newSrQicRanks);
             }
         }
@@ -514,17 +515,5 @@ public class SupplierCategoryService {
         srQicRanks.setDateRevised(currentDate);
         srQicRanks.setRevisedBy(revisedBy);
         return srQicRanks;
-    }
-
-    public void addQicRankAuditRecordForUpdatedRanks(List <SrQicRanks> updatedSrQicRanksList) {
-        List <SrQicRanksAudit> qicRanksAuditListToSave = new ArrayList<>();
-        for(SrQicRanks ranks : updatedSrQicRanksList) {
-            SrQicRanksAudit ranksAudit = new SrQicRanksAudit();
-            BeanUtils.copyProperties(ranks, ranksAudit);
-            qicRanksAuditListToSave.add(ranksAudit);
-        }
-        if (!qicRanksAuditListToSave.isEmpty()) {
-            qicRanksDao.saveSrQicRankAuditList(qicRanksAuditListToSave);
-        }
     }
 }

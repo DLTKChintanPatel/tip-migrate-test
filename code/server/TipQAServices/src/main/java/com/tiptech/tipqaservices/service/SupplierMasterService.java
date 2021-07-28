@@ -1,4 +1,4 @@
-// LINT_TAG 98F5C5B086B377AC2F2FE48FEBFB1A9FEFF83740206EF7912786EE6F3D85C2DF
+// LINT_TAG 285B122C68ADD8D958925F8676D1AAE792A036AA98E28A2527218781557FA942
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -702,6 +702,7 @@ public class SupplierMasterService {
             tx.setTimeout(1000);
             GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(smRecord.getBusinessUnit());
             List<GVendorSites> siteList;
+            Date currentDate = dateUtils.getCurrentDBDate();
             if (businessUnit.getActivateSupplierBySiteCode().equals("F")) {
                 GVendorSites site = new GVendorSites();
                 site.setSiteCode("N/A");
@@ -736,7 +737,7 @@ public class SupplierMasterService {
                     }
                     //save rank
                     qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(),
-                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision(), userInfo.getLoginId(), dateUtils.getCurrentDBDate());
+                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision(), userInfo.getLoginId(), currentDate);
                 }
             }
             //delete old ranks
