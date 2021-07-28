@@ -1,9 +1,9 @@
-// LINT_TAG EC7643520FE304C238BC6C6CB56B1EBAF54B3466C15CD3DD9214BA1AAAB01D42
+// LINT_TAG 4A0B52B27506AF80D8C44FF39BC6F903F83710251F745D41935D08E0052B785
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 
-public class GetSfeMultipleOperarionClockWarningDataResponseDTO extends BaseDTO{
+public class GetSfeMultipleOperarionClockWarningDataResponseDTO extends BaseDTO {
     private List<SfeClockSubDTO> sfeClockData;
 
     public List<SfeClockSubDTO> getSfeClockData() {

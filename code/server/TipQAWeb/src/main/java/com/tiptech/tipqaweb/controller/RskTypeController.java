@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.RskReportTypeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeRelCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeRelCaTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
@@ -81,6 +82,20 @@ public class RskTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskTypeSaveOrUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskTypeRelCaTypeList", method = RequestMethod.PUT)
+    public RskTypeToCaTypeRelListResponseDTO getRskTypeRelCaTypeList(@RequestBody RskProcessReportTypeRelListRequestDTO request){
+        RskTypeToCaTypeRelListResponseDTO response = null;
+        try {
+            response = rskTypeService.getRskTypeRelCaTypeList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeToCaTypeRelListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

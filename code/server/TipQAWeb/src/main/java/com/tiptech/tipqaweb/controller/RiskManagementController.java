@@ -4,6 +4,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiskManagementModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskListEscalationRequestDTO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -341,6 +343,22 @@ public class RiskManagementController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/rsk/getPotentialAreasOfImpactList", method = RequestMethod.PUT)
+    public FindFormWorkCenterResponseDTO getPotentialAreasOfImpactList(@RequestBody FindFormWorkCenterRequestDTO req) {
+        FindFormWorkCenterResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+             //   response = riskManagementService.getPotentialAreasOfImpactList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormWorkCenterResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

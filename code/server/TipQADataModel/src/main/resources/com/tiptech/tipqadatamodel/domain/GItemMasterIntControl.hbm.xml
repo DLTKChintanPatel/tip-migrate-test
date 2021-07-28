@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GItemMasterIntControl" optimistic-lock="version" table="G_ITEM_MASTER_INT_CONTROL">
+    <id name="gItemMasterHoldPk" type="long">
+      <column name="G_ITEM_MASTER_INT_CONTROL_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">G_ITEM_MASTER_INT_CONTROL_SEQ</param>
+      </generator>
+    </id>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER" not-null="true"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="intControlItem" type="string">
+      <column length="1" name="INT_CONTROL_ITEM"/>
+    </property>
+    <property name="forMtbfReporting" type="string">
+      <column length="1" name="FOR_MTBF_REPORTING"/>
+    </property>
+    <property name="useIntVal" type="long">
+    <column name="USE_INT_VAL" precision="10" scale="0">
+      <comment>Control Type - Use - Interval Value</comment>
+    </column>
+    </property>
+    <property name="useWarnAtVal" type="long">
+      <column name="USE_WARNAT_VAL" precision="10" scale="0">
+        <comment>Control Type - Use - Warn At  Value</comment>
+      </column>
+    </property>
+    <property name="useLifeLimitCheck" type="string">
+      <column length="1" name="USE_LIFE_LIMIT_CHECK" />
+    </property>
+
+    <property name="useLifeLimitVal" type="long">
+      <column name="USE_LIFE_LIMIT_VAL" precision="10" scale="0">
+        <comment>Control Type - Use - Life Limit  Value</comment>
+      </column>
+    </property>
+
+    <property name="useLifeLimitVal" type="long">
+      <column name="USE_LIFE_LIMIT_VAL" precision="10" scale="0">
+        <comment>Control Type - Use - Life Limit  Value</comment>
+      </column>
+    </property>
+
+    <property name="useLifeLimitWarnAtVal" type="long">
+      <column name="USE_LIFE_LIMIT_WARN_AT_VAL" precision="10" scale="0">
+        <comment>Control Type - Use - Life Limit Warn At Value</comment>
+      </column>
+    </property>
+
+    <property name="hrIntVal" type="long">
+      <column name="HR_INT_VAL" precision="10" scale="0">
+        <comment>Control Type - Hours - Interval Value</comment>
+      </column>
+    </property>
+
+    <property name="hrWarnAtVal" type="long">
+      <column name="HR_WARNAT_VAL" precision="10" scale="0">
+        <comment>Control Type - Hours - Warn At  Value</comment>
+      </column>
+    </property>
+
+    <property name="hrLifeLimitCheck" type="string">
+      <column length="1" name="HR_LIFE_LIMIT_CHECK" />
+    </property>
+
+    <property name="hrLifeLimitVal" type="long">
+      <column name="HR_LIFE_LIMIT_VAL" precision="10" scale="0">
+        <comment>Control Type - Hours - Life Limit  Value</comment>
+      </column>
+    </property>
+
+    <property name="hrLifeLimitWarnAtVal" type="long">
+      <column name="HR_LIFE_LIMIT_WARN_AT_VAL" precision="10" scale="0">
+        <comment>Control Type - Hours - Life Limit Warn At  Value</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_ITEM_MASTER_INT_CONTROL_PK" ON "G_ITEM_MASTER_INT_CONTROL" ("G_ITEM_MASTER_INT_CONTROL_PK")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_ITEM_MASTER_INT_CONTROL001" ON "G_ITEM_MASTER_INT_CONTROL" ("PART_NUMBER", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_ITEM_MASTER_INT_CONTROL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "G_ITEM_MASTER_INT_CONTROL_TRG"
+      BEFORE INSERT ON G_ITEM_MASTER_INT_CONTROL
+      FOR EACH ROW 
+       WHEN ((NEW.G_ITEM_MASTER_INT_CONTROL_PK IS NULL) OR (NEW.G_ITEM_MASTER_INT_CONTROL_PK &lt; 1)) BEGIN
+        :NEW.G_ITEM_MASTER_INT_CONTROL_PK := G_ITEM_MASTER_INT_CONTROL_SEQ.NEXTVAL;
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>
