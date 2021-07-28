@@ -1,4 +1,4 @@
-// LINT_TAG ECFD018E7B93245B7980CA70952F478729D1F15DEA8D794149EFC02E817B7EC2
+// LINT_TAG F892BFC3CCAEF6B99BCEF338D52E96890FA60A48BD57815C85AA683B6FE83D2F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -31,7 +31,10 @@ let charManagement = angular.module('app.charmanagement', [
             .state('app.charmanagement', {
                 "abstract": true,
                 "url":      '/charmanagement',
-                "template": '<charmanagement></charmanagement>'
+                "template": '<charmanagement></charmanagement>',
+                "params":   {
+                    "accessType": null
+                }
             });
     })
     .directive('charmanagement', charManagementComponent)
