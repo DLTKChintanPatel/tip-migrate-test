@@ -1,4 +1,4 @@
-// LINT_TAG 6BA5A5AB340D1DA387114D3829AD28FAD4F0EA92092F3FFE0F4825114656E1DA
+// LINT_TAG 687D3D4253DF53FB1059A6CB4985B64125FC59CF5DAD0B27A1336B594CE5B010
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -75,6 +75,11 @@ class RevisionHistoryController extends ImSetupController {
         let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             superOnRowScroll(e);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.genericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridContainer, self.genericName, self.gridConfigList, self.vari[0]);
         };
 
         return gridConfig;
