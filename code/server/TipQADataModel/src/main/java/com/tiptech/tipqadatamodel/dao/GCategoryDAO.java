@@ -1,4 +1,4 @@
-// LINT_TAG 810985E515A20E8328EC427958F5F8AE15E6C64DAABCB5F9A4F6597C4796F5F4
+// LINT_TAG 213CFBE0F4F6643D89EEDF18F00BDFB0E25BCBD7AD74C5DD03B5995536BB9B47
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCategory;
@@ -62,9 +62,9 @@ public class GCategoryDAO extends BaseDAO {
         sql.append("    G_CATEGORY.REVISED_BY, \n");
         sql.append("    G_CATEGORY.DATE_REVISED, \n");
         sql.append("    G_CATEGORY.APPLIES_TO_CA , \n");
-        sql.append("    G_CATEGORY.APPLIES_TO_APQ , \n");
-        sql.append("    G_CATEGORY.APPLIES_TO_FME, \n");
-        sql.append("    G_CATEGORY.APPLIES_TO_RSK \n");
+        sql.append("    G_CATEGORY.APPLIES_TO_APQ \n");
+        //sql.append("    G_CATEGORY.APPLIES_TO_FME, \n");
+       // sql.append("    G_CATEGORY.APPLIES_TO_RSK \n");
         sql.append("    FROM G_CATEGORY \n");
         if(useCaToCategory.equalsIgnoreCase("T")){
             sql.append("    LEFT JOIN CA_TYPE_CATEGORY_CD_REL\n");

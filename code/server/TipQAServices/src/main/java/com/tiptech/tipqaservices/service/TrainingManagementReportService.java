@@ -1,7 +1,9 @@
-// LINT_TAG C2C2AEE7CE8CD081C12102DC64D2036E126B8A69098C4DA500767AFE174E4B33
+// LINT_TAG D62AFC082A4C55C0C838D8FF384CC2AB6FAB36E6485062AAA2BAD3A6F887B465
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillLevelByPersonnelReportDTO;
@@ -50,6 +52,9 @@ public class TrainingManagementReportService {
 
     @Autowired
     private TrainingManagementService trainingManagementService;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
 
     public ReportResponseDTO generateSkillsExpirationReport(TmSkillsReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -130,8 +135,9 @@ public class TrainingManagementReportService {
         }
         JRBeanCollectionDataSource skillLevelByPersonnelDataSource = new JRBeanCollectionDataSource(skillLevelByPersonnelReportData);
         Map parameters = new HashMap();
+        AcIds acIds = accessControlDAO.getLoginId(request.getLoginId());
         parameters.put("reportHeader", "Skill Level by Personnel");
-        parameters.put("loginId", userInfo.getLoginId() + "\t" + userInfo.getFirstName() + "\t "+ userInfo.getLastName());
+        parameters.put("loginId", acIds.getLoginid() + "\t" + acIds.getFirstname() + "\t "+ acIds.getLastname());
         parameters.put("skillLevelByPersonnelDataSource", skillLevelByPersonnelDataSource);
 
         long start = System.currentTimeMillis();
