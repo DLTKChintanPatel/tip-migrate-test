@@ -1,4 +1,4 @@
-// LINT_TAG A2F2F5BD10BD12DA59FB6EBC902B80BC340B2F6487B1A3D61CF89528F891084B
+// LINT_TAG 3909AE4BAF1AA028C03B0E61C84EFAA96F67F259AACDB6A4C73D7E8E94ADB472
 'use strict';
 
 class Enums {
@@ -1614,10 +1614,13 @@ class Enums {
         this.FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName';
 
         // FME Task Plan Grids
-        // this.enums.FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer';
-        // this.enums.FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName';
-        // this.enums.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer';
-        // this.enums.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer';
+        this.FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer';
+        this.FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName';
+        this.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = 'fmeTaskPlanRecordsForCaGridContainer';
+        this.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName';
+
+        // this.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer';
+        // this.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer';
 
         //Standard Closure
         this.STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer";

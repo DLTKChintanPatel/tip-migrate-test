@@ -1,4 +1,4 @@
-// LINT_TAG DC54E593C2E281BEC60F3FE908F44EA3C35DFEA4713FA51D80F10E8E5FCDD513
+// LINT_TAG A0C25B766AADA2B675D4FBA810FBDF736854165D9481775DF8078BDE2110282A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -510,27 +510,19 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     getFmeAuxiliaryData () {
-        if (this.objectIsEmpty(this.domain.fmePwadmin)) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.failureModeEffectsService.getFmeAuxiliaryData(params)
-                .then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.categoryList = data.categoryList ? data.categoryList : [];
-                        if (data.riskAssessmentLevelList) {
-                            this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
-                                .map(item => item.riskAssessmentLevel)
-                                .sort();
-                        }
-                        if (data.fmePwadmin) {
-                            this.domain.fmePwadmin = data.fmePwadmin;
-                        }
-                    }
-                });
-        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.failureModeEffectsService.getFmeAuxiliaryData(params).then(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.categoryList = data.categoryList ? data.categoryList : [];
+                if (data.fmePwadmin) {
+                    this.domain.fmePwadmin = data.fmePwadmin;
+                }
+            }
+        });
     }
 
     subscriptionEnabled () {
