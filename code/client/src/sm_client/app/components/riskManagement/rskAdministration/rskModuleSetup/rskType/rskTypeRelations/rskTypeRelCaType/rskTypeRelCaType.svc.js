@@ -10,8 +10,8 @@ class RskTypeRelCaTypeService {
     }
 
 
-    getRskTypeReportTypeRelList(params) {
-        return this.dataService.getRskTypeReportTypeRelList(params).then(result => result.data);
+    getRskTypeRelCaTypeList(params) {
+        return this.dataService.getRskTypeRelCaTypeList(params).then(result => result.data);
     }
 
     updateSaveRskTypeRelCaTypeRecord(params) {
@@ -19,7 +19,7 @@ class RskTypeRelCaTypeService {
     }
 
     deleteRskTypeReportTypeRelRecord(params) {
-        return this.dataService.deleteRskTypeReportTypeRelRecord(params).then(result => result.data);
+        return this.dataService.deleteRskTypeRelCaTypeRecord(params).then(result => result.data);
     }
 
     getGridColumns(lang) {

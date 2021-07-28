@@ -1,4 +1,4 @@
-// LINT_TAG 7BA6618904DA2D0800E7F0A2B52AFA4BB8223A7FA1EDDCCD09EB0CA20F1D990A
+// LINT_TAG DC54E593C2E281BEC60F3FE908F44EA3C35DFEA4713FA51D80F10E8E5FCDD513
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1243,7 +1243,7 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     isScreenReadOnly() {
-        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.fmeData) || this.domain.isFmeRecordViewOnly();
+        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.fmeData) || this.objectIsEmpty(this.domain.getFmeRecord()) || this.domain.isFmeRecordViewOnly();
     }
 
     unsubscribeFmeRecord() {

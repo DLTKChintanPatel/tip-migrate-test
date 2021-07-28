@@ -1,4 +1,4 @@
-// LINT_TAG 670F53A8F606370E06B3DA267322548D255D98A23356B1EE7F4ACFAAB1ABA525
+// LINT_TAG 903250CBA94BEEB26746F33A66013F9C27234E71820B0DF762ED55A4D5E3DE62
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,8 +35,8 @@ class SupplierCategoryService {
                 } ],
                 "caption":       lang.NC_SCALE_FACTOR, //'Scale Factor'
                 "editorOptions": {
-                    "min": -9999.99,
-                    "max": 9999.99
+                    "min": 0.99,
+                    "max": 9.99
                 }
             }
         ];
@@ -108,8 +108,8 @@ class SupplierCategoryService {
                 }
                 ],
                 "editorOptions": {
-                    "min": -9999999999,
-                    "max": 9999999999
+                    "min": -999,
+                    "max": 5500
                 }
             },
             {
@@ -122,8 +122,8 @@ class SupplierCategoryService {
                     "type": 'required'
                 } ],
                 "editorOptions": {
-                    "min": -9999.99,
-                    "max": 9999.99
+                    "min": 0.99,
+                    "max": 9.99
                 }
             }
         ];
@@ -146,8 +146,8 @@ class SupplierCategoryService {
                     "validationCallback": checkForDups
                 } ],
                 "editorOptions": {
-                    "min": -9999999999,
-                    "max": 9999999999
+                    "min": -999,
+                    "max": 5500
                 }
             },
             {
@@ -160,8 +160,8 @@ class SupplierCategoryService {
                     "type": 'required'
                 } ],
                 "editorOptions": {
-                    "min": -9999.99,
-                    "max": 9999.99
+                    "min": 0.99,
+                    "max": 9.99
                 }
             }
         ];
@@ -911,8 +911,8 @@ class SupplierCategoryService {
                     "type": 'required'
                 } ],
                 "editorOptions": {
-                    "min": -9999999999,
-                    "max": 9999999999
+                    "min": 0,
+                    "max": 100
                 }
             }
         ];

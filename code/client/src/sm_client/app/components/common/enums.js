@@ -1751,7 +1751,7 @@ class Enums {
 
         // RSK Type Relation CA Type Grid
         this.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER = "rskTypeRelCaTypeGridContainer";
-        this.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "apqTypeRelCaTypeGridGenericName";
+        this.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "rskTypeRelCaTypeGridGenericName";
 
         // RSK Type Relation Process Report Grid
         this.RSK_TYPE_REL_PROCESS_REPORT_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";

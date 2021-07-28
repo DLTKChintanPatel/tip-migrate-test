@@ -1,4 +1,4 @@
-// LINT_TAG 49BA22808F707C5E88E647A8502B8A1A9EF5B8F5BA78ABBD276AB6901B30E356
+// LINT_TAG 54B7A34A81E9F689B499C136DB85DA14EC708DC2ADD42FD5CD4E3DD63BD42DAD
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2819,7 +2819,7 @@ class NonconformanceController extends ComponentController {
                 } else {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay(newElementToAdd);
+                    this.prepareElementToDisplay(newElementToAdd, true);
                     this.NCDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -2830,7 +2830,7 @@ class NonconformanceController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(elementToView, isFieldsReadOnly) {
         elementToView.id = elementToView.elementId;
         elementToView.carryForwardData = (elementToView.carryForwardData == "T") ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -2863,7 +2863,7 @@ class NonconformanceController extends ComponentController {
             }
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = isFieldsReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -2894,16 +2894,16 @@ class NonconformanceController extends ComponentController {
             //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
             elementToView.attachmentSaveEvent = () => {
                 this[elementToView.ngChangeEventName]();
             };
         }
     }
 
-    getAttachmentSettings() {
+    getAttachmentSettings(isFieldsReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          isFieldsReadOnly,
             "moduleType":          "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -2918,7 +2918,7 @@ class NonconformanceController extends ComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements() {
+    loadCustomElements(isFieldsReadOnly) {
         let params = {
             "moduleFk":     this.ncType.ncTypePk,
             "moduleRev":    this.ncType.typeRev,
@@ -2942,7 +2942,7 @@ class NonconformanceController extends ComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i]);
+                            this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
                             if (data.elements[i].carryForwardData) {
                                 this.popupView = this.popupView ? this.popupView : [];
                                 this.popupView.push(data.elements[i]);
@@ -3059,8 +3059,8 @@ class NonconformanceController extends ComponentController {
                                         this.customElementMemoUpdating = true;
                                         if (isfromOtherModule) {
                                             this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
-                                                customElementData[dataFromDb[i].elementId] = data.text;
                                                 this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
+                                                customElementData[dataFromDb[i].elementId] = data.text;
                                                 this.customElementMemoUpdating = false;
                                             });
                                         } else {

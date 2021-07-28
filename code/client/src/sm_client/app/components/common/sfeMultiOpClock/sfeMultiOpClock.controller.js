@@ -1,4 +1,4 @@
-// LINT_TAG 7A86F4053AF57D4B90F2E8BD2E0D54112C587B5952AF3DB7488A654EFB04B6A8
+// LINT_TAG 7EDB21F2D5CDE6F623D40D6E69A89BE0B23346E2804AD218048F3DB0C487429E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -32,16 +32,14 @@ class SfeMultiOpClockController extends ComponentController {
     openMultipleOperationClockWarningModal(gridData) {
         this.multipleOperationClockOnWarningGridData = gridData ? gridData : this.multipleOperationClockOnWarningGridData;
         this.clockedOperationsFromDifferentdWo = [];
-        if (this.sfeDomain) {
+        if (this.sfeDomain && this.sfeDomain.currentOperationInfo && this.sfeDomain.currentOperationInfo.woOperationStepRecord) {
             this.clockedOperationsFromDifferentdWo = this.multipleOperationClockOnWarningGridData.filter(record => record.workOrder != this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder);
         }
         this.clockPksFromDifferentWo = this.clockedOperationsFromDifferentdWo.map(record => record.sfeClockPk);
         this.mutiOpClockWarningSelectedRows = angular.copy(this.multipleOperationClockOnWarningGridData);
         this.multipleOperationClockOnWarningGridConfig = this.getMultipeOperationClockOnWarningGridConfig(this);
         angular.element('#multipleOperationClockOnWarning').modal('show');
-        this.timeout(() => {
-            this.selectMultipleOpClockOnWarningGridRows(true);
-        }, 500);
+        this.firstLoad = true;
     }
 
     getMultipeOperationClockOnWarningGridConfig(self) {
@@ -56,6 +54,14 @@ class SfeMultiOpClockController extends ComponentController {
             "mode": 'multiple'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            if (self.firstLoad) {
+                self.firstLoad = false;
+                self.selectMultipleOpClockOnWarningGridRows(true);
+            }
+        };
         gridConfig['onSelectionChanged'] = (e) => {
             if (e.currentDeselectedRowKeys && e.currentDeselectedRowKeys.length > 0 && self.clockPksFromDifferentWo.length > 0) {
                 let needReSelect = false;
@@ -70,11 +76,6 @@ class SfeMultiOpClockController extends ComponentController {
                 }
             }
             self.mutiOpClockWarningSelectedRows = e.selectedRowsData;
-        };
-
-        gridConfig['stateStoring'] = initGridStateStoring(self, self.multipleOperationClockOnWarningGridContainer, self.multipleOperationClockOnWarningGridGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.multipleOperationClockOnWarningGridContainer, self.multipleOperationClockOnWarningGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
