@@ -10812,3 +10812,4 @@ ONE_OR_MORE_BUBBLES_HAVE_NOT_BEEN_ACCEPTED = One or more non header bubbles have
 RESET_CANVAS_SIZE=Reset Canvas Size
 ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW = Allow User to Add and Delete Piece Level Data Rows
 CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE=Criteria record already exist for the values specified for Bubble No %1%. Please update the values.
+REQUIRED_FIELDS_FOR_THE_QUERY_BUILDER_ARE_MISSING = Required fields for the Query Builder are missing.
