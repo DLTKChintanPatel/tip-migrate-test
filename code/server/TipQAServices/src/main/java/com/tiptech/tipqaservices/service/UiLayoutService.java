@@ -1,4 +1,4 @@
-// LINT_TAG B4AE11EBE3277B8658BF44405C712520011D45784711A4B43CFE41CA843369D2
+// LINT_TAG F5DCE6176FEE2F9724FA8A6013B9212D6F2CE79F6253077FC4BA111DF9681326
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,6 @@ import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutResponseDTO;
-import org.apache.commons.lang.NumberUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -117,8 +116,13 @@ public class UiLayoutService {
                 for (JsonElement element : elements) {
                     JsonObject elementJsonObject = element.getAsJsonObject();
                     if (elementJsonObject != null) {
-                        String oldID = elementJsonObject.get("id").toString();
-                        if (NumberUtils.isNumber(oldID) && oldIdToNewId.get(Long.parseLong(oldID)) != null) {
+                        JsonElement isCustomElement = elementJsonObject.get("isCustomElement");
+                        if (isCustomElement == null) {
+                            continue;
+                        }
+                        boolean value = elementJsonObject.get("isCustomElement").getAsBoolean();
+                        if (value) {
+                            String oldID = elementJsonObject.get("id").toString();
                             Long newID = oldIdToNewId.get(Long.parseLong(oldID));
                             elementJsonObject.addProperty("id", newID);
                             elementJsonObject.addProperty("bindValue2", newID + "ev2");

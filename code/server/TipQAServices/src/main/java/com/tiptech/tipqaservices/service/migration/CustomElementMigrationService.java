@@ -1,4 +1,4 @@
-// LINT_TAG E10ECB5F12B7C656988450C382ED4E53117B37101A492E3949B66EF36641C588
+// LINT_TAG D0F4BC896BA1719A212D6B859EF685F7B410C14460EC5EDC874A79095375654
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -87,7 +87,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
         req.setWhoModified(userInfo.getLoginId());
         req.setBusinessUnit(userInfo.getBusinessUnit());
         customDataCaptureService.createNewElement(req, resp);
-        importTracker.getExportElementPkToImportPk().put(element.getGUiElementsPk(), resp.getElement().getGUiElementsPk());
+        importTracker.getElementExportIdToImportId().put(element.getElementId(), resp.getElement().getElementId());
     }
 
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) throws Throwable {
