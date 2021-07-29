@@ -1,4 +1,4 @@
-// LINT_TAG A75784A2EC692EA647004F70245ECEA6AB5D6F7601222E77703125F77A660C9B
+// LINT_TAG B4067A2A3A9E9D4B7A2B831022048E0BF9190250BEC27DE1267CD4FB4F3480B4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7628,6 +7628,13 @@ public class ReceivingInspectionService {
             gHostTrans.setDateCompleted( null );
         }
         gHostTrans.setLocationAccept(riRecord.getLocationAccept());
+
+        if (riRecord.getHostMrpType().equals(MRP_TYPE.SAP.getValue())) {
+            Long hostPoKey = Long.valueOf(riRecord.getPoNumber());
+            gHostTrans.setHostPoKey(hostPoKey);
+            String inventoryUom = !isNullorEmpty(riRecord.getInventoryUom()) ? riRecord.getInventoryUom() : riRecord.getUnitOfMeasure();
+            gHostTrans.setInventoryUom(inventoryUom);
+        }
 //
         List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
         GWarehouse warehouse = null;
