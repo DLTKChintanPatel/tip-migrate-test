@@ -1,4 +1,4 @@
-// LINT_TAG 7D59EF1900680D40E2A0931D3CA1C78EB55BB9F3817A1F13006DA7C03F03DD26
+// LINT_TAG A90A5102EBE7817DB71D744EA046C1ED1C52DF431760B4FB705313DFC7766B5E
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1010,7 +1010,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "bindValue":         "drawingNo",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
-                "maxlength":         10,
+                "maxlength":         30,
             },
             {
                 "id":                "drawingRev",
@@ -1023,7 +1023,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "bindValue":         "drawingRev",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
-                "maxlength":         30,
+                "maxlength":         10,
             },
             {
                 "id":                "partNumber",
