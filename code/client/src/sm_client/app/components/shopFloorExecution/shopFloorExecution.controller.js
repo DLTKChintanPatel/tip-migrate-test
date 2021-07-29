@@ -1,4 +1,4 @@
-// LINT_TAG 6AAD3F590180E39F11191CC2AE1F5F34BFE86B142840BB442E147605BCB256E8
+// LINT_TAG E555F95BD8F7192C222D76EA1B5DAEB15527D330F9873AD123534F62E72DA9CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3111,33 +3111,42 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig['groupPanel'] = {
             "visible": false
         };
+        gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick ', e);
+            if ( e.data && e.rowType == 'data') {
+                this.currentSelectedPieceRecord = e.key;
+                e.component.selectRows(e.key, false);
+            }
+        };
         gridConfig['onEditingStart'] = (e) => {
-            this.currentSelectedPieceRecord = e.data;
-            this.oldData = angular.copy(this.currentSelectedPieceRecord);
-            this.changeSelectedRow();
-            e.cancel = true;
-            if (this.showPieceDataHistory || !this.showActiveCustomElementValue) {
+            if (this.currentSelectedPieceRecord == e.data) {
+                this.currentSelectedPieceRecord = e.data;
+                this.oldData = angular.copy(this.currentSelectedPieceRecord);
+                this.changeSelectedRow();
                 e.cancel = true;
-                return;
-            }
-            if (e.column && e.column.dataField && e.column.dataField != 'serialNum') {
-                e.cancel = false;
-            }
-            if (e.column.dataField == 'serialNum' || e.column.dataField == 'whoModified' || e.column.dataField == 'dateModified' ||  e.column.dataField == 'revision') {
-                e.cancel = true;
-            } else if (!this.incompleteSerialNumbers.includes(e.data.serialNum)) {
-                if (this.serialNumbersGridData && this.serialNumbersGridData.length > 0) {
-                    //serialize workorder
+                if (this.showPieceDataHistory || !this.showActiveCustomElementValue) {
                     e.cancel = true;
-                } else if (!this.serialNumbersGridData || this.serialNumbersGridData.length == 0) {
-                    let rowIndex = this.pieceLevelElementsGridData.indexOf(e.data);
-                    let currentOp = this.domain.currentOperationInfo;
-                    let completedQty = currentOp.woOperationStepRecord.qtyMfg ? currentOp.woOperationStepRecord.qtyMfg : 0;
-                    if  ((rowIndex + 1) > completedQty) {
-                        //Don't do anything
-                    } else {
-                        //If there is 5 piece non serilized work order and 3 qty are completed then don't aloow editing of row 1, 2 and 3. Only row 4 and 5 should be editable
+                    return;
+                }
+                if (e.column && e.column.dataField && e.column.dataField != 'serialNum') {
+                    e.cancel = false;
+                }
+                if (e.column.dataField == 'serialNum' || e.column.dataField == 'whoModified' || e.column.dataField == 'dateModified' ||  e.column.dataField == 'revision') {
+                    e.cancel = true;
+                } else if (!this.incompleteSerialNumbers.includes(e.data.serialNum)) {
+                    if (this.serialNumbersGridData && this.serialNumbersGridData.length > 0) {
+                        //serialize workorder
                         e.cancel = true;
+                    } else if (!this.serialNumbersGridData || this.serialNumbersGridData.length == 0) {
+                        let rowIndex = this.pieceLevelElementsGridData.indexOf(e.data);
+                        let currentOp = this.domain.currentOperationInfo;
+                        let completedQty = currentOp.woOperationStepRecord.qtyMfg ? currentOp.woOperationStepRecord.qtyMfg : 0;
+                        if  ((rowIndex + 1) > completedQty) {
+                            //Don't do anything
+                        } else {
+                            //If there is 5 piece non serilized work order and 3 qty are completed then don't aloow editing of row 1, 2 and 3. Only row 4 and 5 should be editable
+                            e.cancel = true;
+                        }
                     }
                 }
             }
