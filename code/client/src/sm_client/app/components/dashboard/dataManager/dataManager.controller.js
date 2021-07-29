@@ -1,4 +1,4 @@
-// LINT_TAG 795D077A333675472D156A033112B2B07A09638A78783F509E4C305CF6294D4B
+// LINT_TAG 2F1118A202CC95C36854C22960B0AE3A05F42D69F3B2CA0B5F66EA561EEE440B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -865,8 +865,7 @@ class DataManagerController extends ComponentController {
         };
         this.queryView.push(criteriaField);
         this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
-        if(this.queryView.length > 0)
-        {
+        if (this.queryView.length > 0) {
             this.isQueryViewLengthZero = false;
         }
         $log.info('addCondition:counter: ', this.counter);
@@ -977,8 +976,7 @@ class DataManagerController extends ComponentController {
         this.bindCounter = 0;
 
         var self = this;
-        if(this.currentQuery.conditions.length === 0)
-        {
+        if (this.currentQuery.conditions.length === 0) {
             this.isQueryViewLengthZero = true;
         }
         if (this.currentQuery && this.currentQuery.conditions) {
@@ -1247,11 +1245,9 @@ class DataManagerController extends ComponentController {
             this.queryView.splice(index - 2, 3);
         }
 
-        if(this.queryView.length === 0)
-        {
+        if (this.queryView.length === 0) {
             this.isQueryViewLengthZero = true;
         }
-
     }
 
     clearFilters() {
