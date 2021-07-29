@@ -1,10 +1,17 @@
-// LINT_TAG 8A175B490AFECD00863A0BDDBDB8F5D5880631C5C390E8792A5321AF61772D71
+// LINT_TAG EB0CBCC9882E7EE02A2E614C06B48DA23ED7A3469A03C52CBF9AFDC3543CAA3F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -93,6 +100,13 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
      private String validateAlphanumVal;
      private String alphaNumericTarget;
      private String configurationReportable;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CHAR_DIMENSION_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+    private Clob charDimensionPropertiesClob;
+    //non-db field
+    private String charDimensionProperties;
 
     public String getConfigurationReportable() {
         return configurationReportable;
@@ -790,5 +804,20 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
     }
-    
+
+    public Clob getCharDimensionPropertiesClob() {
+        return charDimensionPropertiesClob;
+    }
+
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+        this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+    }
+
+    public String getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(String charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
+    }
 }

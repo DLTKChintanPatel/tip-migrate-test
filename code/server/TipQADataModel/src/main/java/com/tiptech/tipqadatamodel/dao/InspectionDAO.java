@@ -1,4 +1,4 @@
-// LINT_TAG B2951EF0296E7332C7551652D14B27E88CB2E3A55AE1A8CB57F0D3CF740B3EC9
+// LINT_TAG 1447813D17BDA71AB33C26A4595500C84294315EA12E06401E8BA85224BDAC78
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2137,7 +2137,6 @@ public class InspectionDAO extends BaseDAO {
         RiCriteria riCriteria = null;
 
         riCriteria = (RiCriteria) cr.uniqueResult();
-
         return riCriteria;
     }
 
@@ -4151,5 +4150,15 @@ public class InspectionDAO extends BaseDAO {
         }
 
         return query.list();
+    }
+
+    public void saveOnlyIpCriteriaAndHist (Session session, IpCriteria ipCriteria) {
+        ZNextId zNextIdIpCrit = null;
+        zNextIdIpCrit = getNext("IP_CRITERIA", ipCriteria.getBusinessUnit(), "CRIT_SN");
+        ipCriteria.setCritSn(zNextIdIpCrit.getNextId());
+        session.save(ipCriteria);
+        IpCriteriaHist ipResultHist = new IpCriteriaHist();
+        PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
+        session.save(ipResultHist);
     }
 }

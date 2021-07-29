@@ -1,4 +1,4 @@
-// LINT_TAG 2F9E0839E1662A0C64179848CD1B301F003C68149D2FAAEFA4D75EAC4024AE8A
+// LINT_TAG 3CFEE3F885E1BBEFBB5AE9460EBAA8A1B311BC24CD38AC28E99BC29106ACC736
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
@@ -22,6 +22,10 @@ public class CharManagementDAO extends BaseDAO {
 
     public void saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave) {
         Session session = sessionFactory.getCurrentSession();
+        saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave);
+    }
+
+    public void saveOrUpdateCharManagement(Session session, GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave) {
         GCharManagementHist charManagementHist = new GCharManagementHist();
         session.saveOrUpdate(charManagement);
         copyProperties(charManagement, charManagementHist);

@@ -1,8 +1,9 @@
-// LINT_TAG 85E7E7B2BF8B9D32204D48C7763BEFA85A817DB9E27D814847A6D90AF950EACD
+// LINT_TAG 43E43DF759FA460589FF2AE9C1BEF36DBFF6683D59CFBD9711578D7A2A6E8851
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
@@ -10,7 +11,13 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -100,7 +107,12 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private String customerNumber;
      private String hostOrganization;
      private String defectLocation;
-     private Long minimumDecimalPrecision;   
+     private Long minimumDecimalPrecision;
+     @JsonIgnore
+     @Lob
+     @Basic(fetch = FetchType.EAGER)
+     @Column(name = "CHAR_DIMENSION_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+     private Clob charDimensionPropertiesClob;
     // non DB fields
      private String isApprovedByModified;
      private String isInstTextRevised;
@@ -110,7 +122,8 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private String machineDataRetrievalMethod;
      private String machineDataDeviceId;
      private String machineDataTestName;
-     
+     private String charDimensionProperties;
+
     public RiCriteria() {
     }
 
@@ -783,7 +796,23 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
     }
-    
+
+    public Clob getCharDimensionPropertiesClob() {
+        return charDimensionPropertiesClob;
+    }
+
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+        this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+    }
+
+    public String getCharDimensionPropertiesString() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionPropertiesString(String charDimensionPropertiesString) {
+        this.charDimensionProperties = charDimensionPropertiesString;
+    }
+
     @Override
     public long getPk() {
         return this.riCriteriaPk;
