@@ -276,7 +276,11 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-sm-12">
+                <div class="col-sm-6">
+                    <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.removeBubbles()">
+                        {{vm.DELETE}}</button>
+                </div>
+                <div class="col-sm-6">
                     <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.bubbleAcceptEdit()">
                         {{vm.acceptEditLabel}}</button>
                 </div>
@@ -313,7 +317,7 @@
                                 <div class="col-md-6 col-sm-6 col-xs-12">
                                     <div>
                                         <label>
-                                            <input type="checkbox" ng-disabled="vm.dataModified" ng-model="vm.charManagementRecord.lotByLot" ng-true-value="'T'" ng-false-value="'F'"
+                                            <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.charManagementRecord.lotByLot" ng-true-value="'T'" ng-false-value="'F'"
                                             ng-change="vm.dataModified()">
                                             {{vm.vari[0].STANDARD_LOT}}</label>
                                     </div>
