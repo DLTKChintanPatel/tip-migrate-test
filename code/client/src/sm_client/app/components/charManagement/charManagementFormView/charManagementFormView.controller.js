@@ -1927,6 +1927,11 @@ class CharManagementFormViewController extends CharManagementController {
         self.charDimStage.update();
     }
 
+    deleteBubble() {
+        this.removeBubbles();
+        this.hideCharDimensionPanel();
+    }
+
     bubbleAcceptEdit() {
         let self = this;
         let bubble = self.getBubbleElement(self.currentBubbleId);
