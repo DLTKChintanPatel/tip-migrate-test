@@ -7180,8 +7180,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 }
                             });
                         } else {
-                            //If qtyCompleting = 2, qtyCompleted = 4, then only validate the row data at position 4 and 5.
-                            for (let i = qtyCompleted; i < (qtyCompleted + qtyCompleting); i++) {
+                            for (let i = 0; i < this.pieceLevelElementsGridData.length; i++) {
                                 if (this.elementMap[elementId].isRequired && (this.isNullOrEmpty(this.pieceLevelElementsGridData[i][elementId]) && this.pieceLevelElementsGridData[i][elementId] != 0) && this.enableCustomDataCapture) {
                                     this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + this.pieceLevelElementsGridData[i].serialNum + " in batch" + batchRecord.batchNumber + ")");
                                     isValid = false;
