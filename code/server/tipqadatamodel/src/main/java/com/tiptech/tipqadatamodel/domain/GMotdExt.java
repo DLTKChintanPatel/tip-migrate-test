@@ -11,7 +11,7 @@ public class GMotdExt extends DomainBase {
      private long motdSn;
      private String businessUnit;
      private String appliesToApq;
-//     private String appliesToRsk;
+    // private String appliesToRsk;
 
      @JsonIgnore
      GMotd gMotd;
