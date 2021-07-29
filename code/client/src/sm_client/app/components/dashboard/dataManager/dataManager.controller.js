@@ -1,4 +1,4 @@
-// LINT_TAG 2F1118A202CC95C36854C22960B0AE3A05F42D69F3B2CA0B5F66EA561EEE440B
+// LINT_TAG 91818CBDF698B7107BDDD92A45A630AA24DAE645C8C23710CBA6BEB31DDECC8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -84,6 +84,7 @@ class DataManagerController extends ComponentController {
         this.addDataSet = {};
         this.isFreeFormDataset = false;
         this.isQueryViewLengthZero = false;
+        this.isRequiredFieldEmpty = false;
         this.isFreeFormDataSetAllowed = this.userData.consolidatedSecurityGroup.allowFreeformToUser === "T"
         && this.userData.setupObj.allowFreeFormDataset === "T";
         this.loadDataManagerGrid();
@@ -692,44 +693,53 @@ class DataManagerController extends ComponentController {
         dataToBeSaved.columnList = this.addDataSet.selectedColumns.map(function (rec) {
             return rec.id;
         });
+
+        this.isRequiredFieldEmpty = false;
         dataToBeSaved.conditions = this.captureConditions();
 
-        var methodToBeCalled = 'saveQuery';
-        if (this.lastClickedCell && this.lastClickedCell.data && this.lastClickedCell.data.gDashboardConfigWebPk) {
-            dataToBeSaved['gDashboardConfigWebPk'] =  this.lastClickedCell.data.gDashboardConfigWebPk;
-            dataToBeSaved['queryId'] =  this.lastClickedCell.data.itemId;
-            methodToBeCalled = 'updateQuery';
-            dataToBeSaved["businessUnit"] = this.addDataSet.executeBusinessUnit;
-        } else {
-            dataToBeSaved["businessUnit"] = this.userData.businessUnit;
-        }
-
-        dataToBeSaved.highAlert = this.addDataSet.alertHigh;
-        dataToBeSaved.lowAlert = this.addDataSet.alertLow;
-        dataToBeSaved.highAlarm = this.addDataSet.alarmHigh;
-        dataToBeSaved.lowAlarm = this.addDataSet.alarmLow;
-        dataToBeSaved.trendLow = this.addDataSet.trendLow;
-        dataToBeSaved.trendHigh = this.addDataSet.trendHigh;
-        dataToBeSaved.pointsToSave = this.addDataSet.pointsToSave;
-        dataToBeSaved.pointsToPlot = this.addDataSet.pointsToPlot;
-        dataToBeSaved.highAlertNotiTemplatePk = this.addDataSet.highAlertNotiTemplatePk;
-        dataToBeSaved.lowAlertNotiTemplatePk = this.addDataSet.lowAlertNotiTemplatePk;
-
-        if (this.isFreeFormDataset) {
-            dataToBeSaved.sqlQuery = this.getFreeFormQuery();
-            dataToBeSaved.businessUnit = this.addDataSet.cronBusinessUnit;
-            dataToBeSaved.description = this.addDataSet.description;
-            if (this.isDrillDown) {
-                dataToBeSaved.drillDownTable = this.addDataSet.fromClause;
+        if (!this.isRequiredFieldEmpty) {
+            var methodToBeCalled = 'saveQuery';
+            if (this.lastClickedCell && this.lastClickedCell.data && this.lastClickedCell.data.gDashboardConfigWebPk) {
+                dataToBeSaved['gDashboardConfigWebPk'] =  this.lastClickedCell.data.gDashboardConfigWebPk;
+                dataToBeSaved['queryId'] =  this.lastClickedCell.data.itemId;
+                methodToBeCalled = 'updateQuery';
+                dataToBeSaved["businessUnit"] = this.addDataSet.executeBusinessUnit;
+            } else {
+                dataToBeSaved["businessUnit"] = this.userData.businessUnit;
             }
-        } else {
-            dataToBeSaved.drillDownTable = this.entityMapping[this.addDataSet.dataSource];
-        }
 
-        this.dataService[methodToBeCalled](dataToBeSaved).then(data => {
-            this.lastClickedCell = null;
-            this.loadDataManagerGrid();
-        });
+            dataToBeSaved.highAlert = this.addDataSet.alertHigh;
+            dataToBeSaved.lowAlert = this.addDataSet.alertLow;
+            dataToBeSaved.highAlarm = this.addDataSet.alarmHigh;
+            dataToBeSaved.lowAlarm = this.addDataSet.alarmLow;
+            dataToBeSaved.trendLow = this.addDataSet.trendLow;
+            dataToBeSaved.trendHigh = this.addDataSet.trendHigh;
+            dataToBeSaved.pointsToSave = this.addDataSet.pointsToSave;
+            dataToBeSaved.pointsToPlot = this.addDataSet.pointsToPlot;
+            dataToBeSaved.highAlertNotiTemplatePk = this.addDataSet.highAlertNotiTemplatePk;
+            dataToBeSaved.lowAlertNotiTemplatePk = this.addDataSet.lowAlertNotiTemplatePk;
+
+            if (this.isFreeFormDataset) {
+                dataToBeSaved.sqlQuery = this.getFreeFormQuery();
+                dataToBeSaved.businessUnit = this.addDataSet.cronBusinessUnit;
+                dataToBeSaved.description = this.addDataSet.description;
+                if (this.isDrillDown) {
+                    dataToBeSaved.drillDownTable = this.addDataSet.fromClause;
+                }
+            } else {
+                dataToBeSaved.drillDownTable = this.entityMapping[this.addDataSet.dataSource];
+            }
+
+            this.dataService[methodToBeCalled](dataToBeSaved).then(data => {
+                this.lastClickedCell = null;
+                this.loadDataManagerGrid();
+            });
+
+            angular.element('#AddDataSetModal').modal('hide');
+        } else {
+            let warningMessage = this.getVariMessage("REQUIRED_FIELDS_FOR_THE_QUERY_BUILDER_ARE_MISSING");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     deactivateDataSet() {
@@ -1153,19 +1163,23 @@ class DataManagerController extends ComponentController {
         let self = this;
 
         let tempCondition = {};
-        this.queryView.forEach(function (element, index) {
+        this.queryView.every((element, index) => {
             let key = null;
             switch ( index % 3 ) {
                 case 0:
                     key = "columnValue";
                     if (element.dataSource && element.dataSource[element.bindValue]) {
                         tempCondition[key] = element.dataSource[element.bindValue];
+                    } else {
+                        this.isRequiredFieldEmpty = true;
                     }
                     break;
                 case 1:
                     key = "operationValue";
                     if (element.dataSource && element.dataSource[element.bindValue]) {
                         tempCondition[key] = element.dataSource[element.bindValue];
+                    } else {
+                        this.isRequiredFieldEmpty = true;
                     }
                     break;
                 case 2:
@@ -1220,6 +1234,13 @@ class DataManagerController extends ComponentController {
                 default:
                     break;
             }
+
+            if (this.isRequiredFieldEmpty) {
+                conditions = [];
+                return false;
+            }
+
+            return true;
         });
 
         $log.info("captureConditions: " + JSON.stringify(conditions) );
@@ -1488,18 +1509,26 @@ class DataManagerController extends ComponentController {
         params.columnList = this.addDataSet.selectedColumns.map(function (rec) {
             return rec.id;
         });
-        params.conditions = this.captureConditions();
-        params.executeBusinessUnit = this.addDataSet.executeBusinessUnit ? this.addDataSet.executeBusinessUnit : this.userData.businessUnit;
 
-        this.dataManagerService.testDefinedQuery(params).then(result => {
-            if (result.data.message) {
-                let warningMessage = this.getVariMessage(result.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', result.data.queryResult);
-                this.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
+        this.isRequiredFieldEmpty = false;
+        params.conditions = this.captureConditions();
+
+        if (!this.isRequiredFieldEmpty) {
+            params.executeBusinessUnit = this.addDataSet.executeBusinessUnit ? this.addDataSet.executeBusinessUnit : this.userData.businessUnit;
+
+            this.dataManagerService.testDefinedQuery(params).then(result => {
+                if (result.data.message) {
+                    let warningMessage = this.getVariMessage(result.data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', result.data.queryResult);
+                    this.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            let warningMessage = this.getVariMessage("REQUIRED_FIELDS_FOR_THE_QUERY_BUILDER_ARE_MISSING");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     isTestDefinedQueryParamsValid() {
