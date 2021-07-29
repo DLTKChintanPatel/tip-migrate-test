@@ -1,4 +1,4 @@
-// LINT_TAG E0F1496C0AC9BBB837DFB60E21FB6A8935979EA227FB8902B3E283935719562D
+// LINT_TAG 90D65DB2DABE8FE6226931C8F01D66DEE8231C94074BF1528F128510A085EE7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4084,7 +4084,6 @@ public class ReceivingDAO extends BaseDAO {
         if (!list.isEmpty()) {
             result = list.get(0);
         }
-
         return result;
     }
 
@@ -4150,6 +4149,5 @@ public class ReceivingDAO extends BaseDAO {
             }
         }
     }
-
 
 }

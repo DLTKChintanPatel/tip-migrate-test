@@ -1,4 +1,4 @@
-// LINT_TAG E996C7F0C70FCF3C5D4864318703BA6D4EA275C02FFE95FD932F8A1F73426C6B
+// LINT_TAG 62F170034365AF0FEB578A81C1EC653CC1A1842289CF5B9055E66D0A82A99DB2
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -10,6 +10,7 @@ import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.service.CharManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -110,6 +111,21 @@ public class CharManagementController {
         try {
             if (request != null && request.validate()) {
                 response = charManagementService.getCharManagementBubbleList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/completeCharManagement", method = RequestMethod.PUT)
+    public CharManagementCompleteResponseDTO completeCharManagement(@RequestBody CharManagementSaveRequestDTO request) {
+        CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.completeCharManagement(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

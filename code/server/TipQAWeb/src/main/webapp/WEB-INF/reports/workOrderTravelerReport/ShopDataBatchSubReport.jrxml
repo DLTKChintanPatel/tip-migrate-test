@@ -68,7 +68,7 @@
 				<textFieldExpression><![CDATA["Working Quantity: " + $F{quantity}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="220" y="10" width="522" height="15" backcolor="#C2C2C2" uuid="dcecd34d-3e57-4a45-8627-5e5cadf953e4">
+				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="220" y="10" width="170" height="15" backcolor="#C2C2C2" uuid="dcecd34d-3e57-4a45-8627-5e5cadf953e4">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$F{workorderQty} != null && $F{workorderQty}.compareTo( new BigDecimal("1"))  > 0 && $F{batchSerials} != null]]></printWhenExpression>
 				</reportElement>
@@ -78,20 +78,40 @@
 				<textFieldExpression><![CDATA["Serial Numbers: " + $F{batchSerials}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="50">
+		<band height="71">
+			<printWhenExpression><![CDATA[$F{pieceLevelSerialDTOList} != null && $F{pieceLevelSerialDTOList}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="18" width="752" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0799ed25-6d45-459f-b192-daaf0ea0125e"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="40" width="752" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0799ed25-6d45-459f-b192-daaf0ea0125e"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{pieceLevelSerialDTOList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ShopDataPieceLevelSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isBlankWhenNull="true">
-				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="306" y="4" width="150" height="15" backcolor="#C2C2C2" uuid="36584a48-d1fb-4220-8def-35cb05da9e1a">
+				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="240" y="0" width="150" height="15" backcolor="#C2C2C2" uuid="36584a48-d1fb-4220-8def-35cb05da9e1a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Piece Level Data"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="10" y="25" width="110" height="15" backcolor="#C2C2C2" uuid="90d4c5ad-abf9-41f6-8fab-aa8a1648e75d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Batch Number: " + $F{batchNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="120" y="25" width="100" height="15" backcolor="#C2C2C2" uuid="8dbadf45-c5bb-4eae-b1ff-dea721fd57ad">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{workorderQty} != null && $F{workorderQty}.compareTo( new BigDecimal("1"))  > 0]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Working Quantity: " + $F{quantity}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
