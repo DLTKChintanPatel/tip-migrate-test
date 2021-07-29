@@ -1,4 +1,4 @@
-// LINT_TAG 64F3F062CC8FBC245016E31A2EA5B04662D6358DFE341661BA55C19300873E45
+// LINT_TAG E7F54DFF73BD8B6AA85B0BC5A307E41916EAB350A541015BD69C372D1BA99BA1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -608,7 +608,8 @@ class ShopFloorExecutionController extends ComponentController {
                 const goingToState = super.getGoingToState();
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
                     this.domain.clockMode = null;
-                    if (!this.domain.sfeClockWarningShownOnStateChange) {
+                    if (!this.domain.sfeClockWarningShownOnStateChange
+                        && this.sfeEntryStateParams.fromState != "app.testinspect.testinspectcreate") {
                         this.domain.stateChangeGoingState = goingToState;
                         this.domain.sfeClockWarningShownOnStateChange = true;
                         event.preventDefault();
@@ -625,7 +626,9 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
+                    if (this.notificationService) {
                     this.notificationService.unsubscribe(this.createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit));
+                }
                 }
                 super.cleanup();
                 break;
@@ -18556,7 +18559,7 @@ class ShopFloorExecutionController extends ComponentController {
                     && !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0]))) {
                 openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
             } else {
-                this.sfeClockMultiOpCheckOverMethod();
+                this.sfeClockMultiOpCheckOverMethod(fromStateChange);
             }
         });
     }
