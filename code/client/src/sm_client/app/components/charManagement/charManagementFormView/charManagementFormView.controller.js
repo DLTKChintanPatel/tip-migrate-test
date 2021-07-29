@@ -1,4 +1,4 @@
-// LINT_TAG 46EF5FE2A9164C5B640F64F55B7DEA7CB59E4E5CFCE818326F49C8B9B8D65EC6
+// LINT_TAG 3322748849587BC78AB709D3BB1065E757D558F42865AA5859D6324D10C802FB
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -816,6 +816,9 @@ class CharManagementFormViewController extends CharManagementController {
         for (let i in segments) {
             let seg = segments[i];
             // Skip segments that are too small
+            if (seg.x1 > 2900) {
+                continue;
+            }
             if (seg.height >= 12) {
                 let newSeg = {
                     "x":             seg.x1 - 3,
@@ -1746,10 +1749,14 @@ class CharManagementFormViewController extends CharManagementController {
         let textList = text.split('\n');
         textList.pop();
         let index = 1;
+
+        self.charDimHeight = 25;
         textList.forEach(t => {
             self.currentBubbleRow.rowText = text;
             self.addTextToCharDim(self, t, index++);
         });
+        let charDimCanvas = document.getElementById("charDim");
+        charDimCanvas.style.height = Math.max(200, self.charDimHeight + 50) + "px";
         self.charDimStage.update();
     }
 
@@ -1758,8 +1765,7 @@ class CharManagementFormViewController extends CharManagementController {
         html.id = 'charDimText';
         html.innerHTML = self.prepareGdtSymbol(text);
         html.contentEditable = true;
-        html.style.height = '25px';
-        html.style.width =  text.length * 12 + "px";
+        html.style.width =  "330px";
         html.style.position = "absolute";
         html.style.top = '20px';
         html.style.left = '20px';
@@ -1770,7 +1776,6 @@ class CharManagementFormViewController extends CharManagementController {
             if (self.charDimEnabled) {
                 let updatedText = self.replaceSpanTags(html.innerHTML);
                 self.dataModified();
-                html.style.width = updatedText.length * 12 + "px";
                 self.charDimTextEdited = true;
                 self.parseFromUpdatedText(self, updatedText);
                 self.scope.$apply();
@@ -1793,7 +1798,8 @@ class CharManagementFormViewController extends CharManagementController {
 
         let gg = new createjs.DOMElement(html);
         gg.x = 20;
-        gg.y = 25 * index;
+        gg.y = self.charDimHeight;
+        self.charDimHeight += Math.ceil(text.length / 35) * 25;
         self.charDimStage.addChild(gg);
     }
 
@@ -1835,7 +1841,9 @@ class CharManagementFormViewController extends CharManagementController {
         for (let i = 0; i < text.length; i++) {
             let findIndex = this.charDropDownList.findIndex(c => c.symbol == text[i]);
             if (findIndex > -1) {
-                return this.charDropDownList[findIndex].fontSymbol;
+                if (this.charDropDownList[findIndex].fontSymbol != "R") {
+                    return this.charDropDownList[findIndex].fontSymbol;
+                }
             }
         }
         return "";
@@ -1910,13 +1918,18 @@ class CharManagementFormViewController extends CharManagementController {
             self.charDimStage.removeChild(self.hintContainer);
             self.charDimStage.update();
         }
-        let text = self.prepareText("Dimension " + index + " of " + length, 250, 140, '#808080', 'middle', "10 px Arial");
+        let text = self.prepareText("Dimension " + index + " of " + length, 250, Math.max(self.charDimHeight, 140), '#808080', 'middle', "10 px Arial");
         self.hintContainer = new createjs.Container();
         self.hintContainer.x = 0;
         self.hintContainer.y = 0;
         self.hintContainer.addChild(text);
         self.charDimStage.addChild(self.hintContainer);
         self.charDimStage.update();
+    }
+
+    deleteBubble() {
+        this.removeBubbles();
+        this.hideCharDimensionPanel();
     }
 
     bubbleAcceptEdit() {
