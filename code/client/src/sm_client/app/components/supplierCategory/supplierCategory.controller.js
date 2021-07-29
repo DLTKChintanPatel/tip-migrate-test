@@ -1,4 +1,4 @@
-// LINT_TAG 4AA171AE4BAAB9E9A9630F1376A0327CEE829C6F2ECC71AA5DE7EBE1C0D51698
+// LINT_TAG 71090D594D2F7552925502588A2C8259DAE4E59E2419A291B3BBC7CB3B00E523
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1317,9 +1317,7 @@ class SupplierCategoryController extends ComponentController {
                                 if (dataGrid) {
                                     dataGrid.selectRows(this.domain.currentSelectedCategoryRecord, false);
                                 }
-                                this.$timeout(()=> {
-                                    this.getSrCategoryData(this.domain.currentSelectedCategoryRecord);
-                                }, 300);
+                                this.getSrCategoryData(this.domain.currentSelectedCategoryRecord);
                             }
                         });
                 }
