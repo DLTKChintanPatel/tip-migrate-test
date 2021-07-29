@@ -1,4 +1,4 @@
-// LINT_TAG C911CA5D873EFB197F065955A346494B44A318FEEE0C458753D5B6B69F550E30
+// LINT_TAG 9B105EFFCB5A4C8E516CB7A82DED01D424055E0FEDB6C8A32D22F98CCF8C5E85
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -17,7 +17,6 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     constructor(dataService, failureModeEffectsDomain, failureModeEffectsService, $state, $stateParams, $q, $scope, $timeout, $compile, $filter, messageDialogBoxService, notificationService, fmeTaskPlanService) {
         super('fmeTaskPlan', dataService, failureModeEffectsDomain, failureModeEffectsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
 
-        let self = this;
         this.filter = $filter;
         this.fmeTaskPlanService = fmeTaskPlanService;
         this.$compile = $compile;
@@ -34,34 +33,33 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         this.activate();
 
         $scope.$on( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED, () => {
-            if (self.isModified) {
-                self.saveTaskPlans().then( () => {
-                    self.isModified = false;
-                    self.activate();
+            if (this.isModified) {
+                this.saveTaskPlans().then( () => {
+                    this.isModified = false;
+                    this.activate();
                 });
             } else {
-                self.activate();
+                this.activate();
             }
         } );
 
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.isModified) {
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            if (this.isModified) {
                 event.preventDefault();
-                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
 
         this.scope.$on('tip:logout', () => {
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
-                self.logout(true);
+                this.logout(true);
             } else {
-                self.springlogout();
+                this.springlogout();
             }
         });
     }
@@ -75,6 +73,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         this.preventionControlList = [];
         this.failureModeList = [];
         this.fmeTaskPlanRecordsForCaList = [];
+        this.fmeTaskPlanGridData = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.fmeRecord.fmeStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
@@ -107,26 +106,34 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         this.selectedFmeTaskPlanRowIndex = -1;
         this.indexNeedsToBeSelectedAfterUpdate = -1;
         this.isTaskPlanGridCellUpdating = false;
-        this.fmeTaskPlanGridConfig = this.getFmeTaskPlanGridConfig( this );
-        this.fmeTaskPlanRecordsForCaGridConfig = this.getFmeTaskPlanRecordsForCaGridConfig(this);
 
-        this.getDetectionControlList();
-        this.getPreventionControlList();
-        this.getFailureModeList();
-        // this.initAttachmentBars();
-        this.loadFmeTaskPlanGrid();
+        let promises = [
+            this.getDetectionControlList(),
+            this.getPreventionControlList(),
+            this.getFailureModeList(),
+            this.loadFmeTaskPlanGrid()
+        ];
+
+        this.$q.all(promises).then(() => {
+            if (!this.fmeTaskPlanGridConfig) {
+                this.fmeTaskPlanGridConfig = this.getFmeTaskPlanGridConfig( this );
+            }
+            if (!this.fmeTaskPlanRecordsForCaGridConfig) {
+                //this.fmeTaskPlanRecordsForCaGridConfig = this.getFmeTaskPlanRecordsForCaGridConfig(this);
+            }
+        });
     }
 
     getFmeTaskPlanGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.fmeTaskPlanService.getFmeTaskPlanGridColumns( this.vari[0], self, this.scope, self.$compile );
+        gridConfig.columns = self.fmeTaskPlanService.getFmeTaskPlanGridColumns( self.vari[0], self, self.scope, self.$compile );
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode":        'cell',
+            "allowAdding": false
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowAdding':   false,
+            "editing.allowUpdating": 'vm.gridcanedit'
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -145,14 +152,14 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         gridConfig.onContentReady = ( e ) => {
             // $log.info( 'onContentReady' );
             superOnContentReady( e );
-            var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0) {
+            let keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
                 self.selectedFmeTaskPlanRowIndex = self.selectedFmeTaskPlanRowIndex ? self.selectedFmeTaskPlanRowIndex : 0;
                 // console.log("selecting from contentReady", self.selectedFmeTaskPlanRowIndex);
                 e.component.selectRowsByIndexes(self.selectedFmeTaskPlanRowIndex);
                 // self.updateViews();
             }
-            // self.initDragging( e.element, this );
+            // self.initDragging( e.element, self );
         };
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == "dataRow") {
@@ -254,7 +261,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 return;
             }
 
-            e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
+            // e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
         };
 
         gridConfig.onCellClick = (e) => {
@@ -270,45 +277,45 @@ class FmeTaskPlanController extends FailureModeEffectsController {
 
         gridConfig.onRowUpdated = ( e ) =>{
             // $log.info( 'onRowUpdated', e );
-            let rowNeedsToBeUpdate = this.fmeTaskPlanGridData.find(taskPlan == e.data);
-            if (rowNeedsToBeUpdate) {
-                lodash.merge(rowNeedsToBeUpdate, e.data);
-            }
-            if (this.indexNeedsToBeSelectedAfterUpdate != -1) {
+            // let rowNeedsToBeUpdate = self.fmeTaskPlanGridData.find(taskPlan == e.data);
+            // if (rowNeedsToBeUpdate) {
+            //     lodash.merge(rowNeedsToBeUpdate, e.data);
+            // }
+            if (self.indexNeedsToBeSelectedAfterUpdate != -1) {
                 // console.log("selecting from Row Updated", self.selectedFmeTaskPlanRowIndex);
-                e.component.selectRowsByIndexes(this.indexNeedsToBeSelectedAfterUpdate);
+                e.component.selectRowsByIndexes(self.indexNeedsToBeSelectedAfterUpdate);
             }
-            this.indexNeedsToBeSelectedAfterUpdate = -1;
-            this.isTaskPlanGridCellUpdating = false;
+            self.indexNeedsToBeSelectedAfterUpdate = -1;
+            self.isTaskPlanGridCellUpdating = false;
         };
         gridConfig.onRowUpdating = ( e ) =>{
             // $log.info( 'onRowUpdating', e );
             self.isModified = true;
-            let d = $.Deferred();
-            e.cancel = d.promise();
             self.isTaskPlanGridCellUpdating = true;
-            if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
-                let params = {
-                    "loginId":      e.newData.assignTo,
-                    "businessUnit": self.userData.businessUnit
-                };
-                self.fmeTaskPlanService.validateAssignToData( params ).then( data =>{
-                    if ( data.message ) {
-                        if ( data.message.includes( "INVALID" ) ) {
-                            e.component.cancelEditData();
-                            self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK);
+            e.cancel = self.$q((resolve, reject) => {
+                if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
+                    let params = {
+                        "loginId":      e.newData.assignTo,
+                        "businessUnit": self.userData.businessUnit
+                    };
+                    self.fmeTaskPlanService.validateAssignToData( params ).then( data =>{
+                        if ( data.message ) {
+                            if ( data.message.includes( "INVALID" ) ) {
+                                e.component.cancelEditData();
+                                self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', self.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                            self.isTaskPlanGridCellUpdating = false;
+                            reject();
+                        } else {
+                            e.key.assignTo = e.newData.assignTo;
+                            self.isModified = true;
+                            resolve();
                         }
-                        self.isTaskPlanGridCellUpdating = false;
-                        d.reject();
-                    } else {
-                        e.key.assignTo = e.newData.assignTo;
-                        self.isModified = true;
-                        d.resolve();
-                    }
-                } );
-            } else {
-                d.resolve();
-            }
+                    } );
+                } else {
+                    resolve();
+                }
+            });
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.fmeTaskPlanGridContainer, self.fmeTaskPlanGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -320,7 +327,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
 
     getFmeTaskPlanRecordsForCaGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.fmeTaskPlanService.getTaskPlanRecordsForCaColumns( this.vari[0] );
+        gridConfig.columns = self.fmeTaskPlanService.getTaskPlanRecordsForCaColumns( self.vari[0] );
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": false,
@@ -524,7 +531,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         for (let i = 0; i < sortedList.length; i++) {
             sortedList[i].taskSequence = i + 1;
         }
-        this.fmeTaskPlanGridData = angular.copy(sortedList);
+        this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...angular.copy(sortedList));
         this.saveTaskPlans();
     }
 
@@ -862,7 +869,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 return false;
             } else {
                 this.isModified = false;
-                this.fmeTaskPlanGridData = data.fmeTaskPlanList ? data.fmeTaskPlanList : [];
+                this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...(data.fmeTaskPlanList ? data.fmeTaskPlanList : []));
                 // this.resetTextRevisedFields();
                 return true;
             }
@@ -1016,7 +1023,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.fmeTaskPlanService.getDetectionControlList(params).then(data => {
+        return this.fmeTaskPlanService.getDetectionControlList(params).then(data => {
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1030,7 +1037,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.fmeTaskPlanService.getPreventionControlList(params).then(data => {
+        return this.fmeTaskPlanService.getPreventionControlList(params).then(data => {
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1044,7 +1051,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.fmeTaskPlanService.getFailureModeList(params).then(data => {
+        return this.fmeTaskPlanService.getFailureModeList(params).then(data => {
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1416,20 +1423,17 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             "businessUnit": this.userData.businessUnit,
             "fmesn":        this.fmeRecord.fmesn
         };
-        this.fmeTaskPlanService.getFmeTaskPlanList( params )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.fmeTaskPlanGridData = data.fmeTaskPlanList ? data.fmeTaskPlanList : [];
-                    this.fmeTaskPlanGridData = this.filter('orderBy')(this.fmeTaskPlanGridData, 'taskSequence');
-                    this.fmeTaskPlanGridData.forEach(this.updateRpn);
-                    this.fmeTaskPlanGridData.forEach(this.updateReEvalRpn);
-                    let dataGrid = getGridInstance(this.fmeTaskPlanGridContainer);
-                    dataGrid.refresh();
-                }
-            } );
+        return this.fmeTaskPlanService.getFmeTaskPlanList(params).then(data => {
+            $log.info( 'Received: ', data );
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let newFmeTaskPlanGridData = this.filter('orderBy')(data.fmeTaskPlanList ? data.fmeTaskPlanList : [], 'taskSequence');
+                this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...newFmeTaskPlanGridData);
+                this.fmeTaskPlanGridData.forEach(this.updateRpn);
+                this.fmeTaskPlanGridData.forEach(this.updateReEvalRpn);
+            }
+        });
     }
 
     openPersonApprovalGroupModal(index) {
