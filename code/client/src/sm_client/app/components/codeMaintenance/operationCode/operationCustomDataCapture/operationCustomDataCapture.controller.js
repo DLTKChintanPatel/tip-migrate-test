@@ -1,4 +1,4 @@
-// LINT_TAG 6753EB5D32FED3F5AAA42BFA16552153743F3F56A1EB7894FA4ACD17A70E8E64
+// LINT_TAG 776C4868E87F592C85BE38790B9AB4642D363C147FF9DC44F70E2CE6A2577997
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -643,6 +643,18 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 this.originalOperationAllowEditPieceLevelData = angular.copy(this.operationRecord.allowEditPieceLevelData);
                 this.operationRecord.allowEditPieceLevelData = false;
                 this.disableEditPieceLevelData = true;
+            } else {
+                let pieceDataAvailable = false;
+                for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                    if (this.customDataCaptureView[i].dataCaptureLevel === 'P') {
+                        pieceDataAvailable = true;
+                    }
+                }
+                if (!pieceDataAvailable) {
+                    this.originalOperationAllowEditPieceLevelData = angular.copy(this.operationRecord.allowEditPieceLevelData);
+                    this.operationRecord.allowEditPieceLevelData = false;
+                    this.disableEditPieceLevelData = true;
+                }
             }
             this.dataModified();
         } else {
@@ -779,6 +791,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             }
                         }
                         //Update the Piece Level grid
+                        if (newElementToAdd.dataCaptureLevel == 'P') {
+                            this.disableEditPieceLevelData = false;
+                        }
                         this.loadUILayout();
                         this.loadPieceLevelDataCaptureGrid();
                         // let updatedColumns = this.generateColumnsFromElements();
@@ -982,6 +997,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if ( angular.equals( this.operationRecord, {} ) ) {
             this.setScreenViewOnly();
         }
+        this.disableEditPieceLevelData = true;
         this.loadElements();
     }
 
