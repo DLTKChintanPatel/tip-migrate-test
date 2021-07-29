@@ -1,10 +1,10 @@
-// LINT_TAG D925546A2B5FC51C9D69467BC07C7A38761D20543B9C7FB5009B001A444790F0
+// LINT_TAG F3D0D46647C1A0C3A9A9AC83817726415A0E205436B8BAF7902138F44D5BB125
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
 
 class CharManagementController extends ComponentController {
-    constructor(name, charManagementService, dataService, $state, charManagementDomain, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.charManagementService = charManagementService;
         this.dataService = dataService;
@@ -21,6 +21,8 @@ class CharManagementController extends ComponentController {
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
+
+        this.domain.userHasEditAccess = $stateParams && $stateParams.accessType == 'E';
 
         let self = this;
         this.scope.$on('UPDATE_LANG', function (event, arg) {
@@ -72,6 +74,7 @@ class CharManagementController extends ComponentController {
             this.inputElem.addEventListener('change', function (evt) {
                 self.domain.fileRef = evt.target.files[0];
                 self.initNewRecord(self, self.domain.fileRef.name);
+                self.inputElem.value = '';
             }, false);
         }
         this.inputElem.click();

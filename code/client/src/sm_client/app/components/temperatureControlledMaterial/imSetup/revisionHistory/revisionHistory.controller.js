@@ -1,4 +1,4 @@
-// LINT_TAG 687D3D4253DF53FB1059A6CB4985B64125FC59CF5DAD0B27A1336B594CE5B010
+// LINT_TAG 5B823C161B0BDF471D8ABB24253ABD330E9482A52626FE3CD8AFFF8A2F77506A
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -37,9 +37,6 @@ class RevisionHistoryController extends ImSetupController {
         gridConfig.columns = self.imSetupService.revisionHistoryGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'infinite'
         };

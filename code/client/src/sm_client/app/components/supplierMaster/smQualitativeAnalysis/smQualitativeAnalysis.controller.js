@@ -1,4 +1,4 @@
-// LINT_TAG A7C2207F714AB5C7C75F1B4F8AC36A54EE4C1421180653894E7F87E33B1C16C2
+// LINT_TAG 49690688CFF7A2343AE45EAD5BD3C4E4582CAAB921668B54B2911846EEBEA158
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -17,6 +17,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.smQAContainer = 'smQAContainer';
         this.smQAAuditContainer = 'smQAAuditContainer';
         this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
+        this.smQAAuditGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
         this.messageDialogBoxService = messageDialogBoxService;
         if (this.vari) {
             this.smQAGridConfig = this.getListGridConfig(this.vari);
@@ -202,6 +203,11 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.getMemoAndAttachmentAudit();
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(this, this.smQAAuditContainer, this.smQAAuditGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.smQAAuditContainer, this.smQAAuditGenericName, this.gridConfigList, this.vari[0]);
         };
         return gridConfig;
     }
