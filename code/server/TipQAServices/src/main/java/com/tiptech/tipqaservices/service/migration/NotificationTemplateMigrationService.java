@@ -1,9 +1,10 @@
-// LINT_TAG 8ADA0EDDA6BDEC109064D9F0C61BD4F66F9CFB903380A130EEC61D23E21F6DF8
+// LINT_TAG A8C42F2317D00D5DA22D3D55C57BCDCF059847B6E75601888315AFC2632B1D0E
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
@@ -123,7 +124,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
         Date currentDate = dateUtils.getCurrentDBDate();
         List<String> descriptionList = templateList.stream().map(GNotificationTemplate::getDescription).collect(Collectors.toList());
 
-        Map<String, Long> existingTemplateMapForModule = notificationTemplateDAO
+        Map<String, Pair<Long, String>> existingTemplateMapForModule = notificationTemplateDAO
                 .getNotificationTemplatePkByDescriptionForModule(descriptionList, moduleType, businessUnitList);
         for(GNotificationTemplate template: templateList) {
             try {
@@ -137,19 +138,20 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
     private void importSingleRecord(ImportTracker importTracker,
                                     GNotificationTemplate template,
                                     Date currentDate,
-                                    Map<String, Long> existingTemplateMapForModule) {
-        long existingTemplatePk = existingTemplateMapForModule
-                .getOrDefault(template.getDescription(), 0L);
-        ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTemplatePk != 0, importTracker);
+                                    Map<String, Pair<Long, String>> existingTemplateMapForModule) {
+        Pair<Long, String> existingTemplatePkAndBusinessUnit = existingTemplateMapForModule
+                .getOrDefault(template.getDescription(), new Pair<>(0L, importTracker.getConfiguration().getBusinessUnit()));
+        ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTemplatePkAndBusinessUnit.getLeft() != 0, importTracker);
         if (operationType == null) {
             importTracker.logDuplicate(recordType, getRecordDetails(template));
         } else {
             if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                template.setgNotificationTemplatePk(existingTemplatePk);
+                template.setgNotificationTemplatePk(existingTemplatePkAndBusinessUnit.getLeft());
+                template.setBusinessUnit(existingTemplatePkAndBusinessUnit.getRight());
             } else {
                 template.setgNotificationTemplatePk(0);
+                template.setBusinessUnit(importTracker.getConfiguration().getBusinessUnit());
             }
-            template.setBusinessUnit(importTracker.getConfiguration().getBusinessUnit());
             template.setDateRevised(currentDate);
             template.setRevisedBy(utilService.getCurrentLoginId());
             try {

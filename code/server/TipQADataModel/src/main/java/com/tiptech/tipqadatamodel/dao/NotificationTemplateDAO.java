@@ -1,4 +1,4 @@
-// LINT_TAG 3092308AFCD954D88A082AE0447D560A4EDB98152B5976D8F88EAB7A04712284
+// LINT_TAG A534B95D7ADACEE22C869F2CFF247912C73BD1452FA84B057658C07C8CAEB981
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
@@ -535,14 +536,15 @@ public class NotificationTemplateDAO extends BaseDAO {
         return gNotificationTemplates;
     }
 
-    public Map<String, Long> getNotificationTemplatePkByDescriptionForModule(
+    public Map<String, Pair<Long,String>> getNotificationTemplatePkByDescriptionForModule(
             List<String> descriptionList,
             String moduleType,
             List<String> businessUnitList
     ) {
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT G_NOTIFICATION_TEMPLATE_PK, "
-                + "DESCRIPTION "
+                + "DESCRIPTION, "
+                + "BUSINESS_UNIT "
                 + "FROM G_NOTIFICATION_TEMPLATE ");
         sb.append(" WHERE BUSINESS_UNIT IN :businessUnit ");
         sb.append(" AND MODULE_TYPE = :moduleType ");
@@ -552,12 +554,12 @@ public class NotificationTemplateDAO extends BaseDAO {
         query.setParameter("moduleType", moduleType);
         query.setParameterList("descriptionList", descriptionList);
 
-        Map<String, Long> resultMap = new HashMap<>();
+        Map<String, Pair<Long,String>> resultMap = new HashMap<>();
         List<Object[]> response = query.list();
         for(Object[] row: response) {
             resultMap.put(
                     StringHelper.getStringValueFromQueryResult(row[1]),
-                    (row[0] != null) ? ((BigDecimal) row[0]).longValueExact() : 0L
+                    new Pair<>((row[0] != null) ? ((BigDecimal) row[0]).longValueExact() : 0L, StringHelper.getStringValueFromQueryResult(row[2]))
             );
         }
         return resultMap;
