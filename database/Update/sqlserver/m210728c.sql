@@ -26,11 +26,18 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
 
-		
+	set @ex = dbo.indexExists('FME_TYPE_HIST', 'FME_TYPE_HIST001');
+	if @ex > 0
+	begin
+		drop index FME_TYPE_HIST001 on FME_TYPE_HIST;
+	end;
+
+
 	set @ex = dbo.columnExists('FME_TYPE_HIST', 'BUSINESS_UNIT');
 	if @ex > 0
 	begin
 		alter table FME_TYPE_HIST alter column BUSINESS_UNIT nvarchar(3) not null;
+		create unique index FME_TYPE_HIST001 on FME_TYPE_HIST ("TYPE", TYPE_REV, BUSINESS_UNIT);
 	end;
 		
 	-- ----------------------------------------------------------------------
