@@ -1,4 +1,4 @@
-// LINT_TAG 3C0B67D671F673A2B5D886AB7293B7FBBE46DDCBAF711F5B3D56D94F480096EF
+// LINT_TAG 4B39764EC898223F514940DF9EEB1A1998685A470E1A5139D19A32051277B00E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -502,6 +502,7 @@ public class SupplierMasterService {
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
+        removeSiteCodeJoins(qOptions, buInfo);
         
         List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qOptions, req );
         List<SupplierListResultDTO> supList = new ArrayList<>();
@@ -525,6 +526,20 @@ public class SupplierMasterService {
         response.setActivateSupplierBySiteCode( ( ( buInfo != null ) ? buInfo.getActivateSupplierBySiteCode() : null ) );
 
         return response;
+    }
+
+    private void removeSiteCodeJoins(QueryOptionsDTO qOptions, SupplierBySiteCodeDTO buInfo) {
+        List<String> joins = new ArrayList<>();
+        for(String join :qOptions.getJoins()) {
+            if(!"T".equals(buInfo.getActivateSupplierBySiteCode()) && join.contains("AND G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE"))  {
+                joins.add(join.replace("AND G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE", ""));
+            } else if(!"T".equals(buInfo.getActivateSupplierBySiteCode()) && join.contains("AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE"))  {
+                joins.add(join.replace("AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE", ""));
+            } else {
+                joins.add(join);
+            }
+        }
+        qOptions.setJoins(joins);
     }
 
     public List<String> getVNumbers ( QueryRequestDTO req ) throws Throwable {
