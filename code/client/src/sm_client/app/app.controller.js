@@ -1,5 +1,6 @@
+// LINT_TAG E32E81E89EF80FFB55BCAEDC1CA76FED809EA3A9008F812AA7CB1921BD870BA3
 'use strict';
-// LINT_TAG FA4972AA683E5984764231149092F7C05F0F24313FAC8C78F341512A8396114C
+// LINT_TAG 79653CEF356C9068AFEA275FE400F1E90BFE9A02D223AE759A015AE57B806931
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
@@ -4092,7 +4093,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmFmeEscalation'),
                                         "name":       lang.ESCALATION,
-                                        "url":        "app.fmeescalation.fmeescalationlist",
+                                        "url":        "app.fmeescalation.fmeescalationquery",
                                         "parentName": "app.fmeescalation",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeEscalation')
                                     },

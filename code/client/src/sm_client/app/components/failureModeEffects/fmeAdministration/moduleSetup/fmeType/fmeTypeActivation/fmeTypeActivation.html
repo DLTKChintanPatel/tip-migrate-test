@@ -100,7 +100,7 @@
                     <div class="col-sm-3">
                     </div>
                     <div class="col-sm-3">
-                        <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.riskPriorityLowColor">
+                        <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityLowColor">
                     </div>
                     <div class="col-sm-3">
                         <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
@@ -115,7 +115,7 @@
                         <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityMedThres">
                     </div>
                     <div class="col-sm-3">
-                        <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.riskPriorityMedColor">
+                        <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityMedColor">
                     </div>
                     <div class="col-sm-3">
                         <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
@@ -130,7 +130,7 @@
                         <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityHighThres">
                     </div>
                     <div class="col-sm-3">
-                        <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.riskPriorityHighColor">
+                        <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityHighColor">
                     </div>
                     <div class="col-sm-3">
                         <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
@@ -145,7 +145,7 @@
                         <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
                     </div>
                     <div class="col-sm-3">
-                        <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.riskPriorityExtrColor">
+                        <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrColor">
                     </div>
                     <div class="col-sm-3">
                         <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"

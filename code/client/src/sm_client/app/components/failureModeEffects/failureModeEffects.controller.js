@@ -1,4 +1,4 @@
-// LINT_TAG 7BA6618904DA2D0800E7F0A2B52AFA4BB8223A7FA1EDDCCD09EB0CA20F1D990A
+// LINT_TAG A0C25B766AADA2B675D4FBA810FBDF736854165D9481775DF8078BDE2110282A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -510,27 +510,19 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     getFmeAuxiliaryData () {
-        if (this.objectIsEmpty(this.domain.fmePwadmin)) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.failureModeEffectsService.getFmeAuxiliaryData(params)
-                .then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.categoryList = data.categoryList ? data.categoryList : [];
-                        if (data.riskAssessmentLevelList) {
-                            this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
-                                .map(item => item.riskAssessmentLevel)
-                                .sort();
-                        }
-                        if (data.fmePwadmin) {
-                            this.domain.fmePwadmin = data.fmePwadmin;
-                        }
-                    }
-                });
-        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.failureModeEffectsService.getFmeAuxiliaryData(params).then(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.categoryList = data.categoryList ? data.categoryList : [];
+                if (data.fmePwadmin) {
+                    this.domain.fmePwadmin = data.fmePwadmin;
+                }
+            }
+        });
     }
 
     subscriptionEnabled () {
@@ -1243,7 +1235,7 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     isScreenReadOnly() {
-        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.fmeData) || this.domain.isFmeRecordViewOnly();
+        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.fmeData) || this.objectIsEmpty(this.domain.getFmeRecord()) || this.domain.isFmeRecordViewOnly();
     }
 
     unsubscribeFmeRecord() {

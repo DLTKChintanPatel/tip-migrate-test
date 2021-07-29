@@ -1,4 +1,4 @@
-// LINT_TAG D1F7667747AA75A683CA88EA9344C6FE437460630B3FD5DB28F55F333200FA1C
+// LINT_TAG A7C2207F714AB5C7C75F1B4F8AC36A54EE4C1421180653894E7F87E33B1C16C2
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -28,7 +28,6 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             });
         }
         this.smPwadmin = this.domain.getSmPwadmin();
-        this.suppliermasterSelectedRow = this.domain.getSmRecord();
         this.targetRow = null;
         if (!this.domain.accessMap.qic) {
             // should never get here as this tab should have been hidden
@@ -284,8 +283,8 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             let params = {
                 "srQicRanksList": this.smQAGridData,
                 "businessUnit":   this.userData.businessUnit,
-                "srCategory":     this.suppliermasterSelectedRow.srCategory,
-                "supplierNumber": this.suppliermasterSelectedRow.supplier,
+                "srCategory":     this.domain.getCurrentSupplier().srCategory,
+                "supplierNumber": this.domain.currentSupplierNumber,
                 "siteCode":       this.siteCode
             };
 

@@ -1,4 +1,4 @@
-// LINT_TAG A68397E82B308A6E779A45DA528D299E5F2683C67E47966EFDD3C585EF2FF9D7
+// LINT_TAG 3909AE4BAF1AA028C03B0E61C84EFAA96F67F259AACDB6A4C73D7E8E94ADB472
 'use strict';
 
 class Enums {
@@ -1614,10 +1614,13 @@ class Enums {
         this.FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName';
 
         // FME Task Plan Grids
-        // this.enums.FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer';
-        // this.enums.FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName';
-        // this.enums.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer';
-        // this.enums.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer';
+        this.FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer';
+        this.FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName';
+        this.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = 'fmeTaskPlanRecordsForCaGridContainer';
+        this.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName';
+
+        // this.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer';
+        // this.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer';
 
         //Standard Closure
         this.STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer";
@@ -1751,7 +1754,7 @@ class Enums {
 
         // RSK Type Relation CA Type Grid
         this.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER = "rskTypeRelCaTypeGridContainer";
-        this.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "apqTypeRelCaTypeGridGenericName";
+        this.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "rskTypeRelCaTypeGridGenericName";
 
         // RSK Type Relation Process Report Grid
         this.RSK_TYPE_REL_PROCESS_REPORT_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";
@@ -1784,6 +1787,10 @@ class Enums {
         };
         this.NC_DISCREPANCY_SUBASSY_PANEL = 'ncDiscrepancySubAssyPanel';
         this.NC_DISPOSITION_SUBASSY_PANEL = 'ncDispositionSubAssyPanel';
+
+        //IP/RI Charecteristic Management Criteria List
+        this.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer";
+        this.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME = "charManagementCritListGenericName";
     }
 }
 

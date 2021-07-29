@@ -1,4 +1,4 @@
-// LINT_TAG BFD3248FCDEFBBFF046773F11A13140C5FF28F8F050647ECC30C46DA230866FF
+// LINT_TAG 321CB05DEA45DC0A8242C493242AB5405239303579EAAE381CE736C158A678C1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -370,6 +370,7 @@ class NcIdentificationController extends NonconformanceController {
                     "ncsn":           0,
                     "isNcViewOnly":   false,
                     "securityGroups": this.userData.securityGroups,
+                    "ncType":         this.ncRecord.ncType
                 };
                 this.ncIdentificationService.getNcRecord(request).then(data => {
                     if (data.message) {
@@ -1121,6 +1122,7 @@ class NcIdentificationController extends NonconformanceController {
 
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+              (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') ||
                 (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
@@ -2244,7 +2246,7 @@ class NcIdentificationController extends NonconformanceController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements();
+        let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromNcUIConfig);
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
                 "loginId":      this.userData.loginId,
@@ -3224,7 +3226,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "ncDateCreat",
-            "elementType":             "date",
+            "elementType":             "tipDate",
             "displayLabelID":          "DATE_CREATED",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -3232,6 +3234,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncDateCreat",
             "max":                     "9999-12-31",
+            "min":                     "1900-01-01",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -3242,7 +3245,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "dueDate",
-            "elementType":             "date",
+            "elementType":             "tipDate",
             "displayLabelID":          "DATE_DUE",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -3250,6 +3253,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "dueDate",
             "max":                     "9999-12-31",
+            "min":                     "1900-01-01",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,

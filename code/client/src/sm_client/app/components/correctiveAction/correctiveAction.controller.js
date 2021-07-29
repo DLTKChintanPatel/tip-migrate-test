@@ -1,4 +1,4 @@
-// LINT_TAG 5308B8DD64F91186170F51AB7A430272EF6F1A2611F4E690DE66C42379FFCB1F
+// LINT_TAG 9942F38E22EF992A5BD8AEC72E630B39F76D5CCC7F9C6992261501F8C0B32D0E
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1342,7 +1342,8 @@ class CorrectiveActionController extends ComponentController {
             elementToView.isLockIconVisible = true;
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.caRecord);
+        let isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.caRecord);
+        elementToView.isReadOnly = isReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -1370,16 +1371,16 @@ class CorrectiveActionController extends ComponentController {
             //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
             elementToView.attachmentSaveEvent = ( ) => {
                 this[elementToView.ngChangeEventName]( );
             };
         }
     }
 
-    getAttachmentSettings() {
+    getAttachmentSettings(isReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          isReadOnly,
             "moduleType":          "CA",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

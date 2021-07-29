@@ -1,12 +1,12 @@
-// LINT_TAG F315CD11256D3331A7F5EAF4B4FCA6103DFB197B17D999BF732D64FA21AF7CA9
+// LINT_TAG 13F8A6347A856586AC30BA7CB55B90293D1517C9063B3FC95C8FD4CFAB482E81
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class CharManagementQueryController extends CharManagementController {
-    constructor(charManagementQueryService, dataService, $state, charManagementDomain, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
-        super("charManagementQuery", charManagementService, dataService, $state, charManagementDomain, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(charManagementQueryService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
+        super("charManagementQuery", charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.charManagementQueryService = charManagementQueryService;
 
