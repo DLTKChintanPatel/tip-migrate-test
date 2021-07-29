@@ -1,4 +1,4 @@
-// LINT_TAG 83F280704C23059F3527E5C3917630654013C76F7296F3B6D299F56045D4C3EF
+// LINT_TAG 8446EF4DDCF957265555E6DB34041B0D33C5BEA3EBEDDDFB9E87229EF47B3B60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,29 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
@@ -38,53 +54,38 @@ import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
 import com.tiptech.tipqaservices.dto.DeletePieceDataRequestDTO;
 import com.tiptech.tipqaservices.dto.DeletePieceDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
+import com.tiptech.tipqaservices.dto.GetOperationTimeLapseRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.RskCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.RskCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
-import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
-import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.service.CustomDataCaptureService;
-import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtCustomDataGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
-import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
-import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
-import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseRequestDTO;
-import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseResponseDTO;
-import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
-import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
-import com.tiptech.tipqaservices.dto.GetOperationTimeLapseRequestDTO;
-import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -803,6 +804,21 @@ public class CustomDataCaptureController {
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.saveRskCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "fme/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForFme(@RequestBody FmeCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveFmeCustomData(request);
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();

@@ -1055,6 +1055,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgReceiver.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue());
         stgReceiver.setShipmentNum(1L);
         stgReceiver.setAttachmentOnlyUpdate("F");
+        stgReceiver.setHostLastModifiedDate(new Date(receiverObject.get("hostLastModifiedDate").asLong()));
         return stgReceiver;
     }
 
