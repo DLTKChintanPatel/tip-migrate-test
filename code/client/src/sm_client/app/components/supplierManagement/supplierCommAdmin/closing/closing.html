@@ -10,7 +10,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="30" list="complimentaryClose" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showCompClose == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="compClose" ng-model="vm.supplierCommAdminService.commAdminData.compClose" ng-change="vm.updateField()" name="compClose" autocomplete="off">
+                    <input type="text" maxlength="1" list="complimentaryClose" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showCompClose == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="compClose" ng-model="vm.supplierCommAdminService.commAdminData.compClose" ng-change="vm.updateField()" name="compClose" autocomplete="off">
                     <datalist id="complimentaryClose">
                         <option value="Sincerely">Sincerely</option>
                         <option value="Respectfully">Respectfully</option>
@@ -27,7 +27,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="40" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showAuthor == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="author" ng-model="vm.supplierCommAdminService.commAdminData.author" ng-change="vm.updateField()" name="author" autocomplete="off">
+                    <input type="text" maxlength="1" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showAuthor == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="author" ng-model="vm.supplierCommAdminService.commAdminData.author" ng-change="vm.updateField()" name="author" autocomplete="off">
                 </div>
             </div>
     
@@ -40,7 +40,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showAuthTitle == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="authorTitle" ng-model="vm.supplierCommAdminService.commAdminData.authTitle" ng-change="vm.updateField()" name="authorTitle" autocomplete="off">
+                    <input type="text" maxlength="1" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showAuthTitle == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="authorTitle" ng-model="vm.supplierCommAdminService.commAdminData.authTitle" ng-change="vm.updateField()" name="authorTitle" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">

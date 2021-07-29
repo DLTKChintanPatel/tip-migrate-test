@@ -18,7 +18,7 @@
                     </label>
             </div>
             <div class="col-sm-5">
-                <input type="text" class="form-control input-sm" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showDelvryChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id="performChartLabel" ng-model="vm.supplierCommAdminService.commAdminData.prfmChartAvgLbl" ng-change="vm.updateField()" name="performChartLabel" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERFORMANCE_CHART_LABEL, 'Performance_Chart_Label', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:2')">
+                <input type="text" maxlength="25" class="form-control input-sm" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showDelvryChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id="performChartLabel" ng-model="vm.supplierCommAdminService.commAdminData.prfmChartAvgLbl" ng-change="vm.updateField()" name="performChartLabel" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERFORMANCE_CHART_LABEL, 'Performance_Chart_Label', '27c07d9456dcb65defcb0704c63274db1644a30433c7f9a7f29f2ed1e5b70e17:2')">
                 </div>
             <div class="col-sm-6">
                 <label class="pull-right" >
