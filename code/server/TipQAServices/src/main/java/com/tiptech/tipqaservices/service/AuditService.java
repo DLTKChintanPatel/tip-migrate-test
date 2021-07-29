@@ -2573,7 +2573,7 @@ public class AuditService {
         
         Session session = sessionFactory.getCurrentSession();
         
-        List<String> buList = businessUnitService.getRelatedBusinessUnits(session, req.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
         
         AmPfCodes rec = null;
         boolean isNew = false;
