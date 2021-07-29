@@ -76,7 +76,7 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = sapAgentServiceName.bom + "?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' %bomCategoryTypes% &$expand=BOMHearderToItem&";
                 break;
             case INVENTORY:
-                agentUrl = sapAgentServiceName.inventory + "?$filter= Werks eq '1000'&$expand=NavInventory&";
+                agentUrl = sapAgentServiceName.inventory + "?$filter= Werks eq '%plantCode%' &$expand=NavInventory&";
                 break;
             case RECEIVER:
                 agentUrl = sapAgentServiceName.receiver + "?$filter= Werks eq '%plantCode%' %movementType% and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";

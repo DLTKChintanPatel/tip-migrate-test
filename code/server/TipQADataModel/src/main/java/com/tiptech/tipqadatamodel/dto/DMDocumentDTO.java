@@ -1,4 +1,4 @@
-// LINT_TAG CEB466ADC6CE4CA2BE65F3E724663CC6D90B70B2F86ABF6D9A1497102117C2CE
+// LINT_TAG 2B3102C627B037CC9462E73905F3DA240DBAE8E876201EABCB6AA5BB7DBF1A02
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -49,7 +49,15 @@ public class DMDocumentDTO {
     private String documentStoredAs;        
     private String programCode;
     private String receiverNum;
-            
+    private String releasedFileName;
+
+    public String getReleasedFileName() {
+        return releasedFileName;
+    }
+
+    public void setReleasedFileName(String releasedFileName) {
+        this.releasedFileName = releasedFileName;
+    }
 
     public BigDecimal getDmsn() {
         return dmsn;

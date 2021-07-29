@@ -1,7 +1,9 @@
-// LINT_TAG 9ECAA9EB607550F76306FC38DA8ED6413778E94AEE24C1626F0BCD7A99F632BD
+// LINT_TAG D62AFC082A4C55C0C838D8FF384CC2AB6FAB36E6485062AAA2BAD3A6F887B465
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillLevelByPersonnelReportDTO;
@@ -50,6 +52,9 @@ public class TrainingManagementReportService {
 
     @Autowired
     private TrainingManagementService trainingManagementService;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
 
     public ReportResponseDTO generateSkillsExpirationReport(TmSkillsReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -125,13 +130,14 @@ public class TrainingManagementReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<TmSkillLevelByPersonnelReportDTO> skillLevelByPersonnelReportData = trainingManagementDAO.getSkillLevelByPersonnelReportData(request);
         if(skillLevelByPersonnelReportData.isEmpty()) {
-            response.setFilename("Skill Level by Personnel.pdf");
+            response.setMessage("NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED");
             return response;
         }
         JRBeanCollectionDataSource skillLevelByPersonnelDataSource = new JRBeanCollectionDataSource(skillLevelByPersonnelReportData);
         Map parameters = new HashMap();
+        AcIds acIds = accessControlDAO.getLoginId(request.getLoginId());
         parameters.put("reportHeader", "Skill Level by Personnel");
-        parameters.put("loginId", userInfo.getLoginId() + "\t" + userInfo.getFirstName() + "\t "+ userInfo.getLastName());
+        parameters.put("loginId", acIds.getLoginid() + "\t" + acIds.getFirstname() + "\t "+ acIds.getLastname());
         parameters.put("skillLevelByPersonnelDataSource", skillLevelByPersonnelDataSource);
 
         long start = System.currentTimeMillis();

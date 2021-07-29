@@ -268,6 +268,16 @@ public class RskTypeHist  extends DomainBase {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date nextRunDate;
+    private Long riskEvalAcceptable;
+    private Long riskEvalTolerable;
+    private Long riskEvalUndesirable;
+    private Long riskEvalIntolerable;
+    private Long riskEvalRare;
+    private Long riskEvalImprobable;
+    private Long riskEvalPossible;
+    private Long riskEvalProbable;
+    private Long riskPrioritySpecRatio;
+
 
     public long getRskTypePk() {
         return rskTypePk;
@@ -2259,5 +2269,77 @@ public class RskTypeHist  extends DomainBase {
 
     public void setNextRunDate(Date nextRunDate) {
         this.nextRunDate = nextRunDate;
+    }
+
+    public Long getRiskEvalAcceptable() {
+        return riskEvalAcceptable;
+    }
+
+    public void setRiskEvalAcceptable(Long riskEvalAcceptable) {
+        this.riskEvalAcceptable = riskEvalAcceptable;
+    }
+
+    public Long getRiskEvalTolerable() {
+        return riskEvalTolerable;
+    }
+
+    public void setRiskEvalTolerable(Long riskEvalTolerable) {
+        this.riskEvalTolerable = riskEvalTolerable;
+    }
+
+    public Long getRiskEvalUndesirable() {
+        return riskEvalUndesirable;
+    }
+
+    public void setRiskEvalUndesirable(Long riskEvalUndesirable) {
+        this.riskEvalUndesirable = riskEvalUndesirable;
+    }
+
+    public Long getRiskEvalIntolerable() {
+        return riskEvalIntolerable;
+    }
+
+    public void setRiskEvalIntolerable(Long riskEvalIntolerable) {
+        this.riskEvalIntolerable = riskEvalIntolerable;
+    }
+
+    public Long getRiskEvalRare() {
+        return riskEvalRare;
+    }
+
+    public void setRiskEvalRare(Long riskEvalRare) {
+        this.riskEvalRare = riskEvalRare;
+    }
+
+    public Long getRiskEvalImprobable() {
+        return riskEvalImprobable;
+    }
+
+    public void setRiskEvalImprobable(Long riskEvalImprobable) {
+        this.riskEvalImprobable = riskEvalImprobable;
+    }
+
+    public Long getRiskEvalPossible() {
+        return riskEvalPossible;
+    }
+
+    public void setRiskEvalPossible(Long riskEvalPossible) {
+        this.riskEvalPossible = riskEvalPossible;
+    }
+
+    public Long getRiskEvalProbable() {
+        return riskEvalProbable;
+    }
+
+    public void setRiskEvalProbable(Long riskEvalProbable) {
+        this.riskEvalProbable = riskEvalProbable;
+    }
+
+    public Long getRiskPrioritySpecRatio() {
+        return riskPrioritySpecRatio;
+    }
+
+    public void setRiskPrioritySpecRatio(Long riskPrioritySpecRatio) {
+        this.riskPrioritySpecRatio = riskPrioritySpecRatio;
     }
 }

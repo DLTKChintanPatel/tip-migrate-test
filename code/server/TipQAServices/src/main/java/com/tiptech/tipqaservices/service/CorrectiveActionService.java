@@ -1,4 +1,4 @@
-// LINT_TAG 463D676E7571E0CEF765F7E318DBA2C6B115F66F422DF30DA2CAB1D1140C04
+// LINT_TAG 9ED6860042F12FBAF96ABA8AECE3176F82AA4AABEDDB8BBC6BC57A822EAFAB8C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
@@ -73,6 +74,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
@@ -284,6 +286,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private GProcessCodesDAO gProcessCodesDAO;
+
+    @Autowired
+    private GCategoryDAO gCategoryDAO;
 
     @Autowired
     private DefectLocationDAO defectLocationDAO;
@@ -874,9 +879,9 @@ public class CorrectiveActionService extends BaseDAO {
 
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
 
-        List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
+        List<GCategory> caCategory = gCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
         if(!isNull(caCategory) && caCategory.size() > 0){
-            CaCategory caCat = new CaCategory(0, "", "", "A", "");
+            GCategory caCat = new GCategory(0, "", "", "A", "");
             caCategory.add(caCat);
         }
         List<GProcessCodes> caProcessCodes = gProcessCodesDAO.getCaProcessCodes(businessUnitList, caTypes.getType(), caTypes.getUseCaToProcess());
@@ -967,7 +972,7 @@ public class CorrectiveActionService extends BaseDAO {
         response.setCaCode(caCode);
         response.setCaDefectLocation(caDefectLocation);
         response.setCaProcessCodes(caProcessCodes);
-        response.setCaCategories(caCategory);
+        response.setGCategories(caCategory);
         response.setCaDocuments(caDocuments);
         response.setCaTypes(caTypes);
         response.setSubtierSuppliers(subtierSuppliers);
@@ -2312,6 +2317,14 @@ public class CorrectiveActionService extends BaseDAO {
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
             case "CLS":
+                Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+                if (!isNull(allowDenyMap)) {
+                    boolean userHasCloseAccess = allowDenyMap.get("CATypesClose").contains(correctObj.getCaType());
+                    if (!userHasCloseAccess) {
+                        response.setMessage("PROCESSING_CA_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED");
+                        return response;
+                    }
+                }
                 correctObj.setProcessDateCls(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify

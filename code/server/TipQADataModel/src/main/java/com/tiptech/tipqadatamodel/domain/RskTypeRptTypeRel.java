@@ -1,6 +1,11 @@
 // LINT_TAG DB675FD41E422842CB784128A131250525689A889E173E6FC6FF9FB55694BCFC
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 public class RskTypeRptTypeRel extends DomainBase {
@@ -9,7 +14,22 @@ public class RskTypeRptTypeRel extends DomainBase {
     private String reportSetupType;
     private String businessUnit;
     private String revisedBy;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateRevised;
+
+
+    public RskTypeRptTypeRel() {
+    }
+
+    public RskTypeRptTypeRel(long rskTypeRptTypeRelPk, String rskType, String reportSetupType, String businessUnit,String revisedBy, Date dateRevised) {
+        this.rskTypeRptTypeRelPk = rskTypeRptTypeRelPk;
+        this.rskType = rskType;
+        this.reportSetupType = reportSetupType;
+        this.businessUnit = businessUnit;
+        this.revisedBy = revisedBy;
+        this.dateRevised = dateRevised;
+    }
 
     public long getRskTypeRptTypeRelPk() {
         return rskTypeRptTypeRelPk;

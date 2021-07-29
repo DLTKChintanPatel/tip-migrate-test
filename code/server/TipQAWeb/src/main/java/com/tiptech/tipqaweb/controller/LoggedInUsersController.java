@@ -1,4 +1,4 @@
-// LINT_TAG 5BD17B0A1B81E7732885C265B77858F82D64F52EC430D35DB3BFC1909EFB8165
+// LINT_TAG 47A2ACC5A99E643BADC8B4BA7FC940024FF29C7EB4969D883BDB07C9A0EC49AA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.LoggedInUsersHistResponseDTO;
@@ -53,7 +53,7 @@ public class LoggedInUsersController {
             if (request.getApi().toLowerCase().contains("logout")) {
                 loggedInUsersService.deleteLoggedInUsers(request, sessionId);
             } else {
-                loggedInUsersService.saveOrUpdateLoggedInUsers(request, sessionId);
+                loggedInUsersService.saveOrUpdateLoggedInUsers(request, sessionId, req.getRemoteHost());
             }
         } catch (Throwable e) {
             e.printStackTrace();

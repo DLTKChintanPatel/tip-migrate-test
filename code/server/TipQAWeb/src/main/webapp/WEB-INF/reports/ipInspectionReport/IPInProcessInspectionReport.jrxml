@@ -748,7 +748,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partRevision}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
 				<reportElement x="389" y="198" width="100" height="20" uuid="101fef1f-5c7f-4578-9f96-a0e1c152582b"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
@@ -818,7 +818,7 @@
 				</textElement>
 				<text><![CDATA[Work Center]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
 				<reportElement x="389" y="236" width="100" height="20" uuid="a69bd0c4-4521-4304-82b7-5c66a12ab7c7"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>

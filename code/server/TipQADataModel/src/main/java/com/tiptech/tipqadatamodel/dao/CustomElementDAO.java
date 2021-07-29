@@ -1,4 +1,4 @@
-// LINT_TAG F0EBA5B3A0C42FEC02B6485008DCEFB85C37AB69635388B6A2E75AA9A1BA7827
+// LINT_TAG 4194F5E09629B8A40C00EB2AB70E5594D1E85BFE3C7229CFF2CAD620C3978C1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections4.ListUtils;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -80,7 +81,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber, Long pieceSequence) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
@@ -97,6 +98,11 @@ public class CustomElementDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(batchNumber)) {
             maxRevisionQuery.add(Restrictions.eq("batchNumber", batchNumber));
         }
+        if (pieceSequence != null) {
+            maxRevisionQuery.add(Restrictions.eq("pieceSequence", pieceSequence));
+        }  else {
+            maxRevisionQuery.add(Restrictions.isNull("pieceSequence"));
+        }
         maxRevisionQuery.setProjection(proj);
         Criteria cr = session.createCriteria(SnCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
@@ -111,6 +117,11 @@ public class CustomElementDAO extends BaseDAO {
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("batchNumber", batchNumber));
+        if (pieceSequence != null) {
+            cr.add(Restrictions.eq("pieceSequence", pieceSequence));
+        } else {
+            cr.add(Restrictions.isNull("pieceSequence"));
+        }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         SnCustomData result = (SnCustomData) cr.uniqueResult();
         if(!isNull(result)) {
@@ -321,8 +332,28 @@ public class CustomElementDAO extends BaseDAO {
         List<GUiElementsData> result = query.list();
         return result;
     }
+
+    public List<SnCustomData> getSnCustomElementsDataForAllRevision(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnCustomData> criteria = builder.createQuery(SnCustomData.class);
+        Root<SnCustomData> root = criteria.from(SnCustomData.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("elementId")).value(elementIdList));
+        predicates.add(builder.equal(root.get("snsn"), snsn));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        if(!StringHelper.isNullorEmpty(screenName)) {
+            predicates.add(builder.equal(root.get("screenName"), screenName));
+        }
+        if(snTransHistSn != 0) {
+            predicates.add(builder.equal(root.get("snTransHistSnsn"), snTransHistSn));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SnCustomData> response = session.createQuery(criteria).list();
+        return response;
+    }
     
-     public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName) {
+     public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM SN_CUSTOM_DATA A\n" +
@@ -331,17 +362,22 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
+                         "AND ((A.PIECE_SEQUENCE  = B.PIECE_SEQUENCE) OR (A.PIECE_SEQUENCE IS NULL))\n" +
                         "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit\n");
+                        "AND A.BUSINESS_UNIT = :businessUnit\n ");
+                        //"AND A.R_STATUS = 'A'\n");
         if(snTransHistSn != 0) {
 //            sql.append("AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn \n");
 //            sql.append("AND A.SNSN = 0 \n");
               sql.append("AND (A.SNSN = :snsn AND A.SN_TRANS_HIST_SNSN = 0 AND A.SERIAL_NUM IS NOT NULL) OR (A.SNSN = 0 AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn) \n");
         } else {
             sql.append("AND A.SNSN = :snsn \n");
+        }
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            sql.append(" AND A.R_STATUS = :rStatus ");
         }
         sql.append("AND A.SCREEN_NAME = :screenName \n");
         
@@ -353,6 +389,11 @@ public class CustomElementDAO extends BaseDAO {
         if(snTransHistSn != 0) {
             query.setParameter("snTransHistSnsn", snTransHistSn);
         }
+
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
         query.setParameter("snsn", snsn);
         if(!StringHelper.isNullorEmpty(screenName)){
             query.setParameter("screenName", screenName);
@@ -363,7 +404,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
      
-    public List<SnCustomData> getSnCustomElementsDataAll(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName) {
+    public List<SnCustomData> getSnCustomElementsDataAll(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM SN_CUSTOM_DATA A\n" +
@@ -372,10 +413,10 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
+                        "AND ((A.PIECE_SEQUENCE  = B.PIECE_SEQUENCE) OR (A.PIECE_SEQUENCE IS NULL))\n" +
                         "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
-                       // "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.BUSINESS_UNIT = :businessUnit\n");
         if(snTransHistSn != 0) {
 //            sql.append("AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn \n");
@@ -386,6 +427,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(screenName)){
             sql.append("AND A.SCREEN_NAME = :screenName \n");
+        }
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            sql.append("AND A.R_STATUS = :rStatus \n");
         }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -398,6 +442,9 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("snsn", snsn);
         if(!StringHelper.isNullorEmpty(screenName)){
             query.setParameter("screenName", screenName);
+        }
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
         }
         List<SnCustomData> result = query.list();
         return result;
@@ -1181,7 +1228,7 @@ public class CustomElementDAO extends BaseDAO {
         return response;
     }
 
-    public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk) {
+    public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk, Long modulePk) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(1024);
@@ -1189,19 +1236,36 @@ public class CustomElementDAO extends BaseDAO {
         sb.append(" INNER JOIN ");
         sb.append(" (SELECT MAX(OP_CODE_REVISION) AS OP_CODE_REVISION");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA");
-        sb.append(" WHERE G_OPERATION_PK = :gOperationPk AND G_UI_ELEMENT_PK = :gUiElementPk) B");
+        sb.append(" WHERE G_OPERATION_PK = :gOperationPk AND G_UI_ELEMENT_PK = :gUiElementPk AND ");
+        if(modulePk != null) {
+            sb.append("MODULE_PK = :modulePk) B");
+        } else {
+            sb.append(" MODULE_PK IS NULL) B");
+        }
         sb.append(" ON A.OP_CODE_REVISION = B.OP_CODE_REVISION");
-        sb.append(" WHERE G_OPERATION_PK = :gOperationPk AND G_UI_ELEMENT_PK = :gUiElementPk");
-        
+        sb.append(" WHERE G_OPERATION_PK = :gOperationPk AND G_UI_ELEMENT_PK = :gUiElementPk AND ");
+        if(modulePk != null) {
+            sb.append(" MODULE_PK = :modulePk\n");
+        } else {
+            sb.append(" MODULE_PK IS NULL");
+        }
+
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(OperationTimeLapseData.class);
         query.setParameter("gOperationPk", gOperationPk);
         query.setParameter("gUiElementPk", gUiElementPk);
+        if(modulePk != null) {
+            query.setParameter( "modulePk", modulePk);
+        }
         List<OperationTimeLapseData> result = query.list();
         return result;
     }
-    
+
     public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk, long opCodeRevision) {
+        return getOperationTimeLapseList(gOperationPk, gUiElementPk, opCodeRevision, null);
+    }
+    
+    public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk, long opCodeRevision, Long modulePk) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(1024);
@@ -1209,16 +1273,49 @@ public class CustomElementDAO extends BaseDAO {
         sb.append(" INNER JOIN ");
         sb.append(" (SELECT MAX(X.OP_CODE_REVISION) AS OP_CODE_REVISION");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA X");
-        sb.append(" WHERE X.G_OPERATION_PK = :gOperationPk AND X.G_UI_ELEMENT_PK = :gUiElementPk");
+        sb.append(" WHERE X.G_OPERATION_PK = :gOperationPk AND X.G_UI_ELEMENT_PK = :gUiElementPk AND ");
+        if(modulePk != null) {
+            sb.append(" X.MODULE_PK = :modulePk");
+        } else {
+            sb.append(" X.MODULE_PK IS NULL");
+        }
         sb.append(" AND X.OP_CODE_REVISION <= :opCodeRevision) B");
         sb.append(" ON A.OP_CODE_REVISION = B.OP_CODE_REVISION");
-        sb.append(" WHERE A.G_OPERATION_PK = :gOperationPk AND A.G_UI_ELEMENT_PK = :gUiElementPk");
+        sb.append(" WHERE A.G_OPERATION_PK = :gOperationPk AND A.G_UI_ELEMENT_PK = :gUiElementPk AND ");
+        if(modulePk != null) {
+            sb.append(" A.MODULE_PK = :modulePk");
+        } else {
+            sb.append(" A.MODULE_PK IS NULL");
+        }
         
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(OperationTimeLapseData.class);
         query.setParameter("gOperationPk", gOperationPk);
         query.setParameter("gUiElementPk", gUiElementPk);
         query.setParameter("opCodeRevision", opCodeRevision);
+        if(modulePk != null) {
+            query.setParameter("modulePk", modulePk);
+        }
+        List<OperationTimeLapseData> result = query.list();
+        return result;
+    }
+
+    public List<OperationTimeLapseData> getTimeLapseOperationDataByModulePkList(List<Long> modulePkList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT *\n");
+        sb.append(" FROM OPERATION_TIME_LAPSE_DATA A\n");
+        sb.append(" WHERE A.MODULE_PK  in (:modulePkList)\n");
+        sb.append(" AND A.OP_CODE_REVISION  = (\n");
+        sb.append(" SELECT MAX(B.OP_CODE_REVISION)\n");
+        sb.append(" FROM OPERATION_TIME_LAPSE_DATA B\n");
+        sb.append(" WHERE B.MODULE_PK = A.MODULE_PK )\n");
+
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(OperationTimeLapseData.class);
+        query.setParameterList( "modulePkList", modulePkList);
         List<OperationTimeLapseData> result = query.list();
         return result;
     }
@@ -1342,7 +1439,7 @@ public class CustomElementDAO extends BaseDAO {
         return response;
     }
     
-    public List<OperationTimeLapseBatchDataDTO> getOperationTimeLapseBatchList(long gOperationPk, long gUiElementPk, long opCodeRevision, long snsn) {
+    public List<OperationTimeLapseBatchDataDTO> getOperationTimeLapseBatchList(long gOperationPk, long gUiElementPk, long opCodeRevision, long snsn, Long modulePk) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(1024);
@@ -1355,25 +1452,36 @@ public class CustomElementDAO extends BaseDAO {
         sb.append(" A.STEP_ORDER,");
         sb.append(" A.SUB_STEP_ORDER,");
         sb.append(" OP_TIME_LAPSE_BATCH_REL.BATCH_NUMBER,");
-        sb.append(" OP_TIME_LAPSE_BATCH_REL.OP_COLLECTION_BATCH_NUMBER");
+        sb.append(" OP_TIME_LAPSE_BATCH_REL.OP_COLLECTION_BATCH_NUMBER,");
+        sb.append(" A.MODULE_PK");
         sb.append("  FROM OPERATION_TIME_LAPSE_DATA A");
         sb.append(" INNER JOIN ");
         sb.append(" (SELECT MAX(X.OP_CODE_REVISION) AS OP_CODE_REVISION");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA X");
         sb.append(" WHERE X.G_OPERATION_PK = :gOperationPk AND X.G_UI_ELEMENT_PK = :gUiElementPk");
-        sb.append(" AND X.OP_CODE_REVISION <= :opCodeRevision) B");
+        sb.append(" AND X.OP_CODE_REVISION <= :opCodeRevision");
+        if(modulePk != null) {
+            sb.append(" AND X.MODULE_PK = :modulePk");
+        }
+        sb.append(" ) B\n");
         sb.append(" ON A.OP_CODE_REVISION = B.OP_CODE_REVISION");
         sb.append(" LEFT JOIN ");
         sb.append(" OP_TIME_LAPSE_BATCH_REL OP_TIME_LAPSE_BATCH_REL");
         sb.append(" ON A.OPERATION_TIME_LAPSE_DATA_PK = OP_TIME_LAPSE_BATCH_REL.OPERATION_TIME_LAPSE_DATA_PK");
         sb.append(" AND OP_TIME_LAPSE_BATCH_REL.SNSN = :snsn");
         sb.append(" WHERE A.G_OPERATION_PK = :gOperationPk AND A.G_UI_ELEMENT_PK = :gUiElementPk");
-        
+        if(modulePk != null) {
+            sb.append(" AND A.MODULE_PK = :modulePk \n");
+        }
+
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("gOperationPk", gOperationPk);
         query.setParameter("gUiElementPk", gUiElementPk);
         query.setParameter("opCodeRevision", opCodeRevision);
         query.setParameter("snsn", snsn);
+        if(modulePk != null) {
+            query.setParameter("modulePk", modulePk);
+        }
         List<Object[]> queryResponse = query.list();
         List<OperationTimeLapseBatchDataDTO> result = new ArrayList<>();
         for ( Object item[] : queryResponse ) {
@@ -1397,6 +1505,8 @@ public class CustomElementDAO extends BaseDAO {
             index++;
             dto.setBatchNumber((String) item[index++] );
             dto.setOpCollectionBatchNumber((String) item[index++] );
+            dto.setModulePk(item[index] != null ? ((BigDecimal) item[index]).longValue() : null);
+            index++;
             result.add(dto);
         }
         
@@ -1786,5 +1896,67 @@ public class CustomElementDAO extends BaseDAO {
 
         return query.uniqueResult();
 
+    }
+
+    public Long getNextPieceSequenceNumber( long snsn, String batchNumber, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select MAX(PIECE_SEQUENCE) ");
+        sql.append(" from SN_CUSTOM_DATA ");
+        sql.append(" where SNSN = :snsn ");
+        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("snsn", snsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        Number result = (Number) query.uniqueResult();
+        if (result == null) {
+            result = 1L;
+        } else {
+            result = result.longValue()+1;
+        }
+        return result.longValue();
+    }
+
+
+    public List<SnCustomData> getSnCustomElementsPieceData(long snsn, List<Long> elementIdList, String batchNumber, String serialNum, Long pieceSequence, String businessUnit, String screenName) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                "FROM SN_CUSTOM_DATA A\n" +
+                "LEFT JOIN SN_CUSTOM_DATA B\n" +
+                "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
+                "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
+                "AND A.SNSN        = B.SNSN\n" +
+                "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
+                "AND ((A.PIECE_SEQUENCE  = B.PIECE_SEQUENCE) OR (A.PIECE_SEQUENCE IS NULL))\n" +
+                "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
+        sql.append("AND A.REVISION    < B.REVISION\n" +
+                "WHERE B.REVISION  IS NULL\n" +
+                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                "AND A.BUSINESS_UNIT = :businessUnit\n" +
+                "AND A.BATCH_NUMBER = :batchNumber\n" +
+                "AND A.SERIAL_NUM = :serialNum\n" +
+                "AND A.R_STATUS = 'A'\n");
+        if(pieceSequence != null) {
+            sql.append("AND A.PIECE_SEQUENCE = :pieceSequence \n");
+        }
+        sql.append("AND A.SNSN = :snsn \n");
+        sql.append("AND A.SCREEN_NAME = :screenName \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SnCustomData.class);
+        query.setParameter("batchNumber", batchNumber);
+        query.setParameter("serialNum", serialNum);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("elementIdList", elementIdList);
+        if (pieceSequence != null) {
+            query.setParameter("pieceSequence", pieceSequence);
+        }
+        query.setParameter("snsn", snsn);
+        if(!StringHelper.isNullorEmpty(screenName)){
+            query.setParameter("screenName", screenName);
+        }
+        List<SnCustomData> result = query.list();
+        return result;
     }
 }

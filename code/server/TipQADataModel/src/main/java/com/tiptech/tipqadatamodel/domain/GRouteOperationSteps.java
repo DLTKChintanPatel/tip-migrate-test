@@ -54,6 +54,7 @@ public class GRouteOperationSteps  extends DomainBase {
      private String mrpRouteRev;
      private String alternate;
      private Long alternateGrp;
+     private String operator;
     private Long GOperationHistPk;
 
      // non-db field
@@ -356,6 +357,14 @@ public class GRouteOperationSteps  extends DomainBase {
         this.alternateGrp = alternateGrp;
     }
 
+    public String getOperator() {
+        return operator;
+    }
+
+    public void setOperator(String operator) {
+        this.operator = operator;
+    }
+
     public String getCloneAssociatedSpecInst() {
         return cloneAssociatedSpecInst;
     }
@@ -366,7 +375,7 @@ public class GRouteOperationSteps  extends DomainBase {
 
     @Override
     public String toString() {
-        return "GRouteOperationSteps{" + "GRouteOperationStepsPk=" + GRouteOperationStepsPk + ", routeCode=" + routeCode + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", routeRev=" + routeRev + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", hostItemid=" + hostItemid + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeNumber=" + routeNumber + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", routingSequenceId=" + routingSequenceId + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", opcodeRevision=" + opcodeRevision + '}';
+        return "GRouteOperationSteps{" + "GRouteOperationStepsPk=" + GRouteOperationStepsPk + ", routeCode=" + routeCode + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", routeRev=" + routeRev + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", hostItemid=" + hostItemid + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeNumber=" + routeNumber + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", routingSequenceId=" + routingSequenceId + ", opControlInspection=" + opControlInspection + ", opControlInspection=" + opControlInspection + ",opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", operator=" + operator + ", opcodeRevision=" + opcodeRevision + '}';
     }
 }
 

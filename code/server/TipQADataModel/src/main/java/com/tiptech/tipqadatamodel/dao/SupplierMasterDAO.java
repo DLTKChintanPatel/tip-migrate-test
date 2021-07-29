@@ -1,4 +1,4 @@
-// LINT_TAG 1C0FAE7042CE711989520CB4ABF1C6885F4067B7F4CD2D6197E42EB293E55B2C
+// LINT_TAG 93C8729B8145A1323923E93244D5BB158CF9766129F98110E9E6165BD6E5EDCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -280,7 +280,7 @@ public class SupplierMasterDAO {
         }
 
         sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n"); //70
-//        sql.append(", G_VENDOR_REPORT_SETUP.LETTER_GROUP \n"); //71
+        sql.append(", gvrs.LETTER_GROUP \n"); //71
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -307,6 +307,11 @@ public class SupplierMasterDAO {
         }
         sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
         sql.append(" and vrqm.RATING_TYPE = 'S' \n");
+
+        sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP gvrs on gvrs.SUPPLIER = vr.V_NUMBER and  gvrs.BUSINESS_UNIT = vr.BUSINESS_UNIT  ");
+        if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            sql.append(" AND gvrs.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+        }
 
         sql.append(" LEFT JOIN G_VENDOR_SURVEY G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
@@ -450,8 +455,8 @@ public class SupplierMasterDAO {
             supplier.setDateLastSurveyed((item[startIndexForAdditionalFields] != null) ? (Date) item[startIndexForAdditionalFields] : null);
             startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
 
-//            supplier.setPrintGroup((item[startIndexForAdditionalFields] != null) ? (String) item[startIndexForAdditionalFields] : null);
-//            startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
+            supplier.setPrintGroup((String) item[startIndexForAdditionalFields]);
+            startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
@@ -1075,6 +1080,7 @@ public class SupplierMasterDAO {
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS_AUDIT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_QIC_RANKS", "SUPPLIER_NUMBER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_QIC_RANKS_AUDIT", "SUPPLIER_NUMBER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_DM_VENDOR_REL_HIST", "SUPPLIER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_DM_VENDOR_REL", "SUPPLIER", false);
             deleteDefaultRecords(session, defaultSiteCode, businessUnit, "CA_SUPREC_POP_DETAIL", "SUPPLIER", false);

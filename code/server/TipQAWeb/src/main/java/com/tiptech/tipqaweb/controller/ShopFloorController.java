@@ -1,4 +1,4 @@
-// LINT_TAG 10B16B3462E778A35007EFBF02FFEA07FD7CCF2ED34F3A056AC4D35E0DEA9A0
+// LINT_TAG 58BF45AEBA6E2027CA0724D599E3539B121BABE8182F61B2382B5BC699FA89B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
@@ -35,6 +36,7 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
@@ -384,6 +386,20 @@ public class ShopFloorController {
                 req.getSfeClock().setClockFromMachine(machineName);
                 response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
             }
+        } catch (Exception e) {
+            response = new SfeClockOnOffResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Unexpected exception: " + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveMultiClockOffRecords", method = RequestMethod.PUT)
+    public @ResponseBody
+    SfeClockOnOffResponseDTO saveMultiClockOffRecords(@RequestBody SaveClockOffRequestDTO req) {
+        SfeClockOnOffResponseDTO response = null;
+        try {
+            response = shopFloorService.saveMultiClockOffRecords(req);
         } catch (Exception e) {
             response = new SfeClockOnOffResponseDTO();
             logger.error(e.getMessage(), e);
@@ -1550,6 +1566,21 @@ public class ShopFloorController {
         } catch(Exception ex) {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getMultipleOperationClockWarningData", method = RequestMethod.PUT)
+    public GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(@RequestBody SFEClockRequestDTO req) {
+        GetSfeMultipleOperarionClockWarningDataResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = shopFloorService.getSfeMultipleOperarionClockWarningData(req);
+            }
+        } catch (Exception e) {
+            response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

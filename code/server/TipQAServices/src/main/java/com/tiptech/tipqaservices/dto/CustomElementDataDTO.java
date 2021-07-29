@@ -34,6 +34,8 @@ public class CustomElementDataDTO {
     private Long elapsedTime;
     private long elementId;
     private long GUiElementsFk;
+    private Long pieceSequence;
+    private boolean isNewPieceDataRow;
 
     public String getTextValue() {
         return textValue;
@@ -131,5 +133,20 @@ public class CustomElementDataDTO {
         this.GUiElementsFk = GUiElementsFk;
     }
 
+    public Long getPieceSequence() {
+        return pieceSequence;
+    }
+
+    public void setPieceSequence(Long pieceSequence) {
+        this.pieceSequence = pieceSequence;
+    }
+
+    public boolean isIsNewPieceDataRow() {
+        return isNewPieceDataRow;
+    }
+
+    public void setIsNewPieceDataRow(boolean isNewPieceDataRow) {
+        this.isNewPieceDataRow = isNewPieceDataRow;
+    }
 
 }
