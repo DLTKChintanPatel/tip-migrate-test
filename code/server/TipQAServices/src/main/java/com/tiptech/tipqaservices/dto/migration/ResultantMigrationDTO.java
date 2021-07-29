@@ -67,6 +67,7 @@ public class ResultantMigrationDTO {
     private List<ApqProcessReport> apqProcessReportList = new ArrayList<>();
     private List<GFactoryCode> gFactoryCodeList = new ArrayList<>();
     private List<GUiElements> gUiElementsList = new ArrayList<>();
+    private List<DmTypeMigrationDTO> dmTypeList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -330,5 +331,13 @@ public class ResultantMigrationDTO {
 
     public void setgFactoryCodeList(List<GFactoryCode> gFactoryCodeList) {
         this.gFactoryCodeList = gFactoryCodeList;
+    }
+
+    public List<DmTypeMigrationDTO> getDmTypeList() {
+        return dmTypeList;
+    }
+
+    public void setDmTypeList(List<DmTypeMigrationDTO> dmTypeList) {
+        this.dmTypeList = dmTypeList;
     }
 }

@@ -25,7 +25,6 @@ import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmType;
-import com.tiptech.tipqadatamodel.domain.DmTypeExt;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
@@ -54,24 +53,16 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
-import com.tiptech.tipqadatamodel.dto.*;
-
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.zip.ZipOutputStream;
-
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmProcessReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
@@ -93,6 +84,7 @@ import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.migration.DmTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.GAqlSampleMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GAutoLevelMigrationDTO;
@@ -104,6 +96,7 @@ import com.tiptech.tipqaservices.dto.migration.MigrationAttachmentDTO;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.migration.AttachmentMigrationService;
+import com.tiptech.tipqaservices.service.migration.DmTypeMigrationService;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -112,6 +105,20 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.ServletContext;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.FileUtils.readListFromFile;
 import static com.tiptech.tipqadatamodel.util.FileUtils.writeNonEmptyListAsJsonFile;
@@ -189,7 +196,10 @@ public class ImportExportBuSettingsService {
     private SupplierCategoryService supplierCategoryService;
 
     @Autowired
-    private AttachmentMigrationService attachmentMigrationService;
+    private DmTypeMigrationService dmTypeMigrationService;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -305,101 +315,7 @@ public class ImportExportBuSettingsService {
         return response;
     }
 
-//    public ExportTypeSettingsResponseDTO exportBuSettings(ExportBuSettingsRequestDTO request) throws Exception {
-//        ExportTypeSettingsResponseDTO responseDTO = new ExportTypeSettingsResponseDTO();
-//        responseDTO.setBuSettingsTypeRelation(new BuSettingsTypeRelationDTO());
-//        String businessUnit = request.getBusinessUnit();
-//        List<String> buList = new ArrayList<>();
-//        buList.add(businessUnit);
-//        List<String> approvalKeys = new ArrayList<>();
-//        Set<String> notificationTemplateSet = new HashSet<>();
-//
-//        if ("T".equals(request.getExportDmType())) {
-//            responseDTO.setDmTypeDataList(exportDmData(request.getDmTypeList(), approvalKeys, notificationTemplateSet, responseDTO, businessUnit));
-//        }
-//
-//        if (!approvalKeys.isEmpty()) {
-//            exportApprovalGroup(responseDTO, approvalKeys, buList);
-//        }
-//
-//        if(!notificationTemplateSet.isEmpty()) {
-//            exportNotificationTemplate(responseDTO, notificationTemplateSet, businessUnit);
-//        }
-//
-//        return responseDTO;
-//    }
-
-    private void getApprovalKeysFromDmCatToApprovals(List<DmCatToAprovals> dmCatToApprovalsList, List<String> approvalKeys) {
-        List<String> newApprovalKeys = dmCatToApprovalsList.stream()
-                .distinct()
-                .filter(item -> !approvalKeys.contains(item.getApprovalGroup()))
-                .map(item -> item.getApprovalGroup())
-                .collect(Collectors.toList());
-
-        approvalKeys.addAll(newApprovalKeys);
-    }
-
-    private List<DmTypeDataDTO> exportDmData(List<String> dmTypes, List<String> approvalKeys,
-                                             Set<String> notificationTemplateSet,
-                                             ExportTypeSettingsResponseDTO responseDTO,
-                                             String businessUnit) throws Exception {
-        List<DmTypeDataDTO> dmTypeDataList = new ArrayList<>();
-        List<String> buList = new ArrayList<>();
-        buList.add(businessUnit);
-        List<DmType> dmTypeList = dmTypeDAO.getDMTypesToCreate(buList, dmTypes);
-        List<DmTypeToAprovals> approvalList = dmTypeDAO.getDmTypeAprovalList(businessUnit, dmTypes);
-        List<DmTypeToCatRel> dmTypeToCatRelList = dmCategoryDAO.getDmTypeToCateRelList(businessUnit, dmTypes);
-        List<String> dmCategoryCodeKeys = new ArrayList<>();
-        Set<String> dmProcessReportHeaderSet = new HashSet<>();
-
-        if (!isNull(approvalList) && approvalList.size()> 0) {
-            List<String> newApprovalKeys = getApprovalKeysFromDmTypeToAprovals(approvalList, approvalKeys);
-            approvalKeys.addAll(newApprovalKeys);
-        }
-
-        if (!dmTypeToCatRelList.isEmpty()) {
-            List<String> newDmCategoryCodeKeys = getDmCategoryKeysFromDmTypeToCatRels(dmTypeToCatRelList, dmCategoryCodeKeys);
-            dmCategoryCodeKeys.addAll(newDmCategoryCodeKeys);
-        }
-
-        for(DmType dmType: dmTypeList) {
-            DmTypeDataDTO dmTypeData = new DmTypeDataDTO();
-            BeanUtils.copyProperties(dmTypeData, dmType);
-
-            if (!isNull(approvalList) && approvalList.size() > 0) {
-                List<DmTypeToAprovals> dmTypeToAprovals = approvalList.stream()
-                        .filter(item -> item.getDmTypeCode().equals(dmType.getDmTypeCode()))
-                        .collect(Collectors.toList());
-                dmTypeData.setDmTypeToAprovals(dmTypeToAprovals);
-            }
-
-            if (!isNull(dmTypeToCatRelList.isEmpty()) && dmTypeToCatRelList.size() > 0) {
-                List<DmTypeToCatRel> dmTypeToCatRels = dmTypeToCatRelList.stream()
-                        .filter(item -> item.getDmTypeCode().equals(dmType.getDmTypeCode()))
-                        .collect(Collectors.toList());
-                dmTypeData.setDmTypeToCatRels(dmTypeToCatRels);
-            }
-
-            dmProcessReportHeaderSet.add(dmTypeData.getRptHeader());
-
-            DmTypeExt dmTypeExt = dmTypeData.getDmTypeExt();
-            notificationTemplateSet.add(dmTypeExt.getNotiTempltReassigned());
-            notificationTemplateSet.add(dmTypeExt.getNotiTempltWarnUser());
-            notificationTemplateSet.add(dmTypeExt.getNotiTempltEscalation());
-
-            dmTypeDataList.add(dmTypeData);
-        }
-
-        if (!dmCategoryCodeKeys.isEmpty()) {
-            exportDmCategory(responseDTO, dmCategoryCodeKeys, approvalKeys, buList);
-        }
-
-        if (!dmProcessReportHeaderSet.isEmpty()) {
-            exportDmProcessReportHeader(responseDTO, dmProcessReportHeaderSet, buList);
-        }
-
-        return dmTypeDataList;
-    }
+    /* Start of import export logic */
 
     // TODO Make this function generalized for use in other modules and parameters
     private List<String> getApprovalKeysFromDmTypeToAprovals(List<DmTypeToAprovals> approvalList, List<String> approvalKeys) {
@@ -422,45 +338,6 @@ public class ImportExportBuSettingsService {
         return newDmCategoryCodeKeys;
     }
 
-    private void exportDmCategory(ExportTypeSettingsResponseDTO responseDTO, List<String> dmCategoryCodeKeys,
-                                  List<String> approvalKeys, List<String> businessUnitList) {
-        if (!dmCategoryCodeKeys.isEmpty()) {
-            List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(dmCategoryCodeKeys, businessUnitList);
-            List<DmCatToAprovals> dmCatToApprovalsList = dmCategoryDAO.getDmCatToApprovals(dmCategoryCodeKeys, businessUnitList);
-            responseDTO.getBuSettingsTypeRelation().setDmCategories(dmCategoryList);
-            responseDTO.getBuSettingsTypeRelation().setDmCatToAprovals(dmCatToApprovalsList);
-
-            if (!dmCatToApprovalsList.isEmpty()) {
-                getApprovalKeysFromDmCatToApprovals(dmCatToApprovalsList, approvalKeys);
-            }
-        }
-    }
-
-    private void exportDmProcessReportHeader(ExportTypeSettingsResponseDTO responseDTO, Set<String> dmProcessReportHeaderSet, List<String> businessUnitList) {
-        List<String> dmProcessReportHeaders = new ArrayList<>();
-        dmProcessReportHeaders.addAll(dmProcessReportHeaderSet);
-        List<DmProcessReport> dmProcessReports = dmProcessReportDAO.getDmProcessReportList(dmProcessReportHeaders, businessUnitList);
-        responseDTO.getBuSettingsTypeRelation().setDmProcessReports(dmProcessReports);
-    }
-
-    private void exportNotificationTemplate(ExportTypeSettingsResponseDTO responseDTO, Set<String> notificationTemplateSet, String businessUnit) {
-        List<String> notificationTemplates = new ArrayList<>();
-        notificationTemplates.addAll(notificationTemplateSet);
-
-        List<GNotificationTemplate> gNotificationTemplates = notificationTemplateDAO.getNotificationTemplateList(notificationTemplates, businessUnit);
-        for (GNotificationTemplate gNotificationTemplate: gNotificationTemplates) {
-            gNotificationTemplate.setContentText(gNotificationTemplate.getContent());
-        }
-        responseDTO.getBuSettingsTypeRelation().setgNotificationTemplates(gNotificationTemplates);
-    }
-
-    private void exportApprovalGroup(ExportTypeSettingsResponseDTO responseDTO, List<String> approvalKeys, List<String> businessUnitList) {
-        List<GApprGroups> gApprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(approvalKeys, businessUnitList);
-        List<GApprGroupsToLoginRel> groupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(approvalKeys, businessUnitList);
-        responseDTO.getBuSettingsTypeRelation().setgApprGroups(gApprGroupsList);
-        responseDTO.getBuSettingsTypeRelation().setGroupsToLoginRels(groupsToLoginRels);
-    }
-//
 //    public BaseDTO importBuSettings(ExportTypeSettingsResponseDTO importObject) throws Throwable{
 //        BaseDTO response = new BaseDTO();
 //
@@ -724,6 +601,12 @@ public class ImportExportBuSettingsService {
     }
 
     private void exportDataFromDbToMigrationDto(ResultantMigrationDTO migrationDTO, ExportTracker exportTracker) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(exportTracker.getBusinessUnit());
+        dmTypeMigrationService.exportBatch(migrationDTO,
+                exportTracker,
+                new HashSet<>(exportTracker.getRequestParams().getDmTypeList()),
+                businessUnitList
+        );
         // TODO: export types
     }
 
@@ -733,6 +616,7 @@ public class ImportExportBuSettingsService {
 
     public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws IOException {
         ExportTracker tracker = new ExportTracker();
+        tracker.setRequestParams(req);
         tracker.setBusinessUnit(req.getBusinessUnit());
         tracker.setParentDirPath(getParentDirForMigration());
         tracker.setTemporaryZipDirPath(getTemporaryFolderNameForBuSettings(tracker.getBusinessUnit(), tracker.getParentDirPath(), true));
@@ -782,7 +666,7 @@ public class ImportExportBuSettingsService {
                 com.tiptech.tipqadatamodel.util.FileUtils.unzip(file, importTracker.getTemporaryExtractDirPath());
                 ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
                 populateMigrationDtoFromExtractedFolder(importTracker, migrationDTO);
-                attachmentMigrationService.populateAttachmentGrpMapForImport(importTracker, migrationDTO);
+                AttachmentMigrationService.populateAttachmentGrpMapForImport(importTracker, migrationDTO);
                 importDataFromMigrationDtoToDb(migrationDTO, importTracker);
             } catch (IOException | ClassNotFoundException e) {
                 e.printStackTrace();
@@ -843,6 +727,7 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApqProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgFactoryCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GFactoryCode.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgUiElementsList(), MigrationEnums.BU_MIGRATION_OBJECTS.GUiElements.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmType.getFileName());
     }
 
     public void populateMigrationDtoFromExtractedFolder(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) throws IOException, ClassNotFoundException {
@@ -880,6 +765,7 @@ public class ImportExportBuSettingsService {
         migrationDTO.setApqProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName() + ".json", ApqProcessReport.class));
         migrationDTO.setgFactoryCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GFactoryCode.getFileName() + ".json", GFactoryCode.class));
         migrationDTO.setgUiElementsList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GUiElements.getFileName() + ".json", GUiElements.class));
+        migrationDTO.setDmTypeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmType.getFileName() + ".json", DmTypeMigrationDTO.class));
         System.out.println(migrationDTO);
     }
 

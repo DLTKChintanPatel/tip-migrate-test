@@ -1,6 +1,8 @@
 // LINT_TAG 742C762BD547EE197BBABD13C24781F7B76A50414A83684670C4636A3F17F701
 package com.tiptech.tipqaservices.dto.migration;
 
+import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -8,6 +10,7 @@ public class ExportTracker {
     private String businessUnit;
     private String parentDirPath;
     private String temporaryZipDirPath;
+    private ExportBuSettingsRequestDTO requestParams;
 
     private Set<String> notificationTemplateSet = new HashSet<>();
     private Set<String> taskCodeSet = new HashSet<>();
@@ -40,9 +43,17 @@ public class ExportTracker {
     private Set<String> attachmentSet = new HashSet<>();
     private Set<String> factoryCodeSet = new HashSet<>();
     private Set<Long> customeElementPkSet = new HashSet<>();
+    private Set<String> dmTypeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
+    public ExportBuSettingsRequestDTO getRequestParams() {
+        return requestParams;
+    }
+
+    public void setRequestParams(ExportBuSettingsRequestDTO requestParams) {
+        this.requestParams = requestParams;
+    }
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -326,5 +337,13 @@ public class ExportTracker {
 
     public void setFactoryCodeSet(Set<String> factoryCodeSet) {
         this.factoryCodeSet = factoryCodeSet;
+    }
+
+    public Set<String> getDmTypeSet() {
+        return dmTypeSet;
+    }
+
+    public void setDmTypeSet(Set<String> dmTypeSet) {
+        this.dmTypeSet = dmTypeSet;
     }
 }

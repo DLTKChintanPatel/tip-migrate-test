@@ -33,6 +33,9 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
     private DMCategoryDAO dmCategoryDAO;
 
     @Autowired
+    private ApprovalGroupMigrationService approvalGroupMigrationService;
+
+    @Autowired
     private DateUtils dateUtils;
 
     @Autowired
@@ -50,6 +53,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
                 .collect(Collectors.toSet());
 
         try {
+            exportTracker.getCategoryCodeSet().addAll(newDmCategoryCodes);
             List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(new ArrayList<>(newDmCategoryCodes), businessUnitList);
             List<DmCatToAprovals> dmCatToApprovalsList = dmCategoryDAO.getDmCatToApprovals(new ArrayList<>(newDmCategoryCodes), businessUnitList);
             for (DmCategory dmCategory : dmCategoryList) {
@@ -57,11 +61,10 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
                         filter(catToAppr -> catToAppr.getDmCategory().equals(dmCategory.getDmCategory())).
                         collect(Collectors.toList());
 
-                addApprovalKeysFromDmCatToApprovals(catToAprovals, exportTracker);
+                addApprovalFromDmCatToApprovals(resultantMigrationDTO, catToAprovals, exportTracker, businessUnitList);
                 dmCategory.setDmCatToApprovalsList(catToAprovals);
 
                 resultantMigrationDTO.getDmCategoryList().add(dmCategory);
-                exportTracker.getCauseCodeSet().add(dmCategory.getDmCategory());
                 newDmCategoryCodes.remove(dmCategory.getDmCategory());
                 exportTracker.logExportSuccess(recordType, dmCategory.getDmCategory() + ", DM");
             }
@@ -75,7 +78,10 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
         return  isSuccess;
     }
 
-    private void addApprovalKeysFromDmCatToApprovals(List<DmCatToAprovals> dmCatToApprovalsList, ExportTracker resultantExportSet) {
+    private void addApprovalFromDmCatToApprovals(ResultantMigrationDTO resultantMigrationDTO,
+                                                 List<DmCatToAprovals> dmCatToApprovalsList,
+                                                 ExportTracker tracker,
+                                                 List<String> businessUnitList) {
         if(dmCatToApprovalsList.isEmpty())
         {
             return;
@@ -83,8 +89,9 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
         List<String> approvalKeys = dmCatToApprovalsList.stream()
                 .map(DmCatToAprovals::getApprovalGroup)
                 .collect(Collectors.toList());
-
-        resultantExportSet.getApprovalGroupSet().addAll(approvalKeys);
+        if(!approvalKeys.isEmpty()) {
+            approvalGroupMigrationService.exportBatch(resultantMigrationDTO, tracker, approvalKeys, businessUnitList);
+        }
     }
 
     private Map<String, DmCategory> getExistingDmCategoryCodeMap(List<DmCategory> categoryCodesToExportList, List<String> businessUnitList) {

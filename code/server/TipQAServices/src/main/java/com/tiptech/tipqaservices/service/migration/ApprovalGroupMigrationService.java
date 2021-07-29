@@ -53,12 +53,12 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                 .collect(Collectors.toSet());
 
         try {
+            exportTracker.getApprovalGroupSet().addAll(newApprGrps);
             List<GApprGroups> apprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(new ArrayList<>(newApprGrps), businessUnitList);
             List<GApprGroupsToLoginRel> apprGroupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(new ArrayList<>(newApprGrps), businessUnitList);
             resultantMigrationDTO.setApprGroupsToLoginRelList(apprGroupsToLoginRels);
             for (GApprGroups gApprGroups : apprGroupsList) {
                 resultantMigrationDTO.getApprGroupList().add(gApprGroups);
-                exportTracker.getApprovalGroupSet().remove(gApprGroups.getApprovalGroup());
                 newApprGrps.remove(gApprGroups.getApprovalGroup());
                 exportTracker.logExportSuccess(recordType, gApprGroups.getApprovalGroup());
             }

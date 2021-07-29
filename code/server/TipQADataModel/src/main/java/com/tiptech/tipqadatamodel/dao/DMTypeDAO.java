@@ -105,10 +105,10 @@ public class DMTypeDAO extends BaseDAO{
         return resList;
     }
 
-    public List<DmTypeToAprovals> getDmTypeAprovalList ( String businessUnit, List<String> typeCodes ) {
+    public List<DmTypeToAprovals> getDmTypeApprovalList(List<String> businessUnitList, List<String> typeCodes ) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", typeCodes));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
 
         List<DmTypeToAprovals> response = queryList(DmTypeToAprovals.class, conditions);
         return response;
@@ -426,10 +426,14 @@ public class DMTypeDAO extends BaseDAO{
     }
 
     public List<DmType> getDMTypesToCreate(List<String> businessUnit, List<String> dmTypesToCreate) {
+        return getDMTypes(businessUnit, dmTypesToCreate, false);
+    }
+
+    public List<DmType> getDMTypes(List<String> businessUnit, List<String> dmTypes, boolean forceFilter) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
-        if (dmTypesToCreate.size() > 0) {
-            conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", dmTypesToCreate));
+        if (dmTypes.size() > 0 || forceFilter) {
+            conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", dmTypes));
         }
         List<DmType> dmTypeList = queryList(DmType.class, conditions);
         return dmTypeList;

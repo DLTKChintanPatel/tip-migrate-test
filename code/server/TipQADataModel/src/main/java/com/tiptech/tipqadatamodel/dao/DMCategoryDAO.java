@@ -10,7 +10,6 @@ import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
-import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -334,11 +333,11 @@ public class DMCategoryDAO extends BaseDAO {
         return response;
     }
 
-    public List<DmTypeToCatRel> getDmTypeToCateRelList(String businessUnit, List<String> dmTypeList) {
+    public List<DmTypeToCatRel> getDmTypeToCateRelList(List<String> businessUnitList, List<String> dmTypeList) {
         List<DmTypeToCatRel> dmTypeToCatRelList = null;
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", dmTypeList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         dmTypeToCatRelList = queryList(DmTypeToCatRel.class, conditions);
 
         return dmTypeToCatRelList;

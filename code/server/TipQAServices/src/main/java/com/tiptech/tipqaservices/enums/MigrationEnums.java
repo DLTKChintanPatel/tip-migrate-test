@@ -36,6 +36,7 @@ public final class MigrationEnums {
         AttachmentRequestDTO("attachmentrequestdto"),
         ApqProcessReport("apqprocessreport"),
         GFactoryCode("gfactorycode"),
+        DmType("dmTypeList"),
         GUiElements("guielements");
         private final String fileName;
         BU_MIGRATION_OBJECTS (String fileName) {

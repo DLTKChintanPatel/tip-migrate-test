@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.FileUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
@@ -18,9 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 @Service(value = "AttachmentMigrationService")
 public class AttachmentMigrationService extends BaseMigrationService {
@@ -30,7 +29,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
     @Autowired
     AttachmentsService attachmentsService;
 
-    private String getKey(long attachmentGrp, String moduleType, String businessUnit) {
+    private static String getKey(long attachmentGrp, String moduleType, String businessUnit) {
         return attachmentGrp + "#" + moduleType + "#" + businessUnit;
     }
 
@@ -190,16 +189,11 @@ public class AttachmentMigrationService extends BaseMigrationService {
         );
     }
 
-    public void populateAttachmentGrpMapForImport(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) {
-        Map<String, List<MigrationAttachmentDTO>> attachmentGrpMap = importTracker.getAttachmentListByAttachmentKey();
+    public static void populateAttachmentGrpMapForImport(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) {
         if (migrationDTO.getAttachments() != null && !migrationDTO.getAttachments().isEmpty()) {
-            for (MigrationAttachmentDTO attachmentDTO : migrationDTO.getAttachments()) {
-                String key = getKey(attachmentDTO.getAttachmentGrp(), attachmentDTO.getModuleType(), attachmentDTO.getBusinessUnit());
-                if (!attachmentGrpMap.containsKey(key)) {
-                    attachmentGrpMap.put(key, new ArrayList<>());
-                }
-                attachmentGrpMap.get(key).add(attachmentDTO);
-            }
+            importTracker.setAttachmentListByAttachmentKey(
+                    ListUtils.groupList(migrationDTO.getAttachments(), attachment -> getKey(attachment.getAttachmentGrp(), attachment.getModuleType(), attachment.getBusinessUnit()))
+            );
         }
     }
 }
