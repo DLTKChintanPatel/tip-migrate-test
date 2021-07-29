@@ -1,4 +1,4 @@
-// LINT_TAG EDCB37754255F8253A3C06FF65491E3406B2C2663F54A02C625F4B1577A376CB
+// LINT_TAG F3D0D46647C1A0C3A9A9AC83817726415A0E205436B8BAF7902138F44D5BB125
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -74,6 +74,7 @@ class CharManagementController extends ComponentController {
             this.inputElem.addEventListener('change', function (evt) {
                 self.domain.fileRef = evt.target.files[0];
                 self.initNewRecord(self, self.domain.fileRef.name);
+                self.inputElem.value = '';
             }, false);
         }
         this.inputElem.click();
