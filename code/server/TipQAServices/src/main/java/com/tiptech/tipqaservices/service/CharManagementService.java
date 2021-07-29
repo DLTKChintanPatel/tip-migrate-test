@@ -1,4 +1,4 @@
-// LINT_TAG 9FC6467E18E0FE326D5F860D7A8A004A33F7A7B2ED6A92811496F2638B763516
+// LINT_TAG 7A69739F4B45C2BE60DDED42274BB6EF2E0D1D47F7AD807D882F6241A7B5DB57
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -42,8 +42,10 @@ import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -151,15 +153,7 @@ public class CharManagementService {
         List<GCharMngmntBubbles> bubblesToSave = new ArrayList<>();
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
             for (GCharMngmntBubbleResultDTO bubble : bubblesList) {
-                GCharMngmntBubbles bubbleToSave = new GCharMngmntBubbles();
-                BeanUtils.copyProperties(bubble, bubbleToSave);
-                bubbleToSave.setRevision(bubbleToSave.getgCharMngmntBubblesPk() == 0L ? 1L : bubbleToSave.getRevision() + 1L);
-                bubbleToSave.setWhoModified(userInfo.getLoginId());
-                bubbleToSave.setDateModified(curDate);
-                bubbleToSave.setBubbleLocation(StringHelper.stringToClob(bubble.getBubbleLocationString()));
-                bubbleToSave.setBubbleText(StringHelper.stringToClob(bubble.getBubbleTextString()));
-                bubbleToSave.setCharDimProperties(StringHelper.stringToClob(bubble.getCharDimPropertiesString()));
-                bubblesToSave.add(bubbleToSave);
+                bubblesToSave.add(prepareBubbleToSave(bubble, curDate));
             }
         }
         charManagementDAO.saveOrUpdateCharManagement(record, newRecord, bubblesToSave);
@@ -178,36 +172,20 @@ public class CharManagementService {
         CharManagementCompleteResponseDTO response;
         Date curDate = dateUtils.getCurrentDBDate();
         GCharManagement record = request.getCharManagement();
-        record.setRevision(record.getRevision() + 1L);
-        record.setWhoModified(userInfo.getLoginId());
-        record.setDateModified(dateUtils.getCurrentDBDate());
-        record.setIsComplete("T");
         List<GCharMngmntBubbleResultDTO> bubblesList = request.getBubbles();
-        List<GCharMngmntBubbles> bubblesToSave = new ArrayList<>();
-        if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
-            for (GCharMngmntBubbleResultDTO bubble : bubblesList) {
-                if (!"A".equals(bubble.getBubbleState())) {
-                    GCharMngmntBubbles bubbleToSave = new GCharMngmntBubbles();
-                    BeanUtils.copyProperties(bubble, bubbleToSave);
-                    bubbleToSave.setBubbleLocation(StringHelper.stringToClob(bubble.getBubbleLocationString()));
-                    bubbleToSave.setBubbleText(StringHelper.stringToClob(bubble.getBubbleTextString()));
-                    bubbleToSave.setCharDimProperties(StringHelper.stringToClob(bubble.getCharDimPropertiesString()));
-                    bubbleToSave.setRevision(bubbleToSave.getRevision() + 1L);
-                    bubbleToSave.setWhoModified(userInfo.getLoginId());
-                    bubbleToSave.setDateModified(curDate);
-                    bubbleToSave.setBubbleState("A");
-                    bubblesToSave.add(bubbleToSave);
-                }
-            }
-        }
-        charManagementDAO.saveOrUpdateCharManagement(session, record, false, bubblesToSave);
 
         if ("RI".equals(request.getModuleType())) {
             response = createRiCriteriaRecords(session, bubblesList, record, curDate);
         } else {
             response = createIpCriteriaRecords(session, bubblesList, record, curDate);
         }
-
+        if (isNullorEmpty(response.getMessage())) {
+            record.setRevision(record.getRevision() + 1L);
+            record.setWhoModified(userInfo.getLoginId());
+            record.setDateModified(dateUtils.getCurrentDBDate());
+            record.setIsComplete("T");
+            charManagementDAO.saveOrUpdateCharManagement(session, record, false, null);
+        }
         response.setCharManagement(record);
         response.setBubbles(gCharMngmntBubbleDAO.getCharManagementBubbles(request.getCharManagement().getgCharManagementPk(),
                 request.getCharManagement().getBusinessUnit()));
@@ -219,9 +197,11 @@ public class CharManagementService {
         CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
         List<RiCriteria> criteriaList = new ArrayList<>();
         RiSetup riSetup = riCriteriaDAO.getRiSetup(record.getBusinessUnit());
+        bubblesList = bubblesList.stream()
+                .sorted(Comparator.comparingLong(GCharMngmntBubbleResultDTO::getBubbleNo)).collect(Collectors.toList());
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
             for (GCharMngmntBubbleResultDTO bubble : bubblesList) {
-                if ("H".equals(bubble.getBubbleType())) {
+                if ("H".equals(bubble.getBubbleType()) || "C".equals(bubble.getBubbleState())) {
                     continue;
                 }
                 JsonNode critRows = JsonHelper.stringToJSON(bubble.getCharDimPropertiesString());
@@ -230,19 +210,19 @@ public class CharManagementService {
                     JsonNode critRow = critRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
                     RiCriteria riCriteria;
+                    if ("T".equals(riSetup.getIgnorePartRev())) {
+                        record.setPartRevision(isNullorEmpty(riSetup.getSubstPartRev()) ? "N/A" : riSetup.getSubstPartRev());
+                    }
                     riCriteria = riCriteriaDAO.getRiSpecificCrit(critCode.asText(),record.getPartNumber(), record.getSupplier(),
                             record.getPartRevision(), record.getCustomerNumber(), record.getSiteCode(), record.getManufacturer(),
                             record.getPoNumber(), record.getPoLine(), record.getBusinessUnit());
                     if(!isNull(riCriteria)){
-//                        response.setMessage("RI_SPEC_CRIT_EXIST");
-//                        return response;
-                        continue;
+                        response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
+                        response.setFailedBubbleNo(bubble.getBubbleNo());
+                        return response;
                     }
                     riCriteria = new RiCriteria();
                     BeanUtils.copyProperties(record, riCriteria);
-                    if ("T".equals(riSetup.getIgnorePartRev())) {
-                        riCriteria.setPartRevision(isNullorEmpty(riSetup.getSubstPartRev()) ? "N/A" : riSetup.getSubstPartRev());
-                    }
                     riCriteria.setCritCode(critCode.asText());
                     riCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(critRow.toString()));
                     riCriteria.setCritRev(1L);
@@ -250,6 +230,10 @@ public class CharManagementService {
                     setCriteriaDefaultValues(riCriteria, null);
                     setRiCriteriaApproval(riCriteria, riSetup, curDate);
                     riCriteriaDAO.saveRiSpecCriteria(session, riCriteria);
+                    if (i == 0) {
+                        bubble.setBubbleState("C");
+                        charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate));
+                    }
                     criteriaList.add(riCriteria);
                 }
             }
@@ -273,16 +257,16 @@ public class CharManagementService {
                 for (int i = 0; i < critRows.size(); i++) {
                     JsonNode critRow = critRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
+                    if ("T".equals(ipSetup.getIgnorePartRev())) {
+                        record.setPartRevision("N/A");
+                    }
                     if(!checkDuplicateIpCriteria(record, critCode.asText(), ipSetup)){
-//                        response.setMessage("IP_CRIT_EXIST");
-//                        return response;
-                        continue;
+                        response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
+                        response.setFailedBubbleNo(bubble.getBubbleNo());
+                        return response;
                     }
                     IpCriteria ipCriteria = new IpCriteria();
                     BeanUtils.copyProperties(record, ipCriteria);
-                    if ("T".equals(ipSetup.getIgnorePartRev())) {
-                        ipCriteria.setPartRevision("N/A");
-                    }
                     ipCriteria.setCritCode(critCode.asText());
                     ipCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(critRow.toString()));
                     ipCriteria.setCritRev(1L);
@@ -290,6 +274,8 @@ public class CharManagementService {
                     setCriteriaDefaultValues(null, ipCriteria);
                     setIpCriteriaApproval(ipCriteria, ipSetup, curDate);
                     inspectionDAO.saveOnlyIpCriteriaAndHist(session, ipCriteria);
+                    bubble.setBubbleState("C");
+                    charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate));
                     criteriaList.add(ipCriteria);
                 }
             }
@@ -502,5 +488,17 @@ public class CharManagementService {
             riCriteria.setCritStatus("W");
             riCriteria.setApprovedBy(null);
         }
+    }
+
+    private GCharMngmntBubbles prepareBubbleToSave(GCharMngmntBubbleResultDTO bubble, Date curDate) throws Exception {
+        GCharMngmntBubbles bubbleToSave = new GCharMngmntBubbles();
+        BeanUtils.copyProperties(bubble, bubbleToSave);
+        bubbleToSave.setRevision(bubbleToSave.getgCharMngmntBubblesPk() == 0L ? 1L : bubbleToSave.getRevision() + 1L);
+        bubbleToSave.setWhoModified(userInfo.getLoginId());
+        bubbleToSave.setDateModified(curDate);
+        bubbleToSave.setBubbleLocation(StringHelper.stringToClob(bubble.getBubbleLocationString()));
+        bubbleToSave.setBubbleText(StringHelper.stringToClob(bubble.getBubbleTextString()));
+        bubbleToSave.setCharDimProperties(StringHelper.stringToClob(bubble.getCharDimPropertiesString()));
+        return bubbleToSave;
     }
 }

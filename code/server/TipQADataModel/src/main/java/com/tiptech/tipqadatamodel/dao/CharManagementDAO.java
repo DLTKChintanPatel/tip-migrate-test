@@ -1,4 +1,4 @@
-// LINT_TAG 3CFEE3F885E1BBEFBB5AE9460EBAA8A1B311BC24CD38AC28E99BC29106ACC736
+// LINT_TAG 7AC42D2F9C4B24786C757807CF65D22C42FFB9CAC88D974C67CC3B65841BD42F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
@@ -35,12 +35,16 @@ public class CharManagementDAO extends BaseDAO {
                 if (newRecord) {
                     bubble.setgCharManagementPk(charManagement.getgCharManagementPk());
                 }
-                GCharMngmntBubblesHist bubbleHist = new GCharMngmntBubblesHist();
-                session.saveOrUpdate(bubble);
-                copyProperties(bubble, bubbleHist);
-                session.save(bubbleHist);
+                saveOrUpdateBubble(session, bubble);
             }
         }
+     }
+
+     public void saveOrUpdateBubble(Session session, GCharMngmntBubbles bubble) {
+         GCharMngmntBubblesHist bubbleHist = new GCharMngmntBubblesHist();
+         session.saveOrUpdate(bubble);
+         copyProperties(bubble, bubbleHist);
+         session.save(bubbleHist);
      }
 
     public GCharManagement getCharManagementRecord(String drawingNo, String drawingRev, String partNumber,
