@@ -10,8 +10,8 @@
           <param name="sequence">RSK_POT_AREA_OF_IMPACT_SEQ</param>
       </generator>
     </id>
-    <property name="potentialAreasOfImpactName" type="string">
-      <column length="16" name="POTENTIAL_AREAS_OF_IMPACT_NAME" not-null="true"/>
+    <property name="potAreaOfImpactName" type="string">
+      <column length="16" name="POT_AREA_OF_IMPACT_NAME" not-null="true"/>
     </property>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">

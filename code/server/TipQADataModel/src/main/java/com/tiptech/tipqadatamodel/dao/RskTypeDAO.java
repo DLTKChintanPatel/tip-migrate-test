@@ -341,6 +341,16 @@ public class RskTypeDAO extends BaseDAO {
         return queryList(RskTypeCaTypeRel.class, conditions);
     }
 
+//    public void updateSaveRskTypeProcessCdRelRecord(RskTypeProcessCdRel rskTypeProcessCdRel, boolean isNew) {
+//        Session session = sessionFactory.getCurrentSession();
+//
+//        if(isNew) {
+//            session.save(rskTypeProcessCdRel);
+//        } else {
+//            session.update(rskTypeProcessCdRel);
+//        }
+//    }
+
     public List<RskTypeRptTypeRel> getRskTypeRelProcessReportList(String rskType, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));

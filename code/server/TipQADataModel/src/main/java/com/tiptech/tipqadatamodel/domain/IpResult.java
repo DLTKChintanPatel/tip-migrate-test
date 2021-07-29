@@ -1,9 +1,16 @@
-// LINT_TAG DF3EC88A6540E24831D7D09398ADFA6079BDA9222C3AA8AE30BA575A9CCC8226
+// LINT_TAG BCCA8A66F30AE4B799C8CEB7421A5DB35ED7D4A0961E88BB5DD18AB294A43E80
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -66,6 +73,12 @@ public class IpResult  extends DomainBase {
      private BigDecimal fValue;
      private BigDecimal kQualityIndex;
      private BigDecimal fCriterion;
+     @JsonIgnore
+     @Lob
+     @Basic(fetch = FetchType.EAGER)
+     @Column(name = "CHAR_DIMENSION_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+     private Clob charDimensionPropertiesClob;
+     private String charDimensionProperties;
      
     public IpResult() {
         super();
@@ -462,5 +475,21 @@ public class IpResult  extends DomainBase {
 
     public void setfCriterion(BigDecimal fCriterion) {
         this.fCriterion = fCriterion;
+    }
+
+    public Clob getCharDimensionPropertiesClob() {
+        return charDimensionPropertiesClob;
+    }
+
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+        this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+    }
+
+    public String getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(String charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
     }
 }

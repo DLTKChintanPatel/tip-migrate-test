@@ -11,7 +11,7 @@ import java.util.Date;
 
 public class RskPotAreaOfImpact extends DomainBase {
     private long rskPotAreaOfImpactPk;
-    private String potentialAreasOfImpactName;
+    private String potAreaOfImpactName;
     private String businessUnit;
     private String RStatus;
     private String revisedBy;
@@ -22,9 +22,9 @@ public class RskPotAreaOfImpact extends DomainBase {
     public RskPotAreaOfImpact() {
     }
 
-    public RskPotAreaOfImpact(long rskPotAreaOfImpactPk, String potentialAreasOfImpactName, String businessUnit, String RStatus) {
+    public RskPotAreaOfImpact(long rskPotAreaOfImpactPk, String potAreaOfImpactName, String businessUnit, String RStatus) {
         this.rskPotAreaOfImpactPk = rskPotAreaOfImpactPk;
-        this.potentialAreasOfImpactName = potentialAreasOfImpactName;
+        this.potAreaOfImpactName = potAreaOfImpactName;
         this.businessUnit = businessUnit;
         this.RStatus = RStatus;
     }
@@ -37,12 +37,12 @@ public class RskPotAreaOfImpact extends DomainBase {
         this.rskPotAreaOfImpactPk = rskPotAreaOfImpactPk;
     }
 
-    public String getPotentialAreasOfImpactName() {
-        return potentialAreasOfImpactName;
+    public String getPotAreaOfImpactName() {
+        return potAreaOfImpactName;
     }
 
-    public void setPotentialAreasOfImpactName(String potentialAreasOfImpactName) {
-        this.potentialAreasOfImpactName = potentialAreasOfImpactName;
+    public void setPotAreaOfImpactName(String potAreaOfImpactName) {
+        this.potAreaOfImpactName = potAreaOfImpactName;
     }
 
     public String getBusinessUnit() {

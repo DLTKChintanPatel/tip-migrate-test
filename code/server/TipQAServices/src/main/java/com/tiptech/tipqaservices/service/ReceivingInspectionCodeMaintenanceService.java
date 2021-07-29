@@ -1,4 +1,4 @@
-// LINT_TAG 5C642E89C185C755895D825464DC2F4C9CDFDE386AEDD077709A6161CD6F79B
+// LINT_TAG 2800EED976614E0E9C1B903A6F600D9F1B273043B57D113B9393306574C2B101
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -805,7 +805,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
     }
     
-    private void setRiCriteriaDefaults( RiCriteria rec ) {
+    public void setRiCriteriaDefaults( RiCriteria rec ) {
         if(rec.getPeriodicInsp() == null){
             rec.setPeriodicInsp("F");
         }

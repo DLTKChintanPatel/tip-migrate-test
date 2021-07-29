@@ -21,6 +21,12 @@
                 APQ module.</comment>
       </column>
     </property>
+<!--    <property name="appliesToRsk" type="string">-->
+<!--      <column length="1" name="APPLIES_TO_RSK" not-null="true">-->
+<!--        <comment>Applies To RSK : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the RSK module. When false it is not used in-->
+<!--          RSK module.</comment>-->
+<!--      </column>-->
+<!--    </property>-->
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">
         <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
