@@ -1,4 +1,4 @@
-// LINT_TAG 94821C1F93849E98D3030A23D936AC2C5538A9A0670BD7BC5E2B69EB3F8A00AF
+// LINT_TAG 3F0BF50CA26604629B3E4B031EF66BD2F64C9BF4428664FA8046D854123FF1D5
 'use strict';
 
 class CharManagementFormViewService {
@@ -269,9 +269,13 @@ class CharManagementFormViewService {
                 "caption":   lang.NUMBER_OF_ROWS_PER_PIECE
             },
             {
-                "alignment": 'center',
-                "dataField": 'gdtPrimary',
-                "caption":   lang.GDT
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
             },
             {
                 "alignment": 'center',
