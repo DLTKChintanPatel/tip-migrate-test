@@ -1,6 +1,6 @@
-// LINT_TAG 5931B4EEEAC6C40F91BB3FB9B8728F43B4BC5230549ECA009A47C0EEA2F757AB
+// LINT_TAG 6E0E4C716B08D72C13FA2E82B09EA8D799346CE531714C5954FE726396A363D7
 'use strict';
-// LINT_TAG FA4972AA683E5984764231149092F7C05F0F24313FAC8C78F341512A8396114C
+// LINT_TAG 973B53EF3B9736D4669EE8D4E28C8E4FF77FD28026AD8814B23C949F90BBD514
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
@@ -1759,15 +1759,17 @@ class AppController extends ComponentController {
 
     isAccessForMenuItem(clickedItem) {
         if (clickedItem.moduleName == "GT" && (!this.selectedStockRoom || !this.selectedStockRoom.gtype || !this.selectedStockRoom.stockRoom || !this.userData.gtData || !this.userData.gtData.gtAccessMap)) {
-            console.log("Please GT Tool Type and Stock Room from GT Mega Menu before continuing");
-            this.warningMessage = "Please GT Tool Type and Stock Room from GT Mega Menu before continuing";
+            console.log("Please Select GT Tool Type and Stock Room from GT Mega Menu before continuing");
+            this.warningMessage = this.vari[0].SELECT_GT_TOOL_TYPE_AND_STOCK_ROOM_FROM_GT_MEGA_MENU;
             angular.element('#warningMessageAMIAccess').modal('show');
             return false;
         } else if (clickedItem.moduleName == "GT") {
-            // GT Needs to be handled on its own due to favorites not knowing what gt type is selected on page load.
-            if (this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType != "N") {
+            // GT Needs to be handled on its own due to favorites not knowing what gt type is selected on page load. Checkin and out needs to check all page parameters.
+            if ((this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType != "N") ||
+                (clickedItem.moduleAccess && clickedItem.moduleAccess == "GTfrmCheckIn" && (this.userData.gtData.gtAccessMap['GTfrmCheckInCustomer233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckInEmp233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckInSupplier233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmTransferInEmp233'] != 'N' )) ||
+                (clickedItem.moduleAccess && clickedItem.moduleAccess == "GTfrmCheckOut" && (this.userData.gtData.gtAccessMap['GTfrmCheckOutCustomer233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutEmp233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutSupplier233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmTransferOutEmp233'] != 'N' ))) {
                 console.log("You have permission to launch the selected link!");
-                let accessType = this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType;
+                let accessType = this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] ? this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType : "";
                 this.updateOpenItems(clickedItem, accessType);
                 this.updateDocumentTitle(clickedItem);
                 this.navigateTo(clickedItem.url, accessType);
@@ -3999,9 +4001,13 @@ class AppController extends ComponentController {
                                 "name":       lang.TRANSACTION_OUT,
                                 "url":        "app.gtcheckouttransaction.outbyemployee", // app.gageandtool.gtprocess app.gageandtool.gtprocess
                                 "parentName": "app.gtcheckouttransaction",
-                                // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" :
+                                    (this.userCanEditPageForGt('GTfrmCheckOutCustomer233') ||
+                                     this.userCanEditPageForGt('GTfrmCheckOutEmp233') ||
+                                     this.userCanEditPageForGt('GTfrmCheckOutSupplier233') ||
+                                     this.userCanEditPageForGt('GTfrmTransferOutEmp233')) ? "E" : "N",
                                 "moduleName":   "GT",
-                                "moduleAccess": 'GTfrmCheckOutCustomer233'
+                                "moduleAccess": 'GTfrmCheckOut'
                             },
                             {
                                 "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
@@ -4011,8 +4017,13 @@ class AppController extends ComponentController {
                                 "name":       lang.TRANSACTION_IN,
                                 "url":        "app.gtcheckintransaction.transferinbyemployee",
                                 "parentName": "app.gtcheckintransaction",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" :
+                                    (this.userCanEditPageForGt('GTfrmCheckInCustomer233') ||
+                                 this.userCanEditPageForGt('GTfrmCheckInEmp233') ||
+                                 this.userCanEditPageForGt('GTfrmCheckInSupplier233') ||
+                                 this.userCanEditPageForGt('GTfrmTransferInEmp233')) ? "E" : "N",
                                 "moduleName":   "GT",
-                                "moduleAccess": 'GTfrmCheckInCustomer233'
+                                "moduleAccess": 'GTfrmCheckIn'
                             }
                         ]
                     }
