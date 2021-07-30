@@ -1,4 +1,4 @@
-// LINT_TAG B4305BA40E3A01D01A539E90FA1C78544A9614D95498628B64A27E354234F18A
+// LINT_TAG CA18AC15E3C2034685419DED6F21473F7E989642A3218213769601CE7249CA3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4014,15 +4014,15 @@ public class ComplaintHandlingService {
     }
 
     public String validateChTypeNotificationTemplate(ChTypeExt chTypeExt, String businessUnit) {
-        String message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltWarnUser(), "CH", businessUnit);
+        String message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltWarnUser(), "CH", businessUnit, ValidationType.NullAllow);
         if(!isNullorEmpty(message)) {
             return message;
         }
-        message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltEscalation(), "CH", businessUnit);
+        message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltEscalation(), "CH", businessUnit, ValidationType.NullAllow);
         if(!isNullorEmpty(message)) {
             return message;
         }
-        message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltReassigned(), "CH", businessUnit);
+        message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltReassigned(), "CH", businessUnit, ValidationType.NullAllow);
         if(!isNullorEmpty(message)) {
             return message;
         }

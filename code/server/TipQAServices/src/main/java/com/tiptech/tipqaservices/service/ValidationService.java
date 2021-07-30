@@ -1,4 +1,4 @@
-// LINT_TAG 8A944631FE9CD4498E523DBD97ABB246FBF8A34BFE176D468B79AD5945D6F8CF
+// LINT_TAG A7FEC2FAC509E2EE502B5A238E298068154B1A152602F069C16D9CE1A2998752
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -151,6 +151,7 @@ import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import net.sf.saxon.om.Validation;
 import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -3612,7 +3613,10 @@ public class ValidationService {
         return validator.isValid(emailAddress);
     }
 
-    public String validateNotificationTemplate (String description, String moduleType, String businessUnit) {
+    public String validateNotificationTemplate (String description, String moduleType, String businessUnit, ValidationType validationType) {
+        if (validationType.equals(ValidationType.NullAllow) && isNullorEmpty(description)) {
+            return "";
+        }
         if (isNull(notificationTemplateDAO.getNotificationTemplate(description, moduleType, businessUnitService.getBusinessUnitList(businessUnit)))) {
             return "INVALID_NOTIFICATION_TEMPLATE";
         }
