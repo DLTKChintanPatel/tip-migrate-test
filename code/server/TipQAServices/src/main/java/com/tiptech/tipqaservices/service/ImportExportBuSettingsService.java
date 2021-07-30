@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmProcessReportRequestDTO;
@@ -84,6 +85,7 @@ import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.migration.ApqTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.DmTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.GAqlSampleMigrationDTO;
@@ -95,6 +97,7 @@ import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.MigrationAttachmentDTO;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
+import com.tiptech.tipqaservices.service.migration.ApqTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.AttachmentMigrationService;
 import com.tiptech.tipqaservices.service.migration.DmTypeMigrationService;
 import org.apache.commons.beanutils.BeanUtils;
@@ -197,6 +200,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private DmTypeMigrationService dmTypeMigrationService;
+
+    @Autowired
+    private ApqTypeMigrationService apqTypeMigrationService;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -607,6 +613,8 @@ public class ImportExportBuSettingsService {
                 new HashSet<>(exportTracker.getRequestParams().getDmTypeList()),
                 businessUnitList
         );
+
+        apqTypeMigrationService.exportBatch(migrationDTO, exportTracker, new HashSet<>(exportTracker.getRequestParams().getApqTypeList()), businessUnitList);
         // TODO: export types
     }
 
@@ -726,8 +734,9 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getAttachments(), MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApqProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgFactoryCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GFactoryCode.getFileName());
-        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgUiElementsList(), MigrationEnums.BU_MIGRATION_OBJECTS.GUiElements.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCustomElementsList(), MigrationEnums.BU_MIGRATION_OBJECTS.CustomElementDTO.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmType.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApqTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.ApqType.getFileName());
     }
 
     public void populateMigrationDtoFromExtractedFolder(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) throws IOException, ClassNotFoundException {
@@ -764,8 +773,9 @@ public class ImportExportBuSettingsService {
         migrationDTO.setAttachments(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO.getFileName() + ".json", MigrationAttachmentDTO.class));
         migrationDTO.setApqProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName() + ".json", ApqProcessReport.class));
         migrationDTO.setgFactoryCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GFactoryCode.getFileName() + ".json", GFactoryCode.class));
-        migrationDTO.setgUiElementsList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GUiElements.getFileName() + ".json", GUiElements.class));
+        migrationDTO.setCustomElementsList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CustomElementDTO.getFileName() + ".json", CustomElementDTO.class));
         migrationDTO.setDmTypeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmType.getFileName() + ".json", DmTypeMigrationDTO.class));
+        migrationDTO.setApqTypeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ApqType.getFileName() + ".json", ApqTypeMigrationDTO.class));
         System.out.println(migrationDTO);
     }
 

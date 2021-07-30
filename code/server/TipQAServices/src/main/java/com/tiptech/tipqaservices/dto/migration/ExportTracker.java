@@ -1,4 +1,4 @@
-// LINT_TAG 742C762BD547EE197BBABD13C24781F7B76A50414A83684670C4636A3F17F701
+// LINT_TAG C4C742253097A1F66A50DC9DBF291D8E667E577DA42C54EAC80DE856F6223E4D
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -42,8 +42,9 @@ public class ExportTracker {
     private Set<String> apqProcessReportSet = new HashSet<>();
     private Set<String> attachmentSet = new HashSet<>();
     private Set<String> factoryCodeSet = new HashSet<>();
-    private Set<Long> customeElementPkSet = new HashSet<>();
+    private Set<Long> customElementPkSet = new HashSet<>();
     private Set<String> dmTypeSet = new HashSet<>();
+    private Set<String> apqTypeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -323,12 +324,12 @@ public class ExportTracker {
         this.attachmentSet = attachmentSet;
     }
     
-    public Set<Long> getCustomeElementPkSet() {
-        return customeElementPkSet;
+    public Set<Long> getCustomElementPkSet() {
+        return customElementPkSet;
     }
 
-    public void setCustomeElementPkSet(Set<Long> customeElementPkSet) {
-        this.customeElementPkSet = customeElementPkSet;
+    public void setCustomElementPkSet(Set<Long> customElementPkSet) {
+        this.customElementPkSet = customElementPkSet;
     }
 
     public Set<String> getFactoryCodeSet() {
@@ -345,5 +346,13 @@ public class ExportTracker {
 
     public void setDmTypeSet(Set<String> dmTypeSet) {
         this.dmTypeSet = dmTypeSet;
+    }
+
+    public Set<String> getApqTypeSet() {
+        return apqTypeSet;
+    }
+
+    public void setApqTypeSet(Set<String> apqTypeSet) {
+        this.apqTypeSet = apqTypeSet;
     }
 }

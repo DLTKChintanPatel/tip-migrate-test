@@ -1,4 +1,4 @@
-// LINT_TAG 9D41ABFA062B556AC6DA1E9CF0FF9CECAFB6857DA99C10807DB41946B081CC1F
+// LINT_TAG D9B8529E8552AF116181B0F3F2C234E92996E54E224D28393BAD53315DCB214
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -22,13 +22,13 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,8 +66,9 @@ public class ResultantMigrationDTO {
     private List<MigrationAttachmentDTO> attachments = new ArrayList<>();
     private List<ApqProcessReport> apqProcessReportList = new ArrayList<>();
     private List<GFactoryCode> gFactoryCodeList = new ArrayList<>();
-    private List<GUiElements> gUiElementsList = new ArrayList<>();
+    private List<CustomElementDTO> customElementsList = new ArrayList<>();
     private List<DmTypeMigrationDTO> dmTypeList = new ArrayList<>();
+    private List<ApqTypeMigrationDTO> apqTypeList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -317,12 +318,12 @@ public class ResultantMigrationDTO {
         this.apqProcessReportList = apqProcessReportList;
     }
 
-    public List<GUiElements> getgUiElementsList() {
-        return gUiElementsList;
+    public List<CustomElementDTO> getCustomElementsList() {
+        return customElementsList;
     }
 
-    public void setgUiElementsList(List<GUiElements> gUiElementsList) {
-        this.gUiElementsList = gUiElementsList;
+    public void setCustomElementsList(List<CustomElementDTO> customElementsList) {
+        this.customElementsList = customElementsList;
     }
 
     public List<GFactoryCode> getgFactoryCodeList() {
@@ -339,5 +340,13 @@ public class ResultantMigrationDTO {
 
     public void setDmTypeList(List<DmTypeMigrationDTO> dmTypeList) {
         this.dmTypeList = dmTypeList;
+    }
+
+    public List<ApqTypeMigrationDTO> getApqTypeList() {
+        return apqTypeList;
+    }
+
+    public void setApqTypeList(List<ApqTypeMigrationDTO> apqTypeList) {
+        this.apqTypeList = apqTypeList;
     }
 }

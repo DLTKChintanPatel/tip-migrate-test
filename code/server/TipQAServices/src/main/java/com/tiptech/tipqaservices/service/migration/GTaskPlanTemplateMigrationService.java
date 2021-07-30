@@ -1,12 +1,10 @@
-// LINT_TAG 4F3B678560FF8974358EC81ABD973CD5DD08B7BCAC02C078CFF1818A111EEE74
+// LINT_TAG ED6DBA6C4AA055A397259860A40C78FE05BD026350840DB5ACE8EF5FE127D9FF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
@@ -28,7 +26,7 @@ import static java.util.Objects.isNull;
 
 @Service(value = "GTaskPlanTemplateMigrationService")
 public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
-    final String recordType = "DM Task Plan Template";
+    final String recordType = "Task Plan Template";
     final String ImportExportKeyForList = "gTaskPlanTemplates";
 
     @Autowired
@@ -55,8 +53,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                     // Filter and set templateLower list
                     List<GTaskPlanTemplateLower> lowerList = gTaskPlanTemplateLowerList.stream().filter(lower -> lower.getTemplateULSN() == gTaskPlanTemplateUpper.getTemplateULSN()).collect(Collectors.toList());
                     for (GTaskPlanTemplateLower lower : lowerList) {
-                        MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("G", "A", lower.getTaskPlanMtsn()), lower.getBusinessUnit());
-                        lower.setStringTaskPlanMtsn(resp.getMemoHtml());
+                        lower.setStringTaskPlanMtsn(memoService.getMemoTextHtml(lower.getTaskPlanMtsn(), "G", "A", lower.getBusinessUnit()));
                     }
                     gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(lowerList);
 

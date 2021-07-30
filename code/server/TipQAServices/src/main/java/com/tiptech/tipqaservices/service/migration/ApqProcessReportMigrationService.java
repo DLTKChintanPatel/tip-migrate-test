@@ -1,10 +1,8 @@
-// LINT_TAG 2A512BFA32AA6D9F7F24E5CDC01F9C2A59FB9A2C12528F6225046989B4A8766A
+// LINT_TAG A0FAF991A8CD5FF42C8A9BCD0496858F88232C847553F6DFEFF4E2133C80DC1F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
@@ -44,41 +42,29 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
         if (!filteredReportTypes.isEmpty()) {
             try {
                 List<ApqProcessReport> apqProcessReportList = apqProcessReportDAO.getApqProcessReportListByReportTypes(new ArrayList<>(filteredReportTypes), businessUnitList);
+                resultantMigrationDTO.getApqProcessReportList().addAll(apqProcessReportList);
                 for (ApqProcessReport apqProcessReport : apqProcessReportList) {
                     getAndSetAllMemoTexts(apqProcessReport);
-                    resultantMigrationDTO.getApqProcessReportList().add(apqProcessReport);
                     exportTracker.getApqProcessReportSet().add(apqProcessReport.getApqRptType());
                     filteredReportTypes.remove(apqProcessReport.getApqRptType());
-                    exportTracker.logExportSuccess(recordType, apqProcessReport.getApqRptType() + ", APQ");
+                    exportTracker.logExportSuccess(recordType, apqProcessReport.getApqRptType());
                 }
                 for (String reportType : filteredReportTypes) {
-                    exportTracker.logExportFailure(recordType, reportType + ", APQ", null);
+                    exportTracker.logExportFailure(recordType, reportType, null);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(APQ)", String.join(", ", filteredReportTypes), ex);
+                exportTracker.logExportFailure(recordType, String.join(", ", filteredReportTypes), ex);
                 success = false;
             }
         }
         return success;
     }
 
-    private void getAndSetAllMemoTexts(ApqProcessReport apqProcessReport) {
-        if (apqProcessReport.getIntroMtsn() > 0) {
-            MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("APQ", "A", apqProcessReport.getIntroMtsn()), apqProcessReport.getBusinessUnit());
-            apqProcessReport.setIntroText(resp.getMemoHtml());
-        }
-        if (apqProcessReport.getCloseMtsn() > 0) {
-            MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("APQ", "A", apqProcessReport.getCloseMtsn()), apqProcessReport.getBusinessUnit());
-            apqProcessReport.setCloseText(resp.getMemoHtml());
-        }
-        if (apqProcessReport.getPageHeaderMtsn() > 0) {
-            MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("APQ", "A", apqProcessReport.getPageHeaderMtsn()), apqProcessReport.getBusinessUnit());
-            apqProcessReport.setPageHeaderText(resp.getMemoHtml());
-        }
-        if (apqProcessReport.getPageFooterMtsn() > 0) {
-            MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("APQ", "A", apqProcessReport.getPageFooterMtsn()), apqProcessReport.getBusinessUnit());
-            apqProcessReport.setPageFooterText(resp.getMemoHtml());
-        }
+    private void getAndSetAllMemoTexts(ApqProcessReport apqRpt) {
+        apqRpt.setIntroText(memoService.getMemoTextHtml(apqRpt.getIntroMtsn(), "APQ", "A", apqRpt.getBusinessUnit()));
+        apqRpt.setCloseText(memoService.getMemoTextHtml(apqRpt.getCloseMtsn(), "APQ", "A", apqRpt.getBusinessUnit()));
+        apqRpt.setPageHeaderText(memoService.getMemoTextHtml(apqRpt.getPageHeaderMtsn(), "APQ", "A", apqRpt.getBusinessUnit()));
+        apqRpt.setPageFooterText(memoService.getMemoTextHtml(apqRpt.getPageFooterMtsn(), "APQ", "A", apqRpt.getBusinessUnit()));
     }
 
     private Map<String, ApqProcessReport> getExistingApqProcessReportMap(List<ApqProcessReport> apqProcessReportToExport, List<String> businessUnitList) {

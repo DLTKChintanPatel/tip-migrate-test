@@ -1,4 +1,4 @@
-// LINT_TAG 630462678E341F071ECBDB64065A8E1F514D3399F78CD15D13A4E1DFC2E8BD16
+// LINT_TAG A1224838BDA59F5B9AC1952263EF784D9097FA08514F54123EEBE58D1960CCF7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -16,6 +16,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -164,8 +165,12 @@ public class ApqTypeDAO extends BaseDAO {
     }
 
     public List<ApqTypeRptTypeRel> getApqTypeReportTypeRelList(String apqType, List<String> businessUnitList) {
+        return getApqTypeReportTypeRelList(Collections.singletonList(apqType), businessUnitList);
+    }
+
+    public List<ApqTypeRptTypeRel> getApqTypeReportTypeRelList(List<String> apqTypeList, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqType", apqType));
+        conditions.add(new QueryCondition(ConditionType.IN, "apqType", apqTypeList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(ApqTypeRptTypeRel.class, conditions);
     }
@@ -255,8 +260,12 @@ public class ApqTypeDAO extends BaseDAO {
     }
 
     public List<ApqType> getApqTypeList(List<String> apqTypes, String businessUnit) {
+        return getApqTypeList(apqTypes, Collections.singletonList(businessUnit));
+    }
+
+    public List<ApqType> getApqTypeList(List<String> apqTypes, List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.IN, "type", apqTypes));
         return queryList(ApqType.class, conditions);
     }
@@ -283,5 +292,19 @@ public class ApqTypeDAO extends BaseDAO {
             return apqTypeHistList.get(0);
         }
         return null;
+    }
+
+    public List<ApqTaskPlanTmplt> getApqTaskPlanTmpltList(List<String> apqTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "apqType", apqTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(ApqTaskPlanTmplt.class, conditions);
+    }
+
+    public List<ApqApprovals> getApqApprovalsList(List<String> apqTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "apqType", apqTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(ApqApprovals.class, conditions);
     }
 }

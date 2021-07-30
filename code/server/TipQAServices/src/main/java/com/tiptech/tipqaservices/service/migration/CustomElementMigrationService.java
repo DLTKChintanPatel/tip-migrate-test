@@ -1,8 +1,9 @@
-// LINT_TAG D0F4BC896BA1719A212D6B859EF685F7B410C14460EC5EDC874A79095375654
+// LINT_TAG 165BD67FD7C1353875E503C3CD670C0B8CDEBD42A52012145CDF34C1B6B81945
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
@@ -15,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -31,7 +33,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 @Service(value = "CustomElementMigrationService")
 public class CustomElementMigrationService extends BaseMigrationService {
     final String recordType = "Custom Elements (Data Segments)";
-    final String ImportExportKeyForList = "gUiElementsList";
+    final String ImportExportKeyForList = "customElementsList";
 
     @Autowired
     private CustomElementDAO customElementDAO;
@@ -48,13 +50,15 @@ public class CustomElementMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<Long> elementPks, String moduleType, List<String> businessUnitList) {
         boolean success = true;
-        Set<Long> filteredElementPks = elementPks.stream().filter(pk -> !exportTracker.getCustomeElementPkSet().contains(pk)).collect(Collectors.toSet());
+        Set<Long> filteredElementPks = elementPks.stream().filter(pk -> !exportTracker.getCustomElementPkSet().contains(pk)).collect(Collectors.toSet());
         if (!filteredElementPks.isEmpty()) {
             try {
                 List<GUiElements> elementsList = customElementDAO.getAllElementsByPk(new ArrayList<>(filteredElementPks));
-                for (GUiElements element : elementsList) {
-                    resultantMigrationDTO.getgUiElementsList().add(element);
-                    exportTracker.getCustomeElementPkSet().add(element.getGUiElementsPk());
+                List<CustomElementDTO> elementDTOList = modifyGUIElementsList(elementsList);
+                exportTracker.getCustomElementPkSet().addAll(filteredElementPks);
+
+                for (CustomElementDTO element : elementDTOList) {
+                    resultantMigrationDTO.getCustomElementsList().add(element);
                     filteredElementPks.remove(element.getGUiElementsPk());
                     exportTracker.logExportSuccess(recordType, element.getLabel() + " " + element.getGUiElementsPk() + ", " + moduleType);
                 }
@@ -69,8 +73,24 @@ public class CustomElementMigrationService extends BaseMigrationService {
         return success;
     }
 
-    private Map<String, GUiElements> getExisitingCustomElementsMap(List<GUiElements> gUiElements, List<String> businessUnitList) {
-        List<String> labels = gUiElements.stream().map(GUiElements::getLabel).collect(Collectors.toList());
+    private List<CustomElementDTO> modifyGUIElementsList(List<GUiElements> elements) throws SQLException {
+        List<CustomElementDTO> elementDTOList = new ArrayList<>();
+        for (GUiElements gUiElements : elements) {
+            CustomElementDTO elementDTO = new CustomElementDTO();
+            String[] propertiesToIgnore = {"attributes"};
+            copyProperties(gUiElements, elementDTO, propertiesToIgnore);
+            if (!isNull(gUiElements.getAttributes())) {
+                Clob clobObject = gUiElements.getAttributes();
+                String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                elementDTO.setAttributes(clobString);
+            }
+            elementDTOList.add(elementDTO);
+        }
+        return elementDTOList;
+    }
+
+    private Map<String, GUiElements> getExisitingCustomElementsMap(List<CustomElementDTO> gUiElements, List<String> businessUnitList) {
+        List<String> labels = gUiElements.stream().map(CustomElementDTO::getLabel).collect(Collectors.toList());
         List<GUiElements> existingElements = customElementDAO.getAllElementsByLabel(labels, businessUnitList);
         Map<String, GUiElements> existingElementsMap = new HashMap<>();
         if (!isNull(existingElements)) {
@@ -79,7 +99,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
         return existingElementsMap;
     }
 
-    private void createCustomElement(GUiElements element, Date currentDate, ImportTracker importTracker) throws SQLException, IOException {
+    private void createCustomElement(CustomElementDTO element, Date currentDate, ImportTracker importTracker) throws SQLException, IOException {
         CustomElementCreateRequestDTO req = new CustomElementCreateRequestDTO();
         CustomElementCreateResponseDTO resp = new CustomElementCreateResponseDTO();
         copyProperties(element, req);
@@ -92,14 +112,14 @@ public class CustomElementMigrationService extends BaseMigrationService {
 
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) throws Throwable {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
-                && !isNull(resultantMigrationDTO.getgUiElementsList())
-                && !resultantMigrationDTO.getgUiElementsList().isEmpty()) {
+                && !isNull(resultantMigrationDTO.getCustomElementsList())
+                && !resultantMigrationDTO.getCustomElementsList().isEmpty()) {
 
             Date currentDate = dateUtils.getCurrentDBDate();
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Map<String, GUiElements> existingElementsMap = getExisitingCustomElementsMap(resultantMigrationDTO.getgUiElementsList(), businessUnitList);
+            Map<String, GUiElements> existingElementsMap = getExisitingCustomElementsMap(resultantMigrationDTO.getCustomElementsList(), businessUnitList);
 
-            for (GUiElements element : resultantMigrationDTO.getgUiElementsList()) {
+            for (CustomElementDTO element : resultantMigrationDTO.getCustomElementsList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingElementsMap.get(element.getLabel()) != null, importTracker);
                 if (!isNull(operationType)) {
                     try {

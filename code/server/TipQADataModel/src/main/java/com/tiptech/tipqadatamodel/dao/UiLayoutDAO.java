@@ -1,4 +1,4 @@
-// LINT_TAG 20A545438A934AE346D782E110FE13DCFB965FD8D473A8FA4181D729AA78F32
+// LINT_TAG D5BEEC267F213607A760B3330477EDC4EEFBB965A39E86412293BFEAFD0B7935
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -112,7 +113,7 @@ public class UiLayoutDAO extends BaseDAO{
         }            
      }
 
-    public List<GUiLayout> getUILayoutList(String typeCode, Long typeRev, String businessUnit) {
+    public List<GUiLayout> getUILayoutList(String typeCode, Long typeRev, List<String> screenNames, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT * \n");
         sql.append(" FROM \n");
@@ -120,6 +121,7 @@ public class UiLayoutDAO extends BaseDAO{
         sql.append(" WHERE \n");
         sql.append(" 	a.TYPE_CODE = :typeCode \n");
         sql.append(" 	AND a.TYPE_REV <= :typeRev \n");
+        sql.append("    AND a.SCREEN_NAME IN :screenNames \n");
         sql.append(" 	AND a.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND a.TYPE_REV = ( \n");
         sql.append(" 	SELECT \n");
@@ -136,8 +138,14 @@ public class UiLayoutDAO extends BaseDAO{
         query.setParameter("typeCode", typeCode);
         query.setParameter("typeRev", typeRev);
         query.setParameter("businessUnit", businessUnit);
-        List<GUiLayout> list = query.list();
+        query.setParameterList("screenNames", screenNames);
 
-        return list;
+        List<Object[]> list = query.list();
+        List<GUiLayout> resp = new ArrayList<>();
+        for (Object[] obj : list) {
+            GUiLayout gUiLayout = new GUiLayout(session, obj);
+            resp.add(gUiLayout);
+        }
+        return resp;
     }
 }
