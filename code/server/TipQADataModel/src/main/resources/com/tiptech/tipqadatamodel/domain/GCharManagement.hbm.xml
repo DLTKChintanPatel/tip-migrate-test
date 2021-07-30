@@ -203,7 +203,7 @@
       </column>
     </property>
     <property name="whoModified" type="string">
-      <column length="15" name="WHO_MODIFIED" not-null="true">
+      <column length="8" name="WHO_MODIFIED" not-null="true">
           <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>

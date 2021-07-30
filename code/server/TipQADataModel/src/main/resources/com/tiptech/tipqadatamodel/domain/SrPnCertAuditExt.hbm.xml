@@ -12,7 +12,7 @@
     </id>
     <one-to-one name="srPnCertAudit" constrained="true"/>
     <property name="srPnCertPk" type="long">
-      <column name="SR_PN_CERT_PK" precision="10" scale="0">
+      <column name="SR_PN_CERT_PK" precision="10" scale="0" not-null="true">
         <comment>Pk of main record for which history is being created</comment>
       </column>
     </property>
