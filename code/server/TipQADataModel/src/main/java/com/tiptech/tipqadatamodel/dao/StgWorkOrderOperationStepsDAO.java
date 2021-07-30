@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -103,7 +104,9 @@ public class StgWorkOrderOperationStepsDAO {
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("stepOrder", stepOrder));
         cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        if(!StringHelper.isNullorEmpty(hostOrganization)) {
+            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        }
         cr.add(Restrictions.eq("hostItemid", hostItemid));
         //cr.add(Property.forName("stepSn").eq(maxSn));
         
