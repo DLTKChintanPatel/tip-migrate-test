@@ -37,7 +37,7 @@
           </column>
       </property>
       <property name="drawingFile" type="blob">
-          <column name="DRAWING_FILE">
+          <column name="DRAWING_FILE" not-null="true">
               <comment>The file blob.</comment>
           </column>
       </property>
