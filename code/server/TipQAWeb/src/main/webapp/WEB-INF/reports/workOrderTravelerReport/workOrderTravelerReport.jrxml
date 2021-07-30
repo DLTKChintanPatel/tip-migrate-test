@@ -239,7 +239,7 @@
 					<datasetRun subDataset="Dataset1" uuid="36c19071-1bb9-4b75-aaf7-db78eec9e1c6">
 						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{serialNums})]]></dataSourceExpression>
 					</datasetRun>
-					<jr:listContents height="40" width="220">
+					<jr:listContents height="40" width="647">
 						<textField textAdjust="StretchHeight">
 							<reportElement x="0" y="0" width="300" height="17" uuid="94e39233-5239-4d0c-8e86-9bd666de25c9"/>
 							<textElement textAlignment="Left" verticalAlignment="Middle"/>
