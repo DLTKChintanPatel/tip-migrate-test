@@ -6036,10 +6036,10 @@ class AppController extends ComponentController {
 
     sfePreventionCheckOverMethod() {
         if (this.sfePreventCheckFrom == "logout") {
-        this.actuallyLogout(true);
+            this.$scope.$parent.$broadcast("tip:logout", "logout");
         } else if (this.sfePreventCheckFrom == "changeBu") {
             this.changeBU();
-    }
+        }
     }
 }
 
