@@ -90,6 +90,11 @@
         <comment>Allow an user to clock off other user</comment>
       </column>
     </property>
+    <property name="alwEditRouteInspStepOnly" type="string">
+      <column name="ALW_EDIT_ROUTE_INSP_STEP_ONLY" length="1" default="'F'">
+        <comment>Allow an user to clock off other user</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
