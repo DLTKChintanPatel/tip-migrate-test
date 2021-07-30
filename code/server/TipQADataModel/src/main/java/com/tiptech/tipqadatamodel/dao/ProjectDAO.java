@@ -1,4 +1,4 @@
-// LINT_TAG 95C4EA11C64E9ED12A6DF594EDE5417822F0AFB47ADB0DBF37DDC3C16157DFC9
+// LINT_TAG 35B5008BBA9E7A437F32B093124FBB594C496E2FB59AED9D0F4F72E8088CED19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,9 @@ public class ProjectDAO extends BaseDAO {
                                 sql.append(" AND (CONTRACT = :contract)\n" );
                             }
                         }
+                        if (!isNullorEmpty(request.getContractType())) {
+                            sql.append(" AND (CONTRACT_TYPE = :contractType)\n");
+                        }
                         if(!isNullorEmpty(request.getPriorityRating())){
                             sql.append(" AND (PRIORITY_RATING = :priorityRating)\n" );
                         }
@@ -165,6 +168,9 @@ public class ProjectDAO extends BaseDAO {
             }
             if(!isNullorEmpty(request.getContract())){
                 query.setParameter("contract", request.getContract());
+            }
+            if (!isNullorEmpty(request.getContractType())) {
+                query.setParameter("contractType", request.getContractType());
             }
             if(!isNullorEmpty(request.getPriorityRating())){
                 query.setParameter("priorityRating", request.getPriorityRating());

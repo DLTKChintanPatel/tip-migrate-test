@@ -1,4 +1,4 @@
-// LINT_TAG 3AFDBD673EA3CE50B267D692C2761271D6EA9D847771EB7B61108A6F2C6B473D
+// LINT_TAG 4B39764EC898223F514940DF9EEB1A1998685A470E1A5139D19A32051277B00E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -539,6 +539,7 @@ public class SupplierMasterService {
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
+        removeSiteCodeJoins(qOptions, buInfo);
         
         List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qOptions, req );
         List<SupplierListResultDTO> supList = new ArrayList<>();
@@ -562,6 +563,20 @@ public class SupplierMasterService {
         response.setActivateSupplierBySiteCode( ( ( buInfo != null ) ? buInfo.getActivateSupplierBySiteCode() : null ) );
 
         return response;
+    }
+
+    private void removeSiteCodeJoins(QueryOptionsDTO qOptions, SupplierBySiteCodeDTO buInfo) {
+        List<String> joins = new ArrayList<>();
+        for(String join :qOptions.getJoins()) {
+            if(!"T".equals(buInfo.getActivateSupplierBySiteCode()) && join.contains("AND G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE"))  {
+                joins.add(join.replace("AND G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE", ""));
+            } else if(!"T".equals(buInfo.getActivateSupplierBySiteCode()) && join.contains("AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE"))  {
+                joins.add(join.replace("AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE", ""));
+            } else {
+                joins.add(join);
+            }
+        }
+        qOptions.setJoins(joins);
     }
 
     public List<String> getVNumbers ( QueryRequestDTO req ) throws Throwable {
@@ -702,6 +717,7 @@ public class SupplierMasterService {
             tx.setTimeout(1000);
             GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(smRecord.getBusinessUnit());
             List<GVendorSites> siteList;
+            Date currentDate = dateUtils.getCurrentDBDate();
             if (businessUnit.getActivateSupplierBySiteCode().equals("F")) {
                 GVendorSites site = new GVendorSites();
                 site.setSiteCode("N/A");
@@ -736,11 +752,12 @@ public class SupplierMasterService {
                     }
                     //save rank
                     qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(),
-                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision());
+                            tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp(), tmpRank.getRevision(), userInfo.getLoginId(), currentDate);
                 }
             }
             //delete old ranks
-            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit());
+            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), false);
+            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), true);
             
             tx.commit();
             session.close ();

@@ -1312,13 +1312,13 @@
         </property>
 
         <property name="riskEvalProbable" type="java.lang.Long">
-            <column name="RISK_EVAL_PROBABLE]" precision="10" scale="0">
+            <column name="RISK_EVAL_PROBABLE" precision="10" scale="0">
                 <comment>This parameter indicates the Risk Evaluation Probable.</comment>
             </column>
         </property>
 
         <property name="riskPrioritySpecRatio" type="java.lang.Long">
-            <column name="RISK_PRIORITY_SPEC_RATIO]" precision="10" scale="0">
+            <column name="RISK_PRIORITY_SPEC_RATIO" precision="10" scale="0">
                 <comment>This parameter indicates the Risk Priority Specific Ratio.</comment>
             </column>
         </property>

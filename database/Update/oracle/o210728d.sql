@@ -1,22 +1,22 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-20221
-    mods by: Selva
-       date: 07/27/2021
+   Copyright (C) TIP Technologies, Inc. 1989-2021
+    mods by: tab
+       date: 07/28/2021
    versions: 10.0.0.16
       issue: TWJ-860
-       desc: New column APPLIES_TO_RSK in Table G_MOTD_EXT
+       desc: New column ALLOW_DENY_FME_TYPE in Table AC_SECURITY_GROUP_EXT
 */
 
 set serveroutput on;
 
-DECLARE 
+DECLARE
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210727f';
+  filename := 'o210728d';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -29,9 +29,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
+
 	  BEGIN
-		Execute Immediate 'ALTER TABLE G_MOTD_EXT ADD APPLIES_TO_RSK VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+		Execute Immediate 'ALTER TABLE AC_SECURITY_GROUP_EXT ADD ALLOW_DENY_FME_TYPE VARCHAR2(1 CHAR) DEFAULT ''D'' NOT NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
@@ -42,9 +42,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-	  
+
     end;
-  End If;	 
+  End If;
 END;
 /
 Exit;

@@ -1,4 +1,4 @@
-// LINT_TAG 2F9E0839E1662A0C64179848CD1B301F003C68149D2FAAEFA4D75EAC4024AE8A
+// LINT_TAG 7AC42D2F9C4B24786C757807CF65D22C42FFB9CAC88D974C67CC3B65841BD42F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
@@ -22,6 +22,10 @@ public class CharManagementDAO extends BaseDAO {
 
     public void saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave) {
         Session session = sessionFactory.getCurrentSession();
+        saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave);
+    }
+
+    public void saveOrUpdateCharManagement(Session session, GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave) {
         GCharManagementHist charManagementHist = new GCharManagementHist();
         session.saveOrUpdate(charManagement);
         copyProperties(charManagement, charManagementHist);
@@ -31,12 +35,16 @@ public class CharManagementDAO extends BaseDAO {
                 if (newRecord) {
                     bubble.setgCharManagementPk(charManagement.getgCharManagementPk());
                 }
-                GCharMngmntBubblesHist bubbleHist = new GCharMngmntBubblesHist();
-                session.saveOrUpdate(bubble);
-                copyProperties(bubble, bubbleHist);
-                session.save(bubbleHist);
+                saveOrUpdateBubble(session, bubble);
             }
         }
+     }
+
+     public void saveOrUpdateBubble(Session session, GCharMngmntBubbles bubble) {
+         GCharMngmntBubblesHist bubbleHist = new GCharMngmntBubblesHist();
+         session.saveOrUpdate(bubble);
+         copyProperties(bubble, bubbleHist);
+         session.save(bubbleHist);
      }
 
     public GCharManagement getCharManagementRecord(String drawingNo, String drawingRev, String partNumber,

@@ -1,4 +1,4 @@
-// LINT_TAG BCC6C4590D0EB0AE354A19E9ED24B3A85B2821529B6F3074BC6796761F10CBDF
+// LINT_TAG 19E7576CAF9435644B165437DFDA1A11BFEFA27E6E205DD5B95BF6C04A7DC1D6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.dao.FmeTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.FmeVoidDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
-import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -28,7 +27,6 @@ import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -209,9 +207,6 @@ public class FailureModeEffectsService extends BaseDAO {
 
     @Autowired
     private GCategoryDAO gCategoryDAO;
-
-    @Autowired
-    private GRiskAssessmentLevelDAO gRiskAssessmentLevelDAO;
 
     @Autowired
     private FmeTaskPlanDAO fmeTaskPlanDAO;
@@ -705,10 +700,8 @@ public class FailureModeEffectsService extends BaseDAO {
         FmePwadmin fmePwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), FmePwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
                 "A", null, null, null,"T"), buList);
-        List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(buList);
         response.setFmePwadmin(fmePwAdmin);
         response.setCategoryList(categoryList);
-        response.setRiskAssessmentLevelList(riskAssessmentLevelList);
         return response;
     }
 

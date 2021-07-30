@@ -9,7 +9,6 @@
                              RISK_EVAL_IMPROBABLE,RISK_EVAL_POSSIBLE,RISK_EVAL_PROBABLE,RISK_PRIORITY_SPEC_RATIO
  */
 
-set serveroutput on;
 DECLARE
   filename varchar(10);
   res NUMBER;
@@ -17,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210727c';
+  filename := 'o210727d';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -32,63 +31,63 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  	BEGIN
-			Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD RISK_EVAL_ACCEPTABLE NUMBER(10, 0)  NULL';
+			Execute Immediate 'ALTER TABLE RSK_TYPE ADD RISK_EVAL_ACCEPTABLE NUMBER(10, 0)  NULL';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
 		  END;
 
 		  BEGIN
-			Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD RISK_EVAL_TOLERABLE NUMBER(10, 0) NULL';
+			Execute Immediate 'ALTER TABLE RSK_TYPE ADD RISK_EVAL_TOLERABLE NUMBER(10, 0) NULL';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
 		  END;
 
 		  BEGIN
-			Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD RISK_EVAL_UNDESIRABLE NUMBER(10, 0) NULL ';
+			Execute Immediate 'ALTER TABLE RSK_TYPE ADD RISK_EVAL_UNDESIRABLE NUMBER(10, 0) NULL ';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
 		  END;
 
 		  BEGIN
-			Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD RISK_EVAL_INTOLERABLE NUMBER(10, 0) NULL';
+			Execute Immediate 'ALTER TABLE RSK_TYPE ADD RISK_EVAL_INTOLERABLE NUMBER(10, 0) NULL';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
 		  END;
 
       BEGIN
-			Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD RISK_EVAL_RARE NUMBER(10, 0) NULL';
+			Execute Immediate 'ALTER TABLE RSK_TYPE ADD RISK_EVAL_RARE NUMBER(10, 0) NULL';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
 		  END;
 
       BEGIN
-			Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD RISK_EVAL_IMPROBABLE NUMBER(10, 0) NULL';
+			Execute Immediate 'ALTER TABLE RSK_TYPE ADD RISK_EVAL_IMPROBABLE NUMBER(10, 0) NULL';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
 		  END;
 
       BEGIN
-			Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD RISK_EVAL_POSSIBLE NUMBER(10, 0) NULL';
+			Execute Immediate 'ALTER TABLE RSK_TYPE ADD RISK_EVAL_POSSIBLE NUMBER(10, 0) NULL';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
 		  END;
 
       BEGIN
-			Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD RISK_EVAL_PROBABLE NUMBER(10, 0) NULL';
+			Execute Immediate 'ALTER TABLE RSK_TYPE ADD RISK_EVAL_PROBABLE NUMBER(10, 0) NULL';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;
 		  END;
 
       BEGIN
-			Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD RISK_PRIORITY_SPEC_RATIO NUMBER(10, 0) NULL';
+			Execute Immediate 'ALTER TABLE RSK_TYPE ADD RISK_PRIORITY_SPEC_RATIO NUMBER(10, 0) NULL';
 		  EXCEPTION
 		    WHEN column_exists THEN
 			  NULL;

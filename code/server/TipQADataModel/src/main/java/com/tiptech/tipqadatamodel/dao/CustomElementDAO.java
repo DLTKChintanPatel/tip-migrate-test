@@ -1,4 +1,4 @@
-// LINT_TAG 615E06FDFFB16E8AC29E562C3F4B39374E905D7BF3F4EE97010336472A367536
+// LINT_TAG 4194F5E09629B8A40C00EB2AB70E5594D1E85BFE3C7229CFF2CAD620C3978C1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1439,7 +1439,7 @@ public class CustomElementDAO extends BaseDAO {
         return response;
     }
     
-    public List<OperationTimeLapseBatchDataDTO> getOperationTimeLapseBatchList(long gOperationPk, long gUiElementPk, long opCodeRevision, long snsn) {
+    public List<OperationTimeLapseBatchDataDTO> getOperationTimeLapseBatchList(long gOperationPk, long gUiElementPk, long opCodeRevision, long snsn, Long modulePk) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(1024);
@@ -1459,19 +1459,29 @@ public class CustomElementDAO extends BaseDAO {
         sb.append(" (SELECT MAX(X.OP_CODE_REVISION) AS OP_CODE_REVISION");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA X");
         sb.append(" WHERE X.G_OPERATION_PK = :gOperationPk AND X.G_UI_ELEMENT_PK = :gUiElementPk");
-        sb.append(" AND X.OP_CODE_REVISION <= :opCodeRevision) B");
+        sb.append(" AND X.OP_CODE_REVISION <= :opCodeRevision");
+        if(modulePk != null) {
+            sb.append(" AND X.MODULE_PK = :modulePk");
+        }
+        sb.append(" ) B\n");
         sb.append(" ON A.OP_CODE_REVISION = B.OP_CODE_REVISION");
         sb.append(" LEFT JOIN ");
         sb.append(" OP_TIME_LAPSE_BATCH_REL OP_TIME_LAPSE_BATCH_REL");
         sb.append(" ON A.OPERATION_TIME_LAPSE_DATA_PK = OP_TIME_LAPSE_BATCH_REL.OPERATION_TIME_LAPSE_DATA_PK");
         sb.append(" AND OP_TIME_LAPSE_BATCH_REL.SNSN = :snsn");
         sb.append(" WHERE A.G_OPERATION_PK = :gOperationPk AND A.G_UI_ELEMENT_PK = :gUiElementPk");
+        if(modulePk != null) {
+            sb.append(" AND A.MODULE_PK = :modulePk \n");
+        }
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("gOperationPk", gOperationPk);
         query.setParameter("gUiElementPk", gUiElementPk);
         query.setParameter("opCodeRevision", opCodeRevision);
         query.setParameter("snsn", snsn);
+        if(modulePk != null) {
+            query.setParameter("modulePk", modulePk);
+        }
         List<Object[]> queryResponse = query.list();
         List<OperationTimeLapseBatchDataDTO> result = new ArrayList<>();
         for ( Object item[] : queryResponse ) {

@@ -1,4 +1,4 @@
-// LINT_TAG BADDFECFD4C0063C70ADE40DBA4FC02777AFF29833A1D6882BDFEF55AEAC11FC
+// LINT_TAG 50B3DFB8BABB4A8A8333E384A7AD96FC8C954AFECA8D4C09AF8FC3FF57A7C4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,7 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
@@ -2992,6 +2993,17 @@ public class CustomDataCaptureService {
         return success;
     }
 
+    public CustomElementSaveResponseDTO saveFmeCustomData(FmeCustomDataSaveRequestDTO req) throws SQLException, Exception{
+        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        boolean success = true;
+        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && !StringHelper.isNullorEmpty(req.getScreenName())) {
+            success = this.saveFmeCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getFmesn(),
+                    req.getScreenName(), req.getBusinessUnit());
+        }
+        response.setSuccess(success);
+        return response;
+    }
+
     public boolean saveFmeCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long fmesn,
                                             String screenName, String businessUnit) throws Exception {
         boolean success = true;
@@ -3209,24 +3221,22 @@ public class CustomDataCaptureService {
     public DeletePieceDataResponseDTO deleteSnPieceData(DeletePieceDataRequestDTO req) throws SQLException, Exception {
         DeletePieceDataResponseDTO response = new DeletePieceDataResponseDTO();
         boolean success = true;
-        if (req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
-            if (req.getElementId() != null && !req.getElementId().isEmpty()) {
-                List<Long> elementIdList = req.getElementId();
-                Long pieceSequence = null;
-                if (req.getCustomElementsData().get(0).getPieceSequence() != null) {
-                    pieceSequence = req.getCustomElementsData().get(0).getPieceSequence();
-                }
+        if (req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && req.getElementId() != null && !req.getElementId().isEmpty()) {
+            List<Long> elementIdList = req.getElementId();
+            Long pieceSequence = null;
+            if (req.getCustomElementsData().get(0).getPieceSequence() != null) {
+                pieceSequence = req.getCustomElementsData().get(0).getPieceSequence();
+            }
 
-                List<SnCustomData> savedDatafromDb = customElementDao.getSnCustomElementsPieceData(req.getModuleSn(), elementIdList, req.getBatchNumber(), req.getCustomElementsData().get(0).getSerialNum(), pieceSequence, req.getBusinessUnit(), req.getScreenName());
-                if (savedDatafromDb != null) {
-                    for (SnCustomData record : savedDatafromDb) {
-                        SnCustomData snCustomData = new SnCustomData();
-                        BeanUtils.copyProperties(record, snCustomData);
-                        snCustomData.setSnCustomDataPk(0);
-                        snCustomData.setrStatus("I");
-                        snCustomData.setRevision(snCustomData.getRevision() + 1);
-                        success = customElementDao.saveOrUpdateCustomData(snCustomData);
-                    }
+            List<SnCustomData> savedDatafromDb = customElementDao.getSnCustomElementsPieceData(req.getModuleSn(), elementIdList, req.getBatchNumber(), req.getCustomElementsData().get(0).getSerialNum(), pieceSequence, req.getBusinessUnit(), req.getScreenName());
+            if (savedDatafromDb != null) {
+                for (SnCustomData record : savedDatafromDb) {
+                    SnCustomData snCustomData = new SnCustomData();
+                    BeanUtils.copyProperties(record, snCustomData);
+                    snCustomData.setSnCustomDataPk(0);
+                    snCustomData.setrStatus("I");
+                    snCustomData.setRevision(snCustomData.getRevision() + 1);
+                    success = customElementDao.saveOrUpdateCustomData(snCustomData);
                 }
             }
         }
