@@ -22,7 +22,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" maxlength="1" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showAttention == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="attenLines" ng-model="vm.supplierCommAdminService.commAdminData.attention" ng-change="vm.updateField()" name="attenLines" autocomplete="off">
+                    <input type="text" maxlength="30" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.commAdminData.showAttention == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="attenLines" ng-model="vm.supplierCommAdminService.commAdminData.attention" ng-change="vm.updateField()" name="attenLines" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
@@ -59,7 +59,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" maxlength="1" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly ||vm.supplierCommAdminService.commAdminData.showReportTitle == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="reportTitle" ng-model="vm.supplierCommAdminService.commAdminData.reportTitle" ng-change="vm.updateField()" name="reportTitle" autocomplete="off">
+                    <input type="text" maxlength="60" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly ||vm.supplierCommAdminService.commAdminData.showReportTitle == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="reportTitle" ng-model="vm.supplierCommAdminService.commAdminData.reportTitle" ng-change="vm.updateField()" name="reportTitle" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
