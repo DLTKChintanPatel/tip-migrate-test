@@ -1,10 +1,11 @@
-// LINT_TAG 9682DCAD0FBCA1941DBB99BB40B813D07A8A31BB63AAF9A1F98825465A30EBD1
+// LINT_TAG 5D5072D568204925AAF8D0258981EC60100D94189FFCE67657CDF2DBBB1F944D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -125,7 +126,9 @@ public class GHostTransDispDAO extends BaseDAO{
             sql.append(" SELECT * FROM G_HOST_TRANS_DISP ");
             sql.append(" WHERE BUSINESS_UNIT = :businessUnit");
             sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
-            sql.append(" AND HOST_ORDER_NUMBER = :hostOrderNumber");
+            if (!StringHelper.isNullorEmpty(gHostTrans.getHostOrderNumber())) {
+                sql.append(" AND HOST_ORDER_NUMBER = :hostOrderNumber");
+            }
             sql.append(" AND TRANSTAT = :transStat ");
             if ((gHostTrans.getQtyAccepted() != null && gHostTrans.getQtyAccepted().compareTo(BigDecimal.ZERO) != 0) ||
                     (gHostTrans.getQtyRejected() != null && gHostTrans.getQtyRejected().compareTo(BigDecimal.ZERO) != 0) ||
@@ -137,7 +140,9 @@ public class GHostTransDispDAO extends BaseDAO{
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
             sqlQuery.setParameter("businessUnit", gHostTrans.getBusinessUnit());
             sqlQuery.setParameter("qaOrderNumber", gHostTrans.getQaOrderNumber());
-            sqlQuery.setParameter("hostOrderNumber", gHostTrans.getHostOrderNumber());
+            if (!StringHelper.isNullorEmpty(gHostTrans.getHostOrderNumber())) {
+                sqlQuery.setParameter("hostOrderNumber", gHostTrans.getHostOrderNumber());
+            }
             sqlQuery.setParameter("transStat", "R");
             if (gHostTrans.getQtyAccepted() != null && gHostTrans.getQtyAccepted().compareTo(BigDecimal.ZERO) != 0) {
                 sqlQuery.setParameter("disposition", "A");

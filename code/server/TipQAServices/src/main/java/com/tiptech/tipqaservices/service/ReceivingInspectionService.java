@@ -7630,6 +7630,13 @@ public class ReceivingInspectionService {
             gHostTrans.setDateCompleted( null );
         }
         gHostTrans.setLocationAccept(riRecord.getLocationAccept());
+
+        if (riRecord.getHostMrpType().equals(MRP_TYPE.SAP.getValue())) {
+            Long hostPoKey = Long.valueOf(riRecord.getPoNumber());
+            gHostTrans.setHostPoKey(hostPoKey);
+            String inventoryUom = !isNullorEmpty(riRecord.getInventoryUom()) ? riRecord.getInventoryUom() : riRecord.getUnitOfMeasure();
+            gHostTrans.setInventoryUom(inventoryUom);
+        }
 //
         List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
         GWarehouse warehouse = null;
