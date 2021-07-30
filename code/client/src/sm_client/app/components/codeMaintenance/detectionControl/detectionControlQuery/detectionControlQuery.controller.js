@@ -1,24 +1,17 @@
-// LINT_TAG 33CF41CE451446088ED8773A938864D9F98BE68819686D27AF323606147B90A6
+// LINT_TAG 75AC006FAF9534E7AC9E012E4A2DCCC828CA41C5D335E118932AA53EB4D50DA5
 'use strict';
 import $log from 'hlog';
 import DetectionControlController from '../detectionControl.controller';
 
 class DetectionControlQueryController extends DetectionControlController {
-    constructor(detectionControlQueryService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $location, $timeout, detectioncontrolservice, messageDialogBoxService) {
-        super(detectionControlQueryService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(detectionControlQueryService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(detectionControlQueryService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.detectionControlQueryService = detectionControlQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.detectionControlService = detectioncontrolservice;
         this.domain = detectioncontroldomain;
-
-        let self = this;
-
-//        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-//        } );
     }
 
     clearQuery() {
@@ -33,12 +26,11 @@ class DetectionControlQueryController extends DetectionControlController {
         };
         this.dataService.getDetectionControlList( params )
             .then( data => {
-                $log.info( 'detectionControlList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.data.binRecordList;
+                    this.domain.activeQuery = this.domain.active;
+                    this.domain.originalGridData = data.data.detectionControlList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

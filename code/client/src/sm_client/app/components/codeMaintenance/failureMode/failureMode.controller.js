@@ -1,10 +1,10 @@
-// LINT_TAG 4B8539D27FB5DF645E5A6AAE21B261F4F4E000B05860363576026A4B8988644B
+// LINT_TAG 377C0B8F8034C3FF59413168D429A01499F60941043257A99BEA1EC1B6EBD707
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
 
 class FailureModeController extends MaintenanceController {
-    constructor(failuremodeservice, dataService, $state, failuremodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
+    constructor(failuremodeservice, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('failureMode', dataService, failuremodedomain, $state, $stateParams, $q, $scope);
         this.domain = failuremodedomain;
         this.Scope = $scope.vm;
@@ -14,12 +14,13 @@ class FailureModeController extends MaintenanceController {
         this.failureModeService = failuremodeservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.timeout = $timeout;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        let menuAccess = this.getMenuAccess('FMEfrmFailureMode');
+        let menuAccess = this.getMenuAccess('FMEfrmFmeFailureMode');
         if (menuAccess.accessType != 'N') {
             this.domain.viewOnly = menuAccess.accessType != 'E';
         } else {
@@ -57,7 +58,7 @@ class FailureModeController extends MaintenanceController {
     saveData(record) {
         let params = {
             "isNew":        this.domain.newRecord,
-            "binRecord":    record,
+            "failureMode":  record,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -66,11 +67,13 @@ class FailureModeController extends MaintenanceController {
                 $log.info( 'failureMode: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE);
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                $('#failureMode').focus();
+                            }, 100);
+                        });
                     } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     if (this.domain.newRecord) {
@@ -170,30 +173,30 @@ class FailureModeController extends MaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1 && this.domain.currentRecordIndex < this.domain.currentSelectedRecord.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1) {
-            this.domain.currentRecordIndex = this.domain.currentSelectedRecord.length - 1;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -203,11 +206,11 @@ class FailureModeController extends MaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.currentSelectedRecord && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.currentSelectedRecord && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentSelectedRecord.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {
