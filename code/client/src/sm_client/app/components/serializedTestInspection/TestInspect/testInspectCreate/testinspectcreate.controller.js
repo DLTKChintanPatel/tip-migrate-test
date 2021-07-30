@@ -1,4 +1,4 @@
-// LINT_TAG BAEF7F9D48C086C5757CEA5E698354BD5C678783CB6B548F228CDEF7974D81FC
+// LINT_TAG A3AF02DAE971D1E6F2E8EC7D6C6852B2C6E05BB86C1A90CCBAF14F21A17E8032
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -44,6 +44,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.loadData();
         this.testAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
         this.hasCanceledAttachmentBars = false;
+        this.isAfterNcCreation = false;
         if (this.testAccess.accessType === "V") {
             this.inspectionViewOnly = true;
         } else {
@@ -199,16 +200,26 @@ class TetsInspectionCreateController extends TestInspectController {
                 this.operation = this.domain.operation;
                 // this.isMultiple = this.domain.isMultiple;
                 this.workOrder = this.domain.workOrder;
-                // if (this.$stateParams.ncStatus == 'CLS') {
-                if (this.domain.snSetup.clearAllTiFields == 'T') {
-                    this.clearPartial();
+
+                if (!this.isNullOrUndefined(this.$stateParams.ncsn)
+                    && this.$stateParams.ncsn > 0) {
+                    this.dataObject.ncsn = this.$stateParams.ncsn;
+                    this.isAfterNcCreation = true;
+                    this.doTestInspectComplete();
+                } else {
+                    if (this.domain.snSetup.clearAllTiFields == 'T') {
+                        this.clearPartial();
+                    }
+                    this.resetDefaultFlagsAfterNcCreation();
                 }
-                this.dataObject.isPass = true;
-                this.isMultiple = false;
-                this.dataObject.defectQty = 0;
-                //
             }
         });
+    }
+
+    resetDefaultFlagsAfterNcCreation() {
+        this.dataObject.isPass = true;
+        this.isMultiple = false;
+        this.dataObject.defectQty = 0;
     }
 
     setupAttachBars(settings) {
@@ -237,6 +248,9 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.workOrder = data.workOrder;
         this.dataObject.workOrderpartRevision = data.partRevision;
         this.lastWorkOrder = this.dataObject.workOrder;
+        this.dataObject.partNumber = data.partNumber;
+        this.dataObject.itemMasterPartRev = data.partRevision;
+        this.lastPartNumber = this.dataObject.partNumber;
         // this.openWorkOrderOperationStepFindForm();
     }
 
@@ -603,9 +617,13 @@ class TetsInspectionCreateController extends TestInspectController {
                             this.clearPartial();
                         } else {
                             this.clearComponents();
+                            if (this.isAfterNcCreation) {
+                                this.resetDefaultFlagsAfterNcCreation();
+                            }
                         }
                     }
                 }
+                this.isAfterNcCreation = false;
             });
             this.showCompletionModal();
             // this.$scope.$emit('UPDATE_OP_STATUS');
@@ -776,8 +794,8 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.defectQty = 0;
         this.dataObject.workOrder = null;
         // this.dataObject.operationCode = null;
-        // this.dataObject.stepOrderSub = null;
-        // this.dataObject.stepOrder = null;
+        this.dataObject.stepOrderSub = null;
+        this.dataObject.stepOrder = null;
         // this.operation = null;
         this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
         this.selectDefectCode();
@@ -2237,6 +2255,11 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.dataObject.workOrderpartRevision = workOrderRecord.partRevision;
             this.workOrder = workOrderRecord;
+            this.dataObject.workOrder = workOrderRecord.workOrder;
+            this.lastWorkOrder = this.dataObject.workOrder;
+            this.dataObject.partNumber = workOrderRecord.partNumber;
+            this.dataObject.itemMasterPartRev = workOrderRecord.partRevision;
+            this.lastPartNumber = this.dataObject.partNumber;
             // this.openWorkOrderOperationStepFindForm();
         }
     }
