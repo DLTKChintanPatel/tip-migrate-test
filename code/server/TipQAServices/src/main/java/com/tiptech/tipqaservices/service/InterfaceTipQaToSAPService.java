@@ -1,4 +1,4 @@
-// LINT_TAG E3B9938C991E57C83D2D8B2A44608EA66AB0EDEB6FF65455C5EAF4E69AB2D638
+// LINT_TAG F6354DFEC2358F61E6D680B115B49DE80ECFF8CC22E1BDBFF28A6085631AA64
 package com.tiptech.tipqaservices.service;
 
 
@@ -57,10 +57,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
         gHostTransJSONObject.put("QA_ORDER_NUMBER", convertToString(gHostTrans.getQaOrderNumber()));
         gHostTransJSONObject.put("HOST_ORDER_NUMBER", convertToString(gHostTrans.getHostOrderNumber()));
-        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(BigDecimal.ZERO));
-        gHostTransJSONObject.put("QTY_REJECTED", convertToString(BigDecimal.ZERO));
-        gHostTransJSONObject.put("QTY_SCRAP", convertToString(BigDecimal.ZERO));
-        gHostTransJSONObject.put("QTY_MRB", convertToString(BigDecimal.ZERO));
         gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentDBDate() : gHostTrans.getDateCompleted())); //todo refactor to optimize
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
         gHostTransJSONObject.put("INSP_ID", convertToString(gHostTrans.getInspId()));
@@ -74,7 +70,6 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("REASON_CD_REJECT", convertToString(gHostTrans.getReasonCdReject()));
         gHostTransJSONObject.put("REASON_CD_SCRAP", convertToString(gHostTrans.getReasonCdScrap()));
         gHostTransJSONObject.put("WAREHOUSE", convertToString(gHostTrans.getWarehouse()));
-        gHostTransJSONObject.put("QTY_DESTROYED", convertToString(BigDecimal.ZERO));
         gHostTransJSONObject.put("ORIG_LOT_QTY", convertToString(gHostTrans.getOrigLotQty() == null ? BigDecimal.ZERO : gHostTrans.getOrigLotQty()));
         gHostTransJSONObject.put("PART_NUMBER", convertToString(gHostTrans.getPartNumber()));
         gHostTransJSONObject.put("INVENTORY_UOM", convertToString(gHostTrans.getInventoryUom()));
@@ -86,6 +81,14 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("LOCATION_SCRAP_BIN", convertToString(gHostTrans.getLocationScrapBin()));
         gHostTransJSONObject.put("LOCATION_DIT_BIN", convertToString(gHostTrans.getLocationDitBin()));
         gHostTransJSONObject.put("HOST_ORGANIZATION", convertToString(gHostTrans.getHostOrganization()));
+
+        //initially setting quantity to 0. quantity will be updated later.
+        gHostTransJSONObject.put("QTY_ACCEPTED", convertToString(BigDecimal.ZERO));
+        gHostTransJSONObject.put("QTY_REJECTED", convertToString(BigDecimal.ZERO));
+        gHostTransJSONObject.put("QTY_SCRAP", convertToString(BigDecimal.ZERO));
+        gHostTransJSONObject.put("QTY_MRB", convertToString(BigDecimal.ZERO));
+        gHostTransJSONObject.put("QTY_DESTROYED", convertToString(BigDecimal.ZERO));
+
         return gHostTransJSONObject;
     }
 
