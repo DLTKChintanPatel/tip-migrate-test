@@ -307,7 +307,7 @@ public class SupplierMasterDAO {
         }
         sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
 
-        sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP gvrs on gvrs.SUPPLIER = vr.V_NUMBER and  gvrs.BUSINESS_UNIT = vr.BUSINESS_UNIT  ");
+        sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP gvrs on gvrs.SUPPLIER = G_VENDOR.V_NUMBER and  gvrs.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT  ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(" AND gvrs.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
