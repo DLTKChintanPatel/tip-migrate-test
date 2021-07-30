@@ -1,4 +1,4 @@
-// LINT_TAG 5D897452C20E8350E724BEFBF60567F58DBCEE741457B950ADB91F1067737993
+// LINT_TAG 18005E4A4BAD90E5236E9F7A108E7B8C6638440C249CF0C9A1F67E3A94B9AAD0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -309,8 +309,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
             fmeRecord.setFmenumber(fmenumber);
         }
         FmeRecordHist fmeRecordHist = new FmeRecordHist();
-        copyProperties(fmeRecord, fmeRecordHist);
         session.saveOrUpdate(fmeRecord);
+        copyProperties(fmeRecord, fmeRecordHist);
         session.save(fmeRecordHist);
     }
 
