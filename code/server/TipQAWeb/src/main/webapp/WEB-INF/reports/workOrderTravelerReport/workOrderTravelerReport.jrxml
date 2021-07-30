@@ -75,7 +75,7 @@
 				<text><![CDATA[WO Type:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="403" y="19" width="75" height="16" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
+				<reportElement x="439" y="19" width="78" height="16" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
@@ -120,8 +120,8 @@
 				</textElement>
 				<text><![CDATA[Part Criticality:]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="82" y="20" width="130" height="20" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="103" y="18" width="330" height="14" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
@@ -144,7 +144,7 @@
 				<textFieldExpression><![CDATA[$P{partCriticalityCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="479" y="19" width="196" height="13" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58"/>
+				<reportElement x="521" y="19" width="151" height="13" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58"/>
 				<textElement>
 					<font isBold="false"/>
 				</textElement>
@@ -218,7 +218,7 @@
 				<text><![CDATA[Work Order:]]></text>
 			</staticText>
 			<componentElement>
-				<reportElement positionType="Float" x="90" y="33" width="138" height="18" isRemoveLineWhenBlank="true" uuid="7e471f7b-ada9-443b-9fcb-bd3eb30a9767"/>
+				<reportElement positionType="Float" x="103" y="35" width="138" height="18" isRemoveLineWhenBlank="true" uuid="7e471f7b-ada9-443b-9fcb-bd3eb30a9767"/>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$P{workOrder}]]></jr:codeExpression>
 				</jr:barbecue>
@@ -240,8 +240,8 @@
 						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{serialNums})]]></dataSourceExpression>
 					</datasetRun>
 					<jr:listContents height="40" width="220">
-						<textField>
-							<reportElement x="0" y="0" width="130" height="17" uuid="94e39233-5239-4d0c-8e86-9bd666de25c9"/>
+						<textField textAdjust="StretchHeight">
+							<reportElement x="0" y="0" width="300" height="17" uuid="94e39233-5239-4d0c-8e86-9bd666de25c9"/>
 							<textElement textAlignment="Left" verticalAlignment="Middle"/>
 							<textFieldExpression><![CDATA[$F{serialNumber}]]></textFieldExpression>
 						</textField>

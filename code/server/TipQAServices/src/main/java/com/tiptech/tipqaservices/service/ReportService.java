@@ -1,4 +1,4 @@
-// LINT_TAG 56CF27ACE64CB4782CDB79B211C9E0A5D5150F2701A18B59102BBAF770FADBD4
+// LINT_TAG 74EB82EE63E339EEA61DBA755853F2A7E2A6E312701517C64681B5AC768ADB8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1431,6 +1431,8 @@ public class ReportService {
                 case "number":
                     return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().toString();
                 case "date":
+                    SimpleDateFormat dateFormat= new SimpleDateFormat("yyyy-mm-dd");
+                    return isNull(snCustomData.getDateValue()) ? "" : dateFormat.format(snCustomData.getDateValue());
                 case "datetime":
                     return isNull(snCustomData.getDateValue()) ? "" : snCustomData.getDateValue().toString();
                 case "input":

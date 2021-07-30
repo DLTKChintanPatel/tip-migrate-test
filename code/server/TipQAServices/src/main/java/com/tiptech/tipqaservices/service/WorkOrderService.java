@@ -1,4 +1,4 @@
-// LINT_TAG 52B23E87BBF85ECDE9266215147C23E8B01D622445D177694B7C10BC2F519622
+// LINT_TAG 429FC021BFDE2F713E3F204EC9C1B7687AAF5BD7E130C71008F2C59A545CF50D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2819,7 +2819,7 @@ public class WorkOrderService {
                         for (SnCustomData customData : customElementsDataList) {
                             boolean found = false;
                             for (int i = 0; i < pieceLevelSerialDTOList.size(); ++i) {
-                                if (pieceLevelSerialDTOList.get(i).getSerialNumber().equals(customData.getSerialNum())) {
+                                if (pieceLevelSerialDTOList.get(i).getSerialNumber().equals(customData.getSerialNum()) && customData.getPieceSequence() == pieceLevelSerialDTOList.get(i).getPieceSequence()) {
                                     pieceLevelSerialDTOList.get(i).getPieceLevelSerialDataSegmentDTOList().add(
                                             new PieceLevelSerialDataSegmentDTO(reportService.getValueForSingleValueCustomElement(customData, customElement.getElementType()), customElement.getLabel())
                                     );
@@ -2830,6 +2830,7 @@ public class WorkOrderService {
                             if (!found) {
                                 PieceLevelSerialDTO pieceLevelSerial = new PieceLevelSerialDTO();
                                 pieceLevelSerial.setSerialNumber(customData.getSerialNum());
+                                pieceLevelSerial.setPieceSequence(customData.getPieceSequence());
                                 pieceLevelSerial.setPieceLevelSerialDataSegmentDTOList(new ArrayList<>());
                                 pieceLevelSerial.getPieceLevelSerialDataSegmentDTOList().add(
                                         new PieceLevelSerialDataSegmentDTO(reportService.getValueForSingleValueCustomElement(customData, customElement.getElementType()), customElement.getLabel())
