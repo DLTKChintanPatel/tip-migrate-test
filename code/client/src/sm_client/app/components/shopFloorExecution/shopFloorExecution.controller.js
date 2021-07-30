@@ -3114,33 +3114,42 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig['groupPanel'] = {
             "visible": false
         };
+        gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick ', e);
+            if ( e.data && e.rowType == 'data') {
+                this.currentSelectedPieceRecord = e.key;
+                e.component.selectRows(e.key, false);
+            }
+        };
         gridConfig['onEditingStart'] = (e) => {
-            this.currentSelectedPieceRecord = e.data;
-            this.oldData = angular.copy(this.currentSelectedPieceRecord);
-            this.changeSelectedRow();
-            e.cancel = true;
-            if (this.showPieceDataHistory || !this.showActiveCustomElementValue) {
+            if (this.currentSelectedPieceRecord == e.data) {
+                this.currentSelectedPieceRecord = e.data;
+                this.oldData = angular.copy(this.currentSelectedPieceRecord);
+                this.changeSelectedRow();
                 e.cancel = true;
-                return;
-            }
-            if (e.column && e.column.dataField && e.column.dataField != 'serialNum') {
-                e.cancel = false;
-            }
-            if (e.column.dataField == 'serialNum' || e.column.dataField == 'whoModified' || e.column.dataField == 'dateModified' ||  e.column.dataField == 'revision') {
-                e.cancel = true;
-            } else if (!this.incompleteSerialNumbers.includes(e.data.serialNum)) {
-                if (this.serialNumbersGridData && this.serialNumbersGridData.length > 0) {
-                    //serialize workorder
+                if (this.showPieceDataHistory || !this.showActiveCustomElementValue) {
                     e.cancel = true;
-                } else if (!this.serialNumbersGridData || this.serialNumbersGridData.length == 0) {
-                    let rowIndex = this.pieceLevelElementsGridData.indexOf(e.data);
-                    let currentOp = this.domain.currentOperationInfo;
-                    let completedQty = currentOp.woOperationStepRecord.qtyMfg ? currentOp.woOperationStepRecord.qtyMfg : 0;
-                    if  ((rowIndex + 1) > completedQty) {
-                        //Don't do anything
-                    } else {
-                        //If there is 5 piece non serilized work order and 3 qty are completed then don't aloow editing of row 1, 2 and 3. Only row 4 and 5 should be editable
+                    return;
+                }
+                if (e.column && e.column.dataField && e.column.dataField != 'serialNum') {
+                    e.cancel = false;
+                }
+                if (e.column.dataField == 'serialNum' || e.column.dataField == 'whoModified' || e.column.dataField == 'dateModified' ||  e.column.dataField == 'revision') {
+                    e.cancel = true;
+                } else if (!this.incompleteSerialNumbers.includes(e.data.serialNum)) {
+                    if (this.serialNumbersGridData && this.serialNumbersGridData.length > 0) {
+                        //serialize workorder
                         e.cancel = true;
+                    } else if (!this.serialNumbersGridData || this.serialNumbersGridData.length == 0) {
+                        let rowIndex = this.pieceLevelElementsGridData.indexOf(e.data);
+                        let currentOp = this.domain.currentOperationInfo;
+                        let completedQty = currentOp.woOperationStepRecord.qtyMfg ? currentOp.woOperationStepRecord.qtyMfg : 0;
+                        if  ((rowIndex + 1) > completedQty) {
+                            //Don't do anything
+                        } else {
+                            //If there is 5 piece non serilized work order and 3 qty are completed then don't aloow editing of row 1, 2 and 3. Only row 4 and 5 should be editable
+                            e.cancel = true;
+                        }
                     }
                 }
             }
@@ -3348,11 +3357,10 @@ class ShopFloorExecutionController extends ComponentController {
                 "dataType":  'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'revision',
-                "caption":      this.vari[0].REVISION,
-                "allowEditing": false,
-                "dataType":     'number'
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   this.vari[0].REVISION,
+                "dataType":  'number'
             }
         ];
         return columns;
@@ -7184,8 +7192,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 }
                             });
                         } else {
-                            //If qtyCompleting = 2, qtyCompleted = 4, then only validate the row data at position 4 and 5.
-                            for (let i = qtyCompleted; i < (qtyCompleted + qtyCompleting); i++) {
+                            for (let i = 0; i < this.pieceLevelElementsGridData.length; i++) {
                                 if (this.elementMap[elementId].isRequired && (this.isNullOrEmpty(this.pieceLevelElementsGridData[i][elementId]) && this.pieceLevelElementsGridData[i][elementId] != 0) && this.enableCustomDataCapture) {
                                     this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + this.pieceLevelElementsGridData[i].serialNum + " in batch" + batchRecord.batchNumber + ")");
                                     isValid = false;
@@ -11640,6 +11647,10 @@ class ShopFloorExecutionController extends ComponentController {
             var element = this.customDataCaptureView.find(x => x.elementType == 'timeControlled');
             var showMaterialExpirationPrompt = element && element.requireInventoryItems == 'T' ? true : false;
             this.loadPromptInventoryGridData(showMaterialExpirationPrompt);
+            let pieceLevelDataGridInstance = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+            if (pieceLevelDataGridInstance) {
+                pieceLevelDataGridInstance.refresh();
+            }
         }
     }
 
