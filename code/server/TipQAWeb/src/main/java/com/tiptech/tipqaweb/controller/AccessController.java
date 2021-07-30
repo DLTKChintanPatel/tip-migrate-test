@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskPwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveComplaintHandlingModuleDTO;
@@ -688,6 +690,20 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FmePwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveOrUpdateRiskManagementModule", method = RequestMethod.PUT)
+    public RskPwAdminResponseDTO saveOrUpdateAdvProductQualityModule(@RequestBody RskPwAdminRequestDTO request) {
+        RskPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateRiskManagementModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskPwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

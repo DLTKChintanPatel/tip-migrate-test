@@ -462,11 +462,11 @@ public class GSetupDTO extends BaseDTO {
     }
 
     public boolean isIsCommentsUpdating() {
-        return isCommentsUpdating();
+        return isCommentsUpdating;
     }
 
-    public void setIsCommentsUpdating(boolean isCommentsUpdating) {
-        this.setCommentsUpdating(isCommentsUpdating);
+    public void setIsCommentsUpdating(boolean commentsUpdating) {
+        isCommentsUpdating = commentsUpdating;
     }
 
     public String getDbVersionInfo() {
@@ -523,14 +523,6 @@ public class GSetupDTO extends BaseDTO {
 
     public void setClientEnabledModuleUpdating(boolean clientEnabledModuleUpdating) {
         isClientEnabledModuleUpdating = clientEnabledModuleUpdating;
-    }
-
-    public boolean isCommentsUpdating() {
-        return isCommentsUpdating;
-    }
-
-    public void setCommentsUpdating(boolean commentsUpdating) {
-        isCommentsUpdating = commentsUpdating;
     }
 
     public String getSuppressSsoApproval() {

@@ -1,4 +1,4 @@
-// LINT_TAG C0FAA98B8173B2B447B38106D1BBE9F044A400A848646D742B60629A535CD3EF
+// LINT_TAG F3912D80AB084D7A5C9D62B3BB505C68CCD234EF9953095CBB1522D759CBF3B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -408,6 +408,7 @@ public class TCMInventoryMasterController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }

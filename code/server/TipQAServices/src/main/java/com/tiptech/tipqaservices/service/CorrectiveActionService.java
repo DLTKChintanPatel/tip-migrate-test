@@ -1,4 +1,4 @@
-// LINT_TAG ACE4B2C24EF7F5006DABE4490434BDD17ED731339EA46816BC08EF8F7A00EA3C
+// LINT_TAG 9ED6860042F12FBAF96ABA8AECE3176F82AA4AABEDDB8BBC6BC57A822EAFAB8C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
@@ -73,6 +74,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
@@ -284,6 +286,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private GProcessCodesDAO gProcessCodesDAO;
+
+    @Autowired
+    private GCategoryDAO gCategoryDAO;
 
     @Autowired
     private DefectLocationDAO defectLocationDAO;
@@ -874,9 +879,9 @@ public class CorrectiveActionService extends BaseDAO {
 
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
 
-        List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
+        List<GCategory> caCategory = gCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
         if(!isNull(caCategory) && caCategory.size() > 0){
-            CaCategory caCat = new CaCategory(0, "", "", "A", "");
+            GCategory caCat = new GCategory(0, "", "", "A", "");
             caCategory.add(caCat);
         }
         List<GProcessCodes> caProcessCodes = gProcessCodesDAO.getCaProcessCodes(businessUnitList, caTypes.getType(), caTypes.getUseCaToProcess());
@@ -967,7 +972,7 @@ public class CorrectiveActionService extends BaseDAO {
         response.setCaCode(caCode);
         response.setCaDefectLocation(caDefectLocation);
         response.setCaProcessCodes(caProcessCodes);
-        response.setCaCategories(caCategory);
+        response.setGCategories(caCategory);
         response.setCaDocuments(caDocuments);
         response.setCaTypes(caTypes);
         response.setSubtierSuppliers(subtierSuppliers);
@@ -1037,8 +1042,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaTaskPlanDTO> responseList = new ArrayList<>();
         List<CaTaskPlanDTO> caTaskPlans = request.getCaTaskPlans();
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CaTypeHistDTO caTypeHistObj = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCasn(), request.getLetters());
 
@@ -1316,6 +1320,15 @@ public class CorrectiveActionService extends BaseDAO {
                     String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
                     if (!isNullorEmpty(resp)) {
                         response.setMessage(resp);
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+                }
+
+                if(request.isIsCaCreating() && request.getInitialLinkedDocuments() != null && !request.getInitialLinkedDocuments().isEmpty()){
+                    String resp = validateInitialAssociateDocuments(request.getInitialLinkedDocuments(), request.getBusinessUnit());
+                    if (!isNullorEmpty(resp)) {
+                        response.setAttachedDocumentInvalidMessage(resp);
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                         return response;
                     }
@@ -2236,7 +2249,11 @@ public class CorrectiveActionService extends BaseDAO {
                     assignedTo = correctObj.getCaWhoResp();
                 }
                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true, ccLoginId, true);
-                notifyTaskAssignee(correctObj);
+                //Send email when assigned and waiting follow up
+                if ("WA".equals(previousStatus) && "WFL".equals(correctObj.getCaStatus())
+                        && "T".equals(caTypeObj.getSendTaskEmailAssigned()) && "W".equals(caTypeObj.getStatusForTaskEmail())) {
+                    notifyTaskAssignee(correctObj);
+                }
                 break;
             case "WCL":
                 //server check to make sure processing from right state
@@ -2300,6 +2317,14 @@ public class CorrectiveActionService extends BaseDAO {
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
             case "CLS":
+                Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+                if (!isNull(allowDenyMap)) {
+                    boolean userHasCloseAccess = allowDenyMap.get("CATypesClose").contains(correctObj.getCaType());
+                    if (!userHasCloseAccess) {
+                        response.setMessage("PROCESSING_CA_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED");
+                        return response;
+                    }
+                }
                 correctObj.setProcessDateCls(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
@@ -2881,6 +2906,32 @@ public class CorrectiveActionService extends BaseDAO {
         boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
         return fail;
     }
+    
+    private String validateInitialAssociateDocuments(List<CaLinkedDocumentsRequestDTO> attachedDocuments, String businessUnit) {
+        String message = null;
+        for(int i=0; i<attachedDocuments.size() && isNullorEmpty(message); i++) {
+            CaLinkedDocumentsRequestDTO linkedDocumentFromRequest = attachedDocuments.get(i);
+            if (isNullorEmpty(linkedDocumentFromRequest.getModLinkFrom())) {
+                message = PropertyUtil.getString("ENTER_VALID_MODULE");
+            }
+            else if (isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
+                message = PropertyUtil.getString("ENTER_VALID_DOCUMENT_NUMBER");
+            }
+            else {
+                CaLinkedDocumentUpdateRequestDTO req = new CaLinkedDocumentUpdateRequestDTO();
+                req.setLinkedDocument(linkedDocumentFromRequest);
+                req.setBusinessUnit(businessUnit);
+                try {
+                    BaseDTO response = validateCaLinkedDocument(req);
+                    message = response.getMessage();
+                } catch (Exception e) {
+                    logger.error(e.getMessage(), e);
+                    message = e.getMessage();
+                }
+            }
+        }
+        return message;
+    }
 
     private String validateCorrectiveActionData(Correct aCorrect, CaType aType, boolean userAcceptedWarnings) throws Exception {
 
@@ -3437,6 +3488,7 @@ public class CorrectiveActionService extends BaseDAO {
     private void buildQuery(CaVoidDataRequestDTO req, BetterQueryOptionsDTO qOptions) {
         Map<String, String> crit = qOptions.getCriteria();
         Map<String, List<String>> lists = qOptions.getLists();
+        Map<String, Long> numberCrit = qOptions.getNumbers();
         String temp = req.getCanumber();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
             crit.put("CANUMBER", temp);
@@ -3452,10 +3504,6 @@ public class CorrectiveActionService extends BaseDAO {
         temp = req.getCaWhoResp();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
             crit.put("CA_WHO_RESP", temp);
-        }
-        temp = req.getCaRecNum();
-        if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
-            crit.put("CA_REC_NUM", temp);
         }
         temp = req.getCaPo();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
@@ -3481,6 +3529,14 @@ public class CorrectiveActionService extends BaseDAO {
         if (ncs != null && !ncs.isEmpty()) {
             lists.put("CA_STATUS", ncs);
         }
+        temp = req.getModLinkFrom();
+        if (StringUtils.isNotEmpty(temp)) {
+            crit.put("CORRECT.MOD_LINK_FROM", temp);
+        }
+        Long num = req.getModLinkSn();
+        if (!isNull(num)) {
+            numberCrit.put("CORRECT.MOD_LINK_SN", num);
+        }
     }
 
     public CaVoidDataResponseDTO getCaVoidData(CaVoidDataRequestDTO req) {
@@ -3501,8 +3557,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO voidCorrectiveAction(CaVoidDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHist caTypeDetail = caTypeDAO.getCaType(businessUnitList, req.getTypeRev(), req.getCaType());
         String caStatus = req.getCaStatus();
         boolean allowVoid = true;
@@ -3633,13 +3688,24 @@ public class CorrectiveActionService extends BaseDAO {
             return response;
         }
 
+        CaTypeHistDTO caType = caTypeDAO.getCaTypeHistDTO(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
         String previousStatus = fetched.getCaStatus();
         String newCaRev = StringHelper.IncRevLetter(fetched.getCaRev());
         fetched.setApprovalMtsn(null);
         fetched.setAttachGrpAppr(0);
         fetched.setCaStatus(newCaStatus);
         fetched.setCaRev(newCaRev);
-        fetched.setCaWhoResp(userInfo.getLoginId());
+        String whoResp = null;
+        if ("WCA".equals(req.getNewCaStatus()) && caType.getWcaAssignmnt() != null) {
+            whoResp = caType.getWcaAssignmnt();
+        } else if ("WFL".equals(req.getNewCaStatus()) && caType.getFlwAssignmnt() != null) {
+            whoResp = caType.getFlwAssignmnt();
+        } else if ("WCL".equals(req.getNewCaStatus()) && caType.getWaitClsAssignmnt() != null) {
+            whoResp = caType.getWaitClsAssignmnt();
+        } else {
+            whoResp = userInfo.getLoginId();
+        }
+        fetched.setCaWhoResp(whoResp);
         fetched.setCaDeptResp(userDAO.getDeptForUser(businessUnit, userInfo.getLoginId()));
         if ("WCL".equals(newCaStatus) || "WFL".equals(newCaStatus) || "WA".equals(newCaStatus) || "WCA".equals(newCaStatus) || "NEW".equals(newCaStatus)) {
             fetched.setProcessDateCls(null);
@@ -3654,7 +3720,6 @@ public class CorrectiveActionService extends BaseDAO {
             fetched.setProcessDateDis(null);
             fetched.setProcessDateCca(null);
         }
-        CaTypeHistDTO caType = caTypeDAO.getCaTypeHistDTO(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setCaEscalationInfo(caType, fetched);
         correctiveActionDAO.updateCaRecord(fetched);

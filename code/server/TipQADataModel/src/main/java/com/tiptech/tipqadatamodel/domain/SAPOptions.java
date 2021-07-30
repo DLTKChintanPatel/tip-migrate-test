@@ -1,4 +1,4 @@
-// LINT_TAG 2A9383883571C161C6F585326DB338DF067AA6C548F00672C19F728476B4090D
+// LINT_TAG 5C7089484F54D5BA1C404A9F0F0F7682562BA262A8E75710FCD48EBA0726B3D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,12 +22,11 @@ public class SAPOptions {
     @JsonProperty("CurrentSystemId")
     public int currentSystemId;
 
-    //Above field came from legacy and web does not need it
 
     @JsonProperty("SAPSystems")
     public List<SAPSystems> sapSystems;
 
-
+    //Above field came from legacy and web does not need it
 
     @JsonProperty("OverwriteSettings")
     public List<OverwriteSettings> overwriteSettings;
@@ -46,15 +45,6 @@ public class SAPOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
-
-    @JsonProperty("plantCodes")
-    public String plantCodes;
-
-    @JsonProperty("vendorOrganizationList")
-    public List<VendorOrganizationList> vendorOrganizationLists;
-
-    @JsonProperty("companyCodes")
-    public String companyCodes;
 
     @JsonProperty("purchaseType")
     public String purchaseType;
@@ -103,4 +93,40 @@ public class SAPOptions {
 
     @JsonProperty("commodityAllowableMaterials")
     public String commodityAllowableMaterials;
+
+    @JsonProperty("receiverAllowableMovementTypes")
+    public String receiverAllowableMovementTypes;
+
+    @JsonProperty("commodityLanguage")
+    public String commodityLanguage;
+
+    @JsonProperty("itemMasterLanguage")
+    public String itemMasterLanguage;
+
+    @JsonProperty("allowAblePersonnelNumber")
+    public String allowAblePersonnelNumber;
+
+    @JsonProperty("repairOrderAllowablePlants")
+    public String repairOrderAllowablePlants;
+
+    @JsonProperty("repairOrderOrderTypes")
+    public String repairOrderOrderTypes;
+
+    @JsonProperty("ActivateWorkOrderPickList")
+    public Boolean activateWorkOrderPickList;
+
+    @JsonProperty("ActivateWOBOM")
+    public Boolean activateWOBOM;
+
+    @JsonProperty("ActivateWORouting")
+    public Boolean activateWORouting;
+
+    @JsonProperty("ActivateWOCustomer")
+    public Boolean activateWOCustomer;
+
+    @JsonProperty("allowablePersonnelType")
+    public String allowablePersonnelType;
+
+    @JsonProperty("sapAgentServiceNames")
+    public SAPAgentServiceName sapAgentServiceNames = new SAPAgentServiceName();
 }

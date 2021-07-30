@@ -1,4 +1,4 @@
-// LINT_TAG FDDE44620687703934691319C5B175058BC45F353D0412085A4577982DB690F2
+// LINT_TAG 5F404D698C9A9B1094AC6A17E740CE4F22C6ACE058736D1DE98D4FCCFF69DFD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
+import com.tiptech.tipqadatamodel.domain.SrPCodesHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -257,16 +258,29 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         } 
         return isSuccess;
     }
+
+    private SrPCodesHist makeHistoryObjectForSrPCodes(SrPCodes srPCodes, long supplierRevision, boolean delete) {
+        SrPCodesHist srPCodesHist = new SrPCodesHist();
+        BeanUtils.copyProperties(srPCodes, srPCodesHist);
+        srPCodesHist.setSupplierRevision(supplierRevision);
+        srPCodesHist.setSrPCodesHistPk(0);
+        if(delete) {
+            srPCodesHist.setRStatus("I");
+        }
+        return srPCodesHist;
+    }
     
-    public Boolean updateSupplierProcessCapability(SrPCodes srPCodes){
+    public Boolean updateSupplierProcessCapability(SrPCodes srPCodes, long supplierRevision){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            session.saveOrUpdate(srPCodes); 
-            tx.commit(); 
+            session.saveOrUpdate(srPCodes);
+            SrPCodesHist srPCodesHist = makeHistoryObjectForSrPCodes(srPCodes, supplierRevision, false);
+            session.save(srPCodesHist);
+            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
@@ -280,13 +294,17 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         return isSuccess;
     }
     
-     public Boolean deleteProcessCapability(SrPCodes srPCodes) throws Exception{
+     public Boolean deleteProcessCapability(SrPCodes srPCodes, long supplierRevision, String revisedBy, Date dateRevised) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+            tx.setTimeout(1000);
+            SrPCodesHist srPCodesHist = makeHistoryObjectForSrPCodes(srPCodes, supplierRevision, true);
+            srPCodesHist.setAddDate(dateRevised);
+            srPCodesHist.setLoginId(revisedBy);
+            session.save(srPCodesHist);
             session.delete(srPCodes);
             tx.commit(); 
             session.close(); 
@@ -314,7 +332,8 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         return response;
     }
     
-    public boolean migrateCapabalityCodes(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrPCodes> processCapabilityCodes, List<String> processCodeList) {
+    public boolean migrateCapabalityCodes(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrPCodes> processCapabilityCodes, List<String> processCodeList,
+                                          long latestSupplierRevision) {
         
         boolean response = false;
         try {
@@ -325,6 +344,8 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
                     BeanUtils.copyProperties(pCode, pCodeWithSite); 
                     pCodeWithSite.setSiteCode(siteCode);
                     session.save(pCodeWithSite);
+                    SrPCodesHist hist = makeHistoryObjectForSrPCodes(pCodeWithSite, latestSupplierRevision, false);
+                    session.save(hist);
                 }
             }
             response = true;
@@ -334,25 +355,6 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
             throw e;
         }
         return response;
-    }
-    
-    /**
-     *DELETE FROM SR_P_CODES
-     *  BUSINESS_UNIT = 'DEM'
-     *   AND SITE_CODE = DEFAULT_SITE_CODE
-     *   AND R_STATUS = 'A'
-     *   AND SUPPLIER_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = 'DEM') AND (SITE_CODE <> DEFAULT_SITE_CODE));
-     */ 
-    public void deleteCapabalityCodes(Session session, String defaultSiteCode, String businessUnit) {
-        String sql = "delete from SR_P_CODES "
-                + " where BUSINESS_UNIT = :businessUnit "
-                + " and SITE_CODE = :defaultSiteCode "
-                + " and R_STATUS = 'A' "
-                + " and SUPPLIER_NUMBER in (select V_NUMBER from G_VENDOR_SITES where (BUSINESS_UNIT = :businessUnit) and (SITE_CODE <> :defaultSiteCode))"; 
-        SQLQuery query = session.createSQLQuery(sql);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("defaultSiteCode", defaultSiteCode);
-        query.executeUpdate();
     }
     
     public GHostVendorProcess getGHostVendorProcess(String supplierNumber, String processCode, String businessUnit){

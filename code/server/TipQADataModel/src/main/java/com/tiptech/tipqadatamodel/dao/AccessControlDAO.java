@@ -1,4 +1,4 @@
-// LINT_TAG BA7D34803F51C197828699EE58FF12180C13C06F07072BB26142893F9756AA23
+// LINT_TAG 33CB79865CB7A83EDD3DD478BD099997F1475681BC2FE240B8B198C5069BB33C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -662,19 +662,21 @@ public class AccessControlDAO extends BaseDAO {
 
             List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
             for(AcIdSecgrpRel group : insertedSecurityGroups){
-                AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
-                SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
-                PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
-                group.setAcIdSecgrpRelPk(0);
-                audit.setAcIdSecgrpRelAuditPk(0);
-                audit.setRecordStatus("ADDED");
-                group.setRecordStatus("ADDED");
-                session.save(group);
-                session.save(audit);
-                responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk() + 1);
-                responseGroup.setDateModified(group.getDateModified());
-                responseGroup.setWhoModified(group.getWhoModified());
-                responseInsertedSecurityGroups.add(responseGroup);
+                if(!isNullorEmpty(group.getLoginid())) {
+                    AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                    SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
+                    PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                    group.setAcIdSecgrpRelPk(0);
+                    audit.setAcIdSecgrpRelAuditPk(0);
+                    audit.setRecordStatus("ADDED");
+                    group.setRecordStatus("ADDED");
+                    session.save(group);
+                    session.save(audit);
+                    responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk() + 1);
+                    responseGroup.setDateModified(group.getDateModified());
+                    responseGroup.setWhoModified(group.getWhoModified());
+                    responseInsertedSecurityGroups.add(responseGroup);
+                }
             }
 
             List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();

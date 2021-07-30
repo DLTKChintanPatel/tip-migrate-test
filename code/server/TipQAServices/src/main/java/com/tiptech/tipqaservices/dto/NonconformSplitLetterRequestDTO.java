@@ -1,8 +1,9 @@
-// LINT_TAG FC40A86E7AAE11905086DDA906661ECC566BE89C6DC0E6002B2CE2B7B09E63BC
+// LINT_TAG D9148FC45F76CE0BDD2758107E5C161DAD8E5AE0F184468FFDE9F1074BC50B37
 /*
  */
 package com.tiptech.tipqaservices.dto;
 
+import java.math.BigDecimal;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -17,6 +18,7 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
     private String businessUnit;
     private List<Ncline> splitList;
     private boolean splitFromDisposition;
+    private BigDecimal newNcQuantity;
     
     public NonconformSplitLetterRequestDTO() {}
 
@@ -50,6 +52,14 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
 
     public void setSplitFromDisposition(boolean splitFromDisposition) {
         this.splitFromDisposition = splitFromDisposition;
+    }
+
+    public BigDecimal getNewNcQuantity() {
+        return newNcQuantity;
+    }
+
+    public void setNewNcQuantity(BigDecimal newNcQuantity) {
+        this.newNcQuantity = newNcQuantity;
     }
 
     @Override

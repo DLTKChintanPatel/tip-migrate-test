@@ -123,7 +123,7 @@
             <column name="MRP_ROUTE_REV" length="6"/>
         </property>
         <property name="alternate" type="string">
-            <column name="ALTERNATE" length="10"/>
+            <column name="ALTERNATE" length="60"/>
         </property>
         <property name="lotCode" type="string">
             <column name="LOT_CODE" length="80"/>

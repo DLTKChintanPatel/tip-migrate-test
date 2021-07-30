@@ -6,9 +6,11 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.enums.ModuleMask;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -64,6 +66,9 @@ public class GlobalProductSetupService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDao;
     
     public List<GSetupModule> modulesToList(Long clientModules) {
         long modules = 0;
@@ -255,6 +260,29 @@ public class GlobalProductSetupService {
             response.setLicenseInfo(getLicenseInfo(client, sessionId));
         }
 
+        if ("T".equals(request.getSuppressSsoApproval())) {
+            List<GBusinessUnit> buObjList = businessUnitDao.getAllBusinessUnitList();
+            GBusinessUnit buFromDb = null;
+            Date currentDate = utilDAO.getDBCurrentDate(session);
+            for(GBusinessUnit buFromDbOld : buObjList) {
+                if ("T".equals(buFromDbOld.getActivateOpWitness())) {
+                    buFromDb = new GBusinessUnit();
+                    String[] ignoreProperties = {"reportHeaderImage"};
+                    BeanUtils.copyProperties(buFromDbOld, buFromDb, ignoreProperties);
+                    buFromDbOld.setRStatus("I");
+                    buFromDb.setReportHeaderImage(buFromDbOld.getReportHeaderImage());
+                    buFromDbOld.setReportHeaderImage(null);
+                    session.saveOrUpdate(buFromDbOld);
+
+                    buFromDb.setActivateOpWitness("F");
+                    buFromDb.setRevisedBy(userInfo.getLoginId());
+                    buFromDb.setDateRevised(currentDate);
+                    buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
+                    buFromDb.setGBusinessUnitPk(0);
+                    session.saveOrUpdate(buFromDb);
+                }
+            }
+        }
         return response;
     }
 

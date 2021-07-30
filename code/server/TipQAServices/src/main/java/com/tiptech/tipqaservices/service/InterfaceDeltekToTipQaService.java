@@ -1,4 +1,4 @@
-// LINT_TAG 8C2F8FAF8FC2D24A70CC9334DD87F544E2105A831ED2F40CCD7E57B1F6179E0C
+// LINT_TAG 31CE12C23F664EC8061AC0434A61D35DE25443F0DC98D5046876B945848CEE06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2583,6 +2583,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         BigDecimal lotQtyUom = (BigDecimal) queryResult[25];
         stgReceiver.setDateRec((Date) queryResult[27]);
         stgReceiver.setDueDate((Date) queryResult[28]);
+        stgReceiver.setPurchPrice((BigDecimal)queryResult[30]);
         stgReceiver.setFactoryCode(Objects.toString(queryResult[31], null));
         stgReceiver.setLocation(Objects.toString(queryResult[32], null));
         stgReceiver.setWarehouse(Objects.toString(queryResult[34], null));

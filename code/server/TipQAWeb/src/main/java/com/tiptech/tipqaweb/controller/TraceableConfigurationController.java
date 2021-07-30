@@ -1,4 +1,4 @@
-// LINT_TAG 459C6DE7BC419F8976E2E7907951AFD2A433C2316E86C0B1F4967E437D177C00
+// LINT_TAG A7B18E5DD25155372A89ADE6425FA298F0C51D00B7AA231C32076506B79D3D7D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -626,6 +626,7 @@ public class TraceableConfigurationController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }

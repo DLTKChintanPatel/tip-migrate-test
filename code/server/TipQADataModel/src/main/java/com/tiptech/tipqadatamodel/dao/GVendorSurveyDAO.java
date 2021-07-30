@@ -1,4 +1,4 @@
-// LINT_TAG 8321B5AEF5CC2D4E77FC49FD99F4497FB9AA14AEE381CDE5C040B29ECBFF6A4D
+// LINT_TAG 32F14FADF74B7F05EC13E04AEDE9AC6C4CFDC77EF7BD1BD1F86F80D011A9AE2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import java.util.List;
 import static java.util.Objects.isNull;
+
+import com.tiptech.tipqadatamodel.domain.GVendorSurveyHist;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -89,7 +91,7 @@ public class GVendorSurveyDAO {
         return survey;
     }
     
-    public Boolean createOrUpdateVendorSurvey(GVendorSurvey vendorSurvey){
+    public Boolean createOrUpdateVendorSurvey(GVendorSurvey vendorSurvey, long latestSupplierRevision){
         logger.debug("GVendorSurvey: " + vendorSurvey.toString());
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -97,7 +99,9 @@ public class GVendorSurveyDAO {
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            session.saveOrUpdate(vendorSurvey); 
+            session.saveOrUpdate(vendorSurvey);
+            GVendorSurveyHist hist = makeHistoryObjectForGVendorSurvey(vendorSurvey, latestSupplierRevision);
+            session.save(hist);
             tx.commit(); 
             isSuccess = true;
         } catch (Exception e) { 
@@ -112,7 +116,8 @@ public class GVendorSurveyDAO {
         return isSuccess;
     }
     
-    public boolean migrateSurvey(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, GVendorSurvey survey, GVendorSurvey surveyWithSite) {
+    public boolean migrateSurvey(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit,
+                                 GVendorSurvey survey, GVendorSurvey surveyWithSite, long latestSupplierRevision) {
 
         boolean response = false;
         try {
@@ -121,6 +126,8 @@ public class GVendorSurveyDAO {
                 BeanUtils.copyProperties(survey, surveyNew); 
                 surveyNew.setSiteCode(siteCode);
                 session.save(surveyNew);
+                GVendorSurveyHist hist = makeHistoryObjectForGVendorSurvey(surveyNew, latestSupplierRevision);
+                session.save(hist);
             }
             response = true;
         } catch (Throwable e) {
@@ -129,6 +136,15 @@ public class GVendorSurveyDAO {
             throw e;
         }
         return response;
+    }
+
+    private GVendorSurveyHist makeHistoryObjectForGVendorSurvey(GVendorSurvey vendorSurvey, long supplierRevision) {
+        GVendorSurveyHist hist = new GVendorSurveyHist();
+        BeanUtils.copyProperties(vendorSurvey, hist);
+        hist.setSupplierRevision(supplierRevision);
+        hist.setGVendorSurveyHistPk(0);
+        hist.setRStatus("A");
+        return hist;
     }
     
 }

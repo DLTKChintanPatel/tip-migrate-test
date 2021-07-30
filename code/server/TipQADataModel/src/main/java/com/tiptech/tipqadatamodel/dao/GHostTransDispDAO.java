@@ -1,10 +1,11 @@
-// LINT_TAG 6510F483C3DB4E102D6F7D006008B1ADAC66F7A6D97192B2D789FBFF035FE398
+// LINT_TAG 5D5072D568204925AAF8D0258981EC60100D94189FFCE67657CDF2DBBB1F944D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -71,8 +72,12 @@ public class GHostTransDispDAO extends BaseDAO{
         }
     }
 
+    public GHostTransDisp getGHostTransDisp (long gHostTransPk, AgentInfoDTO agentInfo) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGHostTransDisp(session, gHostTransPk, agentInfo);
+    }
 
-    GHostTransDisp getGHostTransDisp (Session session,long gHostTransPk, AgentInfoDTO agentInfo) {
+    public GHostTransDisp getGHostTransDisp (Session session,long gHostTransPk, AgentInfoDTO agentInfo) {
         Criteria cr = session.createCriteria (GHostTransDisp.class);
         cr.add(Restrictions.eq("moduleCode","TCM"));
         cr.add(Restrictions.eq("transtat","R"));
@@ -121,7 +126,9 @@ public class GHostTransDispDAO extends BaseDAO{
             sql.append(" SELECT * FROM G_HOST_TRANS_DISP ");
             sql.append(" WHERE BUSINESS_UNIT = :businessUnit");
             sql.append(" AND QA_ORDER_NUMBER = :qaOrderNumber");
-            sql.append(" AND HOST_ORDER_NUMBER = :hostOrderNumber");
+            if (!StringHelper.isNullorEmpty(gHostTrans.getHostOrderNumber())) {
+                sql.append(" AND HOST_ORDER_NUMBER = :hostOrderNumber");
+            }
             sql.append(" AND TRANSTAT = :transStat ");
             if ((gHostTrans.getQtyAccepted() != null && gHostTrans.getQtyAccepted().compareTo(BigDecimal.ZERO) != 0) ||
                     (gHostTrans.getQtyRejected() != null && gHostTrans.getQtyRejected().compareTo(BigDecimal.ZERO) != 0) ||
@@ -133,7 +140,9 @@ public class GHostTransDispDAO extends BaseDAO{
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
             sqlQuery.setParameter("businessUnit", gHostTrans.getBusinessUnit());
             sqlQuery.setParameter("qaOrderNumber", gHostTrans.getQaOrderNumber());
-            sqlQuery.setParameter("hostOrderNumber", gHostTrans.getHostOrderNumber());
+            if (!StringHelper.isNullorEmpty(gHostTrans.getHostOrderNumber())) {
+                sqlQuery.setParameter("hostOrderNumber", gHostTrans.getHostOrderNumber());
+            }
             sqlQuery.setParameter("transStat", "R");
             if (gHostTrans.getQtyAccepted() != null && gHostTrans.getQtyAccepted().compareTo(BigDecimal.ZERO) != 0) {
                 sqlQuery.setParameter("disposition", "A");

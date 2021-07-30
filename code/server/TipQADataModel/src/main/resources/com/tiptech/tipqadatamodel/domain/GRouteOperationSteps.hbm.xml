@@ -141,7 +141,7 @@
         <column length="6" name="MRP_ROUTE_REV"/>
     </property>
     <property name="alternate" type="string">
-      <column length="10" name="ALTERNATE"/>
+      <column length="60" name="ALTERNATE"/>
     </property>
     <property name="alternateGrp" type="java.lang.Long">
       <column name="ALTERNATE_GRP" precision="10" scale="0">

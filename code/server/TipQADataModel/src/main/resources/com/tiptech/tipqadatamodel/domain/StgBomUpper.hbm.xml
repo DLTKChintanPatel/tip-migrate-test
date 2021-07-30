@@ -35,7 +35,7 @@
       <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true" default = "0"/>
     </property>
     <property name="alternate" type="string">
-      <column name="ALTERNATE" length="10"/>
+      <column name="ALTERNATE" length="60"/>
     </property>
     <property name="bomConfigId" type="java.lang.Long">
       <column name="BOM_CONFIG_ID" precision="10" scale="0"/>

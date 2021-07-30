@@ -1,4 +1,4 @@
-// LINT_TAG 64B0EDFBA48C721CF1785909D011B910A2408D0810C08F7C2FC5C84817ED879E
+// LINT_TAG 30C90188A2CE36C11926E606075E15A5FF5EEAC998791ADEF14DB346116743E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,7 +357,7 @@ public class PurchasingDetailService {
                     riSetup.getReqCritApproval(), request, null));
         }
         
-        List<String> clauseCodes = purchasingDetailDao.getClauseCodes(businessUnits, request.getPoNumber(), request.getPoLine(), null);
+        List<String> clauseCodes = purchasingDetailDao.getClauseCodesWithHeader(businessUnits, request.getPoNumber(), request.getPoLine(), null);
         
         clauseCodes.stream().filter((clauseCode) -> (!StringHelper.isNullorEmpty(clauseCode))).forEachOrdered((clauseCode) -> {
             inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForClauseToCommonCriteria(businessUnits,

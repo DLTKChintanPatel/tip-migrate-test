@@ -1,18 +1,15 @@
-// LINT_TAG 239166F2924F0CBA3416E9AE683C8F29D16C851F27E041A40D44BBDCCD81BEA4
+// LINT_TAG 8A181A43090EB970F2CD06D976CAFCEBCB0BED2755CF4456C8ECB2E76A898E25
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardNcActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEDashboardOperatorStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardRecentActivityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEDashboardSaveOperatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardSkillsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEDashboardWorkAssignmentsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardOperatorRequestDTO;
-import com.tiptech.tipqaservices.dto.SFEDashboardOperatorStatusDTO;
 import com.tiptech.tipqaservices.dto.SFEDashboardRecentActivityRequestDTO;
 import com.tiptech.tipqaservices.service.SFEDashboardService;
 import com.tiptech.tipqaservices.service.UserInfo;

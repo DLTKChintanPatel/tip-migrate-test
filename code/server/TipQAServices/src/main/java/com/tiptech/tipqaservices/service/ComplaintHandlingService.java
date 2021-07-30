@@ -1,4 +1,4 @@
-// LINT_TAG C941322F5E46DEEF5272B15388BDA735CAB68D5CE2558C12717468EFD85A52D0
+// LINT_TAG CA18AC15E3C2034685419DED6F21473F7E989642A3218213769601CE7249CA3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3968,8 +3968,19 @@ public class ComplaintHandlingService {
                 chType.setWhoModified(userInfo.getLoginId());
                 chType.setDateRevised(dateUtils.getCurrentDBDate());
                 chTypeListToSave.add(oldChType);
+            } else {
+                ChType histCheck = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+                if(histCheck != null) {
+                    response.setMessage("DUPLICATE_CH_TYPE_EXISTS");
+                    return response;
+                }
             }
             validateChTypeAndAssignee(chType, businessUnit);
+            String message = validateChTypeNotificationTemplate(chType.getChTypeExt(), businessUnit);
+            if(!isNullorEmpty(message)) {
+                response.setMessage(message);
+                return response;
+            }
             if (request.isMemoTextEdited()) {
                 chType.setCommentsMtsn(memoService
                         .saveMemoHtml("CH", businessUnit, request.getMemoText(), chType.getCommentsMtsn()));
@@ -4000,6 +4011,22 @@ public class ComplaintHandlingService {
         updatedChType.getChTypeExt().setChType(null);
         response.setChType(updatedChType);
         return response;
+    }
+
+    public String validateChTypeNotificationTemplate(ChTypeExt chTypeExt, String businessUnit) {
+        String message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltWarnUser(), "CH", businessUnit, ValidationType.NullAllow);
+        if(!isNullorEmpty(message)) {
+            return message;
+        }
+        message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltEscalation(), "CH", businessUnit, ValidationType.NullAllow);
+        if(!isNullorEmpty(message)) {
+            return message;
+        }
+        message = validationService.validateNotificationTemplate(chTypeExt.getNotiTempltReassigned(), "CH", businessUnit, ValidationType.NullAllow);
+        if(!isNullorEmpty(message)) {
+            return message;
+        }
+        return "";
     }
     
     public BaseDTO deleteChType(ChTypeSaveUpdateRequestDTO request) throws SQLException {

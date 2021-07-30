@@ -1,4 +1,4 @@
-// LINT_TAG 1BCAE819831731562CD03AB0E5F3B993952AB5D73D708175A710EA871B64B963
+// LINT_TAG B5D782E2E0D16AC0E813FE831E18C3F2560BCA712CBC8A5D4AD9F1F872FB0E40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,14 +7,15 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
+import com.tiptech.tipqadatamodel.domain.GDmVendorRelHist;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -52,13 +53,17 @@ public class GDmVendorRelDAO {
         return vendor;
     }
 
-    public Boolean deleteGDmVendorRel(GDmVendorRel gDmVendorRel) throws Exception {
+    public Boolean deleteGDmVendorRel(GDmVendorRel gDmVendorRel, long supplierRevision, String revisedBy, Date dateRevised) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            GDmVendorRelHist gDmVendorRelHist = makeHistoryObjectForDmVendorRel(gDmVendorRel, supplierRevision, true);
+            gDmVendorRelHist.setDateModified(dateRevised);
+            gDmVendorRelHist.setWhoModified(revisedBy);
+            session.save(gDmVendorRelHist);
             session.delete(gDmVendorRel);
             tx.commit();
             session.close();
@@ -74,20 +79,30 @@ public class GDmVendorRelDAO {
         return isSuccess;
     }
 
-    public Boolean saveGDmVendorRel(GDmVendorRel smRecord, Session session) throws Exception {
-        session.saveOrUpdate(smRecord);
+    private GDmVendorRelHist makeHistoryObjectForDmVendorRel(GDmVendorRel gDmVendorRel, long supplierRevision, boolean delete) {
+        GDmVendorRelHist vendorRelHist = new GDmVendorRelHist();
+        BeanUtils.copyProperties(gDmVendorRel, vendorRelHist);
+        vendorRelHist.setSupplierRevision(supplierRevision);
+        vendorRelHist.setGDmVendorRelHistPk(0);
+        vendorRelHist.setRStatus(delete ? "I": "A");
+        return vendorRelHist;
+    }
 
+    public Boolean saveGDmVendorRel(GDmVendorRel smRecord, long supplierRevision, Session session) {
+        session.saveOrUpdate(smRecord);
+        GDmVendorRelHist gDmVendorRelHist = makeHistoryObjectForDmVendorRel(smRecord, supplierRevision, false);
+        session.save(gDmVendorRelHist);
         return true;
     }
 
-    public Boolean saveGDmVendorRel(GDmVendorRel smRecord) throws Exception {
+    public Boolean saveGDmVendorRel(GDmVendorRel smRecord, long supplierRevision) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.saveOrUpdate(smRecord);
+            saveGDmVendorRel(smRecord, supplierRevision, session);
             tx.commit();
             session.close();
             isSuccess = true;
@@ -117,21 +132,6 @@ public class GDmVendorRelDAO {
             result.add(record);
         }
         return result;
-    }
-
-    public Boolean deleteGDmVendorsRel(GDmVendorRel req) {
-        Session session = sessionFactory.getCurrentSession();
-
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM G_DM_VENDOR_REL \n"
-                + "WHERE SUPPLIER = :SUPPLIER AND SITE_CODE = :SITE_CODE AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DMSN = :DMSN ");
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("SUPPLIER", req.getSupplier());
-        query.setParameter("SITE_CODE", req.getSiteCode());
-        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
-        query.setParameter("DMSN", req.getDmsn());
-        query.executeUpdate();
-        return true;
     }
 
     // This method is for testing Custom querys filtering 
@@ -202,7 +202,7 @@ public class GDmVendorRelDAO {
         return response;
     }
 
-    public boolean migrateDmVendorRels(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<GDmVendorRel> dmVendorRels, List<Long> dmsnList) {
+    public boolean migrateDmVendorRels(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<GDmVendorRel> dmVendorRels, List<Long> dmsnList, long supplierRevision) {
         
         boolean response = false;
         try {
@@ -213,6 +213,8 @@ public class GDmVendorRelDAO {
                     BeanUtils.copyProperties(dmVendorRel, dmVendorRelWithSite);
                     dmVendorRelWithSite.setSiteCode(siteCode);
                     session.save(dmVendorRelWithSite);
+                    GDmVendorRelHist gDmVendorRelHist = makeHistoryObjectForDmVendorRel(dmVendorRelWithSite, supplierRevision, false);
+                    session.save(gDmVendorRelHist);
                 }
             }
             response = true;

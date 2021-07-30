@@ -1,4 +1,4 @@
-// LINT_TAG C1F5353A5F085D5D33A2250B600D1A5C37205AA9C4774EF70E28EF9347308F7
+// LINT_TAG 88A7C6B5906CC2A2577A09850D718B4C9DA3E89BF4DF0AC4B60B265A5683284E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,13 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAddressResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
@@ -15,16 +21,12 @@ import com.tiptech.tipqadatamodel.dto.SupplierNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionResponseDTO;
-import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
-import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
 import com.tiptech.tipqaservices.service.SupplierMonthlyResultService;
@@ -33,15 +35,12 @@ import com.tiptech.tipqaservices.service.SupplierPerformanceReportService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import com.tiptech.tipqaservices.service.SupplierRatingAgentService;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
-import com.tiptech.tipqadatamodel.aspect.LoggableList;
-import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -49,6 +48,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 /**
  *
@@ -288,6 +289,7 @@ public class SupplierPerformanceController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }

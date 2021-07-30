@@ -65,7 +65,7 @@
             </column>
         </property>
         <property name="mrpVersion" type="string">
-            <column length="14" name="MRP_VERSION">
+            <column length="50" name="MRP_VERSION">
                 <comment>Version of MRP System: The principle version of the host MRP/ERP system to which TIPQA(TM) is interfaced. This field is updated as new releases of the
                     product are installed along with updates to the interface programs</comment>
             </column>
@@ -691,6 +691,11 @@
         <property name="purgeDbRecordsOlderThan" type="java.lang.Long">
             <column name="PURGE_DB_RECORDS_OLDER_THAN" precision="10" scale="0" default="0">
                 <comment>Purge db records older than days specified in this field</comment>
+            </column>
+        </property>
+        <property name="allowClockMultipleOp" type="string">
+            <column length="1" name="ALLOW_CLOCK_MULTIPLE_OP" default="'F'">
+                <comment>Allow an user to clock on multiple operation at the same time</comment>
             </column>
         </property>
     </class>

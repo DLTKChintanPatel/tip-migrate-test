@@ -1,3 +1,4 @@
+// LINT_TAG 34647196A85138D7C6DA308FFC8C7810395623D61D1D29B3FFD8A1F0CDBE4F1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +25,10 @@ public class SFEWitnessTransSaveRequestDTO {
     private Long witnessCommentMtsn;
     private String witnessComments;
     private Long attachmentGroup;
+    private String operationStatus;
+    private String partNumber;
+    private long routeRev;
+    private String whoModifiedStep;
 
     public String getWorkOrder() {
         return workOrder;
@@ -112,5 +117,36 @@ public class SFEWitnessTransSaveRequestDTO {
     public void setAttachmentGroup(Long attachmentGroup) {
         this.attachmentGroup = attachmentGroup;
     }
-    
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public long getRouteRev() {
+        return routeRev;
+    }
+
+    public void setRouteRev(long routeRev) {
+        this.routeRev = routeRev;
+    }
+
+    public String getWhoModifiedStep() {
+        return whoModifiedStep;
+    }
+
+    public void setWhoModifiedStep(String whoModifiedStep) {
+        this.whoModifiedStep = whoModifiedStep;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 3DAC97F5B91E75845C8C4EFD0725D0ADEAB0BA503CA234871D1A9C3030313612
+// LINT_TAG DD7642B415C451EA99FD42F706D9E9D316978B32E51102D82B3E98B2F8B6C5B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,17 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import javax.persistence.Basic;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
 
 /**
@@ -163,6 +170,12 @@ public class SnSetupDTO {
     private String enableLowerTraceConfEmail;
     private String notifyTemplate;
     private String includeWoTravelerInGenealogy;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    private Clob traceReportConfig;
+    // non db fields
+    private String traceReportConfigString;
 
     // not in any table
     private String isActive = "F";
@@ -1322,6 +1335,41 @@ public class SnSetupDTO {
 
     public void setIncludeWoTravelerInGenealogy(String includeWoTravelerInGenealogy) {
         this.includeWoTravelerInGenealogy = includeWoTravelerInGenealogy;
+    }
+
+
+    public Clob getTraceReportConfig() {
+        return traceReportConfig;
+    }
+
+    public void setTraceReportConfig(Clob traceReportConfig) throws SQLException {
+        this.traceReportConfig = traceReportConfig;
+        this.traceReportConfigString = clobToString(traceReportConfig);
+    }
+
+    public String getTraceReportConfigString() {
+        return traceReportConfigString;
+    }
+
+    public void setTraceReportConfigString(String traceReportConfigString) throws SQLException {
+        this.traceReportConfig = stringToClob(traceReportConfigString);
+        this.traceReportConfigString = traceReportConfigString;
+    }
+
+    public Clob stringToClob(String str) throws SQLException {
+        Clob clobObject = null;
+        if (str != null) {
+            clobObject = new javax.sql.rowset.serial.SerialClob(str.toCharArray());
+        }
+        return clobObject;
+    }
+
+    public String clobToString(Clob clobObject) throws SQLException {
+        String str = "";
+        if (clobObject != null) {
+            str = clobObject.getSubString(1, (int) clobObject.length());
+        }
+        return str;
     }
 
     @Override

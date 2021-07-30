@@ -1,4 +1,4 @@
-// LINT_TAG 389F22CC2FF4D9E1931390BE5E78D9A99364C9C26FAAB0ACC390CBFB370DBD9
+// LINT_TAG D3E378A01E27C9A6718D818BDC85F8B19A6C3D783C17002ECAC4724457F79A37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -818,6 +818,7 @@ public class CorrectiveActionController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
@@ -1042,6 +1043,7 @@ public class CorrectiveActionController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1072,6 +1074,7 @@ public class CorrectiveActionController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1103,6 +1106,7 @@ public class CorrectiveActionController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1134,6 +1138,7 @@ public class CorrectiveActionController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }

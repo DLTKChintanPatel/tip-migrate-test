@@ -1,7 +1,6 @@
-// LINT_TAG 35E0097CEC891480406D831CA31A5C2429A3CF3271E3C8A4B56B3D73A0305B00
+// LINT_TAG 4CCC33BF1EFB0210245E4D541C4A9830145716A5A2F7533DF209D1AF977967E1
 package com.tiptech.tipqaweb.controller;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -725,7 +724,7 @@ public class ManufacturingPlanController {
     }
 
     private void publishWorkOrderApprovedNotification(GWorkOrders workOrder, List<WorkOrderOperationStepModifiedResponseDTO> updatedSteps,
-                                                      boolean updateWithCurrentLogin) throws JsonProcessingException {
+                                                      boolean updateWithCurrentLogin) throws Exception {
         String businessUnit = workOrder.getBusinessUnit();
         WorkOrderUpdateNotificationDTO payload = new WorkOrderUpdateNotificationDTO();
         payload.setWorkOrderInfo(workOrder);

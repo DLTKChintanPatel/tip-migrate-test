@@ -1,4 +1,4 @@
-// LINT_TAG 5CE1B68D7A823F2617C35996DA5F88D4728E94FCF438D03231AF2789B4FE8B61
+// LINT_TAG A0478112C1742465BDF3BBB8FE9819BEBB6A80BA5AAE19B3761369283F2B663F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,7 +58,7 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
     private boolean isDateCodeAccepted;
     private boolean isPnSnCombAccepted;
     private boolean singleTraceableBomSelected;
-
+    private boolean reactivating;
 
     public String getWorkOrder() {
         return workOrder;
@@ -306,6 +306,14 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
 
     public void setSingleTraceableBomSelected(boolean singleTraceableBomSelected) {
         this.singleTraceableBomSelected = singleTraceableBomSelected;
+    }
+
+    public boolean isReactivating() {
+        return reactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 
     public String getInventoryItemNumber() {

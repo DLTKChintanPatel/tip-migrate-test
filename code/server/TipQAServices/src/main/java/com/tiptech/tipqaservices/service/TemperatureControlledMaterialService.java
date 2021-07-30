@@ -1,4 +1,4 @@
-// LINT_TAG 786BAB7BC43112008F18CD3EC2BEBC3C28CCE2ABB10B26C5D047FF58A0B11209
+// LINT_TAG 366B3BBC876BB99A8992FB56367A15CD119C2A121F8710AE2D5DB2EF0789F6CA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
@@ -134,6 +135,9 @@ public class TemperatureControlledMaterialService {
     @Autowired
     private InterfaceDAO interfaceDAO;
 
+    @Autowired
+    private ValidationService validationService;
+
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -153,8 +157,17 @@ public class TemperatureControlledMaterialService {
         if (!isNullorEmpty(req.getCommentText())) {
             imSetup.setCommentsMtsn(memoService.saveMemoHtml("TCM", req.getBusinessUnit(), req.getCommentText(), null));
         }
+
+        String errorMessage = validateImSetupRecord(imSetup);
+        if (!isNullorEmpty(errorMessage)) {
+            response.setMessage(errorMessage);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+
         temperatureControlledMaterialDAO.saveObject(imSetup);
         response.setImSetup(temperatureControlledMaterialDAO.getImSetupByRevision(imSetup.getRevision(), buList));
+
         return response;
     }
 
@@ -996,5 +1009,14 @@ public class TemperatureControlledMaterialService {
             }
             return response;
         }
+    }
+
+    private String validateImSetupRecord(ImSetup imSetup) {
+        String errorMessage = "";
+        if (!isNullorEmpty(imSetup.getMatlOverConsNotifTemplate())) {
+            errorMessage = validationService.validateNotificationTemplate(imSetup.getMatlOverConsNotifTemplate(), "TCM", imSetup.getBusinessUnit(), ValidationType.NullAllow);
+        }
+
+        return errorMessage;
     }
 }

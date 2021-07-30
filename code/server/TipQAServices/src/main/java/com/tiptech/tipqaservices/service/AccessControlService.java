@@ -1,4 +1,4 @@
-// LINT_TAG 74189E522670AF612AECEB9814AFD3E07EA4D7F02036D4A003A83A9367665989
+// LINT_TAG 1E3722037F6FCD088AB52819E79871E45EAFC10E5F0AA14B61272F0222D0813
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -505,6 +505,11 @@ public class AccessControlService {
                     isValid = false;
                     errorMessage = "ENTER_VALID_DEFAULT_BUSINESS_UNIT";
                 }
+            }
+
+            if(isValid && !isNull(acIdsDTO) && !isNullorEmpty(acIdsDTO.getEmail()) && !ValidationService.isValidEmailAddress(acIdsDTO.getEmail())) {
+                isValid = false;
+                errorMessage = "PLEASE_ENTER_VALID_EMAIL_STRING:loginiddetails";
             }
 
             if(isValid && !isNull(request.getCurrentBusinessUnit())) {
@@ -1317,7 +1322,7 @@ public class AccessControlService {
             // copy pwadmin entries 
 //            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "PS", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
             // removing ps_pwadmin - no domain item and no longer supported in web
-            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM", "APQ"};//,"RSK" };
+            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM", "APQ"};//,"RSK" }; //TODO Need to Add RSK module or any other New module to use Copy wizard.
 
             String[] excludes = { "securityGroup", "businessUnit", "pkName", "PwadminExt"};
             StringBuilder className = new StringBuilder(44);

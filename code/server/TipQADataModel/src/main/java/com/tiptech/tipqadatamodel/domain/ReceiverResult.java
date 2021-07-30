@@ -1,4 +1,4 @@
-// LINT_TAG CE0DB62D8D902DF9643129489673DC6BC9E55E93FEBBE82336D945DD7A2CB758
+// LINT_TAG C67C54AA7212DE13699D8F35566406FC5E1FDA9B0DC8E5B93CBD8730F26DE95D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -63,6 +70,12 @@ public class ReceiverResult extends DomainBase {
      private BigDecimal kQualityIndex;
      private BigDecimal fCriterion;
      private long riResultPk;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CHAR_DIMENSION_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+    private Clob charDimensionPropertiesClob;
+    private String charDimensionProperties;
 
     public ReceiverResult() {
         super();
@@ -411,6 +424,22 @@ public class ReceiverResult extends DomainBase {
 
     public void setRiResultPk(long riResultPk) {
         this.riResultPk = riResultPk;
+    }
+
+    public Clob getCharDimensionPropertiesClob() {
+        return charDimensionPropertiesClob;
+    }
+
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+        this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+    }
+
+    public String getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(String charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
     }
 
     @Override

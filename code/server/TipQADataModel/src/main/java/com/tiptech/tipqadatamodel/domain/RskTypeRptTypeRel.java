@@ -1,11 +1,35 @@
 // LINT_TAG DB675FD41E422842CB784128A131250525689A889E173E6FC6FF9FB55694BCFC
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.util.Date;
+
 public class RskTypeRptTypeRel extends DomainBase {
     private long rskTypeRptTypeRelPk;
     private String rskType;
-    private String rskRptType;
+    private String reportSetupType;
     private String businessUnit;
+    private String revisedBy;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+
+
+    public RskTypeRptTypeRel() {
+    }
+
+    public RskTypeRptTypeRel(long rskTypeRptTypeRelPk, String rskType, String reportSetupType, String businessUnit,String revisedBy, Date dateRevised) {
+        this.rskTypeRptTypeRelPk = rskTypeRptTypeRelPk;
+        this.rskType = rskType;
+        this.reportSetupType = reportSetupType;
+        this.businessUnit = businessUnit;
+        this.revisedBy = revisedBy;
+        this.dateRevised = dateRevised;
+    }
 
     public long getRskTypeRptTypeRelPk() {
         return rskTypeRptTypeRelPk;
@@ -23,12 +47,12 @@ public class RskTypeRptTypeRel extends DomainBase {
         this.rskType = rskType;
     }
 
-    public String getRskRptType() {
-        return rskRptType;
+    public String getReportSetupType() {
+        return reportSetupType;
     }
 
-    public void setRskRptType(String rskRptType) {
-        this.rskRptType = rskRptType;
+    public void setReportSetupType(String reportSetupType) {
+        this.reportSetupType = reportSetupType;
     }
 
     public String getBusinessUnit() {
@@ -37,5 +61,21 @@ public class RskTypeRptTypeRel extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 }

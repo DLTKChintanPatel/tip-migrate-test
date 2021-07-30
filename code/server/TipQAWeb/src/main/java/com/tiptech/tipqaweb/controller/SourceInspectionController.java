@@ -1,4 +1,4 @@
-// LINT_TAG 9AB36024D3EB1BE2BB4B1E1F4FE3519CF6491E05A9DD464537369AA88F0865F0
+// LINT_TAG B088192373AC9EE4227973C33AF908216093142CFCE3CECFBC8BF65BA17830C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -328,6 +328,7 @@ public class SourceInspectionController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }

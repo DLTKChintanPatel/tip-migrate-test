@@ -1,4 +1,4 @@
-// LINT_TAG CBD674921822D76062BE82209B971492EEDD72C1DF8F177D6F93AD92DB2395DD
+// LINT_TAG 83683DC421E4DEC0EEDF92B7DFEA1634E57357661A720FAC7809446788F5AFDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
@@ -158,11 +159,30 @@ public class PartGroupService {
     public BaseDTO createOrUpdateMultiplePgToCommonCriteria(PartGroupToCommonCriteriaListRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
-        for(PartGroupToCommonCriteriaRequestDTO pgToCrit : request.getPgToCritList()){
+        boolean updateNeeded = false;
+        boolean duplicate = false;
+        for(PartGroupToCommonCriteriaRequestDTO pgToCrit : request.getPgToCritList()) {
             businessUnitList = businessUnitService.getChildParentBusinessUnitList(pgToCrit.getBusinessUnit());
-            criteriaDAO.createOrUpdatePartGroupToCommonCriteria(pgToCrit, businessUnitList);
+            List<IpPgrpToCrit> existingCriteria = criteriaDAO.getIpPgrpToCritList(pgToCrit.getPartGroup(), pgToCrit.getCriteriaCode(), pgToCrit.getWarehouse(), businessUnitList);
+            if((existingCriteria.size() > 0 && "A".equals(existingCriteria.get(0).getrStatus()))
+                    || existingCriteria.size() > 1 ){
+                duplicate = true;
+            }
+            else{
+                updateNeeded = true;
+                criteriaDAO.createOrUpdatePartGroupToCommonCriteria(pgToCrit, businessUnitList);
+            }
         }
-
+        if(duplicate) {
+            if(updateNeeded) {
+                response.setMessage("DUPLICATE_CRITERIA_EXISTS");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            }
+            else {
+                response.setMessage("DUPLICATE_CRITERIA_EXISTS");
+                return response;
+            }
+        }
         return response;
     }
 

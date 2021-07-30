@@ -1,4 +1,4 @@
-// LINT_TAG 8E58F437480F87B7FA21CA501E7EA9815CA04D177916392854B3FF23B69F921B
+// LINT_TAG CC19C69882C0B28E10B84928CCFD4516E89BF49C216BAC243AB4AC3BE574F52B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
@@ -39,15 +40,18 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import java.io.InputStream;
 import java.io.StringWriter;
+import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -1048,5 +1052,267 @@ public class QueryDAO extends BaseDAO {
             response.add( dto );
         }
         return response;
+    }
+    // Delegate function that identifies which type of query funtion should handle the post processing.
+    // Returns true if data type specific query function is not available.
+    public boolean postProcessQueryResult(Field queryField, Object queryFieldValue, QuerySpecificDTO querySpecificDTO) throws Exception {
+        boolean conditionPassed = true;
+        if (queryField.getType().equals(String.class)) {
+            conditionPassed = postProcessStringQuery(queryFieldValue, querySpecificDTO);
+        } else if (queryField.getType().equals(BigDecimal.class)
+                || queryField.getType().equals(Long.class)
+                || queryField.getType().equals(long.class)
+                || queryField.getType().equals(Integer.class)
+                || queryField.getType().equals(int.class)) {
+            conditionPassed = postProcessNumberQuery(queryFieldValue, querySpecificDTO);
+        } else if (queryField.getType().equals(Date.class)) {
+            conditionPassed = postProcessDateQuery(queryFieldValue, querySpecificDTO);
+        }
+        return conditionPassed;
+    }
+
+    // Handles post processing for String type query. Returns false if operation id specific implementation is not available.
+    public boolean postProcessStringQuery(Object queryFieldValue, QuerySpecificDTO querySpecificDTO) throws Exception {
+        boolean conditionPassed = false;
+        String currVal = (String) queryFieldValue;
+        QOperation qOperation = querySpecificDTO.getOp();
+        String operationId = qOperation.getId();
+        List<String> targetValues = querySpecificDTO.getValues();
+        String targetVal = !(isNull(targetValues) || targetValues.size() == 0) ? targetValues.get(0): null;
+
+        switch (operationId) {
+            // Text equals
+            case "1":
+            case "21":
+            case "31":
+            case "41":
+                conditionPassed = (isNullorEmpty(currVal) && isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && currVal.equals(targetVal));
+                break;
+            // Text which starts with
+            case "2":
+            case "22":
+            case "32":
+            case "42":
+                conditionPassed = (isNullorEmpty(currVal) && isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && currVal.startsWith(targetVal));
+                break;
+            // Text which contains
+            case "3":
+            case "23":
+            case "33":
+            case "43":
+            case "57":
+                conditionPassed = (isNullorEmpty(currVal) && isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && currVal.contains(targetVal));
+                break;
+            // Text which ends with
+            case "4":
+            case "24":
+            case "34":
+            case "44":
+                conditionPassed = (isNullorEmpty(currVal) && isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && currVal.endsWith(targetVal));
+                break;
+            // Text which is blank
+            case "5":
+            case "25":
+            case "35":
+            case "45":
+                conditionPassed = isNullorEmpty(currVal);
+                break;
+            // Text which is not blank
+            case "6":
+            case "26":
+            case "36":
+            case "46":
+                conditionPassed = !isNullorEmpty(currVal);
+                break;
+            // Text which does not start with
+            case "7":
+            case "37":
+                conditionPassed = (isNullorEmpty(currVal) && !isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && !currVal.startsWith(targetVal));
+                break;
+            // Text which does not contain
+            case "8":
+            case "38":
+                conditionPassed = (isNullorEmpty(currVal) && !isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && !currVal.contains(targetVal));
+                break;
+            // text which does not end with
+            case "9":
+            case "39":
+                conditionPassed = (isNullorEmpty(currVal) && !isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && isNullorEmpty(targetVal))
+                        || (!isNullorEmpty(currVal) && !currVal.endsWith(targetVal));
+                break;
+            // Text contained in list
+            case "10":
+            case "40":
+                conditionPassed = !isNullorEmpty(currVal) && targetValues.contains(currVal);
+                break;
+            default:
+                break;
+        }
+        return conditionPassed;
+    }
+
+    // Handles post processing for String type query. Returns false if operation id specific implementation is not available.
+    public boolean postProcessNumberQuery(Object queryValue, QuerySpecificDTO querySpecificDTO) throws Exception {
+        boolean conditionPassed = false;
+        BigDecimal currVal = !isNull(queryValue) ? new BigDecimal(queryValue.toString()): null;
+        QOperation qOperation = querySpecificDTO.getOp();
+        String operationId = qOperation.getId();
+
+        List<Object> objectTargetList = querySpecificDTO.getValues();
+        List<BigDecimal> targetValues = new ArrayList<>();
+        for (Object val: objectTargetList) {
+            String stringNum = val.toString();
+            if (isNullorEmpty(stringNum)) {
+                continue;
+            }
+            targetValues.add(new BigDecimal(stringNum));
+        }
+
+        if (isNull(targetValues) || targetValues.size() == 0) {
+            return false;
+        }
+        BigDecimal targetVal = targetValues.get(0);
+
+        switch (operationId) {
+            // Number equals
+            case "51":
+                conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) == 0;
+                break;
+            // Number is less than
+            case "52":
+                conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) < 0;
+                break;
+            // Number is greater than
+            case "53":
+                conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) > 0;
+                break;
+            // Number is less than or equal
+            case "54":
+                conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) <= 0;
+                break;
+            // Number is greater than or equal
+            case "55":
+                conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) >= 0;
+                break;
+            // Number not equal
+            case "56":
+                conditionPassed = !isNull(currVal) && currVal.compareTo(targetVal) != 0;
+                break;
+            default:
+                break;
+        }
+        return conditionPassed;
+    }
+
+    // Handles post processing for Date type query. Returns false if operation id specific implementation is not available.
+    public boolean postProcessDateQuery(Object queryFieldValue, QuerySpecificDTO querySpecificDTO) throws Exception {
+        boolean conditionPassed = false;
+        QOperation qOperation = querySpecificDTO.getOp();
+        String operationId = qOperation.getId();
+
+        if (isNull(queryFieldValue)) {
+            // Operation Id 110: Date which is blank
+            return "110".equals(operationId);
+        } else if ("111".equals(operationId)) {
+            // Operation Id 110: Date which is not blank
+            return true;
+        }
+
+        String backUpDateFormat = "MM/dd/yyyy";
+        Date currVal = dateUtils.getDateFromISOString(queryFieldValue.toString());
+        List<Object> objectTargetList = querySpecificDTO.getValues();
+        Date targetDateBegin;
+        Date targetDateEnd;
+        int fromDays = 0;
+        int toDays = 0;
+        int temp;
+
+        switch (operationId) {
+            // Date is on
+            case "101":
+                targetDateBegin = dateUtils.convertObjectToDate(objectTargetList.get(0), backUpDateFormat);
+                targetDateEnd = dateUtils.addDay(targetDateBegin, 1);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date is before
+            case "102":
+                targetDateEnd = dateUtils.truncate(dateUtils.convertObjectToDate(objectTargetList.get(0), backUpDateFormat));
+                conditionPassed = currVal.before(targetDateEnd);
+                break;
+            // Date is after
+            case "103":
+                targetDateBegin = dateUtils.truncate(dateUtils.convertObjectToDate(objectTargetList.get(0), backUpDateFormat));
+                conditionPassed = currVal.after(targetDateBegin);
+                break;
+            // Date is between
+            case "104":
+                targetDateBegin = dateUtils.truncate(dateUtils.convertObjectToDate(objectTargetList.get(0), backUpDateFormat));
+                targetDateEnd = dateUtils.truncate(dateUtils.convertObjectToDate(objectTargetList.get(1), backUpDateFormat));
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in last X days
+            case "105":
+                fromDays = -(((int) objectTargetList.get(0)) + 1);
+                targetDateEnd= dateUtils.endDate(dateUtils.getCurrentDBDate());
+                targetDateBegin = dateUtils.addDay(targetDateEnd, fromDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in next X days
+            case "106":
+                toDays = (((int) objectTargetList.get(0)));
+                targetDateBegin= dateUtils.getTruncateDBDate();
+                targetDateEnd = dateUtils.addDay(targetDateBegin, toDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in between last X to Y days
+            case "107":
+                fromDays = (((int) objectTargetList.get(0)));
+                toDays = (((int) objectTargetList.get(1)));
+                if (fromDays < toDays) {
+                    temp = fromDays;
+                    fromDays = toDays;
+                    toDays = temp;
+                }
+                fromDays = -fromDays;
+                toDays = -toDays;
+                targetDateBegin= dateUtils.addDay(dateUtils.getTruncateDBDate(), fromDays);
+                targetDateEnd = dateUtils.addDay(dateUtils.getTruncateDBDate(), toDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in between next X to Y days
+            case "108":
+                fromDays = (((int) objectTargetList.get(0)));
+                toDays = (((int) objectTargetList.get(1)));
+                if (fromDays > toDays) {
+                    temp = fromDays;
+                    fromDays = toDays;
+                    toDays = temp;
+                }
+                targetDateBegin= dateUtils.addDay(dateUtils.getTruncateDBDate(), fromDays);
+                targetDateEnd = dateUtils.addDay(dateUtils.getTruncateDBDate(), toDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            // Date in between last X to next Y days
+            case "109":
+                fromDays = (((int) objectTargetList.get(0)));
+                toDays = (((int) objectTargetList.get(1)));
+                fromDays = -fromDays;
+                targetDateBegin= dateUtils.addDay(dateUtils.getTruncateDBDate(), fromDays);
+                targetDateEnd = dateUtils.addDay(dateUtils.getTruncateDBDate(), toDays);
+                conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
+                break;
+            default:
+                break;
+        }
+        return conditionPassed;
     }
 }

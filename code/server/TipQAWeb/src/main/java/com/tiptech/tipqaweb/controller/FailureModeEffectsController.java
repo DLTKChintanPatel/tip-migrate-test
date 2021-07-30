@@ -1,4 +1,4 @@
-// LINT_TAG AC360791FEEF3F498C0DA50C8ED7F83B6EBD522EEAE9620B4B267EE58D7C5AA5
+// LINT_TAG D01B67B551F3205F8407E74DC2235DB4D4E7A90910D366D4916D54B2FC32EFC5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.FmePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeSaveMemoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeSaveMemoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FmeTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeVoidDataRequestDTO;
@@ -197,30 +198,30 @@ public class FailureModeEffectsController {
         return response;
     }
 
-//    @RequestMapping(value = "/fme/getFmeTrackingReport", method = RequestMethod.PUT)
-//    public ResponseEntity<byte[]> getFmeTrackingReport(@RequestBody FmeTrackingReportRequestDTO req) {
-//        ResponseEntity<byte[]> response = null;
-//        try {
-//            ReportResponseDTO attachment = failureModeEffectsService.getFmeTrackingReport(req);
-//            byte[] contents = attachment.getAttachment();
-//
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentType(MediaType.APPLICATION_PDF);
-//            String filename = attachment.getFilename();
-//            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
-//            headers.setContentDisposition(contentDisposition);
-//            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-//            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentDispositionFormData("", "");
-//            byte[] contents = new byte[0];
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "/fme/getFmeTrackingReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getFmeTrackingReport(@RequestBody FmeTrackingReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = failureModeEffectsService.getFmeTrackingReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "fme/getFmeListForEscFme", method = RequestMethod.PUT)
     public FmeListForEscResponseDTO getFmeListForEscFme(@RequestBody FmeListEscalationRequestDTO req) {

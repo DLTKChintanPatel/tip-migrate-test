@@ -1,4 +1,4 @@
-// LINT_TAG 48A9F0146FB25BA438036AC68DBA79AC9BB8025596B2BE1B9288E6107FD2D64D
+// LINT_TAG DDB32BC0742758F836434918B182FDC2A17980187E818E3562DF93BCB3DE5C75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
     private String schemaPassword;
     private Boolean deleteProfile;
     private boolean isCreating;
+    private String erpPropertiesString;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -101,5 +102,13 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
 
     public void setIsCreating(boolean isCreating) {
         this.isCreating = isCreating;
+    }
+
+    public String getErpPropertiesString() {
+        return erpPropertiesString;
+    }
+
+    public void setErpPropertiesString(String erpPropertiesString) {
+        this.erpPropertiesString = erpPropertiesString;
     }
 }

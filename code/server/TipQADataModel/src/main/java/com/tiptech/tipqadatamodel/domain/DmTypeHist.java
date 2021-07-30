@@ -1,4 +1,4 @@
-// LINT_TAG C588F4D6A7225F2F8D1A9FB21E953F9190C91A79B08336C9A539CE7684416168
+// LINT_TAG 3EC9C957C2419C6B3EEE7519208060C3E9652D282D5FE41988780CAAE12A2361
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -92,7 +92,7 @@ public class DmTypeHist  extends DomainBase {
     private String activeViewReleasedNoti;
     private Integer escOverdueRelViewNoti;
     private Integer escNotifyRelViewNoti;
-      
+    private String defaultDocPath;
 
     // one-to-one
     private DmTypeExtHist dmTypeExtHist;
@@ -844,6 +844,14 @@ public class DmTypeHist  extends DomainBase {
 
     public void setActiveViewReleasedNoti(String activeViewReleasedNoti) {
         this.activeViewReleasedNoti = activeViewReleasedNoti;
+    }
+
+    public String getDefaultDocPath() {
+        return defaultDocPath;
+    }
+
+    public void setDefaultDocPath(String defaultDocPath) {
+        this.defaultDocPath = defaultDocPath;
     }
 
     public DmTypeExtHist getDmTypeExtHist() {

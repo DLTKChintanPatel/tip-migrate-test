@@ -1,4 +1,4 @@
-// LINT_TAG BA89B79051DD2F8B644F797BD576D5162DA6323DFB0CF51D219A6E9969B6207F
+// LINT_TAG 189262EC64A9AA1228F455F7E96ACA01555CA5B63719C03181B26738ED7CC9BE
 package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -36,6 +36,7 @@ public class RiResultCSVFileGenerateController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 

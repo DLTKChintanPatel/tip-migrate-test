@@ -1,4 +1,4 @@
-// LINT_TAG 8D1E72E6F87A36F674C3612D0C2D93A1472ACD8C0370BC982601E4835E22842D
+// LINT_TAG C9025EC20F19A3F26D3F0DB0118A08BBECA53D849F6C07C93ADF4F66A7BA926
 package com.tiptech.dbupdaterapplication;
 
 import javax.swing.AbstractButton;
@@ -363,9 +363,10 @@ public class MainMenu extends JFrame {
                 if("Build-Number".equalsIgnoreCase(splittedLine[0])) {
                     String currentVersion = splittedLine[1];
                     if(currentVersion != null) {
+                        int indexOfTipWeb = currentVersion.indexOf("-TIPWEB");
+                        int endIndex = indexOfTipWeb + ((currentVersion.charAt(indexOfTipWeb + 10) == '.') ? 13 : 10);
+                        currentVersion = currentVersion.substring(0, endIndex); // endIndex is exclusive
                         currentVersion = currentVersion.replaceAll("-TIPWEB", "");
-                        currentVersion = currentVersion.replaceAll("_DevA", "");
-                        currentVersion = currentVersion.replaceAll("_Beta", "");
                     }
                     return currentVersion;
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG B5E372C87E141F7EE92D1441677FFF94C811BC20B4E9595F3448940DCA64862E
+// LINT_TAG C149D7B6C9003D933E2EDBD5A61ECF161E5098CA8AF2B8E7EC9CF5D8057A1191
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,9 +13,8 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.MdPwadmin;
-import com.tiptech.tipqadatamodel.domain.RiPwadminExt;
-import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
@@ -35,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
 import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskPwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAuditManagementModuleDTO;
@@ -73,15 +73,6 @@ import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
-
-import java.io.File;
-import java.util.HashMap;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Map;
-
-import static java.util.Objects.isNull;
-
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -92,6 +83,13 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "AccessService")
 @Scope("singleton")
@@ -171,14 +169,6 @@ public class AccessService {
 
     public RiPwadminResponseDTO saveOrUpdateReceivingInspectionModule(SaveReceivingInspectionModuleDTO request) {
         RiPwadminResponseDTO response = new RiPwadminResponseDTO();
-
-//        RiPwadminExt riPwadminExt = request.getRiPwadmin().getRiPwadminExt();
-//        if(riPwadminExt == null) {
-//            riPwadminExt = new RiPwadminExt();
-//        }
-//        riPwadminExt.setRiPwadmin(request.getRiPwadmin());
-        //request.getRiPwadmin().setRiPwadminExt(riPwadminExt);
-
         securityDAO.saveOrUpdate(request.getRiPwadmin());
         response.setRiPwadmin(securityDAO.getReceivingInspectionModuleData(request.getRiPwadmin().getSecurityGroup(), request.getRiPwadmin().getBusinessUnit()));
         return response;
@@ -355,7 +345,7 @@ public class AccessService {
                 request.getBusinessUnit());
         if(isNull(sfePwadmin)){
             sfePwadmin =  new SfePwadmin();
-            sfePwadmin.update(0, request.getSecurityGroup(), "F", "T", request.getBusinessUnit(), "T", "T", "F","F", "F", "F", "F", "F", "F", "F", "F");
+            sfePwadmin.update(0, request.getSecurityGroup(), "F", "T", request.getBusinessUnit(), "T", "T", "F","F", "F", "F", "F", "F", "F", "F", "F", "F");
             Object objectFromDb = (SfePwadmin) securityDAO.saveObjectInDb(sfePwadmin);
             sfePwadmin = (SfePwadmin)objectFromDb;
          }
@@ -539,6 +529,13 @@ public class AccessService {
         ApqPwAdminResponseDTO response = new ApqPwAdminResponseDTO();
         securityDAO.saveOrUpdate(request.getApqPwadmin());
         response.setApqPwadmin(securityDAO.getAdvProductQualityModuleData(request.getApqPwadmin().getSecurityGroup(), request.getApqPwadmin().getBusinessUnit()));
+        return response;
+    }
+
+    public RskPwAdminResponseDTO saveOrUpdateRiskManagementModule(RskPwAdminRequestDTO request) {
+        RskPwAdminResponseDTO response = new RskPwAdminResponseDTO();
+        securityDAO.saveOrUpdate(request.getRskPwadmin());
+        response.setRskPwadmin(securityDAO.getRiskManagementModuleData(request.getRskPwadmin().getSecurityGroup(), request.getRskPwadmin().getBusinessUnit()));
         return response;
     }
 

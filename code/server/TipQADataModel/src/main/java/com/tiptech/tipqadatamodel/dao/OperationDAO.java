@@ -1,4 +1,4 @@
-// LINT_TAG EFFE6BB146F03232B45154C84151B86D658F3AA0E4642C0E3D8D2C1DBF1E67C0
+// LINT_TAG 64AD8B39DFCDCBE99C06DEC673065AF5177948AA78AE2071FED4B5228099A752
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -108,7 +108,9 @@ public class OperationDAO extends BaseDAO {
                 gOp.setGOperationPk(gOpHist.getGOperationPk());
             } else {
                 GOperation op = querySingle(session, GOperation.class, conditions);
-                gOp.setGOperationPk(op.getGOperationPk());
+                if(!isNull(op)) {
+                    gOp.setGOperationPk(op.getGOperationPk());
+                }
             }
             if (!isNull(gOpExt)) {
                 copyProperties(gOpExt, gOp, new String[]{ "GOperationPk" });
@@ -168,6 +170,7 @@ public class OperationDAO extends BaseDAO {
                 operationObj.setGOperationPk(operationObjCurrent.getGOperationPk());
                 operationObj.setCommonOperation(ext == null ? "F": ext.getCommonOperation());
                 operationObj.setCloneAssociatedSpecInst(ext == null ? "F" : ext.getCloneAssociatedSpecInst());
+                operationObj.setAllowEditPieceLevelData(ext == null ? "F" : ext.getAllowEditPieceLevelData());
             }
         }
         
@@ -648,7 +651,7 @@ public class OperationDAO extends BaseDAO {
         if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
             //Find pk of all elements which are matched with query criteria
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F", "F", "F", "F", "", false, null);
+                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F","F", "F", "F", "F", "", false, null);
             List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
             List<Long> operationElements = new ArrayList<>();
             Set<Long> operationToKeep = new  HashSet<>();
@@ -864,6 +867,28 @@ public class OperationDAO extends BaseDAO {
         
         return Boolean.TRUE;
     }
+
+    public Boolean updateOperationCode(Session session, GOperation operationRecord, List<OpCritRequiredTools> requiredToolList) {
+        GOperationHist gOperationHist = new GOperationHist();
+
+        GOperationExt extensionProperties = new GOperationExt();
+        session.update(operationRecord);
+        BeanUtils.copyProperties(operationRecord, gOperationHist, new String[]{ "GOperationHistPk" });
+        BeanUtils.copyProperties(operationRecord, extensionProperties, new String[]{ "GOperationHistPk" });
+        session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
+        session.save(gOperationHist);
+
+        if(requiredToolList != null && requiredToolList.size() > 0) {
+            for(OpCritRequiredTools item : requiredToolList){
+                item.setOperationCode(operationRecord.getOperationCode());
+                item.setRevision(operationRecord.getRevision());
+                item.setBusinessUnit(operationRecord.getBusinessUnit());
+                session.save(item);
+            }
+        }
+
+        return Boolean.TRUE;
+    }
     
     public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew, GManufacturingChangeRecord changeEvent, List<OpCritRequiredTools> requiredToolList) {
         Transaction tx = null;
@@ -902,6 +927,10 @@ public class OperationDAO extends BaseDAO {
 
             if (StringHelper.isNullorEmpty(extensionProperties.getCloneAssociatedSpecInst())) {
                 extensionProperties.setCloneAssociatedSpecInst("T");
+            }
+
+            if (StringHelper.isNullorEmpty(extensionProperties.getAllowEditPieceLevelData())) {
+                extensionProperties.setAllowEditPieceLevelData("F");
             }
 
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
@@ -1344,6 +1373,9 @@ public class OperationDAO extends BaseDAO {
                 if (StringHelper.isNullorEmpty(ext.getCloneAssociatedSpecInst())) {
                     ext.setCloneAssociatedSpecInst("T");
                 }
+                if (StringHelper.isNullorEmpty(ext.getAllowEditPieceLevelData())) {
+                    ext.setAllowEditPieceLevelData("F");
+                }
                 session.saveOrUpdate(gOp);
                 
                 gOp = getOperationByPlanNumber(session, gOp.getOperationCode(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getBusinessUnit());
@@ -1542,7 +1574,7 @@ public class OperationDAO extends BaseDAO {
     public String getGOperationExtSelectFields(String nameSpace){
         List<String> columnNames = new ArrayList<>(Arrays.asList("REQ_SFE_WITNESS", "COMMON_OPERATION", "PLAN_APPROVAL_STATUS",
                 "APPROVAL_MTSN", "ATTACH_GRP_APPR", "OPERATION_EXT_ID", "ALLOW_PROCESS_PRERELEASE_TCM", "ALLOW_GROUP_OP_COMPLETION",
-                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP"));
+                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP", "ALLOW_EDIT_PIECE_LEVEL_DATA"));
         return convertColumnsToSelectQueryString(columnNames, nameSpace);
     }
 
@@ -1598,7 +1630,7 @@ public class OperationDAO extends BaseDAO {
 
         //G_Operation fields
 
-        sb.append(" AND gOp.BUSINESS_UNIT IN :businessUnit ");
+        sb.append(" AND gOp.BUSINESS_UNIT IN ( :businessUnit ) ");
 
         if(request.getGOperationPk() != 0){
             sb.append(" AND gOp.G_OPERATION_PK = :GOperationPk ");
@@ -1636,7 +1668,7 @@ public class OperationDAO extends BaseDAO {
         }
 
         if(!StringHelper.isNullorEmpty(request.getFilterOpcodeFindForm()) && request.getFilterOpcodeFindForm().equals("T")){
-            sb.append(" AND gOp.OPERATION_CODE in :opCodeList ");
+            sb.append(" AND gOp.OPERATION_CODE in ( :opCodeList ) ");
         }
 
         if(!StringHelper.isNullorEmpty(request.getLaunchExternalType())){
@@ -1880,6 +1912,7 @@ public class OperationDAO extends BaseDAO {
             opCode.setAppliesToMfg((String) queryResult[50]);
             opCode.setCloneAssociatedSpecInst((String) queryResult[51]);
             opCode.setApprovalGroup((String) queryResult[52]);
+            opCode.setAllowEditPieceLevelData((String) queryResult[53]);
 
             operationList.add(opCode);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 4A2048131F0E1FA1D894079F6D932E0AD2EB5B7CCC5813CBA8EF95DA75924C18
+// LINT_TAG A8ECA54318AF894B5E76428EC0EBAB69A5EF6B0F842C78B09D574967FC8DA4A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class CustomElementGetSaveDataRequestDTO {
     private long snTransHistSn;
     private String businessUnit;
     private String screenName;
+    private String rStatus;
 
     public CustomElementGetSaveDataRequestDTO() {
     }
@@ -67,7 +68,15 @@ public class CustomElementGetSaveDataRequestDTO {
     public void setSnTransHistSn(long snTransHistSn) {
         this.snTransHistSn = snTransHistSn;
     }
-    
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
     public boolean validate() throws Exception {
         boolean result;
         if ((this.getModuleSn() == 0 && this.getSnTransHistSn() == 0) && StringHelper.isNullorEmpty(businessUnit)) {

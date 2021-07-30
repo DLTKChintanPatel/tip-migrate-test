@@ -1,4 +1,4 @@
-// LINT_TAG 952720A9EBF605291EBA1FFCA40C734FC0FED8FE39EBB49469F41CF0E116BF99
+// LINT_TAG B44264FEFEC68ADFA1B9C8F4DBE6CF478E0972E0F7E8A1E09CA27341302E6971
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.TestInspectionCSVGenerateRequestDTO;
@@ -40,6 +40,7 @@ public class TestInspectorCSVFileGenerateController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 

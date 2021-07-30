@@ -1,4 +1,4 @@
-// LINT_TAG 5768404E7ACAA008388C6ADA45D7B884B5E32F77E7133689253E19418C906271
+// LINT_TAG CB52DEF2666E50C7879BEBB066A893C90AA93E6079A87B888B30AE929CE0EE15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class SnCustomElementDataDTO extends CustomElementDataDTO {
     
     private long snTransHistSnsn;
     private String serialNum;
+    private String rStatus;
 
     private List<SnAssetCustomDataSaveDTO> recordAssetData;
 
@@ -40,5 +41,12 @@ public class SnCustomElementDataDTO extends CustomElementDataDTO {
     public void setRecordAssetData(List<SnAssetCustomDataSaveDTO> recordAssetData) {
         this.recordAssetData = recordAssetData;
     }
-    
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
 }

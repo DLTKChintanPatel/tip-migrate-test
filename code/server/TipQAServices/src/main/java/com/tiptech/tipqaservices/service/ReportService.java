@@ -1,4 +1,4 @@
-// LINT_TAG 7525DC1F47D8C244BF59858F2110FD1CF95E4ECBE571EDE75ABD7D3A43BF5064
+// LINT_TAG CE1217AC5FBE1F87B1E8461849BB5D20C2814DE896ED0AD71EC8619802E8BB43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1094,7 +1094,7 @@ public class ReportService {
 
     public List<SpecificInstructionEditorDTO> prepareTextImageAndCustomDataOfSpecificInstForReport(List<MemoTextForReportDTO> memoTextForReportDTOList,
                                                                                                CustomElementGetResponseDTO customElementResponse,
-                                                                                               long operationPkForOperationTimeLapse, String reportFrom) {
+                                                                                               long operationPkForOperationTimeLapse, String reportFrom, Long modulePk) {
         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = new ArrayList<>();
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
@@ -1110,7 +1110,7 @@ public class ReportService {
                         .findFirst().orElse(null);
                 if (element != null) {
                     specInstructEditorDTO = getPreparedSpecInstDTOForReport(element, operationPkForOperationTimeLapse,
-                            reportFrom);
+                            reportFrom, modulePk);
                 }
             }
             if (!StringHelper.isNullorEmpty(specInstructEditorDTO.getText()) || !StringHelper.isNullorEmpty(specInstructEditorDTO.getHtmlTable()) || specInstructEditorDTO.getImage() != null || specInstructEditorDTO.getDataSegmentTypesDTO() != null) {
@@ -1121,12 +1121,11 @@ public class ReportService {
     }
 
     public SpecificInstructionEditorDTO getPreparedSpecInstDTOForReport(CustomElementDTO element, long operationPkForOperationTimeLapse,
-                                                                        String reportFrom) {
+                                                                        String reportFrom, Long modulePk) {
         SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
         List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList = new ArrayList<>();
-
         dataSegmentTypeReportDTOList.add(getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse,
-                reportFrom, null, null, null, null));
+                reportFrom, null, null, null, null, modulePk));
         specInstructEditorDTO.setDataSegmentTypesDTO(dataSegmentTypeReportDTOList);
         return specInstructEditorDTO;
     }
@@ -1380,7 +1379,7 @@ public class ReportService {
 
     private void prepareTimeLapseEventTypeDataSegment(CustomElementDTO element,
                                                       DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
-                                                      long operationPkForOperationTimeLapse) {
+                                                      long operationPkForOperationTimeLapse, Long modulePk) {
         List<TimeLapseEventTypeDTO> timeLapseEventTypeDtoList = new ArrayList<>();
             String attributes = element.getAttributes();
             ObjectMapper mapper = new ObjectMapper();
@@ -1392,7 +1391,7 @@ public class ReportService {
                         timeLapseDto.setTimeLapseEventLabel(element.getLabel());
                         JsonNode gridRow = attributesJson.get(i);
                         if (gridRow != null) {
-                            populateTimeLapseGridRow(timeLapseDto, gridRow, operationPkForOperationTimeLapse);
+                            populateTimeLapseGridRow(timeLapseDto, gridRow, operationPkForOperationTimeLapse, element.getGUiElementsPk(), modulePk);
                         }
                         timeLapseDto.setShowFrameBool(false);
                         timeLapseEventTypeDtoList.add(timeLapseDto);
@@ -1423,7 +1422,7 @@ public class ReportService {
         timeLapseDto.setOperationCodeCollectionPk(operation != null ? operation.getOperationCode() : "");
     }
 
-    private String getValueForSingleValueCustomElement(SnCustomData snCustomData, String elementType) {
+    public String getValueForSingleValueCustomElement(SnCustomData snCustomData, String elementType) {
         if (isNull(snCustomData)) {
             return "";
         } else {
@@ -1431,6 +1430,8 @@ public class ReportService {
                 case "number":
                     return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().toString();
                 case "date":
+                    SimpleDateFormat dateFormat= new SimpleDateFormat("yyyy-MM-dd");
+                    return isNull(snCustomData.getDateValue()) ? "" : dateFormat.format(snCustomData.getDateValue());
                 case "datetime":
                     return isNull(snCustomData.getDateValue()) ? "" : snCustomData.getDateValue().toString();
                 case "input":
@@ -1447,7 +1448,7 @@ public class ReportService {
     public DataSegmentTypeReportDTO getFormattedCustomDataForReport(CustomElementDTO element, long operationPkForOperationTimeLapse,
                                                                         String reportFrom, SnCustomData customData,
                                                                         List <SnAssetCustomData> assetCustomData, SfeBatchRecords batchRecord,
-                                                                        TimeLapseOperationDataResponseDTO timeLapseOperationData) {
+                                                                        TimeLapseOperationDataResponseDTO timeLapseOperationData, Long modulePk) {
         DataSegmentTypeReportDTO dataSegmentTypeReportDTO = new DataSegmentTypeReportDTO();
 
         if (isOnlyLabelValueTypeDataSegment(element.getElementType())) {
@@ -1476,9 +1477,9 @@ public class ReportService {
                 dataSegmentTypeReportDTO.setTimeLapseEventList(timeLapseEventTypeDtoList);
             } else if ("shopData".equals(reportFrom)) {
                 prepareTimeLapseEventTypeDataSegmentForShopData(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse,
-                        timeLapseOperationData, customData);
+                        timeLapseOperationData, customData, modulePk);
             } else {
-                prepareTimeLapseEventTypeDataSegment(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse);
+                prepareTimeLapseEventTypeDataSegment(element, dataSegmentTypeReportDTO, operationPkForOperationTimeLapse, modulePk);
             }
         }
         return dataSegmentTypeReportDTO;
@@ -1488,7 +1489,7 @@ public class ReportService {
                                                                  DataSegmentTypeReportDTO dataSegmentTypeReportDTO,
                                                                  long operationPkForOperationTimeLapse,
                                                                  TimeLapseOperationDataResponseDTO timeLapseOperationData,
-                                                                 SnCustomData customData) {
+                                                                 SnCustomData customData, Long modulePK) {
         List<TimeLapseEventTypeDTO> timeLapseEventTypeDtoList = new ArrayList<>();
         String attributes = element.getAttributes();
         ObjectMapper mapper = new ObjectMapper();
@@ -1499,7 +1500,7 @@ public class ReportService {
             if (attributesJson != null && attributesJson.size() > 1) {
                     JsonNode gridRow = attributesJson.get(1);
                     if (gridRow != null) {
-                        populateTimeLapseGridRow(timeLapseDto, gridRow, operationPkForOperationTimeLapse);
+                        populateTimeLapseGridRow(timeLapseDto, gridRow, operationPkForOperationTimeLapse, element.getGUiElementsPk(), modulePK);
                     }
                     if (!isNull(timeLapseOperationData)) {
                         populateTimeLapseValuesFromSavedData(timeLapseDto, timeLapseOperationData);
@@ -1525,9 +1526,12 @@ public class ReportService {
         timeLapseEvent.setBatchNumber(timeLapseOperationData.getBatchNumber());
     }
 
-    private void populateTimeLapseGridRow(TimeLapseEventTypeDTO timeLapseDto, JsonNode gridRow, long operationPkForOperationTimeLapse) {
+    private void populateTimeLapseGridRow(TimeLapseEventTypeDTO timeLapseDto, JsonNode gridRow, long operationPkForOperationTimeLapse, long timeLapseElementPk, Long modulePk) {
         GUiElements uiElement = customElementDAO.getUiElementByPk(gridRow.get("elementsPk").asLong());
-        List<OperationTimeLapseData> operationTimeLapseList = customElementDAO.getOperationTimeLapseList(operationPkForOperationTimeLapse, uiElement.getGUiElementsPk());
+        List<OperationTimeLapseData> operationTimeLapseList = customElementDAO.getOperationTimeLapseList(operationPkForOperationTimeLapse, timeLapseElementPk, modulePk);
+        if(operationTimeLapseList == null || operationTimeLapseList.isEmpty()) {
+            operationTimeLapseList = customElementDAO.getOperationTimeLapseList(operationPkForOperationTimeLapse, timeLapseElementPk, null);
+        }
         OperationTimeLapseData operationTimeLapseRecord = operationTimeLapseList.stream()
                 .filter(item -> item.getDataSegmentPk() == uiElement.getGUiElementsPk())
                 .findFirst().orElse(null);

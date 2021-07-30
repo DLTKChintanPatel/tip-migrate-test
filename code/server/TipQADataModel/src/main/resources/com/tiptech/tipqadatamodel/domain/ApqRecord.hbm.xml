@@ -167,7 +167,7 @@
             </column>
         </property>
         <property name="alternate" type="string">
-            <column name="ALTERNATE" length="50">
+            <column name="ALTERNATE" length="60">
                 <comment>Alternate</comment>
             </column>
         </property>

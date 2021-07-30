@@ -1,4 +1,4 @@
-// LINT_TAG 14F6D22FACE529FDC039D0CD93F289D6A71AA8B8BF7F4486155001C41DA462B3
+// LINT_TAG 3048A7A1849839F1E3869220F6EA0898ADD164C83D4A49DAC67A4C42DEBBD5BE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -71,6 +71,7 @@ public class GtTransRecordDTO {
     private Long gtToolUsePk;
     private Long gtTransUsePk;
     private Long gtVendUsePk;
+    private Long releaseNum;
 
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
@@ -580,4 +581,11 @@ public class GtTransRecordDTO {
         this.gtVendUsePk = gtVendUsePk;
     }
 
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
 }

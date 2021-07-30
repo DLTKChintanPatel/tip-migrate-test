@@ -636,4 +636,6 @@ public class ApqType extends DomainBase {
     public void setNextRunDate(Date nextRunDate) {
         this.nextRunDate = nextRunDate;
     }
+
+
 }

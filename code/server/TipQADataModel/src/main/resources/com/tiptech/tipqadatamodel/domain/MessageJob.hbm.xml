@@ -12,8 +12,8 @@
         <property name="topic" type="string">
             <column length="50" name="TOPIC" not-null="true"/>
         </property>
-        <property name="message" type="string">
-            <column length="1000" name="MSG" not-null="true"/>
+        <property name="msgClob" type="clob">
+            <column name="MSG" not-null="true"/>
         </property>
         <property name="createdAt" type="timestamp">
             <column name="CREATED" not-null="true"/>

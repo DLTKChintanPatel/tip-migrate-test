@@ -1,4 +1,4 @@
-// LINT_TAG F462AEB3484ED48071CAA9993C5C9D21F1B70B65B45FCB1A0C344CD35ED7335
+// LINT_TAG 8A6EA7BA7AFB050BF3D5C704C85881EA35B88E6039CF1DF166FD4319E74E98F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1171,8 +1171,12 @@ public class ShopFloorDAO extends BaseDAO {
         List<Object[]> result = query.list();
         for ( Object[] temp : result ) {
             SnSpecInstructions inst = new SnSpecInstructions();
-            inst.setSpecInstSn( ( (Number) temp[0] ).longValue() );
-            inst.setSpecInstRev( ( (Number) temp[1] ).longValue() );
+            if ( temp[0] != null ) {
+                inst.setSpecInstSn(((Number) temp[0]).longValue());
+            }
+            if ( temp[1] != null ) {
+                inst.setSpecInstRev(((Number) temp[1]).longValue());
+            }
             inst.setPartNumber( (String) temp[2] );
             inst.setOperationCode( (String) temp[3] );
 
@@ -1185,8 +1189,9 @@ public class ShopFloorDAO extends BaseDAO {
             if ( tmpNumValue != null ) {
                 inst.setSpecInstMtsn( tmpNumValue.longValue() );
             }
-
-            inst.setAttachmentGrp( ( (Number) temp[6] ).longValue() );
+            if ( temp[6] != null ) {
+                inst.setAttachmentGrp(((Number) temp[6]).longValue());
+            }
 
             if ( temp[7] != null ) {
                 inst.setDateModified( (Date) temp[7] );
@@ -1202,15 +1207,17 @@ public class ShopFloorDAO extends BaseDAO {
             if ( tmpNumValue != null ) {
                 inst.setStepOrder( tmpNumValue.longValue() );
             }
-
-            inst.setAttachmentGrpViewable( ( (Number) temp[14] ).longValue() );
+            if ( temp[14] != null ) {
+                inst.setAttachmentGrpViewable(((Number) temp[14]).longValue());
+            }
 
             tmpNumValue = (Number) temp[15];
             if ( tmpNumValue != null ) {
                 inst.setStepOrderSub( tmpNumValue.longValue() );
             }
-
-            inst.setSnSpecInstructionsPk( ( (Number) temp[16] ).longValue() );
+            if ( temp[16] != null ) {
+                inst.setSnSpecInstructionsPk(((Number) temp[16]).longValue());
+            }
             inst.setPartRevision( (String) temp[17] );
             response.add( inst );
         }
@@ -1456,7 +1463,7 @@ public class ShopFloorDAO extends BaseDAO {
     public List<SnTransactionsDTO> getTransactionsHistory ( List<String> businessUnitList, String businessUnit, String partNumber, long stepOrder, long subStepOrder, String workOrder ) {
         List<SnTransactionsDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder( 4092 );
-        sql.append( "   SELECT SN_TRANS_HIST.SERIALNUM,\n"
+        sql.append( "   SELECT DISTINCT SN_TRANS_HIST.SERIALNUM,\n"
                 + "         SN_TRANS_HIST.PART_NUMBER, \n"
                 + "         SN_TRANS_HIST.OPERATION, \n"
                 + "         SN_TRANS_HIST.OPDATETIME, \n"

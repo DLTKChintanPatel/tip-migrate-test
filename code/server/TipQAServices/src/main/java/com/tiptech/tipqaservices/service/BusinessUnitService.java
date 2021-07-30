@@ -1,4 +1,4 @@
-// LINT_TAG DB6EC7C18465261DE049EDD7E8F0AFF4C0B73D7686FBC7F4FFFD4B9DF85F8A9F
+// LINT_TAG 6E9FAA14D09A55E7EE4B54BC7D5AEA7DCD4E1BD8BBA4C7CEF9C69C892C9AD6AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
@@ -218,7 +219,7 @@ public class BusinessUnitService {
         if (gBusinessUnit != null) {
             String allowQueryLbuCodeMaint = !isNull(userInfo) && !isNull(userInfo.getConsolidatedSecurityGroup()) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
             if (gBusinessUnit.getParentBu() != null) {
-                if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
+                if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
                     if ("T".equals(allowQueryLbuCodeMaint)) {
                         List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
                         for (GBusinessUnit bu : childBusinessUnits) {
@@ -635,7 +636,8 @@ public class BusinessUnitService {
         DmPwadmin dmPwadmin =  new DmPwadmin();
         //TcmPwadmin tcmPwadmin = new TcmPwadmin();
         ApqPwadmin apqPwadmin = new ApqPwadmin();
-        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, ADMIN_GROUP, businessUnit);
+        FmePwadmin fmePwadmin = new FmePwadmin();
+        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, ADMIN_GROUP, businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "F", "F");
         businessUnitHelperDao.saveOrUpdateObjectInDb(secGroup, session);
@@ -657,6 +659,7 @@ public class BusinessUnitService {
         businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGt, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(gtPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(apqPwadmin, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(fmePwadmin, session);
     }
     
     private void handleSamplingDefaultData(GBusinessUnit businessUnit, Session session) throws SQLException,Exception{

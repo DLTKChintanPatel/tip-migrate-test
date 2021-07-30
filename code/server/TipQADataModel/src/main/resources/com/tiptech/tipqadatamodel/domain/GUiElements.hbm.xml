@@ -102,6 +102,12 @@
                     APQ module.</comment>
             </column>
         </property>
+        <property name="appliesToRSK" type="string">
+            <column name="APPLIES_TO_RSK" length="1" not-null="true" default="'F'">
+                <comment>Applies To RSK : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the RSK module. When false it is not used in
+                    RSK module.</comment>
+            </column>
+        </property>
         <property name="toleranceValidation" type="string">
             <column name="TOLERANCE_VALIDATION" length="1" default="'N'" not-null="true">
                 <comment> Tolerance validation type of data segment </comment>

@@ -1,4 +1,4 @@
-// LINT_TAG 9A6868633F270B6A8FAAC06226F756B610B60E3FC442B17B6E7878CF1600DA8C
+// LINT_TAG 18CD893258734270286953038D0538DA2E5B40DA1E0DFE9D380E629D7336C912
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -505,8 +505,8 @@ public class GRouteCodeDAO extends BaseDAO{
             }
         }
         
-        if(!StringHelper.isNullorEmpty(req.getRoutingType())){
-            sql.append(" AND rc.ROUTE_TYPE = :routingType "); 
+        if(!isNull(req.getRoutingTypeList()) && req.getRoutingTypeList().size() > 0){
+            sql.append(" AND rc.ROUTE_TYPE in (:routingTypeList) ");
         }
         
         if(req.getDateRevisedFrom() != null){
@@ -640,9 +640,9 @@ public class GRouteCodeDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getNcNumber())){
            query.setParameter("ncNumber", req.getNcNumber()); 
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getRoutingType())){
-           query.setParameter("routingType", req.getRoutingType()); 
+
+        if(!isNull(req.getRoutingTypeList()) && req.getRoutingTypeList().size() > 0){
+            query.setParameterList("routingTypeList", req.getRoutingTypeList());
         }
         
         if(!StringHelper.isNullorEmpty(req.getOperationCode())){
@@ -769,13 +769,13 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("planNumber", planNumber)); 
         cr.add(Restrictions.eq("planRevision", planRevision)); 
-        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
+        if (mrpRouteRev != null) {
             cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
         } else {
             cr.add(Restrictions.isNull("mrpRouteRev"));
         }
         
-        if (!StringHelper.isNullorEmpty(alternate)) {
+        if (alternate != null) {
             cr.add(Restrictions.eq("alternate", alternate));
         } else {
             cr.add(Restrictions.isNull("alternate"));

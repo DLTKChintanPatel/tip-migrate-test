@@ -1,16 +1,12 @@
-// LINT_TAG FEB4ECB65767E0B263D67478A56DFC7B401A7965C83A8D1B91EB192782A3964B
+// LINT_TAG 46958127D1BBC9FD8464AF6A686648D9F71606B70D19CD38738CB62A1FCE50E5
 package com.tiptech.tipqadatamodel.dto;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
-import java.io.IOException;
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
-import java.sql.SQLException;
 
 public class SkillPersonnelDataDTO  extends BaseDTO implements Serializable {
     private String loginId;

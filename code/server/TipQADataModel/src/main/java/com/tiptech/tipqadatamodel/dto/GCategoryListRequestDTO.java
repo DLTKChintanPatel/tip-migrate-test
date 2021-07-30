@@ -10,17 +10,19 @@ public class GCategoryListRequestDTO extends BaseRequestDTO {
     private String RStatus;
     private String appliesToCa;
     private String appliesToApq;
+    private String appliesToRsk;
     private String appliesToFme;
 
     public GCategoryListRequestDTO() {
     }
 
-    public GCategoryListRequestDTO(String category, String categoryDesc, String RStatus, String appliesToCa, String appliesToApq, String appliesToFme) {
+    public GCategoryListRequestDTO(String category, String categoryDesc, String RStatus, String appliesToCa, String appliesToApq, String appliesToRsk, String appliesToFme) {
         this.category = category;
         this.categoryDesc = categoryDesc;
         this.RStatus = RStatus;
         this.appliesToCa = appliesToCa;
         this.appliesToApq = appliesToApq;
+        this.appliesToRsk = appliesToRsk;
         this.appliesToFme = appliesToFme;
     }
 
@@ -62,6 +64,14 @@ public class GCategoryListRequestDTO extends BaseRequestDTO {
 
     public void setAppliesToApq(String appliesToApq) {
         this.appliesToApq = appliesToApq;
+    }
+
+    public String getAppliesToRsk() {
+        return appliesToRsk;
+    }
+
+    public void setAppliesToRsk(String appliesToRsk) {
+        this.appliesToRsk = appliesToRsk;
     }
 
     public String getAppliesToFme() {

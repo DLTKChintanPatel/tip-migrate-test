@@ -1,4 +1,4 @@
-// LINT_TAG C2812939A64CE994D474E64E06FF060F7F75961ADF06789B50EEA44AF0AACB5A
+// LINT_TAG C97C14940928C21ADEDB2309EE28D4956460323908C3F06C2307BCEE006CA3E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.AmTypeExt;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -2461,6 +2462,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and ca.CA_PN = :partNumber\n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("_") || req.getProject().contains("%"))
+            {
+                sql.append("and am.PROJECT LIKE :project\n");
+            }
+            else{
+                sql.append("and am.PROJECT = :project\n");
+            }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getDateTo())){
             sql.append(" and am.DATE_STARTED < :dateTo \n");
@@ -2511,6 +2522,10 @@ public class AuditDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
             query.setParameter("partNumber", req.getPartNumber());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            query.setParameter("project", req.getProject());
         }
         
          query.setParameterList("businessUnitList", businessUnitList);
@@ -2803,6 +2818,10 @@ public class AuditDAO extends BaseDAO{
         sql.append(" WHERE 1=1 \n" +
                 " AND AM_RECORD.BUSINESS_UNIT in :businessUnitList \n" +
                 " AND AM_RECORD.AUDIT_TYPE in :auditType \n");
+
+        if (!StringHelper.isNullorEmpty(req.getProcessCode())) {
+            sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
+        }
                 
         //add in query parameters     
         sql.append(setAmCompletionQuery(req));
@@ -2886,6 +2905,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+           if(req.getProject().contains("_") || req.getProject().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+           }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
            if(req.getFactoryCode().contains("_") || req.getFactoryCode().contains("%"))
@@ -2967,10 +2996,10 @@ public class AuditDAO extends BaseDAO{
         return sql.toString();
     }
     
-    public List<auditScheduleDataDTO> auditScheduleReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList, String loginId){
+    public List<auditScheduleDataDTO> auditScheduleReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList, String loginId, GBusinessUnit buInfo) {
         
         StringBuilder sql = new StringBuilder(512);
-        
+
         sql.append(" SELECT  AM_RECORD.SUPPLIER, \n" +
                 " AM_RECORD.SITE_CODE,  AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n" +
                 " AM_RECORD.FACTORY_CODE, AM_RECORD.BUSINESS_UNIT, AM_RECORD.PROCESS, \n" +
@@ -2983,6 +3012,10 @@ public class AuditDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
             sql.append(" LEFT JOIN AM_AUDIT_TO_PN ON AM_RECORD.AMSN = AM_AUDIT_TO_PN.AMSN AND AM_RECORD.BUSINESS_UNIT = AM_AUDIT_TO_PN.BUSINESS_UNIT \n");
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getExcludeSupplier())) {
+            getExcludedSupplierSql(sql, buInfo);
         }
         
         sql.append(" WHERE 1=1 \n" +
@@ -3021,6 +3054,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+           if(req.getProject().contains("_") || req.getProject().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+           }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
            if(req.getFactoryCode().contains("_") || req.getFactoryCode().contains("%"))
@@ -3051,15 +3094,9 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_RECORD.TO_BE_AUDITED = '" + req.getToBeAudited() + "' \n");
            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getProcessCode())){
-           if(req.getProcessCode().contains("_") || req.getProcessCode().contains("%"))
-           {
-               sql.append("and AM_RECORD.PROCESS LIKE '" + req.getProcessCode() + "' \n");
-           }
-           else{
-               sql.append("and AM_RECORD.PROCESS = '" + req.getProcessCode() + "' \n");
-           }
+
+        if (!StringHelper.isNullorEmpty(req.getProcessCode())) {
+            sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
         }
         
         if(!StringHelper.isNullorEmpty(req.getProgramCode())){
@@ -3099,7 +3136,11 @@ public class AuditDAO extends BaseDAO{
         if(req.getFromDate() != null){
             sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
         }
-        
+
+        if (!StringHelper.isNullorEmpty(req.getExcludeSupplier())) {
+            sql.append(" and SR_STAT.NEW_STATUS <> :excludeStatus \n");
+        }
+
         if(req.getGroupBy().equals("A")){
             sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
         }
@@ -3112,7 +3153,7 @@ public class AuditDAO extends BaseDAO{
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
         query.setParameter("loginId", loginId);
@@ -3122,7 +3163,20 @@ public class AuditDAO extends BaseDAO{
         }
         if(req.getFromDate() != null){
             query.setParameter("dateFrom", req.getFromDate());
-        }        
+        }
+        if (!StringHelper.isNullorEmpty(req.getExcludeSupplier())) {
+            query.setParameter("excludeStatus", req.getExcludeSupplier());
+            if (!"T".equals(buInfo.getActivateSupplierBySiteCode())) {
+                String defaultSiteCode = null;
+                if (StringHelper.isNullorEmpty(buInfo.getDefaultSiteCode())) {
+                    defaultSiteCode = "N/A";
+                } else {
+                    defaultSiteCode = buInfo.getDefaultSiteCode();
+                }
+                query.setParameter("defaultSiteCode", defaultSiteCode);
+            }
+        }
+
         List<Object[]> queryResponse = query.list();
         List<auditScheduleDataDTO> response = new ArrayList<>();
         for (Object item[] : queryResponse) {
@@ -3200,6 +3254,16 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
            }
         }
+
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("_") || req.getProject().contains("%"))
+            {
+                sql.append("and AM_RECORD.PROJECT LIKE '" + req.getProject() + "' \n");
+            }
+            else{
+                sql.append("and AM_RECORD.PROJECT = '" + req.getProject() + "' \n");
+            }
+        }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
            if(req.getFactoryCode().contains("_") || req.getFactoryCode().contains("%"))
@@ -3231,14 +3295,8 @@ public class AuditDAO extends BaseDAO{
            }
         }
         
-        if(!StringHelper.isNullorEmpty(req.getProcessCode())){
-           if(req.getProcessCode().contains("_") || req.getProcessCode().contains("%"))
-           {
-               sql.append("and AM_RECORD.PROCESS LIKE '" + req.getProcessCode() + "' \n");
-           }
-           else{
-               sql.append("and AM_RECORD.PROCESS = '" + req.getProcessCode() + "' \n");
-           }
+        if (!StringHelper.isNullorEmpty(req.getProcessCode())) {
+            sql.append("AND (SELECT COUNT(*) FROM AM_AUDIT_TO_PROC WHERE AM_AUDIT_TO_PROC.AMSN = AM_RECORD.AMSN AND AM_AUDIT_TO_PROC.PROCESS_CODE LIKE '" + req.getProcessCode() + "') > 0 \n");
         }
         
         if(!StringHelper.isNullorEmpty(req.getProgramCode())){
@@ -4028,5 +4086,21 @@ public class AuditDAO extends BaseDAO{
         }
         
         return response;
+    }
+
+    private void getExcludedSupplierSql(StringBuilder sql, GBusinessUnit buInfo) {
+        sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.SR_STAT_CHANGE_PK in ( \n");
+        sql.append(" SELECT max(ss1.SR_STAT_CHANGE_PK) FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = AM_RECORD.SUPPLIER AND ss1.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT \n");
+        if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            sql.append(" AND ss1.SITE_CODE = AM_RECORD.SITE_CODE \n");
+        } else {
+            sql.append(" AND ss1.SITE_CODE = :defaultSiteCode \n");
+        }
+        sql.append(" AND ss1.C_DATETIME = (SELECT MAX(ss2.C_DATETIME) FROM SR_STAT_CHANGE ss2 WHERE ss2.V_NUMBER = AM_RECORD.SUPPLIER AND ss2.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT \n");
+        if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            sql.append(" AND ss2.SITE_CODE = AM_RECORD.SITE_CODE )) \n");
+        } else {
+            sql.append(" AND ss2.SITE_CODE = :defaultSiteCode )) \n");
+        }
     }
 }

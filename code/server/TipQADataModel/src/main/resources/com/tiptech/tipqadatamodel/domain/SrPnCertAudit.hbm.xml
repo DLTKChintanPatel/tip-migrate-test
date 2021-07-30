@@ -71,6 +71,7 @@
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
+    <one-to-one name="srPnCertAuditExt" cascade="all" />
   </class>
 
   <database-object>

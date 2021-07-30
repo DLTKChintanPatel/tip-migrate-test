@@ -1,4 +1,4 @@
-// LINT_TAG 24FFDFCED864440843102ECA8FD33D83ADD403B546264FC3A93B5AFAD3162BE9
+// LINT_TAG A3660038C5B3AB007877E5E1EA8CF5A0710C0200F08A53481BA20B870DDD08FC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -342,6 +342,7 @@ public class UserService {
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
+        userLoginResponseDTO.setPersonnelId(acIds.getPersonnelId());
         userLoginResponseDTO.setForcePasswordChange(acIds.getChgPwNextLogin());
         // only check if we don't already have to change pw
         if(!"T".equals(userLoginResponseDTO.getForcePasswordChange())
@@ -869,6 +870,14 @@ public class UserService {
         List userAPQTypesCreate = securityDAO.getUserAPQTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userAPQTypesEdit = securityDAO.getUserAPQTypesEdit(businessUnit, businessUnitList, securityGroupList);
         List userAPQTypesClose = securityDAO.getUserAPQTypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesView = securityDAO.getUserRSKTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesCreate = securityDAO.getUserRSKTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesEdit = securityDAO.getUserRSKTypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userRSKTypesClose = securityDAO.getUserRSKTypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userFMETypesView = securityDAO.getUserFMETypesView(businessUnit, businessUnitList, securityGroupList);
+        List userFMETypesCreate = securityDAO.getUserFMETypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userFMETypesEdit = securityDAO.getUserFMETypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userFMETypesClose = securityDAO.getUserFMETypesClose(businessUnit, businessUnitList, securityGroupList);
 
         Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
@@ -893,6 +902,14 @@ public class UserService {
         allowDenyMap.put("APQTypesCreate", userAPQTypesCreate);
         allowDenyMap.put("APQTypesEdit", userAPQTypesEdit);
         allowDenyMap.put("APQTypesClose", userAPQTypesClose);
+        allowDenyMap.put("RSKTypesView", userRSKTypesView);
+        allowDenyMap.put("RSKTypesCreate", userRSKTypesCreate);
+        allowDenyMap.put("RSKTypesEdit", userRSKTypesEdit);
+        allowDenyMap.put("RSKTypesClose", userRSKTypesClose);
+        allowDenyMap.put("FMETypesView", userFMETypesView);
+        allowDenyMap.put("FMETypesCreate", userFMETypesCreate);
+        allowDenyMap.put("FMETypesEdit", userFMETypesEdit);
+        allowDenyMap.put("FMETypesClose", userFMETypesClose);
         return allowDenyMap;
     }
 
@@ -1223,6 +1240,12 @@ public class UserService {
         ValidatePasswordResponseDTO response = new ValidatePasswordResponseDTO();
         AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
         response.setIsValid(validate(request.getLoginId(), request.getPassword(), acIds));
+        return response;
+    }
+
+    public UserLoginResponseDTO loginSuccess(UserLoginRequestDTO userLoginRequestDTO) throws SQLException {
+        UserLoginResponseDTO response = new UserLoginResponseDTO();
+        businessUnitDAO.setLoginSuccess(userLoginRequestDTO.getLoginId(), true);
         return response;
     }
 

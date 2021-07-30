@@ -1,4 +1,4 @@
-// LINT_TAG 5CBFA36FF20FA961530FB7CE3B735B99AEA76591FFE346B2BECA1522FE062032
+// LINT_TAG 7D0EEE5FE3FCF8409F53FF65FB032EF05BA625040F997A18100E25061D6F15C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -70,7 +70,6 @@ public class GSetup extends DomainBase {
      private String allowFreeFormDataset;
      private String suppressSsoApproval;
      private String nonProdMegaColor;
-     private String enableSecuredFileSystem;
 
      //nonDb Field
      private String dbVersionInfo;
@@ -456,14 +455,6 @@ public class GSetup extends DomainBase {
 
     public void setNonProdMegaColor(String nonProdMegaColor) {
         this.nonProdMegaColor = nonProdMegaColor;
-    }
-
-    public String getEnableSecuredFileSystem() {
-        return enableSecuredFileSystem;
-    }
-
-    public void setEnableSecuredFileSystem(String enableSecuredFileSystem) {
-        this.enableSecuredFileSystem = enableSecuredFileSystem;
     }
 }
 

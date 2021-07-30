@@ -96,7 +96,7 @@
       </column>
     </property>
     <property name="alternate" type="string">
-      <column name="ALTERNATE" length="10">
+      <column name="ALTERNATE" length="60">
         <comment>The alternate revision version of the routing</comment>
       </column>
     </property>

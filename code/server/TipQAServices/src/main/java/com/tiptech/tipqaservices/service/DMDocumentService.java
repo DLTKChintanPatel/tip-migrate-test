@@ -1,4 +1,4 @@
-// LINT_TAG FEA861ABBC5338493727211DB5980710FBAB195A84536CC8E0F945E2F3213107
+// LINT_TAG D17700BC594671445472EFFB462EF2873D6C39ABDD8B866E1FCAE87C439ADAA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1196,6 +1196,7 @@ public class DMDocumentService {
                 dmDocument.setDateFileModifiedPrimary(now);
                 dmDocument.setDateCheckedin(now);
                 dmDocument.setCheckedinBy(req.getLoginId());
+                dmDocument.setCheckedoutDocPath(null);
                 updateAging = true;
             } else if(req.isUnCheckOut()) {
                 dmDocument.setDateCheckedout(null);
@@ -1203,6 +1204,7 @@ public class DMDocumentService {
                 dmDocument.setDocPath(null);
                 dmDocument.setDateCheckedin(null);
                 dmDocument.setCheckedinBy(null);
+                dmDocument.setCheckedoutDocPath(null);
                 updateAging = true;
             } else {
                 response.setMessage("INVALID_REQUEST");

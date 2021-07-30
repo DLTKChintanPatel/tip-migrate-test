@@ -1,4 +1,4 @@
-// LINT_TAG 9821B33987A18731ABC5EFD1AFD7B5C729EAD8DB68A4B314A83EC9C4CF9029AA
+// LINT_TAG 43797FE3AF6C3AE7A222E7DB7C41BE334E7BC137FF8CF8CA2E58B11112A4A776
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -223,7 +223,7 @@ public class GTaskPlanTemplateService {
                     response.setIsDuplicate(true);
                     response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
                     continue;
-                } else if ((!(req.isIsNew() || req.isMultipleInsert())) && lowerRecord.getTemplateLLSN() != duplicateLower.getTemplateLLSN()) {
+                } else if ((!(req.isIsNew() || req.isMultipleInsert())) && duplicateLower != null && lowerRecord.getTemplateLLSN() != duplicateLower.getTemplateLLSN()) {
                     response.setIsDuplicate(true);
                     response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
                     continue;

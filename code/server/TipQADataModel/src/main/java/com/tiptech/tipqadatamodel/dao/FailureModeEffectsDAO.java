@@ -1,4 +1,4 @@
-// LINT_TAG 6D74829ED8591F2095D24A347E6853781370F9B186D71ED78CB70AEF79BD78FA
+// LINT_TAG 5D897452C20E8350E724BEFBF60567F58DBCEE741457B950ADB91F1067737993
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -134,16 +134,16 @@ public class FailureModeEffectsDAO extends BaseDAO {
             sql.append("    FME_TASK_PLAN.TASK_COMPLETE, \n");
             sql.append("    FME_TASK_PLAN.DATE_COMPLETED, \n");
             sql.append("    FME_TASK_PLAN.COMPLETED_BY, \n");
-            sql.append("    FME_TASK_PLAN.REVISION, \n");
-            sql.append("    FME_TASK_PLAN.WHO_MODIFIED, \n");
-            sql.append("    FME_TASK_PLAN.DATE_MODIFIED, \n");
+            sql.append("    FME_TASK_PLAN.REVISION AS FME_TASK_PLAN_REVISION, \n");
+            sql.append("    FME_TASK_PLAN.WHO_MODIFIED AS FME_TASK_PLAN_WHO_MOD, \n");
+            sql.append("    FME_TASK_PLAN.DATE_MODIFIED AS FME_TASK_PLAN_DATE_MOD, \n");
             sql.append("    FME_TASK_PLAN.ASSIGN_TO, \n");
             sql.append("    FME_TASK_PLAN.DATE_ACTION_DUE, \n");
             sql.append("    FME_TASK_PLAN.DATE_EXTENDED, \n");
             sql.append("    FME_TASK_PLAN.EXTENDED_BY, \n");
-            sql.append("    FME_TASK_PLAN.NEXT_ESC_DATE, \n");
-            sql.append("    FME_TASK_PLAN.LAST_ESC_LOGINID, \n");
-            sql.append("    FME_TASK_PLAN.LAST_ESC_DATE, \n");
+            sql.append("    FME_TASK_PLAN.NEXT_ESC_DATE AS FME_TASK_PLAN_NEXT_ESC, \n");
+            sql.append("    FME_TASK_PLAN.LAST_ESC_LOGINID AS FME_TASK_PLAN_LAST_ESC_L, \n");
+            sql.append("    FME_TASK_PLAN.LAST_ESC_DATE AS FME_TASK_PLAN_LAST_ESC_D, \n");
             sql.append("    FME_TASK_PLAN.TASK_SEQUENCE, \n");
             sql.append("    FME_TASK_PLAN.ESCSN, \n");
             sql.append("    FME_TYPE_HIST.RISK_PRIORITY_MED_THRES, \n");

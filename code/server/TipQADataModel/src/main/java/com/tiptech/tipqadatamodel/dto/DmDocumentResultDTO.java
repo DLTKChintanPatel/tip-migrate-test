@@ -1,4 +1,4 @@
-// LINT_TAG FBC151804EF5CAE81C5FDC85E928B395E8E3FDBFE8A0EBE4C7E6B1DEED7B2FFF
+// LINT_TAG 2C3E855026DE81FD57BA77470BD43E7C680B0EE595324A1913C32BC9B17B197
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,6 +130,8 @@ public class DmDocumentResultDTO {
     private String documentStoredAs;
     // latest DM Document status
     private String latestDmStatus;
+
+    private String checkedoutDocPath;
     
     private String message;
     private Boolean success;
@@ -872,5 +874,13 @@ public class DmDocumentResultDTO {
 
     public void setLatestDmStatus(String latestDmStatus) {
         this.latestDmStatus = latestDmStatus;
+    }
+
+    public String getCheckedoutDocPath() {
+        return checkedoutDocPath;
+    }
+
+    public void setCheckedoutDocPath(String checkedoutDocPath) {
+        this.checkedoutDocPath = checkedoutDocPath;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 87216F6A409B6DE15F38F0C6A3D769B9779A6D54EA45DF6D5EB7A5D496CEECDE
+// LINT_TAG 5927853600656AB5CB5A0AA4406D1CAE4B85D27BFEA8ECF1D7366CE9F9BAD698
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -952,8 +952,7 @@ public class BusinessUnitHelperDAO {
             {"ORACLE", "V11.5.9"}, {"ORACLE", "R12"}, {"ORACLE", "R12.2.5"}, 
             {"DELTEK", "V7.0"}, {"DELTEK", "V7.1"}, 
             {"DELTEK", "V7.1.1.42"},
-            {"SAP", "ECC5.0"}, {"SAP", "ECC6.0"},
-            {"SAP", "ECC6.0-EhP6"}, {"SAP", "ECC6.0-EhP7"},
+            {"SAP", "S/4 HANA - 1909 Cloud"}, {"SAP", "ECC6.0-EhP7"},
             {"MSDAX", "R2CU7"}            
         };
                 
@@ -2089,11 +2088,8 @@ public class BusinessUnitHelperDAO {
 
     public void insertDefaultSapInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate ) throws SQLException {
         StringBuilder sb = new StringBuilder(2000);
-        long interfaceOptionsPk = 0L;
-        GAgentOptions sapOptions = this.getSapOptions(session);
-        if(!isNull(sapOptions)){
-            interfaceOptionsPk = sapOptions.getAgentOptionsPk();
-        }
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue(), conn, creationDate);
+
         String[] agentType= {"Commodity", "ItemMaster", "Customer", "Vendor", "WorkOrder", "POLine",
                 "Receiver", "BOM", "Routing", "RepairOrder", "Inventory", "Contract", "WorkCenter", "Personnel" };
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
@@ -2129,14 +2125,9 @@ public class BusinessUnitHelperDAO {
     
     public void insertDefaultSapOutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
-        
-        long interfaceOptionsPk = 0L;
-        
-        GAgentOptions sapOptions = this.getSapOptions(session);
-        if(!isNull(sapOptions)){
-            interfaceOptionsPk = sapOptions.getAgentOptionsPk();
-        }
-        
+
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATOSAP.getValue(), conn, creationDate);
+
         String[] agentType= 
         {"ReceiverOut" , "MaterialTransactions", "Operation"};
         
@@ -2172,7 +2163,7 @@ public class BusinessUnitHelperDAO {
         
     }
     
-    private GAgentOptions getSapOptions(Session session){
+    private GAgentOptions getSapOptions(Session session){ //NOPMD
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT * FROM G_AGENT_OPTIONS WHERE AGENT_OPTIONS LIKE :sapOptions \n");          
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -2383,7 +2374,7 @@ public class BusinessUnitHelperDAO {
                 break;
             case "saptoqa":
             case "qatosap":
-                agentOptions = "{\"TSAPOptions.Data\": \"\"";
+                agentOptions = "{\"TSAPOptions.Data\": {}}";
                 break;
             case "skiplot":
                 agentOptions = "{\"TSkipLotOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";

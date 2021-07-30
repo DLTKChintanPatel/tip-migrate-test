@@ -46,8 +46,8 @@
                 <comment>An alphanumeric field referring to the Requirements.</comment>
             </column>
         </property>
-        <property name="riskManagement" type="string">
-            <column name="RISK_MANAGEMENT" length="255">
+        <property name="failureMode" type="string">
+            <column name="FAILURE_MODE" length="255">
                 <comment>An alphanumeric field referring to the Risk Management.</comment>
             </column>
         </property>
@@ -91,13 +91,13 @@
                 <comment>A 1-10 numeric field referring to Detection.</comment>
             </column>
         </property>
-        <property name="rskRequired" type="string">
-            <column name="RSK_REQUIRED" length="1" not-null="true" default="F">
+        <property name="caRequired" type="string">
+            <column name="CA_REQUIRED" length="1" not-null="true" default="F">
                 <comment>A T/F field referring to RSK Required</comment>
             </column>
         </property>
-        <property name="rskNumber" type="string">
-            <column name="RSKNUMBER" length="10">
+        <property name="caNumber" type="string">
+            <column name="CANUMBER" length="10">
                 <comment>An alphanumeric field referring to the linked RSK number</comment>
             </column>
         </property>

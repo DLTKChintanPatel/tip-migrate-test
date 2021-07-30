@@ -1,4 +1,4 @@
-// LINT_TAG DAD2E28C6A60DDAAB0D0E8134FDBF8CBD66BD08D5A718EBA9844258C7D920848
+// LINT_TAG C7FB6273C3057D740AB91362F2E9392E9D5CB19214FE593D8E9865CD3766B61B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -16,6 +16,8 @@ public class AcSecurityGroupExt {
     private String allowAcLabelPrint;
     private String allowFreeformToUser;
     private String allowDenyApqType;
+    private String allowDenyRskType;
+    private String allowDenyFmeType;
     private String denyAppAccess;
     private String viewOnlySecurityGroup;
 
@@ -31,6 +33,8 @@ public class AcSecurityGroupExt {
         this.allowAcLabelPrint = "F";
         this.allowFreeformToUser = "F";
         this.allowDenyApqType = "D";
+        this.allowDenyRskType = "D";
+        this.allowDenyFmeType = "D";
         this.denyAppAccess = "F";
         this.viewOnlySecurityGroup="F";
         this.allowShowSqlForReport = "F";
@@ -107,6 +111,22 @@ public class AcSecurityGroupExt {
 
     public void setAllowDenyApqType(String allowDenyApqType) {
         this.allowDenyApqType = allowDenyApqType;
+    }
+
+    public String getAllowDenyRskType() {
+        return allowDenyRskType;
+    }
+
+    public void setAllowDenyRskType(String allowDenyRskType) {
+        this.allowDenyRskType = allowDenyRskType;
+    }
+
+    public String getAllowDenyFmeType() {
+        return allowDenyFmeType;
+    }
+
+    public void setAllowDenyFmeType(String allowDenyFmeType) {
+        this.allowDenyFmeType = allowDenyFmeType;
     }
 
     public String getDenyAppAccess() {

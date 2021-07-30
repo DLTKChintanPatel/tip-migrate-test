@@ -1,4 +1,4 @@
-// LINT_TAG 3BF461786BB16D8D4E144C248F492A53B8A7145D00391C5A00754197F80A1D24
+// LINT_TAG B15D0831CD3E4A08CEC069AD3DE91B2BC6074CEFD00C69F2A00DD8B40459B4D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,10 +111,11 @@ import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsresponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataRequestDTO;
@@ -130,25 +131,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
-
-import java.io.IOException;
-import java.net.UnknownHostException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-
 import com.tiptech.tipqaservices.util.AgentUtil;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Collectors;
-
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -161,8 +144,23 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.HttpStatusCodeException;
 
 import javax.naming.NamingException;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.UnknownHostException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -323,17 +321,19 @@ public class InterfaceService {
         InterfaceRestService restService = new InterfaceRestService();
         restService.addBasicAuthentication(request.getUsername(), request.getPassword());
         restService.setHttpServer(request.getWebServiceUrl());
+        HttpStatus statusCode = null;
         try {
             ResponseEntity<String> restResponse = restService.get(request.getTestUrl());
-            HttpStatus statusCode = restResponse.getStatusCode();
-            if(statusCode == HttpStatus.OK) {
-                response.setMessage("Connection Success!");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            } else {
-                response.setMessage(statusCode.getReasonPhrase());
-            }
-        } catch (Exception e) {
-            response.setMessage(e.toString());
+            statusCode = restResponse.getStatusCode();
+        } catch (HttpStatusCodeException ex) {
+            statusCode = ex.getStatusCode();
+        }
+        if(statusCode == HttpStatus.OK) {
+            response.setMessage("Connection Success!");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } else {
+            response.setMessage(statusCode.value()  +": " + statusCode.getReasonPhrase());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -729,7 +729,7 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgPersonnelBum.class, "personnelBum");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                     columnsSet3 = getAgentMaintenanceGridColumns(StgPersonnelBumJob.class, "personnelBumJob");
                     classes.add(columnsSet3);
                 }
@@ -747,7 +747,7 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgSerialNum.class,"serialNum");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                     columnsSet3 = getAgentMaintenanceGridColumns(StgReceiverDates.class, "receiverDates");
                     classes.add(columnsSet3);
                 }
@@ -1862,7 +1862,7 @@ public class InterfaceService {
                         personnelBumGridDataQueryDTO.setFilterOptions(personnelChildTableFilterOptions);
                         List<StgPersonnelBum> stgPersonnelBumData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(personnelBumGridDataQueryDTO);
                         gridResults.setStgPersonnelBumData(stgPersonnelBumData);
-                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                             AgentMaintenanceGridDataQueryDTO<StgPersonnelBumJob> personnelBumJobGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPersonnelBumJob.class, request, false);
                             personnelBumJobGridDataQueryDTO.setHostMrpType(null);
                             personnelBumJobGridDataQueryDTO.setFilterOptions(personnelChildTableFilterOptions);
@@ -1913,7 +1913,7 @@ public class InterfaceService {
                         serialNumGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);
                         List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(serialNumGridDataQueryDTO);
                         gridResults.setStgSerialNumData(stgSerialNumData);
-                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
                             AgentMaintenanceGridDataQueryDTO<StgReceiverDates> receiverDatesGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgReceiverDates.class, request, false);
                             receiverDatesGridDataQueryDTO.setHostMrpType(null);
                             receiverDatesGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);
@@ -2327,8 +2327,7 @@ public class InterfaceService {
                     }
                     break;
                 case "Inventory":
-                    objects.addAll(req.getSavedOrUpdatedObj().getStgSnTransactionsData());
-                    objects.addAll(req.getSavedOrUpdatedObj().getStgLotTransactionsData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgInvTransactionData());
                     break;
                 case "Personnel":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelData());
@@ -2852,6 +2851,15 @@ public class InterfaceService {
                         "RECEIVE_GT_EMAIL", "RECEIVE_NC_EMAIL", "RECEIVE_RI_EMAIL", "RECEIVE_SPR_EMAIL", "RECEIVE_TM_EMAIL",
                         "TM_AC_RECORD", "VALID_DL", "DEV_PLAN_CREATED" };
                 break;
+            case SAP:
+                missingColumns = new String[]{"DATE_ASSIGNED", "INSP_STAMP_ID",
+                        "DEV_PLAN_CREATED", "SHOW_STATUS", "PART_BUYER", "PART_PLANNER", "DATE_ASSESSED",
+                        "NEXT_ASSESSMENT_DATE", "RECEIVE_AM_EMAIL", "RECEIVE_CA_EMAIL", "RECEIVE_CH_EMAIL", "RECEIVE_DM_EMAIL",
+                        "RECEIVE_GT_EMAIL", "RECEIVE_NC_EMAIL", "RECEIVE_RI_EMAIL", "RECEIVE_SPR_EMAIL", "RECEIVE_TM_EMAIL",
+                        "TM_AC_RECORD", "VALID_DL", "DEV_PLAN_CREATED", "PHONE_EXTENSION", "EMAIL", "PERSONNEL_CLASS", "PERSONNEL_TYPE",
+                        "DATE_HIRED", "DATE_ASSIGNED", "INSP_STAMP_ID", "NEXT_ASSESSMENT_DATE"};
+
+                break;
             default:
                 break;
         }
@@ -2888,6 +2896,12 @@ public class InterfaceService {
                         "RECEIPT_LINE", "MANUFACTURER", "DUE_DATE", "FACTORY_CODE", "DATE_COMPLETED", "UNIT_OF_MEASURE",
                         "INSP_ORIGIN", "STEP_ORDER", "ATTACHMENT_GRP" , "ATTACHMENT_ONLY_UPDATE"};
                 break;
+            case SAP:
+                missingColumns = new String[] {"MANUFACTURER", "DATE_COMPLETED", "DUE_DATE", "LOT_NUMBER", "WORK_ORDER",
+                        "WAREHOUSE", "PROJECT", "INSP_PRIORITY", "FACTORY_CODE", "HOST_ORDER_NUMBER", "INSP_ORIGIN", "RELEASE_NUM",
+                        "PART_BUYER", "SITE_CODE", "HOST_PO_KEY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER", "STEP_ORDER", "STEP_ORDER_DESC",
+                        "CUSTOMER_NUMBER", "RECEIPT_LINE"};
+                break;
             default:
                 break;
         }
@@ -2908,6 +2922,10 @@ public class InterfaceService {
                         "REWORK_TYPE", "PROCESS_CODE", "TOOL_NUM", "PRIORITY_OVERRIDE_TYPE", "SKILL_LEVEL", "OP_CONTROL_INSPECTION",
                         "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP", "SUPERSEDE_PREV", "LAUNCH_EXTERNAL_TYPE", "ALT_OPERATION",
                         "ROUTE_RELEASED", "ROUTE_TYPE", "STEP_ORDER_SUB"};
+                break;
+            case SAP:
+                missingColumns = new String[]{"ROUTE_DESC", "ROUTE_REV", "LINE_NUMBER", "MRP_ROUTE_REV", "SUPERSEDE_PREV", "ROUTE_TYPE",
+                        "ROUTE_RELEASED", "ROUTE_NUMBER", "ALTERNATE", "PLAN_NUMBER", "PLAN_REVISION"};
                 break;
             default:
                 break;
@@ -2945,6 +2963,11 @@ public class InterfaceService {
             case ORACLE:
                 missingColumns = new String[]{"PART_STD_COST", "CONFIG_EFF_DATE", "BOM_CONFIG_ID", "WORK_SUPERVISOR",
                         "PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER", "ACTUAL_COST", "REPAIR_NUMBER", "TOTAL_INCURRED_COST" };
+                break;
+            case SAP:
+                missingColumns = new String[]{"PROJECT", "SCH_COMPLETE_DATE", "PART_STD_COST", "CONFIG_EFF_DATE", "BOM_CONFIG_ID", "PRODUCT_SUBGROUP", "PRODUCT_GROUP",
+                        "FRACAS_IDENTIFIER", "ACTUAL_COST", "WORK_SUPERVISOR", "MRP_ROUTE_REV", "ACCT_CLASS_CODE", "TOTAL_INCURRED_COST","REPAIR_NUMBER", "WORK_ORDER_STATUS",
+                        "CONTRACT", "WAREHOUSE", "ALTERNATE", "PROJECT_ID", "TASK_ID", "PLANNING_GROUP", "COMPLETION_SUBINVENTORY", "LOT_CODE", "HOST_WORK_ORDER_PRIORITY"};
                 break;
             default:
                 break;

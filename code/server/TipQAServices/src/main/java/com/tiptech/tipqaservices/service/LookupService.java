@@ -1,4 +1,4 @@
-// LINT_TAG 3FF3A9BA9441270D25133AB15377F5F0332718F4B9BD95741BF32B80C1A1CB41
+// LINT_TAG EE83AA3A9B5E9FCEE841EF3B874D43822204BF0DB64D93E11714A930F603653A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -975,7 +975,7 @@ public class LookupService {
 
     public FindFormSkillPersonnelResponseDTO getSkillPersonnelList(FindFormSkillPersonnelRequestDTO request) throws Exception {
         FindFormSkillPersonnelResponseDTO response = new FindFormSkillPersonnelResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSkillPersonnelList(tmCodeMaintDAO.getSkillPersonnelList(request.getSkillLevel(),request.getBusinessUnit()));
         return response;
     }

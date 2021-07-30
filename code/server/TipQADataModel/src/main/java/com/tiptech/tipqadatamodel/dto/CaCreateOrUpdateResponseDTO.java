@@ -1,4 +1,4 @@
-// LINT_TAG D53973CDF9FE5B667941D9CB71B1A553E0E54FB1E39359F01D942B9E9CE5F4BB
+// LINT_TAG CEDA27FA4FBDE82AD474C46C4D8931D62402DCDD550E57E7B8E19624F2151669
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ public class CaCreateOrUpdateResponseDTO extends BaseDTO{
     private List<GRiskAssessmentLevel> riskAssessmentLevels;
     private List<String> subtierSuppliers;
     private List<CaLinkedDocuments> caLinkedDocuments;
+    private String attachedDocumentInvalidMessage;
 
     public boolean isIsSuccess() {
         return isSuccess;
@@ -125,4 +126,11 @@ public class CaCreateOrUpdateResponseDTO extends BaseDTO{
         return "CaCreateOrUpdateResponseDTO{" + "isSuccess=" + isSuccess + ", caRecord=" + caRecord + ", CaCategories=" + CaCategories + ", caProcessCodes=" + caProcessCodes + ", caDefectLocation=" + caDefectLocation + ", caCode=" + caCode + ", caCauseCodes=" + caCauseCodes + ", riskAssessmentLevels=" + riskAssessmentLevels + ", subtierSuppliers=" + subtierSuppliers + '}';
     }
 
+    public String getAttachedDocumentInvalidMessage() {
+        return attachedDocumentInvalidMessage;
+    }
+
+    public void setAttachedDocumentInvalidMessage(String attachedDocumentInvalidMessage) {
+        this.attachedDocumentInvalidMessage = attachedDocumentInvalidMessage;
+    }
 }

@@ -11,6 +11,7 @@ public class DashboardApprGrpCountDTO {
     private int dmCount;
     private int dmTaskCount;
     private int apqCount;
+    private int rskCount;
     private int apqTaskCount;
     private int ipCriteriaCount;
     private int ipCommCritCount;
@@ -99,6 +100,14 @@ public class DashboardApprGrpCountDTO {
 
     public void setApqCount(int apqCount) {
         this.apqCount = apqCount;
+    }
+
+    public int getRskCount() {
+        return rskCount;
+    }
+
+    public void setRskCount(int rskCount) {
+        this.rskCount = rskCount;
     }
 
     public int getApqTaskCount() {

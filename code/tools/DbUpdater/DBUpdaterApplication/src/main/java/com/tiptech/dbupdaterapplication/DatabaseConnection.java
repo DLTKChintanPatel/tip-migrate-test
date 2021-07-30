@@ -1,4 +1,4 @@
-// LINT_TAG B01FD0DCE6DE5BBEED891BF9E06A2947C2A8A1B6BE91E66FEA28957988E5A241
+// LINT_TAG DA47CE6196FD2D48F53BFD7DE996829ED587D496DFE381F90F3A5DEE278C0EED
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -115,7 +115,7 @@ public class DatabaseConnection {
         Arrays.sort(listOfFiles);
 
         if(!folder.exists()) {
-            throw new Exception("Directory Not Found");
+            throw new Exception("Directory Not Found: " + folderPath);
         }
         if(listOfFiles == null) {
             return;
@@ -273,7 +273,7 @@ public class DatabaseConnection {
                     break;
                 } else if(s.toLowerCase().contains("error")) {
                     Log.appendLog(file.getName() + "-" +s +": Error");
-                    throw new Exception("SQL error");
+                    throw new Exception("SQL Error at " + file.getName() + "-" +s);
                 } else if(s.toLowerCase().contains("execute")) {
                     Log.appendLog(file.getName() + ": Executing");
                 }
@@ -282,7 +282,7 @@ public class DatabaseConnection {
             while ((s = stdError.readLine()) != null) {
                 if(!s.isEmpty()) {
                     Log.appendLog(file.getName() + "-" +s +": Error");
-                    throw new Exception("SQL error");
+                    throw new Exception("SQL Error at " + file.getName() + "-" +s);
                 }
             }
             

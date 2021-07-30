@@ -1,4 +1,4 @@
-// LINT_TAG 6CFC5C7521DA616F8AE1EBCF57E1529952E3BC1C5B228A79AFEB84B6FD6850F1
+// LINT_TAG 23B9F16844F4E421158D021D636D6C2360C967A852F9269217D51B00743A052B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -59,6 +59,7 @@ public class Ncline  extends DomainBase {
      private String ncInvestigation;
      private List<NcSerialCreateDTO> ncSerialCreateFromNcline;
      private String splitToNcnumber;
+     private String splitFromNcnumber;
      
      //Non DB fields
      private boolean deleteTaskPlans;
@@ -457,6 +458,13 @@ public class Ncline  extends DomainBase {
         this.deleteTaskPlans = deleteTaskPlans;
     }
 
+    public String getSplitFromNcnumber() {
+        return splitFromNcnumber;
+    }
+
+    public void setSplitFromNcnumber(String splitFromNcnumber) {
+        this.splitFromNcnumber = splitFromNcnumber;
+    }
 }
 
 

@@ -11,7 +11,7 @@ import java.util.Date;
 
 public class RskTypeApprGroupRelDTO {
     private long rskApprovalsPk;
-    private String apqType;
+    private String rskType;
     private String groupId;
     private String groupDesc;
     private Long asmntOrder;
@@ -29,7 +29,7 @@ public class RskTypeApprGroupRelDTO {
 
     public RskTypeApprGroupRelDTO(Object[] element) {
         int i = 0;
-        this.apqType = (String) element[i++];
+        this.rskType = (String) element[i++];
         this.groupId = (String) element[i++];
         this.groupDesc = (String) element[i++];
         this.asmntOrder = (element[i] != null) ? ((BigDecimal) element[i] ).longValue() : null;
@@ -50,12 +50,12 @@ public class RskTypeApprGroupRelDTO {
         this.rskApprovalsPk = rskApprovalsPk;
     }
 
-    public String getApqType() {
-        return apqType;
+    public String getRskType() {
+        return rskType;
     }
 
-    public void setApqType(String apqType) {
-        this.apqType = apqType;
+    public void setRskType(String rskType) {
+        this.rskType = rskType;
     }
 
     public String getGroupId() {

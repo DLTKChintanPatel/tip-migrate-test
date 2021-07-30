@@ -1,4 +1,4 @@
-// LINT_TAG A053DCA52BAFAD2D2757C40D2384505B2CEBF75B7BE1D35E5ACE834C73AC051C
+// LINT_TAG C4715693668B80E041E2C01706D6B768E238D2A36877A3D7E9F964F548AFDCD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,8 +78,8 @@ public class GStandardTextDAO extends BaseDAO{
             }
         }
         
-        if(!StringHelper.isNullorEmpty(standardText.getAppliesToAmResult())){
-            predicates.add(builder.equal(root.get("appliesToAmCriteria"), standardText.getAppliesToAmResult()));
+        if(!StringHelper.isNullorEmpty(standardText.getAppliesToAmCriteria())){
+            predicates.add(builder.equal(root.get("appliesToAmCriteria"), standardText.getAppliesToAmCriteria()));
         }
         
         if(!StringHelper.isNullorEmpty(standardText.getAppliesToAmResult())){

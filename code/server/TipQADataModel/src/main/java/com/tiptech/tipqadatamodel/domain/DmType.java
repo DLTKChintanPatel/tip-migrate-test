@@ -1,4 +1,4 @@
-// LINT_TAG D945F408D624647A54A5470452AA1407EAE5E759E03568B99267EB560956CF5A
+// LINT_TAG 1EB85085D870B062E22DA101616D6961F3339AD54271AA742AA1D36508537917
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -100,6 +100,7 @@ public class DmType  extends DomainBase {
      private String activeViewReleasedNoti;
      private Integer escOverdueRelViewNoti;
      private Integer escNotifyRelViewNoti;
+     private String defaultDocPath;
 
     public Integer getEscOverdueRelViewNoti() {
         return escOverdueRelViewNoti;
@@ -842,6 +843,14 @@ public class DmType  extends DomainBase {
 
     public void setCommentsStringMtsn(String commentsStringMtsn) {
         this.commentsStringMtsn = commentsStringMtsn;
+    }
+
+    public String getDefaultDocPath() {
+        return defaultDocPath;
+    }
+
+    public void setDefaultDocPath(String defaultDocPath) {
+        this.defaultDocPath = defaultDocPath;
     }
 
     public DmTypeExt getDmTypeExt() {

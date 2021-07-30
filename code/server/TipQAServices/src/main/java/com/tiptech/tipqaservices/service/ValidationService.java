@@ -1,4 +1,4 @@
-// LINT_TAG D1E4B0613028DB4B0F27242F936F9454C1D17A82DAAF512F7A2DA880AB2BE331
+// LINT_TAG A7FEC2FAC509E2EE502B5A238E298068154B1A152602F069C16D9CE1A2998752
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,8 +148,11 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
+import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import net.sf.saxon.om.Validation;
+import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -373,6 +376,9 @@ public class ValidationService {
 
     @Autowired
     private DefectLocationDAO defectLocationDAO;
+    
+    @Autowired
+    private NotificationTemplateDAO notificationTemplateDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -1200,9 +1206,9 @@ public class ValidationService {
         } else {
             List<GProject> aRecord;
             if(session == null) {
-                aRecord = projectDAO.getContractList(null, null, value, "A", aBusinessUnits);
+                aRecord = projectDAO.getContractList(null, null, value, "A", aBusinessUnits, null);
             } else {
-                aRecord = projectDAO.getContractList(session, null, null, value, "A", aBusinessUnits);
+                aRecord = projectDAO.getContractList(session, null, null, value, "A", aBusinessUnits, null);
             }
             resultPair.isSuccessful = (!isNull(aRecord) && (!aRecord.isEmpty()) && "A".equals(aRecord.get(0).getrStatus()) && value.equals(aRecord.get(0).getPriorityRating()));
             if(!resultPair.isSuccessful) {
@@ -1499,16 +1505,18 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultAndMessage validatePoNumberSupplierCombination(String poNumber, Long poLineNumber, String supplier, String businessUnit, ValidationType aValidationType) {
+    public ResultAndMessage validatePoNumberSupplierCombination(String poNumber, Long poLineNumber, Long poReleaseNum, String supplier, String businessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
-        }
-        else if(poLineNumber == null){
+        } else if(poLineNumber == null) {
             resultPair.isSuccessful = false;
-            resultPair.message = constructFailMessage(aValidationType, "Po Number", poNumber);
-        }else {
-            RiPoLineItem aRecord = riPoLineItemDAO.getSiRecordsForPOWithSupplier(businessUnit, poNumber, poLineNumber.longValue(), supplier);
+            resultPair.message = constructFailMessage(aValidationType, "Po Line Number", poLineNumber.toString());
+        } else if(poReleaseNum == null) {
+            resultPair.isSuccessful = false;
+            resultPair.message = constructFailMessage(aValidationType, "Po Release Number", poReleaseNum.toString());
+        } else {
+            RiPoLineItem aRecord = riPoLineItemDAO.getSiRecordsForPOWithSupplier(businessUnit, poNumber, poLineNumber.longValue(), poReleaseNum.longValue(), supplier);
             resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Po Number", poNumber);
@@ -3598,5 +3606,20 @@ public class ValidationService {
             }
         }
         return resultPair;
+    }
+
+    public static boolean isValidEmailAddress(String emailAddress) {
+        EmailValidator validator = EmailValidator.getInstance();
+        return validator.isValid(emailAddress);
+    }
+
+    public String validateNotificationTemplate (String description, String moduleType, String businessUnit, ValidationType validationType) {
+        if (validationType.equals(ValidationType.NullAllow) && isNullorEmpty(description)) {
+            return "";
+        }
+        if (isNull(notificationTemplateDAO.getNotificationTemplate(description, moduleType, businessUnitService.getBusinessUnitList(businessUnit)))) {
+            return "INVALID_NOTIFICATION_TEMPLATE";
+        }
+        return "";
     }
 }

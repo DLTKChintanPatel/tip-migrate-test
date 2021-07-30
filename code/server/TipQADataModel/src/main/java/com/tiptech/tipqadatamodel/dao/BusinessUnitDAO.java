@@ -1,4 +1,4 @@
-// LINT_TAG 443343673937309A060FC7EB418AF36C82F7375BDCAF7B927BCFE202770BA4F0
+// LINT_TAG ED291FD119296F9DA81E4E32F9A285C4336269C9926FDA6E25FBC6BEA5136EE1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -523,6 +523,7 @@ public class BusinessUnitDAO extends BaseDAO {
             acIdsBum.setPsTrace("T");
             acIdsBum.setTmTrace("T");
             acIdsBum.setSnTrace("T");
+            acIdsBum.setDmViewerOnly("F");
             acIdsBum.setWebAdministrator("F");
         }
         else{

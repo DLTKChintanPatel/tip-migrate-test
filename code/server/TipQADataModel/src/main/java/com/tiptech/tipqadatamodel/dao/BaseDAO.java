@@ -1,4 +1,4 @@
-// LINT_TAG 2404FD1F0F7F801DC7D45EBDFC13A7A215D0E829C22393ADA69536B5C588C688
+// LINT_TAG D7C26E9F4BED6A291F8BC931A696A4B1813074540D75877A4798095BF5881C52
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -86,8 +86,6 @@ public class BaseDAO {
         } catch (Exception e) {
             isSuccess = false;
             throw e;
-        } finally {
-            session.close();
         }
         return isSuccess;
     }
@@ -378,4 +376,27 @@ public class BaseDAO {
         return query.list();
     }
 
+    public Boolean saveObjects(List<? extends Object> objects){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            for (Object object: objects) {
+                session.save(object);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
 }

@@ -5,8 +5,6 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
-
-import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;

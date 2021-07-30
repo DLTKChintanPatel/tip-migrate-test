@@ -1,8 +1,15 @@
-// LINT_TAG E433355E4B207B41727C92B62CFC3261C7E55A0056A79D8C90FF3DBAA2B19FD3
+// LINT_TAG C25A45EE8C739EDE2FD5B349BDD029519CCB33D2D8C1B7B64109E8AEF71F66CE
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
 
 /**
@@ -13,8 +20,17 @@ public class MessageJob {
     private String id;
     private String nodeId;
     private String topic;
-    private String message;
     private Date createdAt;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "MSG", columnDefinition = "CLOB", nullable = false)
+    private Clob msgClob;
+
+    //Non DB fields
+    private String message;
+
 
     public MessageJob() {
     }
@@ -23,7 +39,7 @@ public class MessageJob {
         this.setId(id);
     }
 
-    public MessageJob(String nodeId, String topic, String message) {
+    public MessageJob(String nodeId, String topic, String message) throws SQLException {
         this.setNodeId(nodeId);
         this.setTopic(topic);
         this.setMessage(message);
@@ -58,8 +74,9 @@ public class MessageJob {
         return message;
     }
 
-    public void setMessage(String message) {
+    public void setMessage(String message) throws SQLException {
         this.message = message;
+        this.msgClob = stringToClob(message);
     }
 
     public Date getCreatedAt() {
@@ -68,5 +85,30 @@ public class MessageJob {
 
     public void setCreatedAt(Date createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public Clob getMsgClob() {
+        return msgClob;
+    }
+
+    public void setMsgClob(Clob msgClob) throws SQLException {
+        this.msgClob = msgClob;
+        this.message = clobToString(msgClob);
+    }
+
+    public Clob stringToClob(String str) throws SQLException {
+        Clob clobObject = null;
+        if (str != null) {
+            clobObject = new javax.sql.rowset.serial.SerialClob(str.toCharArray());
+        }
+        return clobObject;
+    }
+
+    public String clobToString(Clob clobObject) throws SQLException {
+        String str = "";
+        if (clobObject != null) {
+            str = clobObject.getSubString(1, (int) clobObject.length());
+        }
+        return str;
     }
 }

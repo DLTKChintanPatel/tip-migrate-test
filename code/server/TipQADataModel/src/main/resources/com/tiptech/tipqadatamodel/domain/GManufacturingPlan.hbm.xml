@@ -62,7 +62,7 @@
             <column length="8" name="WHO_MODIFIED"/>
         </property>
         <property name="alternate" type="string">
-            <column length="10" name="ALTERNATE"/>
+            <column length="60" name="ALTERNATE"/>
         </property>
         <property name="approvalMtsn" type="java.lang.Long">
             <column name="APPROVAL_MTSN" precision="10" scale="0">

@@ -35,15 +35,21 @@ public class RiPoDistributionsDAO {
         return (RiPoDistributions) cr.uniqueResult();
     }
 
-    public List<RiPoDistributions> getRiPodistributionsByReceiptNum(String receiptNum, String businessUnit) {
+    public RiPoDistributions getRiPodistributionsByReceiverNum(String receiverNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoDistributions.class);
-        cr.add(Restrictions.like("receiverNum", receiptNum));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiPoDistributions> criteria = builder.createQuery(RiPoDistributions.class);
+        Root<RiPoDistributions> root = criteria.from(RiPoDistributions.class);
 
-        List<RiPoDistributions> poDistributionsList = cr.list();
-        return poDistributionsList;
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("receiverNum"), receiverNum)
+        );
+        List<RiPoDistributions> poDistributionsList = session.createQuery(criteria).list();
+        if(poDistributionsList == null || poDistributionsList.isEmpty()) {
+            return null;
+        }
+        return poDistributionsList.get(0);
     }
 
     public Boolean savePoDistribution(RiPoDistributions riPoDistributions) throws Exception{

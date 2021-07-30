@@ -1,4 +1,4 @@
-// LINT_TAG 12E20A96CE0DC22CAB693C39B218870C7B7DD3F93B1B7D37B98E2D58A4C9B4B6
+// LINT_TAG FB5BF3A618B57B4481067AB9736BAAF283FEED621AC9B321A8A83DB3E6EA8E46
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -336,7 +336,7 @@ public class SecurityDAO extends BaseDAO {
         if (modules == null || modules.isEmpty()) {
             modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
                     "NC", "RI", "SFE", "SN", "MD",
-                    "AC", "SPC", "TM","TCM", "APQ","RSK"));
+                    "AC", "SPC", "TM","TCM", "APQ","RSK", "FME"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
@@ -353,6 +353,10 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND (MA.MODULE_TYPE in (:MODULES)) ");
         if (gtsnGroup != null && !gtsnGroup.isEmpty()) {
             sb.append("AND MA.AC_GTSN in (:GTSN) ");
+            sb.append("AND (MA.AC_MODULE_ACCESS_PK NOT IN ( ");
+            sb.append("SELECT AC_MODULE_ACCESS.AC_MODULE_ACCESS_PK FROM AC_MODULE_ACCESS ");
+            sb.append("LEFT JOIN AC_GT_ACCESS ON AC_MODULE_ACCESS.AC_GTSN = AC_GT_ACCESS.AC_GTSN AND AC_MODULE_ACCESS.BUSINESS_UNIT = AC_GT_ACCESS.BUSINESS_UNIT AND AC_MODULE_ACCESS.SECURITY_GROUP = AC_GT_ACCESS.SECURITY_GROUP ");
+            sb.append("WHERE AC_MODULE_ACCESS.MODULE_TYPE = 'GT' AND AC_GT_ACCESS.AC_GTSN IS NULL ))");
         }
         sb.append("AND (MNU.MENU_ITEM IS NOT NULL) ");
         sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
@@ -1138,6 +1142,39 @@ public class SecurityDAO extends BaseDAO {
         return userAPQTypesCloseList;
     }
 
+    public List getUserRSKTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userRSKTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_VIEW", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_VIEW", "ALLOW_DENY_RSK_TYPE", true);
+        temp.removeAll(userRSKTypesViewList);
+        userRSKTypesViewList.addAll(temp);
+        return userRSKTypesViewList;
+    }
+
+    public List getUserRSKTypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userRSKTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_CREATE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_CREATE", "ALLOW_DENY_RSK_TYPE", true);
+        temp.removeAll(userRSKTypesCreateList);
+        userRSKTypesCreateList.addAll(temp);
+        return userRSKTypesCreateList;
+    }
+
+    public List getUserRSKTypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userRSKTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_EDIT", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_EDIT", "ALLOW_DENY_RSK_TYPE", true);
+        temp.removeAll(userRSKTypesEditList);
+        userRSKTypesEditList.addAll(temp);
+        return userRSKTypesEditList;
+    }
+
+    public List getUserRSKTypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userRSKTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_CLOSE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_RSK_TYPE", true);
+        temp.removeAll(userRSKTypesCloseList);
+        userRSKTypesCloseList.addAll(temp);
+        return userRSKTypesCloseList;
+    }
+
+
     public List getUserFMETypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userFMETypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_DENY_FME_TYPE", "ALLOW_VIEW", true);
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "FME_TYPE_HIST", "FME_TYPE", "G_SEC_TO_FME_TYPE", "ALLOW_VIEW", "ALLOW_DENY_FME_TYPE", true);
@@ -1524,6 +1561,21 @@ public class SecurityDAO extends BaseDAO {
         }
         
         return result;
+    }
+
+    public List<AcItemMasterUiConfig> getMaxRevisionItemMasterUiConfigForAllSecGroup() {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1064);
+        sql.append(" SELECT aimuc.* \n");
+        sql.append(" FROM AC_ITEM_MASTER_UI_CONFIG aimuc  \n");
+        sql.append(" WHERE UI_CONFIG_REV = ( SELECT MAX(UI_CONFIG_REV)\n");
+        sql.append(" FROM AC_ITEM_MASTER_UI_CONFIG aimuc2 \n");
+        sql.append(" WHERE aimuc2.SECURITY_GROUP = aimuc.SECURITY_GROUP)\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(AcItemMasterUiConfig.class);
+        List<AcItemMasterUiConfig> itemMasterUiConfigs = query.list();
+        return itemMasterUiConfigs;
     }
 
     public AcItemMasterUiConfig getItemMasterUiConfig(Session session, String securityGroup) {

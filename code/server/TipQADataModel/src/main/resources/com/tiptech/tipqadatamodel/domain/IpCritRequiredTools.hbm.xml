@@ -22,7 +22,7 @@
       <column length="3" name="BUSINESS_UNIT" not-null="true"/>
     </property>
     <property name="assetName" type="string">
-      <column length="32" name="ASSET_NAME" not-null="true"/>
+      <column length="80" name="ASSET_NAME" not-null="true"/>
     </property>
    <property name="assetType" type="string">
       <column length="1" name="ASSET_TYPE" not-null="true"/>

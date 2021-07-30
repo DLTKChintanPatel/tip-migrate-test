@@ -4,7 +4,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -20,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 
 @Repository(value = "StgLocationCodesDAO")
@@ -33,13 +36,16 @@ public class StgLocationCodesDAO {
     @Autowired
     private AgentLog agentLog;
 
+    @Autowired
+    private DateUtils dateUtils;
+
     public Boolean saveLocationCodes(StgLocationCodes locationCodes, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Transaction tx = null;
 
         Session session = sessionFactory.openSession();
         try {
-            validateLocationCode(locationCodes,logId,agentInfo);
+            validateLocationCode(locationCodes,logId,agentInfo, logs);
             if(locationCodes.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -113,15 +119,10 @@ public class StgLocationCodesDAO {
         return stgLocationCode;
     }
 
-    private void validateLocationCode(StgLocationCodes locationCodes, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
-        locationCodes.setBusinessUnit(locationCodes.validate("BUSINESS_UNIT", locationCodes.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
-        locationCodes.setLocationCode(locationCodes.validate("LOCATION_CODE", locationCodes.getLocationCode(), 60, true, logId, agentInfo, agentLog));
-        locationCodes.setLocationCodeDesc(locationCodes.validate("LOCATION_CODE_DESC", locationCodes.getLocationCodeDesc(), 120, false, logId, agentInfo, agentLog));
-        locationCodes.setrStatus(locationCodes.validate("R_STATUS", locationCodes.getrStatus(), 1, true, logId, agentInfo, agentLog));
-        locationCodes.setTransType(locationCodes.validate("TRANS_TYPE", locationCodes.getTransType(), 1, true, logId, agentInfo, agentLog));
-        locationCodes.setAppliesToRi(locationCodes.validate("APPLIES_TO_RI", locationCodes.getAppliesToRi(), 1, true, logId, agentInfo, agentLog));
-        locationCodes.setHostMrpType(locationCodes.validate("HOST_MRP_TYPE", locationCodes.getHostMrpType(), 20, true, logId, agentInfo, agentLog));
-        locationCodes.setHostOrganization(locationCodes.validate("HOST_ORGANIZATION", locationCodes.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
+    private void validateLocationCode(StgLocationCodes locationCodes, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
+        Date currentTime = dateUtils.getCurrentDBDate();
+        ClassValidationDTO validationDto = new ClassValidationDTO(locationCodes, logId, agentInfo, currentTime, logs);
+        locationCodes.validateAllStringColumns(validationDto);
     }
 
 }

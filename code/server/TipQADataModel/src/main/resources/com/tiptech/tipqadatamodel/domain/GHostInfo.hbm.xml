@@ -16,7 +16,7 @@
       </column>
     </property>
     <property name="mrpVersion" type="string">
-      <column length="14" name="MRP_VERSION" not-null="true">
+      <column length="50" name="MRP_VERSION" not-null="true">
         <comment>Version of MRP System: The principle version of the host MRP/ERP system to which TIPQA(TM) is interfaced. This field is updated as new releases of the
                 product are installed along with updates to the interface programs</comment>
       </column>

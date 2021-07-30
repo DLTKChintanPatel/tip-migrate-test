@@ -1,4 +1,4 @@
-// LINT_TAG DE5B67C2553518CA7B1167B10A5E29CCDC28AC078B02996FA47BE5D1118C70BB
+// LINT_TAG BACC7B058777B6FDC3F260A3D9EEA4EEE9DC2A4B45DAA652CE621327CCF9AF4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,8 +25,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -163,6 +168,24 @@ public class StgOperationDAO {
             session.close();
         }
         return response;
+    }
+
+    public boolean isOperationAlreadyExist (String operationCode, String operationDesc, String mrpType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
+        Root<GOperation> root = criteria.from(GOperation.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("operationCode"), operationCode));
+        predicates.add(builder.equal(root.get("operationDesc"), operationDesc));
+        predicates.add(builder.equal(root.get("hostMrpType"), mrpType));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(builder.count(root)).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        Long operationCount = session.createQuery(criteria).uniqueResult();
+        return operationCount > 0;
     }
     
     public void validateOperation(StgOperation stgOperation, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {

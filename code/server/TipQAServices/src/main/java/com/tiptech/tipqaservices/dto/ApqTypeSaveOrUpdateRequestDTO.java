@@ -1,4 +1,4 @@
-// LINT_TAG 17EED60D347F5E197513104A7F9494107DDB4393ABAC06B6ABF514CCC7A3EE8D
+// LINT_TAG 9E6AD030193B312D55E296842F43A4D03F40289C9610F421DA6B348FCE930691
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqType;
@@ -9,6 +9,7 @@ public class ApqTypeSaveOrUpdateRequestDTO extends BaseRequestDTO {
     private String comments;
     private boolean isNew;
     private boolean isCommentsUpdated;
+    private Boolean useHistory;
 
     public ApqType getApqType() {
         return apqType;
@@ -40,5 +41,13 @@ public class ApqTypeSaveOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setComments(String comments) {
         this.comments = comments;
+    }
+
+    public Boolean getUseHistory() {
+        return useHistory;
+    }
+
+    public void setUseHistory(Boolean useHistory) {
+        this.useHistory = useHistory;
     }
 }

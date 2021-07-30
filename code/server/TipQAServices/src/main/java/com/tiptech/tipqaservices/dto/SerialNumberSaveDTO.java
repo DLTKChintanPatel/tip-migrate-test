@@ -27,6 +27,16 @@ public class SerialNumberSaveDTO {
         this.quantity = BigDecimal.ONE;
     }
 
+    public SerialNumberSaveDTO(String serialNum, String mrpStatus, long ipTransactSn, String lotCode, String heatCode, String dateCode) {
+        this.serialNum = serialNum;
+        this.mrpStatus = mrpStatus;
+        this.ipTransactSn = ipTransactSn;
+        this.quantity = BigDecimal.ONE;
+        this.lotCode = lotCode;
+        this.heatCode = heatCode;
+        this.dateCode = dateCode;
+    }
+
     public SerialNumberSaveDTO(String serialNum, String mrpStatus) {
         this.serialNum = serialNum;
         this.mrpStatus = mrpStatus;

@@ -22,10 +22,25 @@
                 <comment>The user-defined name of the CA Type in the relation</comment>
             </column>
         </property>
+        <property name="riskImpact" type="string">
+            <column name="RISK_IMPACT" length="20" not-null="true">
+                <comment>Add Risk Impact Column to the RSK_TYPE_CA_TYPE_REL table </comment>
+            </column>
+        </property>
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true">
                 <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units
                     defined will be marked to all transactions within the system.</comment>
+            </column>
+        </property>
+        <property name="revisedBy" type="string">
+            <column length="8" name="REVISED_BY" >
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dateRevised" type="timestamp">
+            <column length="7" name="DATE_REVISED" >
+                <comment>Date/Time the record has been modified by a user or system.</comment>
             </column>
         </property>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 786EB3B24BEADCA99CE6D01471B5EFB833532F86D9B693EAE93560DA0C82756B
+// LINT_TAG 148D6C902AE3BD521D5889E306835600BF7BE39594491FE2B083662D0A8ED6E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,7 +76,7 @@ public class PurchasingDetailAuditTrailDTO extends BaseDTO {
         this.planningStatus = planningStatus;
     }
 
-    public String isInspRequired() {
+    public String getInspRequired() {
         return inspRequired;
     }
 

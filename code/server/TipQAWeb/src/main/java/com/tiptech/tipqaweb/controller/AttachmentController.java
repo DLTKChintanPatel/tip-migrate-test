@@ -1,4 +1,4 @@
-// LINT_TAG 76FC5A7ECB7070DD9D094651869A6AB78C4E007B460762DEA64F17DA7C84BF6F
+// LINT_TAG FF1A40CEC54EE71BD304B3578B7823D4C3DC5685C54A4788F3FB83903B883C83
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAttachment;
@@ -155,6 +155,7 @@ public class AttachmentController {
 
                 headers.setContentDispositionFormData("attachment", filename);
                 //headers.setContentDispositionFormData("inline", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
@@ -302,5 +303,4 @@ public class AttachmentController {
         }
         return response;
     }
-
 }

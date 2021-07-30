@@ -1,4 +1,4 @@
-// LINT_TAG 794973B7A3AB11202F6F73D08C2BEDBAA828848F43FAD715A3A8F5F2E8CFF291
+// LINT_TAG 3F9FB65402886A6B4E59528B45D8641397827754B09018375CDAAF0D0573FAF9
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -375,9 +375,7 @@ public final class EnumTypes {
         ERPLNFP5(MRP_TYPE.INFOR, "ERP LN FP5"),
         ERPLN104(MRP_TYPE.INFOR, "ERPLN 10.4"),
         ERPLN104DIR(MRP_TYPE.INFOR, "ERPLN 10.4 DIR"),
-        ECC50(MRP_TYPE.SAP, "ECC5.0"),
-        ECC60(MRP_TYPE.SAP, "ECC6.0"),
-        ECC60EHP6(MRP_TYPE.SAP, "ECC6.0-EhP6"),
+        S4HANA1909CLOUD(MRP_TYPE.SAP, "S/4 HANA - 1909 Cloud"),
         ECC60EHP7(MRP_TYPE.SAP, "ECC6.0-EhP7"),
         V11 (MRP_TYPE.ORACLE, "V11.5.10"),
         R12 (MRP_TYPE.ORACLE, "R12"),
@@ -461,7 +459,10 @@ public final class EnumTypes {
         MANUFACTURING("Manufacturing"),
         GT_MASTER ("Gage"),
         PO_CLAUSE ("POClause"),
-        SR_LETTER_DISTRIBUTION ("SRLETTERDIST");
+        SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
+        WORK_ORDER_BOM("WorkOrderBOM"),
+        WORK_ORDER_PICKLIST("WorkOrderPickList"),
+        WORK_ORDER_ROUTING("WorkOrderRouting");
 
         private final String value;
 
@@ -815,6 +816,22 @@ public final class EnumTypes {
         }
     }
 
+    public static enum RSK_SCREEN_NAME {
+        RSK_IDENTIFICATION("rskIdentification"),
+        RSK_PROCESSING("rskProcessing"),
+        RSK_CLOSURE("rskClosure");
+
+        private final String value;
+
+        private RSK_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
 	public enum PLAN_APPROVAL_STATUS {
         NEW("NEW"),
         WAITING("WAITING"),
@@ -840,6 +857,36 @@ public final class EnumTypes {
         private final String value;
 
         SAP_MSGFN(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum SR_UPDATE_TYPE {
+        ADDED("ADDED"),
+        UPDATED("UPDATED"),
+        DELETED("DELETED");
+
+        private final String value;
+
+        SR_UPDATE_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum QUERY_RELATION {
+        AND ("AND"),
+        OR ("OR");
+        private final String value;
+
+        QUERY_RELATION(String value) {
             this.value = value;
         }
 

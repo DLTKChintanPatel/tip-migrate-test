@@ -1,4 +1,4 @@
-// LINT_TAG 62D717FCAF2027E188999ADD26C54DA6696B2997A6744E35D94DFC14AA9C7A21
+// LINT_TAG A2944963C91EB59CB41B2534838AEB10C056B04FB8FCAE194153D3D04BBD6707
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,25 +6,28 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BidCalculatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BidCalculatorResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FullPurchasingDetailAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
@@ -35,24 +38,23 @@ import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
-import com.tiptech.tipqadatamodel.aspect.LoggableList;
-import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import com.tiptech.tipqadatamodel.dto.FullPurchasingDetailAuditTrailResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 /**
  *
@@ -350,6 +352,7 @@ public class SupplierManagementController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 
@@ -377,6 +380,7 @@ public class SupplierManagementController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 

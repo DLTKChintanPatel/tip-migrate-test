@@ -69,7 +69,7 @@
 	<pageHeader>
 		<band height="195" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
-			<textField pattern="MM/dd/yyyy">
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="554" height="13" uuid="4d2a166a-a788-493d-a70a-7614e12a1319">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -178,7 +178,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{state}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="133" width="554" height="12" isRemoveLineWhenBlank="true" uuid="64d92d0a-51c1-4b5f-8a7f-ee8813edb2b8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[EXACT("T",$P{showAddress})]]></printWhenExpression>
@@ -317,18 +317,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{investigationSummary}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="80" y="32" width="474" height="12" uuid="4eeb96ea-606e-48c6-9b0a-927118a546fb">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Serif" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chLetter}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="80" y="44" width="474" height="12" uuid="ea658781-014d-4be5-8152-4cc2c0463b87">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Serif" size="9"/>
@@ -338,6 +340,7 @@
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="80" y="57" width="474" height="12" uuid="4ce6ba4e-31e4-4851-aa27-4988447c104e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Serif"/>
@@ -347,6 +350,7 @@
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="80" y="68" width="474" height="12" uuid="ab4edbfe-5b72-42bd-a921-0d84c7d015a4">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="net.sf.jasperreports.style.isBlankWhenNull" value="true"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Serif" size="9"/>
@@ -363,7 +367,7 @@
 	</pageFooter>
 	<summary>
 		<band height="102" splitType="Stretch">
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" x="0" y="4" width="554" height="12" uuid="2a50ce80-c1eb-4605-925f-f0ef6733d8f3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[EXACT("T",$P{showClosing})]]></printWhenExpression>
@@ -373,7 +377,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{closing}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="20" width="554" height="12" uuid="4ead10d3-a51f-4ab0-b7d5-b51eaf4934cd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[EXACT("T",$P{showComplimentaryClose})]]></printWhenExpression>

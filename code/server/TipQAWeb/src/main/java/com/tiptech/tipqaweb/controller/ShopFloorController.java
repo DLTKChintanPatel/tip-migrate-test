@@ -1,4 +1,4 @@
-// LINT_TAG 3DE557AD93ACD1B4EA845B989E8FACE76E95BAB385C527470E8DBDDF89C2786B
+// LINT_TAG 58BF45AEBA6E2027CA0724D599E3539B121BABE8182F61B2382B5BC699FA89B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetSfeMultipleOperarionClockWarningDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
@@ -35,6 +36,7 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
@@ -52,20 +54,50 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
-import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
+import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchesByPksRequestDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
+import com.tiptech.tipqaservices.dto.MinStepSnResponseDTO;
+import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
-import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEClockDTO;
+import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
+import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
+import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEWitnessTransRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEWitnessTransResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSfeGroupNotesRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeBatchLockRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
@@ -73,54 +105,27 @@ import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeWorkOrderGroupDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeWorkOrderGroupsCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeWorkOrderGroupsCreateResponseDTO;
-import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
-import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
-import com.tiptech.tipqaservices.dto.MinStepSnResponseDTO;
-import com.tiptech.tipqaservices.dto.SFEClockDTO;
-import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
-import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
-import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
-import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
-import com.tiptech.tipqaservices.dto.SFEWitnessTransRequestDTO;
-import com.tiptech.tipqaservices.dto.SFEWitnessTransResponseDTO;
-import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
-import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
-import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialAssignResponseDTO;
-import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataForAllBatchesResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateAllRecordAssetElementDataRequestDTO;
+import com.tiptech.tipqaservices.dto.WitnessCompletionResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
-import com.tiptech.tipqaservices.service.RecordLockingService;
-import com.tiptech.tipqaservices.service.ShopFloorService;
-import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
-import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
-import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsRequestDTO;
-import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
-import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
-import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
-import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
-import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
-import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
-import com.tiptech.tipqaservices.dto.TimeLapseOperationDataForAllBatchesResponseDTO;
-import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
-import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
-import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.ShopFloorService;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -134,12 +139,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
-import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaweb.service.PushNotificationService;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.stream.Collectors;
+
 import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
@@ -382,6 +386,20 @@ public class ShopFloorController {
                 req.getSfeClock().setClockFromMachine(machineName);
                 response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
             }
+        } catch (Exception e) {
+            response = new SfeClockOnOffResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Unexpected exception: " + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveMultiClockOffRecords", method = RequestMethod.PUT)
+    public @ResponseBody
+    SfeClockOnOffResponseDTO saveMultiClockOffRecords(@RequestBody SaveClockOffRequestDTO req) {
+        SfeClockOnOffResponseDTO response = null;
+        try {
+            response = shopFloorService.saveMultiClockOffRecords(req);
         } catch (Exception e) {
             response = new SfeClockOnOffResponseDTO();
             logger.error(e.getMessage(), e);
@@ -833,13 +851,13 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/saveWitnessTrans", method = RequestMethod.PUT)
-    public SuccessDTO saveSfeWitnessTrans(@RequestBody SFEWitnessTransSaveRequestDTO req) {
-        SuccessDTO response = new SuccessDTO();
+    public WitnessCompletionResponseDTO saveSfeWitnessTrans(@RequestBody SFEWitnessTransSaveRequestDTO req) {
+        WitnessCompletionResponseDTO response = new WitnessCompletionResponseDTO();
         try {
             response = shopFloorService.saveSfeWitnessTrans(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            response = new SuccessDTO();
+            response = new WitnessCompletionResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1458,6 +1476,7 @@ public class ShopFloorController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
@@ -1547,6 +1566,21 @@ public class ShopFloorController {
         } catch(Exception ex) {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getMultipleOperationClockWarningData", method = RequestMethod.PUT)
+    public GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(@RequestBody SFEClockRequestDTO req) {
+        GetSfeMultipleOperarionClockWarningDataResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = shopFloorService.getSfeMultipleOperarionClockWarningData(req);
+            }
+        } catch (Exception e) {
+            response = new GetSfeMultipleOperarionClockWarningDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

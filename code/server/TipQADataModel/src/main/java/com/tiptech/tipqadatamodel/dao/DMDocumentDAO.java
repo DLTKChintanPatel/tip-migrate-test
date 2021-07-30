@@ -1,4 +1,4 @@
-// LINT_TAG 4261420286AF437A5900394D977A6DBE7DDA7B0CF377FE067B12FADE4F1C6272
+// LINT_TAG 8B88D013AEC36DD5D1831CFF7A2708F9494E03D95B921344D94CF0560F7743B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,6 +112,33 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return result;
     }
+
+    public static String getSQLForReleasesDocumentForPortal(String businessUnitParam, String extraSelects) {
+        StringBuilder sql = new StringBuilder(  );
+        sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
+        sql.append( "  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_TITLE, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_REV, \n" );
+        sql.append( "  DM_DOCUMENT.DM_STATUS, \n" );
+        sql.append( "  DM_DOCUMENT.DM_TYPE_CODE, \n" );
+        sql.append( "  DM_DOCUMENT.DM_CATEGORY, \n" );
+        sql.append( "  DM_DOCUMENT.DEPT_NUMBER, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_AUTHOR, \n" );
+        sql.append( "  DM_DOCUMENT.OWNER, \n" );
+        sql.append( "  DM_DOCUMENT.DATE_MODIFIED, \n" );
+        sql.append( "  DM_DOCUMENT.FILENAME, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
+        sql.append( "  DM_DOCUMENT.DMRSN \n" );
+        if(!StringHelper.isNullorEmpty(extraSelects)) {
+            sql.append(",").append(extraSelects);
+        }
+        sql.append( " FROM DM_DOCUMENT \n" );
+        sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
+        sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :").append(businessUnitParam).append(" \n" );
+        sql.append( "  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n" );
+        return sql.toString();
+    }
     
     public List<DmDocumentResultDTO> getDmDocumentList ( String businessUnit, String supplier, String siteCode ) {
         StringBuilder sql = new StringBuilder( 1024 );
@@ -138,25 +165,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
         }
         sql.append( "UNION \n" );
-        sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
-        sql.append( "  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
-        sql.append( "  DM_DOCUMENT.DOC_TITLE, \n" );
-        sql.append( "  DM_DOCUMENT.DOC_REV, \n" );
-        sql.append( "  DM_DOCUMENT.DM_STATUS, \n" );
-        sql.append( "  DM_DOCUMENT.DM_TYPE_CODE, \n" );
-        sql.append( "  DM_DOCUMENT.DM_CATEGORY, \n" );
-        sql.append( "  DM_DOCUMENT.DEPT_NUMBER, \n" );
-        sql.append( "  DM_DOCUMENT.DOC_AUTHOR, \n" );
-        sql.append( "  DM_DOCUMENT.OWNER, \n" );
-        sql.append( "  DM_DOCUMENT.DATE_MODIFIED, \n" );
-        sql.append( "  DM_DOCUMENT.FILENAME, \n" );
-        sql.append( "  DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
-        sql.append( "  DM_DOCUMENT.DMRSN \n" );
-        sql.append( "FROM DM_DOCUMENT \n" );
-        sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
-        sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
-        sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :businessUnit \n" );
-        sql.append( "  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n" );
+        sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
@@ -806,8 +815,10 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("DM_CHILD_DOCS.DMSN PARENT_DMSN, \n");
         sql.append("DM_CHILD_DOCS.DOC_REV PARENT_DOC_REV, \n");   // 79
 
-        sql.append("DM_RELEASED.DOCUMENT_STORED_AS ");   // 80
-        
+        sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
+
+        sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH "); // 81
+
         for(SelectDTO s : selects) {
             sql.append(", \n");
             sql.append(s.getDbField());
@@ -1040,6 +1051,9 @@ public class DMDocumentDAO extends BaseDAO {
             // from dm_released
             i++;
             dto.setDocumentStoredAs((String)item[i]);
+            // from dm_document
+            i++;
+            dto.setCheckedoutDocPath((String)item[i]);
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();

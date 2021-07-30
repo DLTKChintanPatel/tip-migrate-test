@@ -23,7 +23,7 @@
             </column>
         </property>
         <property name="mrpVersion" type="string">
-            <column length="20" name="MRP_VERSION">
+            <column length="50" name="MRP_VERSION">
                 <comment>Version of MRP System: The principle version of the host MRP/ERP system to which TIPQA(TM) is interfaced. This field is updated as new releases of the
                     product are installed along with updates to the interface programs</comment>
             </column>
@@ -51,6 +51,11 @@
         <property name="dateRevised" type="timestamp">
             <column length="7" name="DATE_REVISED" not-null="true">
                 <comment>Date/Time the record has been modified by a user or system.</comment>
+            </column>
+        </property>
+        <property name="erpProperties" type="clob">
+            <column name="ERP_PROPERTIES">
+                <comment> Addition properties needed for ERP connection </comment>
             </column>
         </property>
     </class>

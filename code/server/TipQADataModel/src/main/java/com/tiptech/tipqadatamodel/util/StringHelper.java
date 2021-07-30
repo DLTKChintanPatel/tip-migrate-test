@@ -1,4 +1,4 @@
-// LINT_TAG 910BD16DF2063353D1A06B713136EF84BA71CC212A782C50C1ECE6FB161E8110
+// LINT_TAG 2FAF1295FAA128DF6D8FB8191D819A56AA4972E649F4B90F4501842C4876EB4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.util;
 
 import org.apache.commons.lang.StringUtils;
 
+import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -488,6 +489,22 @@ public final class StringHelper {
             }
         }
         return sb.toString();
+    }
+
+    public static Clob stringToClob(String str) throws Exception {
+        Clob clobObject = null;
+        if (str != null) {
+            clobObject = new javax.sql.rowset.serial.SerialClob(str.toCharArray());
+        }
+        return clobObject;
+    }
+
+    public static String clobToString(Clob clobObject) throws Exception {
+        String str = "";
+        if (clobObject != null) {
+            str = clobObject.getSubString(1, (int) clobObject.length());
+        }
+        return str;
     }
 
 }

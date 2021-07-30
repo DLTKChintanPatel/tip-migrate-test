@@ -1,4 +1,4 @@
-// LINT_TAG E56E88CAE934734891E01A8BC68D82F7D4EC47A075EB721B96138792F9CBF169
+// LINT_TAG 4C297E20F4EEB5614FD7EE1AC93F889BAC98A2DBD53D02E5AD6EF9392259112E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -108,8 +108,7 @@ public class InterfacePurgeRecordService {
                 tableList.add("STG_PERSONNEL");
                 break;
             case INVENTORY:
-                tableList.add("STG_SN_TRANSACTIONS");
-                tableList.add("STG_LOT_TRANSACTIONS");
+                tableList.add("STG_INV_TRANSACTIONS");
                 break;
             case RECEIVER_STOCK:
                 tableList.add("STG_RECEIVER_STOCK");

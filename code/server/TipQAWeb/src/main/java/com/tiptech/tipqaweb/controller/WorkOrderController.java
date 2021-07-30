@@ -1,4 +1,4 @@
-// LINT_TAG DEC60CEBF1413A370F81FD52E6BA63BD7BE639F9F487BB73CE1656A0377D7202
+// LINT_TAG FE53D328DBBF579339B06A9FC22485143FECFD3286637FEA00F99974AD8B2B41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -428,6 +428,7 @@ public class WorkOrderController {
                     .build();
             headers.setContentDisposition(contentDisposition);
             headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
         } catch (Exception e) {
@@ -451,6 +452,7 @@ public class WorkOrderController {
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 

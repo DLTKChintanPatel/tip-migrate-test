@@ -1,4 +1,4 @@
-// LINT_TAG B3C0D140D846F403266BE61A23E32D6AD0491DD5388B353CDD9D1CA4FD4A923C
+// LINT_TAG 67D6B219B2FBC2572F51DDF6834453F8379EDCEC25FF606D3BAA38F0BD2EFBC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorHist;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
@@ -18,12 +19,16 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.type.IntegerType;
+import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
@@ -222,7 +227,16 @@ public class GVendorDAO extends BaseDAO{
         return cnt;
     }
 
-    public Boolean updateSmRecord(GVendor smRecord) throws Exception{
+    private GVendorHist makeHistoryForGVendor(Session session, GVendor gVendor, String whoModified, Date dateModified) {
+        GVendorHist hist = new GVendorHist();
+        BeanUtils.copyProperties(gVendor, hist);
+        hist.setDateModified(dateModified);
+        hist.setWhoModified(whoModified);
+        hist.setSupplierRevision(getMaxSupplierRevision(session, gVendor.getVNumber(), gVendor.getBusinessUnit()) + 1);
+        return hist;
+    }
+
+    public Boolean updateSmRecord(GVendor smRecord, String whoModified, Date dateModified) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -230,6 +244,8 @@ public class GVendorDAO extends BaseDAO{
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(smRecord);
+            GVendorHist hist = makeHistoryForGVendor(session, smRecord, whoModified, dateModified);
+            session.save(hist);
             tx.commit();
             session.close();
             isSuccess = true;
@@ -750,7 +766,7 @@ public class GVendorDAO extends BaseDAO{
         return vendorList;
     }
     
-    public Boolean saveOrUpdateGVendor(GVendor gVendor)  {
+    public Boolean saveOrUpdateGVendor(GVendor gVendor, String whoModified, Date dateModified)  {
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         Transaction tx = null;
@@ -758,6 +774,8 @@ public class GVendorDAO extends BaseDAO{
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(gVendor);
+            GVendorHist hist = makeHistoryForGVendor(session, gVendor, whoModified, dateModified);
+            session.save(hist);
             tx.commit();
             isSuccess = true;
         } catch (Exception e) {
@@ -805,5 +823,21 @@ public class GVendorDAO extends BaseDAO{
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GVendor> vendorList = (List<GVendor>) cr.list();
         return vendorList;
+    }
+
+    @Transactional
+    public long getMaxSupplierRevision(String supplierNumber, String businessUnit) {
+        return getMaxSupplierRevision(sessionFactory.getCurrentSession(), supplierNumber, businessUnit);
+    }
+
+    public long getMaxSupplierRevision(Session session, String supplierNumber, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT MAX(SUPPLIER_REVISION) AS MAX_SUPPLIER_REVISION FROM G_VENDOR_HIST WHERE V_NUMBER = :supplierNumber AND BUSINESS_UNIT = :businessUnit");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAX_SUPPLIER_REVISION", StandardBasicTypes.LONG);
+        query.setParameter("supplierNumber", supplierNumber);
+        query.setParameter("businessUnit", businessUnit);
+        Long max = (Long) query.uniqueResult();
+        return max == null ? 0L : max;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 2CD4B042A2BF417BF22A70853B6051A5171742C4041585084550E70815E1BA3D
+// LINT_TAG AC4B7BFB135C6E802C6778B49D79672D3CC976F4905DBCC4F1F83C0C583FF281
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3488,31 +3488,31 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     private List<Object[]> getHostPoLines(Session session, String viewName, Date lastRan, List<String> organizationIds) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("select LAST_UPDATE_DATE, " +
+        sql.append("select LAST_UPDATE_DATE, " + //0
                 "ORG_ID, " +
                 "PO_TYPE, " +
                 "PO_NUMBER, " +
-                "RELEASE_NUM, " +
+                "RELEASE_NUM, " + //4
                 "PO_LINE, " +
                 "SHIPMENT_NUM, " +
                 "SHIPMENT_QTY, " +
                 "SCHEDULE_DATE, " +
-                "DATE_MRP_NEEDED, " +
+                "DATE_MRP_NEEDED, " + // 9
                 "DATE_ORG_PROMISED, " +
                 "PART_NUMBER, " +
                 "PART_REVISION, " +
                 "VENDOR_ID, " +
-                "SUPPLIER, " +
+                "SUPPLIER, " + // 14
                 "SITE_CODE, " +
                 "SUPPLIER_PART_NUMBER, " +
                 "SHIP_TO_ORGANIZATION_ID, " +
                 "PO_LINE_STATUS, " +
-                "INSP_REQUIRED, " +
+                "INSP_REQUIRED, " + //19
                 "PROCESS_DATE, " +
                 "PURCHASE_TYPE, " +
                 "PURCH_NOTES, " +
                 "PO_HEADER_ID, " +
-                "PO_LINE_ID, " +
+                "PO_LINE_ID, " + // 24
                 "LINE_LOCATION_ID from  ").append(viewName).append(" ");
 
         sql.append("where upper(SHIP_TO_ORGANIZATION_ID) in ( :orgIds ) ");
@@ -3617,7 +3617,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                             List<Object[]> queries = subQuery.list();
                             StringBuilder headerText = new StringBuilder(1024);
-                            StringBuilder purchaseText = new StringBuilder(1024);
+                            StringBuilder purchaseText = new StringBuilder();
+                            String viewPurchNotes = StringHelper.getStringValueFromQueryResult(queryResult[22]);
+                            if(!StringHelper.isNullorEmpty(viewPurchNotes)) {
+                                purchaseText.append(viewPurchNotes)
+                                        .append("<br/><br/>");
+                            }
+
+                            purchaseText.append("Purchase Order Line Notes:<br/>");
+                            
                             for (Object[] QR : queries) {
                                 String poLevel = (String) QR[5];
                                 if ("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
@@ -3642,7 +3650,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 }
                             }
                             stgPoLineItem.setPurchaseHeaderText(headerText.toString());
-                            stgPoLineItem.setPurchaseText(purchaseText.toString());
+                            stgPoLineItem.setPurchaseText(purchaseText.toString().replaceAll("\\R", "<br/>"));
 
                         }
 
@@ -4658,7 +4666,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String wdsProject = null;
                     if("RECEIVE".equals(transactionType)) {
                         customerNumber = getCustomerForReceiver(sessionFactoryORA, hostOrderNumber, projectViewName);
-                        wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getReceiptNum(), isSalesOrder);
+                        wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getReceiptNum(), orgIds, isSalesOrder);
                     }
 
                     stgReceiver.setDateRec((Date) queryResult[10-salesOrderIndex]);
@@ -4907,7 +4915,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return customerNumber;
     }
 
-    private String getWdsProjectForReceiver(SessionFactory sessionFactoryORA, String receiptNum, boolean isSalesOrder) {
+    private String getWdsProjectForReceiver(SessionFactory sessionFactoryORA, String receiptNum, List<String> orgIds, boolean isSalesOrder) {
         Session session = null;
         String wdsProject = null;
         try {
@@ -4921,8 +4929,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             projectSql.append(" AND R.SHIPMENT_NUM = P.SHIPMENT_NUM ");
             projectSql.append(" AND R.RELEASE_NUM = P.RELEASE_NUM ");
             projectSql.append(" AND R.RECEIPT_NUM  = :receiptNum ");
+            projectSql.append(" AND R.ORGANIZATION_ID IN :orgIds ");
             SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
             projectQuery.setParameter("receiptNum", receiptNum);
+            projectQuery.setParameterList("orgIds", orgIds);
             List<String> projectQueryResult = projectQuery.list();
 
             if (projectQueryResult.size() > 1 && !isSalesOrder) {
@@ -5697,9 +5707,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if(serialPatternMatch(itemMasterForGeneration.getPatternNumber(), itemMasterForGeneration.getStartingSerialNumber())){
             SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
             serialNumberRangeRequestDTO.setStartingSerial(startingSerial);
-            if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber())) {
+            //skipping setting ending serial number as it creates issue with generation
+            /*if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber())) {
                 serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
-            }
+            }*/
             serialNumberRangeRequestDTO.setBusinessUnit(itemMasterForGeneration.getBusinessUnit());
             serialNumberRangeRequestDTO.setPartNumber(itemMasterForGeneration.getPartNumber());
             serialNumberRangeRequestDTO.setSerialPattern(itemMasterForGeneration.getPatternNumber());

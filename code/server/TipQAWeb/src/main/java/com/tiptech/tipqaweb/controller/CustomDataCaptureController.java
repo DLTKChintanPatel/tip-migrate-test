@@ -1,4 +1,4 @@
-// LINT_TAG 521CA0D80E449C69D26BA2F6C5EF5E9EE55DA4E6CA1FB03631CF461ED1F7138B
+// LINT_TAG 8446EF4DDCF957265555E6DB34041B0D33C5BEA3EBEDDDFB9E87229EF47B3B60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,31 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
@@ -34,49 +52,40 @@ import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
+import com.tiptech.tipqaservices.dto.DeletePieceDataRequestDTO;
+import com.tiptech.tipqaservices.dto.DeletePieceDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
-import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
-import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
-import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
-import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
-import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
-import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
-import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
-import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
-import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.service.CustomDataCaptureService;
-import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtCustomDataGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
-import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
-import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
-import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseRequestDTO;
-import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseResponseDTO;
-import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GetOperationTimeLapseRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RskCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.RskCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.RskCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -152,6 +161,21 @@ public class CustomDataCaptureController {
             response = new CustomElementGetSaveDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/dataCapture/getSavedCustomDataForAllRevision", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedCustomElementDataForAllRevision(@RequestBody CustomElementGetSaveDataRequestDTO request) {
+        CustomElementGetSaveDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getSnCustomElementsDataForAllRevision(request);
+            }
+        } catch (Exception ex) {
+            response = new CustomElementGetSaveDataResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
@@ -567,7 +591,7 @@ public class CustomDataCaptureController {
     public @ResponseBody CreateOperationTimeLapseResponseDTO getOperationTimeLapse(@RequestBody GetOperationTimeLapseRequestDTO request) {
         CreateOperationTimeLapseResponseDTO response = null;
         try {
-            if(request != null){
+            if(request != null && request.validate()) {
                 response = customDataCaptureService.getOperationTimeLapse(request);
             }
         } catch (Throwable e) {
@@ -711,6 +735,23 @@ public class CustomDataCaptureController {
         return response;
     }
 
+    @RequestMapping(value = "sn/dataCapture/deletePieceData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DeletePieceDataResponseDTO deletePieceData(@RequestBody DeletePieceDataRequestDTO request) {
+        DeletePieceDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.deleteSnPieceData(request);
+            }
+        } catch (Throwable e) {
+            response = new DeletePieceDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+
     @RequestMapping(value = "apq/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody ApqCustomDataGetResponseDTO getSavedCustomElementDataForApq(@RequestBody ApqCustomDataGetRequestDTO request) {
         ApqCustomDataGetResponseDTO response = null;
@@ -732,6 +773,83 @@ public class CustomDataCaptureController {
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.saveApqCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody
+    RskCustomDataGetResponseDTO getSavedCustomElementDataForRsk(@RequestBody RskCustomDataGetRequestDTO request) {
+        RskCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getRskCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new RskCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForRsk(@RequestBody RskCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveRskCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "fme/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForFme(@RequestBody FmeCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveFmeCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "im/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody ItemMasterCustomDataGetResponseDTO getSavedCustomElementDataForItemMaster(@RequestBody CustomDataGetRequestDTO request) {
+        ItemMasterCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getItemMasterCustomElementData(request);
+            }
+        } catch (Exception e) {
+            response = new ItemMasterCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "im/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForItemMaster(@RequestBody CustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveImCustomData(request);
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
