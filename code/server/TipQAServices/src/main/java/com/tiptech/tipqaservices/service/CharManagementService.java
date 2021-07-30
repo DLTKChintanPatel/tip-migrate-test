@@ -1,4 +1,4 @@
-// LINT_TAG 7A69739F4B45C2BE60DDED42274BB6EF2E0D1D47F7AD807D882F6241A7B5DB57
+// LINT_TAG FA129303BB6A3E4BA85B61FBE392409AC4E0F35581090716DCCD5E15B21D67B5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -89,8 +89,7 @@ public class CharManagementService {
         //TODO: Check duplication and show proper prompt
         if (request.getNewRecord()) {
             if (!isNull(existingRecord)) {
-                request.setMessage("DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS");
-                return request;
+                return prepareDuplicateResponse(existingRecord);
             }
             GCharManagement newRecord = new GCharManagement();
             BeanUtils.copyProperties(recordFromRequest, newRecord);
@@ -102,8 +101,7 @@ public class CharManagementService {
                 existingRecord = charManagementDAO.getCharManagementRecordByPk(recordFromRequest.getgCharManagementPk());
             }
             if (!isNull(existingRecord) && existingRecord.getgCharManagementPk() != recordFromRequest.getgCharManagementPk()) {
-                request.setMessage("DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS");
-                return request;
+                return prepareDuplicateResponse(existingRecord);
             }
             BeanUtils.copyProperties(recordFromRequest, existingRecord);
             prepareAndSaveRecord(existingRecord, false, request.getBubbles());
@@ -500,5 +498,14 @@ public class CharManagementService {
         bubbleToSave.setBubbleText(StringHelper.stringToClob(bubble.getBubbleTextString()));
         bubbleToSave.setCharDimProperties(StringHelper.stringToClob(bubble.getCharDimPropertiesString()));
         return bubbleToSave;
+    }
+
+    private CharManagementSaveRequestDTO prepareDuplicateResponse(GCharManagement record) throws Exception {
+        CharManagementSaveRequestDTO response = new CharManagementSaveRequestDTO();
+        response.setMessage("DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS");
+        response.setCharManagement(record);
+        response.setBubbles(gCharMngmntBubbleDAO.getCharManagementBubbles(record.getgCharManagementPk(),
+                record.getBusinessUnit()));
+        return response;
     }
 }

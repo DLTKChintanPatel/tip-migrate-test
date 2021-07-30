@@ -1,4 +1,4 @@
-// LINT_TAG 43E43DF759FA460589FF2AE9C1BEF36DBFF6683D59CFBD9711578D7A2A6E8851
+// LINT_TAG B641FA1BC249053843138F11A7784265DD6EDC66A9C9CC20E28DB4C667040190
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -801,16 +802,18 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
         return charDimensionPropertiesClob;
     }
 
-    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) throws Exception {
         this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+        this.charDimensionProperties = StringHelper.clobToString(charDimensionPropertiesClob);
     }
 
-    public String getCharDimensionPropertiesString() {
+    public String getCharDimensionProperties() {
         return charDimensionProperties;
     }
 
-    public void setCharDimensionPropertiesString(String charDimensionPropertiesString) {
-        this.charDimensionProperties = charDimensionPropertiesString;
+    public void setCharDimensionProperties(String charDimensionProperties) throws Exception {
+        this.charDimensionProperties = charDimensionProperties;
+        this.charDimensionPropertiesClob = StringHelper.stringToClob(charDimensionProperties);
     }
 
     @Override
