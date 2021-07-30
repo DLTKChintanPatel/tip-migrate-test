@@ -1,10 +1,11 @@
-// LINT_TAG CA47E897310EE8024A99586F439D778E40F486D40C4E77513214033079F7CC7D
+// LINT_TAG 78B06FFA62DC641BC4F7B2ED5DDF6BF2A29A6BEFBE4F0A10C5E7830A2E9B2E19
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 
 public class PieceLevelSerialDTO {
     private String serialNumber;
+    private Long pieceSequence;
     private List<PieceLevelSerialDataSegmentDTO> pieceLevelSerialDataSegmentDTOList;
 
     public String getSerialNumber() {
@@ -13,6 +14,14 @@ public class PieceLevelSerialDTO {
 
     public void setSerialNumber(String serialNumber) {
         this.serialNumber = serialNumber;
+    }
+
+    public Long getPieceSequence() {
+        return pieceSequence;
+    }
+
+    public void setPieceSequence(Long pieceSequence) {
+        this.pieceSequence = pieceSequence;
     }
 
     public List<PieceLevelSerialDataSegmentDTO> getPieceLevelSerialDataSegmentDTOList() {
