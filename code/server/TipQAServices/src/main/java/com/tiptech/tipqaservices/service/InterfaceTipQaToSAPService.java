@@ -1,4 +1,4 @@
-// LINT_TAG 61FD96F1EB49C890F94ADA2790015822477058C4BA5365B592143A59D5577D66
+// LINT_TAG 68332849235BDC5EF0F89E54FB6EAB456D530553A406F2ECE6C3580324376D60
 package com.tiptech.tipqaservices.service;
 
 
@@ -83,6 +83,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("LOCATION_MRB_BIN", convertToString(gHostTrans.getLocationMrbBin()));
         gHostTransJSONObject.put("LOCATION_SCRAP_BIN", convertToString(gHostTrans.getLocationScrapBin()));
         gHostTransJSONObject.put("LOCATION_DIT_BIN", convertToString(gHostTrans.getLocationDitBin()));
+        gHostTransJSONObject.put("HOST_ORGANIZATION", convertToString(gHostTrans.getHostOrganization()));
         return gHostTransJSONObject;
     }
 

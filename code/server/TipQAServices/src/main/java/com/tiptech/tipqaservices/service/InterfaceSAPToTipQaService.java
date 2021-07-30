@@ -261,7 +261,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         itemMaster.setUnitOfMeasure(itemMasterObject.get("Meins").asText());
         itemMaster.setInspRequired("X".equals(itemMasterObject.get("Qinsmk").asText()) ? "T" : "F");
         itemMaster.setDrawingNumber(itemMasterObject.get("Zeinr").asText());
-        itemMaster.setTraceByShelfLife(isNullorEmpty(itemMasterObject.get("Mhdhb").asText()) ? "F" : "T");
+        //itemMaster.setTraceByShelfLife(isNullorEmpty(itemMasterObject.get("Mhdhb").asText()) ? "F" : "T");
+        itemMaster.setTraceByShelfLife(
+                (itemMaster.getShelfLife() != null && Long.compare(0L, itemMaster.getShelfLife()) < 0)? "T" : "F");
         itemMaster.setTimeControlledItem("X".equals(itemMasterObject.get("Tempb").asText()) ? "T": "F");
         itemMaster.setMsdsNumber(itemMasterObject.get("Normt").asText());
         itemMaster.setProductSubgroup(itemMasterObject.get("Wrkst").asText());

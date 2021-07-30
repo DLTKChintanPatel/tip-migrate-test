@@ -1,4 +1,4 @@
-// LINT_TAG 56538C67C227D71F37F0EA5D1D09E7011F61D404FBA6AEEC3A3C827447BEF0E2
+// LINT_TAG 9078770E3ADAF29BF750ECC1ACA87AFF082E277E37CEFC5E5DA0F77EED011477
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2602,6 +2602,8 @@ public class NonconformanceService {
                 }
 
                 BeanUtils.copyProperties(request, ncRecord, getNullPropertyNames(request));
+                ncRecord.setNcDateCreat(request.getNcDateCreat());
+                ncRecord.setDueDate(request.getDueDate());
                 
                 //For Changed NC Type
                 if(req.isIsNcTypeModified() && req.getNonconformance().getNcStatus() != null){
@@ -2642,8 +2644,12 @@ public class NonconformanceService {
                     if(!isNullorEmpty(ncRecord.getModLinkFrom()) && ncRecord.getModLinkFrom().equals(EnumTypes.MODULE_NAME.NC.toString()) && req.isIsNcCreating()){
                         saveNcFailChain(ncRecord, req.isFromInterface());
                     }
-                    
-                    ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
+
+                    if (request.getNcDateCreat() != null) {
+                        ncRecord.setNcDateCreat(request.getNcDateCreat());
+                    } else {
+                        ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
+                    }
                     if(ncType.getEscNotifyNew() != null){
                         ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
                         ncRecord.setLastEscLoginid("");

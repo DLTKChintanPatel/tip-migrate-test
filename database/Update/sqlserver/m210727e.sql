@@ -31,7 +31,7 @@ Begin
 	begin
 	    CREATE TABLE RSK_POT_AREA_OF_IMPACT (
             RSK_POT_AREA_OF_IMPACT_PK numeric(10, 0) IDENTITY(1, 1) NOT NULL,
-            POT_AREA_OF_IMPACT_NAME nvarchar(255) NOT NULL,
+            POT_AREA_OF_IMPACT_NAME nvarchar(50) NOT NULL,
 	        R_STATUS nvarchar(1) NOT NULL,
 	        BUSINESS_UNIT nvarchar(3) NOT NULL,
 	        REVISED_BY nvarchar(8) NULL,
