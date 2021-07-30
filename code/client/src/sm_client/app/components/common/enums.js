@@ -1,4 +1,4 @@
-// LINT_TAG 3909AE4BAF1AA028C03B0E61C84EFAA96F67F259AACDB6A4C73D7E8E94ADB472
+// LINT_TAG 6069946976673D2924961757D5D429B90F11E281C0BCFAA744901EC362D6F486
 'use strict';
 
 class Enums {
@@ -1791,6 +1791,9 @@ class Enums {
         //IP/RI Charecteristic Management Criteria List
         this.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer";
         this.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME = "charManagementCritListGenericName";
+
+        //SM Qualitative Analysis audit grid
+        this.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME = 'smQualitativeAnalysisAuditGenericName';
     }
 }
 
