@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: ENOSIS
-   date: 07/30/2021
+   date: 08/02/2021
    versions: 10.0.0.16
    issue: TWJ-3411
    desc:  Make MRP_VERSION of G_HOST_INFO to not nullable.
@@ -11,10 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o210730a';
+  filename := 'o210802a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

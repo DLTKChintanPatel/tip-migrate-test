@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
    mods by: Enosis
-   date: 07/21/2021
+   date: 08/02/2021
    versions: 10.0.0.15
    issue: TWJ-1682
    desc: Updated column length,Nullability, Droping unnecessary columns.
@@ -22,7 +22,7 @@ DECLARE
   already_not_null EXCEPTION;
   PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
-  filename := 'o210730d';
+  filename := 'o210802d';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

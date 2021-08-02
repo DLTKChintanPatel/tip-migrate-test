@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
-   date: 07/30/2021
+   date: 08/02/2021
    versions: 10.0.0.16
    issue: TWJ-3411
    desc:  Droping Unnecessary Columns from G_WORK_ORDER_OPERATION_STEPS  and STG_WORK_ORDER
@@ -14,7 +14,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o210730c';
+  filename := 'o210802c';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

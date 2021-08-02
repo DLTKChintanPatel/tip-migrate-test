@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: ENOSIS.
-   date: 07/30/2021
+   date: 08/02/2021
    versions: 10.0.0.16
    issue: TWJ-3411
    desc: Make nullable STG_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, STG_BOM_UPPER.WORK_ORDER, STG_WORK_ORDER_CUSTOMER.WORK_ORDER
@@ -13,11 +13,9 @@ DECLARE
   res NUMBER;
   allready_null EXCEPTION;
   PRAGMA EXCEPTION_INIT(allready_null, -1451);
-  table_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(table_not_exists, -942);
   
 BEGIN
-  filename := 'o210730b';
+  filename := 'o210802b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
