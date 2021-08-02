@@ -1,4 +1,4 @@
-// LINT_TAG B8F877A6E52DCD2D8F232AC82ACFEA4D567CBE682C51F8AEA143673043138457
+// LINT_TAG D970A44ECDAB1FA28FF408F7A3F5DD954804AFB5E1EC666B11805626DC269EF4
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1283,7 +1283,7 @@ class CorrectiveActionController extends ComponentController {
                 } else {
                     let newElementToAdd = angular.copy( selectedElements[i] );
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay( newElementToAdd );
+                    this.prepareElementToDisplay( newElementToAdd, true );
                     this.adminDrawerView.push( newElementToAdd );
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -1317,7 +1317,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay( elementToView ) {
+    prepareElementToDisplay( elementToView, isFieldReadOnly = false ) {
         elementToView.id = elementToView.elementId;
         elementToView.carryForwardData = elementToView.carryForwardData == "T" ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -1342,7 +1342,7 @@ class CorrectiveActionController extends ComponentController {
             elementToView.isLockIconVisible = true;
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        let isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.caRecord);
+        let isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.caRecord) || isFieldReadOnly;
         elementToView.isReadOnly = isReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
@@ -2195,6 +2195,7 @@ class CorrectiveActionController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
@@ -2742,12 +2743,12 @@ class CorrectiveActionController extends ComponentController {
                 //Stamp
                 this.dataService.getCurrentDBTime().then(result => {
                     element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
-                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                    this.cascope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
                 });
             } else {
                 //Un-Stamp
                 element.dataSource[element.bindValue] = "";
-                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                this.cascope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
     }

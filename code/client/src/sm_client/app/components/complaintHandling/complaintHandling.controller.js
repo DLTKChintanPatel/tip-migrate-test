@@ -1,4 +1,4 @@
-// LINT_TAG 19883EA402CCB689BEDE2F7A13DC9CE766F50CF7C0B01DA34EC70F39130EB5E8
+// LINT_TAG 431B2281E3386545DEF24993ABBF34FF10DE93E00C93B94298C4C2817DCAFFB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2308,7 +2308,7 @@ class ComplaintHandlingController extends ComponentController {
                 } else {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay(newElementToAdd);
+                    this.prepareElementToDisplay(newElementToAdd, true);
                     this.CHDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -2319,11 +2319,12 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        isFieldReadOnly = this.isFromChUIConfig || isFieldReadOnly;
+        elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -2375,16 +2376,16 @@ class ComplaintHandlingController extends ComponentController {
             //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
             elementToView.attachmentSaveEvent = () => {
                 this[elementToView.ngChangeEventName]();
             };
         }
     }
 
-    getAttachmentSettings() {
+    getAttachmentSettings(isFieldReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          isFieldReadOnly,
             "moduleType":          "CH",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -2507,6 +2508,7 @@ class ComplaintHandlingController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 this.customElementData[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
                             case 'timeControlled':

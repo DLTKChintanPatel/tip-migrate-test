@@ -1,4 +1,4 @@
-// LINT_TAG D899B657EA9EC21FF014B09568E0ABFFFEBC9926FB677C3E6BB3AFC34C1A9B6E
+// LINT_TAG 6A5F7DE43052E06DD9384B48D9C24ADF3F40C1313BE140CFB4E6039AC31CBD5F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -539,11 +539,11 @@ class IpInspectController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay( elementToView ) {
+    prepareElementToDisplay( elementToView, isFieldReadOnly = false ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -4525,6 +4525,7 @@ class IpInspectController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':

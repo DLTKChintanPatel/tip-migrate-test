@@ -1,4 +1,4 @@
-// LINT_TAG 2B4BA18B917C10CDF7DAED9F2789DC66CA69033A4F89B69385F3D837A4B38FED
+// LINT_TAG 38217953881C06573A0905DF3ABCBA7D7ADDDB51B92FF6A536EB2CDB1633944A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -157,6 +157,10 @@ class CaIdentificationController extends CorrectiveActionController {
             self.loadCAIdentificationData();
             self.showCaLinkedDocuments();
             //self.$state.go( 'app.correctiveaction.caidentification', {}, { "reload": true } );
+        });
+
+        $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
+            self.dataModified();
         });
 
         setTimeout(() => {

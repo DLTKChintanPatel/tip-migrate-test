@@ -1,4 +1,4 @@
-// LINT_TAG C99AAF0FD1105010C36593B20EAE038B6B0B10B5EFB8F45C7CEB17F12F784F33
+// LINT_TAG 86E8952ECBCA961535046542FC785817407F1A578F54028157B19FE1182C5088
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -181,7 +181,7 @@ class ReceivingInspectionController extends ComponentController {
                 } else {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay(newElementToAdd);
+                    this.prepareElementToDisplay(newElementToAdd, true);
                     this.RIDrawerView.push(newElementToAdd);
                     this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -222,6 +222,7 @@ class ReceivingInspectionController extends ComponentController {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        isFieldReadOnly = isFieldReadOnly || this.isFromRiUIConfig || this.domain.isScreenReadOnly;
         elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
@@ -428,6 +429,7 @@ class ReceivingInspectionController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 this.domain.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
