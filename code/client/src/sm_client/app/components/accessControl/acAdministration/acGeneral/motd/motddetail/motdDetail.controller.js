@@ -1,4 +1,4 @@
-// LINT_TAG 2EE61BFC0848CA8650D22BB061198DF99BD599BE1243BFF87581A126E0BBB0B7
+// LINT_TAG 57646C47DFFFF1B8BEC3A5BB14B4664B630F603B910D4ABFA3CE7CA4148D1E18
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -43,29 +43,7 @@ class MotdDetailController extends MotdController {
             "assetypeStockRoomRel":   [],
             "appliesToGt":            false
         };
-        if (this.gtDataSource.assetTypeStockRoomList.length == 0) {
-            let request = {
-                "businessUnit": this.userData.businessUnit
-            };
-
-            this.motdDetailService.getToolTypeToStockRoom(request).then((data)=>{
-                this.domain.gtAccessList = data.gtAccess || [];
-                if (this.domain.gtAccessList.length > 0) {
-                    this.domain.gtAccessList.forEach(gtAccess => {
-                        let assetTypeStockRoomDesc = this.prepareAssetTypeStockRoomDescString(gtAccess);
-                        this.gtDataSource.assetTypeStockRoomList.push(assetTypeStockRoomDesc);
-                    });
-                }
-                this.domain.assetTypeStockRoomList = this.gtDataSource.assetTypeStockRoomList;
-                this.loadDefaultVeiw();
-            });
-        } else {
-            this.loadDefaultVeiw();
-        }
-    }
-
-    prepareAssetTypeStockRoomDescString(gtAccess) {
-        return gtAccess.gtype + " " + gtAccess.stockRoom + " - " + gtAccess.gtTypeDesc;
+        this.loadDefaultVeiw();
     }
 
     loadDefaultVeiw() {
@@ -241,7 +219,7 @@ class MotdDetailController extends MotdController {
         acGtsnList.forEach(acGtsn => {
             let rowIndex = this.domain.gtAccessList.findIndex(item => item.acGtsn == acGtsn);
             if (rowIndex > -1) {
-                let assetTypeStockRoomDesc = this.prepareAssetTypeStockRoomDescString(
+                let assetTypeStockRoomDesc = this.domain.prepareAssetTypeStockRoomDescString(
                     this.domain.gtAccessList[rowIndex]);
                 this.gtDataSource.assetypeStockRoomRel.push(assetTypeStockRoomDesc);
             }

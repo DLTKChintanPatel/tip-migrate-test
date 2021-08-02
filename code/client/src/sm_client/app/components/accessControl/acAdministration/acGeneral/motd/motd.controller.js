@@ -1,4 +1,4 @@
-// LINT_TAG E528E3E009E438439FCED07AC26FA49A4F3C0C62B850C734FE32F5F54E31DEAB
+// LINT_TAG DB04914C6D62F889A101BD0F8B8BC5E32EA794CD63F3A48FAA4F484CDCDA43FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -20,6 +20,11 @@ class MotdController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
+        // Child Controllers send thier own services when extending this controller.
+        // Hence, only when navigating to MOTD screens from non-MOTD screens, the modtdService.getToolTypetoStockRoom definition is available.
+        if (this.motdService.getToolTypeToStockRoom) {
+            this.loadAssetTypeStockRoomList();
+        }
 
         if (this.userData.menuAccessMap.ACfrmGMotd326.accessType == 'E') {
             this.domain.accessType = 'E';
@@ -57,6 +62,21 @@ class MotdController extends ComponentController {
             return true;
         }
         return false;
+    }
+
+    loadAssetTypeStockRoomList() {
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.motdService.getToolTypeToStockRoom(request).then((data)=>{
+            this.domain.gtAccessList = data.gtAccess || [];
+            if (this.domain.gtAccessList.length > 0) {
+                this.domain.gtAccessList.forEach(gtAccess => {
+                    let assetTypeStockRoomDesc = this.domain.prepareAssetTypeStockRoomDescString(gtAccess);
+                    this.domain.assetTypeStockRoomList.push(assetTypeStockRoomDesc);
+                });
+            }
+        });
     }
 
     saveMotdData(status) {
@@ -127,7 +147,6 @@ class MotdController extends ComponentController {
             "appliesToApq": record.gMotdExt.appliesToApq == true ? 'T' : 'F',
             "appliesToRsk": record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
         };
-
     }
 
     processResponseExtensionForUI(motd) {

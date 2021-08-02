@@ -1,4 +1,4 @@
-// LINT_TAG EF805C49A57501BD7E3C867DE15F77BD57A8D8A8AFE79B989BFE68B1AB017377
+// LINT_TAG 62C1C0C860F4AA6ADB7C50F228E0E085B11AD50D9CFC8BF0CD64A6818FAC21A8
 'use strict';
 
 import { result } from "lodash";
@@ -115,10 +115,6 @@ class MotdDetailService {
                 ...data,
                 "modSpecificMotd": data[pwAdminPropertyName].modSpecificMotd == "T",
             }));
-    }
-
-    getToolTypeToStockRoom(request) {
-        return this.dataService.getToolTypeToStockRoom(request).then(result => result.data);
     }
 
     static factory ( dataService ) {
