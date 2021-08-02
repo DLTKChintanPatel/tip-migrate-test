@@ -1,4 +1,4 @@
-// LINT_TAG 7F94493F91DEC53C245AAEBFE63FD120BAB98119CEF3B6DF10A0E60968BAE24B
+// LINT_TAG 7F218FA1FDCA895A10EF001772CA86F15E3F11B2FD5629A91C62C8F7C8ED1E7D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,6 +8,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import detectionControlService from './detectionControl.svc';
 import detectionControlQuery from './detectionControlQuery/detectionControlQuery';
 import detectionControlList from './detectionControlList/detectionControlList';
@@ -19,6 +20,7 @@ import 'angular-ui-sortable';
 let detectionControl = angular.module('detectioncontrol', [
     'ui.router',
     'ui.bootstrap',
+    messageDialogBox.name,
     detectionControlQuery.name,
     detectionControlList.name,
     detectionControlFormView.name

@@ -1,4 +1,4 @@
-// LINT_TAG D70D4DF8B3FB8DE39922DF48EDE0AC0FCDEDB9A7E41246676BFB083F654662E5
+// LINT_TAG 12F72FAA17DF7FDB934BCC49ABD33F2B69190B31DF3C5E9F6AB22B5C0C9119F4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -32,7 +32,7 @@ class DetectionControlFindFormController {
                 'max-height': '100%'
             });
         });
-        this.detectionControlListGridConfig = this.getDetectionControlListGridConfig();
+        this.detectionControlListGridConfig = this.getDetectionControlListGridConfig(this);
         this.detectionControlListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
@@ -58,14 +58,14 @@ class DetectionControlFindFormController {
         let params = {
             "detectionControl": this.findForm.detectionControl,
             "RStatus":          'A',
-            "businessUnit":     this.userData.businessUniit
+            "businessUnit":     this.userData.businessUnit
         };
         this.dataService.getDetectionControlList( params ).then( data =>{
             if ( data.data.message ) {
                 angular.element( '#detectionControlQuery' ).modal( 'hide' );
-                this.messageDialogBoxService(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.detectionControlListGridData = data.data.list;
+                this.detectionControlListGridData = data.data.detectionControlList;
                 if ( !this.detectionControlListGridData || !( this.detectionControlListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
                 } else if (this.detectionControlListGridData.length > 0) {
@@ -76,9 +76,9 @@ class DetectionControlFindFormController {
         angular.element('#detectionControlListTab').trigger( 'click' );
     }
 
-    getDetectionControlListGridConfig () {
+    getDetectionControlListGridConfig (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getDetectionControlListGridColumns( this.vari[0] );
+        gridConfig.columns = self.getDetectionControlListGridColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
@@ -89,7 +89,7 @@ class DetectionControlFindFormController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            if (blffc.multi) {
+            if (self.multi) {
                 e.component.option("selection.mode", 'multiple');
                 e.component.option("selection.allowSelectAll", true);
                 e.component.option("selection.selectAllMode", 'allPages');
@@ -99,16 +99,16 @@ class DetectionControlFindFormController {
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes(0);
-                this.detectionControlRowData = e.component.getSelectedRowsData()[0];
+                self.detectionControlRowData = e.component.getSelectedRowsData()[0];
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.detectionControlRowData = e.data;
-            if (!blffc.multi) {
+            self.detectionControlRowData = e.data;
+            if (!self.multi) {
                 if (gridDoubleClick(e)) {
-                    this.timeout(() => {
-                        this.clickDetectionControlOkFunction();
+                    self.timeout(() => {
+                        self.clickDetectionControlOkFunction();
                     }, 0);
                 }
             }
@@ -120,7 +120,7 @@ class DetectionControlFindFormController {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'detectionControlCode',
+                "dataField": 'detectionControl',
                 "caption":   lang.DETECTION_CONTROL
             },
             {
