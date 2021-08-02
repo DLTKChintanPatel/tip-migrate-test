@@ -78,7 +78,7 @@
                     <label style="width: 30px" for="gt" ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vm.vari[0].GT_MODULE}}</label>
                     <div id="appliesToGt"
                     dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || !vm.appliesToModuleProperties.GT.enabled || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.appliesToGt" ng-change="vm.valueChanged()"
+                    ng-model="vm.record.appliesToGt" ng-change="vm.appliesToValueChanged(vm, 'GT')"
                     ng-focus="vm.helpModalListener(vm.vari[0].GT_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:8')" ></div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -146,6 +146,22 @@
                     <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
                     <div id="appliesToSpr" dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-model="vm.record.appliesToSpr" ng-change="vm.valueChanged()"></div>
                 </div> -->
+            </div>
+            <div ng-repeat="element in vm.selectionView">
+                <div class="col-sm-3">
+                    <label>{{vm.vari[0][element.displayLabelID]}}</label>
+                    <div class="row" style="margin-bottom: 5px; margin-left: 10px;">
+                        <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].ALL_OPEN}}" 
+                        ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]" 
+                        ng-click="element.allOpenEvent(vm, element.id)">{{vm.vari[0].ALL_OPEN}}</button>
+                        <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR}}" 
+                        ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]" 
+                        ng-click="element.clearEvent(vm, element.id)">{{vm.vari[0].CLEAR}}</button>
+                    </div>
+                    <select multiple id="{{element.id}}" ng-model="element.dataSource[element.bindValue]" class="form-control" 
+                    ng-options="temp for temp in element.dataSource[element.dropdownSelection]" 
+                    ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]"></select>
+                </div>
             </div>
         </div>
     </fieldset>

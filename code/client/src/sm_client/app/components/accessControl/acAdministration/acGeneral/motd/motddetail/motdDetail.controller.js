@@ -1,4 +1,4 @@
-// LINT_TAG 4F51E94E548C891655FCF7C714978D0302131AF8790E54F3002ED7704479592D
+// LINT_TAG 5B85B3E57675A7EC269289F91C4800D038B6BA201BB017F8F805FF04F379B5D0
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -34,6 +34,77 @@ class MotdDetailController extends MotdController {
         this.modulesToCheckModSpecificMotd = this.getModulesToCheckModSpecificMotd();
         this.appliesToModuleProperties = this.getAppliesToModuleProperties();
         this.populateAppliesToModuleEnabled();
+        this.loadAssetTypeStockRoomCombination();
+    }
+
+    loadAssetTypeStockRoomCombination() {
+        this.gtDataSource = {
+            "assetTypeStockRoomList": this.domain.assetTypeStockRoomList || [],
+            "assetypeStockRoomRel":   [],
+            "appliesToGt":            false
+        };
+        if (this.gtDataSource.assetTypeStockRoomList.length == 0) {
+            let request = {
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.motdDetailService.getToolTypeToStockRoom(request).then((data)=>{
+                this.domain.gtAccessList = data.gtAccess || [];
+                if (this.domain.gtAccessList.length > 0) {
+                    this.domain.gtAccessList.forEach(gtAccess => {
+                        let assetTypeStockRoomDesc = this.prepareAssetTypeStockRoomDescString(gtAccess);
+                        this.gtDataSource.assetTypeStockRoomList.push(assetTypeStockRoomDesc);
+                    });
+                }
+                this.domain.assetTypeStockRoomList = this.gtDataSource.assetTypeStockRoomList;
+                this.loadDefaultVeiw();
+            });
+        } else {
+            this.loadDefaultVeiw();
+        }
+    }
+
+    prepareAssetTypeStockRoomDescString(gtAccess) {
+        return gtAccess.gtype + " " + gtAccess.stockRoom + " - " + gtAccess.gtTypeDesc;
+    }
+
+    loadDefaultVeiw() {
+        this.selectionView = [
+            {
+                "id":                "assetTypeStockRoomComb",
+                "elementType":       "dropdownMultiButtons",
+                "displayLabelID":    "APPLIES_TO_STOCK_ROOM_ASSET_TYPE_COMBBINATIONS_COLON",
+                "showLabel":         true,
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSource":        this.gtDataSource,
+                "dropdownSelection": "assetTypeStockRoomList",
+                "bindValue":         "assetypeStockRoomRel",
+                "allOpenEvent":      this.allOpenAssetTypeStockRoom,
+                "clearEvent":        this.clearAssetTypeStockRoom,
+                "appliesToModule":   "appliesToGt"
+            },
+        ];
+    }
+
+    allOpenAssetTypeStockRoom(self, module) {
+        switch (module) {
+            case "assetTypeStockRoomComb":
+                self.gtDataSource.assetypeStockRoomRel = self.gtDataSource.assetTypeStockRoomList;
+                break;
+            default:
+                break;
+        }
+    }
+
+    clearAssetTypeStockRoom(self, module) {
+        switch (module) {
+            case "assetTypeStockRoomComb":
+                self.gtDataSource.assetypeStockRoomRel = [];
+                break;
+            default:
+                break;
+        }
     }
 
     getModulesToCheckModSpecificMotd() {
@@ -155,8 +226,23 @@ class MotdDetailController extends MotdController {
             this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly;
             this.loadMotdMemo(this.record.motdMtsn);
             this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.appliesToModuleProperties.GT.enabled;
+            this.gtDataSource.appliesToGt = this.record.appliesToGt == "T" || this.record.appliesToGt == true;
             this.initializeAttachmentBar();
         }, 0);
+    }
+
+    appliesToValueChanged(self, module) {
+        switch (module) {
+            case "GT":
+                self.gtDataSource.appliesToGt = self.record.appliesToGt == true;
+                if (self.gtDataSource.appliesToGt == false) {
+                    self.clearAssetTypeStockRoom(self, "assetTypeStockRoomComb");
+                }
+                break;
+            default:
+                break;
+        }
+        self.valueChanged();
     }
 
     valueChanged() {
@@ -190,30 +276,44 @@ class MotdDetailController extends MotdController {
         this.valueChanged();
     }
 
+    prepareAssetTypeStockRoomListString() {
+        let acGtsnList = [];
+        this.domain.gtAccessList.forEach(gtAccess => {
+            let assetTypeStockRoomDesc = this.prepareAssetTypeStockRoomDescString(gtAccess);
+            let rowIndex = this.gtDataSource.assetypeStockRoomRel.findIndex(item => item == assetTypeStockRoomDesc);
+            if (rowIndex > -1) {
+                acGtsnList.push(gtAccess.acGtsn);
+            }
+        });
+        let acGtsnListString = acGtsnList.join(",");
+        return acGtsnListString;
+    }
+
     saveData() {
         let params = {
             "motd": {
                 ...this.record,
-                "readEveryLogin":  this.record.readEveryLogin == true ? 'T' : 'F',
-                "expireDate":      this.record.expireDate,
-                "appliesToAc":     this.record.appliesToAc == true ? 'T' : 'F',
-                "appliesToCa":     this.record.appliesToCa == true ? 'T' : 'F',
-                "appliesToGt":     this.record.appliesToGt == true ? 'T' : 'F',
-                "appliesToIp":     this.record.appliesToIp == true ? 'T' : 'F',
-                "appliesToNc":     this.record.appliesToNc == true ? 'T' : 'F',
-                "appliesToRi":     this.record.appliesToRi == true ? 'T' : 'F',
-                "appliesToSn":     this.record.appliesToSn == true ? 'T' : 'F',
-                "appliesToSpc":    this.record.appliesToSpc == true ? 'T' : 'F',
-                "appliesToSr":     this.record.appliesToSr == true ? 'T' : 'F',
-                "appliesToAm":     this.record.appliesToAm == true ? 'T' : 'F',
-                "appliesToCh":     this.record.appliesToCh == true ? 'T' : 'F',
-                "appliesToTm":     this.record.appliesToTm == true ? 'T' : 'F',
-                "appliesToDm":     this.record.appliesToDm == true ? 'T' : 'F',
-                "appliesToDmv":    this.record.appliesToDmv == true ? 'T' : 'F',
-                "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
-                "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
-                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F',
-                "gMotdExt":        this.getParamForExtensionToSave(this.record)
+                "readEveryLogin":        this.record.readEveryLogin == true ? 'T' : 'F',
+                "expireDate":            this.record.expireDate,
+                "appliesToAc":           this.record.appliesToAc == true ? 'T' : 'F',
+                "appliesToCa":           this.record.appliesToCa == true ? 'T' : 'F',
+                "appliesToGt":           this.record.appliesToGt == true ? 'T' : 'F',
+                "appliesToIp":           this.record.appliesToIp == true ? 'T' : 'F',
+                "appliesToNc":           this.record.appliesToNc == true ? 'T' : 'F',
+                "appliesToRi":           this.record.appliesToRi == true ? 'T' : 'F',
+                "appliesToSn":           this.record.appliesToSn == true ? 'T' : 'F',
+                "appliesToSpc":          this.record.appliesToSpc == true ? 'T' : 'F',
+                "appliesToSr":           this.record.appliesToSr == true ? 'T' : 'F',
+                "appliesToAm":           this.record.appliesToAm == true ? 'T' : 'F',
+                "appliesToCh":           this.record.appliesToCh == true ? 'T' : 'F',
+                "appliesToTm":           this.record.appliesToTm == true ? 'T' : 'F',
+                "appliesToDm":           this.record.appliesToDm == true ? 'T' : 'F',
+                "appliesToDmv":          this.record.appliesToDmv == true ? 'T' : 'F',
+                "appliesToSpr":          this.record.appliesToSpr == true ? 'T' : 'F',
+                "appliesToSfe":          this.record.appliesToSfe == true ? 'T' : 'F',
+                "dmvUnrestricted":       this.record.dmvUnrestricted == true ? 'T' : 'F',
+                "appliesToGtStockRooms": this.prepareAssetTypeStockRoomListString(),
+                "gMotdExt":              this.getParamForExtensionToSave(this.record)
             }
         };
         delete params.motd.expireDateValue;

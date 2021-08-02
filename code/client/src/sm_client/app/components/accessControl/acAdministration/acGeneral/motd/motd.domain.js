@@ -1,4 +1,4 @@
-// LINT_TAG 566F7601AE6EC51ACB7F14F952307BD2BEDFD18A1CEE4431747936A895770123
+// LINT_TAG 908C8EE16EB96A5657BDB8DD84681FF1F1DB788CCC4D51C92B488142C18CFC85
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,8 @@ class MotdDomain {
         this.accessType = "";
         this.readOnly = false;
         this.allAttachmentBarSettings = [];
+        this.assetTypeStockRoomList = [];
+        this.gtAccessList = [];
     }
 
     clear () {
