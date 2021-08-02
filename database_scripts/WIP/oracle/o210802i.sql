@@ -5,7 +5,7 @@
        date: 08/02/2021
    versions: 10.0.0.16
       issue: TWJ-841
-       desc: New column USING_CA_TRACE in tables FME_TYPE and FME_TYPE_HIST
+       desc: New column ALLOW_CA_DOCUMENT_CREATION in tables FME_PWADMIN
 */
 
 set serveroutput on;
@@ -16,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210802h';
+  filename := 'o210802i';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
