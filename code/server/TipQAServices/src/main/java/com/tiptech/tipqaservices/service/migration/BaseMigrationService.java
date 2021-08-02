@@ -15,4 +15,11 @@ public class BaseMigrationService {
     protected <T> RecordAndStatus<T> getRecordAndStatus(Map<String, RecordAndStatus<T>> map, String key, T defaultRecord) {
         return  map.getOrDefault(key, new RecordAndStatus<>(defaultRecord, MigrationEnums.MigrationStatus.FAIL));
     }
+    protected <T, U> U validateImportedRecord(Map<String, RecordAndStatus<T>> map, String key, U value) {
+        if(value == null) {
+            return null;
+        }
+        RecordAndStatus status = map.getOrDefault(key, new RecordAndStatus<>(null, MigrationEnums.MigrationStatus.FAIL));
+        return status.getStatus() == MigrationEnums.MigrationStatus.PASS ? value: null;
+    }
 }

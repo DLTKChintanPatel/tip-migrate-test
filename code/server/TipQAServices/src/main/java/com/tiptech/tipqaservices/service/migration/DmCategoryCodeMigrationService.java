@@ -8,7 +8,9 @@ import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -40,6 +42,10 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
 
     @Autowired
     private UserInfo userInfo;
+
+    public static String getKey(DmCategory category) {
+        return category.getDmCategory();
+    }
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                List<String> dmCategoryCodes, List<String> businessUnitList) {
@@ -115,7 +121,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
             dmCategory.setDmCategoryPk(previousRecord.getDmCategoryPk());
             dmCategory.setBusinessUnit(previousRecord.getBusinessUnit());
             // Delete Existing Category to Approval relations when overwriting
-            dmCategoryDAO.deleteDmCatToApproval(previousRecord.getDmCategoryPk());
+            dmCategoryDAO.deleteDmCatToApprovals(previousRecord.getDmCategory(), businessUnitList);
         } else {
             dmCategory.setDmCategoryPk(0);
             dmCategory.setBusinessUnit(userInfo.getBusinessUnit());
@@ -144,15 +150,21 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Date currentDate = dateUtils.getCurrentDBDate();
             Map<String, DmCategory> existingCategoryCodeMap = getExistingDmCategoryCodeMap(resultantMigrationDTO.getDmCategoryList(), businessUnitList);
+            approvalGroupMigrationService.importBatch(importTracker, resultantMigrationDTO, businessUnitList);
             for (DmCategory dmCategory : resultantMigrationDTO.getDmCategoryList()) {
+                RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDmCategoryMap(), getKey(dmCategory), dmCategory);
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCategoryCodeMap.get(dmCategory.getDmCategory()) != null, importTracker);
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateDmCategory(dmCategory, currentDate, operationType, existingCategoryCodeMap, businessUnitList);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                         importTracker.logSaveSuccessful(recordType, dmCategory.getDmCategory(), operationType);
                     } catch (Exception ex) {
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         importTracker.logException(recordType, dmCategory.getDmCategory(), operationType, ex);
                     }
+                } else {
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

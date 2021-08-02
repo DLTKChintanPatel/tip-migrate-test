@@ -8,10 +8,13 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -42,6 +45,14 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
 
     @Autowired
     private DateUtils dateUtils;
+
+    public static String getKey(DmProcessReport report) {
+        return getKey(report.getRptHeader());
+    }
+
+    public static String getKey(String reportHeader) {
+        return reportHeader;
+    }
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                  List<String> dmProcessReportHeaderSet, List<String> businessUnitList) {
@@ -133,14 +144,20 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
             Date currentDate = dateUtils.getCurrentDBDate();
             Map<String, DmProcessReport> existingReportMap = getExistingDmProcessReportMap(resultantMigrationDTO.getDmProcessReportList(), businessUnitList);
             for (DmProcessReport dmProcessReport : resultantMigrationDTO.getDmProcessReportList()) {
+                RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDmProcessReportMap(), getKey(dmProcessReport), dmProcessReport);
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(dmProcessReport.getRptHeader()) != null, importTracker);
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateDmProcessReport(dmProcessReport, currentDate, operationType, existingReportMap);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                         importTracker.logSaveSuccessful(recordType, dmProcessReport.getRptHeader(), operationType);
                     } catch (Exception ex) {
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         importTracker.logException(recordType, dmProcessReport.getRptHeader(), operationType, ex);
                     }
+                } else {
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                    importTracker.logDuplicate(recordType, dmProcessReport.getRptHeader());
                 }
             }
         }

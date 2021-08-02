@@ -38,7 +38,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
     @Autowired
     DateUtils dateUtils;
 
-    private static String getKey(String description, String moduleType) {
+    public static String getKey(String description, String moduleType) {
         return description + "#" + moduleType;
     }
 

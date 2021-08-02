@@ -7,21 +7,29 @@ import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeExt;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.DmTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
+import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -31,7 +39,9 @@ import java.util.stream.Collectors;
 @Service(value = "DmTypeMigrationService")
 public class DmTypeMigrationService extends BaseMigrationService {
     final String recordType = "DM Type";
-
+    final String ImportExportKeyForList = "dmTypeList";
+    final List<String> screensForUILayout = Arrays.asList(
+            "dmParentDocument");
     @Autowired
     DMTypeDAO dmTypeDAO;
 
@@ -54,6 +64,12 @@ public class DmTypeMigrationService extends BaseMigrationService {
     AttachmentMigrationService attachmentMigrationService;
 
     @Autowired
+    CustomElementMigrationService customElementMigrationService;
+
+    @Autowired
+    CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
     MemoService memoService;
 
     @Autowired
@@ -62,8 +78,12 @@ public class DmTypeMigrationService extends BaseMigrationService {
     @Autowired
     DateUtils dateUtils;
 
-    private String getKey(String dmType) {
+    private static String getKey(String dmType) {
         return dmType;
+    }
+
+    public static String getKey(DmTypeMigrationDTO dmType) {
+        return getKey(dmType.getDmType().getDmTypeCode());
     }
 
     private String getRecordDetails(DmType type) {
@@ -92,9 +112,9 @@ public class DmTypeMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                               Set<String> dmTypes, List<String> businessUnitList) {
+                            Set<String> dmTypes, List<String> businessUnitList) {
         Set<String> filteredRecords = filterOutExportedRecords(exportTracker, dmTypes);
-        if(!filteredRecords.isEmpty()) {
+        if (!filteredRecords.isEmpty()) {
             try {
                 exportTracker.getDmTypeSet().addAll(filteredRecords);
                 List<String> typeList = new ArrayList<>(filteredRecords);
@@ -109,12 +129,16 @@ public class DmTypeMigrationService extends BaseMigrationService {
                     dmTypeMigrationDTO.setDmTypeCommentText(getMemoText(dmType.getCommentsMtsn(), dmType.getBusinessUnit()));
                     attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, dmType.getAttachmentGrp(), "DM", dmType.getBusinessUnit());
                     addNotificationTemplatesForType(dmType, notificationTemplates);
-                    // TODO: UI Layout
-                    if(!StringHelper.isNullorEmpty(dmType.getRptHeader())) {
+
+                    if (!StringHelper.isNullorEmpty(dmType.getRptHeader())) {
                         processReports.add(dmType.getRptHeader());
                     }
+
                     dmTypeMigrationDTO.setDmTypeToAprovalsList(approvalRelation.getOrDefault(dmType.getDmTypeCode(), new ArrayList<>()));
                     dmTypeMigrationDTO.setDmTypeToCatRelList(categoryRelation.getOrDefault(dmType.getDmTypeCode(), new ArrayList<>()));
+
+                    addDataSegmentsAndUILayout(resultantMigrationDTO, exportTracker, dmTypeMigrationDTO, dmType, businessUnitList);
+
                     resultantMigrationDTO.getDmTypeList().add(dmTypeMigrationDTO);
                 }
                 notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, "DM", businessUnitList);
@@ -128,7 +152,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
 
     private void addNotificationTemplatesForType(DmType dmType, Set<String> templateSet) {
         DmTypeExt ext = dmType.getDmTypeExt();
-        if(ext != null) {
+        if (ext != null) {
             if (!StringHelper.isNullorEmpty(ext.getNotiTempltEscalation())) {
                 templateSet.add(ext.getNotiTempltEscalation());
             }
@@ -142,7 +166,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
     }
 
     private String getMemoText(long mtsn, String businessUnit) {
-        if(mtsn > 0) {
+        if (mtsn > 0) {
             return memoService.getMemoText(new MemoRequestDTO("DM", "A", mtsn), businessUnit).getMemoHtml();
         }
         return null;
@@ -153,7 +177,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                                                                            List<String> typeList,
                                                                            List<String> businessUnitList) {
         List<DmTypeToAprovals> relations = dmTypeDAO.getDmTypeApprovalList(businessUnitList, typeList);
-        if(!relations.isEmpty()) {
+        if (!relations.isEmpty()) {
             approvalGroupMigrationService.exportBatch(
                     resultantMigrationDTO,
                     exportTracker,
@@ -169,7 +193,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                                                                    List<String> typeList,
                                                                    List<String> businessUnitList) {
         List<DmTypeToCatRel> relations = dmCategoryDAO.getDmTypeToCateRelList(businessUnitList, typeList);
-        if(!relations.isEmpty()) {
+        if (!relations.isEmpty()) {
             dmCategoryCodeMigrationService.exportBatch(
                     resultantMigrationDTO,
                     exportTracker,
@@ -180,9 +204,190 @@ public class DmTypeMigrationService extends BaseMigrationService {
         return ListUtils.groupList(relations, DmTypeToCatRel::getDmTypeCode);
     }
 
-    private void importRecordInBatch(ImportTracker importTracker,
-                                    List<DmTypeMigrationDTO> templateList,
-                                    List<String> businessUnitList) {
+    private void addDataSegmentsAndUILayout(ResultantMigrationDTO resultantMigrationDTO,
+                                            ExportTracker exportTracker,
+                                            DmTypeMigrationDTO dmTypeMigrationDTO,
+                                            DmType dmType,
+                                            List<String> businessUnitList) throws SQLException {
 
+        CustomElementsRelDTO relation = customDataCaptureService.getCustomElementsRelData(
+                dmType.getDmTypeCode(),
+                dmType.getDmTypePk(),
+                dmType.getRevision(),
+                "DM",
+                screensForUILayout,
+                dmType.getBusinessUnit());
+
+        if (!relation.getCustomElements().isEmpty() && "T".equals(exportTracker.getRequestParams().getExportDataSegments())) {
+            Set<Long> elementPks = relation.getCustomElements().stream().map(CustomElementDTO::getGUiElementsPk).collect(Collectors.toSet());
+            customElementMigrationService.exportBatch(resultantMigrationDTO, exportTracker, elementPks, "DM", businessUnitList);
+            dmTypeMigrationDTO.setgUiCustomRecords(relation.getgUiCustomRecords());
+            dmTypeMigrationDTO.setgUiRecordsToElementsList(relation.getgUiRecordsToElementsList());
+        }
+        if ("T".equals(exportTracker.getRequestParams().getIncludeUiConfig())) {
+            dmTypeMigrationDTO.setgUiLayoutList(relation.getgUiLayoutList());
+        }
+    }
+
+    public void importAllDmType(ImportTracker tracker, ResultantMigrationDTO migrationDTO) {
+        List<DmTypeMigrationDTO> recordList = migrationDTO.getDmTypeList();
+        if (!tracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && recordList != null
+                && !recordList.isEmpty()) {
+            tracker.getImportedNodeSet().add(ImportExportKeyForList);
+            try {
+                importRecordInBatch(tracker, migrationDTO, recordList);
+            } catch (Exception ex) {
+                tracker.getMigrationLoggerService()
+                        .error("Error occurred while processing DM types", ex);
+            }
+        }
+    }
+
+    private void importRecordInBatch(ImportTracker importTracker,
+                                     ResultantMigrationDTO migrationDTO,
+                                     List<DmTypeMigrationDTO> templateList) {
+        List<String> types = templateList.stream().map(DmTypeMigrationDTO::getDmType).map(DmType::getDmTypeCode).collect(Collectors.toList());
+        Map<String, RecordIdentityInfo> pkMap = dmTypeDAO.getDmTypeIdentityInfo(importTracker.getConfiguration().getBusinessUnitList(), types);
+        Map<String, RecordIdentityInfo> typeRevAndBuMap = dmTypeDAO.getDmTypeHistIdentityInfo(importTracker.getConfiguration().getBusinessUnitList(), types);
+        importChildEntityRecords(importTracker, migrationDTO);
+        for (DmTypeMigrationDTO dmTypeMigrationDTO : templateList) {
+            RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDmTypeMap(), getKey(dmTypeMigrationDTO), dmTypeMigrationDTO);
+            try {
+                importSingleDmType(importTracker, dmTypeMigrationDTO, pkMap, typeRevAndBuMap);
+//                importTracker.logSaveSuccessful(recordType, getRecordDetails(template), operationType);
+            } catch (Exception ex) {
+
+            }
+        }
+    }
+
+    private void importChildEntityRecords(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) {
+        try {
+            notificationTemplateMigrationService.importAllNotificationTemplates(migrationDTO, importTracker, importTracker.getConfiguration().getBusinessUnitList());
+            dmProcessReportMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+            approvalGroupMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+            dmCategoryCodeMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    private void importSingleDmType(ImportTracker importTracker, DmTypeMigrationDTO dmTypeMigrationDTO,
+                                    Map<String, RecordIdentityInfo> pkMap,
+                                    Map<String, RecordIdentityInfo> typeRevAndBuMap) {
+        DmType dmType = dmTypeMigrationDTO.getDmType();
+        RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDmTypeMap(), getKey(dmTypeMigrationDTO), dmTypeMigrationDTO);
+        RecordIdentityInfo pkInfo = pkMap.getOrDefault(dmType.getDmTypeCode(), null);
+        ImportTracker.OPERATION_TYPE operationType = getOperationType(pkInfo != null && pkInfo.getPk() > 0, importTracker);
+        RecordIdentityInfo revInfo = typeRevAndBuMap.getOrDefault(dmType.getDmTypeCode(), null);
+        try {
+            if (operationType == null) {
+                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                importTracker.logDuplicate(recordType, getRecordDetails(dmTypeMigrationDTO.getDmType()));
+            } else {
+                importDmTypeMainRecord(dmTypeMigrationDTO, pkInfo, revInfo, importTracker, operationType);
+                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                importDmTypeRelations(importTracker, dmTypeMigrationDTO, dmTypeMigrationDTO.getDmType(), operationType);
+                customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
+                        "DM",
+                        dmType.getDmTypeCode(),
+                        dmType.getDmTypePk(),
+                        dmType.getRevision(),
+                        dmType.getBusinessUnit(),
+                        dmType.getRevisionDate(),
+                        dmTypeMigrationDTO.getgUiCustomRecords(),
+                        dmTypeMigrationDTO.getgUiRecordsToElementsList(),
+                        dmTypeMigrationDTO.getgUiLayoutList(),
+                        importTracker);
+            }
+        } catch (Throwable ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    private void importDmTypeMainRecord(DmTypeMigrationDTO dmTypeMigrationDTO, RecordIdentityInfo pkInfo, RecordIdentityInfo revInfo,
+                                        ImportTracker importTracker, ImportTracker.OPERATION_TYPE operationType) throws Throwable {
+        DmType dmType = dmTypeMigrationDTO.getDmType();
+        String srcBusinessUnit = dmType.getBusinessUnit();
+        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE && pkInfo != null) {
+            dmType.setDmTypePk(pkInfo.getPk());
+        } else {
+            dmType.setDmTypePk(0);
+        }
+        String businessUnit = importTracker.getConfiguration().getBusinessUnit();
+        long revision = 1;
+        if (revInfo != null) {
+            revision = revInfo.getRevision() + 1;
+            businessUnit = revInfo.getBusinessUnit();
+        }
+
+        dmType.setRevision(revision);
+        dmType.setBusinessUnit(businessUnit);
+        DmTypeExt ext = dmType.getDmTypeExt();
+        if (ext != null) {
+            ext.setDmTypePk(dmType.getDmTypePk());
+            ext.setBusinessUnit(dmType.getBusinessUnit());
+            ext.setNotiTempltEscalation(validateNotificationTemplate(ext.getNotiTempltEscalation(), importTracker));
+            ext.setNotiTempltReassigned(validateNotificationTemplate(ext.getNotiTempltReassigned(), importTracker));
+            ext.setNotiTempltWarnUser(validateNotificationTemplate(ext.getNotiTempltWarnUser(), importTracker));
+        }
+        dmType.setRevisionDate(dateUtils.getCurrentDBDate());
+        dmType.setRevisedBy(utilService.getCurrentLoginId());
+        dmType.setRptHeader(validateImportedRecord(importTracker.getRecordMapForImport().getDmProcessReportMap(),
+                dmType.getRptHeader(), dmType.getRptHeader()));
+        if (!StringHelper.isNullorEmpty(dmTypeMigrationDTO.getDmTypeCommentText())) {
+            memoService.saveMemoHtml("DM", businessUnit, dmTypeMigrationDTO.getDmTypeCommentText(), 0L);
+        }
+        dmType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, dmType.getAttachmentGrp(), "DM", srcBusinessUnit));
+        dmTypeDAO.saveOrUpdateDmType(dmType);
+        importTracker.logSaveSuccessful(recordType, getRecordDetails(dmType), operationType);
+    }
+
+    private void importDmTypeRelations(ImportTracker tracker, DmTypeMigrationDTO dmTypeMigrationDTO, DmType importedDmType,
+                                       ImportTracker.OPERATION_TYPE mainRecordOperationType) {
+        try {
+            importDmTypeToCatRelation(tracker, dmTypeMigrationDTO.getDmTypeToCatRelList(), importedDmType, mainRecordOperationType);
+            importDmTypeToApprRelation(tracker, dmTypeMigrationDTO.getDmTypeToAprovalsList(), importedDmType, mainRecordOperationType);
+        } catch (Throwable ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    private void importDmTypeToCatRelation(ImportTracker tracker, List<DmTypeToCatRel> dmTypeToCatRelList,
+                                           DmType importedDmType,
+                                           ImportTracker.OPERATION_TYPE mainRecordOperationType) throws Throwable {
+        if(mainRecordOperationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+            dmTypeDAO.deleteDmTypeRelations(tracker.getConfiguration().getBusinessUnitList(),
+                    importedDmType.getDmTypeCode(), "dmTypeCode", DmTypeToCatRel.class);
+        }
+        for(DmTypeToCatRel rel: dmTypeToCatRelList) {
+            if(validateImportedRecord(tracker.getRecordMapForImport().getDmCategoryMap(), rel.getDmCategory(), rel.getDmCategory()) != null) {
+                rel.setDmTypeToCatRelPk(0);
+                rel.setBusinessUnit(tracker.getConfiguration().getBusinessUnit());
+                dmTypeDAO.saveOrUpdateDmTypeToCatRel(rel);
+            }
+        }
+    }
+    private void importDmTypeToApprRelation(ImportTracker tracker, List<DmTypeToAprovals> dmTypeToApprovals,
+                                           DmType importedDmType,
+                                           ImportTracker.OPERATION_TYPE mainRecordOperationType) throws Throwable {
+        if(mainRecordOperationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+            dmTypeDAO.deleteDmTypeRelations(tracker.getConfiguration().getBusinessUnitList(),
+                    importedDmType.getDmTypeCode(), "dmTypeCode", DmTypeToAprovals.class);
+        }
+        for(DmTypeToAprovals rel: dmTypeToApprovals) {
+            if(validateImportedRecord(tracker.getRecordMapForImport().getApprovalGroupsMap(), rel.getApprovalGroup(), rel.getApprovalGroup()) != null) {
+                rel.setDmTypeToAprovalsPk(0);
+                rel.setBusinessUnit(tracker.getConfiguration().getBusinessUnit());
+                dmTypeDAO.saveOrUpdateDmTypeToApprovals(rel);
+            }
+        }
+    }
+
+    private String validateNotificationTemplate(String template, ImportTracker tracker) {
+        return validateImportedRecord(tracker.getRecordMapForImport().getNotificationTemplateMap(),
+                NotificationTemplateMigrationService.getKey(template, "DM"),
+                template);
     }
 }

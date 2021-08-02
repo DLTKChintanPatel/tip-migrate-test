@@ -248,6 +248,32 @@ public class DMCategoryDAO extends BaseDAO {
         return true;
     }
 
+    public boolean deleteDmCatToApprovals(String dmCategory, List<String> buList) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "dmCategory", dmCategory));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+            List<DmCatToAprovals> relations = queryList(DmCatToAprovals.class, conditions, session);
+            if(relations != null && !relations.isEmpty()) {
+                for(DmCatToAprovals record: relations) {
+                    session.delete(record);
+                }
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return true;
+    }
+
     //#END DmCatToAprovals CRUD
 
     public DmCategory getDMCategory(List<String> businessUnitList, long dmCategoryPk, String rstatus) {
