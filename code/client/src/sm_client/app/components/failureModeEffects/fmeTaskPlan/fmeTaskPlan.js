@@ -1,4 +1,4 @@
-// LINT_TAG BB290F22AF5CC3B8A3AAD6AABE657A4BBFB198F84A17ABAA2AFA410380423275
+// LINT_TAG FBC1A56707234D0E5FB8C72253D408F987DF96AE57A51A56E4032FFD2F6EBB69
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,6 +9,10 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 import fmeTaskPlanComponent from './fmeTaskPlan.component';
 import FmeTaskPlanService from './fmeTaskPlan.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
+import DetectionControlFindForm from '../../common/detectionControlFindForm/detectionControlFindForm';
+import PreventionControlFindForm from '../../common/preventionControlFindForm/preventionControlFindForm';
+import FailureModeFindForm from '../../common/failureModeFindForm/failureModeFindForm';
 
 let fmeTaskPlan = angular.module('fmeTaskPlan', [
     'dx',
@@ -17,7 +21,11 @@ let fmeTaskPlan = angular.module('fmeTaskPlan', [
     'ngSanitize',
     'linkedcacreationprompt',
     ZoomMemoForm.name,
-    Grid.name
+    Grid.name,
+    LoginIdFindForm.name,
+    DetectionControlFindForm.name,
+    PreventionControlFindForm.name,
+    FailureModeFindForm.name
 ]).config(($stateProvider, $urlRouterProvider) => {
     $urlRouterProvider.otherwise('/');
     $stateProvider.state('app.failuremodeeffects.fmetaskplan', {

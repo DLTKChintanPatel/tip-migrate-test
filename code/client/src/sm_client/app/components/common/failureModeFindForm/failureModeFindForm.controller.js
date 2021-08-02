@@ -1,4 +1,4 @@
-// LINT_TAG 17C6DDF6F59976DEBAE9DEC247BA25AD233A914DAD618E1218D769720D19AD18
+// LINT_TAG 55330E4234A4398984A7D396997830ABC59B839D726384BD1F212CB4C5252209
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -32,7 +32,7 @@ class FailureModeFindFormController {
                 'max-height': '100%'
             });
         });
-        this.failureModeListGridConfig = this.getFailureModeListGridConfig();
+        this.failureModeListGridConfig = this.getFailureModeListGridConfig(this);
         this.failureModeListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
@@ -58,14 +58,14 @@ class FailureModeFindFormController {
         let params = {
             "failureMode":  this.findForm.failureMode,
             "RStatus":      'A',
-            "businessUnit": this.userData.businessUniit
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.getFailureModeList( params ).then( data =>{
             if ( data.data.message ) {
                 angular.element( '#failureModeQuery' ).modal( 'hide' );
-                this.messageDialogBoxService(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.failureModeListGridData = data.data.list;
+                this.failureModeListGridData = data.data.failureModeList;
                 if ( !this.failureModeListGridData || !( this.failureModeListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
                 } else if (this.failureModeListGridData.length > 0) {
@@ -76,9 +76,9 @@ class FailureModeFindFormController {
         angular.element('#failureModeListTab').trigger( 'click' );
     }
 
-    getFailureModeListGridConfig () {
+    getFailureModeListGridConfig (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getFailureModeListGridColumns( this.vari[0] );
+        gridConfig.columns = self.getFailureModeListGridColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
@@ -89,7 +89,7 @@ class FailureModeFindFormController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            if (blffc.multi) {
+            if (self.multi) {
                 e.component.option("selection.mode", 'multiple');
                 e.component.option("selection.allowSelectAll", true);
                 e.component.option("selection.selectAllMode", 'allPages');
@@ -99,16 +99,16 @@ class FailureModeFindFormController {
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes(0);
-                this.failureModeRowData = e.component.getSelectedRowsData()[0];
+                self.failureModeRowData = e.component.getSelectedRowsData()[0];
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.failureModeRowData = e.data;
-            if (!blffc.multi) {
+            self.failureModeRowData = e.data;
+            if (!self.multi) {
                 if (gridDoubleClick(e)) {
-                    this.timeout(() => {
-                        this.clickFailureModeOkFunction();
+                    self.timeout(() => {
+                        self.clickFailureModeOkFunction();
                     }, 0);
                 }
             }
@@ -120,8 +120,8 @@ class FailureModeFindFormController {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'failureModeCode',
-                "caption":   lang.DETECTION_CONTROL
+                "dataField": 'failureMode',
+                "caption":   lang.FAILURE_MODE
             },
             {
                 "alignment": 'center',

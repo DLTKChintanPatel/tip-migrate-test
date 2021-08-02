@@ -1,4 +1,4 @@
-// LINT_TAG 836D1E935B26BFA419B5495F83C88CF13FDD1AC1604A39D8D14A41D9306CC34C
+// LINT_TAG FDDC3F13030A9F25FFB79FF137CFC31EB2A241A4602C3EBC620FE4B5C0A10180
 'use strict';
 import $log from 'hlog';
 import FailureModeController from '../failureMode.controller';
@@ -6,15 +6,13 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class FailureModeListController extends FailureModeController {
-    constructor(failureModeListService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $location, $timeout, failuremodeservice, messageDialogBoxService) {
-        super(failureModeListService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(failureModeListService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(failureModeListService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.failureModeListService = failureModeListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.failureModeService = failuremodeservice;
         this.domain = failuremodedomain;
 
         this.isFilteredOrSorted = false;
@@ -65,7 +63,7 @@ class FailureModeListController extends FailureModeController {
                 $log.info('filter', filter);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                if (self.domain.currentRecordIndex < 0) {
+                if (!self.domain.currentRecordIndex || self.domain.currentRecordIndex < 0) {
                     e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
@@ -121,7 +119,7 @@ class FailureModeListController extends FailureModeController {
     }
 
     changeSelectedRow() {
-        let dataGrid = getGridInstance(this.fmeVoidGridContainer);
+        let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows([ this.domain.currentSelectedRecord ]);
         this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
     }
