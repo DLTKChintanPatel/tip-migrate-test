@@ -12,7 +12,7 @@
     </id>
     <one-to-one name="srPartNumberStatusAudit" constrained="true"/>
     <property name="srPartNumberStatusPk" type="long">
-      <column name="SR_PART_NUMBER_STATUS_PK" precision="10" scale="0">
+      <column name="SR_PART_NUMBER_STATUS_PK" precision="10" scale="0" not-null="true">
         <comment>Pk of main record for which history is being created</comment>
       </column>
     </property>

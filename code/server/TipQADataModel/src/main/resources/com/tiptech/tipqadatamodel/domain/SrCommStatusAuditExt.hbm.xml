@@ -5,14 +5,14 @@
   <class name="com.tiptech.tipqadatamodel.domain.SrCommStatusAuditExt" optimistic-lock="version" table="SR_COMM_STATUS_AUDIT_EXT">
     <comment>Supplier to Commodity Code Relationship History Extension Table. Each Supplier revision can be associated to multiple Commodity.</comment>
     <id name="srCommodityStatusAuditPk" type="long">
-      <column name="SR_COMMODITY_STATUS_AUDIT_PK" precision="10" scale="0"/>
+      <column name="SR_COMMODITY_STATUS_AUDIT_PK" precision="10" scale="0" not-null="true"/>
       <generator class="foreign">
         <param name="property">srCommodityStatusAudit</param>
       </generator>
     </id>
     <one-to-one name="srCommodityStatusAudit" constrained="true"/>
     <property name="srCommodityStatusPk" type="long">
-      <column name="SR_COMMODITY_STATUS_PK" precision="10" scale="0">
+      <column name="SR_COMMODITY_STATUS_PK" precision="10" scale="0" not-null="true">
         <comment>Pk of main record for which history is being created</comment>
       </column>
     </property>
