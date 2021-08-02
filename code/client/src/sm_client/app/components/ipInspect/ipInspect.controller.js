@@ -1,4 +1,4 @@
-// LINT_TAG B3A98562C5FA90185213BD805096DD56178C4D8137896C6FB096D3010A099929
+// LINT_TAG 6A5F7DE43052E06DD9384B48D9C24ADF3F40C1313BE140CFB4E6039AC31CBD5F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -539,16 +539,19 @@ class IpInspectController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay( elementToView ) {
+    prepareElementToDisplay( elementToView, isFieldReadOnly = false ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
         //Convert String to JSON object
         if (elementToView.attributes) {
@@ -4522,6 +4525,7 @@ class IpInspectController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
@@ -4609,6 +4613,7 @@ class IpInspectController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -5492,6 +5497,22 @@ class IpInspectController extends ComponentController {
                 resolve( true );
             }
         });
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
     }
 }
 

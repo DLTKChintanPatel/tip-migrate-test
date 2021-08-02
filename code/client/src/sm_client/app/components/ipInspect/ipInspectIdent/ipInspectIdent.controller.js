@@ -1,4 +1,4 @@
-// LINT_TAG F682365AC7854D615554D942FED95485EBA0C2FB2D4AEDE00AE27C165FCE7C20
+// LINT_TAG 5F5E5C6086178067067329706AEE9E7B29AEE2CBBE70BF2A6985156DB92A5B3D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -98,6 +98,10 @@ class IpInspectIdentController extends IpInspectController {
 
         $scope.$on('SAVE_CONFIGURATION', function () {
             self.saveConfiguration();
+        });
+
+        $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
+            self.dataModified();
         });
 
         var displayAdminPane = false;
@@ -2006,7 +2010,7 @@ class IpInspectIdentController extends IpInspectController {
                 } else {
                     let newElementToAdd = angular.copy( selectedElements[i] );
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay( newElementToAdd );
+                    this.prepareElementToDisplay( newElementToAdd, true );
                     this.adminDrawerView.push( newElementToAdd );
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -2020,11 +2024,12 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay( elementToView ) {
+    prepareElementToDisplay( elementToView, isFieldReadOnly = false ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        isFieldReadOnly = isFieldReadOnly || this.isFromIpUiConfig;
+        elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -2044,6 +2049,9 @@ class IpInspectIdentController extends IpInspectController {
 
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
 
         if (this.name == "ipInspectIdent") {
@@ -2071,16 +2079,16 @@ class IpInspectIdentController extends IpInspectController {
             //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
             elementToView.attachmentSaveEvent = ( ) => {
                 this[elementToView.ngChangeEventName]( );
             };
         }
     }
 
-    getAttachmentSettings() {
+    getAttachmentSettings(isFieldReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          isFieldReadOnly,
             "moduleType":          "IP",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
