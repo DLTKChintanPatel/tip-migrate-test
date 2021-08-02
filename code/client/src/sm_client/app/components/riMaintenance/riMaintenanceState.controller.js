@@ -1,4 +1,4 @@
-// LINT_TAG 15FE12EF48947D14C1D9909B9915EFD1D18131EA5EB91D7F2F89ADE8665E7041
+// LINT_TAG A6A235417A724182475A863B62CCCBBDB8FA656017F8DCCE8D8A8FBF0DEA7642
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -236,15 +236,26 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     deleteRecord () {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.doDeleteRecord();
+                this.doDeleteOrReactivateRecord();
             }
         });
     }
 
-    doDeleteRecord () {
+    reactivateSelectedRecord () {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].RECEIVING_INSPECTION_MAINTENANCE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.doDeleteOrReactivateRecord(true);
+            }
+        });
+    }
+
+    doDeleteOrReactivateRecord (reactivate) {
         if (!this.domain.recordIsEdited && !this.domain.subrecordIsEdited) {
             let params = {
                 "risn":         this.domain.currentSelectedRI.risn,
+                "rStatus":      reactivate ? "A" : "I",
                 "businessUnit": this.userData.businessUnit
             };
             this.riMaintenanceService.deleteRiRecord(params).then(data => {
