@@ -1,4 +1,4 @@
-// LINT_TAG D970A44ECDAB1FA28FF408F7A3F5DD954804AFB5E1EC666B11805626DC269EF4
+// LINT_TAG 55E72AA7DCA40C32E34BCB998042F1BC341E4DBEB17ADF4368E535A08831A96
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2096,6 +2096,12 @@ class CorrectiveActionController extends ComponentController {
                     }
                 }
             } );
+        } else {
+            //if we have an CA record and an elementIdList without an casn, we are creating a record
+            //Call clearCustomDataElementValues to populate the custom data elements with their default values.
+            if ( this.domain.getCaRecord() && elementIdList.length > 0) {
+                this.clearCustomDataElementValues(elementIdList);
+            }
         }
     }
 
