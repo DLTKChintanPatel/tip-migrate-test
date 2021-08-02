@@ -1,4 +1,4 @@
-// LINT_TAG 95BAEA2138C06C618F9D3811BA6BD2CE6BAFF0748F564173F627D73E82221D93
+// LINT_TAG 710B6C731A7601D7FA6F2DCD69AB02E45DADF1E69BC054EEA8497C2738F0D3AC
  // LINT_TAG E5ADBF232BAB92358EBFBC9EA04807FE6630FA36D06DB7EB5AA01A3F3C83B14A
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -26,8 +26,53 @@ public class GtMasterDTO extends GtMaster implements GtMasterIF {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date pmDueDate;
     private List<CustomDataDTO> additionalFields;
+    private String primaryLocationContact;
+    private String secondaryLocationContact;
+    private String alternateLocationContact;
+    private String gtPrimaryLocationContact;
+    private String gtSecondaryLocationContact;
 
     public GtMasterDTO() {
+    }
+
+    public String getGtPrimaryLocationContact() {
+        return gtPrimaryLocationContact;
+    }
+
+    public void setGtPrimaryLocationContact(String gtPrimaryLocationContact) {
+        this.gtPrimaryLocationContact = gtPrimaryLocationContact;
+    }
+
+    public String getGtSecondaryLocationContact() {
+        return gtSecondaryLocationContact;
+    }
+
+    public void setGtSecondaryLocationContact(String gtSecondaryLocationContact) {
+        this.gtSecondaryLocationContact = gtSecondaryLocationContact;
+    }
+
+    public String getPrimaryLocationContact() {
+        return primaryLocationContact;
+    }
+
+    public void setPrimaryLocationContact(String primaryLocationContact) {
+        this.primaryLocationContact = primaryLocationContact;
+    }
+
+    public String getSecondaryLocationContact() {
+        return secondaryLocationContact;
+    }
+
+    public void setSecondaryLocationContact(String secondaryLocationContact) {
+        this.secondaryLocationContact = secondaryLocationContact;
+    }
+
+    public String getAlternateLocationContact() {
+        return alternateLocationContact;
+    }
+
+    public void setAlternateLocationContact(String alternateLocationContact) {
+        this.alternateLocationContact = alternateLocationContact;
     }
 
     public Date getPmDueDate() {
