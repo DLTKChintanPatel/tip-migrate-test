@@ -7,7 +7,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +27,7 @@ import java.util.stream.Collectors;
 @Service(value = "NotificationTemplateMigrationService")
 public class NotificationTemplateMigrationService extends BaseMigrationService {
     final String ImportExportKeyForList = "notificationTemplateList";
-    final String recordType = "Notification Template";
+    final static String recordType = "Notification Template";
 
     @Autowired
     NotificationTemplateDAO notificationTemplateDAO;
@@ -36,8 +38,12 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
     @Autowired
     DateUtils dateUtils;
 
-    private String getKey(String description, String moduleType) {
+    private static String getKey(String description, String moduleType) {
         return description + "#" + moduleType;
+    }
+
+    public static String getKey(GNotificationTemplate template) {
+        return getKey(template.getDescription(), template.getModuleType());
     }
 
     private String getRecordDetails(GNotificationTemplate template) {
@@ -142,8 +148,10 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
         Pair<Long, String> existingTemplatePkAndBusinessUnit = existingTemplateMapForModule
                 .getOrDefault(template.getDescription(), new Pair<>(0L, importTracker.getConfiguration().getBusinessUnit()));
         ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTemplatePkAndBusinessUnit.getLeft() != 0, importTracker);
+        RecordAndStatus<GNotificationTemplate> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getNotificationTemplateMap(), getKey(template), template);
         if (operationType == null) {
             importTracker.logDuplicate(recordType, getRecordDetails(template));
+            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
         } else {
             if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
                 template.setgNotificationTemplatePk(existingTemplatePkAndBusinessUnit.getLeft());
@@ -156,8 +164,10 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
             template.setRevisedBy(utilService.getCurrentLoginId());
             try {
                 notificationTemplateDAO.saveNotificationTemplate(template);
+                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 importTracker.logSaveSuccessful(recordType, getRecordDetails(template), operationType);
             } catch (Exception ex) {
+                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                 importTracker.logException(recordType, getRecordDetails(template), operationType, ex);
             }
         }

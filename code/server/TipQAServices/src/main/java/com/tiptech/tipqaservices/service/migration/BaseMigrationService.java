@@ -2,10 +2,17 @@
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
+
+import java.util.Map;
 
 public class BaseMigrationService {
     protected ImportTracker.OPERATION_TYPE getOperationType(boolean recordExists, ImportTracker tracker) {
         return !recordExists ? ImportTracker.OPERATION_TYPE.INSERT
                     : (tracker.getConfiguration().isOverwriteIfRecordExists() ? ImportTracker.OPERATION_TYPE.OVERWRITE: null);
+    }
+    protected <T> RecordAndStatus<T> getRecordAndStatus(Map<String, RecordAndStatus<T>> map, String key, T defaultRecord) {
+        return  map.getOrDefault(key, new RecordAndStatus<>(defaultRecord, MigrationEnums.MigrationStatus.FAIL));
     }
 }

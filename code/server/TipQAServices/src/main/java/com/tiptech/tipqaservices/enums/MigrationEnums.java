@@ -48,4 +48,11 @@ public final class MigrationEnums {
             return this.fileName;
         }
     }
+
+    public enum MigrationStatus {
+        PASS,
+        IN_PROGRESS,
+        FAIL,
+        UNVISITED
+    }
 }

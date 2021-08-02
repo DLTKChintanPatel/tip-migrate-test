@@ -25,6 +25,7 @@ public class ImportTracker {
     private String temporaryExtractDirPath;
     private Map<Long, Long> elementExportIdToImportId = new HashMap<>();
     private Set<String> importedNodeSet = new HashSet<>();
+    private RecordMapForImport recordMapForImport = new RecordMapForImport();
     private Map<String, List<MigrationAttachmentDTO>> attachmentListByAttachmentKey = new HashMap<>();
     private Map<String, Long> importedAttachmentGrpMap = new HashMap<>();
     private ImportConfiguration configuration = new ImportConfiguration();
@@ -60,6 +61,14 @@ public class ImportTracker {
 
     public void setImportedNodeSet(Set<String> importedNodeSet) {
         this.importedNodeSet = importedNodeSet;
+    }
+
+    public RecordMapForImport getRecordMapForImport() {
+        return recordMapForImport;
+    }
+
+    public void setRecordMapForImport(RecordMapForImport recordMapForImport) {
+        this.recordMapForImport = recordMapForImport;
     }
 
     public ImportConfiguration getConfiguration() {

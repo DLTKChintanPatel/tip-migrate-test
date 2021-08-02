@@ -95,11 +95,14 @@ import com.tiptech.tipqaservices.dto.migration.GSamplePlanMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportConfiguration;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.MigrationAttachmentDTO;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
+import com.tiptech.tipqaservices.dto.migration.RecordMapForImport;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.migration.ApqTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.AttachmentMigrationService;
 import com.tiptech.tipqaservices.service.migration.DmTypeMigrationService;
+import com.tiptech.tipqaservices.service.migration.NotificationTemplateMigrationService;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -120,6 +123,8 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
@@ -739,43 +744,61 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApqTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.ApqType.getFileName());
     }
 
+    private <T> void setMigrationObjectListForImport(ResultantMigrationDTO migrationDTO,
+                                                     ImportTracker tracker,
+                                                     MigrationEnums.BU_MIGRATION_OBJECTS type,
+                                                     Class<T> className,
+                                                     BiConsumer<ResultantMigrationDTO, List<T>> setterOfMigrationDTO,
+                                                     BiConsumer<RecordMapForImport, Map<String, RecordAndStatus<T>>> setterOfRecordMap,
+                                                     Function<T, String> keyGetter) throws IOException, ClassNotFoundException {
+        String directory = tracker.getTemporaryExtractDirPath();
+        List<T> list = readListFromFile(directory, type.getFileName() + ".json", className);
+        if(setterOfMigrationDTO != null) {
+            setterOfMigrationDTO.accept(migrationDTO, list);
+        }
+        RecordMapForImport recordMap = tracker.getRecordMapForImport();
+        if(recordMap != null && setterOfRecordMap != null && keyGetter != null) {
+            setterOfRecordMap.accept(tracker.getRecordMapForImport(), RecordMapForImport.convertToListToRecordMap(list, keyGetter));
+        }
+    }
+
     public void populateMigrationDtoFromExtractedFolder(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) throws IOException, ClassNotFoundException {
-        String directory = importTracker.getTemporaryExtractDirPath();
-        migrationDTO.setNotificationTemplateList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GNotificationTemplate.getFileName() + ".json", GNotificationTemplate.class));
-        migrationDTO.setgTaskCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GTaskCode.getFileName() + ".json", GTaskCode.class));
-        migrationDTO.setgCauseCodesList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GCauseCodes.getFileName() + ".json", GCauseCodes.class));
-        migrationDTO.setgComplaintCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GComplaintCode.getFileName() + ".json", GComplaintCode.class));
-        migrationDTO.setgCategoryList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GCategory.getFileName() + ".json", GCategory.class));
-        migrationDTO.setgCaCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GCaCode.getFileName() + ".json", GCaCode.class));
-        migrationDTO.setNcTaskPlanTemplateUpperList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.NcTaskPlanTemplateUpper.getFileName() + ".json", NcTaskPlanTemplateUpper.class));
-        migrationDTO.setNcTaskPlanTemplateLowerList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.NcTaskPlanTemplateLower.getFileName() + ".json", NcTaskPlanTemplateLower.class));
-        migrationDTO.setgDefectLocationList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GDefectLocation.getFileName() + ".json", GDefectLocation.class));
-        migrationDTO.setApprGroupList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroups.getFileName() + ".json", GApprGroups.class));
-        migrationDTO.setApprGroupsToLoginRelList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroupsToLoginRel.getFileName() + ".json", GApprGroupsToLoginRel.class));
-        migrationDTO.setDmCategoryList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmCategory.getFileName() + ".json", DmCategory.class));
-        migrationDTO.setDmProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmProcessReport.getFileName() + ".json", DmProcessReport.class));
-        migrationDTO.setDefectCodesList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GDefectCodes.getFileName() + ".json", GDefectCodes.class));
-        migrationDTO.setClassCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GClassCode.getFileName() + ".json", GClassCode.class));
-        migrationDTO.setgAutoLevelList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GAutoLevelMigrationDTO.getFileName() + ".json", GAutoLevelMigrationDTO.class));
-        migrationDTO.setgSampleLevelList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GSampleLevelMigrationDTO.getFileName() + ".json", GSampleLevelMigrationDTO.class));
-        migrationDTO.setgAqlSampleList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GAqlSampleMigrationDTO.getFileName() + ".json", GAqlSampleMigrationDTO.class));
-        migrationDTO.setgSamplePlanList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GSamplePlanMigrationDTO.getFileName() + ".json", GSamplePlanMigrationDTO.class));
-        migrationDTO.setgOperationStatusList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GOperationStatus.getFileName() + ".json", GOperationStatus.class));
-        migrationDTO.setChSourceCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ChSource.getFileName() + ".json", ChSource.class));
-        migrationDTO.setSrQicCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.SrQICCodes.getFileName() + ".json", SrQICCodes.class));
-        migrationDTO.setgTaskPlanTemplateUpperList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GTaskPlanTemplateUpper.getFileName() + ".json", GTaskPlanTemplateUpper.class));
-        migrationDTO.setgProcessCodesList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GProcessCodes.getFileName() + ".json", GProcessCodes.class));
-        migrationDTO.setgStandardTextList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GStandardText.getFileName() + ".json", GStandardText.class));
-        migrationDTO.setCaTaskPlanTemplateUpperList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateUpper.getFileName() + ".json", CaTaskPlanTemplateUpper.class));
-        migrationDTO.setGtToolFamilyList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily.getFileName() + ".json", GtToolFamily.class));
-        migrationDTO.setGtStockRoomList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom.getFileName() + ".json", GtStockRoom.class));
-        migrationDTO.setCaProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport.getFileName() + ".json", CaProcessReport.class));
-        migrationDTO.setAttachments(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO.getFileName() + ".json", MigrationAttachmentDTO.class));
-        migrationDTO.setApqProcessReportList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport.getFileName() + ".json", ApqProcessReport.class));
-        migrationDTO.setgFactoryCodeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.GFactoryCode.getFileName() + ".json", GFactoryCode.class));
-        migrationDTO.setCustomElementsList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.CustomElementDTO.getFileName() + ".json", CustomElementDTO.class));
-        migrationDTO.setDmTypeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.DmType.getFileName() + ".json", DmTypeMigrationDTO.class));
-        migrationDTO.setApqTypeList(readListFromFile(directory, MigrationEnums.BU_MIGRATION_OBJECTS.ApqType.getFileName() + ".json", ApqTypeMigrationDTO.class));
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GNotificationTemplate, GNotificationTemplate.class, ResultantMigrationDTO::setNotificationTemplateList, RecordMapForImport::setNotificationTemplateMap, NotificationTemplateMigrationService::getKey);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GTaskCode, GTaskCode.class, ResultantMigrationDTO::setgTaskCodeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GCauseCodes, GCauseCodes.class, ResultantMigrationDTO::setgCauseCodesList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GComplaintCode, GComplaintCode.class, ResultantMigrationDTO::setgComplaintCodeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GCategory, GCategory.class, ResultantMigrationDTO::setgCategoryList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GCaCode, GCaCode.class, ResultantMigrationDTO::setgCaCodeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.NcTaskPlanTemplateUpper, NcTaskPlanTemplateUpper.class, ResultantMigrationDTO::setNcTaskPlanTemplateUpperList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.NcTaskPlanTemplateLower, NcTaskPlanTemplateLower.class, ResultantMigrationDTO::setNcTaskPlanTemplateLowerList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GDefectLocation, GDefectLocation.class, ResultantMigrationDTO::setgDefectLocationList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroups, GApprGroups.class, ResultantMigrationDTO::setApprGroupList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroupsToLoginRel, GApprGroupsToLoginRel.class, ResultantMigrationDTO::setApprGroupsToLoginRelList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.DmCategory, DmCategory.class, ResultantMigrationDTO::setDmCategoryList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.DmProcessReport, DmProcessReport.class, ResultantMigrationDTO::setDmProcessReportList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GDefectCodes, GDefectCodes.class, ResultantMigrationDTO::setDefectCodesList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GClassCode, GClassCode.class, ResultantMigrationDTO::setClassCodeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GAutoLevelMigrationDTO, GAutoLevelMigrationDTO.class, ResultantMigrationDTO::setgAutoLevelList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GSampleLevelMigrationDTO, GSampleLevelMigrationDTO.class, ResultantMigrationDTO::setgSampleLevelList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GAqlSampleMigrationDTO, GAqlSampleMigrationDTO.class, ResultantMigrationDTO::setgAqlSampleList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GSamplePlanMigrationDTO, GSamplePlanMigrationDTO.class, ResultantMigrationDTO::setgSamplePlanList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GOperationStatus, GOperationStatus.class, ResultantMigrationDTO::setgOperationStatusList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ChSource, ChSource.class, ResultantMigrationDTO::setChSourceCodeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.SrQICCodes, SrQICCodes.class, ResultantMigrationDTO::setSrQicCodeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GTaskPlanTemplateUpper, GTaskPlanTemplateUpper.class, ResultantMigrationDTO::setgTaskPlanTemplateUpperList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GProcessCodes, GProcessCodes.class, ResultantMigrationDTO::setgProcessCodesList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GStandardText, GStandardText.class, ResultantMigrationDTO::setgStandardTextList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateUpper, CaTaskPlanTemplateUpper.class, ResultantMigrationDTO::setCaTaskPlanTemplateUpperList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily, GtToolFamily.class, ResultantMigrationDTO::setGtToolFamilyList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom, GtStockRoom.class, ResultantMigrationDTO::setGtStockRoomList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport, CaProcessReport.class, ResultantMigrationDTO::setCaProcessReportList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO, MigrationAttachmentDTO.class, ResultantMigrationDTO::setAttachments, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport, ApqProcessReport.class, ResultantMigrationDTO::setApqProcessReportList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GFactoryCode, GFactoryCode.class, ResultantMigrationDTO::setgFactoryCodeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CustomElementDTO, CustomElementDTO.class, ResultantMigrationDTO::setCustomElementsList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.DmType, DmTypeMigrationDTO.class, ResultantMigrationDTO::setDmTypeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ApqType, ApqTypeMigrationDTO.class, ResultantMigrationDTO::setApqTypeList, null, null);
+
         System.out.println(migrationDTO);
     }
 
