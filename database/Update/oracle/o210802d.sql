@@ -8,8 +8,6 @@
    desc: Updated column length,Nullability, Droping unnecessary columns.
 */
 
-set serveroutput on;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
