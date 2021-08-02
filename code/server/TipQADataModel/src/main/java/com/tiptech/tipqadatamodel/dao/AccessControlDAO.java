@@ -662,19 +662,21 @@ public class AccessControlDAO extends BaseDAO {
 
             List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
             for(AcIdSecgrpRel group : insertedSecurityGroups){
-                AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
-                SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
-                PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
-                group.setAcIdSecgrpRelPk(0);
-                audit.setAcIdSecgrpRelAuditPk(0);
-                audit.setRecordStatus("ADDED");
-                group.setRecordStatus("ADDED");
-                session.save(group);
-                session.save(audit);
-                responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk() + 1);
-                responseGroup.setDateModified(group.getDateModified());
-                responseGroup.setWhoModified(group.getWhoModified());
-                responseInsertedSecurityGroups.add(responseGroup);
+                if(!isNullorEmpty(group.getLoginid())) {
+                    AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                    SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
+                    PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                    group.setAcIdSecgrpRelPk(0);
+                    audit.setAcIdSecgrpRelAuditPk(0);
+                    audit.setRecordStatus("ADDED");
+                    group.setRecordStatus("ADDED");
+                    session.save(group);
+                    session.save(audit);
+                    responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk() + 1);
+                    responseGroup.setDateModified(group.getDateModified());
+                    responseGroup.setWhoModified(group.getWhoModified());
+                    responseInsertedSecurityGroups.add(responseGroup);
+                }
             }
 
             List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();

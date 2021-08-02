@@ -1,4 +1,4 @@
-// LINT_TAG B4028BDB558348E29AA1D6A0D9C9CB8A4C38EE0913CC2BC7BA52D9E282C168B8
+// LINT_TAG CF86A609C71FAA5E0B5AE8C14237B5E421917BBFE5E2F3CC617C2399D1EF76DA
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -356,7 +356,7 @@ public class FmeTaskPlan extends DomainBase {
     }
 
     public void setFmeTaskPlanPk(long fmeTaskPlanPk) {
-        fmeTaskPlanPk = fmeTaskPlanPk;
+        this.fmeTaskPlanPk = fmeTaskPlanPk;
     }
 
 //    public long getDaysRequired() {
