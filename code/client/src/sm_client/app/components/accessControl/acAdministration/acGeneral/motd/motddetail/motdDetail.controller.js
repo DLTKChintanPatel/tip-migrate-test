@@ -1,4 +1,4 @@
-// LINT_TAG 57646C47DFFFF1B8BEC3A5BB14B4664B630F603B910D4ABFA3CE7CA4148D1E18
+// LINT_TAG 9158405FFCFA7FAE6E8740E82784CAFA3F42C5C43F823350F92165999E92668E
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -34,14 +34,14 @@ class MotdDetailController extends MotdController {
         this.modulesToCheckModSpecificMotd = this.getModulesToCheckModSpecificMotd();
         this.appliesToModuleProperties = this.getAppliesToModuleProperties();
         this.populateAppliesToModuleEnabled();
-        this.loadAssetTypeStockRoomCombination();
+        this.loadAssetTypeStockRoomList();
     }
 
-    loadAssetTypeStockRoomCombination() {
+    loadAssetTypeStockRoomList() {
         this.gtDataSource = {
-            "assetTypeStockRoomList": this.domain.assetTypeStockRoomList || [],
-            "assetypeStockRoomRel":   [],
-            "appliesToGt":            false
+            "assetTypeStockRoomList":       this.domain.assetTypeStockRoomList || [],
+            "selectedAsseTypeStockRoomRel": [],
+            "appliesToGt":                  false
         };
         this.loadDefaultVeiw();
     }
@@ -57,7 +57,7 @@ class MotdDetailController extends MotdController {
                 "isReadOnly":        false,
                 "dataSource":        this.gtDataSource,
                 "dropdownSelection": "assetTypeStockRoomList",
-                "bindValue":         "assetypeStockRoomRel",
+                "bindValue":         "selectedAsseTypeStockRoomRel",
                 "allOpenEvent":      this.allOpenAssetTypeStockRoom,
                 "clearEvent":        this.clearAssetTypeStockRoom,
                 "appliesToModule":   "appliesToGt"
@@ -65,20 +65,20 @@ class MotdDetailController extends MotdController {
         ];
     }
 
-    allOpenAssetTypeStockRoom(self, module) {
-        switch (module) {
+    allOpenAssetTypeStockRoom(self, id) {
+        switch (id) {
             case "assetTypeStockRoomComb":
-                self.gtDataSource.assetypeStockRoomRel = self.gtDataSource.assetTypeStockRoomList;
+                self.gtDataSource.selectedAsseTypeStockRoomRel = self.gtDataSource.assetTypeStockRoomList;
                 break;
             default:
                 break;
         }
     }
 
-    clearAssetTypeStockRoom(self, module) {
-        switch (module) {
+    clearAssetTypeStockRoom(self, id) {
+        switch (id) {
             case "assetTypeStockRoomComb":
-                self.gtDataSource.assetypeStockRoomRel = [];
+                self.gtDataSource.selectedAsseTypeStockRoomRel = [];
                 break;
             default:
                 break;
@@ -211,7 +211,7 @@ class MotdDetailController extends MotdController {
     }
 
     prepareSelectedAssetTypeStockRoomForView() {
-        this.gtDataSource.assetypeStockRoomRel = [];
+        this.gtDataSource.selectedAsseTypeStockRoomRel = [];
         if (this.domain.gtAccessList.length == 0 || this.isNullOrEmptyString(this.record.appliesToGtStockRooms)) {
             return;
         }
@@ -219,9 +219,8 @@ class MotdDetailController extends MotdController {
         acGtsnList.forEach(acGtsn => {
             let rowIndex = this.domain.gtAccessList.findIndex(item => item.acGtsn == acGtsn);
             if (rowIndex > -1) {
-                let assetTypeStockRoomDesc = this.domain.prepareAssetTypeStockRoomDescString(
-                    this.domain.gtAccessList[rowIndex]);
-                this.gtDataSource.assetypeStockRoomRel.push(assetTypeStockRoomDesc);
+                let assetTypeStockRoomDesc = this.domain.prepareAssetTypeStockRoomDescString(this.domain.gtAccessList[rowIndex]);
+                this.gtDataSource.selectedAsseTypeStockRoomRel.push(assetTypeStockRoomDesc);
             }
         });
     }
@@ -274,8 +273,8 @@ class MotdDetailController extends MotdController {
     prepareAssetTypeStockRoomListString() {
         let acGtsnList = [];
         this.domain.gtAccessList.forEach(gtAccess => {
-            let assetTypeStockRoomDesc = this.prepareAssetTypeStockRoomDescString(gtAccess);
-            let rowIndex = this.gtDataSource.assetypeStockRoomRel.findIndex(item => item == assetTypeStockRoomDesc);
+            let assetTypeStockRoomDesc = this.domain.prepareAssetTypeStockRoomDescString(gtAccess);
+            let rowIndex = this.gtDataSource.selectedAsseTypeStockRoomRel.findIndex(item => item == assetTypeStockRoomDesc);
             if (rowIndex > -1) {
                 acGtsnList.push(gtAccess.acGtsn);
             }

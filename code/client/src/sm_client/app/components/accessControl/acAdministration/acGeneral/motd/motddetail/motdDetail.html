@@ -152,11 +152,13 @@
                     <label>{{vm.vari[0][element.displayLabelID]}}</label>
                     <div class="row" style="margin-bottom: 5px; margin-left: 10px;">
                         <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].ALL_OPEN}}" 
-                        ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]" 
-                        ng-click="element.allOpenEvent(vm, element.id)">{{vm.vari[0].ALL_OPEN}}</button>
+                            ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]" 
+                            ng-click="element.allOpenEvent(vm, element.id)">{{vm.vari[0].ALL_OPEN}}
+                        </button>
                         <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR}}" 
-                        ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]" 
-                        ng-click="element.clearEvent(vm, element.id)">{{vm.vari[0].CLEAR}}</button>
+                            ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]" 
+                            ng-click="element.clearEvent(vm, element.id)">{{vm.vari[0].CLEAR}}
+                        </button>
                     </div>
                     <select multiple id="{{element.id}}" ng-model="element.dataSource[element.bindValue]" 
                         class="form-control" ng-change="vm.valueChanged()"
