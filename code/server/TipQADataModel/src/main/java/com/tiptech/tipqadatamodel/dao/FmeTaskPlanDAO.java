@@ -1,4 +1,4 @@
-// LINT_TAG 77A7BEC1C80C3B2A3B9AB07AD839AC7BD25E59C9FE21F7C0119E16A17B42B00D
+// LINT_TAG 5CCBD27CEFD05273B4E5A7F6AC777F831A49B451D28B16027269966D9F868CBD
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -116,8 +116,8 @@ public class FmeTaskPlanDAO extends BaseDAO {
             fmeTaskPlan.setTpsn(zNextIdFme.getNextId());
         }
         FmeTaskPlanHist fmeTaskPlanHist = new FmeTaskPlanHist();
-        copyProperties(fmeTaskPlan, fmeTaskPlanHist);
         session.saveOrUpdate(fmeTaskPlan);
+        copyProperties(fmeTaskPlan, fmeTaskPlanHist);
         session.save(fmeTaskPlanHist);
     }
 

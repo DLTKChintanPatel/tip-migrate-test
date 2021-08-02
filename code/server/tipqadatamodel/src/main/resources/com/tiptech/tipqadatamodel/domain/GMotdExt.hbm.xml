@@ -22,7 +22,7 @@
       </column>
     </property>
 <!--    <property name="appliesToRsk" type="string">-->
-<!--      <column length="1" name="APPLIES_TO_RSK" not-null="true">-->
+<!--      <column length="1" name="APPLIES_TO_RSK" not-null="true" default="'F'">-->
 <!--        <comment>Applies To RSK : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the RSK module. When false it is not used in-->
 <!--          RSK module.</comment>-->
 <!--      </column>-->

@@ -1,4 +1,4 @@
-// LINT_TAG 5A3B268815C5788BE0E15D037911B2197C5003DFBADF765CB79E612F093BF6BF
+// LINT_TAG 366B3BBC876BB99A8992FB56367A15CD119C2A121F8710AE2D5DB2EF0789F6CA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1014,7 +1014,7 @@ public class TemperatureControlledMaterialService {
     private String validateImSetupRecord(ImSetup imSetup) {
         String errorMessage = "";
         if (!isNullorEmpty(imSetup.getMatlOverConsNotifTemplate())) {
-            errorMessage = validationService.validateNotificationTemplate(imSetup.getMatlOverConsNotifTemplate(), "TCM", imSetup.getBusinessUnit());
+            errorMessage = validationService.validateNotificationTemplate(imSetup.getMatlOverConsNotifTemplate(), "TCM", imSetup.getBusinessUnit(), ValidationType.NullAllow);
         }
 
         return errorMessage;
