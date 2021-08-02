@@ -1,4 +1,4 @@
-// LINT_TAG D6917F002859606C1C6C81215590076AED7E50B28CB0D2D7E39FE34A439C7F19
+// LINT_TAG 8DE9607609B5B3C74AA66185D4C23AA625405C89628D1AEDA4A721EE950286F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -8,7 +8,9 @@ import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -92,6 +94,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
             Map<String, GApprGroups> existingApprGroups = getExistingApprGroupMap(resultantMigrationDTO.getApprGroupList(), businessUnitList);
             for (GApprGroups gApprGroups : resultantMigrationDTO.getApprGroupList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingApprGroups.get(gApprGroups.getApprovalGroup()) != null, importTracker);
+                RecordAndStatus<GApprGroups> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getApprovalGroupsMap(), gApprGroups.getApprovalGroup(), gApprGroups);
                 if (!isNull(operationType)) {
                     try {
                         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
@@ -118,12 +121,17 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                             groupsToLoginRel.setBusinessUnit(gApprGroups.getBusinessUnit());
                             gApprGroupsToLoginRelDAO.saveOrUpdate(groupsToLoginRel);
                         }
-
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                         importTracker.logSaveSuccessful(recordType, gApprGroups.getApprovalGroup(), operationType);
 
                     } catch (Exception ex) {
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         importTracker.logException(recordType, gApprGroups.getApprovalGroup(), operationType, ex);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gApprGroups.getApprovalGroup());
+                    recordAndStatus.setRecord(existingApprGroups.get(gApprGroups.getApprovalGroup()));
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

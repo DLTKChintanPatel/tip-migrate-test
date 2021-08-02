@@ -1,4 +1,4 @@
-// LINT_TAG AB37C32DD171C44093C478F6DECA79096FF4AFE69FA10109E54CC41F33B8B4AF
+// LINT_TAG 982643A7947926F04B95A235192173FBDA29D963A0C34FF93A48C81F197EFE44
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -29,7 +29,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
     @Autowired
     AttachmentsService attachmentsService;
 
-    private static String getKey(long attachmentGrp, String moduleType, String businessUnit) {
+    public static String getKey(long attachmentGrp, String moduleType, String businessUnit) {
         return attachmentGrp + "#" + moduleType + "#" + businessUnit;
     }
 

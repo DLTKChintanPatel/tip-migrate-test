@@ -1,4 +1,4 @@
-// LINT_TAG F5DCE6176FEE2F9724FA8A6013B9212D6F2CE79F6253077FC4BA111DF9681326
+// LINT_TAG 9A92997C13A1BD6A05E0979AFDC6B72E3A6B16980FE0ABC2685674E310384F9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
-import java.sql.SQLException;
 import java.util.Map;
 import java.util.Set;
 
@@ -104,9 +103,7 @@ public class UiLayoutService {
         return response;
     }
 
-    public void replaceOldIdtoNewIdOfCustomElements(GUiLayout gUiLayout, Map<Long, Long> oldIdToNewId) throws SQLException {
-        Clob layoutClobObject = gUiLayout.getLayout();
-        String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
+    public String replaceOldIdtoNewIdOfCustomElements(String layoutString, Map<Long, Long> oldIdToNewId) {
         JsonObject layoutJsonObject = new JsonParser().parse(layoutString).getAsJsonObject();
 
         if (layoutJsonObject != null) {
@@ -131,9 +128,9 @@ public class UiLayoutService {
                     }
                 }
             }
-            Session session = sessionFactory.getCurrentSession();
-            Clob modifiedLayout = org.hibernate.Hibernate.getLobCreator(session).createClob(layoutJsonObject.toString());
-            gUiLayout.setLayout(modifiedLayout);
+            return layoutJsonObject.toString();
+        } else {
+            return layoutString;
         }
     }
 }

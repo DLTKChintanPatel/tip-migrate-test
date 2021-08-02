@@ -1,11 +1,15 @@
-// LINT_TAG DB3574398A944673FEDC0F3EB7CC1A5D6C80714BE54EA228C3949E91D445DEC8
+// LINT_TAG 911386C24BB4165EB2848C35AEF73540ABDE239B716D62A923AE7F0F808ED7AC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
+import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
+import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
@@ -14,9 +18,12 @@ import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.migration.ApqTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqaservices.service.MemoService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -24,10 +31,13 @@ import org.springframework.stereotype.Service;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -70,6 +80,9 @@ public class ApqTypeMigrationService extends BaseMigrationService {
 
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    UserInfo userInfo;
 
     @Autowired
     ApqTypeDAO apqTypeDAO;
@@ -168,14 +181,15 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                 screensForUILayout,
                 apqType.getBusinessUnit());
 
-        if (!relation.getCustomElements().isEmpty()) {
+        if (!relation.getCustomElements().isEmpty() && "T".equals(exportTracker.getRequestParams().getExportDataSegments())) {
             Set<Long> elementPks = relation.getCustomElements().stream().map(CustomElementDTO::getGUiElementsPk).collect(Collectors.toSet());
             customElementMigrationService.exportBatch(resultantMigrationDTO, exportTracker, elementPks, "APQ", businessUnitList);
+            apqTypeMigrationDTO.setgUiCustomRecords(relation.getgUiCustomRecords());
+            apqTypeMigrationDTO.setgUiRecordsToElementsList(relation.getgUiRecordsToElementsList());
         }
-
-        apqTypeMigrationDTO.setgUiLayoutList(relation.getgUiLayoutList());
-        apqTypeMigrationDTO.setgUiCustomRecords(relation.getgUiCustomRecords());
-        apqTypeMigrationDTO.setgUiRecordsToElementsList(relation.getgUiRecordsToElementsList());
+        if ("T".equals(exportTracker.getRequestParams().getIncludeUiConfig())) {
+            apqTypeMigrationDTO.setgUiLayoutList(relation.getgUiLayoutList());
+        }
     }
 
     private void addNotificationTemplatesForType(ApqType apqType, Set<String> notificationTemplates) {
@@ -193,12 +207,133 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         }
     }
 
+    private Map<String, ApqTypeHist> getExisitingApqTypeMap(List<ApqTypeMigrationDTO> apqTypeMigrationDTOList, List<String> businessUnitList) {
+        List<String> typeCodes = apqTypeMigrationDTOList.stream().map(x -> x.getApqType().getType()).collect(Collectors.toList());
+        List<ApqTypeHist> apqTypeHist = apqTypeDAO.getApqTypeHistWithMaxRev(typeCodes, businessUnitList);
+        Map<String, ApqTypeHist> apqTypeMap = new HashMap<>();
+        if (!isNull(apqTypeHist)) {
+            apqTypeMap = apqTypeHist.stream().collect(Collectors.toMap(ApqTypeHist::getType, Function.identity()));
+        }
+        return apqTypeMap;
+    }
+
+    private void saveOrUpdateApqType(ApqType apqType, String commentTxt, Date currentDate, Map<String, ApqTypeHist> existingApqTypes,
+                                     ImportTracker importTracker, ImportTracker.OPERATION_TYPE operationType) {
+
+        if (apqType.getAttachmentGrp() > 0) {
+            String attachmentKey = AttachmentMigrationService.getKey(apqType.getAttachmentGrp(), "APQ", apqType.getBusinessUnit());
+            apqType.setAttachmentGrp(importTracker.getImportedAttachmentGrpMap().get(attachmentKey));
+        }
+        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+            ApqTypeHist previousRecord = existingApqTypes.get(apqType.getType());
+            apqType.setApqTypePk(previousRecord.getApqTypePk());
+            apqType.setTypeRev(previousRecord.getTypeRev() + 1);
+            apqType.setBusinessUnit(previousRecord.getBusinessUnit());
+        } else {
+            apqType.setApqTypePk(0);
+            apqType.setTypeRev(1);
+            apqType.setBusinessUnit(userInfo.getBusinessUnit());
+        }
+        apqType.setDateModified(currentDate);
+        apqType.setWhoModified(userInfo.getLoginId());
+        apqType.setCommentsMtsn(memoService.saveMemo("APQ", apqType.getBusinessUnit(), commentTxt, null));
+        apqTypeDAO.saveOrUpdateApqType(apqType, apqType.getApqTypePk() == 0);
+    }
+
+    private void saveApprovalGroupRelations(ApqType apqType, List<ApqApprovals> apqApprovals, Date currentDate, ImportTracker importTracker) {
+        for (ApqApprovals approval : apqApprovals) {
+            RecordAndStatus<GApprGroups> recordAndStatus = importTracker.getRecordMapForImport().getApprovalGroupsMap().get(approval.getGroupId());
+            if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
+                approval.setApqApprovalsPk(0);
+                approval.setBusinessUnit(apqType.getBusinessUnit());
+                approval.setDateModified(currentDate);
+                approval.setWhoModified(userInfo.getLoginId());
+                approval.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                apqTypeDAO.saveOrUpdate(approval);
+            }
+        }
+    }
+
+    private void saveTaskPlanTemplateRelations(ApqType apqType, List<ApqTaskPlanTmplt> apqTaskPlanTmplts, ImportTracker importTracker) {
+        for (ApqTaskPlanTmplt template : apqTaskPlanTmplts) {
+            RecordAndStatus<GTaskPlanTemplateUpper> recordAndStatus = importTracker.getRecordMapForImport().getgTaskPlanTempMap().get(template.getTemplateName());
+            if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
+                template.setApqTypeTaskPlanTmpltPk(0);
+                template.setBusinessUnit(apqType.getBusinessUnit());
+                apqTypeDAO.saveOrUpdate(template);
+            }
+        }
+    }
+
+    private void saveProcessReportRelations(ApqType apqType, List<ApqTypeRptTypeRel> apqTypeRptTypeRels, ImportTracker importTracker) {
+        for (ApqTypeRptTypeRel rptRel : apqTypeRptTypeRels) {
+            RecordAndStatus<ApqProcessReport> recordAndStatus = importTracker.getRecordMapForImport().getApqProcessRptMap().get(rptRel.getApqRptType());
+            if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
+                rptRel.setApqTypeRptTypeRelPk(0);
+                rptRel.setBusinessUnit(apqType.getBusinessUnit());
+                apqTypeDAO.saveOrUpdate(rptRel);
+            }
+        }
+    }
+
+    private void saveOrUpdateApqTypeMigrationData(ApqTypeMigrationDTO apqTypeMigration, Date currentDate, Map<String, ApqTypeHist> existingApqTypes,
+                                                  ImportTracker importTracker, ImportTracker.OPERATION_TYPE operationType) {
+        ApqType apqType = apqTypeMigration.getApqType();
+        // Apq Type data
+        saveOrUpdateApqType(apqType, apqTypeMigration.getApqTypeCommentText(), currentDate, existingApqTypes, importTracker, operationType);
+
+        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+            // Delete existing relations
+            apqTypeDAO.deleteApprovalGroupRelations(apqType.getType(), apqType.getBusinessUnit());
+            apqTypeDAO.deleteTaskPlanTemplateRelations(apqType.getType(), apqType.getBusinessUnit());
+            apqTypeDAO.deleteProcessReportRelations(apqType.getType(), apqType.getBusinessUnit());
+        }
+
+        // Approval Group Relations
+        saveApprovalGroupRelations(apqType, apqTypeMigration.getApqApprovals(), currentDate, importTracker);
+        // Task Plan Template Relations
+        saveTaskPlanTemplateRelations(apqType, apqTypeMigration.getApqTaskPlanTmpltList(), importTracker);
+        // Process Report Relations
+        saveProcessReportRelations(apqType, apqTypeMigration.getApqTypeRptTypeRelList(), importTracker);
+        // Custom Element & UI Layout
+        customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
+                "APQ",
+                apqType.getType(),
+                apqType.getApqTypePk(),
+                apqType.getTypeRev(),
+                apqType.getBusinessUnit(),
+                currentDate,
+                apqTypeMigration.getgUiCustomRecords(),
+                apqTypeMigration.getgUiRecordsToElementsList(),
+                apqTypeMigration.getgUiLayoutList(),
+                importTracker);
+    }
+
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
                 && !isNull(resultantMigrationDTO.getApqTypeList())
                 && !resultantMigrationDTO.getApqTypeList().isEmpty()) {
 
-            // TODO: Import
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Map<String, ApqTypeHist> existingApqTypes = getExisitingApqTypeMap(resultantMigrationDTO.getApqTypeList(), businessUnitList);
+
+            for (ApqTypeMigrationDTO apqTypeMigration : resultantMigrationDTO.getApqTypeList()) {
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(
+                        existingApqTypes.get(apqTypeMigration.getApqType().getType()) != null,
+                        importTracker);
+
+                if (!isNull(operationType)) {
+                    try {
+                        saveOrUpdateApqTypeMigrationData(apqTypeMigration, currentDate, existingApqTypes, importTracker, operationType);
+                        importTracker.logSaveSuccessful(recordType, apqTypeMigration.getApqType().getType(), operationType);
+                    } catch (Exception ex) {
+                        importTracker.logException(recordType, apqTypeMigration.getApqType().getType(), operationType, ex);
+                    }
+                } else {
+                    importTracker.logDuplicate(recordType, apqTypeMigration.getApqType().getType());
+                }
+            }
         }
     }
 }

@@ -1,16 +1,23 @@
-// LINT_TAG 165BD67FD7C1353875E503C3CD670C0B8CDEBD42A52012145CDF34C1B6B81945
+// LINT_TAG 995DCC46A018FBAD6D2B13744F0E0951CF485D880939D63D86F2F0C2952A7659
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.GUiLayoutDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
+import com.tiptech.tipqaservices.service.UiLayoutService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -46,6 +53,12 @@ public class CustomElementMigrationService extends BaseMigrationService {
 
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    UiLayoutService uiLayoutService;
+
+    @Autowired
+    UiLayoutDAO uiLayoutDAO;
 
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<Long> elementPks, String moduleType, List<String> businessUnitList) {
@@ -108,6 +121,11 @@ public class CustomElementMigrationService extends BaseMigrationService {
         req.setBusinessUnit(userInfo.getBusinessUnit());
         customDataCaptureService.createNewElement(req, resp);
         importTracker.getElementExportIdToImportId().put(element.getElementId(), resp.getElement().getElementId());
+
+        Long key = resp.getElement().getElementId();
+        CustomElementDTO val = resp.getElement();
+        RecordAndStatus<CustomElementDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCustomElementMap(), key.toString(), val);
+        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
     }
 
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) throws Throwable {
@@ -133,6 +151,47 @@ public class CustomElementMigrationService extends BaseMigrationService {
                         importTracker.logException(recordType, element.getLabel(), operationType, ex);
                     }
                 }
+            }
+        }
+    }
+
+    public void saveCustomElementRelRecordsAndUILayout(String moduleName,
+                                            String typeCode,
+                                            long typePk,
+                                            long typeRev,
+                                            String businessUnit,
+                                            Date currentDate,
+                                            GUiCustomRecords gUiCustomRecords,
+                                            List<GUiRecordsToElements> gUiRecordsToElements,
+                                            List<GUiLayoutDTO> gUiLayoutDTOS, ImportTracker importTracker) {
+
+        if (!isNull(gUiCustomRecords)) {
+            // Custom Record
+            gUiCustomRecords.setGUiCustomRecordsPk(0);
+            gUiCustomRecords.setModuleFk(typePk);
+            gUiCustomRecords.setModuleRev(typeRev);
+            gUiCustomRecords.setDateModified(currentDate);
+            gUiCustomRecords.setWhoModified(userInfo.getLoginId());
+            customElementDAO.saveOrUpdate(gUiCustomRecords);
+            gUiCustomRecords = customElementDAO.getLatestCustomRecord(typePk, typeRev, moduleName);
+
+            // Custom Record To Elements
+            for (GUiRecordsToElements recToElem : gUiRecordsToElements) {
+                Long newID = importTracker.getElementExportIdToImportId().get(recToElem.getGUiElementsPk());
+                RecordAndStatus<CustomElementDTO> recordAndStatus = importTracker.getRecordMapForImport().getCustomElementMap().get(newID.toString());
+                if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
+                    recToElem.setGUiElementsPk(newID);
+                    recToElem.setgUiElementsRevision(1L);
+                    recToElem.setGUiCustomRecordsPk(gUiCustomRecords.getGUiCustomRecordsPk());
+                    customElementDAO.saveOrUpdate(recToElem);
+                }
+            }
+        }
+        if (!isNull(gUiLayoutDTOS)) {
+            // UI Layouts
+            for (GUiLayoutDTO dto : gUiLayoutDTOS) {
+                String modifiedLayoutString = uiLayoutService.replaceOldIdtoNewIdOfCustomElements(dto.getLayout(), importTracker.getElementExportIdToImportId());
+                uiLayoutDAO.saveOrUpdateUILayout(userInfo.getLoginId(), dto.getScreenName(), typeCode, typeRev, businessUnit, modifiedLayoutString);
             }
         }
     }

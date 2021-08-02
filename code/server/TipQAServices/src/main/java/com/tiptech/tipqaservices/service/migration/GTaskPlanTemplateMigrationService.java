@@ -1,4 +1,4 @@
-// LINT_TAG ED6DBA6C4AA055A397259860A40C78FE05BD026350840DB5ACE8EF5FE127D9FF
+// LINT_TAG 3C446BBEBEBF9DC3D09C38756AB110A3989F079CF2EAEB0E77AFAC79BC7BD86B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -7,7 +7,9 @@ import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -128,13 +130,20 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
 
             for (GTaskPlanTemplateUpper upper : resultantMigrationDTO.getgTaskPlanTemplateUpperList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskPlanTempUpperMap.get(upper.getTemplateName()) != null, importTracker);
+                RecordAndStatus<GTaskPlanTemplateUpper> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskPlanTempMap(), upper.getTemplateName(), upper);
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateTaskPlanTemplate(operationType, upper, existingTaskPlanTempUpperMap, currentDate);
                         importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         importTracker.logException(recordType, upper.getTemplateName(), operationType, ex);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, upper.getTemplateName());
+                    recordAndStatus.setRecord(existingTaskPlanTempUpperMap.get(upper.getTemplateName()));
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }
