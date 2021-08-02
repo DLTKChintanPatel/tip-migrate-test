@@ -1,4 +1,4 @@
-// LINT_TAG 9B105EFFCB5A4C8E516CB7A82DED01D424055E0FEDB6C8A32D22F98CCF8C5E85
+// LINT_TAG 550680F13DFF179C77E6F503BCAA3246F57A13ACD347A50BF99FE2DD8F62232E
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -116,10 +116,10 @@ class FmeTaskPlanController extends FailureModeEffectsController {
 
         this.$q.all(promises).then(() => {
             if (!this.fmeTaskPlanGridConfig) {
-                this.fmeTaskPlanGridConfig = this.getFmeTaskPlanGridConfig( this );
+                this.fmeTaskPlanGridConfig = this.getFmeTaskPlanGridConfig(this);
             }
             if (!this.fmeTaskPlanRecordsForCaGridConfig) {
-                //this.fmeTaskPlanRecordsForCaGridConfig = this.getFmeTaskPlanRecordsForCaGridConfig(this);
+                this.fmeTaskPlanRecordsForCaGridConfig = this.getFmeTaskPlanRecordsForCaGridConfig(this);
             }
         });
     }
@@ -128,8 +128,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.fmeTaskPlanService.getFmeTaskPlanGridColumns( self.vari[0], self, self.scope, self.$compile );
         gridConfig.editing = {
-            "mode":        'cell',
-            "allowAdding": false
+            "mode": 'cell'
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -538,7 +537,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     clickComplete() {
         let row = this.getSelectedRow();
         if (row) {
-            this.validateTaskPlan(row).this(success => {
+            this.validateTaskPlan(row).then(success => {
                 if (success) {
                     row.taskReopening = row.taskComplete;
                     row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
@@ -876,148 +875,6 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         });
     }
 
-    // Task Description Memo Section
-    // getEditorConfigTaskDescription() {
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 250;
-    //     editorConfig.onContentReady = (e) => {
-    //         let instance = e.component;
-    //         let quillInstane = instance.getQuillInstance();
-    //         quillInstane.on('text-change', function (delta, oldDelta, source) {
-    //             if (source == 'user') {
-    //                 self.updateTaskDescriptionText();
-    //             }
-    //         });
-    //     };
-    //     editorConfig.readOnly = 'vm.isScreenViewOnly';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.taskDescText',
-    //         "readOnly": 'vm.isScreenViewOnly',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
-
-    // updateTaskDescriptionText() {
-    //     let row = this.getSelectedRow();
-    //     if (row != null) {
-    //         this.isModified = true;
-    //         row.isTaskPlanTextRevised = 'T';
-    //         row.taskPlanText = this.taskDescText;
-    //     }
-    // }
-
-    // // Task Results Memo Section
-    // getEditorConfigForTaskResults() {
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 250;
-    //     editorConfig.onContentReady = (e) => {
-    //         let instance = e.component;
-    //         let quillInstane = instance.getQuillInstance();
-    //         quillInstane.on('text-change', function (delta, oldDelta, source) {
-    //             if (source == 'user') {
-    //                 self.updateTaskResultsText();
-    //             }
-    //         });
-    //     };
-    //     editorConfig.readOnly = 'vm.isScreenViewOnly';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.taskResultsText',
-    //         "readOnly": 'vm.isScreenViewOnly',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
-
-    // updateTaskResultsText(self) {
-    //     let row = this.getSelectedRow();
-    //     if (row != null) {
-    //         this.isModified = true;
-    //         row.isResultTextRevised = 'T';
-    //         row.taskResultText = this.taskResultsText;
-    //     }
-    // }
-
-    // // Attachment Bars Section
-    // initAttachmentBars() {
-    //     this.taskDescriptionAttachSettings = {
-    //         "isViewOnly":          (this.isScreenViewOnly) ? true : false,
-    //         "moduleType":          "FME",
-    //         "canInsertAttachment": true,
-    //         "maxAttachmentSize":   0,
-    //         "allowProprietary":    false,
-    //         "canShowProprietary":  false,
-    //         "businessUnit":        "",
-    //         "attachmentGrp":       0,
-    //         "viewingDoc":          false
-    //     };
-
-    //     this.taskResultsAttachSettings = {
-    //         "isViewOnly":          (this.isScreenViewOnly) ? true : false,
-    //         "moduleType":          "FME",
-    //         "canInsertAttachment": true,
-    //         "maxAttachmentSize":   0,
-    //         "allowProprietary":    false,
-    //         "canShowProprietary":  false,
-    //         "businessUnit":        "",
-    //         "attachmentGrp":       0,
-    //         "viewingDoc":          false
-    //     };
-
-    //     this.fmeTaskCodeAttachSettings = {
-    //         "isViewOnly":          true,
-    //         "moduleType":          "G",
-    //         "canInsertAttachment": true,
-    //         "maxAttachmentSize":   0,
-    //         "allowProprietary":    false,
-    //         "canShowProprietary":  false,
-    //         "businessUnit":        "",
-    //         "attachmentGrp":       0,
-    //         "viewingDoc":          false
-    //     };
-
-    //     this.fmeTaskTemplateAttachSettings = {
-    //         "isViewOnly":          true,
-    //         "moduleType":          "G",
-    //         "canInsertAttachment": true,
-    //         "maxAttachmentSize":   0,
-    //         "allowProprietary":    false,
-    //         "canShowProprietary":  false,
-    //         "businessUnit":        "",
-    //         "attachmentGrp":       0,
-    //         "viewingDoc":          false
-    //     };
-
-    //     this.setupAttachBars(this.taskDescriptionAttachSettings);
-    //     this.setupAttachBars(this.taskResultsAttachSettings);
-    //     this.setupAttachBars(this.fmeTaskCodeAttachSettings);
-    //     this.setupAttachBars(this.fmeTaskTemplateAttachSettings);
-    // }
-
-    // saveTaskDescriptionAttachments(attachmentGrp) {
-    //     let row = this.getSelectedRow();
-    //     if (row != null) {
-    //         this.isModified = true;
-    //         row.attachGrpTaskPlan = attachmentGrp;
-    //     }
-    // }
-
-    // saveTaskResultsAttachments(attachmentGrp) {
-    //     let row = this.getSelectedRow();
-    //     if (row != null) {
-    //         this.isModified = true;
-    //         row.attachGrpResult = attachmentGrp;
-    //     }
-    // }
-
-    // openZoomMemoForm(element) {
-    //     this.zoomElement = element;
-    //     angular.element("#zoomMemo").modal("show");
-    //     openZoomMemoForm(this);
-    // }
-
     // Get Detection Control list
     getDetectionControlList() {
         let params = {
@@ -1060,55 +917,6 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         });
     }
 
-    // openFmeTaskCodeGrid() {
-    //     this.fmeTaskCodeGridData = angular.copy(this.fmeTaskCodeList);
-    //     this.fmeTaskCodeGridConfig = this.getFmeTaskCodeGridConfig();
-    //     angular.element('#FmeTaskCodeModal').modal('show');
-    // }
-
-    // getFmeTaskCodeGridConfig() {
-    //     let gridConfig = new GridController().getGridDefaultConfig();
-    //     gridConfig.columns = this.fmeTaskPlanService.getFmeTaskCodeGridColumns(this.vari[0]);
-    //     gridConfig.selection = {
-    //         "mode":     "multiple",
-    //         "pageSize": 5
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         superOnContentReady(e);
-    //         let dataGrid = getGridInstance(this.fmeTaskCodeGridContainer);
-    //         let keys = dataGrid.getSelectedRowKeys();
-    //         if (keys.length == 0) {
-    //             e.component.selectRowsByIndexes(0);
-    //             let fmeTaskCodeRowData = e.component.getSelectedRowsData(0)[0];
-    //             this.fmeTaskCodeAttachSettings.attachmentGrp = fmeTaskCodeRowData.attachGrpTaskPlan;
-    //         }
-    //     };
-    //     gridConfig.onRowClick = (e) => {
-    //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-    //             let fmeTaskCodeRowData = e.data;
-    //             this.fmeTaskCodeAttachSettings.attachmentGrp = fmeTaskCodeRowData.attachGrpTaskPlan;
-    //         }
-    //     };
-
-    //     gridConfig.onSelectionChanged = (e) => {
-    //         this.loadFmeTaskCodeMemoText(e);
-    //     };
-    //     return gridConfig;
-    // }
-
-    // getEditorConfigTaskCodeText() {
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 250;
-    //     editorConfig.readOnly = 'true';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.fmeTaskCodeText',
-    //         "readOnly": 'true',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
-
     saveAndNavBack() {
         let dataGrid = getGridInstance(this.fmeTaskPlanGridContainer);
         dataGrid.saveEditData().then(() => {
@@ -1125,48 +933,13 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         this.navBackToFmeProcessing();
     }
 
-    // loadFmeTaskCodeMemoText(e) {
-    //     var self = this;
-    //     e.currentSelectedRowKeys.forEach(function (rowData) {
-    //         let fmeTaskCodeTextReqDto = {
-    //             "moduleType":   "G",
-    //             "rStatus":      "A",
-    //             "mtsn":         rowData.taskPlanMtsn,
-    //             "businessUnit": rowData.businessUnit
-    //         };
-    //         if (fmeTaskCodeTextReqDto.mtsn != null && fmeTaskCodeTextReqDto.mtsn != 0) {
-    //             self.fmeTaskPlanService.getMemoText(fmeTaskCodeTextReqDto).then(data => {
-    //                 self.fmeTaskCodeText = data.text;
-    //             });
-    //         } else {
-    //             self.fmeTaskCodeText = '';
-    //         }
-    //     });
-    // }
+    getLastSequence() {
+        let lastSequence = 0;
+        this.fmeTaskPlanGridData.forEach(task => lastSequence = Math.max(task.taskSequence, lastSequence));
+        return lastSequence;
+    }
 
-    // insertTaskByFmeTaskCode() {
-    //     let dataGrid = getGridInstance(this.fmeTaskCodeGridContainer);
-    //     let selectedRows = dataGrid.getSelectedRowsData(0);
-    //     angular.element('#FmeTaskCodeModal').modal('hide');
-    //     let lastSequence = this.findLastSequenceNumber();
-    //     let row = this.getSelectedRow();
-    //     if (row) {
-    //         lastSequence = row.taskSequence;
-    //         let offset = selectedRows.length;
-    //         for (let dataIndex = 0; dataIndex < this.fmeTaskPlanGridData.length; dataIndex++) {
-    //             if (this.fmeTaskPlanGridData[dataIndex].taskSequence > lastSequence) {
-    //                 this.fmeTaskPlanGridData[dataIndex].taskSequence += offset;
-    //             }
-    //         }
-    //     }
-    //     this.insertTask(selectedRows, lastSequence);
-    // }
-
-    insertTask(selectedRows, lastSequence) {
-        if (!selectedRows) {
-            return;
-        }
-
+    insertTask() {
         let nullFields = [
             "dateCompleted", "completedBy", "dateModified",
             "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid",
@@ -1175,50 +948,28 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             "reEvalOccurrence", "reEvalDetection", "klass"
         ];
 
-        // let nullFields = [
-        //     "parentTpsn", "dateCompleted", "completedBy", "dateInspected", "inspectedBy", "dateModified",
-        //     "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid", "scheduledStartDate", "riskAssessmentLevel",
-        //     "organization"
-        // ];
+        let taskObject = {
+            "fmesn":        this.fmeRecord.fmesn,
+            "businessUnit": this.userData.businessUnit,
+            "rpn":          0,
+            "reEvalRpn":    0,
+            "whoModified":  this.userData.loginId,
+            "taskSequence": this.getLastSequence() + 1,
+            "taskComplete": "F",
+            "existInDb":    "F",
+            "occurrence":   0,
+            "daysRequired": 0,
+            "caRequired":   "F",
+            "tpsn":         0,
+            "revision":     0,
+            "escsn":        1
+        };
 
-        for (let i = 0; i < selectedRows.length; i++) {
-            let taskObject = {
-                "fmesn":        this.fmeRecord.fmesn,
-                "businessUnit": this.userData.businessUnit,
-                "rpn":          0,
-                "reEvalRpn":    0,
-                // "taskCode":              selectedRows[i].taskCode,
-                // "taskDesc":              selectedRows[i].taskDesc,
-                "whoModified":  this.userData.loginId,
-                // "isHeader":              selectedRows[i].header,
-                "taskSequence": ++lastSequence,
-                // "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
-                // "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
-                // "isTaskPlanTextRevised": this.isNullOrEmpty(selectedRows[i].taskPlanMtsn) ? "F" : "T",
-                // "taskPlanText":          null,
-                // "resultMtsn":            0,
-                // "attachGrpResult":       0,
-                // "isResultTextRevised":   "F",
-                // "inspectComplete":       "F",
-                "taskComplete": "F",
-                "existInDb":    "F",
-                "occurrence":   0,
-                "daysRequired": 0,
-                // "predecessorId":         0,
-                "caRequired":   "F",
-                // "percentComplete":       0,
-                // "effectiveness":         0,
-                "tpsn":         0,
-                "revision":     0,
-                // "taskId":                1,
-                "escsn":        1
-            };
+        nullFields.forEach(field => {
+            taskObject[field] = null;
+        });
+        this.fmeTaskPlanGridData.push(taskObject);
 
-            nullFields.forEach(field => {
-                taskObject[field] = null;
-            });
-            this.fmeTaskPlanGridData.push(taskObject);
-        }
         this.saveTaskPlans();
     }
 
@@ -1261,162 +1012,9 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         return row;
     }
 
-    // Task Plan Template Grid Section
-    // openTaskPlanTemplateGrid() {
-    //     this.taskPlanTemplateUpper = [];
-    //     this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
-    //     this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
-    //     let params = {
-    //         "RStatus":      "A",
-    //         "appliesToFME": "T",
-    //         "businessUnit": this.userData.businessUnit
-    //     };
-    //     this.fmeTaskPlanService.getFmeTaskPlanTemplateList(params).then(data => {
-    //         if (data.message) {
-    //             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.taskPlanTemplateUpper = data.taskPlanTemplates ? data.taskPlanTemplates : [];
-    //             angular.element('#FmeTaskPlanTemplateModal').modal('show');
-    //         }
-    //     });
-    // }
-
-    // getTaskPlanTemplateUpperGridConfig() {
-    //     let gridConfig = new GridController().getGridDefaultConfig();
-    //     gridConfig.columns = this.fmeTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
-    //     gridConfig.onRowClick = (e) => {
-    //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-    //             this.fmeTaskTemplateText = '';
-    //             let rows = gridGetSelectedRowsDataAll(this.taskPlanTemplateUpperGridContainer);
-    //             this.taskPlanTemplateLower = rows[0].fmeTaskPlanTemplateLower;
-    //         }
-    //     };
-    //     gridConfig.paging = {
-    //         "pageSize": 5
-    //     };
-    //     return gridConfig;
-    // }
-
-    // getTaskPlanTemplateLowerGridConfig() {
-    //     let gridConfig = new GridController().getGridDefaultConfig();
-    //     gridConfig.columns = this.fmeTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
-    //     gridConfig.paging = {
-    //         "pageSize": 5
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         superOnContentReady(e);
-    //         let dataGrid = getGridInstance(this.taskPlanTemplateLowerGridContainer);
-    //         let keys = dataGrid.getSelectedRowKeys();
-    //         if (keys.length == 0) {
-    //             e.component.selectRowsByIndexes(0);
-    //             let fmeTaskCodeRowData = e.component.getSelectedRowsData(0)[0];
-    //             if (fmeTaskCodeRowData) {
-    //                 this.fmeTaskTemplateAttachSettings.attachmentGrp = fmeTaskCodeRowData.attachGrpTaskPlan;
-    //             }
-    //         }
-    //     };
-    //     gridConfig.onRowClick = (e) => {
-    //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-    //             let fmeTaskCodeRowData = e.data;
-    //             this.fmeTaskTemplateAttachSettings.attachmentGrp = fmeTaskCodeRowData.attachGrpTaskPlan;
-    //         }
-    //     };
-
-    //     gridConfig.onSelectionChanged = (e) => {
-    //         // this.loadFmeTaskTemplateMemoText(e);
-    //     };
-    //     return gridConfig;
-    // }
-
-    // loadFmeTaskTemplateMemoText(e) {
-    //     var self = this;
-    //     e.currentSelectedRowKeys.forEach(function (rowData) {
-    //         let fmeTaskTemplateTextReqDto = {
-    //             "moduleType":   "G",
-    //             "rStatus":      "A",
-    //             "mtsn":         rowData.taskPlanMtsn,
-    //             "businessUnit": self.userData.businessUnit
-    //         };
-    //         if (fmeTaskTemplateTextReqDto.mtsn != null && fmeTaskTemplateTextReqDto.mtsn != 0) {
-    //             self.fmeTaskPlanService.getMemoText(fmeTaskTemplateTextReqDto).then(data => {
-    //                 self.fmeTaskTemplateText = data.text;
-    //             });
-    //         } else {
-    //             self.fmeTaskTemplateText = '';
-    //         }
-    //     });
-    // }
-
-    // insertTaskUsingTemplate() {
-    //     angular.element('#FmeTaskPlanTemplateModal').modal('hide');
-    //     let lastSequence = this.findLastSequenceNumber();
-    //     let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
-    //     selectedRowsCopy.sort((a, b)=>{
-    //         return a.taskSequence - b.taskSequence;
-    //     });
-    //     this.insertTask(selectedRowsCopy, lastSequence);
-    // }
-
     navBackToFmeProcessing() {
         this.$state.go('app.failuremodeeffects.fmeprocessing');
     }
-
-    // initDragging ( $gridElement, self ) {
-    //     $gridElement.find( '.myRow' ).draggable( {
-    //         "cursor": "move",
-    //         "helper": 'clone',
-    //         "start":  function ( event, ui ) {
-    //             var $originalRow = $( this ),
-    //                 $clonedRow = ui.helper;
-    //             var $originalRowCells = $originalRow.children(),
-    //                 $clonedRowCells = $clonedRow.children();
-    //             for ( var i = 0; i < $originalRowCells.length; i++ ) {
-    //                 $( $clonedRowCells.get( i ) ).width( $( $originalRowCells.get( i ) ).width() );
-    //             }
-    //             $clonedRow
-    //                 .width( $originalRow.width() )
-    //                 .addClass( 'drag-helper' );
-    //         }
-    //     } );
-    //     $gridElement.find( '.myRow' ).droppable( {
-    //         "drop": function ( event, ui ) {
-    //             let draggingRowKey = ui.draggable.data( "keyValue" );
-    //             let targetRowKey = $( event.target ).data( "keyValue" );
-    //             let draggingIndex = null;
-    //             let targetIndex = null;
-    //             draggingIndex = self.fmeTaskPlanGridData.indexOf( draggingRowKey );
-    //             targetIndex = self.fmeTaskPlanGridData.indexOf( targetRowKey );
-    //             // if (self.draggingAllowed(self, draggingIndex, targetIndex)) {
-    //             let draggingSequence = null;
-    //             let targetSequence = null;
-    //             draggingSequence = draggingRowKey.taskSequence;
-    //             targetSequence = targetRowKey.taskSequence;
-    //             var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-    //             var moveTo = angular.copy( self.fmeTaskPlanGridData[targetIndex] );
-    //             self.fmeTaskPlanGridData.forEach(row => {
-    //                 if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
-    //                     row.taskSequence += draggingDirection;
-    //                 }
-    //             });
-    //             self.fmeTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
-    //             self.fmeTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-    //             $gridElement.dxDataGrid( "instance" ).refresh();
-    //             $gridElement.dxDataGrid( "instance" ).repaint();
-    //             // }
-    //         }
-    //     } );
-    // }
-
-    // draggingAllowed(self, draggingIndex, targetIndex) {
-    //     let index;
-    //     for (index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index += 1) {
-    //         if (self.fmeTaskPlanGridData[index].isHeader === "T") {
-    //             return false;
-    //         }
-    //     }
-    //     return true;
-    // }
 
     loadFmeTaskPlanGrid () {
         let params = {
@@ -1460,81 +1058,6 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             }
         }
     }
-
-    // openRiskAssessmentModal(rowIndex) {
-    //     let dataGrid = getGridInstance(this.fmeTaskPlanGridContainer);
-    //     let selectedRow = dataGrid.getKeyByRowIndex(rowIndex);
-    //     this.occurrence = selectedRow.occurrence;
-    //     this.effectiveness = selectedRow.effectiveness;
-    //     this.organization = selectedRow.organization;
-    //     this.riskAssessmentLevel = selectedRow.riskAssessmentLevel;
-    //     this.riskDesc = selectedRow.riskDesc;
-    //     this.riskMitigations = selectedRow.riskMitigations;
-    //     this.riskModalModified = false;
-    //     this.currentSelectedFmeTaskPlanRow = selectedRow;
-    //     dataGrid.selectRowsByIndexes(rowIndex);
-    //     angular.element('#riskAssessmentModal').modal('show');
-    // }
-
-    // calculateRiskNumber() {
-    //     return (!this.occurrence || !this.organization || !this.effectiveness) ? 0 : this.occurrence * this.organization * this.effectiveness;
-    // }
-
-    // riskAssessmentModalClickOk() {
-    //     let row = this.getSelectedRow();
-    //     if (this.riskModalModified && row) {
-    //         row.occurrence = this.occurrence;
-    //         row.effectiveness = this.effectiveness;
-    //         row.organization = this.organization;
-    //         row.riskAssessmentLevel = this.riskAssessmentLevel;
-    //         row.effectiveness = this.effectiveness;
-    //         row.riskDesc = this.riskDesc;
-    //         row.riskMitigations = this.riskMitigations;
-    //         this.isModified = true;
-    //     }
-    //     angular.element('#riskAssessmentModal').modal('hide');
-    // }
-
-    // setRiskModalModified() {
-    //     this.riskModalModified = true;
-    // }
-
-    // updateViews() {
-    //     let row = this.getSelectedRow();
-    //     if (row) {
-    //         this.updateMemoText(row);
-    //         this.taskDescriptionAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
-    //         this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
-    //     }
-    // }
-
-    // updateMemoText (row) {
-    //     this.taskDescText = '';
-    //     this.taskResultsText = '';
-    //     this.getMemoText(row.taskPlanMtsn, false);
-    //     this.getMemoText(row.resultMtsn, true);
-    //     row.isTaskPlanTextRevised = 'F';
-    //     row.isResultTextRevised = 'F';
-    // }
-
-    // getMemoText(mtsn, isResult) {
-    //     let resultTextReqDto = {
-    //         "moduleType":   "FME",
-    //         "rStatus":      "A",
-    //         "mtsn":         mtsn,
-    //         "businessUnit": this.userData.businessUnit
-    //     };
-    //     if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
-    //         this.fmeTaskPlanService.getMemoText( resultTextReqDto )
-    //             .then( data => {
-    //                 if (isResult) {
-    //                     this.taskResultsText = data.text;
-    //                 } else {
-    //                     this.taskDescText = data.text;
-    //                 }
-    //             });
-    //     }
-    // }
 
     openDetectionControlFindForm(rowIndex) {
         this.rowIndexForFindForm = rowIndex;
@@ -1596,46 +1119,6 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         }
     }
 
-    // validateAndSetTaskCode(taskCode, rowIndex, cellElement, self) {
-    //     let index = self.fmeTaskCodeList.findIndex(row => row.taskCode === taskCode);
-    //     if (index > -1) {
-    //         self.setTaskCodeData(self.fmeTaskCodeList[index], rowIndex);
-    //     } else {
-    //         self.messageDialogBoxService.show(self.getVariMessage("INVALID_TASK_CODE"), self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-    //             let dataGrid = getGridInstance(self.fmeTaskPlanGridContainer);
-    //             dataGrid.focus(cellElement);
-    //             dataGrid.editCell(rowIndex, "taskCode");
-    //         });
-    //     }
-    // }
-
-    // setTaskCodeData(taskCodeData, rowIndex) {
-    //     let datagrid = getGridInstance(this.fmeTaskPlanGridContainer);
-    //     let key = datagrid.getKeyByRowIndex(rowIndex);
-    //     let index = this.fmeTaskPlanGridData.findIndex(row => row.fmeTaskPlanPk === key.fmeTaskPlanPk);
-    //     if (index > -1) {
-    //         this.fmeTaskPlanGridData[index].taskCode = taskCodeData.taskCode;
-    //         this.fmeTaskPlanGridData[index].taskDesc = taskCodeData.taskDesc;
-    //         this.fmeTaskPlanGridData[index].isHeader = taskCodeData.header;
-    //         this.isModified = true;
-    //     }
-    // }
-
-    // validateTaskSequence(value, rowIndex, cellElement, self) {
-    //     if (self.isNullOrEmpty(value)) {
-    //         self.showMessageBox("INVALID_TASK_SEQUENCE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-    //             this.timeout(() => {
-    //                 let dataGrid = getGridInstance(self.fmeTaskPlanGridContainer);
-    //                 dataGrid.focus(cellElement);
-    //                 dataGrid.editCell(rowIndex, "taskSequence");
-    //             }, 100);
-    //         });
-    //         return false;
-    //     } else {
-    //         return true;
-    //     }
-    // }
-
     validateDateActionDue(value, rowIndex, cellElement, self) {
         if (self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate == 'T' && self.isNullOrEmpty(value)) {
             self.showMessageBox("INVALID_ACTION_DUE_DATE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1672,34 +1155,6 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         taskPlan.escsn = null;
         this.isModified = true;
     }
-
-    // openPresentationModal() {
-    //     openFmeStatusPresentationModal(this.fmeTaskPlanGridData, this.fmeRecord);
-    // }
-
-    // resetTextRevisedFields() {
-    //     this.fmeTaskPlanGridData.forEach(row => {
-    //         row.isTaskPlanTextRevised = "F";
-    //         row.isResultTextRevised = "F";
-    //     });
-    // }
-
-    // isAssociatedTaskPlansOfHeaderCompleted(headerRow) {
-    //     let isCompleted = true;
-    //     let fmeTaskList = angular.copy(this.fmeTaskPlanGridData);
-    //     fmeTaskList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1);
-    //     let index = fmeTaskList.findIndex(item => (item.taskCode == headerRow.taskCode) && (item.taskSequence == headerRow.taskSequence));
-    //     for (let i = index + 1; i < fmeTaskList.length; i++) {
-    //         if (fmeTaskList[i].isHeader == 'T') {
-    //             break;
-    //         }
-    //         if (fmeTaskList[i].taskComplete != 'T') {
-    //             isCompleted = false;
-    //             break;
-    //         }
-    //     }
-    //     return isCompleted;
-    // }
 }
 
 export default FmeTaskPlanController;

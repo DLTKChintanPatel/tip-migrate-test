@@ -1,4 +1,4 @@
-// LINT_TAG E6E03967E9A023AA1C43AD57D03AD5859E01D7D11AD4890E424A6212A44E6FC0
+// LINT_TAG CDAFD60218D93DD2BCB6EE2DAB15AC446C6510022F4C63C2D0CD6911646B1BC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +9,9 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import detectionControlFindFormComponent from './detectionControlFindForm.component';
 
-let detectionControlFindFormModule = angular.module('binlocationfindform', [
+let detectionControlFindFormModule = angular.module('detectioncontrolfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-    .directive('tipbinlocationfindform', detectionControlFindFormComponent);
+    .directive('tipdetectioncontrolfindform', detectionControlFindFormComponent);
 
 export default detectionControlFindFormModule;

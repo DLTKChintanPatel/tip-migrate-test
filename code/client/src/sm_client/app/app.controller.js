@@ -1,6 +1,6 @@
-// LINT_TAG 6E0E4C716B08D72C13FA2E82B09EA8D799346CE531714C5954FE726396A363D7
+// LINT_TAG E2A9355432952AB647DA123B7229E188885608D2E7FEB786232F046C44CC7F8F
 'use strict';
-// LINT_TAG 973B53EF3B9736D4669EE8D4E28C8E4FF77FD28026AD8814B23C949F90BBD514
+// LINT_TAG 7EFB9C8941DCA9B387120F5EBDA0E7F4495A17D5AFF4BD4213B2464359493B21
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
@@ -4062,28 +4062,28 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmGCategoryCode'),
                                         "name":       lang.CATEGORY_CODE,
-                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodelist",
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
                                         "accessType": this.getMenuAccessMatch('FMEfrmGCategoryCode')
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('FMEfrmFmeDetectionControl'),
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeDetectionControl'),
                                         "name":       lang.DETECTION_CONTROL,
-                                        "url":        "app.codemaintenance.detectioncontrol.detectioncontrollist",
+                                        "url":        "app.codemaintenance.detectioncontrol.detectioncontrolquery",
                                         "parentName": "app.codemaintenance.detectioncontrol",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeDetectionControl')
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('FMEfrmFmeFailureMode'),
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeFailureMode'),
                                         "name":       lang.FAILURE_MODE,
-                                        "url":        "app.codemaintenance.failuremode.failuremodelist",
+                                        "url":        "app.codemaintenance.failuremode.failuremodequery",
                                         "parentName": "app.codemaintenance.failuremode",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeFailureMode')
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('FMEfrmFmePreventionControl'),
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmePreventionControl'),
                                         "name":       lang.PREVENTION_CONTROL,
-                                        "url":        "app.codemaintenance.preventioncontrol.preventioncontrollist",
+                                        "url":        "app.codemaintenance.preventioncontrol.preventioncontrolquery",
                                         "parentName": "app.codemaintenance.preventioncontrol",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmePreventionControl')
                                     }
