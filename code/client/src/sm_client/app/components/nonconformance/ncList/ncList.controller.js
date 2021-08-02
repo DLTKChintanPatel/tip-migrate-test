@@ -1,4 +1,4 @@
-// LINT_TAG B74E950F90F90FFFD4E1E0708DAFE8B6EE59ADBE911535322B17A3EEE366B5A4
+// LINT_TAG FF719BF0089E2B1E12D901DFA6E1E0BEECF57FADFDC271392085CF7979EE62F4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -910,11 +910,11 @@ class NcListController extends NonconformanceController {
             case "stateChange":
                 this.goingToStateWithoutSaving = super.getGoingToState();
                 this.goingToStateParam = super.getGoingToStateParams();
-                if (event && this.domain.isShopFloorNc && 
-                !this.alreadyWarnedForClockOn && 
+                if (event && this.domain.isShopFloorNc &&
+                !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        this.alreadyWarnedForClockOn = true
+                        this.alreadyWarnedForClockOn = true;
                         if ( result.clockedOn ) {
                             this.getClockState();
                         }
@@ -1341,6 +1341,7 @@ class NcListController extends NonconformanceController {
         let columns = this.ncListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.ncListGridData, columns, []);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 }

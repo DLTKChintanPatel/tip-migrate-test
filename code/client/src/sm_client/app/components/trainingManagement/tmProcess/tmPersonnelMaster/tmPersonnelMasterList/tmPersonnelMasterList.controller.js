@@ -1,4 +1,4 @@
-// LINT_TAG 105CF841081CE11D6B9721EB534EB087DCCE7EBDDE9DD25DC791FC76C946095
+// LINT_TAG 4D79D53ACCDF540721E28213DBFF430FFD71499FF1B8EEA6E8DDCD935236200
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -581,6 +581,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         let columns = this.getListGridColumns(this.vari[0]);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.originalGridData, columns, []);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 }
