@@ -55,12 +55,12 @@
       </column>
     </property>
     <property name="dateModified" type="timestamp">
-      <column length="7" name="DATE_MODIFIED">
+      <column length="7" name="DATE_MODIFIED" not-null="true">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
     <property name="whoModified" type="string">
-      <column length="15" name="WHO_MODIFIED">
+      <column length="8" name="WHO_MODIFIED" not-null="true">
         <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
