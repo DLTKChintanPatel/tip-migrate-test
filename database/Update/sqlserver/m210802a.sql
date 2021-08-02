@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
        date: 08/02/2021
-   versions: WEB
+   versions: 10.0.0.16
       issue: TWJ-3411
        desc: Make MRP_VERSION field of G_HOST_INFO table to not nullable. 
  New Fields: 	
@@ -36,7 +36,7 @@ Begin
 	set @ex = dbo.columnExists('G_HOST_INFO', 'BUSINESS_UNIT');
 	if @ex > 0
 	begin
-		ALTER TABLE G_HOST_INFO ALTER COLUMN MRP_VERSION nvarchar(50) NOT NULL
+		ALTER TABLE G_HOST_INFO ALTER COLUMN MRP_VERSION nvarchar(50) NOT NULL;
 		CREATE UNIQUE INDEX G_HOST_INFO001 ON G_HOST_INFO (MRP_TYPE, MRP_VERSION, BUSINESS_UNIT);
 	end;
 		
