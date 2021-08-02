@@ -1,4 +1,4 @@
-// LINT_TAG 63A11E541C694322F8C69BB4C3BF382B5BEE55CCA2EA4AB63B90338984BB3019
+// LINT_TAG C47B8C00F9AD8E00A827B7F78BBBB8BD6D69CDE12BD3F8ED096DF2ADF78ACF3E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3927,7 +3927,7 @@ public class ReceivingInspectionService {
         Session session = sessionFactory.getCurrentSession();
         RiRecord record = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         if(!isNull(record)) {
-            record.setRStatus("I");
+            record.setRStatus(req.getrStatus());
             receivingDAO.saveRiRecord(session, record);
         } else {
             response.setMessage("RECORD_NOT_FOUND");
