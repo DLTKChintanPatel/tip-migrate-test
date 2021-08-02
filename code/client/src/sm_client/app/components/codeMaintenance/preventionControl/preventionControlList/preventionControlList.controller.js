@@ -1,4 +1,4 @@
-// LINT_TAG 8134FA83215EDD3DC219E772EEB9CFD574000BE3DE2855751E0AF7B200E69C62
+// LINT_TAG 49CD8783060C3D761F8E1A377231D132CDF90B94E1F6613587D4BE05222F387
 'use strict';
 import $log from 'hlog';
 import PreventionControlController from '../preventionControl.controller';
@@ -6,15 +6,13 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class PreventionControlListController extends PreventionControlController {
-    constructor(preventionControlListService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $location, $timeout, preventioncontrolservice, messageDialogBoxService) {
-        super(preventionControlListService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(preventionControlListService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(preventionControlListService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.preventionControlListService = preventionControlListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.preventionControlService = preventioncontrolservice;
         this.domain = preventioncontroldomain;
 
         this.isFilteredOrSorted = false;
@@ -65,7 +63,7 @@ class PreventionControlListController extends PreventionControlController {
                 $log.info('filter', filter);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                if (self.domain.currentRecordIndex < 0) {
+                if (!self.domain.currentRecordIndex || self.domain.currentRecordIndex < 0) {
                     e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
@@ -121,7 +119,7 @@ class PreventionControlListController extends PreventionControlController {
     }
 
     changeSelectedRow() {
-        let dataGrid = getGridInstance(this.fmeVoidGridContainer);
+        let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows([ this.domain.currentSelectedRecord ]);
         this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
     }

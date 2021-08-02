@@ -1,4 +1,4 @@
-// LINT_TAG CE7DAE2C1ED294F9131E7762EE076013ADE9F9F8C7B3F7A8FE9CEBCB13E5F95B
+// LINT_TAG 9031E92B3013A18BFF5205D3BBB45491F34928E06B1736DC70973D2BBD620D64
 'use strict';
 
 import $log from 'hlog';
@@ -32,12 +32,13 @@ class FmeTypeRelTaskPlanTemplateController extends FmeTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER;
         this.fmeTypeRelTaskPlanTemplateGenericName = this.enums.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
-        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
         this.createMapSource();
         this.loadGridData();
 
-        this.scope.$on('FME_TYPE_RECORD_CHANGED', function(event, arg) {
-            self.loadGridData.call(self);
+        this.scope.$on('FME_TYPE_RECORD_CHANGED', (event, arg) => {
+            this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.loadGridData();
         });
     }
 

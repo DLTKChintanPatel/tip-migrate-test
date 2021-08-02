@@ -1,4 +1,4 @@
-// LINT_TAG 74A05D79A11680334B7381760B5372EB033FFFAEDEDA5379501B548B89CAD4E6
+// LINT_TAG 21CFB84D6C3DF841E9BA7CE1D98EF88475A376DBD71245799A51BB746ECFD82C
 'use strict';
 
 import $log from 'hlog';
@@ -31,29 +31,35 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
         this.fmeTypeRelCaTypeListGenericName = this.enums.FME_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME;
         this.createMapSource();
         this.loadCaTypeList();
-        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
 
         this.scope.$on('FME_TYPE_RECORD_CHANGED', (event, arg) => {
-            self.loadGridData.call(self);
+            this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.loadGridData();
         });
     }
 
     loadCaTypeList() {
-        let params = {
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
-        };
-        this.fmeTypeRelCaTypeService.getCaTypeCurrentList(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.fmeCaTypeList != null) {
-                    this.caTypeList = data.caTypeList;
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+            let params = {
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
+            this.fmeTypeRelCaTypeService.getCaTypeCurrentList(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.caTypeList = [];
+                    if (data.fmeCaTypeList != null) {
+                        this.caTypeList = data.caTypeList;
+                    } else {
+                        this.caTypeList = [];
+                    }
+                    this.loadGridData();
                 }
-                this.loadGridData();
-            }
-        });
+            });
+        } else {
+            this.caTypeList = [];
+            this.loadGridData();
+        }
     }
 
     loadGridData() {
@@ -294,7 +300,7 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
     saveRelationChanges() {
         let params = {
             "fmeTypeCaTypeRelRecord": this.selectedRelation,
-            "businessUnit":           this.userData.businessUnit
+            "businessUnit":           this.selectedRelation.businessUnit
         };
         if (params.fmeTypeCaTypeRelRecord.fmeRptType) {
             this.fmeTypeRelCaTypeService.updateSaveFmeCaTypeRelRecord(params).then(data => {

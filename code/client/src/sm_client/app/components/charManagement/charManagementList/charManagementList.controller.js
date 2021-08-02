@@ -1,4 +1,4 @@
-// LINT_TAG F5C6FC6D24DB032BA3D95AB9BD2A1E26256589137578EDD41F78230AF0086299
+// LINT_TAG D8C8BFB90450501CD09E477C1128493E9C7CF367A2394D86AD342C9F746FD96B
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -6,8 +6,8 @@ import GridController from './../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../grid/grid.controller';
 
 class CharManagementListController extends CharManagementController {
-    constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $q, $scope, $timeout, charManagementService, messageDialogBoxService, charManagementListService) {
-        super("charManagementFormView", charManagementService, dataService, $state, charManagementDomain, $q, $scope, $timeout, messageDialogBoxService, charManagementListService);
+    constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, charManagementService, messageDialogBoxService, charManagementListService) {
+        super("charManagementFormView", charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, charManagementListService);
         this.scope = $scope;
         this.charManagementFormViewService = charManagementFormViewService;
         this.charManagementListService = charManagementListService;

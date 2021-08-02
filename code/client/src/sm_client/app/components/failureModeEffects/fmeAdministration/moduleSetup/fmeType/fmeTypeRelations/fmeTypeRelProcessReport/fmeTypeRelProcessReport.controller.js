@@ -1,4 +1,4 @@
-// LINT_TAG 9CE746F1126E166183DFB6E54700612C750C3DF52FEAC634D626C26EDD1567EB
+// LINT_TAG CE6AEB5F969E2627DD348A92A7A49DD763E72B28D3EBE88EACF532E09FEFAA29
 'use strict';
 
 import $log from 'hlog';
@@ -31,29 +31,35 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
         this.fmeTypeRelProcessReportListGenericName = this.enums.FME_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME;
         this.createMapSource();
         this.loadProcessReportList();
-        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
 
         this.scope.$on('FME_TYPE_RECORD_CHANGED', (event, arg) => {
-            self.loadGridData.call(self);
+            this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.loadGridData();
         });
     }
 
     loadProcessReportList() {
-        let params = {
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
-        };
-        this.fmeTypeRelProcessReportService.getFmeProcessReportList(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.fmeProcessReportList != null) {
-                    this.processReportList = data.fmeProcessReportList;
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+            let params = {
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
+            this.fmeTypeRelProcessReportService.getFmeProcessReportList(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.processReportList = [];
+                    if (data.fmeProcessReportList != null) {
+                        this.processReportList = data.fmeProcessReportList;
+                    } else {
+                        this.processReportList = [];
+                    }
+                    this.loadGridData();
                 }
-                this.loadGridData();
-            }
-        });
+            });
+        } else {
+            this.processReportList = [];
+            this.loadGridData();
+        }
     }
 
     loadGridData() {

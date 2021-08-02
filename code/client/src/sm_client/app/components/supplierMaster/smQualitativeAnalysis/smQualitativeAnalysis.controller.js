@@ -1,4 +1,4 @@
-// LINT_TAG D1F7667747AA75A683CA88EA9344C6FE437460630B3FD5DB28F55F333200FA1C
+// LINT_TAG 49690688CFF7A2343AE45EAD5BD3C4E4582CAAB921668B54B2911846EEBEA158
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -17,6 +17,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.smQAContainer = 'smQAContainer';
         this.smQAAuditContainer = 'smQAAuditContainer';
         this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
+        this.smQAAuditGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
         this.messageDialogBoxService = messageDialogBoxService;
         if (this.vari) {
             this.smQAGridConfig = this.getListGridConfig(this.vari);
@@ -28,7 +29,6 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             });
         }
         this.smPwadmin = this.domain.getSmPwadmin();
-        this.suppliermasterSelectedRow = this.domain.getSmRecord();
         this.targetRow = null;
         if (!this.domain.accessMap.qic) {
             // should never get here as this tab should have been hidden
@@ -204,6 +204,11 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             $log.info('onSelectionChanged', e);
             this.getMemoAndAttachmentAudit();
         };
+
+        gridConfig.stateStoring = initGridStateStoring(this, this.smQAAuditContainer, this.smQAAuditGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.smQAAuditContainer, this.smQAAuditGenericName, this.gridConfigList, this.vari[0]);
+        };
         return gridConfig;
     }
 
@@ -284,8 +289,8 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             let params = {
                 "srQicRanksList": this.smQAGridData,
                 "businessUnit":   this.userData.businessUnit,
-                "srCategory":     this.suppliermasterSelectedRow.srCategory,
-                "supplierNumber": this.suppliermasterSelectedRow.supplier,
+                "srCategory":     this.domain.getCurrentSupplier().srCategory,
+                "supplierNumber": this.domain.currentSupplierNumber,
                 "siteCode":       this.siteCode
             };
 

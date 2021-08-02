@@ -1,4 +1,4 @@
-// LINT_TAG DD9019259614F35E54CDE10D7B30B49D7D69F545854408B7173C94451A95E802
+// LINT_TAG 776C4868E87F592C85BE38790B9AB4642D363C147FF9DC44F70E2CE6A2577997
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -180,6 +180,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                                         // };
                                         // openOperationUpdateForm(this, formParams);
                                     }
+                                    this.disableEditPieceLevelData = true;
                                     this.loadElements();
                                 });
                             } else {
@@ -197,6 +198,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                                     // };
                                     // openOperationUpdateForm(this, formParams);
                                 }
+                                this.disableEditPieceLevelData = true;
+                                this.loadElements();
                             }
                         }
                     } );
@@ -223,7 +226,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     "requiredToolsList":              this.requiredToolsList
                 };
                 return this.operationCustomDataCaptureService.saveOrUpdateOperationCodeData(params).then(data => {
-                    if (data.message) {
+                    if (data.message == "NO_DATA_CHANGES") {
+                        console.log("No data changes for the operation");
+                    } else if ( data.message ) {
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element("#operationCustomDataCaptureWarningModal").modal("show");
                     } else {
@@ -634,6 +639,23 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             if (dataGrid) {
                 dataGrid.option("columns", updatedColumns);
             }
+            if (this.customDataCaptureView.length == 0) {
+                this.originalOperationAllowEditPieceLevelData = angular.copy(this.operationRecord.allowEditPieceLevelData);
+                this.operationRecord.allowEditPieceLevelData = false;
+                this.disableEditPieceLevelData = true;
+            } else {
+                let pieceDataAvailable = false;
+                for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                    if (this.customDataCaptureView[i].dataCaptureLevel === 'P') {
+                        pieceDataAvailable = true;
+                    }
+                }
+                if (!pieceDataAvailable) {
+                    this.originalOperationAllowEditPieceLevelData = angular.copy(this.operationRecord.allowEditPieceLevelData);
+                    this.operationRecord.allowEditPieceLevelData = false;
+                    this.disableEditPieceLevelData = true;
+                }
+            }
             this.dataModified();
         } else {
             this.elemetToDelete = element;
@@ -769,6 +791,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             }
                         }
                         //Update the Piece Level grid
+                        if (newElementToAdd.dataCaptureLevel == 'P') {
+                            this.disableEditPieceLevelData = false;
+                        }
                         this.loadUILayout();
                         this.loadPieceLevelDataCaptureGrid();
                         // let updatedColumns = this.generateColumnsFromElements();
@@ -965,12 +990,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     cancelChanges () {
         this.enableCustomDataCapture = angular.copy( this.enableCustomDataCaptureOriginal );
         this.customDataCaptureView = angular.copy( this.originalCustomDataCaptureView );
+        this.operationRecord.allowEditPieceLevelData = angular.copy( this.originalOperationAllowEditPieceLevelData );
         this.loadPieceLevelDataCaptureGrid();
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
         if ( angular.equals( this.operationRecord, {} ) ) {
             this.setScreenViewOnly();
         }
+        this.disableEditPieceLevelData = true;
         this.loadElements();
     }
 
