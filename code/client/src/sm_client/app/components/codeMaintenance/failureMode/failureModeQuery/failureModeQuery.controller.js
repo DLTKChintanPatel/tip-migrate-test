@@ -1,24 +1,17 @@
-// LINT_TAG 85BD0211EDEA2F4C9DB372FBC2F06E38EF73750E6B1E5B65C61BA4BA38CDA722
+// LINT_TAG 539961426060EE96980822A182A67AF7EC169ED4965BEF52DA18FC5B4056A1D1
 'use strict';
 import $log from 'hlog';
 import FailureModeController from '../failureMode.controller';
 
 class FailureModeQueryController extends FailureModeController {
-    constructor(failureModeQueryService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $location, $timeout, failuremodeservice, messageDialogBoxService) {
-        super(failureModeQueryService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(failureModeQueryService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(failureModeQueryService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.failureModeQueryService = failureModeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.failureModeService = failuremodeservice;
         this.domain = failuremodedomain;
-
-        let self = this;
-
-        //        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-        //        } );
     }
 
     clearQuery() {
@@ -33,12 +26,11 @@ class FailureModeQueryController extends FailureModeController {
         };
         this.dataService.getFailureModeList( params )
             .then( data => {
-                $log.info( 'failureModeList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.data.binRecordList;
+                    this.domain.activeQuery = this.domain.active;
+                    this.domain.originalGridData = data.data.failureModeList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

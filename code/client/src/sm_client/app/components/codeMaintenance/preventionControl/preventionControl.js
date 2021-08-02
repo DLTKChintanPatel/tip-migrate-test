@@ -1,4 +1,4 @@
-// LINT_TAG 317C6A3782A44ED277FE4660458907F80ACD4C02A8052B88E29655C8A46DBBAC
+// LINT_TAG 649C58A66E4E37295B7863F9ECA96B6CC8B14AA3A020EF5A79C64130718C524D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,6 +8,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import preventionControlService from './preventionControl.svc';
 import preventionControlQuery from './preventionControlQuery/preventionControlQuery';
 import preventionControlList from './preventionControlList/preventionControlList';
@@ -19,6 +20,7 @@ import 'angular-ui-sortable';
 let preventionControl = angular.module('preventioncontrol', [
     'ui.router',
     'ui.bootstrap',
+    messageDialogBox.name,
     preventionControlQuery.name,
     preventionControlList.name,
     preventionControlFormView.name

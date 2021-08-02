@@ -1,4 +1,4 @@
-// LINT_TAG E555F95BD8F7192C222D76EA1B5DAEB15527D330F9873AD123534F62E72DA9CF
+// LINT_TAG E7F54DFF73BD8B6AA85B0BC5A307E41916EAB350A541015BD69C372D1BA99BA1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -613,7 +613,8 @@ class ShopFloorExecutionController extends ComponentController {
                 const goingToState = super.getGoingToState();
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
                     this.domain.clockMode = null;
-                    if (!this.domain.sfeClockWarningShownOnStateChange) {
+                    if (!this.domain.sfeClockWarningShownOnStateChange
+                        && this.sfeEntryStateParams.fromState != "app.testinspect.testinspectcreate") {
                         this.domain.stateChangeGoingState = goingToState;
                         this.domain.sfeClockWarningShownOnStateChange = true;
                         event.preventDefault();
@@ -630,7 +631,9 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
-                    this.notificationService.unsubscribe(this.createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit));
+                    if (this.notificationService) {
+                        this.notificationService.unsubscribe(this.createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit));
+                    }
                 }
                 super.cleanup();
                 break;
@@ -18677,7 +18680,7 @@ class ShopFloorExecutionController extends ComponentController {
                     && !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0]))) {
                 openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
             } else {
-                this.sfeClockMultiOpCheckOverMethod();
+                this.sfeClockMultiOpCheckOverMethod(fromStateChange);
             }
         });
     }
