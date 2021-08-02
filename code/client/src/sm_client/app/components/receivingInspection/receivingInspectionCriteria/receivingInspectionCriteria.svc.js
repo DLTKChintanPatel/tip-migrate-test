@@ -1,4 +1,4 @@
-// LINT_TAG D4A9888513007512CBD5E17E61BFEFCB9D1FBF3EDF833C7761062CB4116E7A96
+// LINT_TAG 5234E1F6177C3FC5202D5FDF49CA0B1AC27735B90D074C9678C80693355CC34A
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -192,6 +192,17 @@ class ReceivingInspectionCriteriaService {
                 }
             },
             "cssClass": 'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'gdtPrimary',
+            "caption":      lang.GDT,
+            "cellTemplate": function (cellElement, cellInfo) {
+                cellElement.append("<div>" + cellInfo.text + "</div>")
+                    .css("font-family", "verisurfgdt");
+            },
+            "allowEditing": false,
+            "cssClass":     'readonly'
         },
         {
             "alignment":    'center',

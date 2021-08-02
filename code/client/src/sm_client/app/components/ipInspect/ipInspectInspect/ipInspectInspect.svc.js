@@ -1,4 +1,4 @@
-// LINT_TAG 6E5DA5688505CAB7A70222D4055271CE3A6B703A6F0DD040FABFB3EB17ADD8BC
+// LINT_TAG 9DFCCD55D7AA86564D57FF64FD8CF3A7FD77A34558EF17A8429F79B3D5508FB4
 'use strict';
 import $log from 'hlog';
 
@@ -371,6 +371,17 @@ class ipInspectInspectService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.serialNumber ? options.data.serialNumber : "";
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment": "center",

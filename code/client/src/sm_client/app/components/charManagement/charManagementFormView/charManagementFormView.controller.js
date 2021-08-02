@@ -1,4 +1,4 @@
-// LINT_TAG 3322748849587BC78AB709D3BB1065E757D558F42865AA5859D6324D10C802FB
+// LINT_TAG E2350CCE963B6E6091F0387DD6B88DA7E3346637DF6283D359BA5FE383EE48A2
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2164,6 +2164,22 @@ class CharManagementFormViewController extends CharManagementController {
         let transform  = this.panZoomInstance.getTransform();
         this.panZoomInstance.smoothZoom(transform.x, transform.y, .5 / transform.scale);
         this.panZoomInstance.smoothMoveTo(0, 0);
+    }
+
+    compareDrawings(existingBubbles) {
+        let self = this;
+        if (existingBubbles && existingBubbles.length > 0) {
+            existingBubbles.forEach(b => {
+                let element = self.bubbleElements.find(elem => elem.value == b.bubbleTextString);
+                if (element) {
+                    let location = JSON.parse(b.bubbleLocationString);
+                    if (self.checkIfOverlap(element.location, location)) {
+                        self.colorCircle(element.circle, '#5B9618');
+                    }
+                }
+            });
+            self.stage.update();
+        }
     }
 }
 

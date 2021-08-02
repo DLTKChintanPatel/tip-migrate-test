@@ -1,4 +1,4 @@
-// LINT_TAG 57ACFE4E60803F8A36785EB6CFBD66449D63EB4F160F7969B226E75167203CA2
+// LINT_TAG AB7066C10C7A2FCA226CE0EFC2377F587121AB7DD4EFF9FD28A70FF48C3263DA
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -325,6 +325,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
+            this.pepareCharDimProperties();
             if (this.critRecord.toleranceType == "C" ) {
                 this.isToleranceControlCustom = true;
             }
@@ -990,6 +991,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = false;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "D" ) {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -997,6 +999,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "B" ) {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -1004,6 +1007,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = false;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "U" ) {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -1011,6 +1015,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = false;
                 this.negativeToleranceDisable = false;
                 this.targetDisable = false;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "N" ) {
                 this.specMinDisable = false;
                 this.specMaxDisable = true;
@@ -1018,6 +1023,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "X" ) {
                 this.specMinDisable = true;
                 this.specMaxDisable = false;
@@ -1025,6 +1031,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "M" ) {
                 this.specMinDisable = false;
                 this.specMaxDisable = false;
@@ -1032,6 +1039,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if (this.critRecord.toleranceType == "C") {
                 this.specMinDisable = false;
                 this.specMaxDisable = false;
@@ -1039,6 +1047,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = false;
                 this.negativeToleranceDisable = false;
                 this.targetDisable = false;
+                this.positionDimEnabled = true;
             } else if (this.critRecord.toleranceType == "A") {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -1046,6 +1055,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if (this.critRecord.toleranceType == "K") {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -1053,6 +1063,16 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
+            } else if (this.critRecord.toleranceType == "P") {
+                this.specMinDisable = true;
+                this.specMaxDisable = true;
+                this.bilateralToleranceDisable = true;
+                this.positiveToleranceDisable = true;
+                this.negativeToleranceDisable = true;
+                this.targetDisable = true;
+                this.positionDimEnabled = false;
+                this.critRecord.gdtPrimary = "#";
             }
             this.emptyCharecteristicFields();
             this.dataChanged();
@@ -1956,6 +1976,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
+    }
+
+    pepareCharDimProperties() {
+        let charDimProperties = JSON.parse(this.critRecord.charDimensionProperties);
+        this.critRecord.dimXMax = charDimProperties.dimXMax;
+        this.critRecord.dimXMin = charDimProperties.dimXMin;
+        this.critRecord.dimYMax = charDimProperties.dimYMax;
+        this.critRecord.dimYMin = charDimProperties.dimYMin;
     }
 }
 

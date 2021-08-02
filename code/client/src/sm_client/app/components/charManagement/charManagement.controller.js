@@ -1,4 +1,4 @@
-// LINT_TAG F3D0D46647C1A0C3A9A9AC83817726415A0E205436B8BAF7902138F44D5BB125
+// LINT_TAG F8D7E661D6D1FD5C74A5F8E7BBC317C64600EA2D4607F619922C7B144BEDB7AC
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -250,7 +250,23 @@ class CharManagementController extends ComponentController {
             return this.charManagementService.saveOrUpdateCharManagement(params)
                 .then(data => {
                     if (data.message) {
-                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        if (data.message == "DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS" && self.domain.bubbleList
+                            && self.domain.bubbleList.length > 0) {
+                            let message = self.getVariMessage("EXISTING_PRIOR_REVISION_DRAWING_EXIST_VIEW_DIFFERENCES");
+                            self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
+                                .then(response => {
+                                    if (response == self.enums.MESSAGE_DIALOG_BOX.CANCEL) {
+                                        self.cancelChanges();
+                                    } else if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        self.compareDrawings(data.bubbles);
+                                    } else {
+                                        let messageUpdate = self.getVariMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");
+                                        self.messageDialogBoxService.show(messageUpdate, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                    }
+                                });
+                        } else {
+                            self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                     } else {
                         if (data.charManagement) {
                             if (self.domain.newRecord) {

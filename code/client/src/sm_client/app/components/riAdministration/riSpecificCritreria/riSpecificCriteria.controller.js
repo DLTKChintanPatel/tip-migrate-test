@@ -1,4 +1,4 @@
-// LINT_TAG 1ADD9720B18E60E58B6FE6579ED8CE3AB4C7DBC6E17357C0AA0DD3DD5C79C7D2
+// LINT_TAG 24522BEDAF5EC17A02ABB0FEE6DB4C0326CE5471B8768D70BA01DC93B081B690
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -519,6 +519,7 @@ class RiSpecificCriteriaController extends ComponentController {
 
     saveDataToDb() {
         saveAttachmentBars(this.attachmentBarsToSave).then(() => {
+            this.pepareCharDimPropertiesForDB();
             this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
             let params = {
                 "critRecord":           this.domain.modifiedCritRecord,
@@ -1531,6 +1532,17 @@ class RiSpecificCriteriaController extends ComponentController {
 
     allowNext() {
         return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1);
+    }
+
+    pepareCharDimPropertiesForDB() {
+        let charDimProperties = JSON.parse(this.domain.modifiedCritRecord.charDimensionProperties);
+        if (this.domain.modifiedCritRecord.toleranceType == "P") {
+            charDimProperties.dimXMax = this.domain.modifiedCritRecord.dimXMax;
+            charDimProperties.dimXMin = this.domain.modifiedCritRecord.dimXMin;
+            charDimProperties.dimYMax = this.domain.modifiedCritRecord.dimYMax;
+            charDimProperties.dimYMin = this.domain.modifiedCritRecord.dimYMin;
+        }
+        this.domain.modifiedCritRecord.charDimensionProperties = JSON.stringify(charDimProperties);
     }
 }
 
