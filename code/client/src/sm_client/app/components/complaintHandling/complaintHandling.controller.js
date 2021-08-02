@@ -1,4 +1,4 @@
-// LINT_TAG A79DA0FAB84ECFD7ECA4ADB7F81E17B34EF0586E2E18CB259A813D216AA361D6
+// LINT_TAG 431B2281E3386545DEF24993ABBF34FF10DE93E00C93B94298C4C2817DCAFFB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2308,7 +2308,7 @@ class ComplaintHandlingController extends ComponentController {
                 } else {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay(newElementToAdd);
+                    this.prepareElementToDisplay(newElementToAdd, true);
                     this.CHDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -2319,11 +2319,12 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        isFieldReadOnly = this.isFromChUIConfig || isFieldReadOnly;
+        elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -2343,6 +2344,9 @@ class ComplaintHandlingController extends ComponentController {
 
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
 
         if (this.name == "chIdentification") {
@@ -2372,16 +2376,16 @@ class ComplaintHandlingController extends ComponentController {
             //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
             elementToView.attachmentSaveEvent = () => {
                 this[elementToView.ngChangeEventName]();
             };
         }
     }
 
-    getAttachmentSettings() {
+    getAttachmentSettings(isFieldReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          isFieldReadOnly,
             "moduleType":          "CH",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -2504,6 +2508,7 @@ class ComplaintHandlingController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 this.customElementData[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
                             case 'timeControlled':
@@ -2586,6 +2591,7 @@ class ComplaintHandlingController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -3109,6 +3115,22 @@ class ComplaintHandlingController extends ComponentController {
         let dataGrid = getGridInstance(this.chTypeListGridContainer);
         let selectedRows = dataGrid ? dataGrid.getSelectedRowsData(0) : null;
         return !selectedRows || selectedRows.length == 0;
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
     }
 }
 
