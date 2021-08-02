@@ -158,9 +158,11 @@
                         ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]" 
                         ng-click="element.clearEvent(vm, element.id)">{{vm.vari[0].CLEAR}}</button>
                     </div>
-                    <select multiple id="{{element.id}}" ng-model="element.dataSource[element.bindValue]" class="form-control" 
-                    ng-options="temp for temp in element.dataSource[element.dropdownSelection]" 
-                    ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]"></select>
+                    <select multiple id="{{element.id}}" ng-model="element.dataSource[element.bindValue]" 
+                        class="form-control" ng-change="vm.valueChanged()"
+                        ng-options="temp for temp in element.dataSource[element.dropdownSelection]" 
+                        ng-disabled="element.isReadOnly || !element.dataSource[element.appliesToModule]">
+                    </select>
                 </div>
             </div>
         </div>

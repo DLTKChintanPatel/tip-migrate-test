@@ -1,4 +1,4 @@
-// LINT_TAG 5B85B3E57675A7EC269289F91C4800D038B6BA201BB017F8F805FF04F379B5D0
+// LINT_TAG 2EE61BFC0848CA8650D22BB061198DF99BD599BE1243BFF87581A126E0BBB0B7
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -228,7 +228,24 @@ class MotdDetailController extends MotdController {
             this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.appliesToModuleProperties.GT.enabled;
             this.gtDataSource.appliesToGt = this.record.appliesToGt == "T" || this.record.appliesToGt == true;
             this.initializeAttachmentBar();
+            this.prepareSelectedAssetTypeStockRoomForView();
         }, 0);
+    }
+
+    prepareSelectedAssetTypeStockRoomForView() {
+        this.gtDataSource.assetypeStockRoomRel = [];
+        if (this.domain.gtAccessList.length == 0 || this.isNullOrEmptyString(this.record.appliesToGtStockRooms)) {
+            return;
+        }
+        let acGtsnList = this.record.appliesToGtStockRooms.split(',');
+        acGtsnList.forEach(acGtsn => {
+            let rowIndex = this.domain.gtAccessList.findIndex(item => item.acGtsn == acGtsn);
+            if (rowIndex > -1) {
+                let assetTypeStockRoomDesc = this.prepareAssetTypeStockRoomDescString(
+                    this.domain.gtAccessList[rowIndex]);
+                this.gtDataSource.assetypeStockRoomRel.push(assetTypeStockRoomDesc);
+            }
+        });
     }
 
     appliesToValueChanged(self, module) {
