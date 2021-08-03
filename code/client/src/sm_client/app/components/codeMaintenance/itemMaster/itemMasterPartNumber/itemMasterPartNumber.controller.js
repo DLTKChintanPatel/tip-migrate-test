@@ -1,4 +1,4 @@
-// LINT_TAG DD7817D6510B5E17ADC9F126150EC10A6C5F76DD40C80ED284815F15AF521D8B
+// LINT_TAG 36FEFD099BD82B6E6BA5255C2D3E74A7C41424543D3FBC0FD831779C00D960FF
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -2737,7 +2737,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = angular.copy(selectedElements[i]);
-                    this.prepareElementToDisplay(newElementToAdd);
+                    this.prepareElementToDisplay(newElementToAdd, true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -2774,11 +2774,11 @@ class ItemMasterPartNumber extends ItemMasterController {
         }
     }
 
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = this.isScreenReadOnly;
+        elementToView.isReadOnly = this.isScreenReadOnly || isFieldReadOnly || this.isFromUIConfig;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -2819,6 +2819,11 @@ class ItemMasterPartNumber extends ItemMasterController {
             elementToView.attachmentSaveEvent = () => {
                 this[elementToView.ngChangeEventName]();
             };
+        }
+
+        if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
     }
 
@@ -2896,6 +2901,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
@@ -2977,6 +2983,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
                             break;
                         default:
@@ -3019,6 +3026,22 @@ class ItemMasterPartNumber extends ItemMasterController {
                     this.isCustomElementUpdated = false;
                 }
             });
+        }
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.dataChanged();
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.dataChanged();
+            }
         }
     }
 }

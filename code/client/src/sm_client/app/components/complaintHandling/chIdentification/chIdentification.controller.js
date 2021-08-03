@@ -1,4 +1,4 @@
-// LINT_TAG 59DF959479D9B05A762D6F3F1493FDEC221B716677337A7136E00F9C951B5840
+// LINT_TAG C40CBB43B2536CAB13EBF29FD77161D4F26271D4D2A83C132A0511B3E136ADA0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -144,6 +144,10 @@ class ChIdentificationController extends ComplaintHandlingController {
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
+            self.dataModified();
         });
 
         $('#workflowModal').on('shown.bs.modal', function () {

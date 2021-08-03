@@ -1,4 +1,4 @@
-// LINT_TAG A72782476EB6BAF9FC9EA77404BBC348BA999A032207ED9CBA051D215F57208
+// LINT_TAG B67355E7F439B911FFD5BBD8A1E42A5B1458D7552D290B51FB18D79C5296C92F
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -805,6 +805,7 @@ class SupplierQueryController extends SupplierMasterController {
         let columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.currentGridResults, columns, []);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 }

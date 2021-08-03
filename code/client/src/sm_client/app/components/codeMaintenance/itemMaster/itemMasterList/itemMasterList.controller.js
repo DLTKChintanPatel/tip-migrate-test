@@ -1,4 +1,4 @@
-// LINT_TAG 3698215B5A4387C71421C17D1B4D84C8336148A3FB3D29BFA138939C3E697B53
+// LINT_TAG 18C1DF8CF8D241AD77A9ED0A7B8975F43013A9EFA4D79EDB79F372EE12F36B97
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -79,12 +79,28 @@ class ItemMasterListController extends ItemMasterController {
         this.itemmasterdomain.itemMasterList = this.itemmasterdomain.mapSource.store()._array.slice();
     }
 
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.itemMasterListGridContainer);
+        let columns = this.getListGridColumns(this.vari[0]);
+
+        let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.itemmasterdomain.itemMasterList, columns, []);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
+        return additionalColumns;
+    }
+    setupGridConfig() {
+        let self = this;
+        setTimeout(() => {
+            let columns = self.buildAdditionalGridColumns();
+            self.pivotGridConfig = updatePivotGridConfig(self.itemmasterdomain.itemMasterList, self.itemMasterListGridContainer, self, self.gridConfigList, 'imListPivotGeneric', columns);
+            self.pivotGridConfig.stateStoring = initGridStateStoring(self, self.itemMasterListGridContainer, 'imListPivotGeneric');
+            self.pivotGridConfig.pivotgridcontainer = self.itemMasterListGridContainer;
+            self.pivotGridConfig.stategenericname = 'imListPivotGeneric';
+        }, 500);
+    }
+
     loadListData() {
-        this.pivotGridConfig = updatePivotGridConfig(this.itemmasterdomain.itemMasterList, 'imListPivot', this, this.gridConfigList, 'imListPivotGeneric');
-        this.pivotGridConfig.stateStoring = initGridStateStoring(this, 'imListPivot', 'imListPivotGeneric');
-        this.pivotGridConfig.pivotgridcontainer = "imListPivot";
-        this.pivotGridConfig.stategenericname = 'imListPivotGeneric';
         let self_ = this;
+        this.setupGridConfig();
         if (this.itemmasterdomain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
