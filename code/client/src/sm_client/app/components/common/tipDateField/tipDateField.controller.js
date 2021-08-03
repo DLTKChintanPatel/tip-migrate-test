@@ -1,4 +1,4 @@
-// LINT_TAG 909B4348D3252F5AD3A035CC129B1B545A06837170C4C4F4439E1F64391A3CE8
+// LINT_TAG 665BAAB8C86B8CE2BAE9C9FF551D9511E6A26ED81465F7C5B07CFA1687E8914C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -54,7 +54,7 @@ class TipDateFieldController {
         if (!this.showingWarning) {
             this.showingWarning = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                let validDate = this.isNullOrEmpty(this.min) ? (this.isNullOrEmpty(this.max) ? new Date() : new Date(this.max)) : new Date(this.min);
+                let validDate = this.isNullOrEmpty(this.min) ? (this.isNullOrEmpty(this.max) ? new Date() : new Date(this.max + 'T00:00:00')) : new Date(this.min + 'T00:00:00');
                 focusElement.option('value', validDate);
                 focusElement.focus();
                 this.showingWarning = false;

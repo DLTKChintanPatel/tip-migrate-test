@@ -319,7 +319,7 @@
                                 <label>&nbsp;</label>
                             </div>
                             <div class="col-sm-9">
-                                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.disabledNCCreate || vm.inspectionViewOnly" ng-click="vm.createNCButtonClick()">{{vm.vari[0].CREATE_NC}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.disabledNCCreate || vm.inspectionViewOnly || vm.okButtonDisable()" ng-click="vm.createNCButtonClick()">{{vm.vari[0].CREATE_NC}}</button>
                             </div>
                         </div>
                     </div>

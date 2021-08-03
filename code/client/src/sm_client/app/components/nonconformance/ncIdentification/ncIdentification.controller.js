@@ -1,4 +1,4 @@
-// LINT_TAG 332787CEAF3CAC238C181180E43024DBAEE85032AC7E9E6C824E1B116D062E40
+// LINT_TAG 321CB05DEA45DC0A8242C493242AB5405239303579EAAE381CE736C158A678C1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1122,6 +1122,7 @@ class NcIdentificationController extends NonconformanceController {
 
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+              (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') ||
                 (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
@@ -3225,7 +3226,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "ncDateCreat",
-            "elementType":             "date",
+            "elementType":             "tipDate",
             "displayLabelID":          "DATE_CREATED",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -3233,6 +3234,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncDateCreat",
             "max":                     "9999-12-31",
+            "min":                     "1900-01-01",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -3243,7 +3245,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "dueDate",
-            "elementType":             "date",
+            "elementType":             "tipDate",
             "displayLabelID":          "DATE_DUE",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -3251,6 +3253,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "dueDate",
             "max":                     "9999-12-31",
+            "min":                     "1900-01-01",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,

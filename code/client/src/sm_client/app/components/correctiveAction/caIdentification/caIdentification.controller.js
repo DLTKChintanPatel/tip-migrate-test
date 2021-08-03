@@ -1,4 +1,4 @@
-// LINT_TAG E285D7A994B45391880708BC6CEB85C5E3042A14A20F2F9073495188D943F542
+// LINT_TAG 38217953881C06573A0905DF3ABCBA7D7ADDDB51B92FF6A536EB2CDB1633944A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -157,6 +157,10 @@ class CaIdentificationController extends CorrectiveActionController {
             self.loadCAIdentificationData();
             self.showCaLinkedDocuments();
             //self.$state.go( 'app.correctiveaction.caidentification', {}, { "reload": true } );
+        });
+
+        $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
+            self.dataModified();
         });
 
         setTimeout(() => {
@@ -1955,6 +1959,7 @@ class CaIdentificationController extends CorrectiveActionController {
         $log.info("isElementValid");
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+                (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') ||
                 (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.caRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&

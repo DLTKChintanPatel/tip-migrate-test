@@ -1,4 +1,4 @@
-// LINT_TAG 3498BC6BC79BFBDED97832D94478F07A1B77C63F1D0EB63F1F7D3C7F2730EAC3
+// LINT_TAG 92F3B31CE1AC75F88C5510F1660A83E87632A074809E9114214843D9A88A001F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -34,7 +34,7 @@ class PreventionControlFindFormController {
                 'max-height': '100%'
             });
         });
-        this.preventionControlListGridConfig = this.getPreventionControlListGridConfig();
+        this.preventionControlListGridConfig = this.getPreventionControlListGridConfig(this);
         this.preventionControlListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
@@ -60,14 +60,14 @@ class PreventionControlFindFormController {
         let params = {
             "preventionControl": this.findForm.preventionControl,
             "RStatus":           'A',
-            "businessUnit":      this.userData.businessUniit
+            "businessUnit":      this.userData.businessUnit
         };
         this.dataService.getPreventionControlList( params ).then( data =>{
             if ( data.data.message ) {
                 angular.element( '#preventionControlQuery' ).modal( 'hide' );
-                this.messageDialogBoxService(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.preventionControlListGridData = data.data.list;
+                this.preventionControlListGridData = data.data.preventionControlList;
                 if ( !this.preventionControlListGridData || !( this.preventionControlListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
                 } else if (this.preventionControlListGridData.length > 0) {
@@ -78,9 +78,9 @@ class PreventionControlFindFormController {
         angular.element('#preventionControlListTab').trigger( 'click' );
     }
 
-    getPreventionControlListGridConfig () {
+    getPreventionControlListGridConfig (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getPreventionControlListGridColumns( this.vari[0] );
+        gridConfig.columns = self.getPreventionControlListGridColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
@@ -91,7 +91,7 @@ class PreventionControlFindFormController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            if (blffc.multi) {
+            if (self.multi) {
                 e.component.option("selection.mode", 'multiple');
                 e.component.option("selection.allowSelectAll", true);
                 e.component.option("selection.selectAllMode", 'allPages');
@@ -101,16 +101,16 @@ class PreventionControlFindFormController {
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes(0);
-                this.preventionControlRowData = e.component.getSelectedRowsData()[0];
+                self.preventionControlRowData = e.component.getSelectedRowsData()[0];
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.preventionControlRowData = e.data;
-            if (!blffc.multi) {
+            self.preventionControlRowData = e.data;
+            if (!self.multi) {
                 if (gridDoubleClick(e)) {
-                    this.timeout(() => {
-                        this.clickPreventionControlOkFunction();
+                    self.timeout(() => {
+                        self.clickPreventionControlOkFunction();
                     }, 0);
                 }
             }
@@ -122,8 +122,8 @@ class PreventionControlFindFormController {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'preventionControlCode',
-                "caption":   lang.DETECTION_CONTROL
+                "dataField": 'preventionControl',
+                "caption":   lang.PREVENTION_CONTROL
             },
             {
                 "alignment": 'center',

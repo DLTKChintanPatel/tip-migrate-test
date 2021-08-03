@@ -1,4 +1,4 @@
-// LINT_TAG B66E297F5BCB9BE5A6EB461DE4EE236B8B2F3A6CAFEC2B5689439C763E391475
+// LINT_TAG CD7FD8C8DDD89DCC423FA765FEB9DDD61A6C8E209813BA9091C2665A8BD4A724
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -108,6 +108,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
             });
         });
+
+        $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
+            self.valueChanged();
+        });
+
         this.initializeUILayout();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();

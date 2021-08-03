@@ -1,4 +1,4 @@
-// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
+// LINT_TAG D235A4EA01A4E6F087A0068C2448EA7423457117D5D196C74F24ADF7311199D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10390,6 +10390,10 @@ class DataService {
 
     getCharManagementBubbles(params) {
         return this.doPut('getCharManagementBubbles', params);
+    }
+
+    completeCharManagement(params) {
+        return this.doPut('completeCharManagement', params);
     }
 
     getCollapsiblePanelStateSettings(loginId, genericName) {

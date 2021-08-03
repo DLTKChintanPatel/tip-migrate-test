@@ -1,4 +1,4 @@
-// LINT_TAG C5B567938559815EEF5E708BEE45DF7BCDB8F2DF7A9FFFDE6938B68875421486
+// LINT_TAG C860B512517A83DBBC7D94067176875A241B58CA4E042A41796B2E1E53A6698F
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -438,6 +438,7 @@ class AuditListController extends AuditProcessController {
         let columns = this.auditListService.getAuditListGridColumns(this.vari[0], this.$scope, this.$compile);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.auditListGridData, columns, []);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 

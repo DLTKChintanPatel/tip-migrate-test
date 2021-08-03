@@ -1,10 +1,10 @@
-// LINT_TAG 83596173B4321E6568747FBA0173025D8485D9A30698D158B09CB963FF7BE8EB
+// LINT_TAG 3F288AE7127C160FE83A11C4C83D9DCB44ECC38D4EBA0861CC347B34CFC3C467
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
 
 class PreventionControlController extends MaintenanceController {
-    constructor(preventioncontrolservice, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, messageDialogBoxService) {
+    constructor(preventioncontrolservice, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('preventionControl', dataService, preventioncontroldomain, $state, $stateParams, $q, $scope);
         this.domain = preventioncontroldomain;
         this.Scope = $scope.vm;
@@ -14,12 +14,13 @@ class PreventionControlController extends MaintenanceController {
         this.preventionControlService = preventioncontrolservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.timeout = $timeout;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        let menuAccess = this.getMenuAccess('FMEfrmPreventionControl');
+        let menuAccess = this.getMenuAccess('FMEfrmFmePreventionControl');
         if (menuAccess.accessType != 'N') {
             this.domain.viewOnly = menuAccess.accessType != 'E';
         } else {
@@ -56,9 +57,9 @@ class PreventionControlController extends MaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "binRecord":    record,
-            "businessUnit": this.userData.businessUnit
+            "isNew":             this.domain.newRecord,
+            "preventionControl": record,
+            "businessUnit":      this.userData.businessUnit
         };
 
         this.dataService.saveUpdatePreventionControl( params )
@@ -66,11 +67,13 @@ class PreventionControlController extends MaintenanceController {
                 $log.info( 'preventionControl: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE);
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                $('#preventionControl').focus();
+                            }, 100);
+                        });
                     } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     if (this.domain.newRecord) {
@@ -170,30 +173,30 @@ class PreventionControlController extends MaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1 && this.domain.currentRecordIndex < this.domain.currentSelectedRecord.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1) {
-            this.domain.currentRecordIndex = this.domain.currentSelectedRecord.length - 1;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -203,11 +206,11 @@ class PreventionControlController extends MaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.currentSelectedRecord && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.currentSelectedRecord && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentSelectedRecord.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

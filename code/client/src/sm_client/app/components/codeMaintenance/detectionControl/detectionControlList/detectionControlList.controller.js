@@ -1,4 +1,4 @@
-// LINT_TAG C3DB6FF43B2D0C67025A796833158ACD747522B7A34E5AF19A7B7D502619F4F5
+// LINT_TAG 655B103081F9CABB08ED405BFC6F492D5C2813EBDE4E93B01C4816C90C20DF60
 'use strict';
 import $log from 'hlog';
 import DetectionControlController from '../detectionControl.controller';
@@ -6,15 +6,13 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DetectionControlListController extends DetectionControlController {
-    constructor(detectionControlListService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $location, $timeout, detectioncontrolservice, messageDialogBoxService) {
-        super(detectionControlListService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(detectionControlListService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(detectionControlListService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.detectionControlListService = detectionControlListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.detectionControlService = detectioncontrolservice;
         this.domain = detectioncontroldomain;
 
         this.isFilteredOrSorted = false;
@@ -65,7 +63,7 @@ class DetectionControlListController extends DetectionControlController {
                 $log.info('filter', filter);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                if (self.domain.currentRecordIndex < 0) {
+                if (!self.domain.currentRecordIndex || self.domain.currentRecordIndex < 0) {
                     e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
@@ -121,7 +119,7 @@ class DetectionControlListController extends DetectionControlController {
     }
 
     changeSelectedRow() {
-        let dataGrid = getGridInstance(this.fmeVoidGridContainer);
+        let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows([ this.domain.currentSelectedRecord ]);
         this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
     }
