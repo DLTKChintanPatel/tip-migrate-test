@@ -1,4 +1,4 @@
-// LINT_TAG E92F4081D8852C824113DEAEC70E92B12A05FFC4C53D14E9D9896FCE2B244877
+// LINT_TAG D00ED093D665C33E74BB0692EA16C61138138752021B18CC7E9E08F428FA7803
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1699,10 +1699,12 @@ public class CorrectiveActionReportService {
         Map<String, String> groupMap = setCaParetoGroupBy(request.getGroupBy());
         //set date
         DateFormat dfDb = new SimpleDateFormat("yyyy-MM-dd");
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateRange = df.format(request.getDateCreatedFrom()) + " TO " + df.format(request.getDateCreatedTo());
-        request.setDateFrom(dfDb.format(request.getDateCreatedFrom()));
-        request.setDateTo(dfDb.format(request.getDateCreatedTo()));
+        if (request.getDateCreatedFrom() != null) {
+            request.setDateFrom(dfDb.format(request.getDateCreatedFrom()));
+        }
+        if (request.getDateCreatedTo() != null) {
+            request.setDateTo(dfDb.format(request.getDateCreatedTo()));
+        }
 
         //NC Pareto Data      
         List<CaParetoDTO> caParetoData = new ArrayList<>();
@@ -1712,7 +1714,7 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA Pareto");
-        parameters.put("dateRange", dateRange);
+        parameters.put("dateRange", getDateRangeForCaReport(request.getDateCreatedFrom(), request.getDateCreatedTo()));
         parameters.put("groupByName", groupMap.get("columnHeader2"));
         parameters.put("columnHeader1", "CA Count");
         parameters.put("columnHeader2", groupMap.get("columnHeader2"));
@@ -2008,12 +2010,8 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
 
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
-
         parameters.put("date", dateUtils.getCurrentDBDate().toString());
-        parameters.put("dateRange",
-                simpleDateFormat.format(request.getDateOfActionFrom()) + " to " + simpleDateFormat.format(
-                        request.getDateOfActionTo()));
+        parameters.put("dateRange", getDateRangeForCaReport(request.getDateOfActionFrom(), request.getDateOfActionTo()));
         parameters.put("groupByName", groupByMap.get("groupHeader"));
         parameters.put("reportHeader", "CA Aging");
         parameters.put("advisoryNote", "Note: Average Days Delay is Calculated Based on an 8 hr Day");
@@ -2105,12 +2103,8 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
 
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
-
         parameters.put("date", dateUtils.getCurrentDBDate().toString());
-        parameters.put("dateRange",
-                simpleDateFormat.format(request.getCaDateCreatFrom()) + " to " + simpleDateFormat.format(
-                        request.getCaDateCreatTo()));
+        parameters.put("dateRange", getDateRangeForCaReport(request.getCaDateCreatFrom(), request.getCaDateCreatTo()));
         parameters.put("reportHeader", "CA Listing");
         parameters.put("caListingDataSource", caListingGroupDataSource);
         if (!isNull(userInfo.getRestrictCustomer())) {
@@ -2249,14 +2243,10 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(caHistoryList);
         String sqlString = correctiveActionDAO.getCaHistoryReportSql(request, userInfo.getLoginId(),
                 userInfo.getBusinessUnit());
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateTo = df.format(request.getDateCreatedTo());
-        String dateFrom = df.format(request.getDateCreatedFrom());
-        String dateRange = dateFrom + " TO " + dateTo;
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA History");
         parameters.put("groupBy", request.getGroupBy());
-        parameters.put("dateRange", dateRange);
+        parameters.put("dateRange", getDateRangeForCaReport(request.getDateCreatedFrom(), request.getDateCreatedTo()));
         if ("caPn".equals(request.getGroupBy())) {
             parameters.put("groupByName", "Part Number");
         } else if ("caSupplier".equals(request.getGroupBy())) {
@@ -2334,10 +2324,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
                 caResponsePendingReport);
 
         Map parameters = new HashMap();
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
-        String dateRange = simpleDateFormat.format(request.getDateCreatedFrom()) + " TO " + simpleDateFormat.format(
-                request.getDateCreatedTo());
-        parameters.put("dateRange", dateRange);
+        parameters.put("dateRange", getDateRangeForCaReport(request.getDateCreatedFrom(), request.getDateCreatedTo()));
         parameters.put("caResponsePendingDataSource", caResponsePendingDataSource);
         parameters.put("reportHeader",
                 "CA " + (request.isReportOptionResponse() ? "" : "Overdue ") + "Response Pending");
@@ -2452,5 +2439,12 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             response = new JRBeanCollectionDataSource(memoTextForReportDtoData);
         }
         return response;
+    }
+
+    private String getDateRangeForCaReport(Date fromDate, Date toDate) {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
+        String toDateString = fromDate != null ? simpleDateFormat.format(fromDate) : "";
+        String fromDateString = toDate != null ? simpleDateFormat.format(toDate) : "";
+        return toDateString + " to " + fromDateString;
     }
 }
