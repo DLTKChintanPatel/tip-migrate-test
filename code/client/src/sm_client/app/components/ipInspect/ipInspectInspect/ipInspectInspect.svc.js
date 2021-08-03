@@ -1,4 +1,4 @@
-// LINT_TAG 9DFCCD55D7AA86564D57FF64FD8CF3A7FD77A34558EF17A8429F79B3D5508FB4
+// LINT_TAG DA3BA5B8AE7F08F2FE7D27545DD8D7D2B8E504864938F594F48696BE783B8113
 'use strict';
 import $log from 'hlog';
 
@@ -396,8 +396,14 @@ class ipInspectInspectService {
                 "dataType":     'string',
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function (container, options) {
-                    // container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision == null ? 2 : options.data.minimumDecimalPrecision);
-                    container[0].innerText = options.data.measure;
+                    if (options.data.measure) {
+                        container.append(`${options.data.measure} `);
+                    } else {
+                        container.append(`${""} `);
+                    }
+                    if (options.data.gdtPrimary == '#') {
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp()"></i>`)($scope));
+                    }
                     if (options.data.measurementType == 'A') {
                         container.addClass('readonly');
                     } else if (options.data.measurementType == 'V') {

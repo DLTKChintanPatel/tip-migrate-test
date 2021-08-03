@@ -1,4 +1,4 @@
-// LINT_TAG A5F159615001025F62D96B51FE111D94DE49F4C822C39D7C0BEFC71319ACDB3C
+// LINT_TAG 45E5241B39203D7285780698571A5A07983AB94718CF5CAEAD1B4C970E459A8B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -10,7 +10,7 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
-import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
+import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 var inputElem = null;
@@ -3401,6 +3401,21 @@ class IpInspectInspectController extends IpInspectController {
             let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
             return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
         }
+    }
+
+    openRecordMeasurementPopUp() {
+        this.findFormLoaded.critRecordMeasurement = true;
+        this.timeout(() => {
+            openCritRecMeasurementPopUp(this, "IP", this.selectedCriteria.attachment, JSON.parse(this.selectedCriteria.charDimProperties));
+        }, 0);
+    }
+
+    recordMeasurementPopUpOkClicked(value, charDimProperties) {
+        this.selectedCriteria.charDimProperties = charDimProperties;
+        this.selectedCriteria.measure = value != null ? value : null;
+        this.setHasChanged();
+        this.dataModified();
+        this.calculatePassFailQty(this.selectedCriteria.data);
     }
 }
 
