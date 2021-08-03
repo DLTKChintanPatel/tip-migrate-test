@@ -1,4 +1,4 @@
-// LINT_TAG E613BCDFC7C304747A3C2D38042F92295C4FC4FF3333707F5432162508155640
+// LINT_TAG 64BB5B60BCEE61B896D0E4D5AC7A93EDEF66CE088FBC861D970BB4B2E17E2B93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,6 +109,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -4410,5 +4411,13 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw (e);
         }
         return true;
+    }
+
+    public List<String> getUnclosedCaList(Session session, List<String> canumberList, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "canumber", canumberList));
+        conditions.add(new QueryCondition(ConditionType.NE, "caStatus", "CLS"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(Correct.class, conditions, session).stream().map(item -> item.getCanumber()).collect(Collectors.toList());
     }
 }
