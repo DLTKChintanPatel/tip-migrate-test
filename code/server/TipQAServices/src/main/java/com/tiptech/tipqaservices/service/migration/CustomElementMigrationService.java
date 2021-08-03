@@ -169,7 +169,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
         }
     }
 
-    public void saveCustomElementRelRecordsAndUILayout(String typeCode,
+    public void saveCustomElementRelRecordsAndUILayout(ResultantMigrationDTO migrationDTO, String typeCode,
                                             long typePk,
                                             long typeRev,
                                             String businessUnit,
@@ -177,7 +177,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                             GUiCustomRecords gUiCustomRecords,
                                             List<GUiRecordsToElements> gUiRecordsToElements,
                                             List<GUiLayoutDTO> gUiLayoutDTOS, ImportTracker importTracker) {
-
+        importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         if (!isNull(gUiCustomRecords)) {
             // Custom Record
             GUiCustomRecords lastRec = customElementDAO.getLatestCustomRecord(typePk, gUiCustomRecords.getModuleName());

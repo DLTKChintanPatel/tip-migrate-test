@@ -287,7 +287,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         }
     }
 
-    private void saveOrUpdateApqTypeMigrationData(ApqTypeMigrationDTO apqTypeMigration, Date currentDate, Map<String, ApqTypeHist> existingApqTypes,
+    private void saveOrUpdateApqTypeMigrationData(ResultantMigrationDTO migrationDTO, ApqTypeMigrationDTO apqTypeMigration, Date currentDate, Map<String, ApqTypeHist> existingApqTypes,
                                                   ImportTracker importTracker, ImportTracker.OPERATION_TYPE operationType) {
         ApqType apqType = apqTypeMigration.getApqType();
         // Apq Type data
@@ -308,6 +308,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         saveProcessReportRelations(apqType, apqTypeMigration.getApqTypeRptTypeRelList(), importTracker);
         // Custom Element & UI Layout
         customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
+                migrationDTO,
                 apqType.getType(),
                 apqType.getApqTypePk(),
                 apqType.getTypeRev(),
@@ -351,7 +352,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
 
                 if (!isNull(operationType)) {
                     try {
-                        saveOrUpdateApqTypeMigrationData(apqTypeMigration, currentDate, existingApqTypes, importTracker, operationType);
+                        saveOrUpdateApqTypeMigrationData(resultantMigrationDTO, apqTypeMigration, currentDate, existingApqTypes, importTracker, operationType);
                         importTracker.logSaveSuccessful(recordType, apqTypeMigration.getApqType().getType(), operationType);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, apqTypeMigration.getApqType().getType(), operationType, ex);

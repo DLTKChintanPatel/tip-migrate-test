@@ -445,6 +445,8 @@ public class DMTypeDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.addScalar("DM_TYPE_CODE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
         query.setParameterList("dmTypeCode", dmTypes);
         query.setParameterList("businessUnit", businessUnit);
         List<Object[]> list = query.list();
@@ -466,6 +468,8 @@ public class DMTypeDAO extends BaseDAO{
         query.setParameterList("dmTypeCode", dmTypes);
         query.setParameterList("businessUnit", businessUnit);
         query.addScalar("REVISION", StandardBasicTypes.LONG);
+        query.addScalar("DM_TYPE_CODE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
         query.addScalar("DM_TYPE_PK", StandardBasicTypes.LONG);
         List<Object[]> list = query.list();
         Map<String, RecordIdentityInfo> recordMap = new HashMap<>();

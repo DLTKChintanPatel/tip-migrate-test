@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -51,14 +52,14 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
         }
 
         Set<String> newApprGrps = apprGrps.stream()
-                .filter(item -> !exportTracker.getApprovalGroupSet().contains(item))
+                .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item))
                 .collect(Collectors.toSet());
 
         try {
             exportTracker.getApprovalGroupSet().addAll(newApprGrps);
             List<GApprGroups> apprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(new ArrayList<>(newApprGrps), businessUnitList);
             List<GApprGroupsToLoginRel> apprGroupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(new ArrayList<>(newApprGrps), businessUnitList);
-            resultantMigrationDTO.setApprGroupsToLoginRelList(apprGroupsToLoginRels);
+            resultantMigrationDTO.getApprGroupsToLoginRelList().addAll(apprGroupsToLoginRels);
             for (GApprGroups gApprGroups : apprGroupsList) {
                 resultantMigrationDTO.getApprGroupList().add(gApprGroups);
                 newApprGrps.remove(gApprGroups.getApprovalGroup());

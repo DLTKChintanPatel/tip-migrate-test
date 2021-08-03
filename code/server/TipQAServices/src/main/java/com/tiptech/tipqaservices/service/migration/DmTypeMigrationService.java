@@ -252,7 +252,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
         Map<String, RecordIdentityInfo> typeRevAndBuMap = dmTypeDAO.getDmTypeHistIdentityInfo(importTracker.getConfiguration().getBusinessUnitList(), types);
         importChildEntityRecords(importTracker, migrationDTO);
         for (DmTypeMigrationDTO dmTypeMigrationDTO : templateList) {
-            importSingleDmType(importTracker, dmTypeMigrationDTO, pkMap, typeRevAndBuMap);
+            importSingleDmType(importTracker, migrationDTO, dmTypeMigrationDTO, pkMap, typeRevAndBuMap);
         }
     }
 
@@ -267,7 +267,9 @@ public class DmTypeMigrationService extends BaseMigrationService {
         }
     }
 
-    private void importSingleDmType(ImportTracker importTracker, DmTypeMigrationDTO dmTypeMigrationDTO,
+    private void importSingleDmType(ImportTracker importTracker,
+                                    ResultantMigrationDTO resultantMigrationDTO,
+                                    DmTypeMigrationDTO dmTypeMigrationDTO,
                                     Map<String, RecordIdentityInfo> pkMap,
                                     Map<String, RecordIdentityInfo> typeRevAndBuMap) {
         DmType dmType = dmTypeMigrationDTO.getDmType();
@@ -284,6 +286,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 importDmTypeRelations(importTracker, dmTypeMigrationDTO, dmTypeMigrationDTO.getDmType(), operationType);
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
+                        resultantMigrationDTO,
                         dmType.getDmTypeCode(),
                         dmType.getDmTypePk(),
                         1,
@@ -320,6 +323,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
         dmType.setBusinessUnit(businessUnit);
         DmTypeExt ext = dmType.getDmTypeExt();
         if (ext != null) {
+            ext.setDmType(dmType);
             ext.setDmTypePk(dmType.getDmTypePk());
             ext.setBusinessUnit(dmType.getBusinessUnit());
             ext.setNotiTempltEscalation(validateNotificationTemplate(ext.getNotiTempltEscalation(), importTracker));
@@ -371,7 +375,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                     importedDmType.getDmTypeCode(), "dmTypeCode", DmTypeToAprovals.class);
         }
         for(DmTypeToAprovals rel: dmTypeToApprovals) {
-            if(validateImportedRecord(tracker.getRecordMapForImport().getApprovalGroupsMap(), rel.getApprovalGroup(), rel.getApprovalGroup()) != null) {
+            if(!TipUtils.isApprovalGroup(rel.getApprovalGroup()) || validateImportedRecord(tracker.getRecordMapForImport().getApprovalGroupsMap(), rel.getApprovalGroup(), rel.getApprovalGroup()) != null) {
                 rel.setDmTypeToAprovalsPk(0);
                 rel.setBusinessUnit(tracker.getConfiguration().getBusinessUnit());
                 dmTypeDAO.saveOrUpdateDmTypeToApprovals(rel);
