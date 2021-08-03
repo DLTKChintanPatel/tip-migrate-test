@@ -1,4 +1,4 @@
-// LINT_TAG 1784F804C4EA99FA4E28C1C03DD9D5CD8F43527010BB900A09EF4C4AB5DB8E8B
+// LINT_TAG 5E3EB60837A77E96ED0D9CDA3BFA171F699953DCB3F91BD51144563B78BA3A94
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -262,6 +262,11 @@ class MotdDetailController extends MotdController {
     }
 
     saveData() {
+        if (!this.validateGtStockRoomSelection()) {
+            let message = this.getVariMessage("SELECT_ONE_OR_MORE_STOCK_ROOM_ASSET_TYPE_COMB");
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let params = {
             "motd": {
                 ...this.record,
@@ -336,6 +341,14 @@ class MotdDetailController extends MotdController {
                 this.clearDomainFlags();
             }
         });
+    }
+
+    validateGtStockRoomSelection() {
+        let valid = true;
+        if (this.record.appliesToGt && lodash.get(this, "gtDataSource.selectedAssetTypeStockRoomRel", []).length == 0) {
+            valid = false;
+        }
+        return valid;
     }
 
     checkGoingToStateToSaveModifiedData () {

@@ -1,4 +1,4 @@
-// LINT_TAG 3184141956C15E26243CFE8EB984AA320C9F8016BE1BDA5801B4F3B60572609B
+// LINT_TAG AA1B3FA76FFCCBB9F9F886A7FC6A803FC2C2DA5FF74C15D3CA6224FA5C84BB22
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -145,18 +145,22 @@ class MotdController extends ComponentController {
         if (this.objectIsEmpty(record.gMotdExt)) {
             record.gMotdExt = {};
         }
-        if (!this.objectIsEmpty(lodash.get(gtDataSource, "selectedAsseTypeStockRoomRel", null))) {
-            record.gMotdExt.appliesToGtStockRooms = this.getSelectedAppliesToGtStockRooms(gtDataSource);
-        }
         return {
             ...record.gMotdExt,
             "appliesToApq": record.gMotdExt.appliesToApq == true ? 'T' : 'F',
             "appliesToRsk": record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
+            "appliesToGtStockRooms": this.getSelectedAppliesToGtStockRooms(gtDataSource),
         };
     }
 
     getSelectedAppliesToGtStockRooms(gtDataSource) {
         let acGtsnList = [];
+        let acGtsnListString = null;
+
+        if (lodash.get(gtDataSource, "selectedAssetTypeStockRoomRel", []).length == 0) {
+            return acGtsnListString;
+        }
+
         this.domain.gtAccessList.forEach(gtAccess => {
             let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(gtAccess);
             let rowIndex = gtDataSource.selectedAssetTypeStockRoomRel.findIndex(item => item == assetTypeStockRoomDesc);
@@ -164,7 +168,7 @@ class MotdController extends ComponentController {
                 acGtsnList.push(gtAccess.acGtsn);
             }
         });
-        let acGtsnListString = acGtsnList.join(",");
+        acGtsnListString = acGtsnList.join(",");
         return acGtsnListString;
     }
 
