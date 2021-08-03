@@ -213,7 +213,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
         CustomElementsRelDTO relation = customDataCaptureService.getCustomElementsRelData(
                 dmType.getDmTypeCode(),
                 dmType.getDmTypePk(),
-                dmType.getRevision(),
+                1, // always 1 as per iframe code
                 "DM",
                 screensForUILayout,
                 dmType.getBusinessUnit());
@@ -287,7 +287,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                         "DM",
                         dmType.getDmTypeCode(),
                         dmType.getDmTypePk(),
-                        dmType.getRevision(),
+                        1,
                         dmType.getBusinessUnit(),
                         dmType.getRevisionDate(),
                         dmTypeMigrationDTO.getgUiCustomRecords(),
