@@ -8,8 +8,6 @@
        desc: New column APPLIES_TO_FME in table G_MOTD_EXT
 */
 
-set serveroutput on;
-
 DECLARE
   filename varchar(10);
   res NUMBER;
