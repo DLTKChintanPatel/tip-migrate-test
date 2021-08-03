@@ -1,4 +1,4 @@
-// LINT_TAG 6AD18543924B16DEBFAED952F4843968CA4C052622D0EF7549C37C887E91A03F
+// LINT_TAG 1784F804C4EA99FA4E28C1C03DD9D5CD8F43527010BB900A09EF4C4AB5DB8E8B
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -68,12 +68,14 @@ class MotdDetailController extends MotdController {
     allOpenAssetTypeStockRoom(self, id) {
         if (id == "assetTypeStockRoomComb") {
             self.gtDataSource.selectedAssetTypeStockRoomRel = self.gtDataSource.assetTypeStockRoomList;
+            self.valueChanged();
         }
     }
 
     clearAssetTypeStockRoom(self, id) {
         if (id == "assetTypeStockRoomComb") {
             self.gtDataSource.selectedAssetTypeStockRoomRel = [];
+            self.valueChanged();
         }
     }
 
