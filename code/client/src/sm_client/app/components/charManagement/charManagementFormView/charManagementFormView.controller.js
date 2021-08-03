@@ -1,4 +1,4 @@
-// LINT_TAG E2350CCE963B6E6091F0387DD6B88DA7E3346637DF6283D359BA5FE383EE48A2
+// LINT_TAG C0DB33FC8D8C329DE5A5B5680BCF0ADFDEB3F898FD2D9D3FFE8B613C2962DD33
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -146,6 +146,7 @@ class CharManagementFormViewController extends CharManagementController {
             }
         });
         this.scale = 2.5;
+        this.attachmentSize = 300;
         this.savedBlob = {};
         this.bubbleElements = [];
         this.newBubbleNo = 0;
@@ -2102,6 +2103,9 @@ class CharManagementFormViewController extends CharManagementController {
                     self.saveDataCompleted(data.charManagement, false);
                     angular.element("#criteriaListModal").modal("show");
                     self.setViewOnly();
+                    if (self.criteriaList.length > 0 && data.criteriaToBubbleMap) {
+                        self.addCriteriaVisibleAttachments(self.criteriaList, data.criteriaToBubbleMap, moduleType);
+                    }
                 }
                 if (data.bubbles && data.bubbles.length > 0) {
                     self.clearBubbles();
@@ -2180,6 +2184,72 @@ class CharManagementFormViewController extends CharManagementController {
             });
             self.stage.update();
         }
+    }
+
+    addCriteriaVisibleAttachments(criteriaList, criteriaToBubbleMap, moduleType) {
+        let self = this;
+        let promiseList = [];
+        criteriaList.forEach(criteria => {
+            let bubbleNo = criteriaToBubbleMap[criteria.critCode];
+            if (bubbleNo) {
+                let bubble = self.getBubble(bubbleNo, self.domain.bubbleList);
+                let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
+                let bufferCanvas = document.getElementById('cropped');
+                let bufferContext = bufferCanvas.getContext('2d');
+                bufferCanvas.width = self.attachmentSize * self.scale;
+                bufferCanvas.height = self.attachmentSize * self.scale;
+                bufferContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
+                let x = Math.max((bubbleLocation.x + bubbleLocation.width / 2) - 0.5 * self.attachmentSize * self.scale, 0);
+                let y = Math.max((bubbleLocation.y + bubbleLocation.height / 2) - 0.5 * self.attachmentSize * self.scale, 0);
+                bufferContext.drawImage(self.originalCanvas, x - 1, y - 1,
+                    bufferCanvas.width, bufferCanvas.height, 0, 0, bufferCanvas.width, bufferCanvas.height);
+                promiseList.push(self.saveAttachment(self, bufferCanvas, moduleType, criteria));
+            }
+        });
+        Promise.all(promiseList)
+            .then(()=>{
+                let params = {
+                    "ipCriteriaList": moduleType == "IP" ? criteriaList : null,
+                    "riCriteriaList": moduleType == "RI" ? criteriaList : null,
+                    "businessUnit":   this.userData.businessUnit
+                };
+                this.charManagementFormViewService.updateCriteriaListAttachments(params).then(data =>{
+                    if (data.message) {
+                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            });
+    }
+
+    saveAttachment(self, bufferCanvas, moduleType, criteria) {
+        let deferred = this.$q.defer();
+        bufferCanvas.toBlob((blob) => {
+            let file = new File([ blob ], criteria.critCode + ".jpg", { "type": "image/jpeg" });
+            let attachParams = {
+                "attachmentFile": file,
+                "moduleType":     moduleType,
+                "updateKind":     "Insert",
+                "filename":       criteria.critCode + ".jpg",
+                "storeFile":      "T",
+                "businessUnit":   criteria.businessUnit,
+                "storeDoc":       "F",
+                "proprietary":    "T",
+                "docViewed":      "F",
+                "reuseAttachGrp": false,
+                "isDmTemplate":   false
+            };
+            return self.dataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams) // using dataService to enable the loading screen
+                .then(response => {
+                    if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
+                        criteria.attachmentGrpViewable = response.data.attachmentGrp;
+                    } else if (response.data.message) {
+                        let message = this.getVariMessage(response.data.message);
+                        self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    deferred.resolve();
+                });
+        });
+        return deferred.promise;
     }
 }
 

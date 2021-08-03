@@ -1,4 +1,4 @@
-// LINT_TAG D235A4EA01A4E6F087A0068C2448EA7423457117D5D196C74F24ADF7311199D9
+// LINT_TAG 68CCABD9111A9549B4714F63B87662DC00ABA56200D6DE8ACDDF2811C7E4344D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10394,6 +10394,10 @@ class DataService {
 
     completeCharManagement(params) {
         return this.doPut('completeCharManagement', params);
+    }
+
+    updateCriteriaListAttachments(params) {
+        return this.doPut('updateCriteriaListAttachments', params);
     }
 
     getCollapsiblePanelStateSettings(loginId, genericName) {
