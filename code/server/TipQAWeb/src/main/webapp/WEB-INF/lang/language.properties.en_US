@@ -10844,3 +10844,5 @@ FME_VOID_NOT_ALLOWED=FME Type\: %1%\n FME Type Revision\: %2%\n Void operation i
 ALTERNATE_LOCATION_CONTACT = Alternate Location Contact
 TASK_PLANS = Task Plans
 BY_FME_TYPE=By FME Type
+APPLIES_TO_STOCK_ROOM_ASSET_TYPE_COMBBINATIONS_COLON = Applies To Stock Room / Asset Type Combinations:
+SELECT_ONE_OR_MORE_STOCK_ROOM_ASSET_TYPE_COMB = Please select one or more Stock Room / Asset Type Combinations before continuing
