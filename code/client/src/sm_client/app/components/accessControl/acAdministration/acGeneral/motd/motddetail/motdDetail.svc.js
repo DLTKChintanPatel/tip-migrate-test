@@ -1,4 +1,4 @@
-// LINT_TAG EF805C49A57501BD7E3C867DE15F77BD57A8D8A8AFE79B989BFE68B1AB017377
+// LINT_TAG F35AB1AB6EC538D4ABED2219F0351090438B8FE86517E9C3099140EAB0A436E4
 'use strict';
 
 class MotdDetailService {
@@ -99,10 +99,6 @@ class MotdDetailService {
                     return result;
                 });
                 pwAdminPropertyName = "pwadmin";
-                break;
-            case "RSK":
-                pwAdminPromise = this.dataService.getRskPwAdmin(params);
-                pwAdminPropertyName = "rskPwadmin";
                 break;
             default:
                 break;

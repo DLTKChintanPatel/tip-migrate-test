@@ -1,6 +1,6 @@
-// LINT_TAG E2A9355432952AB647DA123B7229E188885608D2E7FEB786232F046C44CC7F8F
+// LINT_TAG 27A9D624530FFC01976E911D7A2935C9AAFFEC28B927A0B5D53C115041EF7E4E
 'use strict';
-// LINT_TAG 7EFB9C8941DCA9B387120F5EBDA0E7F4495A17D5AFF4BD4213B2464359493B21
+// LINT_TAG C2E4354B4D53594481B4E4940CD543AD445FB850F76C18D7B207DBA5CF697959
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
@@ -6142,6 +6142,15 @@ class AppController extends ComponentController {
         return moduleEnabled.length > 0;
     }
 
+    updateMotdStockRoomList(motdList) {
+        motdList.forEach(motd => {
+            if (motd.gMotdExt && motd.gMotdExt.appliesToGtStockRooms && motd.gMotdExt.appliesToGtStockRooms.length > 0) {
+                motd.gtStockRoomList = motd.gMotdExt.appliesToGtStockRooms.split(",");
+            }
+        });
+        return motdList;
+    }
+
     checkMotd(toState, fromState) {
         //get Message of the day total list
         let modList = [];
@@ -6157,6 +6166,8 @@ class AppController extends ComponentController {
         } else {
             modList = this.userData.motdList;
         }
+
+        modList = this.updateMotdStockRoomList(modList);
 
         // extract list of going to state
         if (toState.name == "app.dashboard" || fromState.name == "app.transfer") {
@@ -6216,9 +6227,10 @@ class AppController extends ComponentController {
                 modList = [];
             }
         } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
-            if ((this.openedModules.filter(row => row === "GT")).length == 0) {
-                modList = modList.filter(row => row.appliesToGt === "T");
-                this.openedModules.push("GT");
+            let gtModuleKey = "GT#" + this.selectedStockRoom.acGtsn;
+            if ((this.openedModules.filter(row => row ===  gtModuleKey)).length == 0) {
+                modList = modList.filter(row => row.appliesToGt === "T" && row.gtStockRoomList && row.gtStockRoomList.includes(this.selectedStockRoom.acGtsn.toString()));
+                this.openedModules.push(gtModuleKey);
             } else {
                 modList = [];
             }

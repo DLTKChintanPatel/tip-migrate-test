@@ -1,6 +1,7 @@
-// LINT_TAG E528E3E009E438439FCED07AC26FA49A4F3C0C62B850C734FE32F5F54E31DEAB
+// LINT_TAG 16D614BD46E0C3275CF2E6103505ADBA16673B60696F6878E0671278D855DB83
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../../../../components.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
@@ -20,6 +21,12 @@ class MotdController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
+        // This check prevents multiple server call for loading the same data in MOTD screens.
+        // Child Controllers send their own services when extending this controller.
+        // Hence, only when navigating to MOTD screens from non-MOTD screens, the modtdService.getToolTypetoStockRoom definition is available.
+        if (this.motdService.getToolTypeToStockRoom) {
+            this.loadAssetTypeStockRoomList();
+        }
 
         if (this.userData.menuAccessMap.ACfrmGMotd326.accessType == 'E') {
             this.domain.accessType = 'E';
@@ -57,6 +64,22 @@ class MotdController extends ComponentController {
             return true;
         }
         return false;
+    }
+
+    loadAssetTypeStockRoomList() {
+        let request = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.domain.assetTypeStockRoomList = [];
+        this.motdService.getToolTypeToStockRoom(request).then((data)=>{
+            this.domain.gtAccessList = data.gtAccess || [];
+            if (this.domain.gtAccessList.length > 0) {
+                this.domain.gtAccessList.forEach(gtAccess => {
+                    let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(gtAccess);
+                    this.domain.assetTypeStockRoomList.push(assetTypeStockRoomDesc);
+                });
+            }
+        });
     }
 
     saveMotdData(status) {
@@ -118,16 +141,31 @@ class MotdController extends ComponentController {
         };
     }
 
-    getParamForExtensionToSave(record) {
+    getParamForExtensionToSave(record, gtDataSource) {
         if (this.objectIsEmpty(record.gMotdExt)) {
             record.gMotdExt = {};
+        }
+        if (!this.objectIsEmpty(lodash.get(gtDataSource, "selectedAsseTypeStockRoomRel", null))) {
+            record.gMotdExt.appliesToGtStockRooms = this.getSelectedAppliesToGtStockRooms(gtDataSource);
         }
         return {
             ...record.gMotdExt,
             "appliesToApq": record.gMotdExt.appliesToApq == true ? 'T' : 'F',
             "appliesToRsk": record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
         };
+    }
 
+    getSelectedAppliesToGtStockRooms(gtDataSource) {
+        let acGtsnList = [];
+        this.domain.gtAccessList.forEach(gtAccess => {
+            let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(gtAccess);
+            let rowIndex = gtDataSource.selectedAsseTypeStockRoomRel.findIndex(item => item == assetTypeStockRoomDesc);
+            if (rowIndex > -1) {
+                acGtsnList.push(gtAccess.acGtsn);
+            }
+        });
+        let acGtsnListString = acGtsnList.join(",");
+        return acGtsnListString;
     }
 
     processResponseExtensionForUI(motd) {
