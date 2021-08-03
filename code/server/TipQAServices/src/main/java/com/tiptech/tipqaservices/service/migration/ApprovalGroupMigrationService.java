@@ -1,4 +1,4 @@
-// LINT_TAG 51BA2BA88AF3EEB8816E336E24FAC1A583BCBC6CE11FBBFC79E8C11D90B58A18
+// LINT_TAG 9EEBA390334349FD5DF7670C3CD4CE20E0C2C22AFDC9E35BD3D3603105C6829D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -133,7 +133,6 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                     recordAndStatus.setRecord(existingApprGroups.get(gApprGroups.getApprovalGroup()));
                     recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
-                importTracker.getRecordMapForImport().getApprovalGroupsMap().put(gApprGroups.getApprovalGroup(), recordAndStatus);
             }
         }
     }

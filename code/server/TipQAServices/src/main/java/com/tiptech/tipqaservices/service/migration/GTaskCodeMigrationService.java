@@ -1,8 +1,10 @@
-// LINT_TAG 8D16573752506DCEB96006F8D52ED986765E51F9ED7A562FFBC26D2C3692272
+// LINT_TAG 7138AA83B20CA6CE5BC7C9598D779275B3C67B6E8C5C2F1BB2E6CCE1532A556A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.stereotype.Service;
@@ -85,6 +87,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
 
             for (GTaskCode gTaskCode : resultantMigrationDTO.getgTaskCodeList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskCodeMap.get(gTaskCode.getTaskCode()) != null, importTracker);
+                RecordAndStatus<GTaskCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskCodeMap(), gTaskCode.getTaskCode(), gTaskCode);
                 if (!isNull(operationType)) {
                     try {
                         gTaskCode.setDateModified(currentDate);
@@ -102,11 +105,14 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
 
                         gTaskCodeDAO.saveOrUpdate(gTaskCode);
                         importTracker.logSaveSuccessful(recordType, gTaskCode.getTaskCode(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gTaskCode.getTaskCode(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     }
                 } else {
                     importTracker.logDuplicate(recordType, gTaskCode.getTaskCode());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }
