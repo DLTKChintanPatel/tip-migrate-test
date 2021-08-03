@@ -1,4 +1,4 @@
-// LINT_TAG 9CB3243A37074AFCB60ECAB8BBEF46077E6917DE86B6E8EDC00605CD94C61F38
+// LINT_TAG ED01CC6E225DCF918A112C915A74123DCB4A28C73429194B50DDA13979A05123
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -182,8 +182,6 @@ class caReportsListingController extends caReportsController {
         }
         let params = {
             "caTypes":              this.record.caType,
-            "caDateCreatFrom":      this.record.dateCreatedFrom,
-            "caDateCreatTo":        this.record.dateCreatedTo,
             "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
             "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
@@ -212,6 +210,13 @@ class caReportsListingController extends caReportsController {
 
         if (this.record.caPartStandardCost != undefined && this.record.caPartStandardCost != null) {
             params.partStdCost = this.record.caPartStandardCost;
+        }
+
+        if (this.record.dateCreatedFrom != undefined && this.record.dateCreatedFrom != null) {
+            params.caDateCreatFrom = this.record.dateCreatedFrom;
+        }
+        if (this.record.dateCreatedTo != undefined && this.record.dateCreatedTo != null) {
+            params.caDateCreatTo = this.record.dateCreatedTo;
         }
 
         return params;

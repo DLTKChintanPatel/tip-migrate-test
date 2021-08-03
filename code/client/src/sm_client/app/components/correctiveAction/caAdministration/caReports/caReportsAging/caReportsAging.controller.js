@@ -1,4 +1,4 @@
-// LINT_TAG 9566393B162EF8A7CDCDC9A7ED4BE5E3415E442D32CE38A0B5A365B730E61FB1
+// LINT_TAG 28259A6047E3EF9F8B8BA52A925CFE96F2A7582554144A9FF34C81166F28309F
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -177,8 +177,6 @@ class caReportsAgingController extends caReportsController {
         }
         let params = {
             "caTypes":              this.record.caType,
-            "dateOfActionFrom":     this.record.dateOfActionFrom,
-            "dateOfActionTo":       this.record.dateOfActionTo,
             "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPo":                 this.record.caPo != undefined ? this.record.caPo : "",
             "caSupplier":           this.record.caSupplier != undefined ? this.record.caSupplier : "",
@@ -208,6 +206,13 @@ class caReportsAgingController extends caReportsController {
 
         if (this.record.partStdCost != undefined && this.record.partStdCost != null) {
             params.partStdCost = this.record.partStdCost;
+        }
+
+        if (this.record.dateOfActionFrom != undefined && this.record.dateOfActionFrom != null) {
+            params.dateOfActionFrom = this.record.dateOfActionFrom;
+        }
+        if (this.record.dateOfActionTo != undefined && this.record.dateOfActionTo != null) {
+            params.dateOfActionTo = this.record.dateOfActionTo;
         }
 
         return params;
