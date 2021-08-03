@@ -1,4 +1,4 @@
-// LINT_TAG 5E3EB60837A77E96ED0D9CDA3BFA171F699953DCB3F91BD51144563B78BA3A94
+// LINT_TAG 28D07ECDA674A0BA7EC390A3EF536A33116307BDB7FED17F2A0615665F0E10BC
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -40,9 +40,9 @@ class MotdDetailController extends MotdController {
 
     initDefaultGtDataSource() {
         this.gtDataSource = {
-            "assetTypeStockRoomList":       this.domain.assetTypeStockRoomList || [],
-            "appliesToGt":                  false
+            "assetTypeStockRoomList":        this.domain.assetTypeStockRoomList || [],
             "selectedAssetTypeStockRoomRel": [],
+            "appliesToGt":                   false
         };
     }
 

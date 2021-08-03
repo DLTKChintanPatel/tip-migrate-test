@@ -1,4 +1,4 @@
-// LINT_TAG AA1B3FA76FFCCBB9F9F886A7FC6A803FC2C2DA5FF74C15D3CA6224FA5C84BB22
+// LINT_TAG 52ECA453F04E8648B9C0883E0DF5CF9C0197A56CD02FA3D6E4AFC3CCC94195DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -147,8 +147,8 @@ class MotdController extends ComponentController {
         }
         return {
             ...record.gMotdExt,
-            "appliesToApq": record.gMotdExt.appliesToApq == true ? 'T' : 'F',
-            "appliesToRsk": record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
+            "appliesToApq":          record.gMotdExt.appliesToApq == true ? 'T' : 'F',
+            "appliesToRsk":          record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
             "appliesToGtStockRooms": this.getSelectedAppliesToGtStockRooms(gtDataSource),
         };
     }
