@@ -1,4 +1,4 @@
-// LINT_TAG 911386C24BB4165EB2848C35AEF73540ABDE239B716D62A923AE7F0F808ED7AC
+// LINT_TAG F8BFC22EF992F8F5E4579AFAAE0E0F7CB07573B648FCD06A15EAE71F2553750D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -18,6 +18,7 @@ import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.migration.ApqTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.MigrationAttachmentDTO;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
@@ -119,6 +120,8 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                     apqTypeMigrationDTO.setApqTypeRptTypeRelList(apqReportTypeRelation.get(apqType.getType()));
 
                     resultantMigrationDTO.getApqTypeList().add(apqTypeMigrationDTO);
+
+                    exportTracker.logExportSuccess(recordType, apqType.getType());
                 }
                 notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, "APQ", businessUnitList);
 
@@ -222,11 +225,13 @@ public class ApqTypeMigrationService extends BaseMigrationService {
 
         if (apqType.getAttachmentGrp() > 0) {
             String attachmentKey = AttachmentMigrationService.getKey(apqType.getAttachmentGrp(), "APQ", apqType.getBusinessUnit());
-            apqType.setAttachmentGrp(importTracker.getImportedAttachmentGrpMap().get(attachmentKey));
+            Long grp = importTracker.getImportedAttachmentGrpMap().get(attachmentKey);
+            apqType.setAttachmentGrp(isNull(grp) ? 0 : grp);
         }
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             ApqTypeHist previousRecord = existingApqTypes.get(apqType.getType());
-            apqType.setApqTypePk(previousRecord.getApqTypePk());
+            ApqType existingTypeRecord = apqTypeDAO.getApqType(previousRecord.getType(), previousRecord.getBusinessUnit());
+            apqType.setApqTypePk(isNull(existingTypeRecord) ? 0 : previousRecord.getApqTypePk());
             apqType.setTypeRev(previousRecord.getTypeRev() + 1);
             apqType.setBusinessUnit(previousRecord.getBusinessUnit());
         } else {
@@ -297,7 +302,6 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         saveProcessReportRelations(apqType, apqTypeMigration.getApqTypeRptTypeRelList(), importTracker);
         // Custom Element & UI Layout
         customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
-                "APQ",
                 apqType.getType(),
                 apqType.getApqTypePk(),
                 apqType.getTypeRev(),
@@ -309,6 +313,21 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                 importTracker);
     }
 
+    private void importChildEntityRecords(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) {
+        try {
+            for (MigrationAttachmentDTO migrationAttachmentDTO : migrationDTO.getAttachments()) {
+                attachmentMigrationService.importAttachmentGrp(importTracker, migrationAttachmentDTO.getAttachmentGrp(), migrationAttachmentDTO.getModuleType(), migrationAttachmentDTO.getBusinessUnit());
+            }
+            notificationTemplateMigrationService.importAllNotificationTemplates(migrationDTO, importTracker, importTracker.getConfiguration().getBusinessUnitList());
+            customElementMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+            apqProcessReportMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+            approvalGroupMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+            gTaskPlanTemplateMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
                 && !isNull(resultantMigrationDTO.getApqTypeList())
@@ -316,6 +335,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Date currentDate = dateUtils.getCurrentDBDate();
+            importChildEntityRecords(importTracker, resultantMigrationDTO);
             Map<String, ApqTypeHist> existingApqTypes = getExisitingApqTypeMap(resultantMigrationDTO.getApqTypeList(), businessUnitList);
 
             for (ApqTypeMigrationDTO apqTypeMigration : resultantMigrationDTO.getApqTypeList()) {

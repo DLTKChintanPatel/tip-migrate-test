@@ -1,4 +1,4 @@
-// LINT_TAG 682BB45D69764BBB8F38F87D205DE78FF7A5176902ACBAB58A39A7CFF03CB485
+// LINT_TAG 56E3F52A6C61E77F35F2EA88BE9EBA750D83879FFF66E086FEDBF478421BC2B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -327,6 +327,7 @@ public class ApqTypeDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(ApqTypeHist.class);
         query.setParameterList("apqTypes", apqTypes);
         query.setParameterList("businessUnitList", businessUnitList);
         List<ApqTypeHist> list = query.list();

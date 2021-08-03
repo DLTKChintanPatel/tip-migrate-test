@@ -1,9 +1,7 @@
-// LINT_TAG DE35685F5E688B79E7D96AEE97704DAA512DDB199ECA12A0BEDBB40EE772EC
+// LINT_TAG 8D16573752506DCEB96006F8D52ED986765E51F9ED7A562FFBC26D2C3692272
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -48,12 +46,9 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
         if (!filteredTaskCodes.isEmpty()) {
             try {
                 List<GTaskCode> gTaskCodeList = gTaskCodeDAO.getGTaskCodeList(new ArrayList<>(filteredTaskCodes), businessUnitList, null);
+                resultantMigrationDTO.getgTaskCodeList().addAll(gTaskCodeList);
                 for (GTaskCode gTaskCode : gTaskCodeList) {
-
-                    MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("G", gTaskCode.getRStatus(), gTaskCode.getTaskPlanMtsn()), gTaskCode.getBusinessUnit());
-                    gTaskCode.setStringTaskPlanMtsn(resp.getMemoHtml());
-
-                    resultantMigrationDTO.getgTaskCodeList().add(gTaskCode);
+                    gTaskCode.setStringTaskPlanMtsn(memoService.getMemoTextHtml(gTaskCode.getTaskPlanMtsn(), "G", gTaskCode.getRStatus(), gTaskCode.getBusinessUnit()));
                     exportTracker.getTaskCodeSet().add(gTaskCode.getTaskCode());
                     filteredTaskCodes.remove(gTaskCode.getTaskCode());
                     exportTracker.logExportSuccess(recordType, gTaskCode.getTaskCode() + ", " + moduleType);
@@ -110,6 +105,8 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gTaskCode.getTaskCode(), operationType, ex);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gTaskCode.getTaskCode());
                 }
             }
         }

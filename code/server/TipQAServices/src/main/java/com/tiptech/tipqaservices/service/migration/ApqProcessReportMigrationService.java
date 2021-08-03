@@ -1,4 +1,4 @@
-// LINT_TAG 15FCE349E02D96FBC9EC5D181E94A53863E1EBC342B0DBBC73A645A192CBF4A4
+// LINT_TAG 31C388B712FC0455905050961DF873509612D7033BAF4FFE59150433BFB0C4C2
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -143,6 +143,7 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
                     recordAndStatus.setRecord(existingReportMap.get(apqProcessReport.getApqRptType()));
                     recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+                importTracker.getRecordMapForImport().getApqProcessRptMap().put(apqProcessReport.getApqRptType(), recordAndStatus);
             }
         }
     }

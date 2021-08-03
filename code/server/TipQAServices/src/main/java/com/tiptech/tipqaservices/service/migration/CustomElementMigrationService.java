@@ -1,4 +1,4 @@
-// LINT_TAG 995DCC46A018FBAD6D2B13744F0E0951CF485D880939D63D86F2F0C2952A7659
+// LINT_TAG 2C4A7DD1FFC09F8B4B45FC5F2DA5E085F59A9D7703D1F226DCE48D4C9CFBB72E
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -112,23 +112,28 @@ public class CustomElementMigrationService extends BaseMigrationService {
         return existingElementsMap;
     }
 
-    private void createCustomElement(CustomElementDTO element, Date currentDate, ImportTracker importTracker) throws SQLException, IOException {
+    private void createCustomElement(CustomElementDTO element, Date currentDate, ImportTracker importTracker, ImportTracker.OPERATION_TYPE operationType) throws SQLException, IOException {
         CustomElementCreateRequestDTO req = new CustomElementCreateRequestDTO();
         CustomElementCreateResponseDTO resp = new CustomElementCreateResponseDTO();
         copyProperties(element, req);
         req.setDateModified(currentDate);
         req.setWhoModified(userInfo.getLoginId());
         req.setBusinessUnit(userInfo.getBusinessUnit());
-        customDataCaptureService.createNewElement(req, resp);
+        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+            customDataCaptureService.updateElement(req, resp);
+        } else {
+            customDataCaptureService.createNewElement(req, resp);
+        }
         importTracker.getElementExportIdToImportId().put(element.getElementId(), resp.getElement().getElementId());
 
         Long key = resp.getElement().getElementId();
         CustomElementDTO val = resp.getElement();
         RecordAndStatus<CustomElementDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCustomElementMap(), key.toString(), val);
         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+        importTracker.getRecordMapForImport().getCustomElementMap().put(key.toString(), recordAndStatus);
     }
 
-    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) throws Throwable {
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
                 && !isNull(resultantMigrationDTO.getCustomElementsList())
                 && !resultantMigrationDTO.getCustomElementsList().isEmpty()) {
@@ -142,21 +147,28 @@ public class CustomElementMigrationService extends BaseMigrationService {
                 if (!isNull(operationType)) {
                     try {
                         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            importTracker.logDuplicate(recordType, element.getLabel());
+                            GUiElements previousRecord = existingElementsMap.get(element.getLabel());
+                            if (previousRecord.getElementType().equals(element.getElementType())) {
+                                // TODO: Confirm whether we should update Data Segment when Segment Type is same
+                                element.setGUiElementsPk(previousRecord.getGUiElementsPk());
+                                element.setAttributes(previousRecord.getAttributes().getSubString(1, (int) previousRecord.getAttributes().length()));
+                                createCustomElement(element, currentDate, importTracker, operationType);
+                            }
                         } else {
-                            createCustomElement(element, currentDate, importTracker);
+                            createCustomElement(element, currentDate, importTracker, operationType);
                             importTracker.logSaveSuccessful(recordType, element.getLabel(), operationType);
                         }
                     } catch (Exception ex) {
                         importTracker.logException(recordType, element.getLabel(), operationType, ex);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, element.getLabel());
                 }
             }
         }
     }
 
-    public void saveCustomElementRelRecordsAndUILayout(String moduleName,
-                                            String typeCode,
+    public void saveCustomElementRelRecordsAndUILayout(String typeCode,
                                             long typePk,
                                             long typeRev,
                                             String businessUnit,
@@ -167,23 +179,27 @@ public class CustomElementMigrationService extends BaseMigrationService {
 
         if (!isNull(gUiCustomRecords)) {
             // Custom Record
+            GUiCustomRecords lastRec = customElementDAO.getLatestCustomRecord(typePk, gUiCustomRecords.getModuleName());
+
             gUiCustomRecords.setGUiCustomRecordsPk(0);
             gUiCustomRecords.setModuleFk(typePk);
             gUiCustomRecords.setModuleRev(typeRev);
+            gUiCustomRecords.setRevision(isNull(lastRec) ? 1 : lastRec.getRevision() + 1);
             gUiCustomRecords.setDateModified(currentDate);
             gUiCustomRecords.setWhoModified(userInfo.getLoginId());
             customElementDAO.saveOrUpdate(gUiCustomRecords);
-            gUiCustomRecords = customElementDAO.getLatestCustomRecord(typePk, typeRev, moduleName);
 
             // Custom Record To Elements
             for (GUiRecordsToElements recToElem : gUiRecordsToElements) {
                 Long newID = importTracker.getElementExportIdToImportId().get(recToElem.getGUiElementsPk());
-                RecordAndStatus<CustomElementDTO> recordAndStatus = importTracker.getRecordMapForImport().getCustomElementMap().get(newID.toString());
-                if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
-                    recToElem.setGUiElementsPk(newID);
-                    recToElem.setgUiElementsRevision(1L);
-                    recToElem.setGUiCustomRecordsPk(gUiCustomRecords.getGUiCustomRecordsPk());
-                    customElementDAO.saveOrUpdate(recToElem);
+                if (!isNull(newID)) {
+                    RecordAndStatus<CustomElementDTO> recordAndStatus = importTracker.getRecordMapForImport().getCustomElementMap().get(newID.toString());
+                    if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
+                        recToElem.setGUiElementsPk(newID);
+                        recToElem.setgUiElementsRevision(1L);
+                        recToElem.setGUiCustomRecordsPk(gUiCustomRecords.getGUiCustomRecordsPk());
+                        customElementDAO.saveOrUpdate(recToElem);
+                    }
                 }
             }
         }

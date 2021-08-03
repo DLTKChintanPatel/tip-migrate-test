@@ -1,4 +1,4 @@
-// LINT_TAG 581977C5BF286DEA4A3BAE37F511ED7AD858E8DDDDFAAD810493E82B1D1E6169
+// LINT_TAG F86B94872D05865670D7A1E8B906598E1068473699075A02749AACDA72E0312B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -107,7 +108,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         return true;
     }
 
-    public boolean saveOrUpdateGTaskPlanTemplate(GTaskPlanTemplateUpper gTaskPlanTemplateUpper) throws Throwable {
+    public boolean saveOrUpdateGTaskPlanTemplate(GTaskPlanTemplateUpper gTaskPlanTemplateUpper) {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -118,7 +119,6 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                 gTaskPlanTemplateUpper.setTemplateULSN(gTaskPlanTemplateUpperNext.getNextId());
             }
             session.saveOrUpdate(gTaskPlanTemplateUpper);
-            tx.commit();
             if(gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()== null){
                 gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(new ArrayList<GTaskPlanTemplateLower>());
             }
@@ -141,11 +141,10 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                         return false;
                         }else{
                            session.saveOrUpdate(gTaskPlanTemplateLower);
-                            tx.commit();
                         }
                 }
             }
-            
+            tx.commit();
             session.close();
         } catch (Throwable e) {
             if (tx != null) {
@@ -171,9 +170,15 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         }
         return gTaskPlanTemplateUpper;
     }
+
+    public GTaskCode getDMTaskCode(String taskCode, String businessUnit) {
+        return getDMTaskCode(null, taskCode, businessUnit);
+    }
     
-     public GTaskCode getDMTaskCode(String taskCode, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
+     public GTaskCode getDMTaskCode(Session session, String taskCode, String businessUnit) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(GTaskCode.class);
         cr.add(Restrictions.eq("taskCode", taskCode));
          cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -303,5 +308,21 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         ca.add(Restrictions.in("templateULSN", ulsnList));
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         return ca.list();
+    }
+
+    public void deleteLowerTemplateDataByULSN(Long templateULSN, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" DELETE \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_TASK_PLAN_TEMPLATE_LOWER \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	TEMPLATE_ULSN = :templateULSN \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("templateULSN", templateULSN);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
     }
 }

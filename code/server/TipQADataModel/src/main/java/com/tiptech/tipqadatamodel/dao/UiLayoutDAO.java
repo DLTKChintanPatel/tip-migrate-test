@@ -1,4 +1,4 @@
-// LINT_TAG D5BEEC267F213607A760B3330477EDC4EEFBB965A39E86412293BFEAFD0B7935
+// LINT_TAG 9F6F985D26C5A90C32F38E915E9EEDE6A0B402335D92E6CD99FE2ECB44A455F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,7 +20,6 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -135,17 +134,12 @@ public class UiLayoutDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GUiLayout.class);
         query.setParameter("typeCode", typeCode);
         query.setParameter("typeRev", typeRev);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("screenNames", screenNames);
-
-        List<Object[]> list = query.list();
-        List<GUiLayout> resp = new ArrayList<>();
-        for (Object[] obj : list) {
-            GUiLayout gUiLayout = new GUiLayout(session, obj);
-            resp.add(gUiLayout);
-        }
-        return resp;
+        List<GUiLayout> list = query.list();
+        return list;
     }
 }

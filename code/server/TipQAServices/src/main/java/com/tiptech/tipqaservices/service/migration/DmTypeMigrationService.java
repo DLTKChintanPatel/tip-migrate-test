@@ -1,4 +1,4 @@
-// LINT_TAG A8C42F2317D00D5DA22D3D55C57BCDCF059847B6E75601888315AFC2632B1D0E
+// LINT_TAG A0876C606E37F61478B1DB3ACD6F380C0F419A4F8E6A9856A4C0752A8F87123
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -284,7 +284,6 @@ public class DmTypeMigrationService extends BaseMigrationService {
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 importDmTypeRelations(importTracker, dmTypeMigrationDTO, dmTypeMigrationDTO.getDmType(), operationType);
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
-                        "DM",
                         dmType.getDmTypeCode(),
                         dmType.getDmTypePk(),
                         1,

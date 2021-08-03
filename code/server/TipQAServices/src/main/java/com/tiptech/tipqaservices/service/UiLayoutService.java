@@ -1,4 +1,4 @@
-// LINT_TAG 9A92997C13A1BD6A05E0979AFDC6B72E3A6B16980FE0ABC2685674E310384F9F
+// LINT_TAG 93CFA541CF1495FCC04BE7F0729142DF01D5620ABD4E7A869925B66F116D09B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,9 @@ public class UiLayoutService {
                         if (value) {
                             String oldID = elementJsonObject.get("id").toString();
                             Long newID = oldIdToNewId.get(Long.parseLong(oldID));
+                            if (newID == null) {
+                                newID = 0L;
+                            }
                             elementJsonObject.addProperty("id", newID);
                             elementJsonObject.addProperty("bindValue2", newID + "ev2");
                             elementJsonObject.addProperty("bindValue3", newID + "ev3");
