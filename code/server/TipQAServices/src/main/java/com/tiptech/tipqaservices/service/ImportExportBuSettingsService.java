@@ -757,7 +757,7 @@ public class ImportExportBuSettingsService {
                                                      BiConsumer<RecordMapForImport, Map<String, RecordAndStatus<T>>> setterOfRecordMap,
                                                      Function<T, String> keyGetter) throws IOException, ClassNotFoundException {
         String directory = tracker.getTemporaryExtractDirPath();
-        List<T> list = readListFromFile(directory, type.getFileName() + ".json", className);
+        List<T> list = readListFromFile(directory, type.getFileName() + ".tt", className);
         if(setterOfMigrationDTO != null) {
             setterOfMigrationDTO.accept(migrationDTO, list);
         }

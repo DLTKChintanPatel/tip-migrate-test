@@ -1,4 +1,4 @@
-// LINT_TAG 86E890E95E81DD6CC1E7F29D75100DCF2653B676F5A402A999BA2C0C911DF778
+// LINT_TAG D22D7C860FE444EDD8B1312674BA3BCC4DA57A22E1DA7543D32CD279AA2EE9F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -174,7 +174,7 @@ public final class FileUtils {
 
     public static void writeObjectAsJsonFile(String absolutePath, Object obj, String fileName) throws IOException {
         if(obj != null) {
-            OutputStream outputStream = new FileOutputStream(absolutePath + File.separator + fileName + ".json");
+            OutputStream outputStream = new FileOutputStream(absolutePath + File.separator + fileName + ".tt");
             try {
                 ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
                 ow.writeValue(outputStream, obj);

@@ -1,4 +1,4 @@
-// LINT_TAG A318166368BAEB82BADD7B15865B346055CDB62DEA49D0CE4F884949168BB89F
+// LINT_TAG D4EAFEAA4499352435D7E89E3C9ECFA1D0DB9B429B0562852401D3E997D76A34
 
 package com.tiptech.tipqaweb.controller;
 
@@ -56,7 +56,7 @@ public class ImportExportBuSettingsController {
             byte[] exportData = importExportBuSettingsService.exportBuSettings(req);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = req.getBusinessUnit() + "-SETTINGS.tt";
+            String filename = req.getBusinessUnit() + "-SETTINGS.zip";
             ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
             headers.setContentDisposition(contentDisposition);
             headers.add("Access-Control-Expose-Headers", "Content-Disposition");
