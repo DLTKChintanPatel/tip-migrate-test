@@ -1,4 +1,4 @@
-// LINT_TAG E528E3E009E438439FCED07AC26FA49A4F3C0C62B850C734FE32F5F54E31DEAB
+// LINT_TAG 5E939F28AB844202A67B8F8CCF2A937F2397C485CCA5A149BB5B76CB769D95A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -114,7 +114,8 @@ class MotdController extends ComponentController {
             "motdSn":       motdData.motdSn,
             "gmotdPk":      motdData.gmotdPk,
             "appliesToApq": false,
-            "appliesToRsk": false
+            "appliesToRsk": false,
+            "appliesToFme": false
         };
     }
 
@@ -126,8 +127,8 @@ class MotdController extends ComponentController {
             ...record.gMotdExt,
             "appliesToApq": record.gMotdExt.appliesToApq == true ? 'T' : 'F',
             "appliesToRsk": record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
+            "appliesToFme": record.gMotdExt.appliesToFme == true ? 'T' : 'F'
         };
-
     }
 
     processResponseExtensionForUI(motd) {
@@ -136,6 +137,7 @@ class MotdController extends ComponentController {
         }
         motd.gMotdExt.appliesToApq = motd.gMotdExt.appliesToApq == 'T' ? true : false;
         motd.gMotdExt.appliesToRsk = motd.gMotdExt.appliesToRsk == 'T' ? true : false;
+        motd.gMotdExt.appliesToFme = motd.gMotdExt.appliesToFme == 'T' ? true : false;
     }
 
     addMotd() {

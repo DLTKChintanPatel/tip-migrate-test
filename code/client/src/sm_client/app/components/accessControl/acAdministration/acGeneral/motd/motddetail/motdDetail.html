@@ -142,6 +142,11 @@
                     <div id="appliesToRsk" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.RSK.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
                     ng-model="vm.record.gMotdExt.appliesToRsk" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].RSK_MODULE, 'Modules_MOTD_Applies_to')"></div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for=fme ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">{{vm.vari[0].FME_MODULE}}</label>
+                    <div id="appliesToFme" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit  || !vm.appliesToModuleProperties.FME.enabled || vm.domain.readOnly || vm.recordIsReadOnly'}}"
+                    ng-model="vm.record.gMotdExt.appliesToFme" ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].FME_MODULE, 'Modules_MOTD_Applies_to')"></div>
+                </div>
                 <!-- <div class="row margin-btn-rows">
                     <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
                     <div id="appliesToSpr" dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-model="vm.record.appliesToSpr" ng-change="vm.valueChanged()"></div>

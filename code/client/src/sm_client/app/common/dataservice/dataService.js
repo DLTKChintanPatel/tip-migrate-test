@@ -1,4 +1,4 @@
-// LINT_TAG 961AD56BA0B2F7A8D8203BFE9A75CC5DAB90BC3D154F07CB936F92EA25C96B71
+// LINT_TAG 1586E67B4AA7760023402C32885F789E4FE8208940C64A7ABE2887385A456C4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5958,6 +5958,10 @@ class DataService {
         return this.doPut('nc/getNcTypeCaRelation', params);
     }
 
+    getFmeTypeCaRelation(params) {
+        return this.doPut('fme/getFmeTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
@@ -9874,6 +9878,10 @@ class DataService {
 
     saveFmeEscalationData(params) {
         return this.doPut('fme/saveFmeEscalationData', params);
+    }
+
+    fmeSaveMemo(params) {
+        return this.doPut('fme/saveMemo', params);
     }
 
     getGCategoryList(params) {

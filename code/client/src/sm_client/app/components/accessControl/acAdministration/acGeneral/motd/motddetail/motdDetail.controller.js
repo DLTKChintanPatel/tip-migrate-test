@@ -1,4 +1,4 @@
-// LINT_TAG 4F51E94E548C891655FCF7C714978D0302131AF8790E54F3002ED7704479592D
+// LINT_TAG 7A56C70CE6D02692F3C8BEF61EB6A2BF12BDFAB47F4B2F342D47011B8BD5B443
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -51,7 +51,9 @@ class MotdDetailController extends MotdController {
             "SR",
             "TM",
             "APQ",
-            "RSK" ];
+            "RSK",
+            "FME"
+        ];
     }
 
     getAppliesToModuleProperties() {
@@ -118,6 +120,10 @@ class MotdDetailController extends MotdController {
             },
             "RSK": {
                 "propertyName": "gMotdExt.appliesToRsk",
+                "enabled":      true,
+            },
+            "FME": {
+                "propertyName": "gMotdExt.appliesToFme",
                 "enabled":      true,
             },
         };

@@ -32,6 +32,14 @@
                                 </label>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.allowCaDocumentCreation"></div>
+                                    {{vm.vari[0].ALLOW_CREATION_OF_CA_DOCUMENTS}}
+                                </label>
+                            </div>
+                        </div>
                     </div>
                 </fieldset>
 
