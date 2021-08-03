@@ -1,6 +1,6 @@
-// LINT_TAG 9196145133F8CA77C88E954FA2303BC850122A553BB86BAC78B5FF0797C34236
+// LINT_TAG 27A9D624530FFC01976E911D7A2935C9AAFFEC28B927A0B5D53C115041EF7E4E
 'use strict';
-// LINT_TAG CDB6967EB1D50E11078CB185A03F1BD550C82E2CE61B6C4847E4E9ED17E8F0A9
+// LINT_TAG C2E4354B4D53594481B4E4940CD543AD445FB850F76C18D7B207DBA5CF697959
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
@@ -6136,8 +6136,8 @@ class AppController extends ComponentController {
 
     updateMotdStockRoomList(motdList) {
         motdList.forEach(motd => {
-            if (motd.appliesToGtStockRooms && motd.appliesToGtStockRooms.length > 0) {
-                motd.gtStockRoomList = motd.appliesToGtStockRooms.split(",");
+            if (motd.gMotdExt && motd.gMotdExt.appliesToGtStockRooms && motd.gMotdExt.appliesToGtStockRooms.length > 0) {
+                motd.gtStockRoomList = motd.gMotdExt.appliesToGtStockRooms.split(",");
             }
         });
         return motdList;
