@@ -252,13 +252,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
         Map<String, RecordIdentityInfo> typeRevAndBuMap = dmTypeDAO.getDmTypeHistIdentityInfo(importTracker.getConfiguration().getBusinessUnitList(), types);
         importChildEntityRecords(importTracker, migrationDTO);
         for (DmTypeMigrationDTO dmTypeMigrationDTO : templateList) {
-            RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDmTypeMap(), getKey(dmTypeMigrationDTO), dmTypeMigrationDTO);
-            try {
-                importSingleDmType(importTracker, dmTypeMigrationDTO, pkMap, typeRevAndBuMap);
-//                importTracker.logSaveSuccessful(recordType, getRecordDetails(template), operationType);
-            } catch (Exception ex) {
-
-            }
+            importSingleDmType(importTracker, dmTypeMigrationDTO, pkMap, typeRevAndBuMap);
         }
     }
 
@@ -302,6 +296,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                         importTracker);
             }
         } catch (Throwable ex) {
+            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
             ex.printStackTrace();
         }
     }
