@@ -1,4 +1,4 @@
-// LINT_TAG 2530FE9B44663CED96937ADE5970C276361F7798BE27B80C58783D777D2AEE4
+// LINT_TAG D8E434C3BE1C3F7CBBFAF30FA0E4E779D6C46FA720A98CFC4C15C6AF73A0736
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -697,7 +697,7 @@ class FmeProcessingController extends FailureModeEffectsController {
             },
             {
                 "id":                      "owner",
-                "elementType":             "searchableinput",
+                "elementType":             "mixedcasesearchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              false,
