@@ -78,7 +78,7 @@
                     <label style="width: 30px" for="gt" ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vm.vari[0].GT_MODULE}}</label>
                     <div id="appliesToGt"
                     dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || !vm.appliesToModuleProperties.GT.enabled || vm.recordIsReadOnly'}}"
-                    ng-model="vm.record.appliesToGt" ng-change="vm.appliesToValueChanged(vm, 'GT')"
+                    ng-model="vm.record.appliesToGt" ng-change="vm.appliesToValueChanged('GT')"
                     ng-focus="vm.helpModalListener(vm.vari[0].GT_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:8')" ></div>
                 </div>
                 <div class="row margin-btn-rows">

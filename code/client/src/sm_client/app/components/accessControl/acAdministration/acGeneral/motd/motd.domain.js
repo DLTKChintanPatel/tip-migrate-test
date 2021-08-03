@@ -1,4 +1,4 @@
-// LINT_TAG A16C65C0560F3B5AD337E283F6C179E6FA8940A984296FFA5EB5E24E7E910A64
+// LINT_TAG 38D6D4D9953CB8EA2023ED419AAE16CE2DFA016DBB1027E09C5FD140CB77189D
 'use strict';
 import $log from 'hlog';
 
@@ -31,7 +31,7 @@ class MotdDomain {
         $log.info( 'motdDomain ', MOTD.get( this ) );
     }
 
-    prepareAssetTypeStockRoomDescString(gtAccess) {
+    getStockRoomDetailDescription(gtAccess) {
         return gtAccess.gtype + " " + gtAccess.stockRoom + " - " + gtAccess.gtTypeDesc;
     }
 

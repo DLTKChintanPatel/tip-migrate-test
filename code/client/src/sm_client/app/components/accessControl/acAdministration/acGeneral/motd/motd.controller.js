@@ -1,4 +1,4 @@
-// LINT_TAG DB04914C6D62F889A101BD0F8B8BC5E32EA794CD63F3A48FAA4F484CDCDA43FD
+// LINT_TAG B9F2BD8D675073BC8D59C62B4BC64E40A3B871DA1F63AA5876A2D60FD9A60BA6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -20,7 +20,8 @@ class MotdController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
-        // Child Controllers send thier own services when extending this controller.
+        // This check prevents multiple server call for loading the same data in MOTD screens.
+        // Child Controllers send their own services when extending this controller.
         // Hence, only when navigating to MOTD screens from non-MOTD screens, the modtdService.getToolTypetoStockRoom definition is available.
         if (this.motdService.getToolTypeToStockRoom) {
             this.loadAssetTypeStockRoomList();
@@ -72,7 +73,7 @@ class MotdController extends ComponentController {
             this.domain.gtAccessList = data.gtAccess || [];
             if (this.domain.gtAccessList.length > 0) {
                 this.domain.gtAccessList.forEach(gtAccess => {
-                    let assetTypeStockRoomDesc = this.domain.prepareAssetTypeStockRoomDescString(gtAccess);
+                    let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(gtAccess);
                     this.domain.assetTypeStockRoomList.push(assetTypeStockRoomDesc);
                 });
             }
