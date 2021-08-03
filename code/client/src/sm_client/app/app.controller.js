@@ -4924,6 +4924,14 @@ class AppController extends ComponentController {
                                     "isVisible":  this.userCanViewPage('ACfrmGWorkDays332'),
                                     "parentName": "app.accesscontrol.acworkday",
                                     "accessType": this.userData && this.userData.menuAccessMap.ACfrmGWorkDays332 ? this.userData.menuAccessMap.ACfrmGWorkDays332.accessType : "N"
+                                },
+                                {
+                                    "name":       lang.IMPORT_EXPORT_BU_SETTINGS,
+                                    "url":        "app.accesscontrol.importexportbusettings",
+                                    "isVisible":  this.userCanViewPage('ACfrmImportExportBuSettings332'),
+                                    "parentName": "app.accesscontrol.importexportbusettings",
+                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmImportExportBuSettings ?
+                                        this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType : "N"
                                 }
                                 ]
                             } ]

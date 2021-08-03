@@ -10419,6 +10419,14 @@ class DataService {
         return this.doPut('setCollapsiblePanelStateSettings', params, true).then(res => res.data);
     }
 
+    getExportTypeLists(params) {
+        return this.doPut("importexportbusettings/typelists", params);
+    }
+
+    importBuSettings(file, overwriteSettings, businessUnit) {
+        return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
