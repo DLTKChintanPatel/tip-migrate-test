@@ -1,4 +1,4 @@
-// LINT_TAG F8BFC22EF992F8F5E4579AFAAE0E0F7CB07573B648FCD06A15EAE71F2553750D
+// LINT_TAG 5B1FDB6FE06A4758C0859234E6BD351733353041319B58849DD7C5FE0A60F6F3
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -246,37 +246,43 @@ public class ApqTypeMigrationService extends BaseMigrationService {
     }
 
     private void saveApprovalGroupRelations(ApqType apqType, List<ApqApprovals> apqApprovals, Date currentDate, ImportTracker importTracker) {
-        for (ApqApprovals approval : apqApprovals) {
-            RecordAndStatus<GApprGroups> recordAndStatus = importTracker.getRecordMapForImport().getApprovalGroupsMap().get(approval.getGroupId());
-            if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
-                approval.setApqApprovalsPk(0);
-                approval.setBusinessUnit(apqType.getBusinessUnit());
-                approval.setDateModified(currentDate);
-                approval.setWhoModified(userInfo.getLoginId());
-                approval.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                apqTypeDAO.saveOrUpdate(approval);
+        if (!isNull(apqApprovals)) {
+            for (ApqApprovals approval : apqApprovals) {
+                RecordAndStatus<GApprGroups> recordAndStatus = importTracker.getRecordMapForImport().getApprovalGroupsMap().get(approval.getGroupId());
+                if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
+                    approval.setApqApprovalsPk(0);
+                    approval.setBusinessUnit(apqType.getBusinessUnit());
+                    approval.setDateModified(currentDate);
+                    approval.setWhoModified(userInfo.getLoginId());
+                    approval.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    apqTypeDAO.saveOrUpdate(approval);
+                }
             }
         }
     }
 
     private void saveTaskPlanTemplateRelations(ApqType apqType, List<ApqTaskPlanTmplt> apqTaskPlanTmplts, ImportTracker importTracker) {
-        for (ApqTaskPlanTmplt template : apqTaskPlanTmplts) {
-            RecordAndStatus<GTaskPlanTemplateUpper> recordAndStatus = importTracker.getRecordMapForImport().getgTaskPlanTempMap().get(template.getTemplateName());
-            if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
-                template.setApqTypeTaskPlanTmpltPk(0);
-                template.setBusinessUnit(apqType.getBusinessUnit());
-                apqTypeDAO.saveOrUpdate(template);
+        if (!isNull(apqTaskPlanTmplts)) {
+            for (ApqTaskPlanTmplt template : apqTaskPlanTmplts) {
+                RecordAndStatus<GTaskPlanTemplateUpper> recordAndStatus = importTracker.getRecordMapForImport().getgTaskPlanTempMap().get(template.getTemplateName());
+                if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
+                    template.setApqTypeTaskPlanTmpltPk(0);
+                    template.setBusinessUnit(apqType.getBusinessUnit());
+                    apqTypeDAO.saveOrUpdate(template);
+                }
             }
         }
     }
 
     private void saveProcessReportRelations(ApqType apqType, List<ApqTypeRptTypeRel> apqTypeRptTypeRels, ImportTracker importTracker) {
-        for (ApqTypeRptTypeRel rptRel : apqTypeRptTypeRels) {
-            RecordAndStatus<ApqProcessReport> recordAndStatus = importTracker.getRecordMapForImport().getApqProcessRptMap().get(rptRel.getApqRptType());
-            if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
-                rptRel.setApqTypeRptTypeRelPk(0);
-                rptRel.setBusinessUnit(apqType.getBusinessUnit());
-                apqTypeDAO.saveOrUpdate(rptRel);
+        if (!isNull(apqTypeRptTypeRels)) {
+            for (ApqTypeRptTypeRel rptRel : apqTypeRptTypeRels) {
+                RecordAndStatus<ApqProcessReport> recordAndStatus = importTracker.getRecordMapForImport().getApqProcessRptMap().get(rptRel.getApqRptType());
+                if (!isNull(recordAndStatus) && recordAndStatus.getStatus() == MigrationEnums.MigrationStatus.PASS) {
+                    rptRel.setApqTypeRptTypeRelPk(0);
+                    rptRel.setBusinessUnit(apqType.getBusinessUnit());
+                    apqTypeDAO.saveOrUpdate(rptRel);
+                }
             }
         }
     }

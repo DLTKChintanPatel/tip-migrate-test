@@ -1,4 +1,4 @@
-// LINT_TAG 2C4A7DD1FFC09F8B4B45FC5F2DA5E085F59A9D7703D1F226DCE48D4C9CFBB72E
+// LINT_TAG 30F4ADD71FF6F946D81A8A9BDB2A29B3543573C4EC48E2B73858609C7E11B4A8
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -153,6 +153,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                 element.setGUiElementsPk(previousRecord.getGUiElementsPk());
                                 element.setAttributes(previousRecord.getAttributes().getSubString(1, (int) previousRecord.getAttributes().length()));
                                 createCustomElement(element, currentDate, importTracker, operationType);
+                                importTracker.logSaveSuccessful(recordType, element.getLabel(), operationType);
                             }
                         } else {
                             createCustomElement(element, currentDate, importTracker, operationType);
