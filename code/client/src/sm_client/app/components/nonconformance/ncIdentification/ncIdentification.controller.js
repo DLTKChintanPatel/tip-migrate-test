@@ -1,4 +1,4 @@
-// LINT_TAG 66077DE282C92280D47F51FAD44402E6A85385AE5B5F7B514CEF2458B697CAF3
+// LINT_TAG FBE19B3341E96620B0F8F953AA659918DF60B5B0CEC5D2DFED64681E06D969A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1806,7 +1806,7 @@ class NcIdentificationController extends NonconformanceController {
                             template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
                             this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    this.traceBySerialOk(true);
+                                    this.traceBySerialOk(true, true);
                                 }
                             });
                         }
@@ -1816,7 +1816,12 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    traceBySerialOk(disableValidateSerial = false) {
+    traceBySerialOk(disableValidateSerial = false, confirm) {
+        angular.element( '#warningMessYesNoSerialNumber' ).modal( 'hide' );
+        if (this.traceBySerialGridData.length == 0 && !confirm) {
+            this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
+            angular.element( '#warningMessYesNoSerialNumber' ).modal( 'show' );
+        } else {
         // validation
         if (!this.disSerial) {
             this.domain.isNcUpdating = true;
@@ -1842,6 +1847,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.processNextFromSerialModel();
             }
         }
+    }
     }
 
     twoPaneDone(autoAssign) {
