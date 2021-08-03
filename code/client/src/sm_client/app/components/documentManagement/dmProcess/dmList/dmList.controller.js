@@ -1,4 +1,4 @@
-// LINT_TAG 98A54A851FB85ADE58674DC512E6FB81E12202F22180D693A6ACB9E3F8C90F08
+// LINT_TAG 899172B29FC8B539BD48AA3533FCC5981EAFCB670EB2DD2787960A07A4C93
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -365,6 +365,7 @@ class dmListController extends dmProcessController {
         let columns = this.dmListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.dmListGridData, columns, []);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 

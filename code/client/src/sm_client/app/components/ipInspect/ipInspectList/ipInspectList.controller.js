@@ -1,4 +1,4 @@
-// LINT_TAG F0895EB7DB07EAA38CF36DBED8586170C24F8F42973E6A4A17DAE4DB3F29D165
+// LINT_TAG 604BE3B017BD36A8B8441D425DB382A588CCDDA0D026FA059776FFAA3861A798
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -163,11 +163,11 @@ class IpInspectListController extends IpInspectController {
             case "stateChange": {
                 this.goingToStateWithoutSaving = super.getGoingToState();
                 this.goingToStateParam = super.getGoingToStateParams();
-                if(event && this.domain.locus == 'SFE' && 
-                !this.alreadyWarnedForClockOn && 
+                if (event && this.domain.locus == 'SFE' &&
+                !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect"))) {
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        this.alreadyWarnedForClockOn = true
+                        this.alreadyWarnedForClockOn = true;
                         $log.info("ipOpenSfeClockOnCheck", result.clockedOn);
                         if ( result.clockedOn ) {
                             this.getClockState();
@@ -464,6 +464,7 @@ class IpInspectListController extends IpInspectController {
         let columns = this.ipListService.getIpInspectListColumns(this.vari[0]);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.ipInspectListGridData, columns, [ 'IP_TRANSACT_SN' ]);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 }
