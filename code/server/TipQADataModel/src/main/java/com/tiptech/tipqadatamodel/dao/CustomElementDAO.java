@@ -1,4 +1,4 @@
-// LINT_TAG 4194F5E09629B8A40C00EB2AB70E5594D1E85BFE3C7229CFF2CAD620C3978C1F
+// LINT_TAG A192DF00130A0A7E8BE4D81BF09766D4AA902CD060BDD557F0A46070CC2D5A70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1137,6 +1137,9 @@ public class CustomElementDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(appliesToRsk)) {
             query.setParameter("appliesToRsk", appliesToRsk);
         }
+        if (!StringHelper.isNullorEmpty(appliesToFme)) {
+            query.setParameter("appliesToFme", appliesToFme);
+        }
         if(!StringHelper.isNullorEmpty(dataCaptureLevel)){          
             query.setParameter("dataCaptureLevel", dataCaptureLevel);
         }
@@ -1958,5 +1961,31 @@ public class CustomElementDAO extends BaseDAO {
         }
         List<SnCustomData> result = query.list();
         return result;
+    }
+
+    public List<GUiElements> getAllElementsByLabel(List<String> labels, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT a.*\n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_UI_ELEMENTS a \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	a.LABEL IN :labels \n");
+        sql.append(" 	AND a.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append(" 	AND a.REVISION = ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		MAX(b.REVISION) \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		G_UI_ELEMENTS b \n");
+        sql.append(" 	WHERE \n");
+        sql.append(" 		b.LABEL = a.LABEL \n");
+        sql.append(" 		AND b.ELEMENT_ID = a.ELEMENT_ID  \n");
+        sql.append(" 		AND b.BUSINESS_UNIT = a.BUSINESS_UNIT) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GUiElements.class);
+        query.setParameterList("labels", labels);
+        query.setParameterList("businessUnitList", businessUnitList);
+        return query.list();
     }
 }

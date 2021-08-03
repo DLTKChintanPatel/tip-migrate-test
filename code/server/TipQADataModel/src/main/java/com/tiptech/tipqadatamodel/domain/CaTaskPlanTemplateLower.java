@@ -1,4 +1,4 @@
-// LINT_TAG B7D7C52DDE04AD76B8DEDC12BB5709F0C98348B4D92B83E67E84560EA7726B58
+// LINT_TAG 870E5921FB8C17C8D4947B0432BE21B50B20F56BE4F37BE6EF65B3B588E065FD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,6 +23,9 @@ public class CaTaskPlanTemplateLower  extends DomainBase {
      private Date dateModified;
      private Long taskSequence;
      private String assignTo;
+
+     // Non-DB fields
+    private String taskPlanString;
 
     public CaTaskPlanTemplateLower() {
     }
@@ -135,9 +138,13 @@ public class CaTaskPlanTemplateLower  extends DomainBase {
         this.assignTo = assignTo;
     }
 
+    public String getTaskPlanString() {
+        return taskPlanString;
+    }
 
-
-
+    public void setTaskPlanString(String taskPlanString) {
+        this.taskPlanString = taskPlanString;
+    }
 }
 
 

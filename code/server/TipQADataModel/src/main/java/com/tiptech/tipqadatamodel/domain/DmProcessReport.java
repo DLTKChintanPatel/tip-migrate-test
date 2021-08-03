@@ -1,4 +1,4 @@
-// LINT_TAG F284FE6669FD27538DB8FC88009421950F6586761C923227CA23546003F0B095
+// LINT_TAG C7D9056012B92ACBFE932DF2ADF38EA7E1CE36D227D8731698F30F739DF468C8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -44,6 +44,10 @@ public class DmProcessReport  extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
+
+    // Non-db fields
+    String pageHeaderText;
+    String pageFooterText;
 
     public DmProcessReport() {
     }
@@ -299,9 +303,21 @@ public class DmProcessReport  extends DomainBase {
         this.showDmRevision = showDmRevision;
     }
 
+    public String getPageHeaderText() {
+        return pageHeaderText;
+    }
 
+    public void setPageHeaderText(String pageHeaderText) {
+        this.pageHeaderText = pageHeaderText;
+    }
 
+    public String getPageFooterText() {
+        return pageFooterText;
+    }
 
+    public void setPageFooterText(String pageFooterText) {
+        this.pageFooterText = pageFooterText;
+    }
 }
 
 

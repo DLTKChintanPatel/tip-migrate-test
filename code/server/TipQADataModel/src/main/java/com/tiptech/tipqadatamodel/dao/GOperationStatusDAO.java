@@ -277,4 +277,14 @@ public class GOperationStatusDAO extends BaseDAO {
         PropertyHelper.copyProperties(os, statusHist);
         session.save(statusHist);
     }
+
+    public List<GOperationStatus> getOperationStatusList(List<String> statusCodeList, List<String> businessUnitList) {
+        List<GOperationStatus> gOperationStatusResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "statusCode", statusCodeList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        gOperationStatusResponseList = queryList(GOperationStatus.class, conditions);
+
+        return gOperationStatusResponseList;
+    }
 }

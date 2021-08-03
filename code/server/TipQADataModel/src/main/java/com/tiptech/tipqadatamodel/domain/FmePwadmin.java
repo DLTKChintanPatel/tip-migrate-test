@@ -1,4 +1,4 @@
-// LINT_TAG 7948D505DA6E785D38A14658522CE2595C8D7007FF2E1C8EF33E48932A7C64AE
+// LINT_TAG 162420A7F9ECF83A80FF211F5E786BD5CF21DEFFCE92762F1B68F1A1DE5272DD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -16,7 +16,17 @@ public class FmePwadmin extends DomainBase implements Pwadmin {
      private String businessUnit;
      private String modSpecificMotd;
      private String allowDocumentCreation;
-     private String alwApprGroupAdd;
+     private String allowCaDocumentCreation;
+
+    public String getAllowCaDocumentCreation() {
+        return allowCaDocumentCreation;
+    }
+
+    public void setAllowCaDocumentCreation(String allowCaDocumentCreation) {
+        this.allowCaDocumentCreation = allowCaDocumentCreation;
+    }
+
+    private String alwApprGroupAdd;
      private String apprOverride;
      private String alwReassign;
      private String alwRvrsRvsOther;
@@ -29,7 +39,7 @@ public class FmePwadmin extends DomainBase implements Pwadmin {
      private String allowReassignEmailCc;
      private String alwOverrideCaReq;
 
-    public void update(long fmePwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowReassignEmailCc, String alwOverrideCaReq) {
+    public void update(long fmePwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowReassignEmailCc, String alwOverrideCaReq, String allowCaDocumentCreation) {
         this.fmePwadminPk = fmePwadminPk;
         this.securityGroup = securityGroup;
         this.businessUnit = businessUnit;
@@ -47,6 +57,7 @@ public class FmePwadmin extends DomainBase implements Pwadmin {
         this.allowSubscribeAllLogin = allowSubscribeAllLogin;
         this.allowReassignEmailCc = allowReassignEmailCc;
         this.alwOverrideCaReq = alwOverrideCaReq;
+        this.allowCaDocumentCreation = allowCaDocumentCreation;
     }
 
     public long getFmePwadminPk() {

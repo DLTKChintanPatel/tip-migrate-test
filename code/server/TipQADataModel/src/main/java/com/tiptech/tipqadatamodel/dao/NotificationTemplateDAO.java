@@ -3,9 +3,14 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -109,6 +114,40 @@ public class NotificationTemplateDAO extends BaseDAO {
         }
         return response.get(0);
     }
+
+
+    public List<GNotificationTemplate> getNotificationTemplateList(
+            List<String> descriptionList,
+            String moduleType,
+            List<String> businessUnitList
+    ) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("SELECT G_NOTIFICATION_TEMPLATE_PK, "
+                + "DESCRIPTION, "
+                + "BUSINESS_UNIT, "
+                + "MODULE_TYPE, "
+                + "SUBJECT, "
+                + "FROM_EMAIL, "
+                + "REVISED_BY, "
+                + "DATE_REVISED, "
+                + "CONTENT\n"
+                + "FROM G_NOTIFICATION_TEMPLATE ");
+        sb.append(" WHERE BUSINESS_UNIT IN :businessUnit ");
+        sb.append(" AND MODULE_TYPE = :moduleType ");
+        sb.append(" AND DESCRIPTION in :descriptionList ");
+        NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(sb.toString());
+        query.setParameterList("businessUnit", businessUnitList);
+        query.setParameter("moduleType", moduleType);
+        query.setParameterList("descriptionList", descriptionList);
+
+        query.addEntity(GNotificationTemplate.class);
+        List<GNotificationTemplate> response = query.list();
+        for(GNotificationTemplate element: response) {
+            element.setContentText(element.getContent());
+        }
+        return response;
+    }
+
 
     public String getDmRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
@@ -486,5 +525,43 @@ public class NotificationTemplateDAO extends BaseDAO {
         }
 
         return response;
+    }
+
+    public List<GNotificationTemplate> getNotificationTemplateList(List<String> descriptions, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "description", descriptions));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        List<GNotificationTemplate> gNotificationTemplates = queryList(GNotificationTemplate.class, conditions);
+        return gNotificationTemplates;
+    }
+
+    public Map<String, Pair<Long,String>> getNotificationTemplatePkByDescriptionForModule(
+            List<String> descriptionList,
+            String moduleType,
+            List<String> businessUnitList
+    ) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("SELECT G_NOTIFICATION_TEMPLATE_PK, "
+                + "DESCRIPTION, "
+                + "BUSINESS_UNIT "
+                + "FROM G_NOTIFICATION_TEMPLATE ");
+        sb.append(" WHERE BUSINESS_UNIT IN :businessUnit ");
+        sb.append(" AND MODULE_TYPE = :moduleType ");
+        sb.append(" AND DESCRIPTION in :descriptionList ");
+        NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(sb.toString());
+        query.setParameterList("businessUnit", businessUnitList);
+        query.setParameter("moduleType", moduleType);
+        query.setParameterList("descriptionList", descriptionList);
+
+        Map<String, Pair<Long,String>> resultMap = new HashMap<>();
+        List<Object[]> response = query.list();
+        for(Object[] row: response) {
+            resultMap.put(
+                    StringHelper.getStringValueFromQueryResult(row[1]),
+                    new Pair<>((row[0] != null) ? ((BigDecimal) row[0]).longValueExact() : 0L, StringHelper.getStringValueFromQueryResult(row[2]))
+            );
+        }
+        return resultMap;
     }
 }

@@ -783,7 +783,7 @@ public class DMDocumentService {
             dmType1.setMessage("DUPLICATE_DMTYPE_CODE");
                 return dmType1;
         } else {
-            if(dmTypeHist != null && req.getDmTypePk() == 0 && isNullorEmpty(req.getUseHistory())){
+        if(dmTypeHist != null && req.getDmTypePk() == 0 && isNullorEmpty(req.getUseHistory())){
                 dmType1.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
                 return dmType1;
             } else {

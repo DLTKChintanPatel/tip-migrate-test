@@ -1,4 +1,4 @@
-// LINT_TAG F8299A9AF9CEFDB18C5FB9F62C1CC622C546D24A406F794D6808E5E4EECC303D
+// LINT_TAG D3289E1CDF9D4EA99C6867CC4A238BFA4EF140A7B7C29AF20E37B1A425397EB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -31,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GCauseCodesDAO")
 @Transactional
-public class GCauseCodesDAO {
+public class GCauseCodesDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -241,5 +243,15 @@ public class GCauseCodesDAO {
             session.close();
             throw e;
         }
+    }
+
+    public List<GCauseCodes> getGCauseCodesList(List<String> causeCodesList, List<String> businessUnitList, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "causeCode", causeCodesList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GCauseCodes.class, conditions);
     }
 }
