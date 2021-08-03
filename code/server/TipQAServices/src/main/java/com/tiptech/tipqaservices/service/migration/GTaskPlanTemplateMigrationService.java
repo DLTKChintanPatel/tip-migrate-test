@@ -1,4 +1,4 @@
-// LINT_TAG 8BB8BD138788EC18D17DDCF5244A38E36DCADD77FE8EA72BC28913B9D8556052
+// LINT_TAG 6521F9A16FF47CBFCD29EE49F5190B44738298A96C5C88909927BADB7225C134
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -165,7 +165,6 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                     recordAndStatus.setRecord(existingTaskPlanTempUpperMap.get(upper.getTemplateName()));
                     recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
-                importTracker.getRecordMapForImport().getgTaskPlanTempMap().put(upper.getTemplateName(), recordAndStatus);
             }
         }
     }

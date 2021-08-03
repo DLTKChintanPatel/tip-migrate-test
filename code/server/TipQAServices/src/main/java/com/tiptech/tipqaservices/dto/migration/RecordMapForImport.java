@@ -1,4 +1,4 @@
-// LINT_TAG 6FE1D96EB1F9EB5AA51D4CC2D7BF2D511D2492BF51885C018E39D6F86CC94CE9
+// LINT_TAG 240A196A771A00CC2B7277E13B3D3202CE299014B5609F9E441A6ADFEBADBD7E
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
@@ -24,6 +25,7 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<DmTypeMigrationDTO>> dmTypeMap = new HashMap<>();
     private Map<String, RecordAndStatus<DmProcessReport>> dmProcessReportMap = new HashMap<>();
     private Map<String, RecordAndStatus<DmCategory>> dmCategoryMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GTaskCode>> gTaskCodeMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -98,5 +100,13 @@ public class RecordMapForImport {
 
     public void setDmCategoryMap(Map<String, RecordAndStatus<DmCategory>> dmCategoryMap) {
         this.dmCategoryMap = dmCategoryMap;
+    }
+
+    public Map<String, RecordAndStatus<GTaskCode>> getgTaskCodeMap() {
+        return gTaskCodeMap;
+    }
+
+    public void setgTaskCodeMap(Map<String, RecordAndStatus<GTaskCode>> gTaskCodeMap) {
+        this.gTaskCodeMap = gTaskCodeMap;
     }
 }
