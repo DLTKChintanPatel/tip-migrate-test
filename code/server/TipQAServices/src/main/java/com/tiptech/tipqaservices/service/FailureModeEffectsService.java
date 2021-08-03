@@ -1,4 +1,4 @@
-// LINT_TAG 19E7576CAF9435644B165437DFDA1A11BFEFA27E6E205DD5B95BF6C04A7DC1D6
+// LINT_TAG 4A58C55625D29E9BC1A80C0349DF9A46B98C82EE4096327BEE25D93AB6B1D733
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -756,7 +756,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 allowVoid = false;
             }
             if(!allowVoid) {
-                response.setSuccess(true);
+                response.setSuccess(false);
                 String msg1 = PropertyUtil.getString("FME_VOID_NOT_ALLOWED");
                 msg1 = msg1.replace("%1%", fmeTypeDetail.getType());
                 msg1 = msg1.replace("%2%", fmeTypeDetail.getTypeRev()+"");

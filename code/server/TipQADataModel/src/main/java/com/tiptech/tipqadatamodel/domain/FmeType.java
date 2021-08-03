@@ -1,4 +1,4 @@
-// LINT_TAG DD45107A882DCBE500389DA6BA0B8F90FC9468E3E35ADEA714BA14C81AF9200D
+// LINT_TAG A9603167DA617F2D384616F0A08AA7439EA33680807E536F4B84C116E80392F9
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -99,6 +99,7 @@ public class FmeType extends DomainBase {
     private String detectionControlVal;
     private String preventionControlVal;
     private String failureModeVal;
+    private String usingCaTrace;
 
     public String getFailureModeVal() {
         return failureModeVal;
@@ -802,5 +803,13 @@ public class FmeType extends DomainBase {
 
     public void setUseEmailForFme(String useEmailForFme) {
         this.useEmailForFme = useEmailForFme;
+    }
+
+    public String getUsingCaTrace() {
+        return usingCaTrace;
+    }
+
+    public void setUsingCaTrace(String usingCaTrace) {
+        this.usingCaTrace = usingCaTrace;
     }
 }
