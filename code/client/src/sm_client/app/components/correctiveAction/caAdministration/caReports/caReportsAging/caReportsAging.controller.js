@@ -1,4 +1,4 @@
-// LINT_TAG 28259A6047E3EF9F8B8BA52A925CFE96F2A7582554144A9FF34C81166F28309F
+// LINT_TAG 16323A79C7B07545CE2AD5A63B9902A7E1B7FD1D93BF3A5DC5D08CD2B791A52B
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -210,9 +210,11 @@ class caReportsAgingController extends caReportsController {
 
         if (this.record.dateOfActionFrom != undefined && this.record.dateOfActionFrom != null) {
             params.dateOfActionFrom = this.record.dateOfActionFrom;
+            params.dateOfActionFrom.setHours(0, 0, 0, 0);
         }
         if (this.record.dateOfActionTo != undefined && this.record.dateOfActionTo != null) {
             params.dateOfActionTo = this.record.dateOfActionTo;
+            params.dateOfActionTo.setHours(23, 59, 59, 999);
         }
 
         return params;
