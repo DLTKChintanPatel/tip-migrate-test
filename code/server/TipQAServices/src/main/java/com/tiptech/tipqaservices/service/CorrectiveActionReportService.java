@@ -1,4 +1,4 @@
-// LINT_TAG D00ED093D665C33E74BB0692EA16C61138138752021B18CC7E9E08F428FA7803
+// LINT_TAG 415A113839E70BA3AEC62F710DC6ED93E6D45B404AC25D9AA9C7581310B08DB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2443,8 +2443,14 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
 
     private String getDateRangeForCaReport(Date fromDate, Date toDate) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
-        String toDateString = fromDate != null ? simpleDateFormat.format(fromDate) : "";
-        String fromDateString = toDate != null ? simpleDateFormat.format(toDate) : "";
-        return toDateString + " to " + fromDateString;
+        String fromDateString = fromDate != null ? simpleDateFormat.format(fromDate) : "";
+        String toDateString = toDate != null ? simpleDateFormat.format(toDate) : "";
+        String dateRangeString = "";
+        if (StringHelper.isNullorEmpty(toDateString) && !StringHelper.isNullorEmpty(fromDateString)) {
+            dateRangeString = "From " + fromDateString;
+        } else {
+            dateRangeString = fromDateString + " To " + toDateString;
+        }
+        return dateRangeString;
     }
 }
