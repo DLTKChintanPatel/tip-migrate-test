@@ -1,4 +1,4 @@
-// LINT_TAG D4EAFEAA4499352435D7E89E3C9ECFA1D0DB9B429B0562852401D3E997D76A34
+// LINT_TAG 4D2D2E182DDC84F7B420935B1EAEE47214419667B0E968CCC57BFF609BC2FC61
 
 package com.tiptech.tipqaweb.controller;
 
@@ -24,6 +24,9 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 
 @RestController(value = "ImportExportBuSettingsController")
@@ -56,7 +59,8 @@ public class ImportExportBuSettingsController {
             byte[] exportData = importExportBuSettingsService.exportBuSettings(req);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = req.getBusinessUnit() + "-SETTINGS.zip";
+            String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MMM-yyyy"));
+            String filename = req.getBusinessUnit() + "-TipTech-" + date + ".tip" ;
             ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
             headers.setContentDisposition(contentDisposition);
             headers.add("Access-Control-Expose-Headers", "Content-Disposition");
