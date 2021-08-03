@@ -10846,3 +10846,4 @@ TASK_PLANS = Task Plans
 BY_FME_TYPE=By FME Type
 APPLIES_TO_STOCK_ROOM_ASSET_TYPE_COMBBINATIONS_COLON = Applies To Stock Room / Asset Type Combinations:
 SELECT_ONE_OR_MORE_STOCK_ROOM_ASSET_TYPE_COMB = Please select one or more Stock Room / Asset Type Combinations before continuing
+NO_SERIAL_NUMBER_WARN = No Serial Numbers are listed to update. Do you wish to continue?
