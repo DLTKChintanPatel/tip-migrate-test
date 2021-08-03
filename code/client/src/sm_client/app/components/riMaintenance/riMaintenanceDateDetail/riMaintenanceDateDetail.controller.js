@@ -1,4 +1,4 @@
-// LINT_TAG F34727F0BC93BB217D9899C927CE9EF38EA070B1243F4922EAA9FD91DCB228A4
+// LINT_TAG D83B8DF5D4C2558BD12F011B47B5A1D5377B5085FB4778BFF09F18641A3B10D
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -141,7 +141,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.editedDateDetail = null;
         this.domain.subrecordIsEdited = false;
         this.origDateDetail = null;
-        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || (this.objectIsEmpty(this.domain.riIdentRec) && this.objectIsEmpty(this.domain.riIdentRec.riRecord));
+        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || (this.objectIsEmpty(this.domain.riIdentRec) && this.objectIsEmpty(this.domain.riIdentRec.riRecord)) || this.domain.isRecordInactive();
         if (!this.domain.modifiedRiIdentRec.deliveryDateDetail) {
             this.domain.modifiedRiIdentRec.deliveryDateDetail = [];
         }

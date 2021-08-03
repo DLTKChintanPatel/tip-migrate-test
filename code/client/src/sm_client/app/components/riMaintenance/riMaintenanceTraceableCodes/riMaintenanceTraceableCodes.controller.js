@@ -1,4 +1,4 @@
-// LINT_TAG 61029751BEAB17074DE5F91FE4D12530B5EF3758341A3A48FD7D77A56539F5D6
+// LINT_TAG FE6AA865D88AA57A8BDAD1F56238449F322CC81A68E75660246730F290696258
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -98,7 +98,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
     }
 
     initializeRiTraceableCodesFields() {
-        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI);
+        this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.domain.isRecordInactive();
         this.riMaintenanceTraceableCodesListData = this.domain.modifiedRiIdentRec.transactList;
         this.createMapSource();
         this.initializeUILayout();
@@ -186,7 +186,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                         if (options.data.manufacturer) {
                             container.append(`${options.data.manufacturer} `);
                         }
-                        if ((!this.editedTraceableCode || options.data == this.editedTraceableCode) && !this.domain.isScreenReadOnly && options.data.businessUnit == this.userData.businessUnit) {
+                        if ((!this.editedTraceableCode || options.data == this.editedTraceableCode) && !this.domain.isScreenReadOnly && options.data.businessUnit == this.userData.businessUnit && !this.domain.isRecordInactive()) {
                             container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openManufacturerFindForm(${options.rowIndex})"></i>`)(this.scope));
                         }
                     };
@@ -202,7 +202,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
-                        if ((!this.editedTraceableCode || options.data == this.editedTraceableCode) && !this.domain.isScreenReadOnly && options.data.businessUnit == this.userData.businessUnit) {
+                        if ((!this.editedTraceableCode || options.data == this.editedTraceableCode) && !this.domain.isScreenReadOnly && options.data.businessUnit == this.userData.businessUnit && !this.domain.isRecordInactive()) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openManufacturerFindForm(${options.rowIndex})">`;

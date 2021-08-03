@@ -1,4 +1,4 @@
-// LINT_TAG BAC47EEBA4A771256F7FE4D3548C483FC684EC0AE09FEB7AE13357952C2FB004
+// LINT_TAG CCECA740B7419C44641A6AC90873AEF9439671ADE55F523FF303A535684A1064
 'use strict';
 import $log from 'hlog';
 
@@ -143,6 +143,14 @@ class RiMaintenanceDomain {
 
     dumpToLog() {
         $log.info('riMaintenanceDomain ', AP.get(this));
+    }
+
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
+    }
+
+    isRecordInactive() {
+        return this.objectIsEmpty(this.currentSelectedRI) || this.currentSelectedRI.rStatus == "I";
     }
 
     static factory() {
