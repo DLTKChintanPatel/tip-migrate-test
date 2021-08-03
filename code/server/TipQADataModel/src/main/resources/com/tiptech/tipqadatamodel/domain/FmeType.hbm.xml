@@ -527,6 +527,11 @@
                 <comment>The parameter indicates an OLVN value for whether to validate Failure Mode records.</comment>
             </column>
         </property>
+        <property name="usingCaTrace" type="string">
+            <column length="1" name="USING_CA_TRACE" not-null="true" default="'F'">
+                <comment>Allow generation of CA documents from within FME Task Plan.</comment>
+            </column>
+        </property>
 
     </class>
 
