@@ -1,4 +1,4 @@
-// LINT_TAG B9F2BD8D675073BC8D59C62B4BC64E40A3B871DA1F63AA5876A2D60FD9A60BA6
+// LINT_TAG 8BF9668D5B9FCA802CC2AB07CCC26749634D99CB4B2EC2B11B4EF0C10890A97
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -69,6 +69,7 @@ class MotdController extends ComponentController {
         let request = {
             "businessUnit": this.userData.businessUnit
         };
+        this.domain.assetTypeStockRoomList = [];
         this.motdService.getToolTypeToStockRoom(request).then((data)=>{
             this.domain.gtAccessList = data.gtAccess || [];
             if (this.domain.gtAccessList.length > 0) {

@@ -1,4 +1,4 @@
-// LINT_TAG 38D6D4D9953CB8EA2023ED419AAE16CE2DFA016DBB1027E09C5FD140CB77189D
+// LINT_TAG FA14C73B6DDB1E84B69D0A564BF04155DB1491B600D8EA9B8D6C83318C55673A
 'use strict';
 import $log from 'hlog';
 
@@ -32,7 +32,7 @@ class MotdDomain {
     }
 
     getStockRoomDetailDescription(gtAccess) {
-        return gtAccess.gtype + " " + gtAccess.stockRoom + " - " + gtAccess.gtTypeDesc;
+        return gtAccess.gtype + " " + gtAccess.stockRoom + " - " + (gtAccess.gtTypeDesc != null ? gtAccess.gtTypeDesc : "");
     }
 
     static factory () {
