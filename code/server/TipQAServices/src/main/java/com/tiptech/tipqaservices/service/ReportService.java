@@ -1,4 +1,4 @@
-// LINT_TAG 56CF27ACE64CB4782CDB79B211C9E0A5D5150F2701A18B59102BBAF770FADBD4
+// LINT_TAG EE989E7843E2F09DD2434D567E05249A5709B4A64C17BB9A0F0DD729079E87FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -693,7 +693,7 @@ public class ReportService {
                 logger.debug(module);
                 long mtsn = cres.getTextMtsn();
                 MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO(module, null, mtsn, busUnit), busUnit);
-                html = resp.getMemoHtml();
+                html = resp.getMemoHtml() != null ? resp.getMemoHtml() : "";
                 if (!html.contains("<body")) {
                     html = "<html><body>" + html + "</body></html>";
                 }
@@ -1430,6 +1430,8 @@ public class ReportService {
                 case "number":
                     return isNull(snCustomData.getNumberValue()) ? "" : snCustomData.getNumberValue().toString();
                 case "date":
+                    SimpleDateFormat dateFormat= new SimpleDateFormat("yyyy-MM-dd");
+                    return isNull(snCustomData.getDateValue()) ? "" : dateFormat.format(snCustomData.getDateValue());
                 case "datetime":
                     return isNull(snCustomData.getDateValue()) ? "" : snCustomData.getDateValue().toString();
                 case "input":

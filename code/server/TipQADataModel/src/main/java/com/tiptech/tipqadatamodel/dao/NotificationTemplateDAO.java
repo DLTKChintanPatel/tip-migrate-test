@@ -1,4 +1,4 @@
-// LINT_TAG A534B95D7ADACEE22C869F2CFF247912C73BD1452FA84B057658C07C8CAEB981
+// LINT_TAG E19C573DAE3026E148CF3883FB7BD89A8AE3FEB0F394E5A7D130E745274FCACC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -92,7 +92,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         if(moduleType != null && !moduleType.isEmpty()) {
             sb.append(" AND MODULE_TYPE = :moduleType ");
         }
-        if(moduleType != null && !moduleType.isEmpty()) {
+        if(description != null && !description.isEmpty()) {
             sb.append(" AND DESCRIPTION = :description ");
         }
         NativeQuery query = session.createNativeQuery(sb.toString());

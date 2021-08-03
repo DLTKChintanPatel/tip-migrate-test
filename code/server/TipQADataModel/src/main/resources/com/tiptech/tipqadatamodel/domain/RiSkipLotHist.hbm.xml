@@ -103,7 +103,7 @@
       </column>
     </property>
     <property name="skipChngReason" type="string">
-      <column length="60" name="SKIP_CHNG_REASON">
+      <column length="100" name="SKIP_CHNG_REASON">
         <comment>Reason Changed: Reason for change of the Skip Lot settings on the RI Master Relation screen.</comment>
       </column>
     </property>

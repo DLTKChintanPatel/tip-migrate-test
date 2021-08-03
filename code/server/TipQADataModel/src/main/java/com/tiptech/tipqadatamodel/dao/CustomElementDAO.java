@@ -1,4 +1,4 @@
-// LINT_TAG 4194F5E09629B8A40C00EB2AB70E5594D1E85BFE3C7229CFF2CAD620C3978C1F
+// LINT_TAG BC12620F748A17577A173C897B307CDC2411AC5E08A12F49ED7ABDA023B560E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1136,6 +1136,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesToRsk)) {
             query.setParameter("appliesToRsk", appliesToRsk);
+        }
+        if (!StringHelper.isNullorEmpty(appliesToFme)) {
+            query.setParameter("appliesToFme", appliesToFme);
         }
         if(!StringHelper.isNullorEmpty(dataCaptureLevel)){          
             query.setParameter("dataCaptureLevel", dataCaptureLevel);
