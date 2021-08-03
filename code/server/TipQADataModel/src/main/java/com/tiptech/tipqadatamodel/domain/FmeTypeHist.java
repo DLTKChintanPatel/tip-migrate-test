@@ -1,4 +1,4 @@
-// LINT_TAG C67AD866E8CD16D995C82F823D67F822F38682B48C5A6BDE03CB15FEBA268BAD
+// LINT_TAG 1394F7034C6EBF73BE538F6D7A8AD116B8F265EC617D5CC2478AE1B9137A8FEB
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -102,6 +102,7 @@ public class FmeTypeHist extends DomainBase {
     private String detectionControlVal;
     private String preventionControlVal;
     private String failureModeVal;
+    private String usingCaTrace;
 
     public String getFailureModeVal() {
         return failureModeVal;
@@ -813,5 +814,13 @@ public class FmeTypeHist extends DomainBase {
 
     public void setFmeTypeHistPk(long fmeTypeHistPk) {
         this.fmeTypeHistPk = fmeTypeHistPk;
+    }
+
+    public String getUsingCaTrace() {
+        return usingCaTrace;
+    }
+
+    public void setUsingCaTrace(String usingCaTrace) {
+        this.usingCaTrace = usingCaTrace;
     }
 }

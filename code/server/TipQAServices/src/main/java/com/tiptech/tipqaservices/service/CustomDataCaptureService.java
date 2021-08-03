@@ -1,4 +1,4 @@
-// LINT_TAG 50B3DFB8BABB4A8A8333E384A7AD96FC8C954AFECA8D4C09AF8FC3FF57A7C4D
+// LINT_TAG 7A8DAA1882E3536B4E9333B263F898094D196053F4503C501D1A1AE0C3729A0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2027,7 +2027,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
-                && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
+                && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null && customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
@@ -2229,7 +2229,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
-                && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
+                && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null && customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
@@ -2278,7 +2278,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
-                && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
+                && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null && customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
@@ -2515,7 +2515,7 @@ public class CustomDataCaptureService {
                 && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
-                && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
+                && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null && customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
@@ -3128,7 +3128,7 @@ public class CustomDataCaptureService {
                         && ((customDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (customDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                         && ((customDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (customDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                         && (!elementData.isIsMemoTextChanged())
-                        && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
+                        && ((customDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null && customDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
