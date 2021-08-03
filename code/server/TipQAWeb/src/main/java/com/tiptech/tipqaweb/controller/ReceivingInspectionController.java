@@ -1,4 +1,4 @@
-// LINT_TAG 668A7F02A28E7325C952BFF84C009BC01668EE87B089CDCF2C11F9E14261785C
+// LINT_TAG B543EC2367F00E740EC2541BD4E5955D9550921F4904323C78354A9942152EB6
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -207,12 +207,12 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @RequestMapping(value = "ri/deleteRiRecord", method = RequestMethod.PUT)
-    public BaseDTO deleteRiRecord(@RequestBody RiRecordDeleteRequestDTO req) {
+    @RequestMapping(value = "ri/deleteOrReactivateRiRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteOrReactivateRiRecord(@RequestBody RiRecordDeleteRequestDTO req) {
         BaseDTO response = null;
         try {
             if(req != null && req.validate()) {
-                response = receivingInspectionService.deleteRiRecord(req);
+                response = receivingInspectionService.deleteOrReactivateRiRecord(req);
             }
         } catch (Throwable e) {
             response = new BaseDTO();
