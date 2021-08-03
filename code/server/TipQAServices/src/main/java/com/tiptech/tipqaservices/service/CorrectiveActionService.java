@@ -1,4 +1,4 @@
-// LINT_TAG 9ED6860042F12FBAF96ABA8AECE3176F82AA4AABEDDB8BBC6BC57A822EAFAB8C
+// LINT_TAG CCC2AA4A06F5FA3B5115A304DB8EB083934ADF6A8317E8970692F26E68E71AC5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1105,6 +1105,8 @@ public class CorrectiveActionService extends BaseDAO {
             }
             priorTaskCompleted = taskComplete;
             BeanUtils.copyProperties(caTaskPlan, caTaskPlanDTO);
+            //reset isTaskCompleteing flag
+            caTaskPlanDTO.setIsTaskCompleting(false);
             responseList.add(caTaskPlanDTO);
             response.setCaTaskPlans(responseList);
         }
