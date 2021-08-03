@@ -8,9 +8,6 @@
        desc: New column APPLIES_TO_GT_STOCKROOM in Table G_MOTD_EXT
 */
 
-
-set serveroutput on;
-
 DECLARE
   filename varchar(10);
   res NUMBER;
