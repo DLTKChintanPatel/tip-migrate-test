@@ -1,6 +1,5 @@
-// LINT_TAG 27A9D624530FFC01976E911D7A2935C9AAFFEC28B927A0B5D53C115041EF7E4E
+// LINT_TAG 176B19405641800D55A9CFC07E5413DED3016E0506D10FB688FE8877B26FB449
 'use strict';
-// LINT_TAG C2E4354B4D53594481B4E4940CD543AD445FB850F76C18D7B207DBA5CF697959
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
@@ -6229,7 +6228,9 @@ class AppController extends ComponentController {
         } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             let gtModuleKey = "GT#" + this.selectedStockRoom.acGtsn;
             if ((this.openedModules.filter(row => row ===  gtModuleKey)).length == 0) {
-                modList = modList.filter(row => row.appliesToGt === "T" && row.gtStockRoomList && row.gtStockRoomList.includes(this.selectedStockRoom.acGtsn.toString()));
+                modList = modList.filter(row => row.appliesToGt === "T"
+                    && (lodash.get(row, "gtStockRoomList", []).length == 0
+                        || row.gtStockRoomList.includes(this.selectedStockRoom.acGtsn.toString())));
                 this.openedModules.push(gtModuleKey);
             } else {
                 modList = [];
