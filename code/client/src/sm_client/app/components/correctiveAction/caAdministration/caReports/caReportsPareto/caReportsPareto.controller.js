@@ -1,4 +1,4 @@
-// LINT_TAG 4BA81CE270807045895449EFF18C61A0BF79C51A3C08BD3DFC16491297018332
+// LINT_TAG 4FFD2266E9C52D09E5BB8B2373C801C1939C66148953C367ACEC8ADBCFF8531D
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -167,31 +167,31 @@ class caReportsParetoController extends caReportsController {
             return;
         }
         let params = {
-            "caType":          types,
-            "caNumber":        this.record.caNumber != undefined ? this.record.caNumber : "",
-            "caPn":            this.record.caPn != undefined ? this.record.caPn : "",
-            "caCommodity":     this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caLocation":      this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":       this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "caDeptResp":      this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
-            "caRecNum":        this.record.caRecNum != undefined ? this.record.caRecNum : "",
-            "caPo":            this.record.caPo != undefined ? this.record.caPo : "",
+            "caType":         types,
+            "caNumber":       this.record.caNumber != undefined ? this.record.caNumber : "",
+            "caPn":           this.record.caPn != undefined ? this.record.caPn : "",
+            "caCommodity":    this.record.caCommodity != undefined ? this.record.caCommodity : "",
+            "caLocation":     this.record.caLocation != undefined ? this.record.caLocation : "",
+            "caWhoResp":      this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
+            "caDeptResp":     this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
+            "caRecNum":       this.record.caRecNum != undefined ? this.record.caRecNum : "",
+            "caPo":           this.record.caPo != undefined ? this.record.caPo : "",
             //caLn: this.record.caLn != undefined ? this.record.caLn : null,
-            "caSupplier":      this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caFactoryCode":   this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "customerNumber":  this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "minPareto":       this.record.minPareto,
-            "caContract":      this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":       this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":      this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":   this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "workCenter":      this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatus":        status,
-            "paretoOption":    this.record.paretoOption,
-            "groupBy":         this.record.groupBy,
-            "showBlank":       this.record.showBlank,
+            "caSupplier":     this.record.caSupplier != undefined ? this.record.caSupplier : "",
+            "caFactoryCode":  this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
+            "customerNumber": this.record.customerNumber != undefined ? this.record.customerNumber : "",
+            "minPareto":      this.record.minPareto,
+            "caContract":     this.record.caContract != undefined ? this.record.caContract : "",
+            "caProject":      this.record.caProject != undefined ? this.record.caProject : "",
+            "caPriority":     this.record.caPriority != undefined ? this.record.caPriority : "",
+            "caProgramcode":  this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
+            "workCenter":     this.record.workCenter != undefined ? this.record.workCenter : "",
+            "caStatus":       status,
+            "paretoOption":   this.record.paretoOption,
+            "groupBy":        this.record.groupBy,
+            "showBlank":      this.record.showBlank,
             //includeInactive: this.record.includeInactive,
-            "businessUnit":    this.userData.businessUnit,
+            "businessUnit":   this.userData.businessUnit,
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
