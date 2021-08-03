@@ -1,4 +1,4 @@
-// LINT_TAG 16D614BD46E0C3275CF2E6103505ADBA16673B60696F6878E0671278D855DB83
+// LINT_TAG 3184141956C15E26243CFE8EB984AA320C9F8016BE1BDA5801B4F3B60572609B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -159,7 +159,7 @@ class MotdController extends ComponentController {
         let acGtsnList = [];
         this.domain.gtAccessList.forEach(gtAccess => {
             let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(gtAccess);
-            let rowIndex = gtDataSource.selectedAsseTypeStockRoomRel.findIndex(item => item == assetTypeStockRoomDesc);
+            let rowIndex = gtDataSource.selectedAssetTypeStockRoomRel.findIndex(item => item == assetTypeStockRoomDesc);
             if (rowIndex > -1) {
                 acGtsnList.push(gtAccess.acGtsn);
             }
