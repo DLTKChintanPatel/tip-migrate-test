@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/02/2021
+       date: 08/03/2021
    versions: 10.0.0.16
       issue: TWJ-1003
-       desc: New column APPLIES_TO_GT_STOCKROOM in Table G_MOTD
+       desc: New column APPLIES_TO_GT_STOCKROOM in Table G_MOTD_EXT
 */
 
 
@@ -17,7 +17,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210802a';
+  filename := 'o210803a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -32,7 +32,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  BEGIN
-		Execute Immediate 'ALTER TABLE G_MOTD ADD APPLIES_TO_GT_STOCKROOMS VARCHAR2(1024 CHAR)';
+		Execute Immediate 'ALTER TABLE G_MOTD_EXT ADD APPLIES_TO_GT_STOCKROOMS VARCHAR2(1024 CHAR)';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;

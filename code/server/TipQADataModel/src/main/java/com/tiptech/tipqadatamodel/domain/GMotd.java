@@ -1,4 +1,4 @@
-// LINT_TAG 9369DB007EEB7B88C9E3CCCB918B19903106CE0305DD16F31C72A8FCEC273BC2
+// LINT_TAG 49CF1B8CAEA1BA938CFF10FB27DC2377E0609CC503C203111EDA5A5C85D0AE05
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -43,7 +43,6 @@ public class GMotd  extends DomainBase {
      private String dmvUnrestricted;
      private String appliesToSpr;
      private String appliesToSfe;
-     private String appliesToGtStockRooms;
      GMotdExt gMotdExt;
      
      private String motdCommentText;
@@ -303,14 +302,6 @@ public class GMotd  extends DomainBase {
 
     public void setgMotdExt(GMotdExt gMotdExt) {
         this.gMotdExt = gMotdExt;
-    }
-
-    public String getAppliesToGtStockRooms() {
-        return appliesToGtStockRooms;
-    }
-
-    public void setAppliesToGtStockRooms(String appliesToGtStockRooms) {
-        this.appliesToGtStockRooms = appliesToGtStockRooms;
     }
 }
 

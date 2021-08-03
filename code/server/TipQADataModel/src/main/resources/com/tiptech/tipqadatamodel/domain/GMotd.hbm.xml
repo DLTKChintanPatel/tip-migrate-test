@@ -145,11 +145,6 @@
     <property name="appliesToSfe" type="string">
       <column length="1" name="APPLIES_TO_SFE" not-null="true"/>
     </property>
-    <property name="appliesToGtStockRooms" type="string">
-      <column length="1024" name="APPLIES_TO_GT_STOCKROOMS">
-        <comment>List of GT Stockrooms where the MOTD is applied</comment>
-      </column>
-    </property>
     <one-to-one name="gMotdExt" cascade="all" />
   </class>
 
