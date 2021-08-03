@@ -1,4 +1,4 @@
-// LINT_TAG 34BAC6FF52151B1E548F24E3AFDF40711A4D0306CC5BFA9A544E8AF3F0AFE8E2
+// LINT_TAG BCECBB2AF44ECA4350A6B0CB857C2769B676902BD02EFD35FB30E9132A932C11
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -204,10 +204,11 @@ class MotdDetailController extends MotdController {
 
     getSelectedAssetTypeStockRoomDetails() {
         this.gtDataSource.selectedAsseTypeStockRoomRel = [];
-        if (this.domain.gtAccessList.length == 0 || this.isNullOrEmptyString(this.record.appliesToGtStockRooms)) {
+        let appliesToGtStockRooms = this.record.gMotdExt.appliesToGtStockRooms;
+        if (this.domain.gtAccessList.length == 0 || this.isNullOrEmptyString(appliesToGtStockRooms)) {
             return;
         }
-        let acGtsnList = this.record.appliesToGtStockRooms.split(',');
+        let acGtsnList = appliesToGtStockRooms.split(',');
         acGtsnList.forEach(acGtsn => {
             let rowIndex = this.domain.gtAccessList.findIndex(item => item.acGtsn == acGtsn);
             if (rowIndex > -1) {
@@ -258,19 +259,6 @@ class MotdDetailController extends MotdController {
         this.valueChanged();
     }
 
-    getSelectedAppliesToGtStockRooms() {
-        let acGtsnList = [];
-        this.domain.gtAccessList.forEach(gtAccess => {
-            let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(gtAccess);
-            let rowIndex = this.gtDataSource.selectedAsseTypeStockRoomRel.findIndex(item => item == assetTypeStockRoomDesc);
-            if (rowIndex > -1) {
-                acGtsnList.push(gtAccess.acGtsn);
-            }
-        });
-        let acGtsnListString = acGtsnList.join(",");
-        return acGtsnListString;
-    }
-
     saveData() {
         let params = {
             "motd": {
@@ -294,8 +282,7 @@ class MotdDetailController extends MotdController {
                 "appliesToSpr":          this.record.appliesToSpr == true ? 'T' : 'F',
                 "appliesToSfe":          this.record.appliesToSfe == true ? 'T' : 'F',
                 "dmvUnrestricted":       this.record.dmvUnrestricted == true ? 'T' : 'F',
-                "appliesToGtStockRooms": this.getSelectedAppliesToGtStockRooms(),
-                "gMotdExt":              this.getParamForExtensionToSave(this.record)
+                "gMotdExt":        this.getParamForExtensionToSave(this.record, this.gtDataSource)
             }
         };
         delete params.motd.expireDateValue;
