@@ -1,4 +1,4 @@
-// LINT_TAG BCECBB2AF44ECA4350A6B0CB857C2769B676902BD02EFD35FB30E9132A932C11
+// LINT_TAG 43D8CA18D9ABA36B637F8E1842C94E61111699E1518312658F917D643C54359C
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -263,25 +263,25 @@ class MotdDetailController extends MotdController {
         let params = {
             "motd": {
                 ...this.record,
-                "readEveryLogin":        this.record.readEveryLogin == true ? 'T' : 'F',
-                "expireDate":            this.record.expireDate,
-                "appliesToAc":           this.record.appliesToAc == true ? 'T' : 'F',
-                "appliesToCa":           this.record.appliesToCa == true ? 'T' : 'F',
-                "appliesToGt":           this.record.appliesToGt == true ? 'T' : 'F',
-                "appliesToIp":           this.record.appliesToIp == true ? 'T' : 'F',
-                "appliesToNc":           this.record.appliesToNc == true ? 'T' : 'F',
-                "appliesToRi":           this.record.appliesToRi == true ? 'T' : 'F',
-                "appliesToSn":           this.record.appliesToSn == true ? 'T' : 'F',
-                "appliesToSpc":          this.record.appliesToSpc == true ? 'T' : 'F',
-                "appliesToSr":           this.record.appliesToSr == true ? 'T' : 'F',
-                "appliesToAm":           this.record.appliesToAm == true ? 'T' : 'F',
-                "appliesToCh":           this.record.appliesToCh == true ? 'T' : 'F',
-                "appliesToTm":           this.record.appliesToTm == true ? 'T' : 'F',
-                "appliesToDm":           this.record.appliesToDm == true ? 'T' : 'F',
-                "appliesToDmv":          this.record.appliesToDmv == true ? 'T' : 'F',
-                "appliesToSpr":          this.record.appliesToSpr == true ? 'T' : 'F',
-                "appliesToSfe":          this.record.appliesToSfe == true ? 'T' : 'F',
-                "dmvUnrestricted":       this.record.dmvUnrestricted == true ? 'T' : 'F',
+                "readEveryLogin":  this.record.readEveryLogin == true ? 'T' : 'F',
+                "expireDate":      this.record.expireDate,
+                "appliesToAc":     this.record.appliesToAc == true ? 'T' : 'F',
+                "appliesToCa":     this.record.appliesToCa == true ? 'T' : 'F',
+                "appliesToGt":     this.record.appliesToGt == true ? 'T' : 'F',
+                "appliesToIp":     this.record.appliesToIp == true ? 'T' : 'F',
+                "appliesToNc":     this.record.appliesToNc == true ? 'T' : 'F',
+                "appliesToRi":     this.record.appliesToRi == true ? 'T' : 'F',
+                "appliesToSn":     this.record.appliesToSn == true ? 'T' : 'F',
+                "appliesToSpc":    this.record.appliesToSpc == true ? 'T' : 'F',
+                "appliesToSr":     this.record.appliesToSr == true ? 'T' : 'F',
+                "appliesToAm":     this.record.appliesToAm == true ? 'T' : 'F',
+                "appliesToCh":     this.record.appliesToCh == true ? 'T' : 'F',
+                "appliesToTm":     this.record.appliesToTm == true ? 'T' : 'F',
+                "appliesToDm":     this.record.appliesToDm == true ? 'T' : 'F',
+                "appliesToDmv":    this.record.appliesToDmv == true ? 'T' : 'F',
+                "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
+                "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
+                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F',
                 "gMotdExt":        this.getParamForExtensionToSave(this.record, this.gtDataSource)
             }
         };
