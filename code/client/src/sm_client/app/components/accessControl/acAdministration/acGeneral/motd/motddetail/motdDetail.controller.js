@@ -1,4 +1,4 @@
-// LINT_TAG 7A56C70CE6D02692F3C8BEF61EB6A2BF12BDFAB47F4B2F342D47011B8BD5B443
+// LINT_TAG 28D07ECDA674A0BA7EC390A3EF536A33116307BDB7FED17F2A0615665F0E10BC
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -34,6 +34,49 @@ class MotdDetailController extends MotdController {
         this.modulesToCheckModSpecificMotd = this.getModulesToCheckModSpecificMotd();
         this.appliesToModuleProperties = this.getAppliesToModuleProperties();
         this.populateAppliesToModuleEnabled();
+        this.initDefaultGtDataSource();
+        this.defaultUiFields();
+    }
+
+    initDefaultGtDataSource() {
+        this.gtDataSource = {
+            "assetTypeStockRoomList":        this.domain.assetTypeStockRoomList || [],
+            "selectedAssetTypeStockRoomRel": [],
+            "appliesToGt":                   false
+        };
+    }
+
+    defaultUiFields() {
+        this.selectionView = [
+            {
+                "id":                "assetTypeStockRoomComb",
+                "elementType":       "dropdownMultiButtons",
+                "displayLabelID":    "APPLIES_TO_STOCK_ROOM_ASSET_TYPE_COMBBINATIONS_COLON",
+                "showLabel":         true,
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSource":        this.gtDataSource,
+                "dropdownSelection": "assetTypeStockRoomList",
+                "bindValue":         "selectedAssetTypeStockRoomRel",
+                "allOpenEvent":      this.allOpenAssetTypeStockRoom,
+                "clearEvent":        this.clearAssetTypeStockRoom,
+                "appliesToModule":   "appliesToGt"
+            },
+        ];
+    }
+
+    allOpenAssetTypeStockRoom(self, id) {
+        if (id == "assetTypeStockRoomComb") {
+            self.gtDataSource.selectedAssetTypeStockRoomRel = self.gtDataSource.assetTypeStockRoomList;
+            self.valueChanged();
+        }
+    }
+
+    clearAssetTypeStockRoom(self, id) {
+        if (id == "assetTypeStockRoomComb") {
+            self.gtDataSource.selectedAssetTypeStockRoomRel = [];
+            self.valueChanged();
+        }
     }
 
     getModulesToCheckModSpecificMotd() {
@@ -161,8 +204,36 @@ class MotdDetailController extends MotdController {
             this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly;
             this.loadMotdMemo(this.record.motdMtsn);
             this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.appliesToModuleProperties.GT.enabled;
+            this.gtDataSource.appliesToGt = this.record.appliesToGt == "T" || this.record.appliesToGt == true;
             this.initializeAttachmentBar();
+            this.getSelectedAssetTypeStockRoomDetails();
         }, 0);
+    }
+
+    getSelectedAssetTypeStockRoomDetails() {
+        this.gtDataSource.selectedAssetTypeStockRoomRel = [];
+        let appliesToGtStockRooms = this.record.gMotdExt.appliesToGtStockRooms;
+        if (this.domain.gtAccessList.length == 0 || this.isNullOrEmptyString(appliesToGtStockRooms)) {
+            return;
+        }
+        let acGtsnList = appliesToGtStockRooms.split(',');
+        acGtsnList.forEach(acGtsn => {
+            let rowIndex = this.domain.gtAccessList.findIndex(item => item.acGtsn == acGtsn);
+            if (rowIndex > -1) {
+                let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(this.domain.gtAccessList[rowIndex]);
+                this.gtDataSource.selectedAssetTypeStockRoomRel.push(assetTypeStockRoomDesc);
+            }
+        });
+    }
+
+    appliesToValueChanged(module) {
+        if (module == 'GT') {
+            this.gtDataSource.appliesToGt = this.record.appliesToGt == true;
+            if (this.gtDataSource.appliesToGt == false) {
+                this.clearAssetTypeStockRoom(this, "assetTypeStockRoomComb");
+            }
+        }
+        this.valueChanged();
     }
 
     valueChanged() {
@@ -197,6 +268,11 @@ class MotdDetailController extends MotdController {
     }
 
     saveData() {
+        if (!this.validateGtStockRoomSelection()) {
+            let message = this.getVariMessage("SELECT_ONE_OR_MORE_STOCK_ROOM_ASSET_TYPE_COMB");
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let params = {
             "motd": {
                 ...this.record,
@@ -219,7 +295,7 @@ class MotdDetailController extends MotdController {
                 "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
                 "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
                 "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F',
-                "gMotdExt":        this.getParamForExtensionToSave(this.record)
+                "gMotdExt":        this.getParamForExtensionToSave(this.record, this.gtDataSource)
             }
         };
         delete params.motd.expireDateValue;
@@ -271,6 +347,14 @@ class MotdDetailController extends MotdController {
                 this.clearDomainFlags();
             }
         });
+    }
+
+    validateGtStockRoomSelection() {
+        let valid = true;
+        if (this.record.appliesToGt && lodash.get(this, "gtDataSource.selectedAssetTypeStockRoomRel", []).length == 0) {
+            valid = false;
+        }
+        return valid;
     }
 
     checkGoingToStateToSaveModifiedData () {
