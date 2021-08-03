@@ -1,15 +1,17 @@
-// LINT_TAG 8D0CE7EA6BA193D66DB8ED3ECEBA47A3883C9E391E6CD6CCE1ECEDBF17ACB190
+// LINT_TAG 65F9BC13DB2D5B043BB16C8569A384C714505A3BACA100743EE524BAE2F2AA7
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 
 import java.util.List;
+import java.util.Map;
 
 public class CharManagementCompleteResponseDTO extends CharManagementSaveRequestDTO {
     private List <RiCriteria> riCriteriaList;
     private List<IpCriteria> ipCriteriaList;
     private Long failedBubbleNo;
+    private Map<String, Long> criteriaToBubbleMap;
 
     public List<RiCriteria> getRiCriteriaList() {
         return riCriteriaList;
@@ -33,5 +35,13 @@ public class CharManagementCompleteResponseDTO extends CharManagementSaveRequest
 
     public void setFailedBubbleNo(Long failedBubbleNo) {
         this.failedBubbleNo = failedBubbleNo;
+    }
+
+    public Map<String, Long> getCriteriaToBubbleMap() {
+        return criteriaToBubbleMap;
+    }
+
+    public void setCriteriaToBubbleMap(Map<String, Long> criteriaToBubbleMap) {
+        this.criteriaToBubbleMap = criteriaToBubbleMap;
     }
 }

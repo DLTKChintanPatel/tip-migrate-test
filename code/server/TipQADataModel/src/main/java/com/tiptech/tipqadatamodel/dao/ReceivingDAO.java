@@ -1,4 +1,4 @@
-// LINT_TAG 90D65DB2DABE8FE6226931C8F01D66DEE8231C94074BF1528F128510A085EE7A
+// LINT_TAG BC345785F74D18F3178392B4753EDBEA527CDD253A1E42891626AF139E9F2862
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1067,7 +1067,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED, \n"); //90
         sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED, \n"); //91
         sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n");
-        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2 \n");
+        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2, \n");
+        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY, \n");
+        sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); //95
 
 
         sql.append(String.format("FROM %s RES \n", resultTable));
@@ -1254,6 +1256,14 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineDataTestName((String) item[89]);
                 dto.setToolNumbersRequired((String) item[92]);
                 dto.setMinimumNumberToolsRequired(!isNull(item[93]) ? Long.valueOf(((Number)item[93]).toString()) : null);
+            }
+            dto.setGdtPrimary((String) item[94]);
+            if (!isNull(item[95])) {
+                try {
+                    dto.setCharDimensionProperties(StringHelper.clobToString((Clob) item[95]));
+                } catch (Exception e) {
+                    logger.error("Error converting clob to string: " + e.getMessage());
+                }
             }
 
             response.add(dto);

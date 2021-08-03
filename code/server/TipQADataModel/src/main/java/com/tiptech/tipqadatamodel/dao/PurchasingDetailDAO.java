@@ -1,4 +1,4 @@
-// LINT_TAG 9D01436D711103BB6ED36E9EB64E75B1B32B86CB03CCB3E8F2FAF2B71A548D2A
+// LINT_TAG EA70EBA5D07C20B1892140D80FD5C59217D499F273AC243C0B58AAFAD30E551F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -955,7 +955,8 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" RIC.MACHINE_CAPABLE, \n");
             sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n");
             sql.append(" RIC.MACHINE_DATA_DEVICE_ID, \n");
-            sql.append(" RIC.MACHINE_DATA_TEST_NAME \n");
+            sql.append(" RIC.MACHINE_DATA_TEST_NAME, \n");
+            sql.append(" RIC.CHAR_DIMENSION_PROPERTIES \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT in (:businessUnits)) \n");

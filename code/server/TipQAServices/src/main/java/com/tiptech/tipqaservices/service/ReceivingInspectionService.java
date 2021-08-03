@@ -1,4 +1,4 @@
-// LINT_TAG ECFA05547F76BCAD3EBD56471576252BE521DF578B5621CECDD5BB33F4E0093D
+// LINT_TAG CE09EAD87829AF5D0E2A116E9B951E01521649DCB07EBAB6F8B36EDF33D7843E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2364,6 +2364,10 @@ public class ReceivingInspectionService {
         BigDecimal sampleSize = this.getSampleSize(session, planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
         logger.debug(" sampleSize: " + sampleSize);
         receiverResult.setSampleSize(sampleSize);
+
+        if (!isNullorEmpty(dto.getCharDimensionProperties())) {
+            receiverResult.setCharDimensionProperties(dto.getCharDimensionProperties());
+        }
 
         if(discontinueSampling) {
             receiverResult.setPercentQty(100L);

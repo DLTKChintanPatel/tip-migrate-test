@@ -1,4 +1,4 @@
-// LINT_TAG 743CA7501418E81B9AE58070AFF348461980A7BF3AD2760FADE90B8DBD925F59
+// LINT_TAG 648D39FF7D133484422F4CF1CD0CF0F3D4F4950C56D627181CED5CABBFC70966
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,10 +11,12 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang.StringUtils;
 
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 import java.util.Objects;
 
@@ -79,6 +81,7 @@ public class InspectionPlanDTO extends BaseDTO {
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
     private String machineDataTestName;
+    private String charDimensionProperties;
 
     public InspectionPlanDTO() {
     }
@@ -169,6 +172,11 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataRetrievalMethod = (String) item[45];
             this.machineDataDeviceId = (String) item[46];
             this.machineDataTestName = (String) item[47];
+            try {
+                this.charDimensionProperties = !isNull(item[48]) ? StringHelper.clobToString((Clob) item[48]) : null;
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
         } else {
             this.toleranceType = !isNull(item[36]) ? item[36].toString() : null;
             this.firstarticle = !isNull(item[37]) ? item[37].toString() : null;
@@ -569,6 +577,14 @@ public class InspectionPlanDTO extends BaseDTO {
 
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
+    }
+
+    public String getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(String charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
     }
 
     @Override
