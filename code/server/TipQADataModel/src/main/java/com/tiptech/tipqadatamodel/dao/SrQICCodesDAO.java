@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
@@ -125,5 +126,15 @@ public class SrQICCodesDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrQicWeights> srQICWeights = cr.list();
         return srQICWeights.size() > 0;
+    }
+
+    public List<SrQICCodes> getSrQicCodeList(List<String> srQicCodeList, List<String> businessUnitList) {
+        List<SrQICCodes> srQicCodeResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "qicCode", srQicCodeList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        srQicCodeResponseList = queryList(SrQICCodes.class, conditions);
+
+        return srQicCodeResponseList;
     }
 }

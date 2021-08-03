@@ -1,0 +1,358 @@
+// LINT_TAG C4C742253097A1F66A50DC9DBF291D8E667E577DA42C54EAC80DE856F6223E4D
+package com.tiptech.tipqaservices.dto.migration;
+
+import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class ExportTracker {
+    private String businessUnit;
+    private String parentDirPath;
+    private String temporaryZipDirPath;
+    private ExportBuSettingsRequestDTO requestParams;
+
+    private Set<String> notificationTemplateSet = new HashSet<>();
+    private Set<String> taskCodeSet = new HashSet<>();
+    private Set<String> causeCodeSet = new HashSet<>();
+    private Set<String> complaintCodeSet = new HashSet<>();
+    private Set<String> categoryCodeSet = new HashSet<>();
+    private Set<String> correctCodeSet = new HashSet<>();
+    private Set<String> ncTaskPlanTemplateSet = new HashSet<>();
+    private Set<String> defectLocationSet = new HashSet<>();
+    private Set<String> approvalGroupSet = new HashSet<>();
+    private Set<String> dmCategoryCodeSet = new HashSet<>();
+    private Set<String> dmProcessReportHeaderSet = new HashSet<>();
+    private Set<String> defectCodeSet = new HashSet<>();
+    private Set<String> classCodeSet = new HashSet<>();
+    private Set<String> gAutoLevelSet = new HashSet<>();
+    private Set<String> gSampleLevelSet = new HashSet<>();
+    private Set<String> gAqlSampleSet = new HashSet<>();
+    private Set<String> gSamplePlanSet = new HashSet<>();
+    private Set<String> gOperationStatusSet = new HashSet<>();
+    private Set<String> ChSourceCodeSet = new HashSet<>();
+    private Set<String> SrQicCodeSet = new HashSet<>();
+    private Set<String> dmTaskPlanTemplateSet = new HashSet<>();
+    private Set<String> processCodeSet = new HashSet<>();
+    private Set<String> standardTextDescriptionSet = new HashSet<>();
+    private Set<String> caTaskPlanTemplateSet = new HashSet<>();
+    private Set<String> gtToolFamilySet = new HashSet<>();
+    private Set<String> stockRoomSet = new HashSet<>();
+    private Set<String> caProcessReportSet = new HashSet<>();
+    private Set<String> apqProcessReportSet = new HashSet<>();
+    private Set<String> attachmentSet = new HashSet<>();
+    private Set<String> factoryCodeSet = new HashSet<>();
+    private Set<Long> customElementPkSet = new HashSet<>();
+    private Set<String> dmTypeSet = new HashSet<>();
+    private Set<String> apqTypeSet = new HashSet<>();
+
+    private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
+
+    public ExportBuSettingsRequestDTO getRequestParams() {
+        return requestParams;
+    }
+
+    public void setRequestParams(ExportBuSettingsRequestDTO requestParams) {
+        this.requestParams = requestParams;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getParentDirPath() {
+        return parentDirPath;
+    }
+
+    public void setParentDirPath(String parentDirPath) {
+        this.parentDirPath = parentDirPath;
+    }
+
+    public String getTemporaryZipDirPath() {
+        return temporaryZipDirPath;
+    }
+
+    public void setTemporaryZipDirPath(String temporaryZipDirPath) {
+        this.temporaryZipDirPath = temporaryZipDirPath;
+    }
+
+    public Set<String> getNotificationTemplateSet() {
+        return notificationTemplateSet;
+    }
+
+    public void setNotificationTemplateSet(Set<String> notificationTemplateSet) {
+        this.notificationTemplateSet = notificationTemplateSet;
+    }
+
+    public MigrationLoggerService getMigrationLoggerService() {
+        return migrationLoggerService;
+    }
+
+    public void logExportFailure(String recordType, String recordDetails, Exception ex) {
+        migrationLoggerService.error(recordType + " (" + recordDetails + ") cannot be exported.", ex);
+    }
+
+    public void logExportSuccess(String recordType, String recordDetails) {
+        migrationLoggerService.log(recordType + " (" + recordDetails + ") has been exported.");
+    }
+     
+    public Set<String> getTaskCodeSet() {
+        return taskCodeSet;
+    }
+
+    public void setTaskCodeSet(Set<String> taskCodeSet) {
+        this.taskCodeSet = taskCodeSet;
+    }
+
+    public Set<String> getCauseCodeSet() {
+        return causeCodeSet;
+    }
+
+    public void setCauseCodeSet(Set<String> causeCodeSet) {
+        this.causeCodeSet = causeCodeSet;
+    }
+
+    public Set<String> getComplaintCodeSet() {
+        return complaintCodeSet;
+    }
+
+    public void setComplaintCodeSet(Set<String> complaintCodeSet) {
+        this.complaintCodeSet = complaintCodeSet;
+    }
+
+    public Set<String> getCategoryCodeSet() {
+        return categoryCodeSet;
+    }
+
+    public void setCategoryCodeSet(Set<String> categoryCodeSet) {
+        this.categoryCodeSet = categoryCodeSet;
+    }
+
+    public Set<String> getCorrectCodeSet() {
+        return correctCodeSet;
+    }
+
+    public void setCorrectCodeSet(Set<String> correctCodeSet) {
+        this.correctCodeSet = correctCodeSet;
+    }
+
+    public Set<String> getNcTaskPlanTemplateSet() {
+        return ncTaskPlanTemplateSet;
+    }
+
+    public void setNcTaskPlanTemplateSet(Set<String> ncTaskPlanTemplateSet) {
+        this.ncTaskPlanTemplateSet = ncTaskPlanTemplateSet;
+    }
+
+    public Set<String> getDefectLocationSet() {
+        return defectLocationSet;
+    }
+
+    public void setDefectLocationSet(Set<String> defectLocationSet) {
+        this.defectLocationSet = defectLocationSet;
+    }
+
+    public Set<String> getApprovalGroupSet() {
+        return approvalGroupSet;
+    }
+
+    public void setApprovalGroupSet(Set<String> approvalGroupSet) {
+        this.approvalGroupSet = approvalGroupSet;
+    }
+
+    public Set<String> getDmCategoryCodeSet() {
+        return dmCategoryCodeSet;
+    }
+
+    public void setDmCategoryCodeSet(Set<String> dmCategoryCodeSet) {
+        this.dmCategoryCodeSet = dmCategoryCodeSet;
+    }
+
+    public Set<String> getDmProcessReportHeaderSet() {
+        return dmProcessReportHeaderSet;
+    }
+
+    public void setDmProcessReportHeaderSet(Set<String> dmProcessReportHeaderSet) {
+        this.dmProcessReportHeaderSet = dmProcessReportHeaderSet;
+    }
+
+    public Set<String> getDefectCodeSet() {
+        return defectCodeSet;
+    }
+
+    public void setDefectCodeSet(Set<String> defectCodeSet) {
+        this.defectCodeSet = defectCodeSet;
+    }
+
+    public Set<String> getClassCodeSet() {
+        return classCodeSet;
+    }
+
+    public void setClassCodeSet(Set<String> classCodeSet) {
+        this.classCodeSet = classCodeSet;
+    }
+
+    public Set<String> getgAutoLevelSet() {
+        return gAutoLevelSet;
+    }
+
+    public void setgAutoLevelSet(Set<String> gAutoLevelSet) {
+        this.gAutoLevelSet = gAutoLevelSet;
+    }
+
+    public Set<String> getgSampleLevelSet() {
+        return gSampleLevelSet;
+    }
+
+    public void setgSampleLevelSet(Set<String> gSampleLevelSet) {
+        this.gSampleLevelSet = gSampleLevelSet;
+    }
+
+    public Set<String> getgAqlSampleSet() {
+        return gAqlSampleSet;
+    }
+
+    public void setgAqlSampleSet(Set<String> gAqlSampleSet) {
+        this.gAqlSampleSet = gAqlSampleSet;
+    }
+
+    public Set<String> getgSamplePlanSet() {
+        return gSamplePlanSet;
+    }
+
+    public void setgSamplePlanSet(Set<String> gSamplePlanSet) {
+        this.gSamplePlanSet = gSamplePlanSet;
+    }
+
+    public Set<String> getgOperationStatusSet() {
+        return gOperationStatusSet;
+    }
+
+    public void setgOperationStatusSet(Set<String> gOperationStatusSet) {
+        this.gOperationStatusSet = gOperationStatusSet;
+    }
+
+    public Set<String> getChSourceCodeSet() {
+        return ChSourceCodeSet;
+    }
+
+    public void setChSourceCodeSet(Set<String> chSourceCodeSet) {
+        ChSourceCodeSet = chSourceCodeSet;
+    }
+
+    public Set<String> getSrQicCodeSet() {
+        return SrQicCodeSet;
+    }
+
+    public void setSrQicCodeSet(Set<String> srQicCodeSet) {
+        SrQicCodeSet = srQicCodeSet;
+    }
+
+    public Set<String> getDmTaskPlanTemplateSet() {
+        return dmTaskPlanTemplateSet;
+    }
+
+    public void setDmTaskPlanTemplateSet(Set<String> dmTaskPlanTemplateSet) {
+        this.dmTaskPlanTemplateSet = dmTaskPlanTemplateSet;
+    }
+
+    public Set<String> getProcessCodeSet() {
+        return processCodeSet;
+    }
+
+    public void setProcessCodeSet(Set<String> processCodeSet) {
+        this.processCodeSet = processCodeSet;
+    }
+
+    public Set<String> getStandardTextDescriptionSet() {
+        return standardTextDescriptionSet;
+    }
+
+    public void setStandardTextDescriptionSet(Set<String> standardTextDescriptionSet) {
+        this.standardTextDescriptionSet = standardTextDescriptionSet;
+    }
+
+    public Set<String> getCaTaskPlanTemplateSet() {
+        return caTaskPlanTemplateSet;
+    }
+
+    public void setCaTaskPlanTemplateSet(Set<String> caTaskPlanTemplateSet) {
+        this.caTaskPlanTemplateSet = caTaskPlanTemplateSet;
+    }
+
+    public Set<String> getGtToolFamilySet() {
+        return gtToolFamilySet;
+    }
+
+    public void setGtToolFamilySet(Set<String> gtToolFamilySet) {
+        this.gtToolFamilySet = gtToolFamilySet;
+    }
+
+    public Set<String> getStockRoomSet() {
+        return stockRoomSet;
+    }
+
+    public void setStockRoomSet(Set<String> stockRoomSet) {
+        this.stockRoomSet = stockRoomSet;
+    }
+
+    public Set<String> getCaProcessReportSet() {
+        return caProcessReportSet;
+    }
+
+    public void setCaProcessReportSet(Set<String> caProcessReportSet) {
+        this.caProcessReportSet = caProcessReportSet;
+    }
+
+    public Set<String> getApqProcessReportSet() {
+        return apqProcessReportSet;
+    }
+
+    public void setApqProcessReportSet(Set<String> apqProcessReportSet) {
+        this.apqProcessReportSet = apqProcessReportSet;
+    }
+
+    public Set<String> getAttachmentSet() {
+        return attachmentSet;
+    }
+
+    public void setAttachmentSet(Set<String> attachmentSet) {
+        this.attachmentSet = attachmentSet;
+    }
+    
+    public Set<Long> getCustomElementPkSet() {
+        return customElementPkSet;
+    }
+
+    public void setCustomElementPkSet(Set<Long> customElementPkSet) {
+        this.customElementPkSet = customElementPkSet;
+    }
+
+    public Set<String> getFactoryCodeSet() {
+        return factoryCodeSet;
+    }
+
+    public void setFactoryCodeSet(Set<String> factoryCodeSet) {
+        this.factoryCodeSet = factoryCodeSet;
+    }
+
+    public Set<String> getDmTypeSet() {
+        return dmTypeSet;
+    }
+
+    public void setDmTypeSet(Set<String> dmTypeSet) {
+        this.dmTypeSet = dmTypeSet;
+    }
+
+    public Set<String> getApqTypeSet() {
+        return apqTypeSet;
+    }
+
+    public void setApqTypeSet(Set<String> apqTypeSet) {
+        this.apqTypeSet = apqTypeSet;
+    }
+}

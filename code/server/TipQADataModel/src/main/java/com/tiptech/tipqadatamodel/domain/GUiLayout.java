@@ -1,4 +1,4 @@
-// LINT_TAG BCBAF15871AD133F14A6C2BDFDF000BFC094B7A497346090D41090BA324FF677
+// LINT_TAG 38ED1B995CEFF2C47D17D49D8E65C031EEB51D98B5482B51493E6910D6C2E48F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import org.hibernate.Session;
+
+import java.math.BigDecimal;
 import java.sql.Clob;
 
 /**
@@ -22,6 +25,15 @@ public class GUiLayout extends DomainBase{
 
     
     public GUiLayout() {
+    }
+
+    public GUiLayout(Session session, Object[] obj) {
+        int i = 0;
+        this.screenName = (String) obj[i++];
+        this.typeCode = (String) obj[i++];
+        this.businessUnit = (String) obj[i++];
+        this.layout = org.hibernate.Hibernate.getLobCreator(session).createClob((String) obj[i++]);
+        this.typeRev = ((BigDecimal) obj[i]).longValue();
     }
     
     public GUiLayout(String screenName, String typeCode, long typeRev, String businessUnit, Clob layout) {

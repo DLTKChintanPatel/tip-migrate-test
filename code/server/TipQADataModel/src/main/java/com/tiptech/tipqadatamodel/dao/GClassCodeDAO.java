@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -107,14 +108,7 @@ public class GClassCodeDAO extends BaseDAO {
     public List<GClassCode> getClassCodeList(String classification, String description, String classCriticalityCode, String RStatus, List<String> businessUnitList) {
         StringBuilder sb = new StringBuilder();
         Session session = sessionFactory.getCurrentSession();
-        sb.append(" SELECT G_CLASS_CODE.CLASSIFICATION, \n");
-        sb.append(" G_CLASS_CODE.DESCRIPTION, \n");
-        sb.append(" G_CLASS_CODE.BUSINESS_UNIT, \n");
-        sb.append(" G_CLASS_CODE.R_STATUS, \n");
-        sb.append(" G_CLASS_CODE.G_CLASS_CODE_PK, \n");
-        sb.append(" G_CLASS_CODE.CLASS_CRITICALITY_CODE, \n");
-        sb.append(" G_CLASS_CODE_EXT.DATE_REVISED, \n");
-        sb.append(" G_CLASS_CODE_EXT.REVISED_BY \n");
+        buildGClassCodeDataSelectSql(sb);
         sb.append(" FROM G_CLASS_CODE \n");
         sb.append(" LEFT JOIN G_CLASS_CODE_EXT \n");
         sb.append(" ON G_CLASS_CODE.G_CLASS_CODE_PK = G_CLASS_CODE_EXT.G_CLASS_CODE_PK \n");
@@ -169,18 +163,57 @@ public class GClassCodeDAO extends BaseDAO {
         List<GClassCode> response = new ArrayList<>();
         List<Object[]> qlist = query.list();
         for ( Object item[] : qlist ){
-            GClassCode code = new GClassCode();
-            code.setClassification((String) item[0] );
-            code.setDescription( (String) item[1] );
-            code.setBusinessUnit((String) item[2]);
-            code.setRStatus((String) item[3]);
-            code.setGClassCodePk(item[4] != null ? ((BigDecimal) item[4]).longValue() : null);
-            code.setClassCriticalityCode((String) item[5]);
-            code.setDateRevised( (item[6] != null) ? (Date)item[6] : null);
-            code.setRevisedBy((String) item[7] );        
+            GClassCode code = prepareGClassCodeFrmObject(item);
             response.add(code);
         }
         return response;
     }
-        
+
+    private void buildGClassCodeDataSelectSql(StringBuilder sb) {
+        sb.append(" SELECT G_CLASS_CODE.CLASSIFICATION, \n");
+        sb.append(" G_CLASS_CODE.DESCRIPTION, \n");
+        sb.append(" G_CLASS_CODE.BUSINESS_UNIT, \n");
+        sb.append(" G_CLASS_CODE.R_STATUS, \n");
+        sb.append(" G_CLASS_CODE.G_CLASS_CODE_PK, \n");
+        sb.append(" G_CLASS_CODE.CLASS_CRITICALITY_CODE, \n");
+        sb.append(" G_CLASS_CODE_EXT.DATE_REVISED, \n");
+        sb.append(" G_CLASS_CODE_EXT.REVISED_BY \n");
+    }
+
+    private GClassCode prepareGClassCodeFrmObject(Object item[]) {
+        GClassCode classCode = new GClassCode();
+        classCode.setClassification((String) item[0] );
+        classCode.setDescription( (String) item[1] );
+        classCode.setBusinessUnit((String) item[2]);
+        classCode.setRStatus((String) item[3]);
+        classCode.setGClassCodePk(item[4] != null ? ((BigDecimal) item[4]).longValue() : null);
+        classCode.setClassCriticalityCode((String) item[5]);
+        classCode.setDateRevised( (item[6] != null) ? (Date)item[6] : null);
+        classCode.setRevisedBy((String) item[7] );
+        return classCode;
+    }
+
+    public List<GClassCode> getClassCodeList(List<String> classCodes, List<String> businessUnitList) {
+        StringBuilder sb = new StringBuilder();
+        buildGClassCodeDataSelectSql(sb);
+        sb.append(" FROM G_CLASS_CODE \n");
+        sb.append(" LEFT JOIN G_CLASS_CODE_EXT \n");
+        sb.append(" ON G_CLASS_CODE.G_CLASS_CODE_PK = G_CLASS_CODE_EXT.G_CLASS_CODE_PK \n");
+        sb.append(" AND G_CLASS_CODE.BUSINESS_UNIT = G_CLASS_CODE_EXT.BUSINESS_UNIT \n");
+        sb.append(" WHERE G_CLASS_CODE.BUSINESS_UNIT IN (:businessUnits) \n");
+        sb.append(" AND G_CLASS_CODE.CLASSIFICATION IN (:classifications \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("classifications", classCodes);
+        query.setParameter("businessUnits", businessUnitList);
+
+        List<Object[]> qlist = query.list();
+        List<GClassCode> classCodeList = new ArrayList<>();
+        for (Object item[] : qlist) {
+            GClassCode obj = prepareGClassCodeFrmObject(item);
+            classCodeList.add(obj);
+        }
+        return classCodeList;
+    }
 }
