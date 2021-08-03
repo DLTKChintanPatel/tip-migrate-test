@@ -1,4 +1,4 @@
-// LINT_TAG 4B208CE21E2FF30D6D33F4AE59AF943DF3D7A4104822ECCA9F934B07C709AF8A
+// LINT_TAG 999D3539675D7C667970866C6E2D01C4A52FAA657DA8863BF1C46258D160690D
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -241,6 +241,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 document.getElementById('opInstDiv').appendChild(div);
             }
             this.customDataCaptureInstView = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData : [];
+            this.populateInstPkToCustomElement(this.customDataCaptureInstView, this.instructionData.instructionData[this.currentIndex]);
             let timeLapseElement = this.customDataCaptureInstView.find(element => element.elementType === 'timeLapseEvent');
             this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement), this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk);
             this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
@@ -372,7 +373,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             "workOrder":      this.domain.selectedWorkOrderData.workOrder,
                             "snsn":           minStepSn,
                             "screenName":     "specificInstructions",
-                            "modulePk":       this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk
+                            "modulePk":       element.snSpecInstructionsPk
                         };
                         this.instructionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
                             // if (data.message) {
