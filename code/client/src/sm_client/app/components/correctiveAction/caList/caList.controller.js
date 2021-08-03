@@ -1,4 +1,4 @@
-// LINT_TAG 367AC4F13D0904D818223A0DDEEC6E4372CCD5C5F5CA3AD78059F930A0DD271
+// LINT_TAG 4C772D9F19330C519CDD8412C16CFB435AF0C287A84760B0B83F4C81469B2E35
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -810,6 +810,7 @@ class CaListController extends CorrectiveActionController {
         let columns = this.caListService.getListGridColumns(this.vari[0]);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.caListGridData, columns, []);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 }

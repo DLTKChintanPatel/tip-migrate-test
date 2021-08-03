@@ -1,4 +1,4 @@
-// LINT_TAG 54B7A34A81E9F689B499C136DB85DA14EC708DC2ADD42FD5CD4E3DD63BD42DAD
+// LINT_TAG 8881289A18178B525B8D52828A12AC6F304EB3070A2FE8FDB320010927D81663
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2992,6 +2992,12 @@ class NonconformanceController extends ComponentController {
                 }
                 this.domain.isCustomDataLoading = false;
             });
+        } else {
+            if (this.ncRecord && elementIdList.length > 0) {
+                //if we have an NC record and an elementIdList without an ncsn, we are creating a record
+                //Call clearCustomDataElementValues to populate the custom data elements with their default values.
+                this.clearCustomDataElementValues(elementIdList);
+            }
         }
     }
     /** Clears the values for custom data elements */
