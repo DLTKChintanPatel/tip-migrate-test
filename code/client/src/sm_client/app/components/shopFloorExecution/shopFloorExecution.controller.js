@@ -1,4 +1,4 @@
-// LINT_TAG F4A1AC82F852787CFAFA091B37356560F94C530566BE3138BFC2174AF24F3C32
+// LINT_TAG 6EA0D41E2FDCDC83DC8D8F4CE4A55F98D49E7163A331A28E10027A613A97E4F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4321,12 +4321,14 @@ class ShopFloorExecutionController extends ComponentController {
             allPromise.push(this.getAllOpForGroupCompletion(groupManagementInfo));
         }
         Promise.all(allPromise).then(() => {
-            this.getSavedElementsDataAll(null, groupManagementInfo, true).then(() => {
+            let allSubPromises = [];
+            if (this.customDataCaptureInstView && this.customDataCaptureInstView.length > 0) {
+                allSubPromises.push(this.buildCustomDataElements(null, groupManagementInfo, true));
+                this.updateInstView(this.domain.customElementsInstDataFromDb, null, this.domain.currentSelectedBatch);
+            }
+            allSubPromises.push(this.getSavedElementsDataAll(null, groupManagementInfo, true));
+            Promise.all(allSubPromises).then(() => {
                 this.prevalidate(this.domain.workOrderSerialNumbers, completeAll, groupManagementInfo).then(() => {
-                    if (this.customDataCaptureInstView && this.customDataCaptureInstView.length > 0) {
-                        this.buildCustomDataElements(null, groupManagementInfo, true);
-                        this.updateInstView(this.domain.customElementsInstDataFromDb, null, this.domain.currentSelectedBatch);
-                    }
                     if (this.domain.workOrderSerializable) {
                         if (completeAll) {
                             this.domain.notCompletedSerials = this.domain.notCompletedSerials.filter(function (x) {
@@ -6156,7 +6158,9 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         if (data.instructionData && data.instructionData.length > 0) {
                             for (var a = 0; a < data.instructionData.length; a++) {
-                                this.customDataCaptureInstView = this.customDataCaptureInstView.concat(this.getElementsByLevel(data.instructionData[a].customElementsData, "O"));
+                                let operationLevelElements = this.getElementsByLevel(data.instructionData[a].customElementsData, "O");
+                                this.populateInstPkToCustomElement(operationLevelElements, data.instructionData[a]);
+                                this.customDataCaptureInstView = this.customDataCaptureInstView.concat(operationLevelElements);
                                 this.customRecordDetail = data.instructionData[a] ? data.instructionData[a].customRecordDetail : null;
                             }
                             for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
@@ -6166,6 +6170,14 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                 } );
+        }
+    }
+
+    populateInstPkToCustomElement(elements, instruction) {
+        if (elements && elements.length > 0  && instruction) {
+            elements.forEach(element => {
+                element.snSpecInstructionsPk = instruction.snSpecInstructionsPk;
+            });
         }
     }
 
@@ -16300,6 +16312,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (!reloadElements) {
                 this.customDataCaptureInstView = instructionData.instructionData[this.domain.showSpecInstIdx] ? instructionData.instructionData[this.domain.showSpecInstIdx].customElementsData : [];
                 this.customRecordDetail = instructionData.instructionData[this.domain.showSpecInstIdx] ? instructionData.instructionData[this.domain.showSpecInstIdx].customRecordDetail : null;
+                this.populateInstPkToCustomElement(this.customDataCaptureInstView, instructionData.instructionData[this.domain.showSpecInstIdx]);
             } else {
                 //Reload elements for start/stop group purpose
                 this.customDataCaptureInstView = [];
@@ -16316,8 +16329,16 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    getElementTypesThatRequiresToFetchMetaData() {
+        //These elements need to fetch element specifc metadata from database
+        return [ "timeLapseEvent", "recordAsset" ];
+    }
+
     buildCustomDataElements(instructionData, groupManagementInfo, fromCompletion) {
+        let deferred = this.$q.defer();
         //this.setSpecificInstructions(instructionData);
+        let customElementCounter = 0;
+        let elementTypesThatRequiresToFetchMetaData = this.getElementTypesThatRequiresToFetchMetaData();
         if (this.customDataCaptureInstView != null) {
             this.instCustomElementAttachmentBarSettings = [];
             this.customDataCaptureInstView.forEach(element => {
@@ -16413,9 +16434,15 @@ class ShopFloorExecutionController extends ComponentController {
                             "opCodeRevision": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision : groupManagementInfo.opcodeRevision,
                             "workOrder":      this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
                             "snsn":           minStepSn,
-                            "screenName":     "specificInstructions",
-                            "modulePk":       instructionData.instructionData[this.domain.showSpecInstIdx].snSpecInstructionsPk
+                            "screenName":     "specificInstructions"
                         };
+
+                        if (element.snSpecInstructionsPk) {
+                            dataFetchParams.modulePk = element.snSpecInstructionsPk;
+                        } else if (instructionData && instructionData.instructionData && this.domain.showSpecInstIdx && instructionData.instructionData[this.domain.showSpecInstIdx]) {
+                            dataFetchParams.modulePk = instructionData.instructionData[this.domain.showSpecInstIdx].snSpecInstructionsPk;
+                        }
+
                         this.shopFloorExecutionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
                             if (data.message) {
                                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -16429,6 +16456,11 @@ class ShopFloorExecutionController extends ComponentController {
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                                     this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData, groupManagementInfo);
                                 }
+                            }
+
+                            customElementCounter += 1;
+                            if (customElementCounter == this.customDataCaptureInstView.length) {
+                                deferred.resolve();
                             }
                         });
                     });
@@ -16527,7 +16559,20 @@ class ShopFloorExecutionController extends ComponentController {
                             this.assignUILayoutDataSources(subElements);
                             element.subElements = subElements;
                         }
+
+                        customElementCounter += 1;
+                        if (customElementCounter == this.customDataCaptureInstView.length) {
+                            deferred.resolve();
+                        }
                     });
+                }
+
+                if (!elementTypesThatRequiresToFetchMetaData.includes(element.elementType)) {
+                    //increment the element counter and resolve if it reaches the last element
+                    customElementCounter += 1;
+                    if (customElementCounter == this.customDataCaptureInstView.length) {
+                        deferred.resolve();
+                    }
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
@@ -16562,6 +16607,7 @@ class ShopFloorExecutionController extends ComponentController {
                 });
             }
         }
+        return deferred.promise;
     }
 
     extraElementArguments() {
