@@ -1,4 +1,4 @@
-// LINT_TAG 550680F13DFF179C77E6F503BCAA3246F57A13ACD347A50BF99FE2DD8F62232E
+// LINT_TAG C3C7BC827DA804DB8EAAE0F48E71D8A4B0AFF783B85B68BD795CD12EBBFA9617
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -66,9 +66,6 @@ class FmeTaskPlanController extends FailureModeEffectsController {
 
     activate() {
         this.fmeRecord = this.domain.getFmeRecord();
-        // this.fmeTaskCodeList = [];
-        // this.taskPlanTemplateUpper = [];
-        // this.taskPlanTemplateLower = [];
         this.detectionControlList = [];
         this.preventionControlList = [];
         this.failureModeList = [];
@@ -77,6 +74,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         this.gridCanEdit = !this.isScreenReadOnly() && this.fmeRecord.fmeStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
+        this.enableFmeTaskPlanRecordsForCaOk = false;
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.fmeRecord.fmesn) {
             this.lockFme(this.fmeRecord.fmesn);
@@ -374,11 +372,11 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     }
 
     continueCaCreation (rows) {
-
+        this.createCa(rows);
     }
 
     createLinkedCaCallback(caRecord, selectedLetters) {
-        this.fmeTaskPlanRecordsForCaList.forEach(item.canumber = caRecord.canumber);
+        this.fmeTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
         this.saveTaskPlans().then(success => {
             if (success) {
                 this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
@@ -400,9 +398,13 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             "caSupPn":       "fmeSupPn",
             "mfgPartNumber": "mfgPartNumber",
         };
-        this.$q.all(this.fmeTaskPlanRecordsForCaList.map(this.convertRowIntoLetter)).then(lines => {
+        let list = this.fmeTaskPlanRecordsForCaList.map(row => this.convertRowIntoLetter(row));
+        let copiedRecord = angular.copy(this.fmeRecord);
+        copiedRecord.fmeTaskPlanGridData = this.fmeTaskPlanGridData;
+        copiedRecord.fmeTaskPlanRecordsForCaList = this.fmeTaskPlanRecordsForCaList;
+        this.$q.all(list).then(lines => {
             let params = {
-                "parentRecord":        this.fmeRecord,     //Object from where you want to copy data to CA identification
+                "parentRecord":        copiedRecord,     //Object from where you want to copy data to CA identification
                 "parentLines":         lines,       //Object(s) from where you want to copy data to CA Discrepancy
                 "propertyMap":         propertyMap,      //Map which map properties of two module
                 "currentModule":       'FME',           //Module in which you are currently in
@@ -418,19 +420,21 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 "skipLetterSelection": true
             };
 
-            if (this.domain.ncData.nclines.length == 1) {
+            if (lines.length == 1) {
                 params.allowLetterSelect = false;
                 params.defaultLine = lines[0];
             }
             this.lockFme(this.fmeRecord.fmesn).then( data => {
-                if (this.domain.lockedFmesn == this.fmeRecord.fmesn && !this.domain.lockedByOther) {
-                    this.findFormLoaded.linkedCaCreation = true;
-                    this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                        openLinkedCaCreationPrompt( this, params);
-                    }, 0);
-                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                    this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
+                this.timeout(() => {
+                    if (this.domain.lockedSnInCurrentSession == this.fmeRecord.fmesn && !this.domain.currentRecordLockedByOther) {
+                        this.findFormLoaded.linkedCaCreation = true;
+                        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                            openLinkedCaCreationPrompt( this, params);
+                        }, 0);
+                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                        this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }, 0);
             });
         });
     }
@@ -454,7 +458,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             "businessUnit": row.businessUnit,
             "memoText":     text
         };
-        return this.dataService.saveMemo(params).then(result => result.data).then(data => {
+        return this.dataService.fmeSaveMemo(params).then(result => result.data).then(data => {
             return {
                 "taskSequence":         row.taskSequence,
                 "nclineMtsn":           data.mtsn,
@@ -462,6 +466,13 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 "defaultAttachmentGrp": 0
             };
         });
+    }
+
+    canCreateCa () {
+        this.isScreenViewOnly ||
+                (this.domain.getFmeType() && this.domain.getFmeType().usingCaTrace != 'T') ||
+                (this.domain.fmePwadmin && this.domain.fmePwadmin.allowCaDocumentCreation != 'T') ||
+                (this.fmeRecord.fmeStatus != 'WP');
     }
 
     // FME Task Plan Grid Section
@@ -475,7 +486,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         }
         if (oldRpn != row.rpn && row.rpn > 0) {
             let fmeType = this.domain.getFmeType();
-            if (fmeType) {
+            if (fmeType && fmeType.usingCaTrace == 'T') {
                 if (row.rpn >= fmeType.riskPriorityExtrThres) {
                     row.caRequired = fmeType.riskPriorityExtrCaReq;
                 } else if (row.rpn >= fmeType.riskPriorityHighThres && row.rpn < fmeType.riskPriorityExtrThres) {
@@ -537,7 +548,11 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     clickComplete() {
         let row = this.getSelectedRow();
         if (row) {
-            this.validateTaskPlan(row).then(success => {
+            let promise = this.$q.resolve(true);
+            if (!row.dateCompleted) {
+                promise = this.validateTaskPlan(row);
+            }
+            promise.then(success => {
                 if (success) {
                     row.taskReopening = row.taskComplete;
                     row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
@@ -736,7 +751,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         return this.$q((resolve, reject) => {
             let fmeType = this.domain.getFmeType();
             if (fmeType) {
-                if (taskPlan.caRequired == 'T') {
+                if (taskPlan.caRequired == 'T' && fmeType.usingCaTrace == 'T') {
                     if (!taskPlan.canumber) {
                         if (fmeType.alwTaskPlanCompleteWoCa == 'P') {
                             this.showMessageBox('A_CA_IS_REQUIRED_FOR_THIS_TASK_PLAN_ROW_AND_NO_CA_HAS_BEEN_CREATED', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -974,13 +989,13 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     }
 
     isEditCaRequiredAllowed () {
-        return this.domain.fmePwadmin && this.domain.fmePwadmin.alwOverrideCaReq == 'T';
+        return this.domain.fmePwadmin && this.domain.fmePwadmin.alwOverrideCaReq == 'T' && this.domain.fmePwadmin.allowCaDocumentCreation == 'T' &&
+                (this.domain.getFmeType() && this.domain.getFmeType().usingCaTrace == 'T');
     }
 
     getRpnColor(rpn) {
         let fmeType = this.domain.getFmeType();
-        if (fmeType && fmeType.riskPriorityExtrThres && fmeType.riskPriorityHighThres
-                && fmeType.riskPriorityMedThres && fmeType.riskPriorityLowThres
+        if (fmeType && fmeType.riskPriorityExtrThres && fmeType.riskPriorityHighThres && fmeType.riskPriorityMedThres
                 && fmeType.riskPriorityExtrColor && fmeType.riskPriorityHighColor
                 && fmeType.riskPriorityMedColor && fmeType.riskPriorityLowColor) {
             if (rpn >= fmeType.riskPriorityExtrThres) {
@@ -1071,10 +1086,10 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     detectionControlFindFormGridClickOK(data) {
         angular.element("#detectionControlQuery").modal('hide');
         if (data && data.length > 0) {
-            let rows = getGridInstance(self.fmeTaskPlanGridContainer).getVisibleRows();
+            let rows = getGridInstance(this.fmeTaskPlanGridContainer).getVisibleRows();
             if (this.rowIndexForFindForm >= 0 && this.rowIndexForFindForm < rows.length) {
                 this.isModified = true;
-                rows[this.rowIndexForFindForm].detectionControl = data[0].detectionControl;
+                rows[this.rowIndexForFindForm].data.detectionControl = data[0].detectionControl;
             }
         }
     }
@@ -1091,10 +1106,10 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     preventionControlFindFormGridClickOK(data) {
         angular.element("#preventionControlQuery").modal('hide');
         if (data && data.length > 0) {
-            let rows = getGridInstance(self.fmeTaskPlanGridContainer).getVisibleRows();
+            let rows = getGridInstance(this.fmeTaskPlanGridContainer).getVisibleRows();
             if (this.rowIndexForFindForm >= 0 && this.rowIndexForFindForm < rows.length) {
                 this.isModified = true;
-                rows[this.rowIndexForFindForm].preventionControl = data[0].preventionControl;
+                rows[this.rowIndexForFindForm].data.preventionControl = data[0].preventionControl;
             }
         }
     }
@@ -1111,10 +1126,10 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     failureModeFindFormGridClickOK(data) {
         angular.element("#failureModeQuery").modal('hide');
         if (data && data.length > 0) {
-            let rows = getGridInstance(self.fmeTaskPlanGridContainer).getVisibleRows();
+            let rows = getGridInstance(this.fmeTaskPlanGridContainer).getVisibleRows();
             if (this.rowIndexForFindForm >= 0 && this.rowIndexForFindForm < rows.length) {
                 this.isModified = true;
-                rows[this.rowIndexForFindForm].failureMode = data[0].failureMode;
+                rows[this.rowIndexForFindForm].data.failureMode = data[0].failureMode;
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D235A4EA01A4E6F087A0068C2448EA7423457117D5D196C74F24ADF7311199D9
+// LINT_TAG 1586E67B4AA7760023402C32885F789E4FE8208940C64A7ABE2887385A456C4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5958,6 +5958,10 @@ class DataService {
         return this.doPut('nc/getNcTypeCaRelation', params);
     }
 
+    getFmeTypeCaRelation(params) {
+        return this.doPut('fme/getFmeTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
@@ -6157,8 +6161,8 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
-    deleteRiRecord(params) {
-        return this.doPut("ri/deleteRiRecord", params);
+    deleteOrReactivateRiRecord(params) {
+        return this.doPut("ri/deleteOrReactivateRiRecord", params);
     }
 
     saveRITransactList(params) {
@@ -9876,6 +9880,10 @@ class DataService {
         return this.doPut('fme/saveFmeEscalationData', params);
     }
 
+    fmeSaveMemo(params) {
+        return this.doPut('fme/saveMemo', params);
+    }
+
     getGCategoryList(params) {
         return this.doPut("cm/getGCategoryList", params);
     }
@@ -10417,6 +10425,14 @@ class DataService {
         };
 
         return this.doPut('setCollapsiblePanelStateSettings', params, true).then(res => res.data);
+    }
+
+    getExportTypeLists(params) {
+        return this.doPut("importexportbusettings/typelists", params);
+    }
+
+    importBuSettings(file, overwriteSettings, businessUnit) {
+        return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 38217953881C06573A0905DF3ABCBA7D7ADDDB51B92FF6A536EB2CDB1633944A
+// LINT_TAG F4F49803EDB090A196B6CA76C1BD3C0E4F2026EBABBB2553A9EF4CCA4FCD687A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3173,11 +3173,23 @@ class CaIdentificationController extends CorrectiveActionController {
         return (this.stateParams && this.stateParams.isCreateFromOtherMod && this.stateParams.fromModule === 'NC');
     }
 
+    isCaCreatingFromFme() {
+        return (this.stateParams && this.stateParams.isCreateFromOtherMod && this.stateParams.fromModule === 'FME');
+    }
+
     initializeCaLinkedDocModFromNC() {
         let modLinkSn = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.modLinkSn');
         let modLinkNum = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.modLinkNum');
         let businessUnit = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.businessUnit');
         this.insertAssociateDocRec("NC", modLinkSn, modLinkNum, businessUnit);
+        this.caLinkedDocumentGridDataOrig = angular.copy(this.caLinkedDocumentGridData);
+    }
+
+    initializeCaLinkedDocModFromFME() {
+        let modLinkSn = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.modLinkSn');
+        let modLinkNum = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.modLinkNum');
+        let businessUnit = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.businessUnit');
+        this.insertAssociateDocRec("FME", modLinkSn, modLinkNum, businessUnit);
         this.caLinkedDocumentGridDataOrig = angular.copy(this.caLinkedDocumentGridData);
     }
 
@@ -3204,6 +3216,8 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.caLinkedDocumentGridDataOrig = angular.copy(data.linkedDocumentList);
                         if (this.isCaCreatingFromNc()) {
                             this.initializeCaLinkedDocModFromNC();
+                        } else if (this.isCaCreatingFromFme()) {
+                            this.initializeCaLinkedDocModFromFME();
                         }
                     }
                     getGridInstance(this.caLinkedDocumentGridContainer).refresh();
@@ -3213,6 +3227,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caLinkedDocumentGridDataOrig = [];
                 if (this.isCaCreatingFromNc()) {
                     this.initializeCaLinkedDocModFromNC();
+                } else if (this.isCaCreatingFromFme()) {
+                    this.initializeCaLinkedDocModFromFME();
                 }
                 let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
                 if (dataGrid) {
@@ -4246,6 +4262,9 @@ class CaIdentificationController extends CorrectiveActionController {
             case "CH":
                 this.createLinkedCaFromCHCallback(caRecord, selectedLetters);
                 break;
+            case "FME":
+                this.createLinkedCaFromFMECallback(caRecord, selectedLetters);
+                break;
             default:
                 break;
         }
@@ -4319,6 +4338,28 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 });
         }
+    }
+
+    createLinkedCaFromFMECallback(caRecord, selectedLetters) {
+        this.stateParams.caDataInfo.parentRecord.fmeTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
+        let request = {
+            "fmesn":              this.stateParams.caDataInfo.parentRecord.fmesn,
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "recordBusinessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit,
+            "fmeTaskPlans":       this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData,
+        };
+        return this.dataService.saveFmeTaskPlans(request).then(response => response.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                    if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                        this.$state.go('app.correctiveaction.cadiscrepancy');
+                    }
+                });
+            }
+        });
     }
 
     getCaRecordInfoAfterDescrpCreation() {

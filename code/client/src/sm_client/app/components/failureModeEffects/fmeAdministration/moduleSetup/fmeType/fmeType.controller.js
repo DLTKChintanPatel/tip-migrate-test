@@ -1,4 +1,4 @@
-// LINT_TAG 2C9A9EB70C78F8A5577DBD77DC4DCCBC0E712DBC83F5D0708B41B4F396427172
+// LINT_TAG 4A20B377DB87591265E0CE20AD92FDF6A062C1790F86BD1122F8E45DC4BFB3E7
 'use strict';
 
 import $log from 'hlog';
@@ -344,7 +344,8 @@ class FmeTypeController extends ComponentController {
             "useFmeTypeToCaTypeRel":     'F',
             "detectionControlVal":       'O',
             "preventionControlVal":      'O',
-            "failureModeVal":            'O'
+            "failureModeVal":            'O',
+            "usingCaTrace":              'F'
         };
     }
 

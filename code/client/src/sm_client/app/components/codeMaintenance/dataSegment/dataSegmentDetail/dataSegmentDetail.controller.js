@@ -1,4 +1,4 @@
-// LINT_TAG 8EE2B75C23B88C817E48C1AA1B936581D1D3282653231A23BEE4255899FCCC94
+// LINT_TAG 53D1819736227FC6A1C2242FC3B2BB682CACFBE43790C98D951966082FE11AFB
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -193,7 +193,8 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false) &&
                 (this.segmentRecord.appliesToSR != 'T' || this.segmentRecord.appliesToSR == false) &&
                 (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false) &&
-                (this.segmentRecord.appliesToRSK != 'T' || this.segmentRecord.appliesToRSK == false)) {
+                (this.segmentRecord.appliesToRSK != 'T' || this.segmentRecord.appliesToRSK == false) &&
+                (this.segmentRecord.appliesToFME != 'T' || this.segmentRecord.appliesToFME == false)) {
                 sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
             } else {
                 sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation'
@@ -250,6 +251,7 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.appliesToSR = ((this.domain.currentSelectedDataSegment.appliesToSR == true || this.domain.currentSelectedDataSegment.appliesToSR == 'T') ? true : false);
             this.segmentRecord.appliesToAPQ = ((this.domain.currentSelectedDataSegment.appliesToAPQ == true || this.domain.currentSelectedDataSegment.appliesToAPQ == 'T') ? true : false);
             this.segmentRecord.appliesToRSK = ((this.domain.currentSelectedDataSegment.appliesToRSK == true || this.domain.currentSelectedDataSegment.appliesToRSK == 'T') ? true : false);
+            this.segmentRecord.appliesToFME = ((this.domain.currentSelectedDataSegment.appliesToFME == true || this.domain.currentSelectedDataSegment.appliesToFME == 'T') ? true : false);
             this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
             this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
             if (this.segmentRecord.elementType == "customDataCalculation") {
@@ -421,6 +423,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.appliesToSR = false;
         this.segmentRecord.appliesToAPQ = false;
         this.segmentRecord.appliesToRSK = false;
+        this.segmentRecord.appliesToFME = false;
         this.segmentRecord.machineCapable = "F";
         this.segmentRecord.machineDataRetrievalMethod = "S";
         this.segmentRecord.dataCaptureLevel = "O";
@@ -457,6 +460,7 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.appliesToSR = false;
             this.segmentRecord.appliesToAPQ = false;
             this.segmentRecord.appliesToRSK = false;
+            this.segmentRecord.appliesToFME = false;
         }
         this.initializedAppliesTo = true;
     }
@@ -475,7 +479,8 @@ class DataSegmentDetailController extends DataSegmentController {
                  (this.segmentRecord.appliesToSN != 'F' && this.segmentRecord.appliesToSN != false) ||
                  (this.segmentRecord.appliesToSR != 'F' && this.segmentRecord.appliesToSR != false) ||
                  (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false) ||
-                 (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false));
+                 (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false) ||
+                 (this.segmentRecord.appliesToFME != 'F' && this.segmentRecord.appliesToFME != false));
     }
 
     isNotAppliesToOperation () {
@@ -491,7 +496,8 @@ class DataSegmentDetailController extends DataSegmentController {
                  (this.segmentRecord.appliesToSN != 'F' && this.segmentRecord.appliesToSN != false) ||
                  (this.segmentRecord.appliesToSR != 'F' && this.segmentRecord.appliesToSR != false) ||
                  (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false) ||
-                 (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false));
+                 (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false) ||
+                 (this.segmentRecord.appliesToFME != 'F' && this.segmentRecord.appliesToFME != false));
     }
 
     dataModified() {
@@ -615,6 +621,7 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
             newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
             newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
+            newElement.appliesToFME = ((this.segmentRecord.appliesToFME == true || this.segmentRecord.appliesToFME == 'T') ? 'T' : 'F');
 
             newElement.toleranceValidation = this.segmentRecord.toleranceValidation;
             //Prepare data to send to server-- start
@@ -767,6 +774,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
         newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
         newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
+        newElement.appliesToFME = ((this.segmentRecord.appliesToFME == true || this.segmentRecord.appliesToFME == 'T') ? 'T' : 'F');
         newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
         newElement.machineCapable = this.segmentRecord.machineCapable;
         newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
@@ -950,6 +958,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToSR = ((this.segmentRecord.appliesToSR == true || this.segmentRecord.appliesToSR == 'T') ? 'T' : 'F');
         newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
         newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
+        newElement.appliesToFME = ((this.segmentRecord.appliesToFME == true || this.segmentRecord.appliesToFME == 'T') ? 'T' : 'F');
         newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
         newElement.toleranceValidation = this.segmentRecord.toleranceValidation;
         //Prepare data to send to server-- start
@@ -1053,6 +1062,7 @@ class DataSegmentDetailController extends DataSegmentController {
                      this.segmentRecord.appliesToSR == true ||
                      this.segmentRecord.appliesToAPQ == true ||
                      this.segmentRecord.appliesToRSK == true ||
+                     this.segmentRecord.appliesToFME == true ||
                      this.selectedElementType.id == 'textarea' ||
                      this.selectedElementType.id == 'attachmentbarWithTextarea' ||
                      this.selectedElementType.id == 'timeControlled' ||
@@ -1128,6 +1138,7 @@ class DataSegmentDetailController extends DataSegmentController {
         || (this.segmentRecord.appliesToSR == true)
         || (this.segmentRecord.appliesToAPQ == true)
         || (this.segmentRecord.appliesToRSK == true)
+        || (this.segmentRecord.appliesToFME == true)
         || (this.segmentRecord.appliesToCH == true));
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
