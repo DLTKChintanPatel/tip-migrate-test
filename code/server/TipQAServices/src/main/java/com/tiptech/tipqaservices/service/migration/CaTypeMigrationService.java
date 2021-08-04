@@ -1,4 +1,4 @@
-// LINT_TAG 743D4BF5A0F73D45201DF31174CB1B123A3CA22FA11A2E6E0C1BE178BADDD272
+// LINT_TAG C09C18C4DA364720383E7E8762B6F06A04A68B0DA259FC01637207301813354F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -187,7 +187,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
             notificationTemplates.add(caType.getCaTypeExt().getNotiTempltReassigned());
             notificationTemplates.add(caType.getCaTypeExt().getNotiTempltEscalation());
         }
-        gStandardTextMigrationService.exportBatch(resultantMigrationDTO, exportTracker, "CA", notificationTemplates, businessUnitList);
+        notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, "CA", businessUnitList);
     }
 
     private Map<String, List<CaApprovals>> getCaApprovalsRelMap(ResultantMigrationDTO resultantMigrationDTO,
