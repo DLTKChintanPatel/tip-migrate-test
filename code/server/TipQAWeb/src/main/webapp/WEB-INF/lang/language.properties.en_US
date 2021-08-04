@@ -10823,3 +10823,4 @@ FME_VOID_NOT_ALLOWED=FME Type\: %1%\n FME Type Revision\: %2%\n Void operation i
 ALTERNATE_LOCATION_CONTACT = Alternate Location Contact
 TASK_PLANS = Task Plans
 BY_FME_TYPE=By FME Type
+INVENTORY_MASTER_RECORDS_CANNOT_BE_CREATED_ON_A_COMPLETED_RECEIVER = Inventory Master records cannot be created on a completed receiver
