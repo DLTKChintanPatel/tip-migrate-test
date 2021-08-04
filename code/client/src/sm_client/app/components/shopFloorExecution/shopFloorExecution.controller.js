@@ -1,4 +1,4 @@
-// LINT_TAG 15B2BD40DF4902C6E14A3E189FCD9C0069345650149809322D0801CCC4FF7965
+// LINT_TAG C682DD5E155097AE9D5E8808A72021AB5DD50EED2E7D7D9016ED51A9ADC85C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3414,14 +3414,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     firstRecordDataCapture(groupManagementInfo, isFromSfeInstruction) {
-        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0) {
+        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch) {
             this.domain.currentSelectedBatchIndex = 0;
             this.setRecordDataCapture(groupManagementInfo, isFromSfeInstruction);
         }
     }
 
     lastRecordDataCapture(groupManagementInfo, isFromSfeInstruction) {
-        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1)) {
+        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch) {
             this.domain.currentSelectedBatchIndex = this.domain.batchList.length - 1;
             this.setRecordDataCapture(groupManagementInfo, isFromSfeInstruction);
         }
@@ -3473,11 +3473,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allowPrevDataCapture () {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0);
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch);
     }
 
     allowNextDataCapture () {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1));
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch);
     }
 
     loadShopRecordToolsData(openShopDataModal, groupManagementInfo) {
