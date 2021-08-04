@@ -1,4 +1,4 @@
-// LINT_TAG E613BCDFC7C304747A3C2D38042F92295C4FC4FF3333707F5432162508155640
+// LINT_TAG 6EA7AAC56D517FA08CEDE4254546824F0F8F1044171DA18EDA316CCF8A0157AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4378,7 +4378,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return queryList(CaProcessReport.class, conditions);
     }
 
-    public boolean saveOrUpdateCaTaskPlanTemplate(CaTaskPlanTemplateUpper caTaskPlanTemplateUpper) throws Throwable {
+    public boolean saveOrUpdateCaTaskPlanTemplate(CaTaskPlanTemplateUpper caTaskPlanTemplateUpper) {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -4388,7 +4388,6 @@ public class CorrectiveActionDAO extends BaseDAO {
                 caTaskPlanTemplateUpper.setTemplateUlsn(zNextId.getNextId());
             }
             session.saveOrUpdate(caTaskPlanTemplateUpper);
-            tx.commit();
             if (caTaskPlanTemplateUpper.getCaTaskPlanTemplateLowerList() == null) {
                 caTaskPlanTemplateUpper.setCaTaskPlanTemplateLowerList(new ArrayList<CaTaskPlanTemplateLower>());
             }
@@ -4399,8 +4398,8 @@ public class CorrectiveActionDAO extends BaseDAO {
                     caTaskPlanTemplateLower.setTemplateLlsn(zNextId.getNextId());
                 }
                 session.saveOrUpdate(caTaskPlanTemplateLower);
-                tx.commit();
             }
+            tx.commit();
             session.close();
         } catch (Throwable e) {
             if (tx != null) {

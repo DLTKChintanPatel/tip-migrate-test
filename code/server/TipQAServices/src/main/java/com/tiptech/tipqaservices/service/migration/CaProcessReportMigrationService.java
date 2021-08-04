@@ -1,13 +1,13 @@
-// LINT_TAG 67CCD5A79A6368B5DD909B254A9509E44515255F61065270DF0FFE6757216354
+// LINT_TAG 3876E6B1AC8942ACE051EAC98CCD0DC0C8787A972CA3322D4B84C759E6212D71
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,10 +44,10 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
         if (!filteredReportTypes.isEmpty()) {
             try {
                 List<CaProcessReport> caProcessReportList = correctiveActionDAO.getCaProcessReportListByReportTypes(new ArrayList<>(filteredReportTypes), businessUnitList);
+                exportTracker.getCaProcessReportSet().addAll(filteredReportTypes);
                 for (CaProcessReport caProcessReport : caProcessReportList) {
                     getAndSetAllMemoTexts(caProcessReport);
                     resultantMigrationDTO.getCaProcessReportList().add(caProcessReport);
-                    exportTracker.getCaProcessReportSet().add(caProcessReport.getCaRptType());
                     filteredReportTypes.remove(caProcessReport.getCaRptType());
                     exportTracker.logExportSuccess(recordType, caProcessReport.getCaRptType() + ", CA");
                 }
@@ -63,22 +63,10 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
     }
 
     private void getAndSetAllMemoTexts(CaProcessReport caProcessReport) {
-        if (caProcessReport.getIntroMtsn() > 0) {
-            MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("CA", "A", caProcessReport.getIntroMtsn()), caProcessReport.getBusinessUnit());
-            caProcessReport.setIntroText(resp.getMemoHtml());
-        }
-        if (caProcessReport.getCloseMtsn() > 0) {
-            MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("CA", "A", caProcessReport.getCloseMtsn()), caProcessReport.getBusinessUnit());
-            caProcessReport.setCloseText(resp.getMemoHtml());
-        }
-        if (caProcessReport.getPageHeaderMtsn() > 0) {
-            MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("CA", "A", caProcessReport.getPageHeaderMtsn()), caProcessReport.getBusinessUnit());
-            caProcessReport.setPageHeaderText(resp.getMemoHtml());
-        }
-        if (caProcessReport.getPageFooterMtsn() > 0) {
-            MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("CA", "A", caProcessReport.getPageFooterMtsn()), caProcessReport.getBusinessUnit());
-            caProcessReport.setPageFooterText(resp.getMemoHtml());
-        }
+        caProcessReport.setIntroText(memoService.getMemoTextHtml(caProcessReport.getIntroMtsn(), "CA", "A", caProcessReport.getBusinessUnit()));
+        caProcessReport.setCloseText(memoService.getMemoTextHtml(caProcessReport.getCloseMtsn(), "CA", "A", caProcessReport.getBusinessUnit()));
+        caProcessReport.setPageHeaderText(memoService.getMemoTextHtml(caProcessReport.getPageHeaderMtsn(), "CA", "A", caProcessReport.getBusinessUnit()));
+        caProcessReport.setPageFooterText(memoService.getMemoTextHtml(caProcessReport.getPageFooterMtsn(), "CA", "A", caProcessReport.getBusinessUnit()));
     }
 
     private Map<String, CaProcessReport> getExistingCaProcessReportMap(List<CaProcessReport> caProcessReportToExport, List<String> businessUnitList) {
@@ -140,13 +128,19 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
             Map<String, CaProcessReport> existingReportMap = getExistingCaProcessReportMap(resultantMigrationDTO.getCaProcessReportList(), businessUnitList);
             for (CaProcessReport caProcessReport : resultantMigrationDTO.getCaProcessReportList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(caProcessReport.getCaRptType()) != null, importTracker);
+                RecordAndStatus<CaProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCaProcessReportMap(), caProcessReport.getCaRptType(), caProcessReport);
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateCaProcessReport(caProcessReport, operationType, existingReportMap);
                         importTracker.logSaveSuccessful(recordType, caProcessReport.getCaRptType(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, caProcessReport.getCaRptType(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, caProcessReport.getCaRptType());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

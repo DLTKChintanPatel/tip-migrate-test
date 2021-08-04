@@ -1,4 +1,4 @@
-// LINT_TAG 5B1FDB6FE06A4758C0859234E6BD351733353041319B58849DD7C5FE0A60F6F3
+// LINT_TAG 660ABF1D18FAB1133411D3F633FD3828B2DBF5632F44F62CC3317BBCB338047
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -103,6 +103,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
 
                 for (ApqType apqType : apqTypeList) {
                     ApqTypeMigrationDTO apqTypeMigrationDTO = new ApqTypeMigrationDTO();
+                    newApqTypes.remove(apqType.getType());
                     apqTypeMigrationDTO.setApqType(apqType);
                     apqTypeMigrationDTO.setApqTypeCommentText(memoService.getMemoTextHtml(apqType.getCommentsMtsn(), "APQ", "A", apqType.getBusinessUnit()));
 
@@ -120,11 +121,14 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                     apqTypeMigrationDTO.setApqTypeRptTypeRelList(apqReportTypeRelation.get(apqType.getType()));
 
                     resultantMigrationDTO.getApqTypeList().add(apqTypeMigrationDTO);
-
                     exportTracker.logExportSuccess(recordType, apqType.getType());
+                    newApqTypes.remove(apqType.getType());
                 }
                 notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, "APQ", businessUnitList);
 
+                for (String type : newApqTypes) {
+                    exportTracker.logExportFailure(recordType, type, null);
+                }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", newApqTypes), ex);
             }

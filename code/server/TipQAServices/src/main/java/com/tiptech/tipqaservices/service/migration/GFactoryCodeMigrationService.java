@@ -1,4 +1,4 @@
-// LINT_TAG 656E56914BC68ED85029E4F32C2E91AEDA83396A5B7720A8D15F49D3F851CFB1
+// LINT_TAG 89DD13218A6CB1D31EB5182D2057FECF12F6315F115DD3B8DB62F05B7C56843A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
@@ -42,9 +42,9 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
         if (!filteredFactoryCodes.isEmpty()) {
             try {
                 List<GFactoryCode> gFactoryCodeList = factoryDAO.getFactoryCodeList(new ArrayList<>(filteredFactoryCodes), businessUnitList);
+                exportTracker.getFactoryCodeSet().addAll(filteredFactoryCodes);
                 for (GFactoryCode factoryCode : gFactoryCodeList) {
                     resultantMigrationDTO.getgFactoryCodeList().add(factoryCode);
-                    exportTracker.getFactoryCodeSet().add(factoryCode.getFactoryCode());
                     filteredFactoryCodes.remove(factoryCode.getFactoryCode());
                     exportTracker.logExportSuccess(recordType, factoryCode.getFactoryCode() + ", " + moduleType);
                 }

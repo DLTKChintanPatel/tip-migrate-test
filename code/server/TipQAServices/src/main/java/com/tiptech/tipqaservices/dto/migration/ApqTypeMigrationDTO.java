@@ -1,24 +1,18 @@
-// LINT_TAG 345993C4D659F4D961F206DCB0785AD680F7030580E2F40A74EBA5F06382FF29
+// LINT_TAG 7E60C43C5794C5321F1F28DAEEA4DF1FBC4ED1EFB938F816936C68E0A6794299
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
-import com.tiptech.tipqaservices.dto.GUiLayoutDTO;
 
 import java.util.List;
 
-public class ApqTypeMigrationDTO {
+public class ApqTypeMigrationDTO extends BaseUiLayoutMigrationDTO {
     private ApqType apqType;
     private List<ApqApprovals> apqApprovals;
     private List<ApqTaskPlanTmplt> apqTaskPlanTmpltList;
     private List<ApqTypeRptTypeRel> apqTypeRptTypeRelList;
-    private GUiCustomRecords gUiCustomRecords;
-    private List<GUiRecordsToElements> gUiRecordsToElementsList;
-    private List<GUiLayoutDTO> gUiLayoutList;
     String apqTypeCommentText;
 
     public ApqType getApqType() {
@@ -51,30 +45,6 @@ public class ApqTypeMigrationDTO {
 
     public void setApqTypeRptTypeRelList(List<ApqTypeRptTypeRel> apqTypeRptTypeRelList) {
         this.apqTypeRptTypeRelList = apqTypeRptTypeRelList;
-    }
-
-    public GUiCustomRecords getgUiCustomRecords() {
-        return gUiCustomRecords;
-    }
-
-    public void setgUiCustomRecords(GUiCustomRecords gUiCustomRecords) {
-        this.gUiCustomRecords = gUiCustomRecords;
-    }
-
-    public List<GUiRecordsToElements> getgUiRecordsToElementsList() {
-        return gUiRecordsToElementsList;
-    }
-
-    public void setgUiRecordsToElementsList(List<GUiRecordsToElements> gUiRecordsToElementsList) {
-        this.gUiRecordsToElementsList = gUiRecordsToElementsList;
-    }
-
-    public List<GUiLayoutDTO> getgUiLayoutList() {
-        return gUiLayoutList;
-    }
-
-    public void setgUiLayoutList(List<GUiLayoutDTO> gUiLayoutList) {
-        this.gUiLayoutList = gUiLayoutList;
     }
 
     public String getApqTypeCommentText() {

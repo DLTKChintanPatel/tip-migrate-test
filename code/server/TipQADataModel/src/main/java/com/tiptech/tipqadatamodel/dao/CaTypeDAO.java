@@ -1,4 +1,4 @@
-// LINT_TAG D95FD48261E783CB01F357483BEBE4632F26481C9C40005E6E001A2758A6C0AD
+// LINT_TAG C1FE2F8130035F678AEE46595116CD6A6CF0B7B2A369A38E080968D3D235B558
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1426,5 +1426,75 @@ public class CaTypeDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         CaType caType = (CaType) cr.uniqueResult();
         return caType;
+    }
+
+    public List<CaType> getCaTypeListByTypes(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "type", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaType.class, conditions);
+    }
+
+    public List<CaApprovals> getCaApprovalsList(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaApprovals.class, conditions);
+    }
+
+    public List<CaTypeCategoryCdRel> getCaTypeCategoryCdRelList(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTypeCategoryCdRel.class, conditions);
+    }
+
+    public List<CaTypeCcCdRel> getCaCauseCodeRelList(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTypeCcCdRel.class, conditions);
+    }
+
+    public List<CaTypeCaCdRel> getCaCorrectCodesRelList(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTypeCaCdRel.class, conditions);
+    }
+
+    public List<CaTypeDefectLocationRel> getCaDefectLocationRelList(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTypeDefectLocationRel.class, conditions);
+    }
+
+    public List<CaTypeFactoryCodeRel> getCaFactoryCodeRelList(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTypeFactoryCodeRel.class, conditions);
+    }
+
+    public List<CaTypeProcessCdRel> getCaTypeProcessCodeRelList(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTypeProcessCdRel.class, conditions);
+    }
+
+    public List<CaTypeStdLnRel> getCaTypeStandardTextRelList(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTypeStdLnRel.class, conditions);
+    }
+
+    public List<CaTypeTaskPlanTemplate> getCaTypeTaskPlanTempRelList(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTypeTaskPlanTemplate.class, conditions);
     }
 }
