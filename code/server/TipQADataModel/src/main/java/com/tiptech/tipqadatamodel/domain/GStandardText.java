@@ -1,4 +1,4 @@
-// LINT_TAG F5377633620045F69EA9B6066B27B48EA235D9BD777F8F813329697FA4E2F783
+// LINT_TAG EE26184031BEF03CF4C8340DF500C94673357A4EB3B4437015CC05EA26BA56CA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -41,6 +41,9 @@ public class GStandardText  extends DomainBase {
      private String appliesToCaFollowup;
      @JsonProperty("RStatus")
      private String RStatus;
+
+     // Non-DB field
+    private String standartText;
 
     public GStandardText() {
     }
@@ -304,6 +307,14 @@ public class GStandardText  extends DomainBase {
 
     public void setAppliesToCaFollowup(String appliesToCaFollowup) {
         this.appliesToCaFollowup = appliesToCaFollowup;
+    }
+
+    public String getStandartText() {
+        return standartText;
+    }
+
+    public void setStandartText(String standartText) {
+        this.standartText = standartText;
     }
 }
 

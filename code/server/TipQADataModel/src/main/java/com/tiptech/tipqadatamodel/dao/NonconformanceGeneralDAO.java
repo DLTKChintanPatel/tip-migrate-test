@@ -1,4 +1,4 @@
-// LINT_TAG 3C28F16DE428012B75E5F9F575A45D65814EF5B6E8B1839E62C9B809013298AC
+// LINT_TAG 522DA1C67D3D0775C7AB83A45BD058377272BCE158445AED2255A595FBCEF7A4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -1285,4 +1285,17 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return response;
     }
 
+    public List<NcTaskPlanTemplateUpper> getNcTaskPlanTemplateUpperList(List<String> templateNameList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateName", templateNameList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(NcTaskPlanTemplateUpper.class, conditions);
+    }
+
+    public List<NcTaskPlanTemplateLower> getNcTaskPlanTemplateLowerListByUlsn(List<Long> ulsnList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateUlsn", ulsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(NcTaskPlanTemplateLower.class, conditions);
+    }
 }

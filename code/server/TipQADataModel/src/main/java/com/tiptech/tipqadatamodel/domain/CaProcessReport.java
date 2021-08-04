@@ -1,4 +1,4 @@
-// LINT_TAG ED67E72F9DAB368A3DB9167F84EC5CB1D3A89298698CB101BA872FE5E9D1A5AE
+// LINT_TAG CA4497513D1B6E9F79FD8487F739EA7574CA04A0218A508549A3DA189011B6A8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,6 +55,12 @@ public class CaProcessReport  extends DomainBase {
      private Long pageFooterMtsn;
      private String addPageHeader;
      private String addPageFooter;
+
+     // Non-DB Fields
+    private String introText;
+    private String closeText;
+    private String pageHeaderText;
+    private String pageFooterText;
 
     public CaProcessReport() {
     }
@@ -451,9 +457,37 @@ public class CaProcessReport  extends DomainBase {
         this.addPageFooter = addPageFooter;
     }
 
+    public String getIntroText() {
+        return introText;
+    }
 
+    public void setIntroText(String introText) {
+        this.introText = introText;
+    }
 
+    public String getCloseText() {
+        return closeText;
+    }
 
+    public void setCloseText(String closeText) {
+        this.closeText = closeText;
+    }
+
+    public String getPageHeaderText() {
+        return pageHeaderText;
+    }
+
+    public void setPageHeaderText(String pageHeaderText) {
+        this.pageHeaderText = pageHeaderText;
+    }
+
+    public String getPageFooterText() {
+        return pageFooterText;
+    }
+
+    public void setPageFooterText(String pageFooterText) {
+        this.pageFooterText = pageFooterText;
+    }
 }
 
 

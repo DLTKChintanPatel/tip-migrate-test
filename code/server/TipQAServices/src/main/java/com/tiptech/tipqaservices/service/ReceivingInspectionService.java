@@ -1,4 +1,4 @@
-// LINT_TAG ECFA05547F76BCAD3EBD56471576252BE521DF578B5621CECDD5BB33F4E0093D
+// LINT_TAG 25F985C4D6F589E088B407279CFB46A4D1FEA2383FDC8382A4A4D2462119793
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3941,12 +3941,12 @@ public class ReceivingInspectionService {
     }
 
     @Transactional
-    public BaseDTO deleteRiRecord(RiRecordDeleteRequestDTO req) throws Exception {
+    public BaseDTO deleteOrReactivateRiRecord(RiRecordDeleteRequestDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
         RiRecord record = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         if(!isNull(record)) {
-            record.setRStatus("I");
+            record.setRStatus(req.getrStatus());
             receivingDAO.saveRiRecord(session, record);
         } else {
             response.setMessage("RECORD_NOT_FOUND");

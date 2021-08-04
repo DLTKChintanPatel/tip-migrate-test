@@ -66,6 +66,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.ServletContext;
+import java.io.ByteArrayOutputStream;
+import java.io.ObjectOutputStream;
 
 @RestController(value = "AdvProductQualityController")
 public class AdvProductQualityController {
@@ -202,6 +204,8 @@ public class AdvProductQualityController {
     public ResponseEntity<byte[]> getApqTrackingReport(@RequestBody ApqTrackingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            ObjectOutputStream out = null;
             ReportResponseDTO attachment = advProductQualityService.getApqTrackingReport(req);
             byte[] contents = attachment.getAttachment();
 

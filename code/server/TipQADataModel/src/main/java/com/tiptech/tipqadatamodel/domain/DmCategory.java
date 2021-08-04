@@ -1,4 +1,4 @@
-// LINT_TAG A5006466447320EBAEA426855396EC6137FAEB8F4EB53DD89CA3231B59E2559C
+// LINT_TAG 5CFDD893DDF72F02E10EED4757ECFED5DFF6722D5B352ABE9A0179EFD6D04F88
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -30,6 +30,9 @@ public class DmCategory  extends DomainBase {
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateRevised;
+
+    // Non-Db fields
+    List<DmCatToAprovals> dmCatToApprovalsList;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -118,7 +121,13 @@ public class DmCategory  extends DomainBase {
         this.dmCatToAprovalsList = dmCatToAprovalsList;
     }
 
-    
+    public List<DmCatToAprovals> getDmCatToApprovalsList() {
+        return dmCatToApprovalsList;
+    }
+
+    public void setDmCatToApprovalsList(List<DmCatToAprovals> dmCatToApprovalsList) {
+        this.dmCatToApprovalsList = dmCatToApprovalsList;
+    }
 }
 
 

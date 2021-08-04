@@ -1,4 +1,4 @@
-// LINT_TAG EC25536FE6C440F4EAE2F6E1D23D3A44167D7930E81DA0223DA23242C3420878
+// LINT_TAG 1C880E9E77C578698BFD3C78E7FE18D3956E2F7C199D3046F6082D7B5435AAC6
 package com.tiptech.tipqadatamodel.domain;
 
 public class ApqProcessReport extends DomainBase {
@@ -32,6 +32,12 @@ public class ApqProcessReport extends DomainBase {
     private Long pageFooterMtsn;
     private String addPageHeader;
     private String addPageFooter;
+
+    // Non-DB Fields
+    private String introText;
+    private String closeText;
+    private String pageHeaderText;
+    private String pageFooterText;
 
     public ApqProcessReport() {
     }
@@ -266,5 +272,37 @@ public class ApqProcessReport extends DomainBase {
 
     public void setAddPageFooter(String addPageFooter) {
         this.addPageFooter = addPageFooter;
+    }
+
+    public String getIntroText() {
+        return introText;
+    }
+
+    public void setIntroText(String introText) {
+        this.introText = introText;
+    }
+
+    public String getCloseText() {
+        return closeText;
+    }
+
+    public void setCloseText(String closeText) {
+        this.closeText = closeText;
+    }
+
+    public String getPageHeaderText() {
+        return pageHeaderText;
+    }
+
+    public void setPageHeaderText(String pageHeaderText) {
+        this.pageHeaderText = pageHeaderText;
+    }
+
+    public String getPageFooterText() {
+        return pageFooterText;
+    }
+
+    public void setPageFooterText(String pageFooterText) {
+        this.pageFooterText = pageFooterText;
     }
 }

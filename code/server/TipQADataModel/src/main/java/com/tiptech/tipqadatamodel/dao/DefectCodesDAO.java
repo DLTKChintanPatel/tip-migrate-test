@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.Collections;
 import java.util.ArrayList;
@@ -38,7 +39,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 
 @Repository(value = "DefectCodesDAO")
-public class DefectCodesDAO {
+public class DefectCodesDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -406,5 +407,13 @@ public class DefectCodesDAO {
             session.close();
             throw e;
         }
+    }
+
+    public List<GDefectCodes> getDefectCodeList(List<String> defectCodes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(BaseDAO.ConditionType.IN, "defectCode", defectCodes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<GDefectCodes> defectCodesList = queryList(GDefectCodes.class, conditions);
+        return defectCodesList;
     }
 }

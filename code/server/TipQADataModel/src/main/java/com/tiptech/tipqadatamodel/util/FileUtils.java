@@ -1,4 +1,4 @@
-// LINT_TAG 1B76D5FFA4671D6A5CE081D8D786FAF475336EDE552B5CD30BCFA73DEE8161BF
+// LINT_TAG 954C55E3631C8F49F61E221C12C9026D41672B855D328058949D613E4DE4F982
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectWriter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -19,7 +24,12 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Stream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 /**
  *
@@ -154,6 +164,93 @@ public final class FileUtils {
             isSuccess = false;
         }
         return isSuccess;
+    }
+
+    public static void writeNonEmptyListAsJsonFile(String absolutePath, List list, String fileName) throws IOException {
+        if(list != null && !list.isEmpty()) {
+            writeObjectAsJsonFile(absolutePath, list, fileName);
+        }
+    }
+
+    public static void writeObjectAsJsonFile(String absolutePath, Object obj, String fileName) throws IOException {
+        if(obj != null) {
+            OutputStream outputStream = new FileOutputStream(absolutePath + File.separator + fileName + ".json");
+            try {
+                ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+                ow.writeValue(outputStream, obj);
+            } finally {
+                outputStream.close();
+            }
+        }
+    }
+
+    public static <T> List<T> readListFromFile(String directory, String fileName, Class<T> className) throws IOException, ClassNotFoundException {
+        File file = new File(directory + File.separator + fileName);
+        if(file.exists()) {
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
+            Class<T[]> arrayClass = (Class<T[]>) Class.forName("[L" + className.getName() + ";");
+            T[] objects = mapper.readValue(file, arrayClass);
+            return Arrays.asList(objects);
+        }
+        return new ArrayList<>();
+    }
+
+    public static void unzip(MultipartFile file, String destDirectory) throws IOException {
+        File destDir = new File(destDirectory);
+        if (!destDir.exists()) {
+            destDir.mkdir();
+        }
+        ZipInputStream zipIn = new ZipInputStream(file.getInputStream());
+        ZipEntry entry = zipIn.getNextEntry();
+        // iterates over entries in the zip file
+        while (entry != null) {
+            validateZipEntry(destDir, entry);
+            String filePath = destDirectory + File.separator + entry.getName();
+            if (!entry.isDirectory()) {
+                // if the entry is a file, extracts it
+                extractFile(zipIn, filePath);
+            } else {
+                // if the entry is a directory, make the directory
+                File dir = new File(filePath);
+                dir.mkdirs();
+            }
+            zipIn.closeEntry();
+            entry = zipIn.getNextEntry();
+        }
+        zipIn.close();
+    }
+    /**
+     * Extracts a zip entry (file entry)
+     * @param zipIn
+     * @param filePath
+     * @throws IOException
+     */
+    private static void extractFile(ZipInputStream zipIn, String filePath) throws IOException {
+        File file = new File(filePath);
+        File parent = file.getParentFile();
+        if(!parent.isDirectory()) {
+            parent.mkdirs();
+        }
+        BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(filePath));
+        byte[] bytesIn = new byte[2048];
+        int read;
+        while ((read = zipIn.read(bytesIn)) != -1) {
+            bos.write(bytesIn, 0, read);
+        }
+        bos.close();
+    }
+
+    private static void validateZipEntry(File destinationDir, ZipEntry zipEntry) throws IOException {
+        File destFile = new File(destinationDir, zipEntry.getName());
+
+        String destDirPath = destinationDir.getCanonicalPath();
+        String destFilePath = destFile.getCanonicalPath();
+        // This will guard against writing files to the file system outside of the target folder.
+        // This vulnerability is called Zip Slip and you can read more about it here: https://snyk.io/research/zip-slip-vulnerability
+        if (!destFilePath.startsWith(destDirPath + File.separator)) {
+            throw new IOException("Entry is outside of the target dir: " + zipEntry.getName());
+        }
     }
 
 }

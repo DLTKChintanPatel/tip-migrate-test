@@ -1,4 +1,4 @@
-// LINT_TAG 743C059BA85DDA88F56E2020B67B38CE0A62C8C0E45659408BD92523B7DEFAA3
+// LINT_TAG C620B92E35528049AFE2B418C5FF0005C9938CF42AB30C5F11C595C28046AD79
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
@@ -301,6 +302,36 @@ public class FmeTypeDAO extends BaseDAO {
         query.setParameterList("buList", buList);
 
         List<String> response = query.list();
+        return response;
+    }
+
+    public List<caRelationDTO> getFmeTypeCaRelation(List<String> businessUnitList, String fmeType) throws Exception{
+        List<caRelationDTO> response = new ArrayList<>();
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
+                " FROM  CA_TYPE_HIST ca \n" +
+                " INNER JOIN  \n" +
+                "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
+                "     FROM CA_TYPE_HIST \n" +
+                "     WHERE BUSINESS_UNIT in :businessUnitList \n"+
+                "     GROUP BY TYPE ) cc \n" +
+                " ON ca.TYPE = cc.TYPE \n" +
+                " AND ca.TYPE_REV = cc.max_rev \n" +
+                " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
+                " AND ca.TYPE IN ( SELECT CA_TYPE FROM FME_TYPE_CA_TYPE_REL WHERE FME_TYPE = :fmeType AND BUSINESS_UNIT in :businessUnitList) \n" );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("fmeType", fmeType);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResponse = query.list();
+        for (Object item[] : queryResponse) {
+            caRelationDTO temp = new caRelationDTO();
+            temp.setType((String) item[0]);
+            temp.setTypeDesc((String) item[1]);
+            temp.setBusinessUnit((String) item[2]);
+            response.add(temp);
+        }
         return response;
     }
 }
