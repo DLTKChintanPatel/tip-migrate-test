@@ -94,4 +94,14 @@ public class GCategoryDAO extends BaseDAO {
         return response;
     }
 
+    public List<GCategory> getGCategoryList(List<String> categoryCodesList, List<String> businessUnitList, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "category", categoryCodesList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GCategory.class, conditions);
+    }
+
 }

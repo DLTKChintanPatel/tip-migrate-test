@@ -1,4 +1,4 @@
-// LINT_TAG 2E2A41463C512BA2E9BBE667A09CAE4D7576A1426700352AC4558B1921A84BEA
+// LINT_TAG C52F1F19232F8452779536CAE00F1AFCA426BEA6715B686BD96BEBF5ED9E108C
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -418,4 +418,11 @@ public class MemoService {
         return memoReq;
     }
 
+    public String getMemoTextHtml(long mtsn, String moduleType, String rStatus, String businessUnit) {
+        if (mtsn > 0) {
+            return getMemoText(new MemoRequestDTO(moduleType, rStatus, mtsn), businessUnit).getMemoHtml();
+        } else {
+            return null;
+        }
+    }
 }

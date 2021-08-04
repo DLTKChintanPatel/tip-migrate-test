@@ -1,4 +1,4 @@
-// LINT_TAG E613BCDFC7C304747A3C2D38042F92295C4FC4FF3333707F5432162508155640
+// LINT_TAG 96B341B461132982D083016FFA9107FCFFD7A9BAFD116D846F847042B083E64B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,6 +109,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -2211,8 +2212,12 @@ public class CorrectiveActionDAO extends BaseDAO {
         String queryString = getCaAgingSqlString(groupByMap, request);
         
         NativeQuery query = session.createNativeQuery( queryString );
-        query.setParameter("dateOfActionFrom", request.getDateOfActionFrom());
-        query.setParameter("dateOfActionTo", request.getDateOfActionTo());
+        if (request.getDateOfActionFrom() != null) {
+            query.setParameter("dateOfActionFrom", request.getDateOfActionFrom());
+        }
+        if (request.getDateOfActionTo() != null) {
+            query.setParameter("dateOfActionTo", request.getDateOfActionTo());
+        }
         query.setParameterList("businessUnits", businessUnits);
         query.setParameterList("caTypes", request.getCaTypes());
         query.setParameterList("caStatuses", request.getCaStatuses());
@@ -2359,8 +2364,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(showGroupInfo) {
             sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " grp ON " + groupByMap.get("joinCa") + " = grp." + groupByMap.get("joinGroup") + " and ca.BUSINESS_UNIT = grp.BUSINESS_UNIT \n");
         }
-        sb.append(" WHERE aging.ACTION_DATE >= (:dateOfActionFrom) AND aging.ACTION_DATE <= (:dateOfActionTo) \n");
-        sb.append(" AND ca.CA_TYPE in (:caTypes)");
+        sb.append(" WHERE ca.CA_TYPE in (:caTypes) \n");
+        if (request.getDateOfActionFrom() != null) {
+            sb.append(" AND aging.ACTION_DATE >= (:dateOfActionFrom) \n");
+        }
+        if (request.getDateOfActionTo() != null) {
+            sb.append(" AND aging.ACTION_DATE <= (:dateOfActionTo) \n");
+        }
         sb.append(" AND ca.CA_STATUS in (:caStatuses)");
         sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits) \n");
         sb.append(" AND aging.BEFORE_STAT <> '-' \n");
@@ -2487,8 +2497,12 @@ public class CorrectiveActionDAO extends BaseDAO {
         String queryString = getCaListingSql(request);
         
         NativeQuery query = session.createNativeQuery( queryString );
-        query.setParameter("caDateCreatFrom", request.getCaDateCreatFrom());
-        query.setParameter("caDateCreatTo", request.getCaDateCreatTo());
+        if (request.getCaDateCreatFrom() != null) {
+            query.setParameter("caDateCreatFrom", request.getCaDateCreatFrom());
+        }
+        if (request.getCaDateCreatTo() != null) {
+            query.setParameter("caDateCreatTo", request.getCaDateCreatTo());
+        }
         query.setParameterList("businessUnits", businessUnits);
         query.setParameterList("caTypes", request.getCaTypes());
         query.setParameterList("caStatuses", request.getCaStatuses());
@@ -2601,8 +2615,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2048);
         sb.append(" SELECT ca.CANUMBER, ca.CA_PN, ca.CA_QTY_NC, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_EXTENSION, ca.CA_TYPE, ca.CA_STATUS \n");
         sb.append(" FROM CORRECT ca \n");
-        sb.append(" WHERE ca.CA_DATE_CREAT >= (:caDateCreatFrom) AND ca.CA_DATE_CREAT <= (:caDateCreatTo) \n");
-        sb.append(" AND ca.CA_TYPE in (:caTypes)");
+        sb.append(" WHERE ca.CA_TYPE in (:caTypes) \n");
+        if (request.getCaDateCreatFrom() != null) {
+            sb.append(" AND ca.CA_DATE_CREAT >= (:caDateCreatFrom) \n");
+        }
+        if (request.getCaDateCreatTo() != null) {
+            sb.append(" AND ca.CA_DATE_CREAT <= (:caDateCreatTo) \n");
+        }
         sb.append(" AND ca.CA_STATUS in (:caStatuses)");
         sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits) \n");
         if (!isNullorEmpty(request.getCanumber())) {
@@ -2885,13 +2904,24 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public Boolean deleteAllCaTaskUpperDataFromLower(Long templateUlsn) {
+        return deleteAllCaTaskUpperDataFromLower(templateUlsn, null);
+    }
+
+    public Boolean deleteAllCaTaskUpperDataFromLower(Long templateUlsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_LOWER \n"
                 + "WHERE TEMPLATE_ULSN = :TEMPLATE_ULSN");
+
+        if (!isNullorEmpty(businessUnit)) {
+            sb.append(" AND BUSINESS_UNIT = :businessUnit");
+        }
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("TEMPLATE_ULSN", templateUlsn);
+        if (!isNullorEmpty(businessUnit)) {
+            query.setParameter("businessUnit", businessUnit);
+        }
         query.executeUpdate();
         return true;
     }
@@ -3838,11 +3868,11 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         if(req.getDateCreatedFrom() != null) {
             query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());
-        }
-        if(req.getDateCreatedTo() != null) {
-            Date toDate = dateUtils.isDateLessThanMaxDate(req.getDateCreatedTo())
-                    ? dateUtils.addDay(req.getDateCreatedTo(), 1) : req.getDateCreatedTo();
-            query.setParameter("dateCreatedTo", toDate);
+            if(req.getDateCreatedTo() != null) {
+                Date toDate = dateUtils.isDateLessThanMaxDate(req.getDateCreatedTo())
+                        ? dateUtils.addDay(req.getDateCreatedTo(), 1) : req.getDateCreatedTo();
+                query.setParameter("dateCreatedTo", toDate);
+            }
         }
 
         if(!isNullorEmpty(req.getCaNumber())) {
@@ -3948,8 +3978,12 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(!req.isReportOptionResponse()) {
             query.setParameter("today", dateUtils.getCurrentDBDate());
         }
-        query.setParameter("dateStart", req.getDateCreatedFrom());
-        query.setParameter("dateEnd", req.getDateCreatedTo());
+        if (req.getDateCreatedFrom() != null) {
+            query.setParameter("dateStart", req.getDateCreatedFrom());
+        }
+        if (req.getDateCreatedTo() != null) {
+            query.setParameter("dateEnd", req.getDateCreatedTo());
+        }
         if(!isNullorEmpty(correct.getCanumber())) {
             query.setParameter("caNumber", correct.getCanumber());
         }
@@ -4047,9 +4081,22 @@ public class CorrectiveActionDAO extends BaseDAO {
         if (!req.isReportOptionResponse()) {
             sql.append(" AND (CA_DATE_REQ < :today) ");
         }
-        sql.append(" AND (((CA_EXTENSION IS NULL AND CA_DATE_REQ >= :dateStart and CA_DATE_REQ <= :dateEnd) " +
-                "   OR (CA_EXTENSION IS NOT NULL AND CA_EXTENSION >= :dateStart and CA_EXTENSION <= :dateEnd))" +
-                "   AND DATE_RESPONSE_RECEIVED IS NULL) ");
+
+        sql.append(" AND (((CA_EXTENSION IS NULL ");
+        if (req.getDateCreatedFrom() != null) {
+            sql.append(" AND CA_DATE_REQ >= :dateStart ");
+        }
+        if (req.getDateCreatedTo() != null) {
+            sql.append(" and CA_DATE_REQ <= :dateEnd ");
+        }
+        sql.append(" ) OR (CA_EXTENSION IS NOT NULL ");
+        if (req.getDateCreatedFrom() != null) {
+            sql.append(" AND CA_EXTENSION >= :dateStart ");
+        }
+        if (req.getDateCreatedTo() != null) {
+            sql.append(" and CA_EXTENSION <= :dateEnd ");
+        }
+        sql.append("  )) AND DATE_RESPONSE_RECEIVED IS NULL) ");
 
         if (!isNullorEmpty(correct.getCanumber())) {
             try {
@@ -4344,5 +4391,68 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(CaCategory.class, conditions);
+    }
+
+    public List<CaTaskPlanTemplateUpper> getCaTaskPlanTemplateUpperList(List<String> templateNameList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateName", templateNameList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTaskPlanTemplateUpper.class, conditions);
+    }
+
+    public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerListByUlsn(List<Long> ulsnList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "templateUlsn", ulsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaTaskPlanTemplateLower.class, conditions);
+    }
+
+    public List<CaProcessReport> getCaProcessReportListByReportTypes(List<String> reportTypeList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caRptType", reportTypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaProcessReport.class, conditions);
+    }
+
+    public boolean saveOrUpdateCaTaskPlanTemplate(CaTaskPlanTemplateUpper caTaskPlanTemplateUpper) throws Throwable {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (caTaskPlanTemplateUpper.getTemplateUlsn() == 0) {
+                ZNextId zNextId = getNext("CA_TASK_PLAN_TEMPLATE_UPPER", caTaskPlanTemplateUpper.getBusinessUnit(), "TEMPLATE_ULSN");
+                caTaskPlanTemplateUpper.setTemplateUlsn(zNextId.getNextId());
+            }
+            session.saveOrUpdate(caTaskPlanTemplateUpper);
+            tx.commit();
+            if (caTaskPlanTemplateUpper.getCaTaskPlanTemplateLowerList() == null) {
+                caTaskPlanTemplateUpper.setCaTaskPlanTemplateLowerList(new ArrayList<CaTaskPlanTemplateLower>());
+            }
+            for (CaTaskPlanTemplateLower caTaskPlanTemplateLower : caTaskPlanTemplateUpper.getCaTaskPlanTemplateLowerList()) {
+                caTaskPlanTemplateLower.setTemplateUlsn(caTaskPlanTemplateUpper.getTemplateUlsn());
+                if (caTaskPlanTemplateLower.getTemplateLlsn() == 0) {
+                    ZNextId zNextId = getNext("CA_TASK_PLAN_TEMPLATE_LOWER", caTaskPlanTemplateLower.getBusinessUnit(), "TEMPLATE_LLSN");
+                    caTaskPlanTemplateLower.setTemplateLlsn(zNextId.getNextId());
+                }
+                session.saveOrUpdate(caTaskPlanTemplateLower);
+                tx.commit();
+            }
+            session.close();
+        } catch (Throwable e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+
+    public List<String> getUnclosedCaList(Session session, List<String> canumberList, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "canumber", canumberList));
+        conditions.add(new QueryCondition(ConditionType.NE, "caStatus", "CLS"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(Correct.class, conditions, session).stream().map(item -> item.getCanumber()).collect(Collectors.toList());
     }
 }

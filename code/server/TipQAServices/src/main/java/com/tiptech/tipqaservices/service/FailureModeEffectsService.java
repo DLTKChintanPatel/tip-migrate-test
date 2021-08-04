@@ -1,4 +1,4 @@
-// LINT_TAG 4A58C55625D29E9BC1A80C0349DF9A46B98C82EE4096327BEE25D93AB6B1D733
+// LINT_TAG 9856979CCED1825C920D92C73A4264CFDD5FB5157996DD34035A18D6765C797A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -119,6 +119,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.IncRevLetter;
@@ -933,8 +934,7 @@ public class FailureModeEffectsService extends BaseDAO {
         return null;
     }
 
-    private boolean isTaskPlansComplete(Session session, FmeProcessStatusRequestDTO req) {
-        List<FmeTaskPlan> fmeTaskPlanList = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(session, req.getBusinessUnit(), req.getFmesn());
+    private boolean isTaskPlansComplete(List<FmeTaskPlan> fmeTaskPlanList) {
         boolean allComplete = true;
         for(FmeTaskPlan fmeTaskPlan : fmeTaskPlanList) {
             if(isNull(fmeTaskPlan.getDateCompleted())) {
@@ -943,6 +943,11 @@ public class FailureModeEffectsService extends BaseDAO {
             }
         }
         return allComplete;
+    }
+
+    private List<String> getUnclosedCaList(Session session, List<FmeTaskPlan> fmeTaskPlanList, String businessUnit) {
+        List<String> canumberList = fmeTaskPlanList.stream().map(item -> item.getCanumber()).collect(Collectors.toList());
+        return correctiveActionDAO.getUnclosedCaList(session, canumberList, businessUnit);
     }
 
     @Transactional
@@ -961,8 +966,12 @@ public class FailureModeEffectsService extends BaseDAO {
         String currentStatus = fmeRecord.getFmeStatus();
         String nextStatus = getNextStatusForFme(fmeRecord.getFmeStatus());
         List<FmeTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
-        if(!isTaskPlansComplete(session, req)) {
+        List<FmeTaskPlan> fmeTaskPlanList = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(session, req.getBusinessUnit(), req.getFmesn());
+        if(!isTaskPlansComplete(fmeTaskPlanList)) {
             response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
+        } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls())) {
+            List<String> canumberList = getUnclosedCaList(session, fmeTaskPlanList, req.getBusinessUnit());
+            response.setMessage(PropertyUtil.getString("THE_FME_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_FME_RECORD").replace("%1%", String.join(", ", canumberList)));
         } else {
             if ("WA".equals(nextStatus)) {
                 approvalsList = fmeTypeDAO.getFmeTypeApprGroupRelList(typeHist.getType(), buList);

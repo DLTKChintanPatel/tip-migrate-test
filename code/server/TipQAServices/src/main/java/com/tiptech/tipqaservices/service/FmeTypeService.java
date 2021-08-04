@@ -1,8 +1,10 @@
-// LINT_TAG 5F8B37225DB9428FBD66342BCA84AD4E16F77C3AA5B288F0B78366DFC7F122B8
+// LINT_TAG 4FA1CCAEC3F8C0AF7C06B13F17F9407098E29F0A58CDCA3C1C62822646A47506
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
@@ -19,6 +21,8 @@ import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.FmeTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
@@ -37,6 +41,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -67,6 +73,9 @@ public class FmeTypeService {
 
     @Autowired
     private SecurityDAO securityDAO;
+
+    @Autowired
+    private CaTypeDAO caTypeDAO;
 
     public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
         FmeTypeResponseDTO response = new FmeTypeResponseDTO();
@@ -306,6 +315,22 @@ public class FmeTypeService {
         List<String> allFmeTypes = fmeTypeDAO.getAllFmeTypeHist(businessUnitList);
         response.setAllFmeTypes(allFmeTypes);
 
+        return response;
+    }
+
+    public FmeTypeCaRelationResponseDTO getFmeTypeCaRelation(FmeTypeCaRelationRequestDTO request) throws Exception{
+        FmeTypeCaRelationResponseDTO response = new FmeTypeCaRelationResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setCaRelation(fmeTypeDAO.getFmeTypeCaRelation(businessUnitList, request.getFmeType()));
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
+        Collections.sort(caTypes, (Comparator) (Object o1, Object o2) -> {
+            CaType caType1 = (CaType) o1;
+            CaType caType2 = (CaType) o2;
+            return (caType1.getType().compareTo(caType2.getType()));
+        });
+        response.setCaTypeList(caTypes);
         return response;
     }
 }

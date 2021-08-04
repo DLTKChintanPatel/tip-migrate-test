@@ -25,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Paul
  */
 @Repository(value = "GAutoLevelDAO")
-public class GAutoLevelDAO {
+public class GAutoLevelDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -230,6 +230,26 @@ public class GAutoLevelDAO {
         session.remove(gAutoLevel);
         
         return true;
+    }
+
+    public List<GAutoLevel> getAutoLevelList(List<String> autoLevelList, List<String> businessUnitList) {
+        List<GAutoLevel> gAutoLevelResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "autoLevel", autoLevelList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        gAutoLevelResponseList = queryList(GAutoLevel.class, conditions);
+
+        return gAutoLevelResponseList;
+    }
+
+    public List<GAutoLevelExt> getAutoLevelExtListByPkList(List<Long> gAutoLevelPkList, List<String> businessUnitList) {
+        List<GAutoLevelExt> gAutoLevelExtResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "GAutoLevelPk", gAutoLevelPkList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        gAutoLevelExtResponseList = queryList(GAutoLevelExt.class, conditions);
+
+        return gAutoLevelExtResponseList;
     }
     
 }

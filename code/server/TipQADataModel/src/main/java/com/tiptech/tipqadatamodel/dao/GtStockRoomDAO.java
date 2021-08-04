@@ -1,4 +1,4 @@
-// LINT_TAG 4D8EA6DAC5D9F784C2A8B9D3F35770D2B9683124EE3DF88DF69CF970F24B180C
+// LINT_TAG 1E5BC6113B0FC410F1EB078469B1F6068321D943EB06786B3BC80F433A7639C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -291,5 +291,14 @@ public class GtStockRoomDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
+    public List<GtStockRoom> getGtStockRoomList(List<String> stockRoomList, List<String> businessUnitList, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "stockRoom", stockRoomList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GtStockRoom.class, conditions);
+    }
 }

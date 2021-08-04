@@ -1,4 +1,4 @@
-// LINT_TAG 8A4FEE214E10341E5E0F7DF6BAA0D3C0EC5B8AEDFD6ECFF3CD1BDF1632A96364
+// LINT_TAG EDB92AEBA36F1352D3302DCDB41C48BE15635333B1CC0FA764BE9EE9E51743D6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -98,10 +98,16 @@ public class AttachmentsService {
     @Transactional
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
-        return getAttachment(session, aRequest);
+        return getAttachment(session, aRequest, false);
+    }
+
+    @Transactional
+    public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest, boolean doNotMarkAsViewed) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getAttachment(session, aRequest, doNotMarkAsViewed);
     }
     
-    public AttachmentResponseDTO getAttachment(Session session, AttachmentRequestDTO aRequest) throws SQLException {
+    public AttachmentResponseDTO getAttachment(Session session, AttachmentRequestDTO aRequest, boolean doNotMarkAsViewed) throws SQLException {
         AttachmentResponseDTO response = null;
 
         //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
@@ -121,7 +127,7 @@ public class AttachmentsService {
                 tempRequest.setrStatus(aRequest.getrStatus());
                 
                 response = attachmentsDAO.getAttachment(session, tempRequest);
-                if ( StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) {
+                if (!doNotMarkAsViewed && (StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success")) ) {
                     // Mark attachment as read
                     attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), tempRequest.getBusinessUnit(), tempRequest.getAtSn(), tempRequest.getAtRev());
                 }
@@ -129,13 +135,13 @@ public class AttachmentsService {
         }  else if(aRequest.getDmsn() !=0 && aRequest.getDmsnBusinessUnit() != null) {
             response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
             response.setFilename((isNull(response.getDocRev()) ? "" : "Rev_" + response.getDocRev() + "_") + response.getFilename());
-            if ( StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) {
+            if ( !doNotMarkAsViewed && (StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) ) {
                 // Mark attachment as read
                 attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
             }
         } else {
             response = attachmentsDAO.getAttachment(session, aRequest);
-            if ( StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) {
+            if ( !doNotMarkAsViewed && (StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) ) {
                 // Mark attachment as read
                 attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
             }
