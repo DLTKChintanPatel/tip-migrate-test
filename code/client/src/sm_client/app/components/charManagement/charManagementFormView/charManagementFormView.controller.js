@@ -1,4 +1,4 @@
-// LINT_TAG A021442BAE0B1AC3A9C2E1B45E53A4ED368E321EA463D6C076A5919A1240108C
+// LINT_TAG 61058008F92FBEAD05DB02513B0CF98BA8520B31562AEBDBC388DE79BA30283B
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -647,8 +647,6 @@ class CharManagementFormViewController extends CharManagementController {
                         self.updateCharDimProperties(self);
                         self.hideCharDimensionPanel();
                     }
-
-                    self.scope.$apply();
                 }
             } else {
                 self.currentBubbleId = bubbleElement.id;
@@ -712,6 +710,12 @@ class CharManagementFormViewController extends CharManagementController {
             pdf.getPage(pageNumber).then(function(page) {
                 console.log('Page loaded');
                 self.scale = 3000 / page.getViewport().viewBox[3];
+                let testViewport = page.getViewport({ "scale": 1 });
+
+                if (testViewport.height < 750 && testViewport.width < 1150) {
+                    self.messageDialogBoxService.show(this.getVariMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
 
                 if (self.scale < 2) {
                     self.greyScaleParam = 200;
@@ -1711,6 +1715,9 @@ class CharManagementFormViewController extends CharManagementController {
                     "target":             this.parseTarget(row),
                     "bilateralTolerance": this.parseTolerance(row)
                 };
+                if (propertyRow.characteristic == '#') {
+                    propertyRow.toleranceType = 'P';
+                }
                 charDimList.push(propertyRow);
             }
         });
@@ -1959,7 +1966,6 @@ class CharManagementFormViewController extends CharManagementController {
                 self.colorCircle(bubble.circle, '#E50000');
                 self.stage.update();
             }
-            self.scope.$apply();
         }
     }
 
@@ -1974,6 +1980,7 @@ class CharManagementFormViewController extends CharManagementController {
         $('#tab_identification').addClass("col-md-8");
         $('#charDimensionPane').addClass("col-md-4");
         $('#charDimensionPane').addClass("char-dimension-pane-active");
+        self.scope.$apply();
     }
 
     hideCharDimensionPanel() {
@@ -1987,6 +1994,7 @@ class CharManagementFormViewController extends CharManagementController {
         $('#charDimensionPane').removeClass("char-dimension-pane-active");
         $('#tab_identification').addClass("col-md-12");
         $('#charDimensionPane').addClass("char-dimension-pane");
+        self.scope.$apply();
     }
 
     resetBubbles() {

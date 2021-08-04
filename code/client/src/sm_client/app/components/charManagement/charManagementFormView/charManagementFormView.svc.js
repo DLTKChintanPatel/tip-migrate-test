@@ -1,4 +1,4 @@
-// LINT_TAG ABE14EA8F5EDA9F4859ABD0BD7E965D8BFC5A66A58B4E38F584896D527900E07
+// LINT_TAG 7709FD66573482445B6E26D438FA1DD99B29D3567A27D642DB088FE95D4E0146
 'use strict';
 
 class CharManagementFormViewService {
@@ -96,7 +96,7 @@ class CharManagementFormViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'customer',
+                "dataField": 'customerNumber',
                 "caption":   lang.CUSTOMER
             },
             {
