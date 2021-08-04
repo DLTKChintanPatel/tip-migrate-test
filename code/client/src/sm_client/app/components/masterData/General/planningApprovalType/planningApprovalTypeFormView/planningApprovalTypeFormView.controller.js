@@ -1,4 +1,4 @@
-// LINT_TAG 2A5637F1CD0C7007D02CBCA913890C59875759821A32F5FB53D2B9281353B08
+// LINT_TAG AA406238A08CFBC101B7E456258C8CFEFBDA083566C065A7F784973799AECA27
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -553,7 +553,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => {
                     this.focusGridApprovalGroupField();
-                    this.formMode = this.enums.FROM_MODE_BROWSE;
+                    d.reject(warningMessage);
                 });
             return d.promise();
         }
@@ -589,7 +589,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
                             this.focusGridApprovalGroupField();
-                            d.reject(warningMessage);
+                            d.reject(this.getVariMessage(warningMessage));
                         });
                 } else {
                     //this.curr.0
