@@ -79,7 +79,7 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
 
         } catch (Exception ex) {
             exportTracker.logExportFailure(recordType + "(DM)", String.join(", ", newDmProcessReportHeaderSet), ex);
-            isSuccess = false;
+            throw ex;
         }
         return  isSuccess;
     }

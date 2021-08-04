@@ -79,7 +79,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
             }
         } catch (Exception ex) {
             exportTracker.logExportFailure(recordType + "(DM)", String.join(", ", newDmCategoryCodes), ex);
-            isSuccess = false;
+            throw ex;
         }
         return  isSuccess;
     }

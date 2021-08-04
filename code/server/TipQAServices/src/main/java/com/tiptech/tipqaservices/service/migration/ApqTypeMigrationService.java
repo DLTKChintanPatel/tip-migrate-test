@@ -88,7 +88,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
     @Autowired
     ApqTypeDAO apqTypeDAO;
 
-    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> apqTypes, List<String> businessUnitList) {
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> apqTypes, List<String> businessUnitList) throws SQLException {
         Set<String> newApqTypes = apqTypes.stream().filter(apqType -> !exportTracker.getApqTypeSet().contains(apqType)).collect(Collectors.toSet());
         if (!newApqTypes.isEmpty()) {
             try {
@@ -131,6 +131,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", newApqTypes), ex);
+                throw ex;
             }
         }
     }

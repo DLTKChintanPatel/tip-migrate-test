@@ -192,7 +192,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
                                   Map<String, RecordIdentityInfo> pkMap,
                                   Map<String, RecordIdentityInfo> typeRevAndBuMap) {
         GtType typeObj = typeMigrationDTO.getGtType();
-        RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getGtTypeMap(), getKey(typeMigrationDTO), typeMigrationDTO);
+        RecordAndStatus<GtTypeMigrationDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getGtTypeMap(), getKey(typeMigrationDTO), typeMigrationDTO);
         RecordIdentityInfo pkInfo = pkMap.getOrDefault(typeObj.getGtype(), null);
         RecordIdentityInfo revInfo = typeRevAndBuMap.getOrDefault(typeObj.getGtype(), null);
         ImportTracker.OPERATION_TYPE operationType = getOperationType(pkInfo != null && pkInfo.getPk() > 0, importTracker);

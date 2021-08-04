@@ -70,7 +70,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
             }
         } catch (Exception ex) {
             exportTracker.logExportFailure(recordType, String.join(", ", newApprGrps), ex);
-            isSuccess = false;
+            throw ex;
         }
         return isSuccess;
     }

@@ -63,7 +63,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
     UiLayoutDAO uiLayoutDAO;
 
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<Long> elementPks, String moduleType, List<String> businessUnitList) {
+    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<Long> elementPks, String moduleType, List<String> businessUnitList) throws SQLException {
         boolean success = true;
         Set<Long> filteredElementPks = elementPks.stream().filter(pk -> !exportTracker.getCustomElementPkSet().contains(pk)).collect(Collectors.toSet());
         if (!filteredElementPks.isEmpty()) {
@@ -82,7 +82,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredElementPks.toString()), ex);
-                success = false;
+                throw ex;
             }
         }
         return success;
