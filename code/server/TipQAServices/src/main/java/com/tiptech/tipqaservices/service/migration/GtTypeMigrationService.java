@@ -1,4 +1,4 @@
-// LINT_TAG 586643DFBECC177C092E656A2DCBB0C4B8524CA1FF92836620908B481D5AE9DF
+// LINT_TAG 49FE45B101BFFEEEA884385CFA57EB2AF503A0722B2381FFC7F3979FC458F02C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
@@ -251,7 +251,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
         }
         typeObj.setRevDate(dateUtils.getCurrentDBDate());
         typeObj.setWhoModified(utilService.getCurrentLoginId());
-        typeObj.setToolFamily(validateImportedRecord(importTracker.getRecordMapForImport().getDmProcessReportMap(),
+        typeObj.setToolFamily(validateImportedRecord(importTracker.getRecordMapForImport().getGtToolFamilyMap(),
                 typeObj.getToolFamily(), typeObj.getToolFamily()));
         if (!StringHelper.isNullorEmpty(typeMigrationDTO.getCommentsMtsnText())) {
             typeObj.setCommentsMtsn(memoService.saveMemoHtml(moduleName, businessUnit, typeMigrationDTO.getCommentsMtsnText(), 0L));
