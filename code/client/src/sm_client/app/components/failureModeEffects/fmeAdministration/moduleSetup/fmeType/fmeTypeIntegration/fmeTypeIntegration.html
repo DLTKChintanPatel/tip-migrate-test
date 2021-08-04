@@ -6,6 +6,13 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.usingCaTrace" >
+                        <label ng-attr-title="{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}">{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
                             ng-model="vm.domain.currentSelectedRecord.reqAllLinkedCaCls" >
                         <label ng-attr-title="{{vm.vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AN_FME_RECORD}}">{{vm.vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AN_FME_RECORD}}</label>
                     </div>

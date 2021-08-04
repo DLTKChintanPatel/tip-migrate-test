@@ -1,4 +1,4 @@
-// LINT_TAG A0C25B766AADA2B675D4FBA810FBDF736854165D9481775DF8078BDE2110282A
+// LINT_TAG 4222E427CFFDA2B98ACBBBAFA33613AF1494824DE4ED74A59054D6D641823C8B
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,9 @@ class FailureModeEffectsController extends ComponentController {
         this.failureModeEffectsService = failureModeEffectsService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
+        this.fmeTypeListGridContainer = this.enums.SELECT_FME_TYPE_LIST_GRID_CONTAINER;
+        this.fmeTypeListConfigGenericName = this.enums.SELECT_FME_TYPE_LIST_GRID_GENERIC_NAME;
+        this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
         this.BROADCAST_MESSAGES = {
             "CREATE_FME":            'FME_RECORD_CREATE',
             "SAVE_FME":              'FME_RECORD_SAVE',
@@ -122,9 +125,6 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     createFmeRecord() {
-        this.fmeTypeListGridContainer = this.enums.SELECT_FME_TYPE_LIST_GRID_CONTAINER;
-        this.fmeTypeListConfigGenericName = this.enums.SELECT_FME_TYPE_LIST_GRID_GENERIC_NAME;
-        this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
         this.failureModeEffectsService.getFmeTypesToCreate().then( data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -136,8 +136,9 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     getFmeTypeListGrid () {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.failureModeEffectsService.getFmeTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = self.failureModeEffectsService.getFmeTypeListGridColumns( self.vari[0] );
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -145,10 +146,9 @@ class FailureModeEffectsController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.fmeTypeListGridContainer );
-            var keys = dataGrid.getSelectedRowKeys();
+            let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
-                if (this.fmeTypeListGridData && this.fmeTypeListGridData.length > 0) {
+                if (self.fmeTypeListGridData && self.fmeTypeListGridData.length > 0) {
                     e.component.selectRowsByIndexes( 0 );
                 }
             }
@@ -156,13 +156,13 @@ class FailureModeEffectsController extends ComponentController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.currentSelectedRowKeys.length > 0) {
-                this.fmeTypeSelect = e.currentSelectedRowKeys[0];
+                self.fmeTypeSelect = e.currentSelectedRowKeys[0];
             }
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if ( gridDoubleClick( e ) ) {
-                    this.fmeTypeSelectOKClick();
+                    self.fmeTypeSelectOKClick();
                 }
             }
         };
@@ -170,11 +170,11 @@ class FailureModeEffectsController extends ComponentController {
             $log.info( 'onKeyDown', e.jQueryEvent.key );
             if (e.jQueryEvent.key == 'Enter') {
                 e.handled = true;
-                this.fmeTypeSelectOKClick();
+                self.fmeTypeSelectOKClick();
             }
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.fmeTypeListGridContainer, this.fmeTypeListConfigGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.fmeTypeListGridContainer, this.fmeTypeListConfigGenericName, this.gridConfigList, this.vari[0] );
+        gridConfig.stateStoring = initGridStateStoring( self, self.fmeTypeListGridContainer, self.fmeTypeListConfigGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, self, self.fmeTypeListGridContainer, self.fmeTypeListConfigGenericName, self.gridConfigList, self.vari[0] );
 
         return gridConfig;
     }
