@@ -108,6 +108,12 @@
                     RSK module.</comment>
             </column>
         </property>
+        <property name="appliesToFME" type="string">
+            <column name="APPLIES_TO_FME" length="1" not-null="true" default="'F'">
+                <comment>Applies To FME : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the FME module. When false it is not used in
+                    FME module.</comment>
+            </column>
+        </property>
         <property name="toleranceValidation" type="string">
             <column name="TOLERANCE_VALIDATION" length="1" default="'N'" not-null="true">
                 <comment> Tolerance validation type of data segment </comment>

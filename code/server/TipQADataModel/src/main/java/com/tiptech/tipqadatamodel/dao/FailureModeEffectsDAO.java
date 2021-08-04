@@ -1,4 +1,4 @@
-// LINT_TAG 5D897452C20E8350E724BEFBF60567F58DBCEE741457B950ADB91F1067737993
+// LINT_TAG 676873CD799CB493990ABE80FDC25A7C34D656D7594D14F9BDBA1915EF68365F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -309,8 +309,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
             fmeRecord.setFmenumber(fmenumber);
         }
         FmeRecordHist fmeRecordHist = new FmeRecordHist();
-        copyProperties(fmeRecord, fmeRecordHist);
         session.saveOrUpdate(fmeRecord);
+        copyProperties(fmeRecord, fmeRecordHist);
         session.save(fmeRecordHist);
     }
 
@@ -326,17 +326,25 @@ public class FailureModeEffectsDAO extends BaseDAO {
         sql.append("SELECT FME_RECORD.FMENUMBER, \n");
         sql.append("FME_RECORD.FME_STATUS, \n");
         sql.append("FME_RECORD.OWNER, \n");
-        sql.append("FME_RECORD.DUE_DATE, \n");
-        sql.append("FME_RECORD.FME_EXTENSION, \n");
         sql.append("FME_RECORD.FME_PN, \n");
-        sql.append("G_ITEM_MASTER.PART_DESC, \n");
-        sql.append("FME_RECORD.SCHEDULE_STATUS \n");
+        sql.append("FME_TASK_PLAN.FUNCTIONS, \n");
+        sql.append("FME_TASK_PLAN.FAILURE_MODE, \n");
+        sql.append("FME_TASK_PLAN.CAUSES, \n");
+        sql.append("FME_TASK_PLAN.RPN, \n");
+        sql.append("FME_TASK_PLAN.CANUMBER, \n");
+        sql.append("CORRECT.CA_STATUS \n");
 
         sql.append("FROM FME_RECORD \n");
 
         sql.append("LEFT JOIN G_ITEM_MASTER ON \n");
         sql.append("(FME_RECORD.FME_PN = G_ITEM_MASTER.PART_NUMBER AND \n");
         sql.append("G_ITEM_MASTER.BUSINESS_UNIT IN (:buList)) \n");
+        sql.append("LEFT JOIN FME_TASK_PLAN ON \n");
+        sql.append("(FME_TASK_PLAN.FMESN = FME_RECORD.FMESN AND \n");
+        sql.append("FME_TASK_PLAN.BUSINESS_UNIT = FME_RECORD.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN CORRECT ON \n");
+        sql.append("(CORRECT.CANUMBER = FME_TASK_PLAN.CANUMBER AND \n");
+        sql.append("CORRECT.BUSINESS_UNIT = FME_TASK_PLAN.BUSINESS_UNIT) \n");
 
         sql.append("WHERE FME_RECORD.BUSINESS_UNIT IN (:buList) \n");
 

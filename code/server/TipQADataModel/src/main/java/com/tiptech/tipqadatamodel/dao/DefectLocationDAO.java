@@ -1,4 +1,4 @@
-// LINT_TAG 4D6E58220DE2569566BB5665E0E24D81BDEAF6DB663BD4B28872100B20D4860F
+// LINT_TAG B2918D577F093680725E7E38C8C6169258B3841471BBAC8F1DD1DB034DA12E81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -223,5 +223,15 @@ public class DefectLocationDAO extends BaseDAO {
                 break;
         }
         return querySingle(GDefectLocation.class, conditions);
+    }
+
+    public List<GDefectLocation> getGDefectLocationList(List<String> defectLocationList, List<String> businessUnitList, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "defectLocation", defectLocationList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GDefectLocation.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 33CB79865CB7A83EDD3DD478BD099997F1475681BC2FE240B8B198C5069BB33C
+// LINT_TAG CD2BE347D28968A52B65983DF5345FDB490F8A3F76E9309C71E7C1CE7108D82D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -662,19 +662,21 @@ public class AccessControlDAO extends BaseDAO {
 
             List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
             for(AcIdSecgrpRel group : insertedSecurityGroups){
-                AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
-                SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
-                PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
-                group.setAcIdSecgrpRelPk(0);
-                audit.setAcIdSecgrpRelAuditPk(0);
-                audit.setRecordStatus("ADDED");
-                group.setRecordStatus("ADDED");
-                session.save(group);
-                session.save(audit);
-                responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk() + 1);
-                responseGroup.setDateModified(group.getDateModified());
-                responseGroup.setWhoModified(group.getWhoModified());
-                responseInsertedSecurityGroups.add(responseGroup);
+                if(!isNullorEmpty(group.getLoginid())) {
+                    AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                    SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
+                    PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                    group.setAcIdSecgrpRelPk(0);
+                    audit.setAcIdSecgrpRelAuditPk(0);
+                    audit.setRecordStatus("ADDED");
+                    group.setRecordStatus("ADDED");
+                    session.save(group);
+                    session.save(audit);
+                    responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk() + 1);
+                    responseGroup.setDateModified(group.getDateModified());
+                    responseGroup.setWhoModified(group.getWhoModified());
+                    responseInsertedSecurityGroups.add(responseGroup);
+                }
             }
 
             List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
@@ -1842,7 +1844,8 @@ public class AccessControlDAO extends BaseDAO {
             String appliesToSpr,
             String appliesToSfe,
             String dmvUnrestricted,
-            String appliesToApq
+            String appliesToApq,
+            String appliesToFme
             ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GMotd.class, "GMotd");
@@ -1935,6 +1938,10 @@ public class AccessControlDAO extends BaseDAO {
 
         if (!isNullorEmpty(appliesToApq)) {
             cr.add(Restrictions.eq("gMotdExt.appliesToApq", appliesToApq));
+        }
+
+        if (!isNullorEmpty(appliesToFme)) {
+            cr.add(Restrictions.eq("gMotdExt.appliesToFme", appliesToFme));
         }
 
         List<GMotd> response = cr.list();

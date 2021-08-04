@@ -1,4 +1,4 @@
-// LINT_TAG CE1217AC5FBE1F87B1E8461849BB5D20C2814DE896ED0AD71EC8619802E8BB43
+// LINT_TAG EE989E7843E2F09DD2434D567E05249A5709B4A64C17BB9A0F0DD729079E87FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -485,7 +485,7 @@ public class ReportService {
         return response;
     } 
    
-   public void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
+   public static void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
         File[] filesInTopFolder = topLevelDir.listFiles();
         if(filesInTopFolder.length == 0) {
             zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));
@@ -693,7 +693,7 @@ public class ReportService {
                 logger.debug(module);
                 long mtsn = cres.getTextMtsn();
                 MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO(module, null, mtsn, busUnit), busUnit);
-                html = resp.getMemoHtml();
+                html = resp.getMemoHtml() != null ? resp.getMemoHtml() : "";
                 if (!html.contains("<body")) {
                     html = "<html><body>" + html + "</body></html>";
                 }

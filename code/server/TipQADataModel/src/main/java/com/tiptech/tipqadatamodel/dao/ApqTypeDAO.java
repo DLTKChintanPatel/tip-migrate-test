@@ -1,4 +1,4 @@
-// LINT_TAG 630462678E341F071ECBDB64065A8E1F514D3399F78CD15D13A4E1DFC2E8BD16
+// LINT_TAG 56E3F52A6C61E77F35F2EA88BE9EBA750D83879FFF66E086FEDBF478421BC2B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -16,6 +16,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -164,8 +165,12 @@ public class ApqTypeDAO extends BaseDAO {
     }
 
     public List<ApqTypeRptTypeRel> getApqTypeReportTypeRelList(String apqType, List<String> businessUnitList) {
+        return getApqTypeReportTypeRelList(Collections.singletonList(apqType), businessUnitList);
+    }
+
+    public List<ApqTypeRptTypeRel> getApqTypeReportTypeRelList(List<String> apqTypeList, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqType", apqType));
+        conditions.add(new QueryCondition(ConditionType.IN, "apqType", apqTypeList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(ApqTypeRptTypeRel.class, conditions);
     }
@@ -255,8 +260,12 @@ public class ApqTypeDAO extends BaseDAO {
     }
 
     public List<ApqType> getApqTypeList(List<String> apqTypes, String businessUnit) {
+        return getApqTypeList(apqTypes, Collections.singletonList(businessUnit));
+    }
+
+    public List<ApqType> getApqTypeList(List<String> apqTypes, List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.IN, "type", apqTypes));
         return queryList(ApqType.class, conditions);
     }
@@ -283,5 +292,93 @@ public class ApqTypeDAO extends BaseDAO {
             return apqTypeHistList.get(0);
         }
         return null;
+    }
+
+    public List<ApqTaskPlanTmplt> getApqTaskPlanTmpltList(List<String> apqTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "apqType", apqTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(ApqTaskPlanTmplt.class, conditions);
+    }
+
+    public List<ApqApprovals> getApqApprovalsList(List<String> apqTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "apqType", apqTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(ApqApprovals.class, conditions);
+    }
+
+    public List<ApqTypeHist> getApqTypeHistWithMaxRev(List<String> apqTypes, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * \n");
+        sql.append(" FROM \n");
+        sql.append(" 	APQ_TYPE_HIST a \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	a.TYPE IN :apqTypes \n");
+        sql.append(" 	AND a.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append(" 	AND a.TYPE_REV = ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		MAX(b.TYPE_REV) \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		APQ_TYPE_HIST b \n");
+        sql.append(" 	WHERE \n");
+        sql.append(" 		a.TYPE = b.TYPE \n");
+        sql.append(" 		AND b.BUSINESS_UNIT = a.BUSINESS_UNIT) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(ApqTypeHist.class);
+        query.setParameterList("apqTypes", apqTypes);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<ApqTypeHist> list = query.list();
+        return list;
+    }
+
+    public void deleteApprovalGroupRelations(String apqType, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" DELETE \n");
+        sql.append(" FROM \n");
+        sql.append(" 	APQ_APPROVALS \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	APQ_TYPE = :apqType \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("apqType", apqType);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
+
+    public void deleteTaskPlanTemplateRelations(String apqType, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" DELETE \n");
+        sql.append(" FROM \n");
+        sql.append(" 	APQ_TYPE_TASK_PLAN_TMPLT \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	APQ_TYPE = :apqType \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("apqType", apqType);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
+
+    public void deleteProcessReportRelations(String apqType, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" DELETE \n");
+        sql.append(" FROM \n");
+        sql.append(" 	APQ_TYPE_RPT_TYPE_REL \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	APQ_TYPE = :apqType \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("apqType", apqType);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
     }
 }

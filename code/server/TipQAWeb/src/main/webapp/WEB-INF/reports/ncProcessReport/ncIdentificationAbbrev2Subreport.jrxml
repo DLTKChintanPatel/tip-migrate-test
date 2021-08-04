@@ -7,6 +7,7 @@
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
+	<parameter name="identificationDataSegmentList" class="java.util.ArrayList"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -339,6 +340,16 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncRecNum}]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="69">
+			<printWhenExpression><![CDATA[new Boolean($P{identificationDataSegmentList} != null)]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" x="19" y="0" width="555" height="17" uuid="803bc36c-52ab-4351-bbaa-66884efe219c">
+					<printWhenExpression><![CDATA[new Boolean($P{identificationDataSegmentList} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{identificationDataSegmentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDataSegmentSubReport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>

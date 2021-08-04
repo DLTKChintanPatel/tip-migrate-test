@@ -1,4 +1,4 @@
-// LINT_TAG 70AAB189BAFBF37C82A7AB6688EDB7BD714427C75F923E4E892AA02B43C03C9E
+// LINT_TAG E56B0045A61A9B41A71ED34F8C0462D6AE831017C42CAD5225CA1A245463B71D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -812,7 +812,17 @@ public class GtMasterDAO extends BaseDAO {
         if (item[i] != null) {
             newRec.setPmDueDate( (Date) item[i]);
         }
-        
+        i++;
+        newRec.setPrimaryLocationContact((String)item[i]);
+        i++;
+        newRec.setSecondaryLocationContact((String)item[i]);
+        i++;
+        newRec.setAlternateLocationContact((String)item[i]);
+        i++;
+        newRec.setGtPrimaryLocationContact((String)item[i]);
+        i++;
+        newRec.setGtSecondaryLocationContact((String)item[i]);
+
         List<CustomDataDTO> addFields = new ArrayList<>();
         if ( selects != null && selects.size() > 0 ) {
             
@@ -841,8 +851,10 @@ public class GtMasterDAO extends BaseDAO {
 
         gtMasterSelect( sql );
         sql.append(", \n");
-        sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE");
-        
+        sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE \n");
+        sql.append(", G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT \n");
+        sql.append(", GT_LOCATION.PRIMARY_GT_LOCATION_CONTACT, GT_LOCATION.SECONDARY_GT_LOCATION_CONTACT");
+
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -857,6 +869,14 @@ public class GtMasterDAO extends BaseDAO {
         sql.append(" ON  AC_GT_ACCESS.GTYPE = GT_MASTER.GTYPE \n");
         sql.append(" AND AC_GT_ACCESS.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
         sql.append(" AND AC_GT_ACCESS.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN G_LOCATION_CODES \n");
+        sql.append(" ON G_LOCATION_CODES.LOCATE_CODE = GT_MASTER.LOCATION_CODE \n");
+        sql.append(" AND G_LOCATION_CODES.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN GT_LOCATION \n");
+        sql.append(" ON GT_LOCATION.LOCATION = GT_MASTER.LOCATION \n");
+        sql.append(" AND GT_LOCATION.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
+        sql.append(" AND GT_LOCATION.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
+        sql.append(" AND GT_LOCATION.GTYPE = GT_MASTER.GTYPE \n");
                 
         for(String join : qOptions.getJoins()) {
             sql.append(join);

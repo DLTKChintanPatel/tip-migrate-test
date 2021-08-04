@@ -69,4 +69,7 @@
     <listener>
         <listener-class>com.tiptech.tipqaweb.listener.TipServletContextListener</listener-class>
     </listener>
+	<error-page>
+		<location>/WEB-INF/generalError.html</location>
+	</error-page>
 </web-app>

@@ -4,14 +4,14 @@
   <class name="com.tiptech.tipqadatamodel.domain.GCharManagementDrawing" optimistic-lock="version" table="G_CHAR_MANAGEMENT_DRAWING">
     <comment>Charecteristic Management Drawing for RI/IP</comment>
     <id name="gCharManagementDrawingPk" type="long">
-      <column name="G_CHAR_MANAGEMENT_DRAWING_PK" precision="10" scale="0"/>
+      <column name="G_CHAR_MANAGEMENT_DRAWING_PK" precision="10" scale="0" not-null="true"/>
       <generator class="native">
 <!--      <generator class="sequence">-->
           <param name="sequence">G_CHAR_MANAGEMENT_SEQ</param>
       </generator>
     </id>
     <property name="gCharManagementPk" type="long">
-        <column name="G_CHAR_MANAGEMENT_PK" precision="10" scale="0">
+        <column name="G_CHAR_MANAGEMENT_PK" precision="10" scale="0" not-null="true">
           <comment>Pk for the corresponding Characteristic Management record.</comment>
       </column>
     </property>
@@ -22,22 +22,22 @@
       </column>
     </property>
     <property name="dateModified" type="timestamp">
-      <column length="7" name="DATE_MODIFIED">
+      <column length="7" name="DATE_MODIFIED" not-null="true">
           <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
     <property name="whoModified" type="string">
-      <column length="15" name="WHO_MODIFIED">
+      <column length="8" name="WHO_MODIFIED" not-null="true">
           <comment>Revised By: The Login ID of the person who made the revision.</comment>
       </column>
     </property>
       <property name="fileName" type="string">
-          <column length="255" name="FILE_NAME" not-null="true">
+          <column length="255" name="FILE_NAME">
               <comment>File Name: Name of the file of the drawing.</comment>
           </column>
       </property>
       <property name="drawingFile" type="blob">
-          <column name="DRAWING_FILE">
+          <column name="DRAWING_FILE" not-null="true">
               <comment>The file blob.</comment>
           </column>
       </property>

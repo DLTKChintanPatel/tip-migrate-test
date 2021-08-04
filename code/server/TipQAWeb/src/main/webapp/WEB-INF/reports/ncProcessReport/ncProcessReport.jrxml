@@ -138,6 +138,9 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}) && "B".equals($F{reportIdType}))]]></printWhenExpression>
 				</reportElement>
+				<subreportParameter name="identificationDataSegmentList">
+					<subreportParameterExpression><![CDATA[$P{identificationDataSegmentList}]]></subreportParameterExpression>
+				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncIdentificationAbbrev2Subreport.jasper"]]></subreportExpression>
 			</subreport>
@@ -148,6 +151,9 @@
 				</reportElement>
 				<subreportParameter name="showPartStdCost">
 					<subreportParameterExpression><![CDATA[$P{showPartStdCost}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="identificationDataSegmentList">
+					<subreportParameterExpression><![CDATA[$P{identificationDataSegmentList}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncIdentificationFullSubreport.jasper"]]></subreportExpression>

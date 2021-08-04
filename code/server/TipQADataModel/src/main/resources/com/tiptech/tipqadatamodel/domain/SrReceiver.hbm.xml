@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="receiverNum" type="string">
-            <column length="50" name="RECEIVER_NUM">
+            <column length="50" name="RECEIVER_NUM" not-null="true">
                 <comment>Receiver Number: The number of the Receiving Report on which the parts were received at the site.</comment>
             </column>
         </property>

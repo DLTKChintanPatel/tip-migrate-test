@@ -1,4 +1,4 @@
-// LINT_TAG E638B61F6762FF6A1D3A1AA9793489A79A14AE82FB5FA362F8C550B63BE07FB3
+// LINT_TAG C1EAC1BF851D77319AD281B79C9F8140A13692AEB7B212025E684CA23BC2769A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -17,6 +18,7 @@ public class CustomElementGetResponseDTO extends BaseDTO{
 
     private List<CustomElementDTO> elements;
     private GUiCustomRecords customRecordDetail;
+    private List<GUiRecordsToElements> gUiRecordsToElements;
 
     public List<CustomElementDTO> getElements() {
         return elements;
@@ -32,6 +34,14 @@ public class CustomElementGetResponseDTO extends BaseDTO{
 
     public void setCustomRecordDetail(GUiCustomRecords customRecordDetail) {
         this.customRecordDetail = customRecordDetail;
+    }
+
+    public List<GUiRecordsToElements> getgUiRecordsToElements() {
+        return gUiRecordsToElements;
+    }
+
+    public void setgUiRecordsToElements(List<GUiRecordsToElements> gUiRecordsToElements) {
+        this.gUiRecordsToElements = gUiRecordsToElements;
     }
 
     @Override
