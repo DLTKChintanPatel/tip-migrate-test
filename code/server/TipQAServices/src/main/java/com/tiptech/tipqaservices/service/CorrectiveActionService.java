@@ -1,4 +1,4 @@
-// LINT_TAG 9ED6860042F12FBAF96ABA8AECE3176F82AA4AABEDDB8BBC6BC57A822EAFAB8C
+// LINT_TAG 5E76C4587411EE81E4865928BE8D331EF0520E27CBC274D4585FA8862FCE2772
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,7 +8,6 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
-import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
@@ -25,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
@@ -1105,6 +1106,8 @@ public class CorrectiveActionService extends BaseDAO {
             }
             priorTaskCompleted = taskComplete;
             BeanUtils.copyProperties(caTaskPlan, caTaskPlanDTO);
+            //reset isTaskCompleteing flag
+            caTaskPlanDTO.setIsTaskCompleting(false);
             responseList.add(caTaskPlanDTO);
             response.setCaTaskPlans(responseList);
         }
@@ -3836,6 +3839,13 @@ public class CorrectiveActionService extends BaseDAO {
         } else if ("AM".equals(request.getLinkedDocument().getModLinkFrom())) {
             AmRecord amRecord = auditDAO.getAmRecord(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(amRecord)) {
+                response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        } else if ("FME".equals(request.getLinkedDocument().getModLinkFrom())) {
+            FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            if (isNull(fmeRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;

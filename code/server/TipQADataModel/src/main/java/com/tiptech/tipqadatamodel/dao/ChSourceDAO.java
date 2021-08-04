@@ -125,4 +125,14 @@ public class ChSourceDAO extends BaseDAO{
         List<ChSource> chSourceList = session.createQuery(criteria).getResultList();
         return chSourceList;
     }
+
+    public List<ChSource> getChSourceCodeList(List<String> sourceCodeList, List<String> businessUnitList) {
+        List<ChSource> chSourceCodeResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "sourceCode", sourceCodeList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        chSourceCodeResponseList = queryList(ChSource.class, conditions);
+
+        return chSourceCodeResponseList;
+    }
 }

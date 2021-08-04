@@ -1,0 +1,94 @@
+// LINT_TAG 4D2D2E182DDC84F7B420935B1EAEE47214419667B0E968CCC57BFF609BC2FC61
+
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentWithoutContentDTO;
+import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ExportTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.migration.ImportConfiguration;
+import com.tiptech.tipqaservices.service.ImportExportBuSettingsService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+
+@RestController(value = "ImportExportBuSettingsController")
+public class ImportExportBuSettingsController {
+
+    final static Logger logger = LogManager.getLogger(ConfigurationController.class);
+
+    @Autowired
+    ImportExportBuSettingsService importExportBuSettingsService;
+
+    @RequestMapping(value = "/importexportbusettings/typelists", method = RequestMethod.PUT)
+    public ExportTypeListResponseDTO getCapabilityCodeList(@RequestBody BaseRequestDTO req) {
+        ExportTypeListResponseDTO response = null;
+        try {
+            response = importExportBuSettingsService.getExportTypeLists(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new ExportTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/importexportbusettings/exportbusettings", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> exportBuSettings(@RequestBody ExportBuSettingsRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+
+        try {
+            byte[] exportData = importExportBuSettingsService.exportBuSettings(req);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MMM-yyyy"));
+            String filename = req.getBusinessUnit() + "-TipTech-" + date + ".tip" ;
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(exportData, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/importexportbuSettings/importbusettings", method = RequestMethod.POST, consumes = {"multipart/form-data"})
+    public BaseDTO importBuSettings(@RequestParam(name = "file") MultipartFile file,
+                                    @RequestParam(name = "overwriteSettings") boolean overwriteSettings,
+                                    @RequestParam(name = "businessUnit") String businessUnit) {
+        BaseDTO response = null;
+        try {
+            importExportBuSettingsService.importBuSettings(file, new ImportConfiguration(businessUnit, overwriteSettings));
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new DmCreateAttachmentWithoutContentDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+}
