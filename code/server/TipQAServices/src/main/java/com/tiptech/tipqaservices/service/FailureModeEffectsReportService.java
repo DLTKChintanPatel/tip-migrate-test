@@ -1,4 +1,4 @@
-// LINT_TAG 2991FCF09B3B2F0900DC35F83DD96E555EE57ABC89490782D6A00FBD38C5B81B
+// LINT_TAG 943B631266F6C82BD13CC2504FC1A9B6719FD40CBDB17909B40AA787E998425
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -436,7 +436,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         }
 
         List <DataSegmentForReportDTO> dataSegmentList = getCustomDataForFmeScreen(fmeTypePk, fmeRecord.getTypeRev(),
-                EnumTypes.FME_SCREEN_NAME.FME_CLOSURE.getValue(), fmeRecord.getFmesn(), fmeRecord.getBusinessUnit(), attachmentList);
+                EnumTypes.FME_SCREEN_NAME.FME_PROCESSING.getValue(), fmeRecord.getFmesn(), fmeRecord.getBusinessUnit(), attachmentList);
         fmeProcess.setDataSegmentList(dataSegmentList);
         fmeProcessingData.add(fmeProcess);
 
