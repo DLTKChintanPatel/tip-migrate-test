@@ -1140,4 +1140,11 @@ public class GtTypeDOA extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(session, GtTypeHist.class, conditions);
     }
+
+    public List<GtType> getGtTypeList(List<String> gtypeList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "gtype", gtypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GtType.class, conditions);
+    }
 }

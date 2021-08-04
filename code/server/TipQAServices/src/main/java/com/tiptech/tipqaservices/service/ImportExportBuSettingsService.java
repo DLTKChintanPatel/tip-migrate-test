@@ -92,6 +92,7 @@ import com.tiptech.tipqaservices.dto.migration.GAqlSampleMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GAutoLevelMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GSampleLevelMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GSamplePlanMigrationDTO;
+import com.tiptech.tipqaservices.dto.migration.GtTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportConfiguration;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.MigrationAttachmentDTO;
@@ -747,6 +748,7 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCustomElementsList(), MigrationEnums.BU_MIGRATION_OBJECTS.CustomElementDTO.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmType.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getApqTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.ApqType.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getGtTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GtType.getFileName());
     }
 
     private <T> void setMigrationObjectListForImport(ResultantMigrationDTO migrationDTO,
@@ -803,6 +805,7 @@ public class ImportExportBuSettingsService {
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CustomElementDTO, CustomElementDTO.class, ResultantMigrationDTO::setCustomElementsList, null, null);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.DmType, DmTypeMigrationDTO.class, ResultantMigrationDTO::setDmTypeList, RecordMapForImport::setDmTypeMap, DmTypeMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ApqType, ApqTypeMigrationDTO.class, ResultantMigrationDTO::setApqTypeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtType, GtTypeMigrationDTO.class, ResultantMigrationDTO::setGtTypeList, RecordMapForImport::setGtTypeMap, null);
 
         System.out.println(migrationDTO);
     }

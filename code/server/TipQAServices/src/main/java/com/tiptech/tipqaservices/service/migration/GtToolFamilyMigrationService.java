@@ -53,7 +53,7 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(GT)", String.join(", ", filteredToolFamily), ex);
-                success = false;
+                throw ex;
             }
         }
         return success;

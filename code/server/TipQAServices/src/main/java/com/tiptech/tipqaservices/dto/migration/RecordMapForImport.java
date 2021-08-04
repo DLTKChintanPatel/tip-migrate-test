@@ -26,6 +26,7 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<DmProcessReport>> dmProcessReportMap = new HashMap<>();
     private Map<String, RecordAndStatus<DmCategory>> dmCategoryMap = new HashMap<>();
     private Map<String, RecordAndStatus<GTaskCode>> gTaskCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GtTypeMigrationDTO>> gtTypeMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -108,5 +109,13 @@ public class RecordMapForImport {
 
     public void setgTaskCodeMap(Map<String, RecordAndStatus<GTaskCode>> gTaskCodeMap) {
         this.gTaskCodeMap = gTaskCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GtTypeMigrationDTO>> getGtTypeMap() {
+        return gtTypeMap;
+    }
+
+    public void setGtTypeMap(Map<String, RecordAndStatus<GtTypeMigrationDTO>> gtTypeMap) {
+        this.gtTypeMap = gtTypeMap;
     }
 }

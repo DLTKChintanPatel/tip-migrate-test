@@ -38,7 +38,8 @@ public final class MigrationEnums {
         GFactoryCode("gfactorycode"),
         DmType("dmTypeList"),
         CustomElementDTO("customelementsdto"),
-        ApqType("apqtypelist");
+        ApqType("apqtypelist"),
+        GtType("gttypelist");
         private final String fileName;
         BU_MIGRATION_OBJECTS (String fileName) {
             this.fileName = fileName;

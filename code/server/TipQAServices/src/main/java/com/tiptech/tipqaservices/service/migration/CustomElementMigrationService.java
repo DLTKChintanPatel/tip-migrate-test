@@ -10,7 +10,9 @@ import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.GUiLayoutDTO;
+import com.tiptech.tipqaservices.dto.migration.BaseUiLayoutMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -210,6 +212,35 @@ public class CustomElementMigrationService extends BaseMigrationService {
                 String modifiedLayoutString = uiLayoutService.replaceOldIdtoNewIdOfCustomElements(dto.getLayout(), importTracker.getElementExportIdToImportId());
                 uiLayoutDAO.saveOrUpdateUILayout(userInfo.getLoginId(), dto.getScreenName(), typeCode, typeRev, businessUnit, modifiedLayoutString);
             }
+        }
+    }
+
+    public void populateUiLayoutInMigrationDTO(ResultantMigrationDTO resultantMigrationDTO,
+                                               ExportTracker exportTracker,
+                                               BaseUiLayoutMigrationDTO typeMigrationDTO,
+                                               String type,
+                                               long moduleFk,
+                                               long moduleRev,
+                                               String moduleName,
+                                               List<String> uiScreenNames,
+                                               String businessUnit,
+                                               List<String> businessUnitList) throws SQLException {
+        CustomElementsRelDTO relation = customDataCaptureService.getCustomElementsRelData(
+                type,
+                moduleFk,
+                moduleRev, // always 1 as per iframe code
+                moduleName,
+                uiScreenNames,
+                businessUnit);
+
+        if (!relation.getCustomElements().isEmpty() && "T".equals(exportTracker.getRequestParams().getExportDataSegments())) {
+            Set<Long> elementPks = relation.getCustomElements().stream().map(CustomElementDTO::getGUiElementsPk).collect(Collectors.toSet());
+            exportBatch(resultantMigrationDTO, exportTracker, elementPks, moduleName, businessUnitList);
+            typeMigrationDTO.setgUiCustomRecords(relation.getgUiCustomRecords());
+            typeMigrationDTO.setgUiRecordsToElementsList(relation.getgUiRecordsToElementsList());
+        }
+        if ("T".equals(exportTracker.getRequestParams().getIncludeUiConfig())) {
+            typeMigrationDTO.setgUiLayoutList(relation.getgUiLayoutList());
         }
     }
 }

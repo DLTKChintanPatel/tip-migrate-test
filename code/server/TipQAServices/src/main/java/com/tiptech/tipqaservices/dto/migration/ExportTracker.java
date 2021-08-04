@@ -45,6 +45,7 @@ public class ExportTracker {
     private Set<Long> customElementPkSet = new HashSet<>();
     private Set<String> dmTypeSet = new HashSet<>();
     private Set<String> apqTypeSet = new HashSet<>();
+    private Set<String> gtTypeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -354,5 +355,13 @@ public class ExportTracker {
 
     public void setApqTypeSet(Set<String> apqTypeSet) {
         this.apqTypeSet = apqTypeSet;
+    }
+
+    public Set<String> getGtTypeSet() {
+        return gtTypeSet;
+    }
+
+    public void setGtTypeSet(Set<String> gtTypeSet) {
+        this.gtTypeSet = gtTypeSet;
     }
 }

@@ -69,6 +69,7 @@ public class ResultantMigrationDTO {
     private List<CustomElementDTO> customElementsList = new ArrayList<>();
     private List<DmTypeMigrationDTO> dmTypeList = new ArrayList<>();
     private List<ApqTypeMigrationDTO> apqTypeList = new ArrayList<>();
+    private List<GtTypeMigrationDTO> gtTypeList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -348,5 +349,13 @@ public class ResultantMigrationDTO {
 
     public void setApqTypeList(List<ApqTypeMigrationDTO> apqTypeList) {
         this.apqTypeList = apqTypeList;
+    }
+
+    public List<GtTypeMigrationDTO> getGtTypeList() {
+        return gtTypeList;
+    }
+
+    public void setGtTypeList(List<GtTypeMigrationDTO> gtTypeList) {
+        this.gtTypeList = gtTypeList;
     }
 }
