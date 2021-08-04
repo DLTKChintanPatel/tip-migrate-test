@@ -1,4 +1,4 @@
-// LINT_TAG B7BC9AE3BB429A9C70E927A254EA1A93247DEF326D189118E26E4DBDFDF53A3
+// LINT_TAG 9A38512D8CB25400BE0C2A3D87BFF6D654D5B931652A70C03DFFC7ABC37740F8
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -176,12 +176,10 @@ class caResponsePendingController extends caReportsController {
         }
         let params = {};
         if (this.record.dateCreatedFrom != undefined && this.record.dateCreatedFrom != null) {
-            params.dateCreatedFrom = this.record.dateCreatedFrom;
-            params.dateCreatedFrom.setHours(0, 0, 0, 0);
+            params.dateCreatedFrom = this.dateToFrmtDate(this.record.dateCreatedFrom);
         }
         if (this.record.dateCreatedTo != undefined && this.record.dateCreatedTo != null) {
-            params.dateCreatedTo = this.record.dateCreatedTo;
-            params.dateCreatedTo.setHours(23, 59, 59, 999);
+            params.dateCreatedTo = this.dateToFrmtDate(this.record.dateCreatedTo);
         }
         params.caType = this.record.caType;
         params.caStatus = status ? status : [ 'WCA' ];

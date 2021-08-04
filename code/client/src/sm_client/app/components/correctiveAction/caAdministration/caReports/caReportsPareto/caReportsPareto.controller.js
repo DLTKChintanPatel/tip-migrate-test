@@ -1,4 +1,4 @@
-// LINT_TAG 19EDB54B3C6E55498D381B8F6DF72BBFDE4ABD3A0DC126E8DE2BD4D92B8B89EF
+// LINT_TAG BCD24EB1152540731DB82D2DA835C7837FD40CE828D00C5C6560A90E910F589E
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -198,12 +198,10 @@ class caReportsParetoController extends caReportsController {
             params.caLn = this.record.caLn;
         }
         if (this.record.dateCreatedFrom != undefined && this.record.dateCreatedFrom != null) {
-            params.dateCreatedFrom = this.record.dateCreatedFrom;
-            params.dateCreatedFrom.setHours(0, 0, 0, 0);
+            params.dateCreatedFrom = this.dateToFrmtDate(this.record.dateCreatedFrom);
         }
         if (this.record.dateCreatedTo != undefined && this.record.dateCreatedTo != null) {
-            params.dateCreatedTo = this.record.dateCreatedTo;
-            params.dateCreatedTo.setHours(23, 59, 59, 999);
+            params.dateCreatedTo = this.dateToFrmtDate(this.record.dateCreatedTo);
         }
 
         return params;
