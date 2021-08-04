@@ -188,14 +188,24 @@ class TmClassController extends TmClassSchedulingController {
         }
     }
 
-    isIntructorInfoReadOnly() {
-        let isReadOnly = false;
+    canEditInstructor() {
+        let canEdit = false;
 
-        if (this.domain.tmPwadmin && this.domain.tmPwadmin.editInstructorInfo != 'T' && this.userData.personnelId != this.record.instructorId) {
-            isReadOnly = true;
+        if (this.domain.tmPwadmin && this.domain.tmPwadmin.editInstructorInfo == 'T') {
+            canEdit = true;
         }
 
-        return isReadOnly;
+        return canEdit;
+    }
+
+    canViewInstructorDetails() {
+        let canView = false;
+
+        if (this.domain.tmPwadmin && (this.domain.tmPwadmin.editInstructorInfo == 'T' || this.userData.personnelId == this.record.instructorId)) {
+            canView = true;
+        }
+
+        return canView;
     }
 
     loadClassPurpose (ref) {

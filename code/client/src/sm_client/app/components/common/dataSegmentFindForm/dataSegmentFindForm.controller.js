@@ -1,4 +1,4 @@
-// LINT_TAG 69F7481BBD4ACCFB3130662563F2F484C8F9FEB6D3E6F872559069FB5D93BB46
+// LINT_TAG 8A5379F9959FD6096D3D036DD8307CCA78ADFC7CD1606C920AF43DCCB3D8D341
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -113,6 +113,7 @@ class DataSegmentFindFormController {
             "appliesToSR":            self.appliesToSR == true ? "T" : (self.appliesToSR == false ? 'F' : self.appliesToSR),
             "appliesToAPQ":           self.appliesToAPQ == true ? "T" : (self.appliesToAPQ == false ? 'F' : self.appliesToAPQ),
             "appliesToRSK":           self.appliesToRSK == true ? "T" : (self.appliesToRSK == false ? 'F' : self.appliesToRSK),
+            "appliesToFME":           self.appliesToFME == true ? "T" : (self.appliesToFME == false ? 'F' : self.appliesToFME),
             "dataCaptureLevel":       self.dataCaptureLevel,
             "isFromDataSegmentQuery": true,
             "machineCapable":         null // self.isFromSpecificInstruction ? "F" : null
@@ -326,6 +327,15 @@ class DataSegmentFindFormController {
                     let cellvalue = (data.appliesToRSK == 'T' || data.appliesToRSK == true) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToFME',
+                "caption":            lang.APPLIES_TO_FME,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToFME == 'T' || data.appliesToFME == true) ? true : false;
+                    return cellvalue;
+                }
             }
         ];
         return columns;
@@ -359,8 +369,9 @@ class DataSegmentFindFormController {
         this.appliesToSR = self.isFromSR ? true : undefined;
         this.appliesToAPQ = self.isFromAPQ ? true : undefined;
         this.appliesToRSK = self.isFromRSK ? true : undefined;
+        this.appliesToFME = self.isFromFME ? true : undefined;
         this.disableAppliesToOperation = self.disableAppliesToOperation;
-        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK) {
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME) {
             this.appliesToOperation = undefined;
         } else if (self.isFromIM) {
             this.appliesToOperation = false;
@@ -403,6 +414,7 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         self.isFromSR = params && params.appliesTo == 'SR';
         self.isFromAPQ = params && params.appliesTo == 'APQ';
         self.isFromRSK = params && params.appliesTo == 'RSK';
+        self.isFromFME = params && params.appliesTo == 'FME';
         self.isFromIM = params && params.appliesTo == 'IM';
         self.disableAppliesToOperation = params && params.disableAppliesToOperation;
         self.setup();
