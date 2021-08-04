@@ -1,4 +1,4 @@
-// LINT_TAG 4382AE93B7734DA90A83FBF029728DEC659B84ABA9B79421B7FE846AB7F0801C
+// LINT_TAG CAC9096865A2ECF093BD543A79339535C37DDD33C37E7652D27FC5C96F2378E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -149,9 +149,9 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 let selectedKeys = e.component.getSelectedRowKeys();
                 if (selectedKeys.length == 0 && !self.domain.currentSelectedLowerRecord) {
                     self.domain.currentSelectedLowerRecord = self.domain.traceableBOMLowerGridResults[0];
-                    if (self.domain.currentSelectedLowerRecord) {
+                    if (self.commentsAttachSettings && self.domain.currentSelectedLowerRecord) {
                         self.commentsAttachSettings.attachmentGrp = self.domain.currentSelectedLowerRecord.attachmentGrp;
-                    } else {
+                    } else if (self.commentsAttachSettings) {
                         self.commentsAttachSettings.attachmentGrp = 0;
                     }
                 }
@@ -199,9 +199,9 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                     this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
                     this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.indexOf(this.domain.currentSelectedLowerRecord);
                     this.orgSelectRowStatus = angular.copy(e.selectedRowsData[0]);
-                    if (this.domain.currentSelectedLowerRecord) {
+                    if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
                         this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
-                    } else {
+                    } else if (this.commentsAttachSettings) {
                         this.commentsAttachSettings.attachmentGrp = 0;
                     }
                 } else {
@@ -368,9 +368,9 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         dataGrid.selectRows( this.domain.currentSelectedLowerRecord, false ).then(()=>{
             this.timeout(()=> {
                 this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordLowerIndex);
-                if (this.domain.currentSelectedLowerRecord) {
+                if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
                     this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp || 0;
-                } else {
+                } else if (this.commentsAttachSettings) {
                     this.commentsAttachSettings.attachmentGrp = 0;
                 }
             }, 100);
