@@ -1,4 +1,4 @@
-// LINT_TAG A8874752415BE4C6BD802A799487F241218392EFEEE28CF336A8A861DEB20D6B
+// LINT_TAG 93A4B2C2BD3369280D8FCF76AA6B2261C6391BB4EBB338DA9BD510879D033EBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1259,11 +1259,7 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setGdtPrimary((String) item[94]);
             if (!isNull(item[95])) {
-                try {
-                    dto.setCharDimensionProperties(StringHelper.clobToString((Clob) item[95]));
-                } catch (Exception e) {
-                    logger.error("Error converting clob to string: " + e.getMessage());
-                }
+                dto.setCharDimensionProperties((String) item[95]);
             }
 
             response.add(dto);

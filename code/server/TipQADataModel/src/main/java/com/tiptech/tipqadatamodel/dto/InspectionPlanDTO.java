@@ -1,4 +1,4 @@
-// LINT_TAG 648D39FF7D133484422F4CF1CD0CF0F3D4F4950C56D627181CED5CABBFC70966
+// LINT_TAG EBA449FBAD5A40B016BEC4FF95E5133F7E2E8C124D5FE9B537508157A18616C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,12 +11,10 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang.StringUtils;
 
 import java.math.BigDecimal;
-import java.sql.Clob;
 import java.util.Date;
 import java.util.Objects;
 
@@ -172,11 +170,7 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataRetrievalMethod = (String) item[45];
             this.machineDataDeviceId = (String) item[46];
             this.machineDataTestName = (String) item[47];
-            try {
-                this.charDimensionProperties = !isNull(item[48]) ? StringHelper.clobToString((Clob) item[48]) : null;
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-            }
+            this.charDimensionProperties = (String) item[48];
         } else {
             this.toleranceType = !isNull(item[36]) ? item[36].toString() : null;
             this.firstarticle = !isNull(item[37]) ? item[37].toString() : null;
