@@ -17,12 +17,13 @@ var watch = require('gulp-watch');
 *	This task builds the javascript files 
 * 	and is used in the product buildscript.
 */
-gulp.task('js', function () {
+gulp.task('js', function (done) {
   gulp.src(['product/app.js'])
       .pipe(concat('app.min.js'))
       .pipe(ngAnnotate())
       .pipe(uglify({ mangle: false }))
     .pipe(gulp.dest('product/'))
+	done();
 });
 
 var $ = require('gulp-load-plugins')({DEBUG:false});
@@ -151,9 +152,10 @@ function startBrowserSync() {
     });
 
     //gulp.watch([config.less], ['styles']).on('change', changeEvent);
-	gulp.task('watch', function() {
+	gulp.task('watch', function(done) {
 		gulp.watch([config.less], gulp.series('styles')).on('change', changeEvent);
 		gulp.watch("./src/sm_client/app/sass/**/*.scss", gulp.series('sass'));
+		done();
 	});
     
     // sass injection works on change it will refresh page with new css
@@ -165,24 +167,27 @@ function startBrowserSync() {
 }
 
 // reload methods please leave as is
-gulp.task('html', function() {
+gulp.task('html', function(done) {
     gulp.src('./src/**/*.html')
     .pipe(watch('./src/**/*.html'))
     .pipe(bs.reload({stream: true}))
+	done();
 });
 
-gulp.task('jsscript', function() {
+gulp.task('jsscript', function(done) {
     gulp.src('./src/sm_client/app/**/*.js')
     .pipe(watch('./src/sm_client/app/**/*.js'))
     // .pipe(gulp.dest('./src/sm_client/dist'))
     .pipe(bs.reload({stream: true}))
+	done();
 });
 
-gulp.task('sass', function() {
+gulp.task('sass', function(done) {
     gulp.src('./src/sm_client/app/sass/**/*.scss')
     .pipe(sass().on('error', sass.logError))
     .pipe(gulp.dest('./src/sm_client/app'))
-    .pipe(bs.reload({stream: true}));    
+    .pipe(bs.reload({stream: true}));   
+	done();	
 });
 
 
