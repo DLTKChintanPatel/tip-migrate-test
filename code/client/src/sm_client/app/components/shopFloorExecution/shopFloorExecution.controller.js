@@ -1,4 +1,4 @@
-// LINT_TAG 323BF54ED1AE5172E4DDB46922E8CD92A7B6250C8F930505A8789C1F7C149552
+// LINT_TAG 15B2BD40DF4902C6E14A3E189FCD9C0069345650149809322D0801CCC4FF7965
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13735,7 +13735,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -13747,9 +13747,8 @@ class ShopFloorExecutionController extends ComponentController {
             superOnContentReady(e);
             if (this.domain.timeLapseSerializedBatchPromptFirstLoad) {
                 this.domain.timeLapseSerializedBatchPromptFirstLoad = false;
-                e.component.pageSize(2);
                 //on first load, set the scrollbar to top to make the whole grid visible from top
-                this.scrollToSelectedListRow(e.component, 0);
+                e.component.getScrollable().scrollTo(0);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
