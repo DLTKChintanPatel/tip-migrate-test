@@ -7,13 +7,11 @@ import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeExt;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.DmTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
@@ -21,7 +19,6 @@ import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
-import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -123,7 +120,9 @@ public class DmTypeMigrationService extends BaseMigrationService {
                 for (DmType dmType : dmTypeList) {
                     DmTypeMigrationDTO dmTypeMigrationDTO = new DmTypeMigrationDTO();
                     dmTypeMigrationDTO.setDmType(dmType);
-                    dmTypeMigrationDTO.setDmTypeCommentText(getMemoText(dmType.getCommentsMtsn(), dmType.getBusinessUnit()));
+                    if(dmType.getCommentsMtsn() != null) {
+                        dmTypeMigrationDTO.setDmTypeCommentText(getMemoText(dmType.getCommentsMtsn(), dmType.getBusinessUnit()));
+                    }
                     attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, dmType.getAttachmentGrp(), "DM", dmType.getBusinessUnit());
                     addNotificationTemplatesForType(dmType, notificationTemplates);
 
@@ -136,7 +135,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
 
 
                     customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, dmTypeMigrationDTO,
-                            dmType.getDmTypeCode(), dmType.getDmTypePk(), 1, "DM",
+                            dmType.getDmTypeCode(), dmType.getDmTypePk(), 1, 1, "DM",
                             screensForUILayout, dmType.getBusinessUnit(), businessUnitList);
 
                     resultantMigrationDTO.getDmTypeList().add(dmTypeMigrationDTO);
@@ -166,8 +165,8 @@ public class DmTypeMigrationService extends BaseMigrationService {
         }
     }
 
-    private String getMemoText(long mtsn, String businessUnit) {
-        if (mtsn > 0) {
+    private String getMemoText(Long mtsn, String businessUnit) {
+        if (mtsn != null && mtsn > 0) {
             return memoService.getMemoText(new MemoRequestDTO("DM", "A", mtsn), businessUnit).getMemoHtml();
         }
         return null;
@@ -266,6 +265,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                         dmType.getDmTypeCode(),
                         dmType.getDmTypePk(),
                         1,
+                        1,
                         dmType.getBusinessUnit(),
                         dmType.getRevisionDate(),
                         dmTypeMigrationDTO.getgUiCustomRecords(),
@@ -311,7 +311,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
         dmType.setRptHeader(validateImportedRecord(importTracker.getRecordMapForImport().getDmProcessReportMap(),
                 dmType.getRptHeader(), dmType.getRptHeader()));
         if (!StringHelper.isNullorEmpty(dmTypeMigrationDTO.getDmTypeCommentText())) {
-            memoService.saveMemoHtml("DM", businessUnit, dmTypeMigrationDTO.getDmTypeCommentText(), 0L);
+            dmType.setCommentsMtsn(memoService.saveMemoHtml("DM", businessUnit, dmTypeMigrationDTO.getDmTypeCommentText(), 0L));
         }
         dmType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, dmType.getAttachmentGrp(), "DM", srcBusinessUnit));
         dmTypeDAO.saveOrUpdateDmType(dmType);

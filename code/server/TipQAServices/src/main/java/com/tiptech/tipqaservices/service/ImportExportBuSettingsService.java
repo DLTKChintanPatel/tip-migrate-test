@@ -107,6 +107,8 @@ import com.tiptech.tipqaservices.service.migration.CaTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.DmCategoryCodeMigrationService;
 import com.tiptech.tipqaservices.service.migration.DmProcessReportMigrationService;
 import com.tiptech.tipqaservices.service.migration.DmTypeMigrationService;
+import com.tiptech.tipqaservices.service.migration.GtToolFamilyMigrationService;
+import com.tiptech.tipqaservices.service.migration.GtTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.NotificationTemplateMigrationService;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.FileUtils;
@@ -120,6 +122,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -213,6 +216,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private ApqTypeMigrationService apqTypeMigrationService;
+
+    @Autowired
+    private GtTypeMigrationService gtTypeMigrationService;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -616,7 +622,7 @@ public class ImportExportBuSettingsService {
         }
     }
 
-    private void exportDataFromDbToMigrationDto(ResultantMigrationDTO migrationDTO, ExportTracker exportTracker) {
+    private void exportDataFromDbToMigrationDto(ResultantMigrationDTO migrationDTO, ExportTracker exportTracker) throws SQLException {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(exportTracker.getBusinessUnit());
         dmTypeMigrationService.exportBatch(migrationDTO,
                 exportTracker,
@@ -625,16 +631,23 @@ public class ImportExportBuSettingsService {
         );
 
         apqTypeMigrationService.exportBatch(migrationDTO, exportTracker, new HashSet<>(exportTracker.getRequestParams().getApqTypeList()), businessUnitList);
+
+        gtTypeMigrationService.exportBatch(migrationDTO,
+                exportTracker,
+                new HashSet<>(exportTracker.getRequestParams().getGtTypeList()),
+                businessUnitList
+        );
         // TODO: export types
     }
 
     private void importDataFromMigrationDtoToDb(ResultantMigrationDTO migrationDTO, ImportTracker importTracker) {
         dmTypeMigrationService.importAllDmType(importTracker, migrationDTO);
         apqTypeMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+        gtTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, migrationDTO);
         // TODO: import types
     }
 
-    public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws IOException {
+    public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws IOException, SQLException {
         ExportTracker tracker = new ExportTracker();
         tracker.setRequestParams(req);
         tracker.setBusinessUnit(req.getBusinessUnit());
@@ -799,7 +812,7 @@ public class ImportExportBuSettingsService {
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GProcessCodes, GProcessCodes.class, ResultantMigrationDTO::setgProcessCodesList, RecordMapForImport::setProcessCodesMap, GProcessCodes::getProcessCode);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GStandardText, GStandardText.class, ResultantMigrationDTO::setgStandardTextList, RecordMapForImport::setStandardTextMap, GStandardText::getShortDesc);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateUpper, CaTaskPlanTemplateUpper.class, ResultantMigrationDTO::setCaTaskPlanTemplateUpperList, RecordMapForImport::setCaTaskPlanTempMap, CaTaskPlanTemplateUpper::getTemplateName);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily, GtToolFamily.class, ResultantMigrationDTO::setGtToolFamilyList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily, GtToolFamily.class, ResultantMigrationDTO::setGtToolFamilyList, RecordMapForImport::setGtToolFamilyMap, GtToolFamilyMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom, GtStockRoom.class, ResultantMigrationDTO::setGtStockRoomList, null, null);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport, CaProcessReport.class, ResultantMigrationDTO::setCaProcessReportList, RecordMapForImport::setCaProcessReportMap, CaProcessReport::getCaRptType);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO, MigrationAttachmentDTO.class, ResultantMigrationDTO::setAttachments, null, null);
@@ -808,7 +821,7 @@ public class ImportExportBuSettingsService {
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CustomElementDTO, CustomElementDTO.class, ResultantMigrationDTO::setCustomElementsList, null, null);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.DmType, DmTypeMigrationDTO.class, ResultantMigrationDTO::setDmTypeList, RecordMapForImport::setDmTypeMap, DmTypeMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ApqType, ApqTypeMigrationDTO.class, ResultantMigrationDTO::setApqTypeList, null, null);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtType, GtTypeMigrationDTO.class, ResultantMigrationDTO::setGtTypeList, RecordMapForImport::setGtTypeMap, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtType, GtTypeMigrationDTO.class, ResultantMigrationDTO::setGtTypeList, RecordMapForImport::setGtTypeMap, GtTypeMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CaType, CaTypeMigrationDTO.class, ResultantMigrationDTO::setCaTypeList, RecordMapForImport::setCaTypeMap, CaTypeMigrationService::getKey);
 
         System.out.println(migrationDTO);

@@ -14,7 +14,6 @@ import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -86,11 +85,11 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
     }
 
     private void getAndSetAllMemoTexts(DmProcessReport dmProcessReport) {
-        if (dmProcessReport.getPageHeaderMtsn() > 0) {
+        if (dmProcessReport.getPageHeaderMtsn() != null && dmProcessReport.getPageHeaderMtsn() > 0) {
             MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("DM", "A", dmProcessReport.getPageHeaderMtsn()), dmProcessReport.getBusinessUnit());
             dmProcessReport.setPageHeaderText(resp.getMemoHtml());
         }
-        if (dmProcessReport.getPageFooterMtsn() > 0) {
+        if (dmProcessReport.getPageFooterMtsn() != null && dmProcessReport.getPageFooterMtsn() > 0) {
             MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("DM", "A", dmProcessReport.getPageFooterMtsn()), dmProcessReport.getBusinessUnit());
             dmProcessReport.setPageFooterText(resp.getMemoHtml());
         }

@@ -1,4 +1,4 @@
-// LINT_TAG D8A7FABAF4AAE4490980748E1650D6821B1863DAEC56A23798F9ABD4354788E4
+// LINT_TAG A9C8B7885C1C17FC3720A7F1F246E52D700D4CB378B76026ED0688E1FD9C9ED6
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
 import java.util.HashMap;
@@ -46,6 +47,7 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<GFactoryCode>> factoryCodeMap = new HashMap<>();
     private Map<String, RecordAndStatus<CaTaskPlanTemplateUpper>> caTaskPlanTempMap = new HashMap<>();
     private Map<String, RecordAndStatus<CaProcessReport>> caProcessReportMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GtToolFamily>> gtToolFamilyMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -216,5 +218,13 @@ public class RecordMapForImport {
 
     public void setCaProcessReportMap(Map<String, RecordAndStatus<CaProcessReport>> caProcessReportMap) {
         this.caProcessReportMap = caProcessReportMap;
+    }
+
+    public Map<String, RecordAndStatus<GtToolFamily>> getGtToolFamilyMap() {
+        return gtToolFamilyMap;
+    }
+
+    public void setGtToolFamilyMap(Map<String, RecordAndStatus<GtToolFamily>> gtToolFamilyMap) {
+        this.gtToolFamilyMap = gtToolFamilyMap;
     }
 }

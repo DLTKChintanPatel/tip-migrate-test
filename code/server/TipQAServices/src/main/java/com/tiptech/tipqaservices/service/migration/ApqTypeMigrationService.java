@@ -1,4 +1,4 @@
-// LINT_TAG 660ABF1D18FAB1133411D3F633FD3828B2DBF5632F44F62CC3317BBCB338047
+// LINT_TAG 1F13C88FD98445E76DEEA44997CEC36C24F3B99375E08FEDE71C92627EE2A909
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -184,6 +184,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                 apqType.getType(),
                 apqType.getApqTypePk(),
                 apqType.getTypeRev(),
+                apqType.getTypeRev(),
                 "APQ",
                 screensForUILayout,
                 apqType.getBusinessUnit());
@@ -315,6 +316,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                 migrationDTO,
                 apqType.getType(),
                 apqType.getApqTypePk(),
+                apqType.getTypeRev(),
                 apqType.getTypeRev(),
                 apqType.getBusinessUnit(),
                 currentDate,

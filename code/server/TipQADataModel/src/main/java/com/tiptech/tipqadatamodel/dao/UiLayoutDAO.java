@@ -1,4 +1,4 @@
-// LINT_TAG 9F6F985D26C5A90C32F38E915E9EEDE6A0B402335D92E6CD99FE2ECB44A455F2
+// LINT_TAG 338619969125D6EE47D0F711A19E0D2781D6837F30EE96A4E440D8E33D22912
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,8 +69,8 @@ public class UiLayoutDAO extends BaseDAO{
         cr.add(Restrictions.eq("typeCode", typeCode));
         cr.add(Restrictions.eq("typeRev", typeRev));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GUiLayout gUILayout = (GUiLayout)cr.uniqueResult();
         if (gUILayout == null) {
+        GUiLayout gUILayout = (GUiLayout)cr.uniqueResult();
             gUILayout = new GUiLayout();
             gUILayout.setScreenName(screenName);
             gUILayout.setTypeCode(typeCode);

@@ -1,4 +1,4 @@
-// LINT_TAG 30F4ADD71FF6F946D81A8A9BDB2A29B3543573C4EC48E2B73858609C7E11B4A8
+// LINT_TAG 613C66C983A8779EEC61042CE96E7C89DD05958DFE6EB12D4880700F1EBDA7BE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -173,7 +173,8 @@ public class CustomElementMigrationService extends BaseMigrationService {
 
     public void saveCustomElementRelRecordsAndUILayout(ResultantMigrationDTO migrationDTO, String typeCode,
                                             long typePk,
-                                            long typeRev,
+                                            long typeRevForCustomRecord,
+                                            long typeRevForUiLayout,
                                             String businessUnit,
                                             Date currentDate,
                                             GUiCustomRecords gUiCustomRecords,
@@ -186,7 +187,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
 
             gUiCustomRecords.setGUiCustomRecordsPk(0);
             gUiCustomRecords.setModuleFk(typePk);
-            gUiCustomRecords.setModuleRev(typeRev);
+            gUiCustomRecords.setModuleRev(typeRevForCustomRecord);
             gUiCustomRecords.setRevision(isNull(lastRec) ? 1 : lastRec.getRevision() + 1);
             gUiCustomRecords.setDateModified(currentDate);
             gUiCustomRecords.setWhoModified(userInfo.getLoginId());
@@ -210,7 +211,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
             // UI Layouts
             for (GUiLayoutDTO dto : gUiLayoutDTOS) {
                 String modifiedLayoutString = uiLayoutService.replaceOldIdtoNewIdOfCustomElements(dto.getLayout(), importTracker.getElementExportIdToImportId());
-                uiLayoutDAO.saveOrUpdateUILayout(userInfo.getLoginId(), dto.getScreenName(), typeCode, typeRev, businessUnit, modifiedLayoutString);
+                uiLayoutDAO.saveOrUpdateUILayout(userInfo.getLoginId(), dto.getScreenName(), typeCode, typeRevForUiLayout, businessUnit, modifiedLayoutString);
             }
         }
     }
@@ -220,7 +221,8 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                                BaseUiLayoutMigrationDTO typeMigrationDTO,
                                                String type,
                                                long moduleFk,
-                                               long moduleRev,
+                                               long typeRevForCustomRecord, //typeRevForCustomRecord and typeRevForUiLayout can be different
+                                               long typeRevForUiLayout,
                                                String moduleName,
                                                List<String> uiScreenNames,
                                                String businessUnit,
@@ -228,7 +230,8 @@ public class CustomElementMigrationService extends BaseMigrationService {
         CustomElementsRelDTO relation = customDataCaptureService.getCustomElementsRelData(
                 type,
                 moduleFk,
-                moduleRev, // always 1 as per iframe code
+                typeRevForCustomRecord,
+                typeRevForUiLayout,
                 moduleName,
                 uiScreenNames,
                 businessUnit);

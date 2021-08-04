@@ -1,4 +1,4 @@
-// LINT_TAG 82F9E52349E4EE46CA993C7B1D5AB324FBC80FED956E2B64C207D77EC53C72CF
+// LINT_TAG B4F56ED02E401577683123DEA833A215A283E03CB63CF7E16072FDC240AC0C6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,10 +13,14 @@ import com.tiptech.tipqadatamodel.domain.GtTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -24,6 +28,8 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import static org.springframework.beans.BeanUtils.copyProperties;
+
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -1146,5 +1152,50 @@ public class GtTypeDOA extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "gtype", gtypeList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(GtType.class, conditions);
+    }
+
+    public Map<String, RecordIdentityInfo> getGtTypeHistIdentityInfo(List<String> businessUnitList, List<String> gtTypes) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT MAX(TYPE_REV) AS MAXREV, GTYPE, BUSINESS_UNIT FROM GT_TYPE_HIST WHERE GTYPE IN :gtTypes AND BUSINESS_UNIT IN :businessUnitList GROUP BY GTYPE, BUSINESS_UNIT");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.addScalar("GTYPE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.setParameterList("gtTypes", gtTypes);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for(Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L: (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+    public Map<String, RecordIdentityInfo> getGtTypeIdentityInfo(List<String> businessUnitList, List<String> gtTypes) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT TYPE_REV, GTYPE, BUSINESS_UNIT, GT_TYPE_PK FROM GT_TYPE WHERE GTYPE IN :gtTypes AND BUSINESS_UNIT IN :businessUnitList");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("gtTypes", gtTypes);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.addScalar("TYPE_REV", StandardBasicTypes.LONG);
+        query.addScalar("GTYPE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.addScalar("GT_TYPE_PK", StandardBasicTypes.LONG);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for(Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L: (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            identityInfo.setPk(element[3] == null ? 0L: (Long)element[3]);
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
     }
 }

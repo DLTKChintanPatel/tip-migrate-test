@@ -1,4 +1,4 @@
-// LINT_TAG A6D4211DA2AF459E32CDE1EE6B92BE7E30C2069EDE1BA834B678ED64E117B13E
+// LINT_TAG 2E077BB1DCE25D2D78690B0B2BACC27C5C1EC773316E4D10FA0CC4E00E04DB2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -462,7 +462,7 @@ public class DMTypeDAO extends BaseDAO{
     }
     public Map<String, RecordIdentityInfo> getDmTypeIdentityInfo(List<String> businessUnit, List<String> dmTypes) {
         StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT REVISION, DM_TYPE_CODE, BUSINESS_UNIT, DM_TYPE_PK FROM DM_TYPE_HIST WHERE DM_TYPE_CODE IN :dmTypeCode AND BUSINESS_UNIT IN :businessUnit");
+        sql.append(" SELECT REVISION, DM_TYPE_CODE, BUSINESS_UNIT, DM_TYPE_PK FROM DM_TYPE WHERE DM_TYPE_CODE IN :dmTypeCode AND BUSINESS_UNIT IN :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("dmTypeCode", dmTypes);

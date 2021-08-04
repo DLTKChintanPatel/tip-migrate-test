@@ -1,30 +1,19 @@
-// LINT_TAG A0876C606E37F61478B1DB3ACD6F380C0F419A4F8E6A9856A4C0752A8F87123
+// LINT_TAG 586643DFBECC177C092E656A2DCBB0C4B8524CA1FF92836620908B481D5AE9DF
 package com.tiptech.tipqaservices.service.migration;
 
-import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
-import com.tiptech.tipqadatamodel.domain.DmType;
-import com.tiptech.tipqadatamodel.domain.DmTypeExt;
-import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
-import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeExt;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.migration.DmTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.GtTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
-import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -113,16 +102,18 @@ public class GtTypeMigrationService extends BaseMigrationService {
                 for (GtType typeObj : typeObjList) {
                     GtTypeMigrationDTO typeMigrationDTO = new GtTypeMigrationDTO();
                     typeMigrationDTO.setGtType(typeObj);
+
                     typeMigrationDTO.setCommentsMtsnText(getMemoText(typeObj.getCommentsMtsn(), typeObj.getBusinessUnit()));
                     typeMigrationDTO.setCertReportMtsnText(getMemoText(typeObj.getCertReportMtsn(), typeObj.getBusinessUnit()));
                     attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, typeObj.getAttachmentGrp(), moduleName, typeObj.getBusinessUnit());
+
                     addNotificationTemplatesForType(typeObj, notificationTemplates);
 
                     if (!StringHelper.isNullorEmpty(typeObj.getToolFamily())) {
                         toolFamilies.add(typeObj.getToolFamily());
                     }
                     customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, typeMigrationDTO,
-                            typeObj.getGtype(), typeObj.getGtTypePk(), 1, moduleName,
+                            typeObj.getGtype(), typeObj.getGtTypePk(), typeObj.getTypeRev(),1, moduleName,
                             screensForUILayout, typeObj.getBusinessUnit(), businessUnitList);
 
                     resultantMigrationDTO.getGtTypeList().add(typeMigrationDTO);
@@ -152,11 +143,130 @@ public class GtTypeMigrationService extends BaseMigrationService {
         }
     }
 
-    private String getMemoText(long mtsn, String businessUnit) {
-        if (mtsn > 0) {
+    private String getMemoText(Long mtsn, String businessUnit) {
+        if (mtsn != null && mtsn > 0) {
             return memoService.getMemoText(new MemoRequestDTO(moduleName, "A", mtsn), businessUnit).getMemoHtml();
         }
         return null;
     }
 
+    public void importAllFromResultantMigrationDTO(ImportTracker tracker, ResultantMigrationDTO migrationDTO) {
+        List<GtTypeMigrationDTO> recordList = migrationDTO.getGtTypeList();
+        if (!tracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && recordList != null
+                && !recordList.isEmpty()) {
+            tracker.getImportedNodeSet().add(ImportExportKeyForList);
+            try {
+                importRecordInBatch(tracker, migrationDTO, recordList);
+            } catch (Exception ex) {
+                tracker.getMigrationLoggerService()
+                        .error("Error occurred while processing DM types", ex);
+            }
+        }
+    }
+
+    private void importRecordInBatch(ImportTracker importTracker,
+                                     ResultantMigrationDTO migrationDTO,
+                                     List<GtTypeMigrationDTO> templateList) {
+        List<String> types = templateList.stream().map(GtTypeMigrationDTO::getGtType).map(GtType::getGtype).collect(Collectors.toList());
+        Map<String, RecordIdentityInfo> pkMap = gtTypeDOA.getGtTypeIdentityInfo(importTracker.getConfiguration().getBusinessUnitList(), types);
+        Map<String, RecordIdentityInfo> typeRevAndBuMap = gtTypeDOA.getGtTypeHistIdentityInfo(importTracker.getConfiguration().getBusinessUnitList(), types);
+        importChildEntityRecords(importTracker, migrationDTO);
+        for (GtTypeMigrationDTO gtTypeMigrationDTO : templateList) {
+            importSingleType(importTracker, migrationDTO, gtTypeMigrationDTO, pkMap, typeRevAndBuMap);
+        }
+    }
+
+    private void importChildEntityRecords(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) {
+        try {
+            notificationTemplateMigrationService.importAllNotificationTemplates(migrationDTO, importTracker, importTracker.getConfiguration().getBusinessUnitList());
+            gtToolFamilyMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    private void importSingleType(ImportTracker importTracker,
+                                  ResultantMigrationDTO resultantMigrationDTO,
+                                  GtTypeMigrationDTO typeMigrationDTO,
+                                  Map<String, RecordIdentityInfo> pkMap,
+                                  Map<String, RecordIdentityInfo> typeRevAndBuMap) {
+        GtType typeObj = typeMigrationDTO.getGtType();
+        RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getGtTypeMap(), getKey(typeMigrationDTO), typeMigrationDTO);
+        RecordIdentityInfo pkInfo = pkMap.getOrDefault(typeObj.getGtype(), null);
+        RecordIdentityInfo revInfo = typeRevAndBuMap.getOrDefault(typeObj.getGtype(), null);
+        ImportTracker.OPERATION_TYPE operationType = getOperationType(pkInfo != null && pkInfo.getPk() > 0, importTracker);
+        try {
+            if (operationType == null) {
+                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                importTracker.logDuplicate(recordType, getRecordDetails(typeMigrationDTO.getGtType()));
+            } else {
+                importTypeMainRecord(typeMigrationDTO, pkInfo, revInfo, importTracker, operationType);
+                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
+                        resultantMigrationDTO,
+                        typeObj.getGtype(),
+                        typeObj.getGtTypePk(),
+                        typeObj.getTypeRev(),
+                        1,
+                        typeObj.getBusinessUnit(),
+                        typeObj.getRevDate(),
+                        typeMigrationDTO.getgUiCustomRecords(),
+                        typeMigrationDTO.getgUiRecordsToElementsList(),
+                        typeMigrationDTO.getgUiLayoutList(),
+                        importTracker);
+            }
+        } catch (Throwable ex) {
+            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+            ex.printStackTrace();
+        }
+    }
+
+    private void importTypeMainRecord(GtTypeMigrationDTO typeMigrationDTO, RecordIdentityInfo pkInfo, RecordIdentityInfo revInfo,
+                                      ImportTracker importTracker, ImportTracker.OPERATION_TYPE operationType) throws Throwable {
+        GtType typeObj = typeMigrationDTO.getGtType();
+        String srcBusinessUnit = typeObj.getBusinessUnit();
+        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE && pkInfo != null) {
+            typeObj.setGtTypePk(pkInfo.getPk());
+        } else {
+            typeObj.setGtTypePk(0);
+        }
+        String businessUnit = importTracker.getConfiguration().getBusinessUnit();
+        long revision = 1;
+        if (revInfo != null) {
+            revision = revInfo.getRevision() + 1;
+            businessUnit = revInfo.getBusinessUnit();
+        }
+
+        typeObj.setTypeRev(revision);
+        typeObj.setBusinessUnit(businessUnit);
+        GtTypeExt ext = typeObj.getGtTypeExt();
+        if (ext != null) {
+            ext.setGtType(typeObj);
+            ext.setGtTypePk(typeObj.getGtTypePk());
+            ext.setBusinessUnit(typeObj.getBusinessUnit());
+            ext.setNotiTempltEscalation(validateNotificationTemplate(ext.getNotiTempltEscalation(), importTracker));
+            ext.setGtPrgNotifTemplt(validateNotificationTemplate(ext.getGtPrgNotifTemplt(), importTracker));
+            ext.setNotiTempltWarnUser(validateNotificationTemplate(ext.getNotiTempltWarnUser(), importTracker));
+        }
+        typeObj.setRevDate(dateUtils.getCurrentDBDate());
+        typeObj.setWhoModified(utilService.getCurrentLoginId());
+        typeObj.setToolFamily(validateImportedRecord(importTracker.getRecordMapForImport().getDmProcessReportMap(),
+                typeObj.getToolFamily(), typeObj.getToolFamily()));
+        if (!StringHelper.isNullorEmpty(typeMigrationDTO.getCommentsMtsnText())) {
+            typeObj.setCommentsMtsn(memoService.saveMemoHtml(moduleName, businessUnit, typeMigrationDTO.getCommentsMtsnText(), 0L));
+        }
+        if (!StringHelper.isNullorEmpty(typeMigrationDTO.getCertReportMtsnText())) {
+            typeObj.setCertReportMtsn(memoService.saveMemoHtml(moduleName, businessUnit, typeMigrationDTO.getCertReportMtsnText(), 0L));
+        }
+        typeObj.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, typeObj.getAttachmentGrp(), moduleName, srcBusinessUnit));
+        gtTypeDOA.saveOrUpdateGtType(typeObj, typeObj.getGtTypePk() == 0);
+        importTracker.logSaveSuccessful(recordType, getRecordDetails(typeObj), operationType);
+    }
+
+    private String validateNotificationTemplate(String template, ImportTracker tracker) {
+        return validateImportedRecord(tracker.getRecordMapForImport().getNotificationTemplateMap(),
+                NotificationTemplateMigrationService.getKey(template, moduleName),
+                template);
+    }
 }
