@@ -1,4 +1,4 @@
-// LINT_TAG 5667A3BB641044E7A959C2E1395EA8FB965873A344EEBE79BEF06465253B36BF
+// LINT_TAG 6353F94E6F6AB89A0E26540BC08FFEEB9AA40CB18F7F7478821E99176049E9FD
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1931,11 +1931,16 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     pepareCharDimProperties() {
-        let charDimProperties = JSON.parse(this.critRecord.charDimensionProperties);
-        this.critRecord.dimXMax = charDimProperties.dimXMax;
-        this.critRecord.dimXMin = charDimProperties.dimXMin;
-        this.critRecord.dimYMax = charDimProperties.dimYMax;
-        this.critRecord.dimYMin = charDimProperties.dimYMin;
+        let charDimProperties;
+        if (this.isNullOrEmptyString(this.critRecord.charDimensionProperties)) {
+            charDimProperties = {};
+        } else {
+            charDimProperties = JSON.parse(this.critRecord.charDimensionProperties);
+            this.critRecord.dimXMax = charDimProperties.dimXMax;
+            this.critRecord.dimXMin = charDimProperties.dimXMin;
+            this.critRecord.dimYMax = charDimProperties.dimYMax;
+            this.critRecord.dimYMin = charDimProperties.dimYMin;
+        }
     }
 }
 
