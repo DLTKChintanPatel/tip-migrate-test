@@ -142,6 +142,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
                             caType.getType(),
                             caType.getCaTypePk(),
                             caType.getTypeRev(),
+                            caType.getTypeRev(),
                             "CA",
                             screensForUILayout,
                             caType.getBusinessUnit(),
