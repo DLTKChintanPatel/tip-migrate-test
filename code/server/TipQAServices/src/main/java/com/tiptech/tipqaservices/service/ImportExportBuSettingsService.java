@@ -658,11 +658,12 @@ public class ImportExportBuSettingsService {
         File zipDir = new File(tracker.getTemporaryZipDirPath());
         byte[] zipByteArr;
         if (zipDir.mkdirs() && parentDir.exists() && parentDir.canWrite()) {
-            ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
-            exportDataFromDbToMigrationDto(migrationDTO, tracker);
 
             File zipFile = null;
             try {
+                ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+                exportDataFromDbToMigrationDto(migrationDTO, tracker);
+
                 exportFilesIntoZip(tracker.getTemporaryZipDirPath(), migrationDTO);
 
                 ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(tracker.getTemporaryZipDirPath() + ".zip"));
