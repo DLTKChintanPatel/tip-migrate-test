@@ -42,6 +42,8 @@ BEGIN
             NULL;
         END;
 		
+		Execute Immediate 'UPDATE SR_RECEIVER SET RECEIVER_NUM = ''N/A'' WHERE RECEIVER_NUM IS NULL';
+	  
 		BEGIN
             Execute Immediate 'ALTER TABLE SR_RECEIVER MODIFY RECEIVER_NUM VARCHAR2(50 CHAR) NOT NULL';
         EXCEPTION
