@@ -10856,3 +10856,4 @@ Y_DIM=Y Dim.
 ACTUAL_X=Actual X
 ACTUAL_Y=Actual Y
 TRUE_POSITION_OF_HOLE=True Position of Hole
+THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED=The imported image's resolution is not supported for the following reasons: Image does not meet Minimum Requirements of 1024*768

@@ -1,4 +1,4 @@
-// LINT_TAG EA70EBA5D07C20B1892140D80FD5C59217D499F273AC243C0B58AAFAD30E551F
+// LINT_TAG 96082C625E261264996DCD64200E54E5D0988FF93712589B3D872EABC772ACE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1018,7 +1018,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
             
             if (StringUtils.isNotEmpty(customer)) {
-                sql.append(" AND (RIC.CUSTOMER_NUMBER = :restrictCustomer \n");
+                sql.append(" AND (RIC.CUSTOMER_NUMBER = :restrictCustomer ) \n");
             }
             
             if (StringUtils.isNotEmpty(request.getFirstarticle())) {

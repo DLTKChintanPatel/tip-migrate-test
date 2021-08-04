@@ -1,4 +1,4 @@
-// LINT_TAG EBA449FBAD5A40B016BEC4FF95E5133F7E2E8C124D5FE9B537508157A18616C9
+// LINT_TAG 449EF2583EB73EB3A1A1DC837133279B493121EA9AEBB22BB80756999921F9BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,7 +170,9 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataRetrievalMethod = (String) item[45];
             this.machineDataDeviceId = (String) item[46];
             this.machineDataTestName = (String) item[47];
-            this.charDimensionProperties = (String) item[48];
+            if (item.length > 48) {
+                this.charDimensionProperties = (String) item[48];
+            }
         } else {
             this.toleranceType = !isNull(item[36]) ? item[36].toString() : null;
             this.firstarticle = !isNull(item[37]) ? item[37].toString() : null;
