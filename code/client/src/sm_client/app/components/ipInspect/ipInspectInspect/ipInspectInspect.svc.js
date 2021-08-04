@@ -1,4 +1,4 @@
-// LINT_TAG DA3BA5B8AE7F08F2FE7D27545DD8D7D2B8E504864938F594F48696BE783B8113
+// LINT_TAG 55AA190697217063166EF03F801D1AB62B2D38AE203C3A47D9B22CB4E99D5631
 'use strict';
 import $log from 'hlog';
 
@@ -401,12 +401,12 @@ class ipInspectInspectService {
                     } else {
                         container.append(`${""} `);
                     }
-                    if (options.data.gdtPrimary == '#') {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp()"></i>`)($scope));
-                    }
                     if (options.data.measurementType == 'A') {
                         container.addClass('readonly');
                     } else if (options.data.measurementType == 'V') {
+                        if (options.data.gdtPrimary == '#') {
+                            container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp()"></i>`)($scope));
+                        }
                         if (options.data.measure !== null && options.data.measure !== undefined) {
                             if (!options.data.isMeasurementFailed) {
                                 container.addClass('tip-green-background');

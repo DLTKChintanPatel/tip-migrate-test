@@ -20,7 +20,7 @@
                 <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.default()">
                         {{vm.vari[0].DEFAULT}}</button>
-                    <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.complete()">
+                    <button class="btn btn-sm btn-primary" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
                         {{vm.vari[0].COMPLETE}}</button>
                 </div>
                 <div class="col-sm-2" style="margin-left: 0px;margin-right: 0px">
@@ -30,7 +30,7 @@
             </div>
         </div>   
     </div>
-    <div class="row" style="margin-top: 50px;" ng-if="vm.charManagementRecord">
+    <div class="row" style="margin-top: 50px;">
         <div id="tab_identification" class="col-md-12"> 
             <div class="fixed-footer-button" ng-show="!vm.charDimensionPaneVisible">
                 <canvas id="cornerPan"></canvas>

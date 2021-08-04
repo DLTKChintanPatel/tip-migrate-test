@@ -1,4 +1,4 @@
-// LINT_TAG C0DB33FC8D8C329DE5A5B5680BCF0ADFDEB3F898FD2D9D3FFE8B613C2962DD33
+// LINT_TAG A021442BAE0B1AC3A9C2E1B45E53A4ED368E321EA463D6C076A5919A1240108C
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -53,11 +53,8 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         self.scope.$on('CREATE_NEW', () => {
-            self.charManagementRecord = null;
-            self.timeout(() => {
-                self.initUi();
-                self.loadFile(self);
-            }, 10);
+            self.initUi();
+            self.loadFile(self);
         });
 
         self.scope.$on('SAVE_RECORD', () => {
@@ -69,25 +66,26 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         self.scope.$on('RECORD_CHANGED', () => {
-            self.charManagementRecord = null;
-            self.timeout(() => {
-                self.initUi();
-                self.loadData();
-            }, 10);
+            self.initUi();
+            self.loadData();
         });
     }
 
     initUi() {
         this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
         this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
-        this.timeout(() => {
-            this.initDropDownLists();
-            this.initEventListeners();
-            this.initBubbleCanvas();
-            this.initHeaderDrawer();
-            this.getAdditionalDropdownValues();
-            this.setViewOnly();
-        }, 10);
+        if (this.stage) {
+            this.stage.enableDOMEvents(false);
+        }
+        if (this.panZoomInstance) {
+            this.panZoomInstance.dispose();
+        }
+        this.initDropDownLists();
+        this.initEventListeners();
+        this.initBubbleCanvas();
+        this.initHeaderDrawer();
+        this.getAdditionalDropdownValues();
+        this.setViewOnly();
     }
 
     initEventListeners() {
@@ -415,6 +413,7 @@ class CharManagementFormViewController extends CharManagementController {
         stageCanvas.width = self.originalCanvas.width;
         self.fileLoaded = true;
         self.stage = new createjs.Stage("demoCanvas");
+        self.stage.enableDOMEvents(true);
         let bitmap = new createjs.Bitmap(self.originalCanvas);
         self.stage.addChild(bitmap);
         let x, y, width, height, selectCommand;
@@ -2072,11 +2071,16 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     complete() {
-        if (this.validateBubbleAccepted()) {
+        let message = this.validateBubbleAccepted();
+        if (this.isNullOrEmptyString(message)) {
             angular.element("#completeModal").modal("show");
         } else {
-            let message = this.getVariMessage("ONE_OR_MORE_BUBBLES_HAVE_NOT_BEEN_ACCEPTED");
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    if (message != "ONE_OR_MORE_BUBBLES_HAVE_NOT_BEEN_ACCEPTED") {
+                        angular.element("#defaultPopUpModal").modal("show");
+                    }
+                });
         }
     }
 
@@ -2160,7 +2164,22 @@ class CharManagementFormViewController extends CharManagementController {
 
     validateBubbleAccepted() {
         let index = this.domain.bubbleList.findIndex(b => b.bubbleState == "N" && b.bubbleType != "H");
-        return index == -1;
+        if (index != -1) {
+            return "ONE_OR_MORE_BUBBLES_HAVE_NOT_BEEN_ACCEPTED";
+        }
+        if (this.checkIfInspectionTypesEmpty()) {
+            return "NONE_OF_INSPECTION_TYPES_SELECTED";
+        }
+        if (this.checkIfNoMethodSpecified()) {
+            return "PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING";
+        }
+        if (this.checkIfNoQuantityOrPercentageSpecified()) {
+            if (this.charManagementRecord.planCode == 'F') {
+                return "SPECIFY_A_VALID_SAMPLING_QUANTITY";
+            } else {
+                return "SPECIFY_A_VALID_SAMPLING_PERCENTAGE";
+            }
+        }
     }
 
     resetCanvasSize() {
@@ -2250,6 +2269,28 @@ class CharManagementFormViewController extends CharManagementController {
                 });
         });
         return deferred.promise;
+    }
+
+    checkIfInspectionTypesEmpty() {
+        let result = false;
+        if ("F" == this.charManagementRecord.firstarticle && "F" == this.charManagementRecord.lotByLot &&
+            "F" == this.charManagementRecord.periodicInsp && "F" == this.charManagementRecord.engineering &&
+            "F" == this.charManagementRecord.sourceInsp) {
+            result = true;
+        }
+        return result;
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.charManagementRecord.planCode ? true : false;
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.charManagementRecord.planCode == 'F' || this.charManagementRecord.planCode == '%') && (!this.charManagementRecord.percentQty || this.charManagementRecord.percentQty < 1 || Math.ceil(this.charManagementRecord.percentQty) != this.charManagementRecord.percentQty);
+    }
+
+    completeDisabled() {
+        return this.domain.recordEdited || this.isScreenReadOnly || !this.domain.bubbleList || this.domain.bubbleList.length == 0;
     }
 }
 

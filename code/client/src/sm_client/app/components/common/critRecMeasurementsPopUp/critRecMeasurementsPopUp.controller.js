@@ -1,4 +1,4 @@
-// LINT_TAG AB325EFC1C3E692D93CFEAD030998FDF512DEA7E1EDDC2900B50E98CE1C521A9
+// LINT_TAG 8B11C3558DFBA2EE2DA864EE3E61F099413722320D6747D9F2CF4516DDEF275E
 'use strict';
 import ComponentController from '../../components.controller';
 var parentScope = {};
@@ -50,7 +50,7 @@ class CritRecMeasurementPopUpController extends ComponentController {
     }
 
     actualChanged() {
-        this.charDimData.truePosition = 2 * Math.sqrt(Math.pow(this.charDimData.actualX, 2), );
+        this.charDimData.truePosition = (2 * Math.sqrt(Math.pow(this.charDimData.actualX, 2) + Math.pow(this.charDimData.actualY, 2))).toFixed(2);
     }
 }
 

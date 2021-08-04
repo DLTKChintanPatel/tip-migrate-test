@@ -1,4 +1,4 @@
-// LINT_TAG 45E5241B39203D7285780698571A5A07983AB94718CF5CAEAD1B4C970E459A8B
+// LINT_TAG DAC3FD0BECD314A43CCE999CF22363BD8A84CC0CF3B9DF676F464DE525FC6946
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -10,8 +10,8 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
-import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
 
 var inputElem = null;
 
@@ -3406,16 +3406,21 @@ class IpInspectInspectController extends IpInspectController {
     openRecordMeasurementPopUp() {
         this.findFormLoaded.critRecordMeasurement = true;
         this.timeout(() => {
-            openCritRecMeasurementPopUp(this, "IP", this.selectedCriteria.attachment, JSON.parse(this.selectedCriteria.charDimProperties));
+            openCritRecMeasurementPopUp(this, "IP", this.inspectionImage, JSON.parse(this.selectedCriteria.charDimProperties));
         }, 0);
     }
 
     recordMeasurementPopUpOkClicked(value, charDimProperties) {
-        this.selectedCriteria.charDimProperties = charDimProperties;
-        this.selectedCriteria.measure = value != null ? value : null;
-        this.setHasChanged();
-        this.dataModified();
-        this.calculatePassFailQty(this.selectedCriteria.data);
+        if (value != this.selectedCriteria.measure) {
+            this.selectedCriteria.measure = value != null ? value : null;
+            this.setHasChanged();
+            this.dataModified();
+            this.calculatePassFailQty(this.selectedCriteria);
+        }
+        if (this.selectedCriteria.charDimProperties != charDimProperties) {
+            this.selectedCriteria.charDimProperties = charDimProperties;
+            this.dataModified();
+        }
     }
 }
 

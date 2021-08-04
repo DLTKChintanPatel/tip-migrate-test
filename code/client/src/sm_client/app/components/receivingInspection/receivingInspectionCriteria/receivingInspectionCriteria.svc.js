@@ -1,4 +1,4 @@
-// LINT_TAG 5234E1F6177C3FC5202D5FDF49CA0B1AC27735B90D074C9678C80693355CC34A
+// LINT_TAG 3DA9F9607CDC121313972A38856ACC0E4F2739DBBC79623AE6EE00D642D3885E
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -210,15 +210,19 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'measure',
             "dataType":     'string',
             "caption":      lang.VARIABLE_ACTUAL,
-            "cellTemplate": function ( container, options ) {
-                if (options.data.measure != null && options.data.minDecimalPrecision != null) {
-                    container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
+            "allowEditing": allowEdit,
+            "cellTemplate": function (container, options) {
+                if (options.data.measure) {
+                    container.append(`${Number(options.data.measure).toFixed(options.data.minDecimalPrecision)} `);
                 } else {
-                    container[0].innerText = options.data.measure;
+                    container.append(`${""} `);
                 }
-                if ( options.data.measurementType == 'A' ) {
+                if (options.data.measurementType == 'A') {
                     container.addClass('readonly');
                 } else if (options.data.measurementType == 'V') {
+                    if (options.data.gdtPrimary == '#') {
+                        container.append(thisScope.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp()"></i>`)(thisScope.scope));
+                    }
                     if (options.data.measure !== null && options.data.measure !== undefined) {
                         if (!options.data.isMeasurementFailed) {
                             container.addClass('tip-green-background');
@@ -227,8 +231,7 @@ class ReceivingInspectionCriteriaService {
                         }
                     }
                 }
-            },
-            "allowEditing": allowEdit
+            }
         },
         {
             "alignment":    'center',
