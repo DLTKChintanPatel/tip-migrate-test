@@ -1,4 +1,4 @@
-// LINT_TAG 40318362562D29014EFF27702B4A6EA4FFC8F1842A90349700DF79FC9546CB16
+// LINT_TAG 531E63CDE277BA96EB5E622C651CC4EFBD4F73A92117601B61F9244776AC9CAC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1481,7 +1481,12 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     pepareCharDimPropertiesForDB() {
-        let charDimProperties = JSON.parse(this.domain.modifiedCritRecord.charDimensionProperties);
+        let charDimProperties;
+        if (this.isNullOrEmptyString(this.domain.modifiedCritRecord.charDimensionProperties)) {
+            charDimProperties = {};
+        } else {
+            charDimProperties = JSON.parse(this.domain.modifiedCritRecord.charDimensionProperties);
+        }
         if (this.domain.modifiedCritRecord.toleranceType == "P") {
             charDimProperties.dimXMax = this.domain.modifiedCritRecord.dimXMax;
             charDimProperties.dimXMin = this.domain.modifiedCritRecord.dimXMin;

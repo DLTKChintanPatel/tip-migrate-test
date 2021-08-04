@@ -1,4 +1,4 @@
-// LINT_TAG 24522BEDAF5EC17A02ABB0FEE6DB4C0326CE5471B8768D70BA01DC93B081B690
+// LINT_TAG C9FF195B0E54379B4FD8E1218AFECFACA4B45EBDCA4C57812073A80787F9EDEC
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1535,7 +1535,12 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     pepareCharDimPropertiesForDB() {
-        let charDimProperties = JSON.parse(this.domain.modifiedCritRecord.charDimensionProperties);
+        let charDimProperties;
+        if (this.isNullOrEmptyString(this.domain.modifiedCritRecord.charDimensionProperties)) {
+            charDimProperties = {};
+        } else {
+            charDimProperties = JSON.parse(this.domain.modifiedCritRecord.charDimensionProperties);
+        }
         if (this.domain.modifiedCritRecord.toleranceType == "P") {
             charDimProperties.dimXMax = this.domain.modifiedCritRecord.dimXMax;
             charDimProperties.dimXMin = this.domain.modifiedCritRecord.dimXMin;
