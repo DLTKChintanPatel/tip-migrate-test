@@ -1,4 +1,4 @@
-// LINT_TAG 13A2D38C00179BF1215D1357DAE64A4609B43727C7F7E5B1F338AB4EC3F84E6D
+// LINT_TAG 73CF70E2FAE1C8B71E3E93929D71B0296DAA3667DF35539F5150BBC17E15828F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.util;
 import com.beust.jcommander.internal.Maps;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryTypeDTO;
+import org.apache.commons.lang3.StringUtils;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -17,7 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.apache.commons.lang3.StringUtils;
 
 /**
  *
@@ -95,6 +96,7 @@ public final class QueryProcess {
         tempInfo.put("IP", "In-Process Inspection");
         tempInfo.put("RI", "Receiving Inspection");
         tempInfo.put("APQ", "Adv. Product Quality");
+        tempInfo.put("FME", "Failure Mode & Effects");
         queryTypes = Collections.unmodifiableMap(tempInfo);
     }
     
