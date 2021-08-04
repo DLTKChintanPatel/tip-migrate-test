@@ -1,4 +1,4 @@
-// LINT_TAG 304A49F65DE60395423A2B6E743B2CC0D13A002257942D4AC66BB074C448E73A
+// LINT_TAG 96B341B461132982D083016FFA9107FCFFD7A9BAFD116D846F847042B083E64B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3856,11 +3856,11 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         if(req.getDateCreatedFrom() != null) {
             query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());
-        }
-        if(req.getDateCreatedTo() != null) {
-            Date toDate = dateUtils.isDateLessThanMaxDate(req.getDateCreatedTo())
-                    ? dateUtils.addDay(req.getDateCreatedTo(), 1) : req.getDateCreatedTo();
-            query.setParameter("dateCreatedTo", toDate);
+            if(req.getDateCreatedTo() != null) {
+                Date toDate = dateUtils.isDateLessThanMaxDate(req.getDateCreatedTo())
+                        ? dateUtils.addDay(req.getDateCreatedTo(), 1) : req.getDateCreatedTo();
+                query.setParameter("dateCreatedTo", toDate);
+            }
         }
 
         if(!isNullorEmpty(req.getCaNumber())) {
