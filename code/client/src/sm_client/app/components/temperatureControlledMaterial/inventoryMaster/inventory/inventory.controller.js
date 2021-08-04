@@ -1,4 +1,4 @@
-// LINT_TAG E39D042AC06DEFB0AD4DAE754EC98B1AE0C5932B9A58E31F7EFB851CB4151ACA
+// LINT_TAG 304526EF385687B2A58040DF4299BF6A3A84B74C7EC359FA26FED914E728FBC2
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -33,7 +33,7 @@ class inventoryController extends InventoryMasterController {
         this.memoText = '';
         this.findFormLoaded = {};
         this.poNumChanged = false;
-        this.isCompletedReceiverWarningOpen = false;
+        this.receiverNumberList = null;
 
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
@@ -425,10 +425,8 @@ class inventoryController extends InventoryMasterController {
             "numberOfCopies":     this.domain.numberOfCopies
         };
 
-        self.queryCurrentReceiverNumber(data => {
-            let receiverData = data.data.receiverList && data.data.receiverList.length > 0 ? data.data.receiverList[0] : {};
-            if (receiverData.inspStatus && receiverData.inspStatus.toUpperCase() == "C") {
-                self.isCompletedReceiverWarningOpen = true;
+        self.queryCurrentReceiverNumber(receiverData => {
+            if (receiverData && receiverData.inspStatus.toUpperCase() == "C") {
                 self.completedReceiverWarning();
             } else {
                 self.formateBeforeSaving(params);
@@ -923,22 +921,37 @@ class inventoryController extends InventoryMasterController {
     }
 
     queryCurrentReceiverNumber(onQuerySuccess) {
-        let receiverQueryParams = {
-            "receiverNumber":  this.record.receiverNumber,
-            "businessUnit":    this.record.businessUnit || this.userData.businessUnit,
-            "isNotTraceble":   false,
-            "isSerialized":    false,
-            "isLotControlled": false
-        };
+        if (!this.receiverNumberList) {
+            let receiverQueryParams = {
+                "receiverNumber":  "",
+                "businessUnit":    this.record.businessUnit || this.userData.businessUnit,
+                "isNotTraceble":   false,
+                "isSerialized":    false,
+                "isLotControlled": false
+            };
 
-        this.dataService.findReceiverList( receiverQueryParams ).then( data =>{
-            if ( data.data.message ) {
-                this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+            this.dataService.findReceiverList( receiverQueryParams ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.receiverNumberList = data.data.receiverList ? data.data.receiverList : [];
+                    let result = this.receiverNumberList.filter(item => item.receiverNum == this.record.receiverNumber);
+                    if (result.length > 0) {
+                        onQuerySuccess(result[0]);
+                    } else {
+                        onQuerySuccess(null);
+                    }
+                }
+            });
+        } else {
+            let result = this.receiverNumberList.filter(item => item.receiverNum == this.record.receiverNumber);
+            if (result.length > 0) {
+                onQuerySuccess(result[0]);
             } else {
-                onQuerySuccess(data);
+                onQuerySuccess(null);
             }
-        });
+        }
     }
 
     receiverFindFormGridClickOK(selectedRow) {
@@ -964,40 +977,36 @@ class inventoryController extends InventoryMasterController {
     }
 
     findReceiverOnBlur () {
-        if (!this.isCompletedReceiverWarningOpen) {
-            if (this.record && this.record.receiverNumber) {
-                this.queryCurrentReceiverNumber(data => {
-                    let receiverData = data.data.receiverList ? data.data.receiverList[0] : {};
-                    if (receiverData) {
-                        if (receiverData.inspStatus.toUpperCase() == "C") {
-                            this.isCompletedReceiverWarningOpen = true;
-                            this.completedReceiverWarning();
-                        } else {
-                            this.record.receiverNumber = receiverData.receiverNum;
-                            this.record.poNumber = receiverData.poNumber ? receiverData.poNumber.toUpperCase() : receiverData.poNumber;
-                            this.record.poReleaseNum = receiverData.releaseNum;
-                            this.record.poLine = receiverData.lineNumber;
-                            this.record.contract = receiverData.contract;
-                            this.record.project = receiverData.wdsProject;
-                            this.record.supplier = receiverData.supplier;
-                            this.record.siteCode = receiverData.siteCode;
-                            this.record.partNumber = receiverData.partNumber;
-                            if (this.record.partNumber) {
-                                this.getAdditionalPartData();
-                            }
-                            this.getSupplierName(this.record.supplier);
+        if (this.record && this.record.receiverNumber) {
+            this.queryCurrentReceiverNumber(receiverData => {
+                if (receiverData) {
+                    if (receiverData.inspStatus.toUpperCase() == "C") {
+                        this.completedReceiverWarning();
+                    } else {
+                        this.record.receiverNumber = receiverData.receiverNum;
+                        this.record.poNumber = receiverData.poNumber ? receiverData.poNumber.toUpperCase() : receiverData.poNumber;
+                        this.record.poReleaseNum = receiverData.releaseNum;
+                        this.record.poLine = receiverData.lineNumber;
+                        this.record.contract = receiverData.contract;
+                        this.record.project = receiverData.wdsProject;
+                        this.record.supplier = receiverData.supplier;
+                        this.record.siteCode = receiverData.siteCode;
+                        this.record.partNumber = receiverData.partNumber;
+                        if (this.record.partNumber) {
+                            this.getAdditionalPartData();
                         }
+                        this.getSupplierName(this.record.supplier);
                     }
-                });
-            }
-        } else {
-            this.isCompletedReceiverWarningOpen = false;
+                }
+            });
         }
     }
 
     completedReceiverWarning() {
-        this.messageDialogBoxService.show("INVENTORY_MASTER_RECORDS_CANNOT_BE_CREATED_ON_A_COMPLETED_RECEIVER", this.enums.MESSAGE_DIALOG_BOX.OK);
-        angular.element('#receiverNumberFld').focus();
+        this.messageDialogBoxService.show("INVENTORY_MASTER_RECORDS_CANNOT_BE_CREATED_ON_A_COMPLETED_RECEIVER", this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+            this.record.receiverNumber = "";
+            angular.element('#receiverNumberFld').focus();
+        });
     }
 
     findWoOnBlur() {
