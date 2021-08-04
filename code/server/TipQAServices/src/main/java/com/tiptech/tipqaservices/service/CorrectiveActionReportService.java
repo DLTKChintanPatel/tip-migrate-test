@@ -1,4 +1,4 @@
-// LINT_TAG 415A113839E70BA3AEC62F710DC6ED93E6D45B404AC25D9AA9C7581310B08DB6
+// LINT_TAG 4743D1826686659C6F057FA2A10E8BA863ABFF2AA073E9A0C0E717A2340507DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1700,9 +1700,11 @@ public class CorrectiveActionReportService {
         //set date
         DateFormat dfDb = new SimpleDateFormat("yyyy-MM-dd");
         if (request.getDateCreatedFrom() != null) {
+            request.setDateCreatedFrom(DateUtils.truncate(request.getDateCreatedFrom()));
             request.setDateFrom(dfDb.format(request.getDateCreatedFrom()));
         }
         if (request.getDateCreatedTo() != null) {
+            request.setDateCreatedTo(DateUtils.getLastTimeOfDate(request.getDateCreatedTo()));
             request.setDateTo(dfDb.format(request.getDateCreatedTo()));
         }
 
@@ -2005,6 +2007,12 @@ public class CorrectiveActionReportService {
             request.setCustomerNumber(userInfo.getRestrictCustomer());
         }
 
+        if (request.getDateOfActionFrom() != null) {
+            request.setDateOfActionFrom(DateUtils.truncate(request.getDateOfActionFrom()));
+        }
+        if (request.getDateOfActionTo() != null) {
+            request.setDateOfActionTo(DateUtils.getLastTimeOfDate(request.getDateOfActionTo()));
+        }
         List<CaAgingGroupDTO> agingGroupData = correctiveActionDAO.getCaAging(request, businessUnits, groupByMap);
         JRBeanCollectionDataSource caAgingGroupDataSource = new JRBeanCollectionDataSource(agingGroupData);
 
@@ -2098,6 +2106,12 @@ public class CorrectiveActionReportService {
         businessUnits.add(request.getBusinessUnit());
 
         businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if (request.getCaDateCreatFrom() != null) {
+            request.setCaDateCreatFrom(DateUtils.truncate(request.getCaDateCreatFrom()));
+        }
+        if (request.getCaDateCreatTo() != null) {
+            request.setCaDateCreatTo(DateUtils.getLastTimeOfDate(request.getCaDateCreatTo()));
+        }
         List<CaListingCaTypeDTO> listingData = correctiveActionDAO.getCaListing(request, businessUnits);
         JRBeanCollectionDataSource caListingGroupDataSource = new JRBeanCollectionDataSource(listingData);
 
@@ -2319,6 +2333,12 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     public ReportResponseDTO fillCaResponsePendingReport(String compiledReportFilePath,
                                                          CAResponsePendingRequestDTO request) throws Exception {
         ArrayList<CaResponsePendingResponseDTO> caResponsePendingReport = new ArrayList<>();
+        if (request.getDateCreatedFrom() != null) {
+            request.setDateCreatedFrom(DateUtils.truncate(request.getDateCreatedFrom()));
+        }
+        if (request.getDateCreatedTo() != null) {
+            request.setDateCreatedTo(DateUtils.getLastTimeOfDate(request.getDateCreatedTo()));
+        }
         caResponsePendingReport.addAll(correctiveActionDAO.getCaResponsePending(request));
         JRBeanCollectionDataSource caResponsePendingDataSource = new JRBeanCollectionDataSource(
                 caResponsePendingReport);

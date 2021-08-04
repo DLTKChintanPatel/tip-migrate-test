@@ -1,7 +1,11 @@
-// LINT_TAG 72D21C79A39B1F44F5E6C91110681FBFC059B792B6F2E4CDFA294C1DCB018C91
+// LINT_TAG 55146AF2C238646E5B288F9C2A18A640C930150A514D9E6EB30179691A78F0F7
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
@@ -10,7 +14,11 @@ public class CAResponsePendingRequestDTO {
     private Correct correct;
     private List<String> caType;
     private List<String> caStatus;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateCreatedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCreatedTo;
     private boolean showSqlQuery;
     private boolean isIsReportTypePDF;
