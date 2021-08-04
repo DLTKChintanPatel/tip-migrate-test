@@ -1,4 +1,4 @@
-// LINT_TAG EB1EE09FBF617BD512BBD7FED154FC0739B3B4CE8BD1FDB8191A6A9FD60B20BB
+// LINT_TAG 4A18001DCE4A187D480A9835A7EC7FDE4620A680FC741C7815CD22652974C5F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,6 +91,7 @@ import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstReviewHist;
@@ -6061,9 +6062,14 @@ public class ShopFloorService {
                 }
             }
 
-            List<SnCustomData> allRecordedData = shopFloorDAO.getCustomDataListBySnsn(minStepSn, businessUnit);
-            if(allRecordedData != null && allRecordedData.size() > 0) {
-                recordsToBeDeleted.addAll(allRecordedData);
+            List<SnCustDataCalcHist> allSnCustCalcHistData = customElementDao.getSnCustCalcHistDataListBySnsn(minStepSn, businessUnit);
+            if(allSnCustCalcHistData != null && allSnCustCalcHistData.size() > 0) {
+                recordsToBeDeleted.addAll(allSnCustCalcHistData);
+            }
+
+            List<SnCustomData> allSnCustomData = shopFloorDAO.getCustomDataListBySnsn(minStepSn, businessUnit);
+            if(allSnCustomData  != null && allSnCustomData .size() > 0) {
+                recordsToBeDeleted.addAll(allSnCustomData );
             }
 
 
