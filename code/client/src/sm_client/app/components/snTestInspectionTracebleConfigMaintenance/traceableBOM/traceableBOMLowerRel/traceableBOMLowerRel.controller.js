@@ -149,7 +149,9 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 let selectedKeys = e.component.getSelectedRowKeys();
                 if (selectedKeys.length == 0 && !self.domain.currentSelectedLowerRecord) {
                     self.domain.currentSelectedLowerRecord = self.domain.traceableBOMLowerGridResults[0];
-                    self.commentsAttachSettings.attachmentGrp = self.domain.currentSelectedLowerRecord.attachmentGrp;
+                    if (self.commentsAttachSettings && self.domain.currentSelectedLowerRecord) {
+                        self.commentsAttachSettings.attachmentGrp = self.domain.currentSelectedLowerRecord.attachmentGrp;
+                    }
                 }
                 self.domain.currentTraceElementStatusRecordIndex = self.domain.traceableBOMLowerGridResults.indexOf(self.domain.currentSelectedLowerRecord);
                 if (self.domain.currentTraceElementStatusRecordIndex >= 0) {
@@ -201,7 +203,9 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 } else {
                     // this.changeSelectedRow();
                 }
-                this.scope.$apply();
+                /*if (!this.scope.$$phase) {
+                    this.scope.$apply();
+                }*/
             });
         };
 
@@ -532,7 +536,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             } else {
                 this.domain.lowerRelSaveDeleteEnabled = true;
             }
-            this.scope.$apply();
+            //this.scope.$apply();
         });
     }
 
