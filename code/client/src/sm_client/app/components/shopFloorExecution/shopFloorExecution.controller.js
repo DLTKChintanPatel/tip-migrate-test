@@ -1,4 +1,4 @@
-// LINT_TAG AC588A98280EBB82BB88B9E67496C464D02A1D67EFD7C123E6288E57E2FA842C
+// LINT_TAG 15B2BD40DF4902C6E14A3E189FCD9C0069345650149809322D0801CCC4FF7965
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13735,7 +13735,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -13745,6 +13745,11 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady - getTimeLapseSerializedBatchSelectGridConfig', e );
             superOnContentReady(e);
+            if (this.domain.timeLapseSerializedBatchPromptFirstLoad) {
+                this.domain.timeLapseSerializedBatchPromptFirstLoad = false;
+                //on first load, set the scrollbar to top to make the whole grid visible from top
+                e.component.getScrollable().scrollTo(0);
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             if (e.currentSelectedRowKeys.length > 0  && (e.currentSelectedRowKeys[0].isAssigned ||
@@ -13887,6 +13892,7 @@ class ShopFloorExecutionController extends ComponentController {
     openTimeLapseWarningBatchSelectPrompt(isSerial) {
         this.domain.isBatchSelectForWarning = true;
         if (isSerial) {
+            this.domain.timeLapseSerializedBatchPromptFirstLoad = true;
             angular.element('#timeLapseSerializedBatchSelectPrompt').modal('show');
         } else {
             angular.element('#timeLapseNonSerializedBatchSelectPrompt').modal('show');
@@ -13950,6 +13956,8 @@ class ShopFloorExecutionController extends ComponentController {
         dataGrid.refresh();
         dataGrid.repaint();
         dataGrid.selectRows(this.domain.currentSelectedTimeLapseBatchRecords);
+
+        this.domain.timeLapseSerializedBatchPromptFirstLoad = true;
 
         angular.element('#timeLapseSerializedBatchSelectPrompt').modal('show');
     }
