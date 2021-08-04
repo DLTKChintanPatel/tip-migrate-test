@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
    mods by: Enosis
-   date: 07/30/2021
+   date: 08/04/2021
    versions: 10.0.0.16
    issue: TWJ-2283
-   desc:  ADD ALW_EDIT_ROUTE_INSP_STEP_ONLY IN SFE_PWADMIN TABLE
+   desc:  Add ALW_EDIT_ROUTE_INSP_STEP_ONLY Column in SFE_PWADMIN table
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210730a';
+  filename := 'o210804a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
