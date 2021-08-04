@@ -1,4 +1,4 @@
-// LINT_TAG 1447813D17BDA71AB33C26A4595500C84294315EA12E06401E8BA85224BDAC78
+// LINT_TAG FB7781480CB0235237760D1AF96F020DCAC4704AD8DA0A13D0BF75BE48C13C80
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1634,7 +1634,8 @@ public class InspectionDAO extends BaseDAO {
                         reqCritApproval,
                         stepOrder,
                         subStepOrder,
-                        inspectionType ) );
+                        inspectionType,
+                        customerNumber) );
 
         NativeQuery query = session.createNativeQuery( sql.toString() );
 
@@ -1656,7 +1657,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     private String buildQueryCriteriaForSpecificCriteria ( String[] processCodes, String reqCritApproval, Long stepOrder,
-            Long stepOrderSub, String inspectionType ) {
+            Long stepOrderSub, String inspectionType, String customerNumber ) {
 
         StringBuilder sb = new StringBuilder( 1024 );
 
@@ -1668,7 +1669,11 @@ public class InspectionDAO extends BaseDAO {
         } else {
             sb.append( " and ((PROCESS_CODE in (:PROCESS_CODE)) or (PROCESS_CODE = :SUB)) " );
         }
-        sb.append( " and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  " );
+        if ( customerNumber == null ) {
+            sb.append( " and ((CUSTOMER_NUMBER IS NULL) or (CUSTOMER_NUMBER =:SUB)) " );
+        } else {
+            sb.append( " and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  " );
+        }
 
         if ( stepOrder == null ) {
             sb.append( " and (STEP_ORDER IS NULL) " );
@@ -1742,7 +1747,9 @@ public class InspectionDAO extends BaseDAO {
         if ( processCodes != null && processCodes.length > 0 ) {
             query.setParameterList( "PROCESS_CODE", processCodes );
         }
-        query.setParameter( "CUSTOMER_NUMBER", customerNumber );
+        if ( customerNumber != null  ) {
+            query.setParameter( "CUSTOMER_NUMBER", customerNumber );
+        }
         if ( stepOrder != null ) {
             query.setParameter( "STEP_ORDER", stepOrder );
         }
