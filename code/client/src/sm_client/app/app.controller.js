@@ -1,4 +1,4 @@
-// LINT_TAG 3FB8454E6A8330D3971D014E4D8B1633C77014BA4E622ADCEB131F7D9EB151AF
+// LINT_TAG B7AF38873B33710CC8E983573EB43609182A65EE50072240B0D38B1C44F72781
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2142,7 +2142,7 @@ class AppController extends ComponentController {
                 break;
             }
             case 'FME': {
-                $("#dmMenuLink").addClass("bold-main-menu");
+                $("#fmeMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getFailureModeEffects(this.vari[0]);
                 break;
             }
@@ -6215,13 +6215,6 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "DM")).length == 0) {
                 modList = modList.filter(row => row.appliesToDm === "T");
                 this.openedModules.push("DM");
-            } else {
-                modList = [];
-            }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
-            if ((this.openedModules.filter(row => row === "FME")).length == 0) {
-                modList = modList.filter(row => row.appliesToFme === "T");
-                this.openedModules.push("FME");
             } else {
                 modList = [];
             }

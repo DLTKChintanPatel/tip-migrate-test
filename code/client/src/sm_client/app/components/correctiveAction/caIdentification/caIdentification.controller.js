@@ -1,4 +1,4 @@
-// LINT_TAG F4F49803EDB090A196B6CA76C1BD3C0E4F2026EBABBB2553A9EF4CCA4FCD687A
+// LINT_TAG CA76140EA1BAD21D1108E275C7A14AB1939687EFF1F9C3A19C07A9CFF432C10C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4341,7 +4341,12 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     createLinkedCaFromFMECallback(caRecord, selectedLetters) {
-        this.stateParams.caDataInfo.parentRecord.fmeTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
+        this.stateParams.caDataInfo.parentRecord.fmeTaskPlanRecordsForCaList.forEach(item => {
+            let foundItem = this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData.find(item1 => item1.fmeTaskPlanPk == item.fmeTaskPlanPk);
+            if (foundItem) {
+                foundItem.canumber = caRecord.canumber;
+            }
+        });
         let request = {
             "fmesn":              this.stateParams.caDataInfo.parentRecord.fmesn,
             "loginId":            this.userData.loginId,

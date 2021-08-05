@@ -1,4 +1,4 @@
-// LINT_TAG 3F5932C1DE6963B8A4336D63BA2FB20B093A55D0032C1BFA18B152ACF75D252E
+// LINT_TAG BDC931663E6C6B51AFD4400682D77F581A3505CDF4B34565A8A53AB36DEA156B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,6 +22,7 @@ import apprGrpRelationOverview from './approvalGroupFormView/apprGrpRelationOver
 import approvalGroupDomain from './approvalGroup.domain';
 import apqLoginIdRelation from './approvalGroupFormView/apqLoginIdRelation/apqLoginIdRelation';
 import rskLoginIdRelation from './approvalGroupFormView/rskLoginIdRelation/rskLoginIdRelation';
+import fmeLoginIdRelation from './approvalGroupFormView/fmeLoginIdRelation/fmeLoginIdRelation';
 
 import 'angular-ui-sortable';
 
@@ -39,7 +40,8 @@ let approvalGroup = angular.module('app.approvalgroup', [
     tmLoginIdRelation.name,
     apprGrpRelationOverview.name,
     apqLoginIdRelation.name,
-    rskLoginIdRelation.name
+    rskLoginIdRelation.name,
+    fmeLoginIdRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
