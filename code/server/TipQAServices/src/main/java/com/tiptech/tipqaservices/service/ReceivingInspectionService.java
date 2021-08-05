@@ -1,4 +1,4 @@
-// LINT_TAG 25F985C4D6F589E088B407279CFB46A4D1FEA2383FDC8382A4A4D2462119793
+// LINT_TAG C75D417A34EE082B3B129E7E4ECEAC6A8E69E1F01300A6232167351B0D89B224
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3438,6 +3438,12 @@ public class ReceivingInspectionService {
                 if(changed) {
                     long newResultMtsn = memosDAO.updateMemo(session, "RI", first.getResultText(), req.getBusinessUnit(), riResultMtsn);
                     receiverResult.setResultMtsn(newResultMtsn);
+                    resultUpdated = true;
+                }
+
+                if (!isNullorEmpty(first.getCharDimensionProperties()) &&
+                        !first.getCharDimensionProperties().equals(receiverResult.getCharDimensionProperties())) {
+                    receiverResult.setCharDimensionProperties(first.getCharDimensionProperties());
                     resultUpdated = true;
                 }
 
