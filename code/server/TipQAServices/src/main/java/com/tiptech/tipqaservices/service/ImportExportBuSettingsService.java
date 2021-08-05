@@ -661,7 +661,7 @@ public class ImportExportBuSettingsService {
 
     private void importDataFromMigrationDtoToDb(ResultantMigrationDTO migrationDTO, ImportTracker importTracker) {
         dmTypeMigrationService.importAllDmType(importTracker, migrationDTO);
-        apqTypeMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+        apqTypeMigrationService.importBatch(importTracker, migrationDTO);
         gtTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, migrationDTO);
         ipTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, migrationDTO);
         caTypeMigrationService.importBatch(importTracker, migrationDTO);

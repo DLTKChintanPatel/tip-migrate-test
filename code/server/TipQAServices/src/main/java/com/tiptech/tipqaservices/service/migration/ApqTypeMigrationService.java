@@ -1,4 +1,4 @@
-// LINT_TAG 8155B71F62AC4EA460BD2E5C699B4800CFFE05A4FCA31D19D6FFD46A24DD2A5E
+// LINT_TAG B6B2DA84A8BD44904DCD804E01A2A7C50FE675CDDAB4A32FCFF13E86A67ECE23
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -296,12 +296,10 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         // Apq Type data
         saveOrUpdateApqType(apqType, apqTypeMigration.getApqTypeCommentText(), currentDate, existingApqTypes, importTracker, operationType);
 
-        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-            // Delete existing relations
-            apqTypeDAO.deleteApprovalGroupRelations(apqType.getType(), apqType.getBusinessUnit());
-            apqTypeDAO.deleteTaskPlanTemplateRelations(apqType.getType(), apqType.getBusinessUnit());
-            apqTypeDAO.deleteProcessReportRelations(apqType.getType(), apqType.getBusinessUnit());
-        }
+        // Delete existing relations
+        apqTypeDAO.deleteApprovalGroupRelations(apqType.getType(), apqType.getBusinessUnit());
+        apqTypeDAO.deleteTaskPlanTemplateRelations(apqType.getType(), apqType.getBusinessUnit());
+        apqTypeDAO.deleteProcessReportRelations(apqType.getType(), apqType.getBusinessUnit());
 
         // Approval Group Relations
         saveApprovalGroupRelations(apqType, apqTypeMigration.getApqApprovals(), currentDate, importTracker);
@@ -336,7 +334,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         }
     }
 
-    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
                 && !isNull(resultantMigrationDTO.getApqTypeList())
                 && !resultantMigrationDTO.getApqTypeList().isEmpty()) {
@@ -344,7 +342,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Date currentDate = dateUtils.getCurrentDBDate();
             importChildEntityRecords(importTracker, resultantMigrationDTO);
-            Map<String, ApqTypeHist> existingApqTypes = getExisitingApqTypeMap(resultantMigrationDTO.getApqTypeList(), businessUnitList);
+            Map<String, ApqTypeHist> existingApqTypes = getExisitingApqTypeMap(resultantMigrationDTO.getApqTypeList(), importTracker.getConfiguration().getBusinessUnitList());
 
             for (ApqTypeMigrationDTO apqTypeMigration : resultantMigrationDTO.getApqTypeList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(
