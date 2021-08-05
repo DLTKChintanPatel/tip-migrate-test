@@ -1,4 +1,4 @@
-// LINT_TAG 2E077BB1DCE25D2D78690B0B2BACC27C5C1EC773316E4D10FA0CC4E00E04DB2B
+// LINT_TAG 96E47B3B38CC4640E8D6AE6B43AE2AE3DEA297ED34EB5719450E56B24BDBB932
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -462,7 +462,9 @@ public class DMTypeDAO extends BaseDAO{
     }
     public Map<String, RecordIdentityInfo> getDmTypeIdentityInfo(List<String> businessUnit, List<String> dmTypes) {
         StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT REVISION, DM_TYPE_CODE, BUSINESS_UNIT, DM_TYPE_PK FROM DM_TYPE WHERE DM_TYPE_CODE IN :dmTypeCode AND BUSINESS_UNIT IN :businessUnit");
+        sql.append(" SELECT DM_TYPE.REVISION, DM_TYPE.DM_TYPE_CODE, DM_TYPE.BUSINESS_UNIT, DM_TYPE.DM_TYPE_PK, DM_TYPE_EXT.DM_TYPE_PK EXT_PK FROM DM_TYPE")
+                .append(" LEFT JOIN DM_TYPE_EXT ON DM_TYPE_EXT.DM_TYPE_PK = DM_TYPE.DM_TYPE_PK")
+        .append(" WHERE DM_TYPE.DM_TYPE_CODE IN :dmTypeCode AND DM_TYPE.BUSINESS_UNIT IN :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("dmTypeCode", dmTypes);
@@ -471,6 +473,7 @@ public class DMTypeDAO extends BaseDAO{
         query.addScalar("DM_TYPE_CODE", StandardBasicTypes.STRING);
         query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
         query.addScalar("DM_TYPE_PK", StandardBasicTypes.LONG);
+        query.addScalar("EXT_PK", StandardBasicTypes.LONG);
         List<Object[]> list = query.list();
         Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
         for(Object[] element: list) {
@@ -479,6 +482,7 @@ public class DMTypeDAO extends BaseDAO{
             identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
             identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
             identityInfo.setPk(element[3] == null ? 0L: (Long)element[3]);
+            identityInfo.setExtPk(element[4] == null ? 0L: (Long)element[4]);
             recordMap.put(identityInfo.getCode(), identityInfo);
         }
         return recordMap;

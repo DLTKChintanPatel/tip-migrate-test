@@ -1,4 +1,4 @@
-// LINT_TAG 9FF329E9946D91F5C3C5AAD2CD667D6146E3621092E2945864458033EDF52BD
+// LINT_TAG FB840615521C80BB64C9827B667F264D10E4333B0770958B7DF8E7F482BC669D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -304,7 +304,11 @@ public class DmTypeMigrationService extends BaseMigrationService {
         DmTypeExt ext = dmType.getDmTypeExt();
         if (ext != null) {
             ext.setDmType(dmType);
-            ext.setDmTypePk(dmType.getDmTypePk());
+            if(pkInfo != null) {
+                ext.setDmTypePk(pkInfo.getExtPk());
+            } else {
+                ext.setDmTypePk(0);
+            }
             ext.setBusinessUnit(dmType.getBusinessUnit());
             ext.setNotiTempltEscalation(validateNotificationTemplate(ext.getNotiTempltEscalation(), importTracker));
             ext.setNotiTempltReassigned(validateNotificationTemplate(ext.getNotiTempltReassigned(), importTracker));
@@ -333,7 +337,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
     private void importDmTypeToCatRelation(ImportTracker tracker, List<DmTypeToCatRel> dmTypeToCatRelList,
                                            DmType importedDmType,
                                            ImportTracker.OPERATION_TYPE mainRecordOperationType) throws Throwable {
-        if(mainRecordOperationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+        if(mainRecordOperationType == ImportTracker.OPERATION_TYPE.OVERWRITE || importedDmType.getRevision() > 1) {
             dmTypeDAO.deleteDmTypeRelations(tracker.getConfiguration().getBusinessUnitList(),
                     importedDmType.getDmTypeCode(), "dmTypeCode", DmTypeToCatRel.class);
         }
@@ -348,7 +352,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
     private void importDmTypeToApprRelation(ImportTracker tracker, List<DmTypeToAprovals> dmTypeToApprovals,
                                            DmType importedDmType,
                                            ImportTracker.OPERATION_TYPE mainRecordOperationType) throws Throwable {
-        if(mainRecordOperationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+        if(mainRecordOperationType == ImportTracker.OPERATION_TYPE.OVERWRITE || importedDmType.getRevision() > 1) {
             dmTypeDAO.deleteDmTypeRelations(tracker.getConfiguration().getBusinessUnitList(),
                     importedDmType.getDmTypeCode(), "dmTypeCode", DmTypeToAprovals.class);
         }

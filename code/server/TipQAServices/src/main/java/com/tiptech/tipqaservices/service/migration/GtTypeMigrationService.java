@@ -1,4 +1,4 @@
-// LINT_TAG EC32964F6E16E8A598FA3A60AC4E85C2FF812326FA328AED8190049CF4152F1
+// LINT_TAG 1F0D8D8DDDB3F07ED2AB2088F9B6B06414C61B74AE7FD93C7D772CCF5AF17CC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
@@ -257,7 +257,11 @@ public class GtTypeMigrationService extends BaseMigrationService {
         GtTypeExt ext = typeObj.getGtTypeExt();
         if (ext != null) {
             ext.setGtType(typeObj);
-            ext.setGtTypePk(typeObj.getGtTypePk());
+            if(pkInfo != null) {
+                ext.setGtTypePk(pkInfo.getExtPk());
+            } else {
+                ext.setGtTypePk(0);
+            }
             ext.setBusinessUnit(typeObj.getBusinessUnit());
             ext.setTypeRev(typeObj.getTypeRev());
             ext.setGtype(typeObj.getGtype());
