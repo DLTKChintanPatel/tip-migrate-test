@@ -1,4 +1,4 @@
-// LINT_TAG 7F3C15A2AF07A01946C97894480AA8F5A8ABAD6D962EE7407E61720DB98C6E3B
+// LINT_TAG 54D82A786EA3AB1A76F8E803636AB532B93C290BCC7215C7C8BAAA8271D7C7CF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -111,16 +111,19 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
             CaTaskPlanTemplateUpper previousRecord = existingTaskPlanTempUpperMap.get(upper.getTemplateName());
             // Delete Lower data if overwriting
             correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(previousRecord.getTemplateUlsn(), previousRecord.getBusinessUnit());
+            upper.setCaTaskPlanTemplateUppPk(previousRecord.getCaTaskPlanTemplateUppPk());
             upper.setTemplateUlsn(previousRecord.getTemplateUlsn());
             upper.setBusinessUnit(previousRecord.getBusinessUnit());
         } else {
+            upper.setCaTaskPlanTemplateUppPk(0);
             upper.setTemplateUlsn(0);
             upper.setBusinessUnit(userInfo.getBusinessUnit());
         }
         List<CaTaskPlanTemplateLower> updatedLowerList = new ArrayList<>();
         for (CaTaskPlanTemplateLower lower : upper.getCaTaskPlanTemplateLowerList()) {
-            if (validateImportedRecord(importTracker.getRecordMapForImport().getCorrectCodeMap(), lower.getCorrectCode(), lower.getCorrectCode() != null)) {
+            if (validateImportedRecord(importTracker.getRecordMapForImport().getCorrectCodeMap(), lower.getCorrectCode(), lower.getCorrectCode()) != null) {
                 lower.setTemplateLlsn(0);
+                lower.setCaTaskPlanTemplateLowPk(0);
                 lower.setTemplateUlsn(upper.getTemplateUlsn());
                 lower.setWhoModified(userInfo.getLoginId());
                 lower.setDateModified(currentDate);
@@ -141,14 +144,17 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
         correctiveActionDAO.saveOrUpdateCaTaskPlanTemplate(upper);
     }
 
-    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) throws Throwable {
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
-                && !isNull(resultantMigrationDTO.getgTaskPlanTemplateUpperList())
-                && !resultantMigrationDTO.getgTaskPlanTemplateUpperList().isEmpty()) {
+                && !isNull(resultantMigrationDTO.getCaTaskPlanTemplateUpperList())
+                && !resultantMigrationDTO.getCaTaskPlanTemplateUpperList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Date currentDate = dateUtils.getCurrentDBDate();
             Map<String, CaTaskPlanTemplateUpper> existingTaskPlanTempMap = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getCaTaskPlanTemplateUpperList(), businessUnitList);
+
+            // Child Entity import
+            gCaCodeMigrationService.importBatch(importTracker, resultantMigrationDTO, businessUnitList);
 
             for (CaTaskPlanTemplateUpper upper : resultantMigrationDTO.getCaTaskPlanTemplateUpperList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskPlanTempMap.get(upper.getTemplateName()) != null, importTracker);
