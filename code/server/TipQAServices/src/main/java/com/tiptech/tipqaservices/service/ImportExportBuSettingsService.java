@@ -226,6 +226,9 @@ public class ImportExportBuSettingsService {
     private IpTypeMigrationService ipTypeMigrationService;
 
     @Autowired
+    private CaTypeMigrationService caTypeMigrationService;
+
+    @Autowired
     private BusinessUnitService businessUnitService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
@@ -634,8 +637,10 @@ public class ImportExportBuSettingsService {
                 new HashSet<>(exportTracker.getRequestParams().getDmTypeList()),
                 businessUnitList
         );
-
-        apqTypeMigrationService.exportBatch(migrationDTO, exportTracker, new HashSet<>(exportTracker.getRequestParams().getApqTypeList()), businessUnitList);
+        apqTypeMigrationService.exportBatch(migrationDTO,
+                exportTracker,
+                new HashSet<>(exportTracker.getRequestParams().getApqTypeList()),
+                businessUnitList);
 
         gtTypeMigrationService.exportBatch(migrationDTO,
                 exportTracker,
@@ -647,6 +652,10 @@ public class ImportExportBuSettingsService {
                 new HashSet<>(exportTracker.getRequestParams().getIpTypeList()),
                 businessUnitList
         );
+        caTypeMigrationService.exportBatch(migrationDTO,
+                exportTracker,
+                new HashSet<>(exportTracker.getRequestParams().getCaTypeList()),
+                businessUnitList);
         // TODO: export types
     }
 
@@ -655,6 +664,7 @@ public class ImportExportBuSettingsService {
         apqTypeMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         gtTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, migrationDTO);
         ipTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, migrationDTO);
+        caTypeMigrationService.importBatch(importTracker, migrationDTO);
         // TODO: import types
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 89DD13218A6CB1D31EB5182D2057FECF12F6315F115DD3B8DB62F05B7C56843A
+// LINT_TAG D4B71EF577907188F33B9BF6F0B2AB6473ADF1C64D471A2F5CF467589C3D6E42
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
@@ -6,7 +6,9 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -80,6 +82,7 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
 
             for (GFactoryCode gFactoryCode : resultantMigrationDTO.getgFactoryCodeList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingFactoryCodeMap.get(gFactoryCode.getFactoryCode()) != null, importTracker);
+                RecordAndStatus<GFactoryCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getFactoryCodeMap(), gFactoryCode.getFactoryCode(), gFactoryCode);
                 if (!isNull(operationType)) {
                     try {
                         gFactoryCode.setDateRevised(currentDate);
@@ -94,9 +97,14 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
                         }
                         factoryDAO.saveOrUpdate(gFactoryCode);
                         importTracker.logSaveSuccessful(recordType, gFactoryCode.getFactoryCode(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gFactoryCode.getFactoryCode(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gFactoryCode.getFactoryCode());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }
