@@ -1,0 +1,113 @@
+// LINT_TAG 193807EEF371BC882304A710E66FAC75F651707744880391571E566E5101C305
+package com.tiptech.tipqaservices.dto.migration;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class ImportTracker {
+    public enum OPERATION_TYPE {
+        INSERT("inserting", "inserted"),
+        FETCH("fetching", "fetched"),
+        PROCESS("processing", "processed"),
+        OVERWRITE("overwriting", "overwritten");
+        public final String Continuous;
+        public final String PastParticiple;
+
+        OPERATION_TYPE(String continuous, String pastParticiple) {
+            this.Continuous = continuous;
+            this.PastParticiple = pastParticiple;
+        }
+    }
+
+    private String temporaryExtractDirPath;
+    private Map<Long, Long> elementExportIdToImportId = new HashMap<>();
+    private Set<String> importedNodeSet = new HashSet<>();
+    private RecordMapForImport recordMapForImport = new RecordMapForImport();
+    private Map<String, List<MigrationAttachmentDTO>> attachmentListByAttachmentKey = new HashMap<>();
+    private Map<String, Long> importedAttachmentGrpMap = new HashMap<>();
+    private ImportConfiguration configuration = new ImportConfiguration();
+    private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
+
+    public String getTemporaryExtractDirPath() {
+        return temporaryExtractDirPath;
+    }
+
+    public void setTemporaryExtractDirPath(String temporaryExtractDirPath) {
+        this.temporaryExtractDirPath = temporaryExtractDirPath;
+    }
+
+    public Map<String, List<MigrationAttachmentDTO>> getAttachmentListByAttachmentKey() {
+        return attachmentListByAttachmentKey;
+    }
+
+    public void setAttachmentListByAttachmentKey(Map<String, List<MigrationAttachmentDTO>> attachmentListByAttachmentKey) {
+        this.attachmentListByAttachmentKey = attachmentListByAttachmentKey;
+    }
+
+    public Map<String, Long> getImportedAttachmentGrpMap() {
+        return importedAttachmentGrpMap;
+    }
+
+    public void setImportedAttachmentGrpMap(Map<String, Long> importedAttachmentGrpMap) {
+        this.importedAttachmentGrpMap = importedAttachmentGrpMap;
+    }
+
+    public Set<String> getImportedNodeSet() {
+        return importedNodeSet;
+    }
+
+    public void setImportedNodeSet(Set<String> importedNodeSet) {
+        this.importedNodeSet = importedNodeSet;
+    }
+
+    public RecordMapForImport getRecordMapForImport() {
+        return recordMapForImport;
+    }
+
+    public void setRecordMapForImport(RecordMapForImport recordMapForImport) {
+        this.recordMapForImport = recordMapForImport;
+    }
+
+    public ImportConfiguration getConfiguration() {
+        return configuration;
+    }
+
+    public void setConfiguration(ImportConfiguration configuration) {
+        this.configuration = configuration;
+    }
+
+    public MigrationLoggerService getMigrationLoggerService() {
+        return migrationLoggerService;
+    }
+
+    public void setMigrationLoggerService(MigrationLoggerService migrationLoggerService) {
+        this.migrationLoggerService = migrationLoggerService;
+    }
+
+    public void logSaveSuccessful(String recordType, String recordDetails, OPERATION_TYPE opType) {
+        this.migrationLoggerService.info(recordType + "(" + recordDetails + ") has been " + opType.PastParticiple + " successfully.");
+    }
+
+    public void logDuplicate(String recordType, String recordDetails) {
+        this.migrationLoggerService.warning(recordType + " (" + recordDetails + ") cannot be inserted as it already exists.");
+    }
+
+    public void logException(String recordType, String recordDetails, OPERATION_TYPE opType, Exception ex) {
+        this.migrationLoggerService.error("Error encountered while " + opType.Continuous + " " + recordType + " (" + recordDetails + ").", ex);
+    }
+
+    public void logException(String recordType, String recordDetails, Exception ex) {
+        this.migrationLoggerService.error("Error encountered while processing " + recordType + " (" + recordDetails + ") for import.", ex);
+    }
+
+    public Map<Long, Long> getElementExportIdToImportId() {
+        return elementExportIdToImportId;
+    }
+
+    public void setElementExportIdToImportId(Map<Long, Long> elementExportIdToImportId) {
+        this.elementExportIdToImportId = elementExportIdToImportId;
+    }
+}

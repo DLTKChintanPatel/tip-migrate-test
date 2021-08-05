@@ -1,4 +1,4 @@
-// LINT_TAG 97C2CE0456C02EF6146886F36EC28B15ED5E8146177F6DF354E1CF5ECFB723D7
+// LINT_TAG 87C601A3CD864A5C5FD45DB6D1191B18684E34231DEFCEF841D29FD31C5C6980
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -382,4 +382,19 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         return result;
     }
 
+    public void deleteGApprGroupsToLoginRels(String approvalGroup, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" DELETE \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_APPR_GROUPS_TO_LOGIN_REL \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	APPROVAL_GROUP = :approvalGroup \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("approvalGroup", approvalGroup);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
 }

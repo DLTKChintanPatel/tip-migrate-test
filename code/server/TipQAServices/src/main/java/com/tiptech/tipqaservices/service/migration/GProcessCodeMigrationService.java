@@ -1,0 +1,103 @@
+// LINT_TAG 1AD90A996D208725C59A811A8DFB5728C233A3E665939D415370D0AE7976D607
+package com.tiptech.tipqaservices.service.migration;
+
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
+
+@Service(value = "GProcessCodeMigrationService")
+public class GProcessCodeMigrationService extends BaseMigrationService {
+    final String recordType = "Process Code";
+    final String ImportExportKeyForList = "gProcessCodesList";
+
+    @Autowired
+    private GProcessCodesDAO gProcessCodesDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> processCodes, List<String> businessUnitList) {
+        boolean success = true;
+        Set<String> filteredProcessCodes = processCodes.stream().filter(processCode -> !exportTracker.getProcessCodeSet().contains(processCode)).collect(Collectors.toSet());
+        if (!filteredProcessCodes.isEmpty()) {
+            try {
+                List<GProcessCodes> gProcessCodesList = gProcessCodesDAO.getGProcessCodesList(new ArrayList<>(filteredProcessCodes), businessUnitList, null);
+                for (GProcessCodes gProcessCodes : gProcessCodesList) {
+                    resultantMigrationDTO.getgProcessCodesList().add(gProcessCodes);
+                    exportTracker.getProcessCodeSet().add(gProcessCodes.getProcessCode());
+                    filteredProcessCodes.remove(gProcessCodes.getProcessCode());
+                    exportTracker.logExportSuccess(recordType, gProcessCodes.getProcessCode() + ", " + moduleType);
+                }
+                for (String processCode : filteredProcessCodes) {
+                    exportTracker.logExportFailure(recordType, processCode + ", " + moduleType, null);
+                }
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredProcessCodes), ex);
+                success = false;
+            }
+        }
+        return success;
+    }
+
+    private Map<String, GProcessCodes> getExistingProcessCodeMap(List<GProcessCodes> processCodesToExportList, List<String> businessUnitList) {
+        List<String> processCodees = processCodesToExportList.stream().map(GProcessCodes::getProcessCode).collect(Collectors.toList());
+        List<GProcessCodes> existingProcessCodeList = gProcessCodesDAO.getGProcessCodesList(processCodees, businessUnitList, null);
+        Map<String, GProcessCodes> existingProcessCodeMap = new HashMap<>();
+        if (!isNull(existingProcessCodeList)) {
+            existingProcessCodeMap = existingProcessCodeList.stream().collect(Collectors.toMap(GProcessCodes::getProcessCode, Function.identity()));
+        }
+        return existingProcessCodeMap;
+    }
+
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && !isNull(resultantMigrationDTO.getgProcessCodesList())
+                && !resultantMigrationDTO.getgProcessCodesList().isEmpty()) {
+
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Map<String, GProcessCodes> existingProcessCodeMap = getExistingProcessCodeMap(resultantMigrationDTO.getgProcessCodesList(), businessUnitList);
+            for (GProcessCodes gProcessCode : resultantMigrationDTO.getgProcessCodesList()) {
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingProcessCodeMap.get(gProcessCode.getProcessCode()) != null, importTracker);
+                if (!isNull(operationType)) {
+                    try {
+                        gProcessCode.setDateRevised(currentDate);
+                        gProcessCode.setRevisedBy(userInfo.getLoginId());
+                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                            GProcessCodes previousRecord = existingProcessCodeMap.get(gProcessCode.getProcessCode());
+                            gProcessCode.setGProcessCodesPk(previousRecord.getGProcessCodesPk());
+                            gProcessCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                        } else {
+                            gProcessCode.setGProcessCodesPk(0);
+                            gProcessCode.setBusinessUnit(userInfo.getBusinessUnit());
+                        }
+                        gProcessCodesDAO.saveOrUpdate(gProcessCode);
+                        importTracker.logSaveSuccessful(recordType, gProcessCode.getProcessCode(), operationType);
+                    } catch (Exception ex) {
+                        importTracker.logException(recordType, gProcessCode.getProcessCode(), operationType, ex);
+                    }
+                }
+            }
+        }
+    }
+}

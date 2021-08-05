@@ -1,0 +1,103 @@
+// LINT_TAG 10D11788310327BBB871BA7920FA5491FD2A8FFA3787EEDC5F12B7B0AB5E66F2
+package com.tiptech.tipqaservices.service.migration;
+
+import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
+
+@Service(value = "GCaCodeMigrationService")
+public class GCaCodeMigrationService extends BaseMigrationService {
+    final String recordType = "Correct Code";
+    final String ImportExportKeyForList = "gCaCodeList";
+
+    @Autowired
+    private GCaCodeDAO gCaCodeDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> correctCodes, List<String> businessUnitList) {
+        boolean success = true;
+        Set<String> filteredCorrectCodes = correctCodes.stream().filter(correctCode -> !exportTracker.getCorrectCodeSet().contains(correctCode)).collect(Collectors.toSet());
+        if (!filteredCorrectCodes.isEmpty()) {
+            try {
+                List<GCaCode> gCaCodeList = gCaCodeDAO.getGCaCodeList(new ArrayList<>(filteredCorrectCodes), businessUnitList, null);
+                for (GCaCode gCaCode : gCaCodeList) {
+                    resultantMigrationDTO.getgCaCodeList().add(gCaCode);
+                    exportTracker.getCorrectCodeSet().add(gCaCode.getCorrectCode());
+                    filteredCorrectCodes.remove(gCaCode.getCorrectCode());
+                    exportTracker.logExportSuccess(recordType, gCaCode.getCorrectCode() + ", " + moduleType);
+                }
+                for (String correctCode : filteredCorrectCodes) {
+                    exportTracker.logExportFailure(recordType, correctCode + ", " + moduleType, null);
+                }
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCorrectCodes), ex);
+                success = false;
+            }
+        }
+        return success;
+    }
+
+    private Map<String, GCaCode> getExistingCaCodeMap(List<GCaCode> gCaCodeToExportList, List<String> businessUnitList) {
+        List<String> caCodes = gCaCodeToExportList.stream().map(GCaCode::getCorrectCode).collect(Collectors.toList());
+        List<GCaCode> existingCaCodeList = gCaCodeDAO.getGCaCodeList(caCodes, businessUnitList, null);
+        Map<String, GCaCode> existingCaCodeMap = new HashMap<>();
+        if (!isNull(existingCaCodeList)) {
+            existingCaCodeMap = existingCaCodeList.stream().collect(Collectors.toMap(GCaCode::getCorrectCode, Function.identity()));
+        }
+        return existingCaCodeMap;
+    }
+
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && !isNull(resultantMigrationDTO.getgCaCodeList())
+                && !resultantMigrationDTO.getgCaCodeList().isEmpty()) {
+
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Map<String, GCaCode> existingCaCodeMap = getExistingCaCodeMap(resultantMigrationDTO.getgCaCodeList(), businessUnitList);
+            for (GCaCode gCaCode : resultantMigrationDTO.getgCaCodeList()) {
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCaCodeMap.get(gCaCode.getCorrectCode()) != null, importTracker);
+                if (!isNull(operationType)) {
+                    try {
+                        gCaCode.setDateRevised(currentDate);
+                        gCaCode.setRevisedBy(userInfo.getLoginId());
+                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                            GCaCode previousRecord = existingCaCodeMap.get(gCaCode.getCorrectCode());
+                            gCaCode.setGCaCodePk(previousRecord.getGCaCodePk());
+                            gCaCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                        } else {
+                            gCaCode.setGCaCodePk(0);
+                            gCaCode.setBusinessUnit(userInfo.getBusinessUnit());
+                        }
+                        gCaCodeDAO.saveOrUpdate(gCaCode);
+                        importTracker.logSaveSuccessful(recordType, gCaCode.getCorrectCode(), operationType);
+                    } catch (Exception ex) {
+                        importTracker.logException(recordType, gCaCode.getCorrectCode(), operationType, ex);
+                    }
+                }
+            }
+        }
+    }
+}

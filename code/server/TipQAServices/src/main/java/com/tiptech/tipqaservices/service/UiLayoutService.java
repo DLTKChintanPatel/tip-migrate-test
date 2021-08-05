@@ -1,4 +1,4 @@
-// LINT_TAG 5BBAD4451092EB74E2AE5759FFE86781DBEEAC5C9819CAA8969F2B5E45366B91
+// LINT_TAG 93CFA541CF1495FCC04BE7F0729142DF01D5620ABD4E7A869925B66F116D09B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
@@ -21,6 +25,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -95,6 +101,39 @@ public class UiLayoutService {
         }
         response.setIsSuccess(isUpdateSuccess);
         return response;
-    }     
-     
+    }
+
+    public String replaceOldIdtoNewIdOfCustomElements(String layoutString, Map<Long, Long> oldIdToNewId) {
+        JsonObject layoutJsonObject = new JsonParser().parse(layoutString).getAsJsonObject();
+
+        if (layoutJsonObject != null) {
+            Set<Map.Entry<String, JsonElement>> entries = layoutJsonObject.entrySet();
+            for (Map.Entry<String, JsonElement> entry : entries) {
+                JsonArray elements = entry.getValue().getAsJsonArray();
+                for (JsonElement element : elements) {
+                    JsonObject elementJsonObject = element.getAsJsonObject();
+                    if (elementJsonObject != null) {
+                        JsonElement isCustomElement = elementJsonObject.get("isCustomElement");
+                        if (isCustomElement == null) {
+                            continue;
+                        }
+                        boolean value = elementJsonObject.get("isCustomElement").getAsBoolean();
+                        if (value) {
+                            String oldID = elementJsonObject.get("id").toString();
+                            Long newID = oldIdToNewId.get(Long.parseLong(oldID));
+                            if (newID == null) {
+                                newID = 0L;
+                            }
+                            elementJsonObject.addProperty("id", newID);
+                            elementJsonObject.addProperty("bindValue2", newID + "ev2");
+                            elementJsonObject.addProperty("bindValue3", newID + "ev3");
+                        }
+                    }
+                }
+            }
+            return layoutJsonObject.toString();
+        } else {
+            return layoutString;
+        }
+    }
 }

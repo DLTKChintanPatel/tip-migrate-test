@@ -1,4 +1,4 @@
-// LINT_TAG C4715693668B80E041E2C01706D6B768E238D2A36877A3D7E9F964F548AFDCD5
+// LINT_TAG 6F7265C8C2AF13B163E618CFC08E088499FF05F9B2D4F776F05C8FD6ED5485BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -231,5 +231,14 @@ public class GStandardTextDAO extends BaseDAO{
         GStandardText gStandardtext = (GStandardText) cr.uniqueResult();  
         return gStandardtext;
     }
-    
+
+    public List<GStandardText> getGStandardTextList(List<String> descriptionList, List<String> businessUnitList, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "shortDesc", descriptionList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GStandardText.class, conditions);
+    }
 }
