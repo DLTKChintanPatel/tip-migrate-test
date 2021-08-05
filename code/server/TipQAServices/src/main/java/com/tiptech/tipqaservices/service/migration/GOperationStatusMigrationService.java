@@ -110,7 +110,7 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
                         importTracker.logException(recordType, gOperationStatus.getStatusCode(), operationType, ex);
                     }
                 } else {
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     importTracker.logDuplicate(recordType, gOperationStatus.getStatusCode());
                 }
             }
