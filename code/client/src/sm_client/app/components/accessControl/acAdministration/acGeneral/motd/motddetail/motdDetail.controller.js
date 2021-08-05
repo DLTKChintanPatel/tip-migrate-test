@@ -1,4 +1,4 @@
-// LINT_TAG 28D07ECDA674A0BA7EC390A3EF536A33116307BDB7FED17F2A0615665F0E10BC
+// LINT_TAG D68965E8C34DE8D7F56BBF0071FBEEBF822559B44CDAF60CE8A18FC0D320683D
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -206,8 +206,19 @@ class MotdDetailController extends MotdController {
             this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.appliesToModuleProperties.GT.enabled;
             this.gtDataSource.appliesToGt = this.record.appliesToGt == "T" || this.record.appliesToGt == true;
             this.initializeAttachmentBar();
+            this.prepareCheckUncheckBtn();
             this.getSelectedAssetTypeStockRoomDetails();
         }, 0);
+    }
+
+    prepareCheckUncheckBtn() {
+        let isNoModuleSelected = true;
+        lodash.forEach(this.appliesToModuleProperties, (property) => {
+            if (property.enabled) {
+                isNoModuleSelected = isNoModuleSelected && !lodash.get(this.record, property.propertyName, false);
+            }
+        });
+        this.domain.hideCheckAllBtn = !isNoModuleSelected;
     }
 
     getSelectedAssetTypeStockRoomDetails() {
@@ -231,8 +242,11 @@ class MotdDetailController extends MotdController {
             this.gtDataSource.appliesToGt = this.record.appliesToGt == true;
             if (this.gtDataSource.appliesToGt == false) {
                 this.clearAssetTypeStockRoom(this, "assetTypeStockRoomComb");
+            } else {
+                this.allOpenAssetTypeStockRoom(this, "assetTypeStockRoomComb");
             }
         }
+        this.prepareCheckUncheckBtn();
         this.valueChanged();
     }
 
@@ -442,12 +456,16 @@ class MotdDetailController extends MotdController {
     }
 
     checkAll() {
+        let isAppliesToGtPreviouslyChecked = this.record.appliesToGt ? true : false;
         lodash.forEach(this.appliesToModuleProperties, (property) => {
             if (property.enabled) {
                 lodash.set(this.record, property.propertyName, true);
             }
         });
-        this.toggledCheck = false;
+        if (!isAppliesToGtPreviouslyChecked && this.record.appliesToGt) {
+            this.appliesToValueChanged("GT");
+        }
+        this.domain.hideCheckAllBtn = true;
         this.valueChanged();
         //this.record.appliesToSpr = true;
     }
@@ -456,7 +474,8 @@ class MotdDetailController extends MotdController {
         lodash.forEach(this.appliesToModuleProperties, (property) => {
             lodash.set(this.record, property.propertyName, false);
         });
-        this.toggledCheck = true;
+        this.appliesToValueChanged("GT");
+        this.domain.hideCheckAllBtn = false;
         this.valueChanged();
         //this.record.appliesToSpr = false;
     }
