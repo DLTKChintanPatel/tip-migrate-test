@@ -1,4 +1,4 @@
-// LINT_TAG 2A9EF38A5930A20DD92F06949142D5EBC062BF66C66A9BD77EE79FCF6984C8CA
+// LINT_TAG DA2151258747DF342AFB86D08114D6871038CC507ADB2CCF73343469FA2B191E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6303,7 +6303,13 @@ public class CommonCodeMaintService {
         List<GPlanApprTypeApprGrp> gPlanApprTypeApprGrpList = request.getPlanApprTypeApprGrpList();
         if(gPlanApprTypeApprGrpList != null && gPlanApprTypeApprGrpList.size() > 0) {
             boolean isExist = false;
+            boolean isInvalid = false;
             for(GPlanApprTypeApprGrp gPlanApprTypeApprGrp : gPlanApprTypeApprGrpList) {
+                ResultAndMessage resultAndMessage = validationService.validateApprGrp(null, gPlanApprTypeApprGrp.getApprovalGroup(), request.getBusinessUnit(), ValidationType.Validation);
+                if (!resultAndMessage.isIsSuccessful()) {
+                    isInvalid = true;
+                    break;
+                }
                 GPlanApprTypeApprGrp existingGPlanApprTypeApprGrp = approvalGroupDAO
                         .getGPlanApprTypeApprGrp(gPlanApprTypeApprGrp.getPlanningApprovalType(),
                             gPlanApprTypeApprGrp.getApprovalGroup(),
@@ -6314,7 +6320,9 @@ public class CommonCodeMaintService {
                 }
             }
 
-            if(isExist) {
+            if(isInvalid) {
+                response.setMessage("INVALID_APPROVAL_GROUP");
+            } else if(isExist) {
                 response.setMessage("DUPLICATE_RECORD");
             } else {
                 List<GPlanApprTypeApprGrp> saveObjectList = new ArrayList<>();

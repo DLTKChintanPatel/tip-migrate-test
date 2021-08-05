@@ -2579,7 +2579,11 @@ public class ReceivingInspectionCodeMaintenanceService {
         commonCriteria.setMeasurementType(request.getMeasurementType());
         commonCriteria.setToleranceType(request.getToleranceControl());
         commonCriteria.setPreloadQtyType(request.getPreLoadQtyType());
-        commonCriteria.setNumberRowsPerPiece(Long.valueOf(request.getSpecificRowsPerPiece()));
+        if (request.getSpecificRowsPerPiece() == 0) {
+            commonCriteria.setNumberRowsPerPiece(null);
+        } else {
+            commonCriteria.setNumberRowsPerPiece(Long.valueOf(request.getSpecificRowsPerPiece()));
+        }
         commonCriteria.setToolNumbersRequired(request.getRequireAssetNumberEntry());
         commonCriteria.setMinimumNumberToolsRequired(Long.valueOf(request.getMinimumNumberOfAssetsRequired()));
 //        commonCriteria.setRequireRevision(request.getRequireRevision());

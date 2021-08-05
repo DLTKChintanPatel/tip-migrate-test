@@ -131,7 +131,7 @@
 				<textFieldExpression><![CDATA[$F{functions}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="166" y="0" width="60" height="15" isPrintWhenDetailOverflows="true" backcolor="#1CD93F" uuid="3dba4f74-aebd-48df-a337-3683cb46b5b4">
+				<reportElement positionType="Float" x="166" y="0" width="60" height="15" isPrintWhenDetailOverflows="true" uuid="3dba4f74-aebd-48df-a337-3683cb46b5b4">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>

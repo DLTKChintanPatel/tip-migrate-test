@@ -1,4 +1,4 @@
-// LINT_TAG 824BAA3E16DC27C283EDDA791A182E596658E1FC34EC043B2526FE28FF14A438
+// LINT_TAG 48C17A1689CAD65527A20C589B653BFC3389C7DEF2E0DEBDD1B50246580657AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,14 +30,6 @@ public class FmeProcessingReportDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date fmeExtension;
     private String category;
-
-    //Risk Assessment
-    private String riskAssessmentLevel;
-    private String riskCompletedBy;
-    private String riskCompleted;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateRiskCompleted;
     private String processingText;
 
     private List<DataSegmentForReportDTO> dataSegmentList;
@@ -96,38 +88,6 @@ public class FmeProcessingReportDTO {
 
     public void setCategory(String category) {
         this.category = category;
-    }
-
-    public String getRiskAssessmentLevel() {
-        return riskAssessmentLevel;
-    }
-
-    public void setRiskAssessmentLevel(String riskAssessmentLevel) {
-        this.riskAssessmentLevel = riskAssessmentLevel;
-    }
-
-    public String getRiskCompletedBy() {
-        return riskCompletedBy;
-    }
-
-    public void setRiskCompletedBy(String riskCompletedBy) {
-        this.riskCompletedBy = riskCompletedBy;
-    }
-
-    public String getRiskCompleted() {
-        return riskCompleted;
-    }
-
-    public void setRiskCompleted(String riskCompleted) {
-        this.riskCompleted = riskCompleted;
-    }
-
-    public Date getDateRiskCompleted() {
-        return dateRiskCompleted;
-    }
-
-    public void setDateRiskCompleted(Date dateRiskCompleted) {
-        this.dateRiskCompleted = dateRiskCompleted;
     }
 
     public String getProcessingText() {
