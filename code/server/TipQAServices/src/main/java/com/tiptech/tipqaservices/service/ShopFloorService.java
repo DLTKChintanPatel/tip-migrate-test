@@ -1,4 +1,4 @@
-// LINT_TAG 4A18001DCE4A187D480A9835A7EC7FDE4620A680FC741C7815CD22652974C5F9
+// LINT_TAG 30B0A4F34DA7051AE9E446B95525125412656D8CCAD0545D037BD37BB9DF79E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6068,8 +6068,8 @@ public class ShopFloorService {
             }
 
             List<SnCustomData> allSnCustomData = shopFloorDAO.getCustomDataListBySnsn(minStepSn, businessUnit);
-            if(allSnCustomData  != null && allSnCustomData .size() > 0) {
-                recordsToBeDeleted.addAll(allSnCustomData );
+            if(allSnCustomData != null && allSnCustomData.size() > 0) {
+                recordsToBeDeleted.addAll(allSnCustomData);
             }
 
 
