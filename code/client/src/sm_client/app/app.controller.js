@@ -1,4 +1,4 @@
-// LINT_TAG 3A6C25155D2C51F54D5C9120CEF8A825E99800A042CB2A39BF2E60354A1E928
+// LINT_TAG 3FB8454E6A8330D3971D014E4D8B1633C77014BA4E622ADCEB131F7D9EB151AF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6309,6 +6309,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
                 modList = modList.filter(row => row.gMotdExt.appliesToRsk === "T");
                 this.openedModules.push("RSK");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "FME")).length == 0) {
+                modList = modList.filter(row => row.gMotdExt.appliesToFme === "T");
+                this.openedModules.push("FME");
             } else {
                 modList = [];
             }
