@@ -137,6 +137,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
         dmCategoryDAO.saveOrUpdate(dmCategoryExt);
         // Save DM Category To Approval Relations
         for (DmCatToAprovals dmCatToAprovals : dmCategory.getDmCatToApprovalsList()) {
+            dmCatToAprovals.setDmCatToAprovalsPk(0);
             dmCatToAprovals.setBusinessUnit(dmCategory.getBusinessUnit());
             dmCategoryDAO.saveOrUpdate(dmCatToAprovals);
         }
