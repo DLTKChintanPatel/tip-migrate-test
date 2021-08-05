@@ -5958,6 +5958,10 @@ class DataService {
         return this.doPut('nc/getNcTypeCaRelation', params);
     }
 
+    getFmeTypeCaRelation(params) {
+        return this.doPut('fme/getFmeTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
@@ -9876,6 +9880,10 @@ class DataService {
         return this.doPut('fme/saveFmeEscalationData', params);
     }
 
+    fmeSaveMemo(params) {
+        return this.doPut('fme/saveMemo', params);
+    }
+
     getGCategoryList(params) {
         return this.doPut("cm/getGCategoryList", params);
     }
@@ -10417,6 +10425,14 @@ class DataService {
         };
 
         return this.doPut('setCollapsiblePanelStateSettings', params, true).then(res => res.data);
+    }
+
+    getExportTypeLists(params) {
+        return this.doPut("importexportbusettings/typelists", params);
+    }
+
+    importBuSettings(file, overwriteSettings, businessUnit) {
+        return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
     }
 
     static factory($q, $http, restService) {

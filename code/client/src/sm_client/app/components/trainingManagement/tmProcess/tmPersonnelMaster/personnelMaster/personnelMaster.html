@@ -48,6 +48,14 @@
                         <input type="text" class="form-control" ng-class="{'required-field': true}" maxlength="80" ng-model="vm.domain.currentRecord.firstname" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:5')">
                     </div>
                 </div>
+                <div class="col-md-2 col-sm-6">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MIDDLE_INITIAL}}">{{vm.vari[0].MIDDLE_INITIAL}}</label>
+                        <input type="text" class="form-control" maxlength="1" style="text-transform:uppercase" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()"
+                        ng-model="vm.domain.currentRecord.firstInitial" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].MIDDLE_INITIAL, 'Middle_Initial', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:3')">
+                    </div>
+                </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">

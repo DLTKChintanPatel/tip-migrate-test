@@ -1,4 +1,4 @@
-// LINT_TAG 6EA0D41E2FDCDC83DC8D8F4CE4A55F98D49E7163A331A28E10027A613A97E4F5
+// LINT_TAG C682DD5E155097AE9D5E8808A72021AB5DD50EED2E7D7D9016ED51A9ADC85C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3414,14 +3414,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     firstRecordDataCapture(groupManagementInfo, isFromSfeInstruction) {
-        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0) {
+        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch) {
             this.domain.currentSelectedBatchIndex = 0;
             this.setRecordDataCapture(groupManagementInfo, isFromSfeInstruction);
         }
     }
 
     lastRecordDataCapture(groupManagementInfo, isFromSfeInstruction) {
-        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1)) {
+        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch) {
             this.domain.currentSelectedBatchIndex = this.domain.batchList.length - 1;
             this.setRecordDataCapture(groupManagementInfo, isFromSfeInstruction);
         }
@@ -3473,11 +3473,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allowPrevDataCapture () {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0);
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch);
     }
 
     allowNextDataCapture () {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1));
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch);
     }
 
     loadShopRecordToolsData(openShopDataModal, groupManagementInfo) {
@@ -6629,6 +6629,8 @@ class ShopFloorExecutionController extends ComponentController {
                     return this.getSavedElementsDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn, groupManagementInfo); // ModuleSn
                 }
             });
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -7581,57 +7583,58 @@ class ShopFloorExecutionController extends ComponentController {
                         if (this.pieceLevelDataToDelete && this.pieceLevelDataToDelete.length > 0) {
                             this.deactivatePieceLevelData(this.pieceLevelDataToDelete);
                         }
-                        this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
-                        if (this.domain.isNewBatch) {
-                            this.domain.currentSelectedBatchIndex = this.newBatchIndex;
-                        }
-                        if (!this.objectIsEmpty(groupManagementInfo)) {
+                        this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation)).then( () => {
+                            if (this.domain.isNewBatch) {
+                                this.domain.currentSelectedBatchIndex = this.newBatchIndex;
+                            }
+                            if (!this.objectIsEmpty(groupManagementInfo)) {
+                                this.isCustomElementEdited = false;
+                                this.customCalcNeedToBeSaved = false;
+                                this.domain.isBatchRecordEdited = false;
+                                this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
+                                if (this.domain.isNewBatch ) {
+                                    groupManagementInfo.groupQuantity = this.domain.currentSelectedBatch.quantity;
+                                    groupManagementInfo.revision = groupManagementInfo.revision + 1;
+                                    groupManagementInfo.batchNumber = this.domain.currentSelectedBatch.batchNumber;
+                                    if (this.domain.showGroupOperationList) {
+                                        let affectedRow = this.domain.infoWO.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
+                                        if (affectedRow) {
+                                            affectedRow.availableQuantity -= groupManagementInfo.groupQuantity;
+                                        }
+                                    }
+                                }
+                                this.startOperationIfNotStarted(groupManagementInfo).then(() => {
+                                    this.setGroupManagementListingRows(groupManagementInfo);
+                                    this.domain.showGroupManagementFooter = false;
+                                    this.goToGroupManagementWorkOrderTab(true);
+                                });
+                                return;
+                            }
+                            this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
+                            let self = this;
+                            this.getBatchInfo(groupManagementInfo).then( ()=> {
+                                if (!self.preventReload) {
+                                    self.loadCustomElements().then(()=>{
+                                        self.updateDataSegmentsAccordingToBatchQuantity();
+                                        self.startOperationIfNotStarted(groupManagementInfo);
+                                        self.getSavedElementsData(null, groupManagementInfo).then(() => {
+                                            self.loadUILayout(groupManagementInfo);
+                                        });
+                                    });
+                                } else {
+                                    self.getSavedElementsData(null, groupManagementInfo);
+                                }
+                            });
                             this.isCustomElementEdited = false;
                             this.customCalcNeedToBeSaved = false;
                             this.domain.isBatchRecordEdited = false;
-                            this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
-                            if (this.domain.isNewBatch ) {
-                                groupManagementInfo.groupQuantity = this.domain.currentSelectedBatch.quantity;
-                                groupManagementInfo.revision = groupManagementInfo.revision + 1;
-                                groupManagementInfo.batchNumber = this.domain.currentSelectedBatch.batchNumber;
-                                if (this.domain.showGroupOperationList) {
-                                    let affectedRow = this.domain.infoWO.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
-                                    if (affectedRow) {
-                                        affectedRow.availableQuantity -= groupManagementInfo.groupQuantity;
-                                    }
-                                }
+                            this.materialExpirSupOverrides = [];
+                            // possible new batch recrods send batch update.
+                            if (this.objectIsEmpty(groupManagementInfo)) {
+                                this.domain.batchInfoFetchedAfterSaving = true;
+                                this.scope.$broadcast('OPERATION_CHANGED', { "doNotResetBatch": true });
                             }
-                            this.startOperationIfNotStarted(groupManagementInfo).then(() => {
-                                this.setGroupManagementListingRows(groupManagementInfo);
-                                this.domain.showGroupManagementFooter = false;
-                                this.goToGroupManagementWorkOrderTab(true);
-                            });
-                            return;
-                        }
-                        this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
-                        let promise2 = this.getBatchInfo(groupManagementInfo);
-                        if (!this.preventReload) {
-                            let promise1;
-                            promise1 = this.loadCustomElements();
-                            Promise.all([ promise1, promise2 ]).then(data1 => {
-                                this.startOperationIfNotStarted(groupManagementInfo);
-                                this.getSavedElementsData(null, groupManagementInfo);
-                                this.loadUILayout(groupManagementInfo);
-                            });
-                        } else {
-                            Promise.all([ promise2 ]).then(data2 => {
-                                this.getSavedElementsData(null, groupManagementInfo);
-                            });
-                        }
-                        this.isCustomElementEdited = false;
-                        this.customCalcNeedToBeSaved = false;
-                        this.domain.isBatchRecordEdited = false;
-                        this.materialExpirSupOverrides = [];
-                        // possible new batch recrods send batch update.
-                        if (this.objectIsEmpty(groupManagementInfo)) {
-                            this.domain.batchInfoFetchedAfterSaving = true;
-                            this.scope.$broadcast('OPERATION_CHANGED', { "doNotResetBatch": true });
-                        }
+                        });
                     }
                 });
             }
@@ -8214,6 +8217,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initSaveMaterialAllocationCustomData(dataToSave, customElementMaterialAllocation, deletedMaterialAllocationList) {
+        let deferred = this.$q.defer();
         if (dataToSave) {
             let promises = dataToSave.map(data => {
                 if (data.elementId && customElementMaterialAllocation[data.elementId]) {
@@ -8234,10 +8238,15 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
             Promise.all(promises).then(data => {
-                this.getSavedElementsData();
-                this.loadUILayout();
+                this.getSavedElementsData().then(() => {
+                    this.loadUILayout();
+                    deferred.resolve();
+                });
             });
+        } else {
+            deferred.resolve();
         }
+        return deferred.promise;
     }
 
     processSaveMaterialAllocationRequest(element, customElementMaterialAllocation, deletedMaterialAllocationList) {
@@ -13726,7 +13735,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -13736,6 +13745,11 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady - getTimeLapseSerializedBatchSelectGridConfig', e );
             superOnContentReady(e);
+            if (this.domain.timeLapseSerializedBatchPromptFirstLoad) {
+                this.domain.timeLapseSerializedBatchPromptFirstLoad = false;
+                //on first load, set the scrollbar to top to make the whole grid visible from top
+                e.component.getScrollable().scrollTo(0);
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             if (e.currentSelectedRowKeys.length > 0  && (e.currentSelectedRowKeys[0].isAssigned ||
@@ -13878,6 +13892,7 @@ class ShopFloorExecutionController extends ComponentController {
     openTimeLapseWarningBatchSelectPrompt(isSerial) {
         this.domain.isBatchSelectForWarning = true;
         if (isSerial) {
+            this.domain.timeLapseSerializedBatchPromptFirstLoad = true;
             angular.element('#timeLapseSerializedBatchSelectPrompt').modal('show');
         } else {
             angular.element('#timeLapseNonSerializedBatchSelectPrompt').modal('show');
@@ -13941,6 +13956,8 @@ class ShopFloorExecutionController extends ComponentController {
         dataGrid.refresh();
         dataGrid.repaint();
         dataGrid.selectRows(this.domain.currentSelectedTimeLapseBatchRecords);
+
+        this.domain.timeLapseSerializedBatchPromptFirstLoad = true;
 
         angular.element('#timeLapseSerializedBatchSelectPrompt').modal('show');
     }

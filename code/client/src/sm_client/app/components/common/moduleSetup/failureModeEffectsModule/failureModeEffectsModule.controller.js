@@ -1,4 +1,4 @@
-// LINT_TAG BA39816B4B07745B0E9DC7001C149650DE7925AC4664C63932C4662A298BC2E3
+// LINT_TAG 19196FF1EABEE2FF9D81CA3F2C4F638873D0DAA7DD83C93203841EC627072B1A
 'use strict';
 
 var parentScope = {};
@@ -24,6 +24,7 @@ class FailureModeEffectsModuleController {
         this.dataToConvert = [
             "modSpecificMotd",
             "allowDocumentCreation",
+            "allowCaDocumentCreation",
             "alwApprGroupAdd",
             "apprOverride",
             "alwReassign",
@@ -61,24 +62,6 @@ class FailureModeEffectsModuleController {
 
     initializeData() {
         this.failureModeEffects = {};
-        // this.failureModeEffects = {
-        //     "securityGroup":          parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-        //     "businessUnit":           this.userData.businessUnit,
-        //     "modSpecificMotd":        false,
-        //     "allowDocumentCreation":  false,
-        //     "alwApprGroupAdd":        false,
-        //     "apprOverride":           false,
-        //     "alwReassign":            false,
-        //     "alwRvrsRvsOther":        false,
-        //     "alwRvrsRvsCls":          false,
-        //     "allowProcNew":           false,
-        //     "allowProcWp":            false,
-        //     "allowProcWcl":           false,
-        //     "allowSubscribeOwnLogin": false,
-        //     "allowSubscribeAllLogin": false,
-        //     "allowReassignEmailCc":   false,
-        //     "alwOverrideCaReq":       false
-        // };
         let params = {
             "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit":  this.userData.businessUnit,
