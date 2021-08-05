@@ -27,14 +27,16 @@ BEGIN
         -- ----------------------------------------------------------------------
         --			Put all SQL statements here
         -- ----------------------------------------------------------------------
-
+		
+		Execute Immediate 'UPDATE IP_CRITERIA SET CRIT_CODE = ''N/A'' WHERE CRIT_CODE IS NULL';
         BEGIN
             Execute Immediate 'ALTER TABLE IP_CRITERIA MODIFY CRIT_CODE VARCHAR2(20 CHAR) NOT NULL';
         EXCEPTION
         WHEN already_not_null THEN
             NULL;
         END;
-
+		
+		Execute Immediate 'UPDATE RI_PO_LINE_ITEM SET PO_LINE_STATUS = ''O'' WHERE PO_LINE_STATUS IS NULL';
         BEGIN
             Execute Immediate 'ALTER TABLE RI_PO_LINE_ITEM MODIFY PO_LINE_STATUS VARCHAR2(1 CHAR) DEFAULT ''O'' NOT NULL';
         EXCEPTION
@@ -50,6 +52,8 @@ BEGIN
         WHEN already_not_null THEN
             NULL;
         END;
+		
+		Execute Immediate 'UPDATE STG_SN_TRANSACTIONS SET SUBINVENTORY = ''N/A'' WHERE SUBINVENTORY IS NULL';
 		
 		BEGIN
             Execute Immediate 'ALTER TABLE STG_SN_TRANSACTIONS MODIFY SUBINVENTORY VARCHAR2(20 CHAR) NOT NULL';
