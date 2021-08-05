@@ -1,4 +1,4 @@
-// LINT_TAG B59B5F174511CC29782A903D60DF719E563E46AD70B0B3E55FC99CC68F9FF16A
+// LINT_TAG A30860B21AB66C71432EC29871361C25E8D0C5E504918A61168D0042DAF779A5
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -47,6 +47,7 @@ public class ExportTracker {
     private Set<String> apqTypeSet = new HashSet<>();
     private Set<String> gtTypeSet = new HashSet<>();
     private Set<String> caTypeSet = new HashSet<>();
+    private Set<String> ipTypeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -372,5 +373,13 @@ public class ExportTracker {
 
     public void setCaTypeSet(Set<String> caTypeSet) {
         this.caTypeSet = caTypeSet;
+    }
+
+    public Set<String> getIpTypeSet() {
+        return ipTypeSet;
+    }
+
+    public void setIpTypeSet(Set<String> ipTypeSet) {
+        this.ipTypeSet = ipTypeSet;
     }
 }

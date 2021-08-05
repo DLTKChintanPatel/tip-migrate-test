@@ -1,4 +1,4 @@
-// LINT_TAG A0876C606E37F61478B1DB3ACD6F380C0F419A4F8E6A9856A4C0752A8F87123
+// LINT_TAG 9FF329E9946D91F5C3C5AAD2CD667D6146E3621092E2945864458033EDF52BD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -19,11 +19,14 @@ import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
+import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UtilService;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -64,6 +67,9 @@ public class DmTypeMigrationService extends BaseMigrationService {
     CustomElementMigrationService customElementMigrationService;
 
     @Autowired
+    DMDocumentService dmDocumentService;
+
+    @Autowired
     MemoService memoService;
 
     @Autowired
@@ -82,14 +88,6 @@ public class DmTypeMigrationService extends BaseMigrationService {
 
     private String getRecordDetails(DmType type) {
         return type.getDmTypeCode();
-    }
-
-    private String getRecordDetails(DmTypeToCatRel dmTypeToCatRel) {
-        return dmTypeToCatRel.getDmTypeCode() + ", " + dmTypeToCatRel.getDmCategory();
-    }
-
-    private String getRecordDetails(DmTypeToAprovals dmTypeToAprovals) {
-        return dmTypeToAprovals.getDmTypeCode() + ", " + dmTypeToAprovals.getApprovalGroup();
     }
 
     private Set<String> filterOutExportedRecords(ExportTracker exportTracker, Set<String> types) {
@@ -117,7 +115,13 @@ public class DmTypeMigrationService extends BaseMigrationService {
                 Map<String, List<DmTypeToCatRel>> categoryRelation = getDmTypeToCatByType(resultantMigrationDTO, exportTracker, typeList, businessUnitList);
                 Set<String> notificationTemplates = new HashSet<>();
                 Set<String> processReports = new HashSet<>();
-                for (DmType dmType : dmTypeList) {
+                for (DmType dmTypeDb : dmTypeList) {
+                    DmType dmType = new DmType();
+                    BeanUtils.copyProperties(dmTypeDb, dmType);
+                    if(dmType.getDmTypeExt() == null) {
+                        DmTypeExt dmTypeExt = dmDocumentService.getDefaultDmTypeExt(dmType);
+                        dmType.setDmTypeExt(dmTypeExt);
+                    }
                     DmTypeMigrationDTO dmTypeMigrationDTO = new DmTypeMigrationDTO();
                     dmTypeMigrationDTO.setDmType(dmType);
                     if(dmType.getCommentsMtsn() != null) {
@@ -221,12 +225,12 @@ public class DmTypeMigrationService extends BaseMigrationService {
 
     private void importRecordInBatch(ImportTracker importTracker,
                                      ResultantMigrationDTO migrationDTO,
-                                     List<DmTypeMigrationDTO> templateList) {
-        List<String> types = templateList.stream().map(DmTypeMigrationDTO::getDmType).map(DmType::getDmTypeCode).collect(Collectors.toList());
+                                     List<DmTypeMigrationDTO> typeList) {
+        List<String> types = typeList.stream().map(DmTypeMigrationDTO::getDmType).map(DmType::getDmTypeCode).collect(Collectors.toList());
         Map<String, RecordIdentityInfo> pkMap = dmTypeDAO.getDmTypeIdentityInfo(importTracker.getConfiguration().getBusinessUnitList(), types);
         Map<String, RecordIdentityInfo> typeRevAndBuMap = dmTypeDAO.getDmTypeHistIdentityInfo(importTracker.getConfiguration().getBusinessUnitList(), types);
         importChildEntityRecords(importTracker, migrationDTO);
-        for (DmTypeMigrationDTO dmTypeMigrationDTO : templateList) {
+        for (DmTypeMigrationDTO dmTypeMigrationDTO : typeList) {
             importSingleDmType(importTracker, migrationDTO, dmTypeMigrationDTO, pkMap, typeRevAndBuMap);
         }
     }
@@ -310,9 +314,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
         dmType.setRevisedBy(utilService.getCurrentLoginId());
         dmType.setRptHeader(validateImportedRecord(importTracker.getRecordMapForImport().getDmProcessReportMap(),
                 dmType.getRptHeader(), dmType.getRptHeader()));
-        if (!StringHelper.isNullorEmpty(dmTypeMigrationDTO.getDmTypeCommentText())) {
-            dmType.setCommentsMtsn(memoService.saveMemoHtml("DM", businessUnit, dmTypeMigrationDTO.getDmTypeCommentText(), 0L));
-        }
+        dmType.setCommentsMtsn(saveMemoHtml(businessUnit, dmTypeMigrationDTO.getDmTypeCommentText()));
         dmType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, dmType.getAttachmentGrp(), "DM", srcBusinessUnit));
         dmTypeDAO.saveOrUpdateDmType(dmType);
         importTracker.logSaveSuccessful(recordType, getRecordDetails(dmType), operationType);
@@ -363,5 +365,12 @@ public class DmTypeMigrationService extends BaseMigrationService {
         return validateImportedRecord(tracker.getRecordMapForImport().getNotificationTemplateMap(),
                 NotificationTemplateMigrationService.getKey(template, "DM"),
                 template);
+    }
+
+    private long saveMemoHtml(String businessUnit, String htmlText) throws IOException {
+        if(StringHelper.isNullorEmpty(htmlText)) {
+            return 0;
+        }
+        return memoService.saveMemoHtml("DM", businessUnit, htmlText, 0L);
     }
 }

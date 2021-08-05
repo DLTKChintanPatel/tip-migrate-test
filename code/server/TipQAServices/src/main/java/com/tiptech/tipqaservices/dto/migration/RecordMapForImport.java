@@ -1,4 +1,4 @@
-// LINT_TAG A9C8B7885C1C17FC3720A7F1F246E52D700D4CB378B76026ED0688E1FD9C9ED6
+// LINT_TAG F2E070C0D708B1616891E8C391F61BE318C9504D699F5FF5024DC9B48FAF570F
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
@@ -48,6 +49,8 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<CaTaskPlanTemplateUpper>> caTaskPlanTempMap = new HashMap<>();
     private Map<String, RecordAndStatus<CaProcessReport>> caProcessReportMap = new HashMap<>();
     private Map<String, RecordAndStatus<GtToolFamily>> gtToolFamilyMap = new HashMap<>();
+    private Map<String, RecordAndStatus<IpTypeMigrationDTO>> ipTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GOperationStatus>> gOperationStatusMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -226,5 +229,21 @@ public class RecordMapForImport {
 
     public void setGtToolFamilyMap(Map<String, RecordAndStatus<GtToolFamily>> gtToolFamilyMap) {
         this.gtToolFamilyMap = gtToolFamilyMap;
+    }
+
+    public Map<String, RecordAndStatus<IpTypeMigrationDTO>> getIpTypeMap() {
+        return ipTypeMap;
+    }
+
+    public void setIpTypeMap(Map<String, RecordAndStatus<IpTypeMigrationDTO>> ipTypeMap) {
+        this.ipTypeMap = ipTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<GOperationStatus>> getgOperationStatusMap() {
+        return gOperationStatusMap;
+    }
+
+    public void setgOperationStatusMap(Map<String, RecordAndStatus<GOperationStatus>> gOperationStatusMap) {
+        this.gOperationStatusMap = gOperationStatusMap;
     }
 }
