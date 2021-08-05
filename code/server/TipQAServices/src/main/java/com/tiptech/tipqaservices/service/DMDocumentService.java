@@ -1,4 +1,4 @@
-// LINT_TAG D17700BC594671445472EFFB462EF2873D6C39ABDD8B866E1FCAE87C439ADAA4
+// LINT_TAG A06987F6AF5F63CA7727BD0BD11377EA859ECC4619D593346DCF9AFF3A6BBFDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3375,4 +3375,14 @@ public class DMDocumentService {
         return request;
     }
 
+    public DmTypeExt getDefaultDmTypeExt(DmType dmType) {
+        DmTypeExt ext = new DmTypeExt();
+        ext.setDmType(dmType);
+        ext.setBusinessUnit(dmType.getBusinessUnit());
+        ext.setDmTypePk(dmType.getDmTypePk());
+        ext.setDmTypeCode(dmType.getDmTypeCode());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(dmType.getBusinessUnit());
+        ext.setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
+        return ext;
+    }
 }

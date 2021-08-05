@@ -1,4 +1,4 @@
-// LINT_TAG 75D404B08067076C5160B7F89ED9FB49648DB1653DB4174A5799DFCD1D139C1B
+// LINT_TAG CAFC521CD03C3063E73BDE49D9ECDE864863454A5CDFE8740EFEEBDC06FE1686
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
@@ -6,7 +6,9 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -36,26 +38,30 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
     @Autowired
     private UserInfo userInfo;
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker resultantExportSet, ExportTracker exportTracker, String moduleType, Set<String> operationStatusList, List<String> businessUnitList) {
+    public static String getKey(GOperationStatus operationStatus) {
+        return operationStatus.getStatusCode();
+    }
+
+    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> operationStatusList, List<String> businessUnitList) {
         boolean success = true;
-        operationStatusList = operationStatusList.stream().filter(operationStatus -> !resultantExportSet.getgOperationStatusSet().contains(operationStatus)).collect(Collectors.toSet());
+        operationStatusList = operationStatusList.stream().filter(operationStatus -> !exportTracker.getgOperationStatusSet().contains(operationStatus)).collect(Collectors.toSet());
         if(!operationStatusList.isEmpty()) {
             try {
                 List<GOperationStatus> gOperationStatusObjList = gOperationStatusDAO.getOperationStatusList(new ArrayList<>(operationStatusList), businessUnitList);
 
                 for (GOperationStatus gOperationStatus : gOperationStatusObjList) {
                     resultantMigrationDTO.getgOperationStatusList().add(gOperationStatus);
-                    resultantExportSet.getgOperationStatusSet().add(gOperationStatus.getStatusCode());
+                    exportTracker.getgOperationStatusSet().add(gOperationStatus.getStatusCode());
                     operationStatusList.remove(gOperationStatus.getStatusCode());
-                    exportTracker.logExportSuccess(recordType, gOperationStatus.getStatusCode() + ", " + moduleType);
+                    exportTracker.logExportSuccess(recordType, gOperationStatus.getStatusCode());
                 }
 
                 for (String gOperationStatus : operationStatusList) {
-                    exportTracker.logExportFailure(recordType, gOperationStatus + ", " + moduleType, null);
+                    exportTracker.logExportFailure(recordType, gOperationStatus, null);
                 }
             } catch (Exception ex) {
                 success = false;
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", operationStatusList), ex);
+                exportTracker.logExportFailure(recordType, String.join(", ", operationStatusList), ex);
             }
         }
         return success;
@@ -81,6 +87,7 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
             Map<String, GOperationStatus> existingOperationStatusMap = getExistingOperationStatusMap(resultantMigrationDTO.getgOperationStatusList(), businessUnitList);
             for (GOperationStatus gOperationStatus : resultantMigrationDTO.getgOperationStatusList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingOperationStatusMap.get(gOperationStatus.getStatusCode()) != null, importTracker);
+                RecordAndStatus<GOperationStatus> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgOperationStatusMap(), getKey(gOperationStatus), gOperationStatus);
                 if (!isNull(operationType)) {
                     try {
                         gOperationStatus.setDateModified(currentDate);
@@ -96,10 +103,15 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
                             gOperationStatus.setBusinessUnit(userInfo.getBusinessUnit());
                         }
                         gOperationStatusDAO.saveOrUpdate(gOperationStatus);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                         importTracker.logSaveSuccessful(recordType, gOperationStatus.getStatusCode(), operationType);
                     } catch (Exception ex) {
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         importTracker.logException(recordType, gOperationStatus.getStatusCode(), operationType, ex);
                     }
+                } else {
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                    importTracker.logDuplicate(recordType, gOperationStatus.getStatusCode());
                 }
             }
         }

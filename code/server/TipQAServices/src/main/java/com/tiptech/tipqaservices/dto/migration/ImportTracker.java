@@ -1,4 +1,4 @@
-// LINT_TAG 193807EEF371BC882304A710E66FAC75F651707744880391571E566E5101C305
+// LINT_TAG 78D65B8E5F3C3DF4752DB0F74EEF5CF98DEBE752308D0A75C9A6C466E500E698
 package com.tiptech.tipqaservices.dto.migration;
 
 import java.util.HashMap;
@@ -95,7 +95,7 @@ public class ImportTracker {
         this.migrationLoggerService.warning(recordType + " (" + recordDetails + ") cannot be inserted as it already exists.");
     }
 
-    public void logException(String recordType, String recordDetails, OPERATION_TYPE opType, Exception ex) {
+    public void logException(String recordType, String recordDetails, OPERATION_TYPE opType, Throwable ex) {
         this.migrationLoggerService.error("Error encountered while " + opType.Continuous + " " + recordType + " (" + recordDetails + ").", ex);
     }
 

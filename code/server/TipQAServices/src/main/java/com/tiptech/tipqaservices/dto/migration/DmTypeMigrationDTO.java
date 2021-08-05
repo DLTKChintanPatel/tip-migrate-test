@@ -10,14 +10,11 @@ import com.tiptech.tipqaservices.dto.GUiLayoutDTO;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DmTypeMigrationDTO {
+public class DmTypeMigrationDTO extends BaseUiLayoutMigrationDTO{
     DmType dmType; // DM Type extension exists in Dm Type object
     List<DmTypeToAprovals> dmTypeToAprovalsList = new ArrayList<>();
     List<DmTypeToCatRel> dmTypeToCatRelList = new ArrayList<>();
     String dmTypeCommentText;
-    private GUiCustomRecords gUiCustomRecords;
-    private List<GUiRecordsToElements> gUiRecordsToElementsList;
-    private List<GUiLayoutDTO> gUiLayoutList;
 
     public DmType getDmType() {
         return dmType;
@@ -49,29 +46,5 @@ public class DmTypeMigrationDTO {
 
     public void setDmTypeCommentText(String dmTypeCommentText) {
         this.dmTypeCommentText = dmTypeCommentText;
-    }
-
-    public GUiCustomRecords getgUiCustomRecords() {
-        return gUiCustomRecords;
-    }
-
-    public void setgUiCustomRecords(GUiCustomRecords gUiCustomRecords) {
-        this.gUiCustomRecords = gUiCustomRecords;
-    }
-
-    public List<GUiRecordsToElements> getgUiRecordsToElementsList() {
-        return gUiRecordsToElementsList;
-    }
-
-    public void setgUiRecordsToElementsList(List<GUiRecordsToElements> gUiRecordsToElementsList) {
-        this.gUiRecordsToElementsList = gUiRecordsToElementsList;
-    }
-
-    public List<GUiLayoutDTO> getgUiLayoutList() {
-        return gUiLayoutList;
-    }
-
-    public void setgUiLayoutList(List<GUiLayoutDTO> gUiLayoutList) {
-        this.gUiLayoutList = gUiLayoutList;
     }
 }
