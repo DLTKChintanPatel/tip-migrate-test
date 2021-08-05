@@ -10850,3 +10850,5 @@ NO_SERIAL_NUMBER_WARN = No Serial Numbers are listed to update. Do you wish to c
 THE_FME_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_FME_RECORD = The FME Type requires that all linked CA (%1%) be closed prior to closing the FME Record
 FME_TASKS = FME Tasks
 FME_LOGIN_ID_RELATION = FME Login ID Relation
+PRIMARY_FME_EMAIL_RECIPIENT=Primary FME Email Recipient
+USE_FOR_FME_ESCALATION=Use for FME Escalation
