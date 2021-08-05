@@ -1,4 +1,4 @@
-// LINT_TAG A74CF3B5C963E8419BEC47AC05851CEC1483636AC91D82A8BF170F4ACE455D4B
+// LINT_TAG F6C47F9E3A27838AA4458FCAC53B23E951B10A2E4B9CEF8E7D2DD5E45D6EAA20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -381,6 +381,9 @@ public class ApprovalGroupService {
                     if ( "T".equals( acidsRec.getReceiveSprEmail() ) ) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
+                    break;
+                case FME:
+                    loginIdToNotify = loginIdToCheckForNotification;
                     break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
