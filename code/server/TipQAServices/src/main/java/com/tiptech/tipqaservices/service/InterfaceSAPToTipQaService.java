@@ -1634,7 +1634,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setBusinessUnit(agentInfo.getBusinessUnit());
         stgBomLower.setLlOrder(new BigDecimal(lowerBomObject.get("Stlkn").asLong()));
         stgBomLower.setLlPartNumber(lowerBomObject.get("Idnrk").asText());
-        stgBomLower.setLlQuantity(lowerBomObject.get("Menge").decimalValue());
+        JsonNode numberJsonNode = lowerBomObject.get("Menge");
+        double numberInDoubleType = 0.0f;
+        if(numberJsonNode != null && !numberJsonNode.isNull()) {
+            numberInDoubleType = numberJsonNode.asDouble();
+
+        }
+        stgBomLower.setLlQuantity(BigDecimal.valueOf(numberInDoubleType));
         stgBomLower.setLlEffectStartDate(parseDateFromJSON(lowerBomObject.get("Datuv").asText()));
         stgBomLower.setLlEffectEndDate(parseDateFromJSON(lowerBomObject.get("Datub").asText()));
         stgBomLower.setLlComponentReleaseDate(stgBomLower.getLlEffectStartDate());
@@ -2067,7 +2073,15 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyymmdd");
         Date lleffectStartDate = isNullorEmpty(hostWoBOM.get("Datuv").asText()) ? null : dateFormat.parse(hostWoBOM.get("Datuv").asText());
         stgBomLower.setLlEffectStartDate(lleffectStartDate);
-        stgBomLower.setLlQuantity(hostWoBOM.get("Menge").decimalValue());
+
+        JsonNode numberJsonNode = hostWoBOM.get("Menge");
+        double numberInDoubleType = 0.0f;
+        if(numberJsonNode != null && !numberJsonNode.isNull()) {
+            numberInDoubleType = numberJsonNode.asDouble();
+
+        }
+        stgBomLower.setLlQuantity(BigDecimal.valueOf(numberInDoubleType))
+
         return stgBomLower;
     }
 
@@ -2196,7 +2210,15 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgRepairOrder.setSerialNumber(hostRepairOrder.get("Sernr").asText());
         stgRepairOrder.setProblemDescription(hostRepairOrder.get("Ktext").asText());
         stgRepairOrder.setDateCreated(parseDateFromJSON(hostRepairOrder.get("Erdat").asText()));
-        stgRepairOrder.setQuantity(hostRepairOrder.get("Gamng").decimalValue());
+
+        JsonNode numberJsonNode = hostRepairOrder.get("Gamng");
+        double numberInDoubleType = 0.0f;
+        if(numberJsonNode != null && !numberJsonNode.isNull()) {
+            numberInDoubleType = numberJsonNode.asDouble();
+
+        }
+        stgRepairOrder.setQuantity(BigDecimal.valueOf(numberInDoubleType));
+
         stgRepairOrder.setWorkOrder(hostRepairOrder.get("Refnr").asText());
         stgRepairOrder.setHostLastModifiedDate(new Date(hostRepairOrder.get("hostLastModifiedDate").asLong()));
         return stgRepairOrder;
