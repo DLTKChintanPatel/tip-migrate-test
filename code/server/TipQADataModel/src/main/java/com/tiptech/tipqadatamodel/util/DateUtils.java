@@ -1,4 +1,4 @@
-// LINT_TAG 7C73B318783345A078FB0A70E3360B221F5E1FBD55CB595FE9F8A9EC9D5C4DF2
+// LINT_TAG D583E87804ABBCE50BC25D2F665A81E16147C9952C71EE4F5517BDEE0AE4632F
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -653,6 +653,17 @@ public class DateUtils {
             dateObj = format.parse(dateString);
         }
         return dateObj;
+    }
+
+    public static Date getLastTimeOfDate(Date date) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.set(Calendar.HOUR_OF_DAY, 23);
+        cal.set(Calendar.MINUTE, 59);
+        cal.set(Calendar.SECOND, 59);
+        cal.set(Calendar.MILLISECOND, 999);
+        Date result = cal.getTime();
+        return result;
     }
 
     public Date convertTimeZone(Date date, String sourceTimeZoneId, String targetTimeZoneId) throws Exception {

@@ -6,7 +6,7 @@
 	</queryString>
 	<field name="item" class="java.lang.String"/>
 	<field name="functions" class="java.lang.String"/>
-	<field name="requirement" class="java.lang.String"/>
+	<field name="requirements" class="java.lang.String"/>
 	<field name="failureMode" class="java.lang.String"/>
 	<field name="effects" class="java.lang.String"/>
 	<field name="severity" class="java.lang.Long"/>
@@ -254,9 +254,10 @@
 				<textFieldExpression><![CDATA[$F{caStatus}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="520" y="0" width="35" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a43359d2-a055-4ef6-ba04-c5d5bdfb7a88">
+				<reportElement positionType="Float" mode="Opaque" x="520" y="0" width="35" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a43359d2-a055-4ef6-ba04-c5d5bdfb7a88">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{rpnColor}]]></propertyExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.25"/>
@@ -269,7 +270,6 @@
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="190" y="0" width="50" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="1637e168-9f7e-4c56-80e0-be5d721a4e8e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{rpnColor}]]></propertyExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.25"/>

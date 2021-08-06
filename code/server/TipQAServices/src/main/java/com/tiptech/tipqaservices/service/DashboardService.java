@@ -1,4 +1,4 @@
-// LINT_TAG 9D877ED93C5B92B4465F78D673C75C7C9CCC44D24E38F8C4A7A81997257EF27A
+// LINT_TAG E3914E49CED75215D552AFB593CFB93434330DE04A1E3B4B57DD5B72219CABA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1291,6 +1291,28 @@ public class DashboardService {
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
                         dto.setRskTaskCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getAssignedFmeCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setFmeCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getAssignedToFmeTaskCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setFmeTaskCount(userMap.get(log));
                     }
                 }
             }

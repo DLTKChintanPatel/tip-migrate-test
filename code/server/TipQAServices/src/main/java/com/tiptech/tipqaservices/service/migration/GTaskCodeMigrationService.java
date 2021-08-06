@@ -1,18 +1,19 @@
-// LINT_TAG 7138AA83B20CA6CE5BC7C9598D779275B3C67B6E8C5C2F1BB2E6CCE1532A556A
+// LINT_TAG 4B05F64572C93F4B97B7A227AA5FA7F09281976068C8FFADDD8AD0865231C4E1
 package com.tiptech.tipqaservices.service.migration;
 
+import com.tiptech.tipqadatamodel.dao.GTaskCodeDAO;
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
+import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import org.springframework.stereotype.Service;
-import com.tiptech.tipqadatamodel.dao.GTaskCodeDAO;
-import com.tiptech.tipqadatamodel.domain.GTaskCode;
-import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import org.springframework.beans.factory.annotation.Autowired;
-import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -20,7 +21,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -42,6 +42,9 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
     @Autowired
     private UserInfo userInfo;
 
+    @Autowired
+    AttachmentMigrationService attachmentMigrationService;
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> taskCodes, List<String> businessUnitList) {
         boolean success = true;
         Set<String> filteredTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getTaskCodeSet().contains(taskCode)).collect(Collectors.toSet());
@@ -52,6 +55,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                 for (GTaskCode gTaskCode : gTaskCodeList) {
                     gTaskCode.setStringTaskPlanMtsn(memoService.getMemoTextHtml(gTaskCode.getTaskPlanMtsn(), "G", gTaskCode.getRStatus(), gTaskCode.getBusinessUnit()));
                     exportTracker.getTaskCodeSet().add(gTaskCode.getTaskCode());
+                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, gTaskCode.getAttachGrpTaskPlan(), "G", gTaskCode.getBusinessUnit());
                     filteredTaskCodes.remove(gTaskCode.getTaskCode());
                     exportTracker.logExportSuccess(recordType, gTaskCode.getTaskCode() + ", " + moduleType);
                 }
@@ -71,7 +75,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
         List<GTaskCode> existingTaskCodeList = gTaskCodeDAO.getGTaskCodeList(taskCodes, businessUnitList, null);
         Map<String, GTaskCode> existingTaskCodeMap = new HashMap<>();
         if (!isNull(existingTaskCodeList)) {
-            existingTaskCodeMap = existingTaskCodeList.stream().collect(Collectors.toMap(GTaskCode::getTaskCode, Function.identity()));
+            existingTaskCodeMap = ListUtils.listToMap(existingTaskCodeList, GTaskCode::getTaskCode);
         }
         return existingTaskCodeMap;
     }
@@ -90,6 +94,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                 RecordAndStatus<GTaskCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskCodeMap(), gTaskCode.getTaskCode(), gTaskCode);
                 if (!isNull(operationType)) {
                     try {
+                        String srcBusinessUnit = gTaskCode.getBusinessUnit();
                         gTaskCode.setDateModified(currentDate);
                         gTaskCode.setWhoModified(userInfo.getLoginId());
                         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
@@ -97,11 +102,19 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                         } else {
                             gTaskCode.setBusinessUnit(userInfo.getBusinessUnit());
                         }
+
                         gTaskCode.setTaskPlanMtsn(memoService.saveMemoHtml(
                                 "G",
                                 gTaskCode.getBusinessUnit(),
                                 gTaskCode.getStringTaskPlanMtsn(),
                                 gTaskCode.getTaskPlanMtsn()));
+
+                        gTaskCode.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(
+                                importTracker,
+                                gTaskCode.getAttachGrpTaskPlan(),
+                                "G",
+                                srcBusinessUnit,
+                                gTaskCode.getBusinessUnit()));
 
                         gTaskCodeDAO.saveOrUpdate(gTaskCode);
                         importTracker.logSaveSuccessful(recordType, gTaskCode.getTaskCode(), operationType);

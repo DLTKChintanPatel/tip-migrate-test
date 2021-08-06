@@ -1,10 +1,11 @@
-// LINT_TAG 6521F9A16FF47CBFCD29EE49F5190B44738298A96C5C88909927BADB7225C134
+// LINT_TAG 935F3744EB504347B6458EED4EDF39412B60C3E72498AED7CD0E815992620F79
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -21,7 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -46,6 +46,9 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
     @Autowired
     GTaskCodeMigrationService gTaskCodeMigrationService;
 
+    @Autowired
+    AttachmentMigrationService attachmentMigrationService;
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, String moduleType, List<String> businessUnitList) {
         boolean success = true;
         Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getDmTaskPlanTemplateSet().contains(template)).collect(Collectors.toSet());
@@ -55,16 +58,18 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                 List<Long> ulsnList = gTaskPlanTemplateUpperList.stream().map(GTaskPlanTemplateUpper::getTemplateULSN).collect(Collectors.toList());
                 List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerListByUlsn(ulsnList, businessUnitList);
                 exportTaskCodes(resultantMigrationDTO, exportTracker, moduleType, gTaskPlanTemplateLowerList, businessUnitList);
+                exportTracker.getDmTaskPlanTemplateSet().addAll(filteredTemplateNames);
+
                 for (GTaskPlanTemplateUpper gTaskPlanTemplateUpper : gTaskPlanTemplateUpperList) {
                     // Filter and set templateLower list
                     List<GTaskPlanTemplateLower> lowerList = gTaskPlanTemplateLowerList.stream().filter(lower -> lower.getTemplateULSN() == gTaskPlanTemplateUpper.getTemplateULSN()).collect(Collectors.toList());
                     for (GTaskPlanTemplateLower lower : lowerList) {
                         lower.setStringTaskPlanMtsn(memoService.getMemoTextHtml(lower.getTaskPlanMtsn(), "G", "A", lower.getBusinessUnit()));
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, lower.getAttachGrpTaskPlan(), "G", lower.getBusinessUnit());
                     }
                     gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(lowerList);
 
                     resultantMigrationDTO.getgTaskPlanTemplateUpperList().add(gTaskPlanTemplateUpper);
-                    exportTracker.getDmTaskPlanTemplateSet().add(gTaskPlanTemplateUpper.getTemplateName());
                     filteredTemplateNames.remove(gTaskPlanTemplateUpper.getTemplateName());
                     exportTracker.logExportSuccess(recordType, gTaskPlanTemplateUpper.getTemplateName() + ", " + moduleType);
                 }
@@ -93,15 +98,13 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
         List<GTaskPlanTemplateUpper> existingList = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(templateNames, businessUnitList);
         Map<String, GTaskPlanTemplateUpper> existingTaskPlanTempUpperMap = new HashMap<>();
         if (!isNull(existingList)) {
-            existingTaskPlanTempUpperMap = existingList.stream().collect(Collectors.toMap(GTaskPlanTemplateUpper::getTemplateName, Function.identity()));
+            existingTaskPlanTempUpperMap = ListUtils.listToMap(existingList, GTaskPlanTemplateUpper::getTemplateName);
         }
         return existingTaskPlanTempUpperMap;
     }
 
-    private void saveOrUpdateTaskPlanTemplate(ImportTracker.OPERATION_TYPE operationType,
-                                              GTaskPlanTemplateUpper upper,
-                                              Map<String, GTaskPlanTemplateUpper> existingTaskPlanTempUpperMap,
-                                              Date currentDate) {
+    private void saveOrUpdateTaskPlanTemplate(ImportTracker importTracker, ImportTracker.OPERATION_TYPE operationType, GTaskPlanTemplateUpper upper,
+                                              Map<String, GTaskPlanTemplateUpper> existingTaskPlanTempUpperMap, Date currentDate) {
 
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             GTaskPlanTemplateUpper previousRecord = existingTaskPlanTempUpperMap.get(upper.getTemplateName());
@@ -118,6 +121,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
         upper.setWhoModified(userInfo.getLoginId());
 
         for (GTaskPlanTemplateLower lower : upper.getGtaskPlanTemplateLower()) {
+            String srcBusinessUnit = lower.getBusinessUnit();
             lower.setTemplateLLSN(0);
             lower.setTemplateULSN(upper.getTemplateULSN());
             lower.setWhoModified(userInfo.getLoginId());
@@ -132,6 +136,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
+            lower.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(importTracker, lower.getAttachGrpTaskPlan(), "G", srcBusinessUnit, lower.getBusinessUnit()));
         }
         gTaskPlanTemplateDAO.saveOrUpdateGTaskPlanTemplate(upper);
     }
@@ -153,7 +158,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                 RecordAndStatus<GTaskPlanTemplateUpper> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskPlanTempMap(), upper.getTemplateName(), upper);
                 if (!isNull(operationType)) {
                     try {
-                        saveOrUpdateTaskPlanTemplate(operationType, upper, existingTaskPlanTempUpperMap, currentDate);
+                        saveOrUpdateTaskPlanTemplate(importTracker, operationType, upper, existingTaskPlanTempUpperMap, currentDate);
                         importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {

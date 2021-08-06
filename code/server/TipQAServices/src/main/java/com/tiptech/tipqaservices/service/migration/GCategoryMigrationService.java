@@ -1,12 +1,15 @@
-// LINT_TAG D1F77845BD5BCEF583987698D55952F4089C2C27052C5D7A16DD7D6B337EDE9F
+// LINT_TAG 55BC77F9D017DAF3335FE38737F23FA37022C5597BFC5F689C7C75CFAE37DD4
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -42,9 +44,9 @@ public class GCategoryMigrationService extends BaseMigrationService {
         if (!filteredCategoryCodes.isEmpty()) {
             try {
                 List<GCategory> gCategoryList = gCategoryDAO.getGCategoryList(new ArrayList<>(filteredCategoryCodes), businessUnitList, null);
+                exportTracker.getCategoryCodeSet().addAll(filteredCategoryCodes);
                 for (GCategory gCategory : gCategoryList) {
                     resultantMigrationDTO.getgCategoryList().add(gCategory);
-                    exportTracker.getCategoryCodeSet().add(gCategory.getCategory());
                     filteredCategoryCodes.remove(gCategory.getCategory());
                     exportTracker.logExportSuccess(recordType, gCategory.getCategory() + ", " + moduleType);
                 }
@@ -64,7 +66,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
         List<GCategory> existingCategoryCodes = gCategoryDAO.getGCategoryList(categoryCodes, businessUnitList, null);
         Map<String, GCategory> existingCategoryCodeMap = new HashMap<>();
         if (!isNull(existingCategoryCodes)) {
-            existingCategoryCodeMap = existingCategoryCodes.stream().collect(Collectors.toMap(GCategory::getCategory, Function.identity()));
+            existingCategoryCodeMap = ListUtils.listToMap(existingCategoryCodes, GCategory::getCategory);
         }
         return existingCategoryCodeMap;
     }
@@ -79,6 +81,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
             Map<String, GCategory> existingCategoryCodeMap = getExistingCategoryCodeMap(resultantMigrationDTO.getgCategoryList(), businessUnitList);
             for (GCategory gCategory : resultantMigrationDTO.getgCategoryList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCategoryCodeMap.get(gCategory.getCategory()) != null, importTracker);
+                RecordAndStatus<GCategory> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCategoryCodeMap(), gCategory.getCategory(), gCategory);
                 if (!isNull(operationType)) {
                     try {
                         gCategory.setDateRevised(currentDate);
@@ -93,9 +96,14 @@ public class GCategoryMigrationService extends BaseMigrationService {
                         }
                         gCategoryDAO.saveOrUpdate(gCategory);
                         importTracker.logSaveSuccessful(recordType, gCategory.getCategory(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gCategory.getCategory(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gCategory.getCategory());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

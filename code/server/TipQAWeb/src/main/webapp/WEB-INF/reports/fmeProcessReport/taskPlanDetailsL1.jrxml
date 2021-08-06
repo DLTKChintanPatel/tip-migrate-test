@@ -6,7 +6,7 @@
 	</queryString>
 	<field name="item" class="java.lang.String"/>
 	<field name="functions" class="java.lang.String"/>
-	<field name="requirement" class="java.lang.String"/>
+	<field name="requirements" class="java.lang.String"/>
 	<field name="failureMode" class="java.lang.String"/>
 	<field name="effects" class="java.lang.String"/>
 	<field name="severity" class="java.lang.Long"/>
@@ -176,7 +176,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{requirement}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{requirements}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="240" y="0" width="80" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="d5999eda-b2bb-463a-9865-e169cace0ddb">
