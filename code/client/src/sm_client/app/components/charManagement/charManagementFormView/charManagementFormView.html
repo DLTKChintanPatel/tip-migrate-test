@@ -7,9 +7,9 @@
                         <i id="autoScanCircle" class="fa fa-circle pull-right" style="font-size:24px;color:red;margin-top: 10px;"></i>
                     </div>
                     <div class="col-sm-9">
-                        <button class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly" type="button" name="button" ng-click="vm.autoScan()">
+                        <button class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
                             {{vm.autoScanLabel}}</button>
-                        <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly" type="button" name="button" ng-click="vm.manualScanToggle()">
+                        <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing" type="button" name="button" ng-click="vm.manualScanToggle()">
                             {{vm.manualScanLabel}}</button>
                     </div>
                 </div>
@@ -472,7 +472,7 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_EXPIRES}}">{{vm.vari[0].DATE_EXPIRES }}</label>
-                                            <input type="date" ng-model="vm.dateExpires" ng-disabled="vm.isScreenReadOnly || vm.charManagementRecord.periodType != 'E'" class="form-control"
+                                            <input type="date" ng-model="vm.charManagementRecord.dateExpires" ng-disabled="vm.isScreenReadOnly || vm.charManagementRecord.periodType != 'E'" class="form-control"
                                             ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataModified()"/>                
                                         </div>
                                     </div>       

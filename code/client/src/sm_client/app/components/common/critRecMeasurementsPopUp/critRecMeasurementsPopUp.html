@@ -1,6 +1,6 @@
-<!-- Contract Find Form -->
+
 <div class="modal2" id="critRecMeasurementPopUp" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="width: 75%;">
+    <div class="modal-dialog" role="document" style="width: 75%;top:-60px">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].RECORD_MEASUREMENT}}</h5>
@@ -33,59 +33,59 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <div class="col-sm-4">
+                                <div class="col-sm-5">
                                     <label>{{vm.vari[0].MIN}}:</label>
                                 </div>
-                                <div class="col-sm-12">
-                                    <input type="text" validate-number ng-model="vm.charDimData.dimXMin" readonly/>
+                                <div class="col-sm-7">
+                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.dimXMin" readonly/>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="col-sm-4">
+                                <div class="col-sm-5">
                                     <label>{{vm.vari[0].MIN}}:</label>
                                 </div>
-                                <div class="col-sm-12">
-                                    <input type="text" validate-number ng-model="vm.charDimData.dimYMin" readonly/>
+                                <div class="col-sm-7">
+                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.dimYMin" readonly/>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <div class="col-sm-4">
-                                    <label>{{vm.vari[0].MAX}}:</label>
+                                <div class="col-sm-5">
+                                    <label>{{vm.vari[0].W_MAX}}:</label>
                                 </div>
-                                <div class="col-sm-12">
-                                    <input type="text" validate-number ng-model="vm.charDimData.dimXMax" readonly/>
+                                <div class="col-sm-7">
+                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.dimXMax" readonly/>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="col-sm-4">
-                                    <label>{{vm.vari[0].MAX}}:</label>
+                                <div class="col-sm-5">
+                                    <label>{{vm.vari[0].W_MAX}}:</label>
                                 </div>
-                                <div class="col-sm-12">
-                                    <input type="text" validate-number ng-model="vm.charDimData.dimYMax" readonly/>
+                                <div class="col-sm-7">
+                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.dimYMax" readonly/>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <div class="col-sm-4">
+                                <div class="col-sm-5">
                                     <label>{{vm.vari[0].ACTUAL_X}}:</label>
                                 </div>
-                                <div class="col-sm-12">
-                                    <input type="text" validate-number ng-model="vm.charDimData.actualX" ng-change="vm.actualChanged();"/>
+                                <div class="col-sm-7">
+                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.actualX" ng-change="vm.actualChanged();"/>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="col-sm-4">
+                                <div class="col-sm-5">
                                     <label>{{vm.vari[0].ACTUAL_Y}}:</label>
                                 </div>
-                                <div class="col-sm-12">
-                                    <input type="text" validate-number ng-model="vm.charDimData.actualY" ng-change="vm.actualChanged();"/>
+                                <div class="col-sm-7">
+                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.actualY" ng-change="vm.actualChanged();"/>
                                 </div>
                             </div>
                         </div>
-                        <div class="row" style="margin-top: 110px;">
+                        <div class="row" style="margin-top: 160px;">
                             <div class="col-sm-12">
                                 <label>{{vm.vari[0].TRUE_POSITION_OF_HOLE}}:</label>
                             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG F8D7E661D6D1FD5C74A5F8E7BBC317C64600EA2D4607F619922C7B144BEDB7AC
+// LINT_TAG 8CEAA843DD41DA8DF246E4421C9F967194A6756420EEA702BD534F18AF2A850D
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -22,7 +22,12 @@ class CharManagementController extends ComponentController {
             this.initLanguage(this.timeout);
         }
 
-        this.domain.userHasEditAccess = $stateParams && $stateParams.accessType == 'E';
+        if ( $stateParams && $stateParams.accessType == 'E') {
+            this.domain.userHasEditAccess = $stateParams && $stateParams.accessType == 'E';
+        } else {
+            this.domain.userHasEditAccess = this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType == 'E';
+            this.validateUnAuthorizedAccess("IPfrmIpCharacteristicManagement4");
+        }
 
         let self = this;
         this.scope.$on('UPDATE_LANG', function (event, arg) {
@@ -240,6 +245,7 @@ class CharManagementController extends ComponentController {
     saveRecord(record) {
         let self = this;
         if (this.validateHeader(record)) {
+            record.dateExpires = this.dateToFrmtDate(record.dateExpires);
             let params = {
                 "charManagement": record,
                 "newRecord":      this.domain.newRecord,

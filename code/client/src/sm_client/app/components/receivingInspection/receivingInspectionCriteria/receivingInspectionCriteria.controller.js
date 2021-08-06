@@ -1,4 +1,4 @@
-// LINT_TAG 127DE386D4986A818A88EE1F397CCFAAEDDC20FB070F1A368AE0D125D93F2DA2
+// LINT_TAG 6A0AB4A7208EBB1D2C7940ADB8660546D614127ADEEE3752DCDFC196EC1839DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3628,8 +3628,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }
     }
 
-    openRecordMeasurementPopUp() {
-        openCritRecMeasurementPopUp(this, "RI", this.domain.currentSelectedRICriteria.inspectionImage, JSON.parse(this.domain.currentSelectedRICriteria.charDimensionProperties));
+    openRecordMeasurementPopUp(rowIndex) {
+        let dataGrid = getGridInstance(this.RICriteriaGridContainer);
+        let row = dataGrid.getVisibleRows()[rowIndex];
+        openCritRecMeasurementPopUp(this, "RI", row.data.inspectionImage, JSON.parse(row.data.charDimensionProperties));
     }
 
     recordMeasurementPopUpOkClicked(value, charDimensionProperties) {

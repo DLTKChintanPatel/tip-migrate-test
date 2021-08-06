@@ -1,4 +1,4 @@
-// LINT_TAG DAC3FD0BECD314A43CCE999CF22363BD8A84CC0CF3B9DF676F464DE525FC6946
+// LINT_TAG 7C12673A1C573EDE25C572AE0EDD489D8FB75F607E1A0A6444878ADCD24CFC4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3403,10 +3403,12 @@ class IpInspectInspectController extends IpInspectController {
         }
     }
 
-    openRecordMeasurementPopUp() {
+    openRecordMeasurementPopUp(rowIndex) {
+        let dataGrid = getGridInstance(this.ipInspectInspectionGridContainer);
+        let row = dataGrid.getVisibleRows()[rowIndex];
         this.findFormLoaded.critRecordMeasurement = true;
         this.timeout(() => {
-            openCritRecMeasurementPopUp(this, "IP", this.inspectionImage, JSON.parse(this.selectedCriteria.charDimProperties));
+            openCritRecMeasurementPopUp(this, "IP", row.data.attachment, JSON.parse(row.data.charDimProperties));
         }, 0);
     }
 
