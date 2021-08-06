@@ -1,4 +1,4 @@
-// LINT_TAG 950AE59A615861EC03C922AF6170CE52E76EC72E83FC5349463E926368C63596
+// LINT_TAG 30C70F172F1F88D08B21D43CABEC16768C4C961B04C5A751C66D6E92AF2E629D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -78,7 +78,7 @@ class SFEClockController extends ComponentController {
                     angular.element('#sfeClockWarning').modal('show');
                 } else {
                     if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
-                        this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.clockedOnOperationStatus;
+                        this.updateSelectedOperationStatus(data.data.clockedOnOperationStatus);
                     }
                     // resolve
                     let val = {
@@ -544,7 +544,7 @@ class SFEClockController extends ComponentController {
                                 });
                             } else {
                                 if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
-                                    self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.clockedOnOperationStatus;
+                                    self.updateSelectedOperationStatus(data.data.clockedOnOperationStatus);
                                 }
                                 // resolve
                                 let val = {
@@ -563,6 +563,27 @@ class SFEClockController extends ComponentController {
                 $log.info("default on sfeClockYesNoYes switch, should never get here...");
                 break;
         }
+    }
+
+    updateSelectedOperationStatus(updatedOperationStatus) {
+        this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = updatedOperationStatus;
+        let selectedStep = this.sfeDomain.currentOperationInfo.woOperationStepRecord;
+        //Update operation quick grid if on instructions tab
+        let correspondingQuickGridRecord = this.findCorrespondingGridRecord(this.sfeDomain.sfeOperationQuickGridData, selectedStep);
+        if (correspondingQuickGridRecord) {
+            correspondingQuickGridRecord.operationStatus = selectedStep.operationStatus;
+        }
+
+        //update operation grid if on operations tab
+        let correspondingOperationGridRecord = this.findCorrespondingGridRecord(this.sfeDomain.originalOperationGridData, selectedStep);
+        if (correspondingOperationGridRecord) {
+            correspondingOperationGridRecord.operationStatus = selectedStep.operationStatus;
+        }
+    }
+
+    findCorrespondingGridRecord(gridData, selectedStep) {
+        return gridData.find(record => record.workOrder == selectedStep.workOrder
+            && record.stepOrder == selectedStep.stepOrder && record.stepOrderSub == selectedStep.stepOrderSub);
     }
 
     checkMatchStep() {
@@ -658,7 +679,7 @@ class SFEClockController extends ComponentController {
                                         });
                                     } else {
                                         if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
-                                            self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.clockedOnOperationStatus;
+                                            self.updateSelectedOperationStatus(data.data.clockedOnOperationStatus);
                                         }
                                         // resolve
                                         let val = {
@@ -703,7 +724,7 @@ class SFEClockController extends ComponentController {
                                     });
                                 } else {
                                     if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
-                                        this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.clockedOnOperationStatus;
+                                        this.updateSelectedOperationStatus(data.data.clockedOnOperationStatus);
                                     }
                                     // resolve
                                     let val = {
@@ -863,7 +884,7 @@ class SFEClockController extends ComponentController {
                     "allowViewAllWorkOrderTime": this.pagescope.sfePwadmin.allowViewAllWorkOrderTime,
                     "loginId":                   this.userData.loginId
                 };
-    
+
                 let self = this;
                 this.dataService.getClockedInForWOStep(params).then( result => {
                     $log.info("getClockedInForWOStep result: ", result);
@@ -889,7 +910,7 @@ class SFEClockController extends ComponentController {
                         self.openMultiClockModal();
                     }
                 });
-            }        
+            }
         }
         return this.deferred.promise;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG FB9939D933CD4CD623C1B3D5B689040FA65198FEE8D150EF10F5296B485D5188
+// LINT_TAG ABBF0C0448D3D586629508821DAC02E6AB41C10875BA7878F8270ADA803F68E5
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from './shopFloorExecution.controller';
@@ -19,7 +19,7 @@ class ShopFloorExecutionStateController extends ShopFloorExecutionController {
 
     refreshLeftPane() {
         //Trying to solved crushed grid issue in left pane
-        var dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+        var dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer);
         if (dataGrid) {
             dataGrid.refresh();
         }

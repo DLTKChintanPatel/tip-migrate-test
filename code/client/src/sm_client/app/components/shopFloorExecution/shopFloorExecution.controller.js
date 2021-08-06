@@ -1,4 +1,4 @@
-// LINT_TAG 15B2BD40DF4902C6E14A3E189FCD9C0069345650149809322D0801CCC4FF7965
+// LINT_TAG C47B54B861B874A431551E8AD6D0D882630CD8AFED3BF965C035DC34B2163EF5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -72,8 +72,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.serialNumbersGridContainer = "serialNumbersGridContainer";
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.sfeRequiredToolListingGridContainer = this.enums.SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER;
-        this.sfeOperationQuickGridContainer = this.enums.SFE_OPERATION_MIN_GRID_CONTAINER;
-        this.sfeOperationQuickListGenericName = this.enums.SFE_OPERATION_MIN_GENERIC_NAME;
+        this.domain.sfeOperationQuickGridContainer = this.enums.SFE_OPERATION_MIN_GRID_CONTAINER;
+        this.domain.sfeOperationQuickListGenericName = this.enums.SFE_OPERATION_MIN_GENERIC_NAME;
         this.invItemNumberGridContainer = this.enums.SFE_DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
         this.invItemNumberGridGenericName = this.enums.SFE_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.promptInvItemNumberGridContainer = this.enums.SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
@@ -170,7 +170,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.overConsumptionAuthorizationFromTransactionModal = false;
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
-        this.sfeOperationQuickGridConfig = {};
+        this.domain.sfeOperationQuickGridConfig = {};
         this.overrideInv = false;
         this.showDetailsForQty = false;
         this.suppressingMatAllocForInventory = false;
@@ -191,14 +191,14 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.domain.QEChoices.length == 0) {
                 this.buildQuickEntry(this.vari[0]);
             }
-            this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig(this);
+            this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig(this);
         } else {
             $scope.$on('LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 if (self.domain.QEChoices.length == 0) {
                     self.buildQuickEntry(self.vari[0]);
                 }
-                self.sfeOperationQuickGridConfig = self.OperationQuickGetGridConfig(self);
+                self.domain.sfeOperationQuickGridConfig = self.OperationQuickGetGridConfig(self);
             });
         }
 
@@ -250,8 +250,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.isNcNumberDisabled = true;
         this.laborTypeDisable = false;
         // this.disableSubMenu();
-        // this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
-        this.sfeOperationQuickGridData = this.domain.originalOperationGridData && this.domain.originalOperationGridData.length > 0 ? this.domain.originalOperationGridData : [];
+        // this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
+        this.domain.sfeOperationQuickGridData = this.domain.originalOperationGridData && this.domain.originalOperationGridData.length > 0 ? this.domain.originalOperationGridData : [];
         this.witnessCommentsTextElement = {
             "id":         "witComText",
             "isReadOnly": true,
@@ -672,7 +672,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     afterSplitterDrag() {
-        gridRefresh(this.sfeOperationQuickGridContainer);
+        gridRefresh(this.domain.sfeOperationQuickGridContainer);
     }
 
     setShowSfeHeader(showSfeHeader) {
@@ -1546,7 +1546,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     refreshSfeOperationQuickGrid() {
-        let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+        let dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer);
         if (dataGrid) {
             dataGrid.refresh();
         }
@@ -1581,7 +1581,7 @@ class ShopFloorExecutionController extends ComponentController {
                 $log.info("loadWoOperationsList: ", data);
                 self.domain.originalOperationGridData = [];
                 self.domain.opGridResults = [];
-                self.sfeOperationQuickGridData = [];
+                self.domain.sfeOperationQuickGridData = [];
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
                     self.openWarningModel();
@@ -1590,7 +1590,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.opGridResults = data.data.workOrderOperationsList;
                     self.allShopToolsGridData = data.data.sfeToolUsage ? data.data.sfeToolUsage : [];
                     self.critReqToolListingData = data.data.requiredToolsList ? data.data.requiredToolsList : [];
-                    self.sfeOperationQuickGridData = self.domain.originalOperationGridData;
+                    self.domain.sfeOperationQuickGridData = self.domain.originalOperationGridData;
                     if (reselect) {
                         let alreadySelectedOperation = self.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
                         if (alreadySelectedOperation) {
@@ -1635,7 +1635,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.domain.originalOperationGridData = [];
             this.domain.opGridResults = [];
-            this.sfeOperationQuickGridData = [];
+            this.domain.sfeOperationQuickGridData = [];
             $log.info("loadWoOperationsList resolved else");
             deferred.resolve();
         }
@@ -1689,7 +1689,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (Object.keys(rowToBeSelected).length == 0) {
                 rowToBeSelected = operationsList[operationsList.length - 1];
             }
-            self.sfeOperationQuickGridData = self.domain.originalOperationGridData;
+            self.domain.sfeOperationQuickGridData = self.domain.originalOperationGridData;
             self.setCurrentOperation(rowToBeSelected, self);
         } else if (self.$state.current.name.includes('app.shopfloorexecution.sfetraceableconfiguration')) {
             self.$state.go('app.shopfloorexecution.sfelist');
@@ -1749,7 +1749,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.initiatePlanRevisionChangeWarning(this.domain.selectedWorkOrderData, this.domain.currentOperationInfo.woOperationStepRecord);
 
-        let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+        let dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer);
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
         this.setFocusToBarcodeInput("barCodeInput");
 
@@ -3782,7 +3782,7 @@ class ShopFloorExecutionController extends ComponentController {
         document.getElementById("operationQuickView").style.width = "";
         //document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
         showFirstPane('ShopFloorSplitter');
-        let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+        let dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer);
         if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
             dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
             dataGrid.refresh();
@@ -3917,9 +3917,9 @@ class ShopFloorExecutionController extends ComponentController {
         // gridConfig['onInitNewRow'] = (e) => {
         //     $log.info('onInitNewRow', e);
         // }
-        gridConfig.stateStoring = initGridStateStoring(self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self.Scope, self.domain.sfeOperationQuickGridContainer, self.domain.sfeOperationQuickListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {
-            getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.domain.sfeOperationQuickGridContainer, self.domain.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
@@ -13903,6 +13903,7 @@ class ShopFloorExecutionController extends ComponentController {
         runClockOn( this.userData.loginId, this.domain, this).then( result => {
             $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
             if ( result.clockedOn ) {
+                this.refreshSfeOperationQuickGrid();
                 this.getClockState();
             }
             let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
@@ -16446,7 +16447,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.getMinStepSn(groupManagementInfo).then(minStepSn => {
                         var dataFetchParams = {
                             "businessUnit":   this.userData.businessUnit,
-                            "gOperationPk":   this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.goperationPk : groupManagementInfo.gOperationPk,
+                            "gOperationPk":   this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.goperationPk : groupManagementInfo.gOperationPk,
                             "gUiElementPk":   element.guiElementsPk,
                             "opCodeRevision": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision : groupManagementInfo.opcodeRevision,
                             "workOrder":      this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
@@ -17919,7 +17920,7 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.domain.disableReverseFunction = true;
                         this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.reversedOperationStatus;
-                        let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+                        let dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer);
                         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
                         this.domain.opQuickGridDoNotSelectRow = true;
                         if (this.domain.fromSfeInstruction) {
@@ -18128,7 +18129,7 @@ class ShopFloorExecutionController extends ComponentController {
     clearScreen() {
         this.setHeaderInfo(null, this);
         this.subMenuDisableAll(this);
-        this.sfeOperationQuickGridData = [];
+        this.domain.sfeOperationQuickGridData = [];
 
         this.domain.clear();
         this.domain.clearDomainForClearScreen();
