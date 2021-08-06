@@ -1,4 +1,4 @@
-// LINT_TAG 674C2D99E95A3453762306A23945D30213B7C92EFF2CB020D029D15F51FC73F9
+// LINT_TAG 37DA027DC029E56665EF23970F92D4D71796BE1FAF00183A20B05F06C5EB46B9
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -532,7 +532,6 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             this.fmeTaskPlanGridData.splice(selectedRowIndex, 1);
         });
         this.resequence();
-        // this.saveTaskPlans();
     }
 
     // clickResequence() {
@@ -544,13 +543,15 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     // }
 
     resequence() {
-        let unSortedList = angular.copy(this.fmeTaskPlanGridData);
-        let sortedList = this.filter('orderBy')(unSortedList, 'taskSequence');
-        for (let i = 0; i < sortedList.length; i++) {
-            sortedList[i].taskSequence = i + 1;
-        }
-        this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...angular.copy(sortedList));
-        this.saveTaskPlans();
+        this.fmeTaskPlanGridData.sort((first, second) => {
+            if (first.taskSequence < second.taskSequence) {
+                return -1;
+            } else if (first.taskSequence > second.taskSequence) {
+                return 1;
+            } else {
+                return 0;
+            }
+        });
     }
 
     clickComplete() {
@@ -915,6 +916,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             } else {
                 this.isModified = false;
                 this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...(data.fmeTaskPlanList ? data.fmeTaskPlanList : []));
+                this.resequence();
                 // this.resetTextRevisedFields();
                 return true;
             }

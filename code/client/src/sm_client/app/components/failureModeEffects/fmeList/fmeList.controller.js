@@ -1,4 +1,4 @@
-// LINT_TAG 8053D54CE6AB233C7F443BD76C72DFA90BA9D74E9AC1E4A50B2D2A3102AFDCF3
+// LINT_TAG 119EDA87F696F65EDFE857042077F53DDF2980353FC0219A5318B8631E686BFF
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -70,9 +70,9 @@ class FmeListController extends FailureModeEffectsController {
             this.loadFmeList(this.passedQuery);
             this.passedQuery = null;
         } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
-            this.fmeListGridData = this.domain.originalFmeGridData;
+            this.fmeListGridData = angular.copy(this.domain.originalFmeGridData);
             this.fmeMapSource = new DevExpress.data.DataSource( {
-                "store":    this.fmeListGridData,
+                "store":    this.fmeListGridData.slice(),
                 "paginate": false,
                 "pageSize": 8
             } );
