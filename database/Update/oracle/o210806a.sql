@@ -8,8 +8,6 @@
        desc: Adding Default FME templates in G_NOTIFICATION_TEMPLATE table.
 */
 
-set serveroutput on;
-
 set define off;
 
 DECLARE 
