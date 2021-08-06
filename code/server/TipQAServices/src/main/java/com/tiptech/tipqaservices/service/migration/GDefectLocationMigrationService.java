@@ -1,9 +1,10 @@
-// LINT_TAG 432A1DC7FDB9FCE52276DB2774DF9D5CA473B675467647697DBACBF2FF1D7A62
+// LINT_TAG A481F673F6747597878B04F4A09B2CF6C1806D2DE9CEEF8A75DA59B5D604188
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -19,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -66,7 +66,7 @@ public class GDefectLocationMigrationService extends BaseMigrationService {
         List<GDefectLocation> existingDefectLocationList = defectLocationDAO.getGDefectLocationList(defectLocations, businessUnitList, null);
         Map<String, GDefectLocation> existingDefectLocationMap = new HashMap<>();
         if (!isNull(existingDefectLocationList)) {
-            existingDefectLocationMap = existingDefectLocationList.stream().collect(Collectors.toMap(GDefectLocation::getDefectLocation, Function.identity()));
+            existingDefectLocationMap = ListUtils.listToMap(existingDefectLocationList, GDefectLocation::getDefectLocation);
         }
         return existingDefectLocationMap;
     }

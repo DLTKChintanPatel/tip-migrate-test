@@ -1,4 +1,4 @@
-// LINT_TAG C31E48C66C4F05222C2A3A97617F3D7D54DDB0D3B3AD5EB319C5160290081879
+// LINT_TAG 7B445B3E811C1A0F2C40989DC26FBA35959A884E4A4A8169D00E0AA5FD72A511
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,10 +20,9 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 /**
  *
@@ -143,7 +142,11 @@ public class IpTypeDAO {
 
     public Map<String, IpType> getLatestIpTypeMap(List<String> typeCodeList, List<String> buList) {
         List<IpType> typeList = getLatestIpTypes(typeCodeList, buList);
-        return typeList.stream().collect(Collectors.toMap(IpType::getTypeCode, Function.identity()));
+        Map<String, IpType> typeMap = new HashMap<>();
+        for(IpType ipType: typeList) {
+            typeMap.put(ipType.getTypeCode(), ipType);
+        }
+        return typeMap;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F1CADE86B623007E32AEE0B68E87DF8D7ACAFDC97C171EAFB107A3C4F108E0F1
+// LINT_TAG 24FBE272DD551F4E6BC3EE7A8D71C6588E25FD317D10537AEAB1C2BDE79B8AB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
@@ -22,7 +23,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -78,7 +78,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
         List<GApprGroups> existingApprGroups = gApprovalGroupsDAO.getApprovalGroupsList(apprGroups, businessUnitList);
         Map<String, GApprGroups> existingApprGroupMap = new HashMap<>();
         if (!isNull(existingApprGroups)) {
-            existingApprGroupMap = existingApprGroups.stream().collect(Collectors.toMap(GApprGroups::getApprovalGroup, Function.identity()));
+            existingApprGroupMap = ListUtils.listToMap(existingApprGroups, GApprGroups::getApprovalGroup);
         }
         return existingApprGroupMap;
     }

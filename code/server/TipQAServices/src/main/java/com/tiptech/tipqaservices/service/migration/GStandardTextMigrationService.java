@@ -1,9 +1,10 @@
-// LINT_TAG FF6F1C130B9857A8ED1ED33F213F565AC77AE83ADBAC9D7D075F12A03F085378
+// LINT_TAG 5AE703B2C201BABE7C5AF0DDE5806169198EE4DDE020DB1193ACB46B95D5C310
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -20,7 +21,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -86,7 +86,7 @@ public class GStandardTextMigrationService extends BaseMigrationService {
         List<GStandardText> existingStandardTextList = gStandardTextDAO.getGStandardTextList(descriptions, businessUnitList, null);
         Map<String, GStandardText> existingStandardTextMap = new HashMap<>();
         if (!isNull(existingStandardTextList)) {
-            existingStandardTextMap = existingStandardTextList.stream().collect(Collectors.toMap(GStandardText::getShortDesc, Function.identity()));
+            existingStandardTextMap = ListUtils.listToMap(existingStandardTextList, GStandardText::getShortDesc);
         }
         return existingStandardTextMap;
     }
@@ -120,7 +120,8 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                 importTracker,
                 gStandardText.getAttachmentGrp(),
                 "G",
-                srcBusinessUnit));
+                srcBusinessUnit,
+                gStandardText.getBusinessUnit()));
 
         gStandardTextDAO.updateSaveStandardText(gStandardText, operationType == ImportTracker.OPERATION_TYPE.INSERT);
     }

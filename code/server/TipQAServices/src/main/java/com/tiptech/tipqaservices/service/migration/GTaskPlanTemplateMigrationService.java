@@ -1,10 +1,11 @@
-// LINT_TAG 61B67054F36CF76B6649A5629798755BAF04E50CBD02762EE6713D923FA174F3
+// LINT_TAG 935F3744EB504347B6458EED4EDF39412B60C3E72498AED7CD0E815992620F79
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -21,7 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -98,7 +98,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
         List<GTaskPlanTemplateUpper> existingList = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(templateNames, businessUnitList);
         Map<String, GTaskPlanTemplateUpper> existingTaskPlanTempUpperMap = new HashMap<>();
         if (!isNull(existingList)) {
-            existingTaskPlanTempUpperMap = existingList.stream().collect(Collectors.toMap(GTaskPlanTemplateUpper::getTemplateName, Function.identity()));
+            existingTaskPlanTempUpperMap = ListUtils.listToMap(existingList, GTaskPlanTemplateUpper::getTemplateName);
         }
         return existingTaskPlanTempUpperMap;
     }
@@ -136,7 +136,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
-            lower.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(importTracker, lower.getAttachGrpTaskPlan(), "G", srcBusinessUnit));
+            lower.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(importTracker, lower.getAttachGrpTaskPlan(), "G", srcBusinessUnit, lower.getBusinessUnit()));
         }
         gTaskPlanTemplateDAO.saveOrUpdateGTaskPlanTemplate(upper);
     }

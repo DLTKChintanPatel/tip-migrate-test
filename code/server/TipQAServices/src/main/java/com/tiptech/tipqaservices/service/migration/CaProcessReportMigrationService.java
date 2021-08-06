@@ -1,8 +1,9 @@
-// LINT_TAG 3876E6B1AC8942ACE051EAC98CCD0DC0C8787A972CA3322D4B84C759E6212D71
+// LINT_TAG 14B883F4D19786230E9755198A11D7C67F39ACF598820CA52D529C84C3A0109E
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -19,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -74,7 +74,7 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
         List<CaProcessReport> existingReportList = correctiveActionDAO.getCaProcessReportListByReportTypes(reportTypes, businessUnitList);
         Map<String, CaProcessReport> existingReportMap = new HashMap<>();
         if (!isNull(existingReportList)) {
-            existingReportMap = existingReportList.stream().collect(Collectors.toMap(CaProcessReport::getCaRptType, Function.identity()));
+            existingReportMap = ListUtils.listToMap(existingReportList, CaProcessReport::getCaRptType);
         }
         return existingReportMap;
     }

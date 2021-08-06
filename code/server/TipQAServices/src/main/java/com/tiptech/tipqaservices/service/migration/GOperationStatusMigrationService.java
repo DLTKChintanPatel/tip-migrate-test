@@ -1,9 +1,10 @@
-// LINT_TAG CAFC521CD03C3063E73BDE49D9ECDE864863454A5CDFE8740EFEEBDC06FE1686
+// LINT_TAG 71007ECBF1EA60DED88CF8F5362FA0EA05218F91C116B18AA103E787AD8856AE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -19,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -72,7 +72,7 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
         List<GOperationStatus> existingOperationStatusList = gOperationStatusDAO.getOperationStatusList(operationStatuses, businessUnitList);
         Map<String, GOperationStatus> existingOperationStatusMap = new HashMap<>();
         if (!isNull(existingOperationStatusList)) {
-            existingOperationStatusMap = existingOperationStatusList.stream().collect(Collectors.toMap(GOperationStatus::getStatusCode, Function.identity()));
+            existingOperationStatusMap = ListUtils.listToMap(existingOperationStatusList, GOperationStatus::getStatusCode);
         }
         return existingOperationStatusMap;
     }
