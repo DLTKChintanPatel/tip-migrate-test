@@ -1,4 +1,4 @@
-// LINT_TAG 6069946976673D2924961757D5D429B90F11E281C0BCFAA744901EC362D6F486
+// LINT_TAG CA6F4C7F693FA9011FDDC850DBA7AAA87CA9F573FB60C5A12E0A689E3ED0FF88
 'use strict';
 
 class Enums {
@@ -12,6 +12,7 @@ class Enums {
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
         this.MODULE_NAME.APQ = 'APQ';
+        this.MODULE_NAME.FME = 'FME';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
@@ -1565,9 +1566,9 @@ class Enums {
         this.FME_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "fmeTypeRelProcessReportGridContainer";
         this.FME_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "fmeTypeRelProcessReportGridGenericName";
 
-        // FME Type Task Plan Template Relation
-        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "fmeTypeRelTaskPlanTemplateGridContainer";
-        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "fmeTypeRelTaskPlanTemplateGridGenericName";
+        // FME Type Process Report Relation
+        this.FME_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER = "fmeTypeRelCaTypeGridContainer";
+        this.FME_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "fmeTypeRelCaTypeGridGenericName";
 
         //FME Process List
         this.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER = "failureModeEffectsGridContainer";

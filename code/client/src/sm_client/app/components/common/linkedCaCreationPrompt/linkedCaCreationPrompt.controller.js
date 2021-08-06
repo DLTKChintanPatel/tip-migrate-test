@@ -1,4 +1,4 @@
-// LINT_TAG 79E94F4EF8DFE8B0B0782A534877EB1FD8861BCB6E3568CD044498BDFC6BB202
+// LINT_TAG 49C87D7F35F1DC02B256DEF4102AC5C8A0CD9D96A705FE65F6E1364F10969ACF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -168,7 +168,7 @@ class LinkedCaCreationPromptController {
                     if (data.caRelation && data.caRelation.length > 0 && data.caTypeList && data.caTypeList.length > 0) {
                         for (let i = 0 ; i < data.caRelation.length ; i++ ) {
                             let res = data.caTypeList.find( item => {
-                                return item.type == data.caRelation[i].caType;
+                                return item.type == data.caRelation[i].type;
                             });
                             if (res) {
                                 intersect.push(res);
@@ -213,7 +213,8 @@ class LinkedCaCreationPromptController {
     initFme() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "fmeType":      this.parentRecord.fmeType
+            "fmeType":      this.parentRecord.fmeType,
+            "fmeTypeRev":   this.moduleRev
         };
         return this.dataService.getFmeTypeCaRelation(params).then(result => result.data);
     }

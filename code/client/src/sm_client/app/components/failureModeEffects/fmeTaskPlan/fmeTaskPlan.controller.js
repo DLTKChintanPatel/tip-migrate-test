@@ -1,4 +1,4 @@
-// LINT_TAG C3C7BC827DA804DB8EAAE0F48E71D8A4B0AFF783B85B68BD795CD12EBBFA9617
+// LINT_TAG C24EE14C0EAA44F1EF7C9E04D669B387068EC2CD19CEB056E2EA16550AC064DE
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -264,8 +264,13 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         gridConfig.onCellClick = (e) => {
             if (e.data) {
                 // $log.info( 'onCellClick', e );
-                if (self.domain.fmeData.fmeType.editTaskPlanDateComplete == 'T') {
-                    e.component.columnOption("dateCompleted", "allowEditing", true);
+                let fmeType = this.domain.getFmeType();
+                if (fmeType) {
+                    if (fmeType.editTaskPlanDateComplete == 'T') {
+                        e.component.columnOption("dateCompleted", "allowEditing", true);
+                    } else {
+                        e.component.columnOption("dateCompleted", "allowEditing", false);
+                    }
                 } else {
                     e.component.columnOption("dateCompleted", "allowEditing", false);
                 }
@@ -372,7 +377,9 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     }
 
     continueCaCreation (rows) {
-        this.createCa(rows);
+        this.saveTaskPlans().then(success => {
+            this.createCa(rows);
+        });
     }
 
     createLinkedCaCallback(caRecord, selectedLetters) {
@@ -417,7 +424,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 "moduleName":          "FME",
                 "moduleSn":            this.fmeRecord.fmesn,
                 "screenName":          "fmeProcessing",
-                "skipLetterSelection": true
+                "skipLetterSelection": true,
             };
 
             if (lines.length == 1) {
@@ -830,20 +837,43 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         });
     }
 
+    validateRestrictTaskComplete (taskPlan) {
+        return this.$q((resolve, reject) => {
+            let fmeType = this.domain.getFmeType();
+            if (fmeType) {
+                if (fmeType.restrictTaskCompletion == 'T' && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, taskPlan.assignTo, this.enums.MODULE_NAME.FME)) {
+                    this.showMessageBox('RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        resolve(false);
+                    });
+                } else {
+                    resolve(true);
+                }
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
     validateTaskPlan (taskPlan) {
         return this.$q((resolve, reject) => {
-            this.validateFailureMode(taskPlan).then(success => {
+            this.validateRestrictTaskComplete(taskPlan).then(success => {
                 if (success) {
-                    this.validateDetectionControl(taskPlan).then(success => {
+                    this.validateFailureMode(taskPlan).then(success => {
                         if (success) {
-                            this.validatePreventionControl(taskPlan).then(success => {
+                            this.validateDetectionControl(taskPlan).then(success => {
                                 if (success) {
-                                    this.validateCaRequired(taskPlan).then(success => {
+                                    this.validatePreventionControl(taskPlan).then(success => {
                                         if (success) {
-                                            this.validateCaClosed(taskPlan).then(success => {
+                                            this.validateCaRequired(taskPlan).then(success => {
                                                 if (success) {
-                                                    this.validateReEvalRpn(taskPlan).then(success => {
-                                                        resolve(success);
+                                                    this.validateCaClosed(taskPlan).then(success => {
+                                                        if (success) {
+                                                            this.validateReEvalRpn(taskPlan).then(success => {
+                                                                resolve(success);
+                                                            });
+                                                        } else {
+                                                            resolve(false);
+                                                        }
                                                     });
                                                 } else {
                                                     resolve(false);

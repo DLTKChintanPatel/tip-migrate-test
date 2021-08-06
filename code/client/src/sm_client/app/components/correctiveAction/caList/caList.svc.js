@@ -536,12 +536,6 @@ class caListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'revision',
-                "dataType":  'number',
-                "caption":   lang.REVISION
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'whoModified',
                 "dataType":  'string',
                 "caption":   lang.REVISED_BY

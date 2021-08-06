@@ -1,4 +1,4 @@
-// LINT_TAG BFE432CEB21A75EAA29E9909F9B6ACB3FB849C49301211A67AF355AC1DBF739A
+// LINT_TAG EDF54F117DFBEE11266870875BCB0C8AEC329014D50D08598625F5997D32B261
 'use strict';
 
 import angular from 'angular';
@@ -21,7 +21,6 @@ import fmeTypeVoidRevisionReassignment from './fmeTypeVoidRevisionReassignment/f
 import fmeTypeRelations from './fmeTypeRelations/fmeTypeRelations';
 import fmeTypeRelApprovalGroup from './fmeTypeRelations/fmeTypeRelApprovalGroup/fmeTypeRelApprovalGroup';
 import fmeTypeRelProcessReport from './fmeTypeRelations/fmeTypeRelProcessReport/fmeTypeRelProcessReport';
-import fmeTypeRelTaskPlanTemplate from './fmeTypeRelations/fmeTypeRelTaskPlanTemplate/fmeTypeRelTaskPlanTemplate';
 import fmeTypeRelCaType from './fmeTypeRelations/fmeTypeRelCaType/fmeTypeRelCaType';
 import fmeTypeNotifications from './fmeTypeNotifications/fmeTypeNotifications';
 import fmeNotification from './fmeTypeNotifications/fmeNotification/fmeNotification';
@@ -39,7 +38,6 @@ let fmeType = angular.module('app.fmeType', [
     fmeTypeVoidRevisionReassignment.name,
     fmeTypeRelations.name,
     fmeTypeRelApprovalGroup.name,
-    fmeTypeRelTaskPlanTemplate.name,
     fmeTypeRelProcessReport.name,
     fmeTypeRelCaType.name,
     fmeTypeNotifications.name,
