@@ -1,4 +1,4 @@
-// LINT_TAG 24BC1A5754293409915069238FD185671F591DA19EA4C4FC8A2D255F49AC2B99
+// LINT_TAG 2FF22FD79DC1C525BAA4925E47783DCC448C2F91411A84ADC86DE324F5F1A14D
 'use strict';
 
 class FmeTypeRelReportTypeService {
@@ -11,15 +11,15 @@ class FmeTypeRelReportTypeService {
     }
 
     getFmeTypeCaTypeRelList(params) {
-        return this.dataService.getFmeTypeReportTypeRelList(params).then(result => result.data);
+        return this.dataService.getFmeTypeCaTypeRelList(params).then(result => result.data);
     }
 
     updateSaveFmeCaTypeRelRecord(params) {
-        return this.dataService.updateSaveFmeReportTypeRelRecord(params).then(result => result.data);
+        return this.dataService.updateSaveFmeCaTypeRelRecord(params).then(result => result.data);
     }
 
     deleteFmeTypeCaTypeRelRecord(params) {
-        return this.dataService.deleteFmeTypeReportTypeRelRecord(params).then(result => result.data);
+        return this.dataService.deleteFmeTypeCaTypeRelRecord(params).then(result => result.data);
     }
 
     getGridColumns(lang) {
@@ -30,9 +30,11 @@ class FmeTypeRelReportTypeService {
                 "caption":   lang.CA_TYPE
             },
             {
-                "alignment": 'center',
-                "dataField": 'description',
-                "caption":   lang.DESCRIPTION
+                "alignment":    'center',
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',

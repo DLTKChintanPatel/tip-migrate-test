@@ -1,4 +1,4 @@
-// LINT_TAG FEC6BEF51BD5DAEBE93EC788BD55F1347EAE4EB7B1DE8987165326881C0C9906
+// LINT_TAG 97784B2DE2D489BB21EC6E61749C2BD48A658C001D6460E94C95865301B9298A
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,7 @@ class MotdDomain {
         this.allAttachmentBarSettings = [];
         this.assetTypeStockRoomList = [];
         this.gtAccessList = [];
+        this.hideCheckAllBtn = false;
     }
 
     clear () {

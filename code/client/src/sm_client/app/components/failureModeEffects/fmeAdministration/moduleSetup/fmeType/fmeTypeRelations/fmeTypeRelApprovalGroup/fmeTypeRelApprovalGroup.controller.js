@@ -1,4 +1,4 @@
-// LINT_TAG 8F453EA6D177775F0BEB5E1C0B74C03847C60118F0F6106DE89DBB443168FD29
+// LINT_TAG 3B52D9EE6CA2D4C45C984C080228F6CB5E8931513CE7F86E6D0DFBCEBA01EB30
 'use strict';
 
 import $log from 'hlog';
@@ -98,16 +98,13 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
             superOnContentReady(e);
             if (self.gridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
-                let sortOptions = e.component.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 let keys = e.component.getSelectedRowKeys();
-                let lastSelectedRow = self.domain.selectedRelation;
+                let lastSelectedRow = self.selectedRelation;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.selectedRelationIndex = 0;
-                    let rowData = e.component.getSelectedRowsData()[0];
-                    if (rowData) {
-                        self.setRecord(rowData);
-                    }
+                    self.selectedRelation = e.component.getSelectedRowsData()[0];
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow();
                 }
@@ -116,10 +113,9 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                 self.currentRelationGridResults = self.mapSource.store()._array.slice();
                 if (filter || sortOptions || self.isFilteredOrSorted) {
                     self.isFilteredOrSorted = filter || sortOptions;
-                    self.domain.mapSource.load().done(function(items) {
-                        self.domain.currentRelationGridResults = items;
+                    self.mapSource.load().done(function(items) {
+                        self.currentRelationGridResults = items;
                         if (!self.firstLoad) {
-                            self.domain.currentGridResults = items;
                             let oldSelectedRelationIndex = self.selectedRelationIndex;
                             let oldSelectedRelation = self.selectedRelation;
                             self.selectedRelationIndex = self.currentRelationGridResults.indexOf(self.domain.currentSelectedRecord);

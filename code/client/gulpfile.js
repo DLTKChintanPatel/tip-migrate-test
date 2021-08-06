@@ -1,4 +1,4 @@
-// LINT_TAG 1756E3293D0E3A146CBD0CE25182862566DC9E75916CEF4CC8A6227A2C400C15
+// LINT_TAG 5B42A465FBD4507A1D069E9D94563482330B49C3F17ADD1CBF0F532ACB76E7DE
 /* eslint-disable */
 'use strict';
 
@@ -17,12 +17,13 @@ var watch = require('gulp-watch');
 *	This task builds the javascript files 
 * 	and is used in the product buildscript.
 */
-gulp.task('js', function () {
+gulp.task('js', function (done) {
   gulp.src(['product/app.js'])
       .pipe(concat('app.min.js'))
       .pipe(ngAnnotate())
       .pipe(uglify({ mangle: false }))
     .pipe(gulp.dest('product/'))
+	done();
 });
 
 var $ = require('gulp-load-plugins')({DEBUG:false});
@@ -30,7 +31,7 @@ var $ = require('gulp-load-plugins')({DEBUG:false});
  * List the available gulp tasks to help the confused mind - New Engineer.
  */
 gulp.task('help', $.taskListing);
-gulp.task('default', ['help']);
+gulp.task('default', gulp.series('help'));
 
 /**
  * serve the dev environment. This is the task every developer runs.
@@ -47,7 +48,7 @@ var sass = require('gulp-sass');
  * serve the code
  */
 function serve() {
-    var debugMode = '--debug';
+    var debugMode = '--inspect';
     var nodeOptions = getNodeOptions();
 	nodeOptions.nodeArgs = [debugMode + '=5858'];
 	
@@ -150,10 +151,15 @@ function startBrowserSync() {
         reloadDelay: 0 //1000
     });
 
-    gulp.watch([config.less], ['styles']).on('change', changeEvent);
+    //gulp.watch([config.less], ['styles']).on('change', changeEvent);
+	gulp.task('watch', function(done) {
+		gulp.watch([config.less], gulp.series('styles')).on('change', changeEvent);
+		gulp.watch("./src/sm_client/app/sass/**/*.scss", gulp.series('sass'));
+		done();
+	});
     
     // sass injection works on change it will refresh page with new css
-    gulp.watch("./src/sm_client/app/sass/**/*.scss", ['sass']);
+    //gulp.watch("./src/sm_client/app/sass/**/*.scss", ['sass']);
 
     // These don't work yet
     // gulp.watch("./src/**/*.html", bs.reload);
@@ -161,24 +167,27 @@ function startBrowserSync() {
 }
 
 // reload methods please leave as is
-gulp.task('html', function() {
+gulp.task('html', function(done) {
     gulp.src('./src/**/*.html')
     .pipe(watch('./src/**/*.html'))
     .pipe(bs.reload({stream: true}))
+	done();
 });
 
-gulp.task('jsscript', function() {
+gulp.task('jsscript', function(done) {
     gulp.src('./src/sm_client/app/**/*.js')
     .pipe(watch('./src/sm_client/app/**/*.js'))
     // .pipe(gulp.dest('./src/sm_client/dist'))
     .pipe(bs.reload({stream: true}))
+	done();
 });
 
-gulp.task('sass', function() {
+gulp.task('sass', function(done) {
     gulp.src('./src/sm_client/app/sass/**/*.scss')
     .pipe(sass().on('error', sass.logError))
     .pipe(gulp.dest('./src/sm_client/app'))
-    .pipe(bs.reload({stream: true}));    
+    .pipe(bs.reload({stream: true}));   
+	done();	
 });
 
 

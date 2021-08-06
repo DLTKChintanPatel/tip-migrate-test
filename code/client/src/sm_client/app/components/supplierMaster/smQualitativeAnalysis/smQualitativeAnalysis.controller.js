@@ -1,4 +1,4 @@
-// LINT_TAG 49690688CFF7A2343AE45EAD5BD3C4E4582CAAB921668B54B2911846EEBEA158
+// LINT_TAG 6FF5187EFE2FD4E6AC6E031EB387ACAAB1C76A9F1A57AB0ED27F896ACB7420AB
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -325,7 +325,6 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             this.smQAGridData = angular.copy(this.originalSmQAGridData);
             this.domain.recordEdited = false;
             dataGrid.refresh();
-            this.scope.$apply();
         });
     }
 
