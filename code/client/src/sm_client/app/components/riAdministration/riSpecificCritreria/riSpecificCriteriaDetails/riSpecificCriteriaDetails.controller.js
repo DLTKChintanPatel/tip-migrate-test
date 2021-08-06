@@ -1,4 +1,4 @@
-// LINT_TAG 6353F94E6F6AB89A0E26540BC08FFEEB9AA40CB18F7F7478821E99176049E9FD
+// LINT_TAG 5B5995A9F326DAD788E46C002D10102F99B0F5E2DE5B88377D7A58924CED6E17
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1077,6 +1077,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.positiveTolerance = null;
             this.critRecord.bilateralTolerance = null;
             this.critRecord.target = null;
+            this.critRecord.dimXMax = null;
+            this.critRecord.dimXMin = null;
+            this.critRecord.dimYMax = null;
+            this.critRecord.dimYMin = null;
         }
     }
 

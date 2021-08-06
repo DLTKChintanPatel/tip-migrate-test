@@ -1,4 +1,4 @@
-// LINT_TAG 501E5CA491446776F2878C31E46DADAD39270D3C8BB068880F62B60C1B1CEE94
+// LINT_TAG C2B891205FC499A6E02EAFFE601EF3144BE72791E96F32D4E12766DBC6D05A50
 'use strict';
 import $log from 'hlog';
 
@@ -403,8 +403,8 @@ class ipInspectInspectService {
                     }
                     if (options.data.measurementType == 'A') {
                         container.addClass('readonly');
-                    } else if (options.data.measurementType == 'V' && !thisScope.isNullOrEmptyString(options.data.charDimensionProperties)) {
-                        if (options.data.gdtPrimary == '#') {
+                    } else if (options.data.measurementType == 'V') {
+                        if (options.data.gdtPrimary == '#' && !thisScope.isNullOrEmptyString(options.data.charDimProperties)) {
                             container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp(${options.rowIndex})"></i>`)($scope));
                         }
                         if (options.data.measure !== null && options.data.measure !== undefined) {

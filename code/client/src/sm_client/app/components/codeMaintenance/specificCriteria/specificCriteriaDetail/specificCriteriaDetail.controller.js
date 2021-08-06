@@ -1,4 +1,4 @@
-// LINT_TAG C32DF5E5FAC63F1D91A6857DBDD30CD1B0D125C62E0EDF52179710157F3943EF
+// LINT_TAG 19B2AA1DEC96734762C5E7B26219A259249E03C91DCB46B65808BF74C736A19A
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1139,6 +1139,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.target = null;
             this.critRecord.validateAlphanumVal = 'F';
             this.critRecord.alphaNumericTarget = null;
+            this.critRecord.dimXMax = null;
+            this.critRecord.dimXMin = null;
+            this.critRecord.dimYMax = null;
+            this.critRecord.dimYMin = null;
         }
     }
 
