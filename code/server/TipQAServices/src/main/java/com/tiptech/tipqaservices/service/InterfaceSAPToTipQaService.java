@@ -2065,9 +2065,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setLlMakeBuy(hostWoBOM.get("MakeBuy").asText());
         stgBomLower.setLlOrder(convertLongToBigDecimal(hostWoBOM.get("Posnr").asLong()));
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyymmdd");
-        Date lleffectStartDate = isNullorEmpty(hostWoBOM.get("Datuv").asText()) ? null : dateFormat.parse(hostWoBOM.get("Datuv").asText());
-        stgBomLower.setLlEffectStartDate(lleffectStartDate);
-        stgBomLower.setLlQuantity(hostWoBOM.get("Menge").decimalValue());
+        Date llEffectStartDate = isNullorEmpty(hostWoBOM.get("Datuv").asText()) ? null : dateFormat.parse(hostWoBOM.get("Datuv").asText());
+        Date llEffectEndDate = isNullorEmpty(hostWoBOM.get("Datub").asText()) ? null : dateFormat.parse(hostWoBOM.get("Datub").asText());
+        stgBomLower.setLlEffectStartDate(llEffectStartDate);
+        stgBomLower.setLlEffectEndDate(llEffectEndDate);
+        stgBomLower.setLlQuantity(convertLongToBigDecimal(hostWoBOM.get("Menge").asLong()));
         return stgBomLower;
     }
 
