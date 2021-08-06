@@ -1,4 +1,4 @@
-// LINT_TAG 282D7DC080ABC5AE8795E0DFF21C2E9DBCA5D7E5CDB7BFBC10733C2295A7F228
+// LINT_TAG 376846CE1F24A4A732459C1B26CBE1BED9858A7C3BE299ECBACA37EC4E3B4CE5
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -83,7 +83,14 @@ class FmeClosureController extends FailureModeEffectsController {
             if (this.isClosureViewOnly()) {
                 this.setScreenViewOnly();
             }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isClosureViewOnly() {

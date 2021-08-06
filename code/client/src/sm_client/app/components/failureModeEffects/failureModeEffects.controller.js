@@ -1,4 +1,4 @@
-// LINT_TAG 9351C8A39C73917E47833FB1763A28E7EC7B5E6DCC9747A65F646BAC94195932
+// LINT_TAG 85F7283779F22A6A00CE4370D4C94365E012B6BCE8F7065FA5966DC52FCBEE3D
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -11,6 +11,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { openFmeSubscriptionPrompt } from './fmeSubscription/fmeSubscription.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class FailureModeEffectsController extends ComponentController {
     constructor ( name, dataService, failureModeEffectsDomain, failureModeEffectsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -26,6 +27,7 @@ class FailureModeEffectsController extends ComponentController {
         this.fmeTypeListGridContainer = this.enums.SELECT_FME_TYPE_LIST_GRID_CONTAINER;
         this.fmeTypeListConfigGenericName = this.enums.SELECT_FME_TYPE_LIST_GRID_GENERIC_NAME;
         this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
+        this.domain.allAttachmentBarSettings = [];
         this.BROADCAST_MESSAGES = {
             "CREATE_FME":            'FME_RECORD_CREATE',
             "SAVE_FME":              'FME_RECORD_SAVE',
@@ -306,18 +308,22 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     saveChanges() {
-        this.scope.$broadcast( this.BROADCAST_MESSAGES.SAVE_FME );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( this.BROADCAST_MESSAGES.SAVE_FME );
+        });
     }
 
     cancelChanges() {
-        this.domain.setIsFmeCreating(false);
-        this.domain.setIsFmeUpdating(false);
-        if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
-            this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
-        } else {
-            this.setFmeDataInScreen(this.getEmptyFmeData());
-            this.$state.go('app.failuremodeeffects.fmelist');
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.setIsFmeCreating(false);
+            this.domain.setIsFmeUpdating(false);
+            if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
+                this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
+            } else {
+                this.setFmeDataInScreen(this.getEmptyFmeData());
+                this.$state.go('app.failuremodeeffects.fmelist');
+            }
+        });
     }
 
     allowPrintReport() {
@@ -674,6 +680,8 @@ class FailureModeEffectsController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -1308,29 +1316,31 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     processToNextStatus(approvalOrLoginId) {
-        this.requireGroupForProcess = false;
-        let fmesn = this.domain.getFmeRecord().fmesn;
-        this.lockFme(fmesn);
-        let params = {
-            "fmesn":             fmesn,
-            "businessUnit":      this.userData.businessUnit,
-            "conditions":        this.getListQueryConditions(),
-            "approvalOrLoginId": approvalOrLoginId
-        };
-        this.failureModeEffectsService.processToNextStatus(params).then(data => {
-            if (data.validationFailed) {
-                this.handleProcessValidationErrors(data.message);
-            } else if (data.approvalOrLoginIdRequired) {
-                this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
-            } else if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
-                this.scope.$broadcast( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
-                this.navigateToTabBasedOnStatus();
-            }
-            this.unlockFme(fmesn);
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.requireGroupForProcess = false;
+            let fmesn = this.domain.getFmeRecord().fmesn;
+            this.lockFme(fmesn);
+            let params = {
+                "fmesn":             fmesn,
+                "businessUnit":      this.userData.businessUnit,
+                "conditions":        this.getListQueryConditions(),
+                "approvalOrLoginId": approvalOrLoginId
+            };
+            this.failureModeEffectsService.processToNextStatus(params).then(data => {
+                if (data.validationFailed) {
+                    this.handleProcessValidationErrors(data.message);
+                } else if (data.approvalOrLoginIdRequired) {
+                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                    openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                } else if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
+                    this.scope.$broadcast( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
+                    this.navigateToTabBasedOnStatus();
+                }
+                this.unlockFme(fmesn);
+            });
         });
     }
 
@@ -1358,10 +1368,10 @@ class FailureModeEffectsController extends ComponentController {
 
     isViewOnlyUIConfig() {
         let menuAccess = this.getMenuAccess('FMEfrmFmeType');
-        if (menuAccess != 'N') {
-            return menuAccess.accessType == 'E';
+        if (menuAccess && menuAccess != 'N') {
+            return menuAccess.accessType != 'E';
         } else {
-            return false;
+            return true;
         }
     }
 

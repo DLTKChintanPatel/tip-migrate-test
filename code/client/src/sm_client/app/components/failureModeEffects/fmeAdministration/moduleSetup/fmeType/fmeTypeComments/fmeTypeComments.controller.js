@@ -1,7 +1,8 @@
-// LINT_TAG F4EDF033435D1A912FDDE719AA8740710553B3838C7BA494639E798849ED407D
+// LINT_TAG 459DC8DE219F07095CC2E12CDBB6874DEC0972069A234902B91D5E3C4CF7ED67
 'use strict';
 
 import FmeTypeController from '../fmeType.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachmentBar/attachmentBar';
 
 class FmeTypeCommentsController extends FmeTypeController {
     constructor(fmeTypeCommentsService, dataService, $state, fmeTypeDomain, $q, $scope, $timeout, fmeTypeService, messageDialogBoxService) {
@@ -10,6 +11,7 @@ class FmeTypeCommentsController extends FmeTypeController {
         this.loading = false;
         this.initializeAttachmentBar();
         this.loadFmeTypeComments();
+        this.hasSavedAttachmentBars = false;
 
         this.scope.$on('FME_TYPE_RECORD_CHANGED', (event, arg) => {
             this.initializeAttachmentBar();
@@ -34,6 +36,7 @@ class FmeTypeCommentsController extends FmeTypeController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.fmeTypeAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.fmeTypeAttachmentSettings ];
     }
 
     saveFmeTypeAttachment(attachmentGrp) {
@@ -91,6 +94,37 @@ class FmeTypeCommentsController extends FmeTypeController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    cleanup (eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(goingToState, goingToStateParams);
+                        });
+                    }
+                }
+                if (!super.getGoingToState().includes("app.fmetype")) {
+                    this.domain.fmeTypeGridData = [];
+                }
+                doLogout = false; }
+                break;
+        }
+        return doLogout;
     }
 }
 
