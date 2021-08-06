@@ -1,4 +1,4 @@
-// LINT_TAG 6E5DA5688505CAB7A70222D4055271CE3A6B703A6F0DD040FABFB3EB17ADD8BC
+// LINT_TAG C2B891205FC499A6E02EAFFE601EF3144BE72791E96F32D4E12766DBC6D05A50
 'use strict';
 import $log from 'hlog';
 
@@ -373,6 +373,17 @@ class ipInspectInspectService {
                 }
             },
             {
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
                 "alignment": "center",
                 "dataField": 'piece',
                 "caption":   lang.PIECE,
@@ -385,11 +396,17 @@ class ipInspectInspectService {
                 "dataType":     'string',
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function (container, options) {
-                    // container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision == null ? 2 : options.data.minimumDecimalPrecision);
-                    container[0].innerText = options.data.measure;
+                    if (options.data.measure) {
+                        container.append(`${options.data.measure} `);
+                    } else {
+                        container.append(`${""} `);
+                    }
                     if (options.data.measurementType == 'A') {
                         container.addClass('readonly');
                     } else if (options.data.measurementType == 'V') {
+                        if (options.data.gdtPrimary == '#' && !thisScope.isNullOrEmptyString(options.data.charDimProperties)) {
+                            container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp(${options.rowIndex})"></i>`)($scope));
+                        }
                         if (options.data.measure !== null && options.data.measure !== undefined) {
                             if (!options.data.isMeasurementFailed) {
                                 container.addClass('tip-green-background');

@@ -10404,6 +10404,10 @@ class DataService {
         return this.doPut('completeCharManagement', params);
     }
 
+    updateCriteriaListAttachments(params) {
+        return this.doPut('updateCriteriaListAttachments', params);
+    }
+
     getCollapsiblePanelStateSettings(loginId, genericName) {
         const params = {
             "loginId":     loginId,

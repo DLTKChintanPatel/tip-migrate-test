@@ -1,4 +1,4 @@
-// LINT_TAG 3F0BF50CA26604629B3E4B031EF66BD2F64C9BF4428664FA8046D854123FF1D5
+// LINT_TAG 7709FD66573482445B6E26D438FA1DD99B29D3567A27D642DB088FE95D4E0146
 'use strict';
 
 class CharManagementFormViewService {
@@ -24,6 +24,10 @@ class CharManagementFormViewService {
 
     completeCharManagement(params) {
         return this.dataService.completeCharManagement(params).then(result => result.data);
+    }
+
+    updateCriteriaListAttachments(params) {
+        return this.dataService.updateCriteriaListAttachments(params).then(result => result.data);
     }
 
     getCritListGridColumns(lang) {
@@ -92,7 +96,7 @@ class CharManagementFormViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'customer',
+                "dataField": 'customerNumber',
                 "caption":   lang.CUSTOMER
             },
             {
