@@ -1,4 +1,4 @@
-// LINT_TAG F059BF0A694753CAB25DA210D662099F926319EEA15D9F16018F100266956522
+// LINT_TAG AEFBD9B280DDDDAD76B8D02E286BD42908D84E2E9ECE0A6AB9D0A1310DD8E4DA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4316,7 +4316,8 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Task CA Status"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaStatus() : null));
         text = text.replace(generateKeyForFields("Task RPN"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRpn().toString() : null));
         text = text.replace(generateKeyForFields("Task Action"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAction() : null));
-        text = text.replace(generateKeyForFields("Task Assigned To"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
+        text = text.replace(generateKeyForFields("Task Assigned To"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
+        text = text.replace(generateKeyForFields("Task Assigned To Details"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
         text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
         text = text.replace(generateKeyForFields("Task Date Extended"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateExtended() : null));
         text = text.replace(generateKeyForFields("Task Re-Evaluation Severity"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalSeverity().toString() : null));
