@@ -1,8 +1,9 @@
-// LINT_TAG 24209CCDE30AF28F713909B596538720C7015EF93CBC36BCBD1EC7AEC73D71EC
+// LINT_TAG 6438005314625B00666785F2292479E60B19F6CC50AE2F4B8AB43CB0ABE7CA76
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -19,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -74,7 +74,7 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
         List<ApqProcessReport> existingReportList = apqProcessReportDAO.getApqProcessReportListByReportTypes(reportTypes, businessUnitList);
         Map<String, ApqProcessReport> existingReportMap = new HashMap<>();
         if (!isNull(existingReportList)) {
-            existingReportMap = existingReportList.stream().collect(Collectors.toMap(ApqProcessReport::getApqRptType, Function.identity()));
+            existingReportMap = ListUtils.listToMap(existingReportList, ApqProcessReport::getApqRptType);
         }
         return existingReportMap;
     }

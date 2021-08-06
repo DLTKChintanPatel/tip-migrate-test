@@ -10848,6 +10848,7 @@ FME_TASKS = FME Tasks
 FME_LOGIN_ID_RELATION = FME Login ID Relation
 PRIMARY_FME_EMAIL_RECIPIENT=Primary FME Email Recipient
 USE_FOR_FME_ESCALATION=Use for FME Escalation
+IF_THE_DESTINATION_BUSINESS_UNIT_HAS_THE_SAME_RECORD_WOULD_YOU_LIKE_TO_OVERWRITE_IT = If the destination Business Unit has the same record, would you like to overwrite it?
 EXISTING_PRIOR_REVISION_DRAWING_EXIST_VIEW_DIFFERENCES=An existing prior revision of this drawing already exists, would you like to view the differences?
 PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING=Please update the Drawing Rev before saving.
 DIM_Y_MAX=Dim. Y Max

@@ -1,4 +1,4 @@
-// LINT_TAG BFC048DFF4A3938C3F1C6DA789E0006F4C1EAB9314F532D5F84173010312AE64
+// LINT_TAG 4F752398F8F9B49C002B98E175B6F38B6B7DF88C3AA8FE47F6E5A34F1E32681B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -447,7 +447,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
                 caType.getFlwAssignmnt(), caType.getFlwAssignmnt()));
         caType.setWaitClsAssignmnt(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(),
                 caType.getWaitClsAssignmnt(), caType.getWaitClsAssignmnt()));
-        caType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, caType.getAttachmentGrp(), "CA", srcBusinessUnit));
+        caType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, caType.getAttachmentGrp(), "CA", srcBusinessUnit, caType.getBusinessUnit()));
         caType.setCommentsMtsn(memoService.saveMemoHtml("CA", caType.getBusinessUnit(), caTypeMigrationDTO.getCaTypeCommentText(), 0L));
 
         CaTypeExt ext = caType.getCaTypeExt();

@@ -1,10 +1,11 @@
-// LINT_TAG A013749C41FD5FBD0BC8732D447F3CD7D5B5535906A23EDA06AAF9F8A36D2E77
+// LINT_TAG 4B8BF2DEB884610781E322AEEC4C2E39FF606B0E179048326CCB7FC4DD2A7140
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -21,7 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -100,7 +100,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
         List<CaTaskPlanTemplateUpper> existingList = correctiveActionDAO.getCaTaskPlanTemplateUpperList(templateNames, businessUnitList);
         Map<String, CaTaskPlanTemplateUpper> existingTaskPlanTempUpperMap = new HashMap<>();
         if (!isNull(existingList)) {
-            existingTaskPlanTempUpperMap = existingList.stream().collect(Collectors.toMap(CaTaskPlanTemplateUpper::getTemplateName, Function.identity()));
+            existingTaskPlanTempUpperMap = ListUtils.listToMap(existingList, CaTaskPlanTemplateUpper::getTemplateName);
         }
         return existingTaskPlanTempUpperMap;
     }
@@ -142,7 +142,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
                 } catch (Exception ex) {
                     ex.printStackTrace();
                 }
-                lower.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(importTracker, lower.getAttachGrpTaskPlan(), "G", srcBusinessUnit));
+                lower.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(importTracker, lower.getAttachGrpTaskPlan(), "G", srcBusinessUnit, lower.getBusinessUnit()));
                 updatedLowerList.add(lower);
             }
         }

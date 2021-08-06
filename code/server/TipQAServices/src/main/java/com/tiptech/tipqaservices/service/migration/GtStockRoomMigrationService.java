@@ -1,8 +1,9 @@
-// LINT_TAG C4D8DB4F38123367F18D31DC11D069619ECA65AE5FDB285C05673896F872B380
+// LINT_TAG 20624A977C12BBC9F480C2DE0C30B8493E977C2AA03E98C92290C67B5DD95FDC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
@@ -15,7 +16,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -59,7 +59,7 @@ public class GtStockRoomMigrationService extends BaseMigrationService {
         List<GtStockRoom> existingStockRoomList = gtStockRoomDAO.getGtStockRoomList(stockRooms, businessUnitList, null);
         Map<String, GtStockRoom> existingStockRoomMap = new HashMap<>();
         if (!isNull(existingStockRoomList)) {
-            existingStockRoomMap = existingStockRoomList.stream().collect(Collectors.toMap(GtStockRoom::getStockRoom, Function.identity()));
+            existingStockRoomMap = ListUtils.listToMap(existingStockRoomList, GtStockRoom::getStockRoom);
         }
         return existingStockRoomMap;
     }

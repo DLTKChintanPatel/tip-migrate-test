@@ -1,4 +1,4 @@
-// LINT_TAG B6B2DA84A8BD44904DCD804E01A2A7C50FE675CDDAB4A32FCFF13E86A67ECE23
+// LINT_TAG 224CD13193710F9C201C63605E6B09A60922216813D633987F16625A496295C0
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -38,7 +38,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -221,7 +220,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         List<ApqTypeHist> apqTypeHist = apqTypeDAO.getApqTypeHistWithMaxRev(typeCodes, businessUnitList);
         Map<String, ApqTypeHist> apqTypeMap = new HashMap<>();
         if (!isNull(apqTypeHist)) {
-            apqTypeMap = apqTypeHist.stream().collect(Collectors.toMap(ApqTypeHist::getType, Function.identity()));
+            apqTypeMap = ListUtils.listToMap(apqTypeHist, ApqTypeHist::getType);
         }
         return apqTypeMap;
     }
@@ -244,7 +243,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         apqType.setDateModified(currentDate);
         apqType.setWhoModified(userInfo.getLoginId());
         apqType.setCommentsMtsn(memoService.saveMemoHtml("APQ", apqType.getBusinessUnit(), commentTxt, 0L));
-        apqType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, apqType.getAttachmentGrp(), "APQ", srcBusinessUnit));
+        apqType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, apqType.getAttachmentGrp(), "APQ", srcBusinessUnit, apqType.getBusinessUnit()));
         apqTypeDAO.saveOrUpdateApqType(apqType, apqType.getApqTypePk() == 0);
     }
 
