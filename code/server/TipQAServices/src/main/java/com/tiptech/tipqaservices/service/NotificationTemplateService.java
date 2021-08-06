@@ -1,4 +1,4 @@
-// LINT_TAG 648941A6BD85352C86D345CF0112BBC389D3517FD4FFB3AFF414B1968E6DF4FA
+// LINT_TAG B3A79429F73EC9B72A3A116062C10D7E36EAF72405E660E113DF59D7B1476586
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4054,7 +4054,7 @@ public class NotificationTemplateService {
         Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
         if (fmeRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default FME Escalation Template" : "Default FME Notification Template";
+                templateDescription = escalation ? "Default Escalation Template" : "Default Notification Template";
             }
             TEmailOptions emailOptions = this.getEmailOptions(session, fmeRecord.getBusinessUnit());
 
@@ -4137,7 +4137,7 @@ public class NotificationTemplateService {
             tx = session.beginTransaction();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(fmeRecord.getBusinessUnit());
-            String templateDescription = "Default FME Notification Template";
+            String templateDescription = "Default Reassignment Template";
             GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
                     templateDescription, "FME", businessUnitList);
