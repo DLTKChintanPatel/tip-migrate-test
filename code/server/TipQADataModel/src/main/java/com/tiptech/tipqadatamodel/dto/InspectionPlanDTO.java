@@ -1,4 +1,4 @@
-// LINT_TAG 743CA7501418E81B9AE58070AFF348461980A7BF3AD2760FADE90B8DBD925F59
+// LINT_TAG 449EF2583EB73EB3A1A1DC837133279B493121EA9AEBB22BB80756999921F9BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,7 @@ public class InspectionPlanDTO extends BaseDTO {
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
     private String machineDataTestName;
+    private String charDimensionProperties;
 
     public InspectionPlanDTO() {
     }
@@ -169,6 +170,9 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataRetrievalMethod = (String) item[45];
             this.machineDataDeviceId = (String) item[46];
             this.machineDataTestName = (String) item[47];
+            if (item.length > 48) {
+                this.charDimensionProperties = (String) item[48];
+            }
         } else {
             this.toleranceType = !isNull(item[36]) ? item[36].toString() : null;
             this.firstarticle = !isNull(item[37]) ? item[37].toString() : null;
@@ -569,6 +573,14 @@ public class InspectionPlanDTO extends BaseDTO {
 
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
+    }
+
+    public String getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(String charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
     }
 
     @Override
