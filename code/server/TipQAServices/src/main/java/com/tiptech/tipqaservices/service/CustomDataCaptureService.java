@@ -1,4 +1,4 @@
-// LINT_TAG 7A8DAA1882E3536B4E9333B263F898094D196053F4503C501D1A1AE0C3729A0B
+// LINT_TAG 3B1DD6CA526AADFC6B42C2F6F40A5A39C5B4E838C338C6BB3364F8FB9E2659E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3255,17 +3255,18 @@ public class CustomDataCaptureService {
     public CustomElementsRelDTO getCustomElementsRelData(
             String type,
             long moduleFk,
-            long moduleRev,
+            long typeRevForCustomRecord,
+            long typeRevForUiLayout,
             String moduleName,
             List<String> uiScreenNames,
             String businessUnit) throws SQLException {
 
 
         CustomElementsRelDTO resp = new CustomElementsRelDTO();
-        CustomElementGetRequestDTO customElementGetReq = new  CustomElementGetRequestDTO(moduleFk, moduleRev, moduleName, null, 0, businessUnit);
+        CustomElementGetRequestDTO customElementGetReq = new  CustomElementGetRequestDTO(moduleFk, typeRevForCustomRecord, moduleName, null, 0, businessUnit);
         CustomElementGetResponseDTO customElementGetResp = getElementsByCustomRecord(null, customElementGetReq);
 
-        List<GUiLayout> gUiLayouts = uiLayoutDAO.getUILayoutList(type, moduleRev, uiScreenNames, businessUnit);
+        List<GUiLayout> gUiLayouts = uiLayoutDAO.getUILayoutList(type, typeRevForUiLayout, uiScreenNames, businessUnit);
         List<GUiLayoutDTO> gUiLayoutDTOS = new ArrayList<>();
         for (GUiLayout gUiLayout : gUiLayouts) {
             GUiLayoutDTO dto = new GUiLayoutDTO();

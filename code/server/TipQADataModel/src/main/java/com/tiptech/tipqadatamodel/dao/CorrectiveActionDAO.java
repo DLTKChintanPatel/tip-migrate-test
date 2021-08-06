@@ -4414,7 +4414,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return queryList(CaProcessReport.class, conditions);
     }
 
-    public boolean saveOrUpdateCaTaskPlanTemplate(CaTaskPlanTemplateUpper caTaskPlanTemplateUpper) throws Throwable {
+    public boolean saveOrUpdateCaTaskPlanTemplate(CaTaskPlanTemplateUpper caTaskPlanTemplateUpper) {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -4424,7 +4424,6 @@ public class CorrectiveActionDAO extends BaseDAO {
                 caTaskPlanTemplateUpper.setTemplateUlsn(zNextId.getNextId());
             }
             session.saveOrUpdate(caTaskPlanTemplateUpper);
-            tx.commit();
             if (caTaskPlanTemplateUpper.getCaTaskPlanTemplateLowerList() == null) {
                 caTaskPlanTemplateUpper.setCaTaskPlanTemplateLowerList(new ArrayList<CaTaskPlanTemplateLower>());
             }
@@ -4435,8 +4434,8 @@ public class CorrectiveActionDAO extends BaseDAO {
                     caTaskPlanTemplateLower.setTemplateLlsn(zNextId.getNextId());
                 }
                 session.saveOrUpdate(caTaskPlanTemplateLower);
-                tx.commit();
             }
+            tx.commit();
             session.close();
         } catch (Throwable e) {
             if (tx != null) {

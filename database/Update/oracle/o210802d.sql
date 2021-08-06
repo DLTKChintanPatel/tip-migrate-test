@@ -34,24 +34,27 @@ BEGIN
         --			Put all SQL statements here
         -- ----------------------------------------------------------------------
 
+		Execute Immediate 'UPDATE AC_ID_ASSOCIATION SET ASSOCIATION = ''N/A'' WHERE ASSOCIATION IS NULL';
         BEGIN
-            Execute Immediate 'ALTER TABLE AC_ID_ASSOCIATION MODIFY ASSOCIATION VARCHAR2(12 CHAR)';
+            Execute Immediate 'ALTER TABLE AC_ID_ASSOCIATION MODIFY ASSOCIATION VARCHAR2(12 CHAR) NOT NULL';
         EXCEPTION
-        WHEN table_not_exists THEN
+        WHEN already_not_null THEN
             NULL;
         END;
 
+		Execute Immediate 'UPDATE AC_ID_ASSOCIATION_AUDIT SET ASSOCIATION = ''N/A'' WHERE ASSOCIATION IS NULL';
         BEGIN
-            Execute Immediate 'ALTER TABLE AC_ID_ASSOCIATION_AUDIT MODIFY ASSOCIATION VARCHAR2(12 CHAR)';
+            Execute Immediate 'ALTER TABLE AC_ID_ASSOCIATION_AUDIT MODIFY ASSOCIATION VARCHAR2(12 CHAR) NOT NULL';
         EXCEPTION
-        WHEN table_not_exists THEN
+        WHEN already_not_null THEN
             NULL;
         END;
 		
+		EXECUTE IMMEDIATE 'UPDATE DATA_SEGMENT_SUP_OVERRIDE SET DATE_APPROVED = systimestamp  WHERE DATE_APPROVED IS NULL';
 		BEGIN
-            Execute Immediate 'ALTER TABLE DATA_SEGMENT_SUP_OVERRIDE MODIFY DATE_APPROVED DATE';
+            Execute Immediate 'ALTER TABLE DATA_SEGMENT_SUP_OVERRIDE MODIFY DATE_APPROVED DATE NOT NULL';
         EXCEPTION
-        WHEN table_not_exists THEN
+        WHEN already_not_null THEN
             NULL;
         END;
 		
@@ -77,25 +80,26 @@ BEGIN
 		END;
 		
 		BEGIN
+		  Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_DRAWING MODIFY DRAWING_FILE NOT NULL';
+		EXCEPTION
+		  WHEN already_not_null THEN
+			NULL;
+		END;
+		
+		BEGIN
 		  Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_DRAWING MODIFY FILE_NAME VARCHAR2(255 CHAR) NULL';
 		EXCEPTION
 		  WHEN already_null THEN
 			NULL;
 		END;
 		
+		Execute Immediate 'UPDATE G_INSP_SKILL_LEVEL SET SKILL_LEVEL = ''N/A'' WHERE SKILL_LEVEL IS NULL';
 		BEGIN
-            Execute Immediate 'ALTER TABLE G_INSP_SKILL_LEVEL MODIFY SKILL_LEVEL VARCHAR2(10 CHAR)';
+            Execute Immediate 'ALTER TABLE G_INSP_SKILL_LEVEL MODIFY SKILL_LEVEL VARCHAR2(10 CHAR) NOT NULL';
         EXCEPTION
-        WHEN table_not_exists THEN
+        WHEN already_not_null THEN
             NULL;
         END;
-		
-		BEGIN
-		  Execute Immediate 'ALTER TABLE IP_CRITERIA MODIFY CRIT_CODE VARCHAR2(20 CHAR) NOT NULL';
-		EXCEPTION
-		  WHEN already_not_null THEN
-			NULL;
-		END;
 		
 		BEGIN
 		  Execute Immediate 'ALTER TABLE IP_PWADMIN DROP COLUMN ALLOW_EDIT_APPROVAL_GROUP ';
@@ -119,25 +123,11 @@ BEGIN
 		END;
 		
 		BEGIN
-		  Execute Immediate 'ALTER TABLE SR_RECEIVER MODIFY RECEIVER_NUM VARCHAR2(50 CHAR) NOT NULL';
-		EXCEPTION
-		  WHEN already_not_null THEN
-			NULL;
-		END;
-		
-		BEGIN
             Execute Immediate 'ALTER TABLE STG_INV_TRANSACTIONS MODIFY UNIT_OF_MEASURE VARCHAR2(10 CHAR)';
         EXCEPTION
         WHEN table_not_exists THEN
             NULL;
         END;
-		
-		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_SN_TRANSACTIONS MODIFY SUBINVENTORY VARCHAR2(20 CHAR) NOT NULL';
-		EXCEPTION
-		  WHEN already_not_null THEN
-			NULL;
-		END;
 		
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again

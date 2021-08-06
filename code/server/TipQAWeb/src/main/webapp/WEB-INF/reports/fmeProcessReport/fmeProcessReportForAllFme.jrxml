@@ -57,7 +57,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="19" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Adv. Product Quality Planning Listing]]></text>
+				<text><![CDATA[Failure Mode & Effects Planning Listing]]></text>
 			</staticText>
 			<line>
 				<reportElement x="0" y="24" width="752" height="1" uuid="4c30d21e-cacd-4056-9bc0-d6f7700ceb99"/>

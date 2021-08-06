@@ -1,4 +1,4 @@
-// LINT_TAG A8874752415BE4C6BD802A799487F241218392EFEEE28CF336A8A861DEB20D6B
+// LINT_TAG 90D65DB2DABE8FE6226931C8F01D66DEE8231C94074BF1528F128510A085EE7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1067,7 +1067,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED, \n"); //90
         sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED, \n"); //91
         sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n");
-        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2 \n");
+        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2, \n");
+        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY, \n");
+        sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); //95
 
 
         sql.append(String.format("FROM %s RES \n", resultTable));
@@ -1254,6 +1256,10 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineDataTestName((String) item[89]);
                 dto.setToolNumbersRequired((String) item[92]);
                 dto.setMinimumNumberToolsRequired(!isNull(item[93]) ? Long.valueOf(((Number)item[93]).toString()) : null);
+            }
+            dto.setGdtPrimary((String) item[94]);
+            if (!isNull(item[95])) {
+                dto.setCharDimensionProperties((String) item[95]);
             }
 
             response.add(dto);
@@ -1511,8 +1517,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE, \n");
         sql.append("  G_ITEM_MASTER.MODEL_NUMBER, \n");
         sql.append("  RI_RECORD.DATE_APPROVED, \n");
-        sql.append("  RI_RECORD.APPROVED_BY, \n");
-        sql.append("  RI_RECORD.R_STATUS \n");
+        sql.append("  RI_RECORD.APPROVED_BY \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1813,7 +1818,6 @@ public class ReceivingDAO extends BaseDAO {
             dto.setModelNumber((String)item[95]);
             dto.setDateApproved((Date)item[96]);
             dto.setApprovedBy((String)item[97]);
-            dto.setrStatus((String)item[98]);
             results.add(dto);
         }
 

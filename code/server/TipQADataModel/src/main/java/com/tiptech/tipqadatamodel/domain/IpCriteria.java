@@ -1,4 +1,4 @@
-// LINT_TAG 3C252C71E0DC199FF33DF6B1A966B76AAAAA932A3C703801B17BE3408E504983
+// LINT_TAG 17D06305830F00871993F96E2A6C73B09FE810F2E57CAA63F3210B15410A1CA6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -1053,15 +1054,17 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
         return charDimensionPropertiesClob;
     }
 
-    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) throws Exception {
         this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+        this.charDimensionProperties = StringHelper.clobToString(charDimensionPropertiesClob);
     }
 
     public String getCharDimensionProperties() {
         return charDimensionProperties;
     }
 
-    public void setCharDimensionProperties(String charDimensionProperties) {
+    public void setCharDimensionProperties(String charDimensionProperties) throws Exception {
         this.charDimensionProperties = charDimensionProperties;
+        this.charDimensionPropertiesClob = StringHelper.stringToClob(charDimensionProperties);
     }
 }

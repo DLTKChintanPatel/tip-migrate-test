@@ -1,4 +1,4 @@
-// LINT_TAG AFE4FFC4454E47286F4241EA01F09747DE6290B9EE125097FD7BEE1F87484D59
+// LINT_TAG 56B45F60F2A8925ABD95C1E3691A3D07E1FCDD1C394AA2828861DC97151B650
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -95,6 +95,8 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String machineDataTestName;
     private String processCode;
     private String faiResultTrace;
+    private String charDimProperties;
+    private String gdtPrimary;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -721,6 +723,22 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setFaiResultTrace(String faiResultTrace) {
         this.faiResultTrace = faiResultTrace;
+    }
+
+    public String getCharDimProperties() {
+        return charDimProperties;
+    }
+
+    public void setCharDimProperties(String charDimProperties) {
+        this.charDimProperties = charDimProperties;
+    }
+
+    public String getGdtPrimary() {
+        return gdtPrimary;
+    }
+
+    public void setGdtPrimary(String gdtPrimary) {
+        this.gdtPrimary = gdtPrimary;
     }
 
     @Override

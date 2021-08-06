@@ -1,12 +1,15 @@
-// LINT_TAG 656E56914BC68ED85029E4F32C2E91AEDA83396A5B7720A8D15F49D3F851CFB1
+// LINT_TAG 43636FD614B2360B77C90BFE4AE8DEE36885E1C0D7A07FEE56B1AA77EE674425
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -42,9 +44,9 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
         if (!filteredFactoryCodes.isEmpty()) {
             try {
                 List<GFactoryCode> gFactoryCodeList = factoryDAO.getFactoryCodeList(new ArrayList<>(filteredFactoryCodes), businessUnitList);
+                exportTracker.getFactoryCodeSet().addAll(filteredFactoryCodes);
                 for (GFactoryCode factoryCode : gFactoryCodeList) {
                     resultantMigrationDTO.getgFactoryCodeList().add(factoryCode);
-                    exportTracker.getFactoryCodeSet().add(factoryCode.getFactoryCode());
                     filteredFactoryCodes.remove(factoryCode.getFactoryCode());
                     exportTracker.logExportSuccess(recordType, factoryCode.getFactoryCode() + ", " + moduleType);
                 }
@@ -64,7 +66,7 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
         List<GFactoryCode> existingFactoryCodeList = factoryDAO.getFactoryCodeList(factoryCodes, businessUnitList);
         Map<String, GFactoryCode> existingFactoryCodeMap = new HashMap<>();
         if (!isNull(existingFactoryCodeList)) {
-            existingFactoryCodeMap = existingFactoryCodeList.stream().collect(Collectors.toMap(GFactoryCode::getFactoryCode, Function.identity()));
+            existingFactoryCodeMap = ListUtils.listToMap(existingFactoryCodeList, GFactoryCode::getFactoryCode);
         }
         return existingFactoryCodeMap;
     }
@@ -80,6 +82,7 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
 
             for (GFactoryCode gFactoryCode : resultantMigrationDTO.getgFactoryCodeList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingFactoryCodeMap.get(gFactoryCode.getFactoryCode()) != null, importTracker);
+                RecordAndStatus<GFactoryCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getFactoryCodeMap(), gFactoryCode.getFactoryCode(), gFactoryCode);
                 if (!isNull(operationType)) {
                     try {
                         gFactoryCode.setDateRevised(currentDate);
@@ -94,9 +97,14 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
                         }
                         factoryDAO.saveOrUpdate(gFactoryCode);
                         importTracker.logSaveSuccessful(recordType, gFactoryCode.getFactoryCode(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gFactoryCode.getFactoryCode(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gFactoryCode.getFactoryCode());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

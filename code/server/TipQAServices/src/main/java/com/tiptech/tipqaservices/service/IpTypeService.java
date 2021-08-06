@@ -1,4 +1,4 @@
-// LINT_TAG 378B6D4F5DB54E99247D6C79C6ABB3DFA980ED1C24C62B323B405218906DB1E3
+// LINT_TAG F70A7B77012E59882C948670402098BEAD4D4D12693D5BF6217AF52F00970EAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,7 +161,7 @@ public class IpTypeService {
         return response;
     }
 
-    private IpTypeExt getIpExtensionProperty(IpType ipType) {
+    public IpTypeExt getIpExtensionProperty(IpType ipType) {
         IpTypeExt ipTypeExt = new IpTypeExt();
         ipTypeExt.setTypeRev(ipType.getTypeRev());
         ipTypeExt.setTypeCode(ipType.getTypeCode());

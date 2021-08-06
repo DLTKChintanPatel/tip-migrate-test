@@ -1,4 +1,4 @@
-// LINT_TAG C4C742253097A1F66A50DC9DBF291D8E667E577DA42C54EAC80DE856F6223E4D
+// LINT_TAG A30860B21AB66C71432EC29871361C25E8D0C5E504918A61168D0042DAF779A5
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -45,6 +45,9 @@ public class ExportTracker {
     private Set<Long> customElementPkSet = new HashSet<>();
     private Set<String> dmTypeSet = new HashSet<>();
     private Set<String> apqTypeSet = new HashSet<>();
+    private Set<String> gtTypeSet = new HashSet<>();
+    private Set<String> caTypeSet = new HashSet<>();
+    private Set<String> ipTypeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -354,5 +357,29 @@ public class ExportTracker {
 
     public void setApqTypeSet(Set<String> apqTypeSet) {
         this.apqTypeSet = apqTypeSet;
+    }
+
+    public Set<String> getGtTypeSet() {
+        return gtTypeSet;
+    }
+
+    public void setGtTypeSet(Set<String> gtTypeSet) {
+        this.gtTypeSet = gtTypeSet;
+    }
+
+    public Set<String> getCaTypeSet() {
+        return caTypeSet;
+    }
+
+    public void setCaTypeSet(Set<String> caTypeSet) {
+        this.caTypeSet = caTypeSet;
+    }
+
+    public Set<String> getIpTypeSet() {
+        return ipTypeSet;
+    }
+
+    public void setIpTypeSet(Set<String> ipTypeSet) {
+        this.ipTypeSet = ipTypeSet;
     }
 }
