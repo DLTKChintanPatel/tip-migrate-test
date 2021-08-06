@@ -1,4 +1,4 @@
-// LINT_TAG 1EF6038B0AE249D98BBF09B286DDFB1EB823D3A4D0D4BDC698ED66417B172BF7
+// LINT_TAG 56D7C4BFD7BC0DA033ED9D449C9C163621A277F97189A1849D487C6DF16CCFCB
 'use strict';
 import $log from 'hlog';
 
@@ -67,16 +67,16 @@ class ApqRiskStatusGanttChartController {
         let ganttTaskList = [];
         apqTaskList.forEach(task => {
             let taskToBeAdded = makeGanttTask(currentId,
-                task.isHeader == "T" ? 0 : parentId,
+                task && task.isHeader == "T" ? 0 : parentId,
                 this.getTaskTitle(task),
                 this.getStartTime(task, this.getChildTasks(task, childTaskListMap)),
                 this.getEndTime(task, this.getChildTasks(task, childTaskListMap)),
                 this.getPercentage(task, this.getChildTasks(task, childTaskListMap)),
-                this.getColor(task.scheduleStatus, task.isHeader),
+                this.getColor(task.scheduleStatus, task && task.isHeader ? task.isHeader : null),
                 task.dateActionDue, );
             if (taskToBeAdded) {
                 ganttTaskList.push(taskToBeAdded);
-                if (task.isHeader == "T") {
+                if (task && task.isHeader == "T") {
                     parentId = currentId;
                 }
                 currentId = currentId + 1;
@@ -130,7 +130,7 @@ class ApqRiskStatusGanttChartController {
 
     getStartTime(apqTask, childTaskList) {
         let startTime = undefined;
-        if (apqTask.isHeader == "T") {
+        if (apqTask && apqTask.isHeader == "T") {
             startTime = lodash.min(childTaskList.map(childTask => this.getStartTimeForChildTask(childTask)));
         } else {
             startTime = this.getStartTimeForChildTask(apqTask);
@@ -144,7 +144,7 @@ class ApqRiskStatusGanttChartController {
 
     getEndTime(apqTask, childTaskList) {
         let endTime = undefined;
-        if (apqTask.isHeader == "T") {
+        if (apqTask && apqTask.isHeader == "T") {
             endTime = lodash.max(childTaskList.map(childTask => this.getEndTimeForChildTask(childTask)));
         } else {
             endTime = this.getEndTimeForChildTask(apqTask);
@@ -160,7 +160,7 @@ class ApqRiskStatusGanttChartController {
 
     getPercentage(apqTask, childTaskList) {
         let percentage = undefined;
-        if (apqTask.isHeader == "T") {
+        if (apqTask && apqTask.isHeader == "T") {
             percentage = lodash.min(childTaskList.map(childTask => childTask.percentComplete));
         } else {
             percentage = apqTask.percentComplete;
@@ -224,8 +224,10 @@ class ApqRiskStatusGanttChartController {
         ganttChartConfig.onContentReady = e =>{
             let taskElementList = document.getElementsByClassName('dx-gantt-task');
             parentIdxList.forEach(idx => {
-                taskElementList[idx].className.replace(' dx-gantt-parent', '');
-                taskElementList[idx].className += ' dx-gantt-parent';
+                if (taskElementList[idx]) {
+                    taskElementList[idx].className.replace(' dx-gantt-parent', '');
+                    taskElementList[idx].className += ' dx-gantt-parent';
+                }
             });
         };
 
