@@ -1,4 +1,4 @@
-// LINT_TAG 7138AA83B20CA6CE5BC7C9598D779275B3C67B6E8C5C2F1BB2E6CCE1532A556A
+// LINT_TAG 4287F8459544DAE88E8E097BDAF5A5097B60DF8BFE27FD825B0EE3E44E79FFE2
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -42,6 +42,9 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
     @Autowired
     private UserInfo userInfo;
 
+    @Autowired
+    AttachmentMigrationService attachmentMigrationService;
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> taskCodes, List<String> businessUnitList) {
         boolean success = true;
         Set<String> filteredTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getTaskCodeSet().contains(taskCode)).collect(Collectors.toSet());
@@ -52,6 +55,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                 for (GTaskCode gTaskCode : gTaskCodeList) {
                     gTaskCode.setStringTaskPlanMtsn(memoService.getMemoTextHtml(gTaskCode.getTaskPlanMtsn(), "G", gTaskCode.getRStatus(), gTaskCode.getBusinessUnit()));
                     exportTracker.getTaskCodeSet().add(gTaskCode.getTaskCode());
+                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, gTaskCode.getAttachGrpTaskPlan(), "G", gTaskCode.getBusinessUnit());
                     filteredTaskCodes.remove(gTaskCode.getTaskCode());
                     exportTracker.logExportSuccess(recordType, gTaskCode.getTaskCode() + ", " + moduleType);
                 }
@@ -90,6 +94,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                 RecordAndStatus<GTaskCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskCodeMap(), gTaskCode.getTaskCode(), gTaskCode);
                 if (!isNull(operationType)) {
                     try {
+                        String srcBusinessUnit = gTaskCode.getBusinessUnit();
                         gTaskCode.setDateModified(currentDate);
                         gTaskCode.setWhoModified(userInfo.getLoginId());
                         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
@@ -97,11 +102,18 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                         } else {
                             gTaskCode.setBusinessUnit(userInfo.getBusinessUnit());
                         }
+
                         gTaskCode.setTaskPlanMtsn(memoService.saveMemoHtml(
                                 "G",
                                 gTaskCode.getBusinessUnit(),
                                 gTaskCode.getStringTaskPlanMtsn(),
                                 gTaskCode.getTaskPlanMtsn()));
+
+                        gTaskCode.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(
+                                importTracker,
+                                gTaskCode.getAttachGrpTaskPlan(),
+                                "G",
+                                srcBusinessUnit));
 
                         gTaskCodeDAO.saveOrUpdate(gTaskCode);
                         importTracker.logSaveSuccessful(recordType, gTaskCode.getTaskCode(), operationType);

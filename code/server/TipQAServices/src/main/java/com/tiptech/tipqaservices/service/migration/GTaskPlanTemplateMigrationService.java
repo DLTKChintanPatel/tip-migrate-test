@@ -1,4 +1,4 @@
-// LINT_TAG 39F4A7BF3B9E754F707EAC3CC861335681DC48AAAB82D7B2CFB54804A9A3FD6
+// LINT_TAG 61B67054F36CF76B6649A5629798755BAF04E50CBD02762EE6713D923FA174F3
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -46,6 +46,9 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
     @Autowired
     GTaskCodeMigrationService gTaskCodeMigrationService;
 
+    @Autowired
+    AttachmentMigrationService attachmentMigrationService;
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, String moduleType, List<String> businessUnitList) {
         boolean success = true;
         Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getDmTaskPlanTemplateSet().contains(template)).collect(Collectors.toSet());
@@ -62,6 +65,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                     List<GTaskPlanTemplateLower> lowerList = gTaskPlanTemplateLowerList.stream().filter(lower -> lower.getTemplateULSN() == gTaskPlanTemplateUpper.getTemplateULSN()).collect(Collectors.toList());
                     for (GTaskPlanTemplateLower lower : lowerList) {
                         lower.setStringTaskPlanMtsn(memoService.getMemoTextHtml(lower.getTaskPlanMtsn(), "G", "A", lower.getBusinessUnit()));
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, lower.getAttachGrpTaskPlan(), "G", lower.getBusinessUnit());
                     }
                     gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(lowerList);
 
@@ -99,10 +103,8 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
         return existingTaskPlanTempUpperMap;
     }
 
-    private void saveOrUpdateTaskPlanTemplate(ImportTracker.OPERATION_TYPE operationType,
-                                              GTaskPlanTemplateUpper upper,
-                                              Map<String, GTaskPlanTemplateUpper> existingTaskPlanTempUpperMap,
-                                              Date currentDate) {
+    private void saveOrUpdateTaskPlanTemplate(ImportTracker importTracker, ImportTracker.OPERATION_TYPE operationType, GTaskPlanTemplateUpper upper,
+                                              Map<String, GTaskPlanTemplateUpper> existingTaskPlanTempUpperMap, Date currentDate) {
 
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             GTaskPlanTemplateUpper previousRecord = existingTaskPlanTempUpperMap.get(upper.getTemplateName());
@@ -119,6 +121,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
         upper.setWhoModified(userInfo.getLoginId());
 
         for (GTaskPlanTemplateLower lower : upper.getGtaskPlanTemplateLower()) {
+            String srcBusinessUnit = lower.getBusinessUnit();
             lower.setTemplateLLSN(0);
             lower.setTemplateULSN(upper.getTemplateULSN());
             lower.setWhoModified(userInfo.getLoginId());
@@ -133,6 +136,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
+            lower.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(importTracker, lower.getAttachGrpTaskPlan(), "G", srcBusinessUnit));
         }
         gTaskPlanTemplateDAO.saveOrUpdateGTaskPlanTemplate(upper);
     }
@@ -154,7 +158,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                 RecordAndStatus<GTaskPlanTemplateUpper> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskPlanTempMap(), upper.getTemplateName(), upper);
                 if (!isNull(operationType)) {
                     try {
-                        saveOrUpdateTaskPlanTemplate(operationType, upper, existingTaskPlanTempUpperMap, currentDate);
+                        saveOrUpdateTaskPlanTemplate(importTracker, operationType, upper, existingTaskPlanTempUpperMap, currentDate);
                         importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
