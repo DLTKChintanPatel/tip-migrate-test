@@ -1,4 +1,4 @@
-// LINT_TAG AEFBD9B280DDDDAD76B8D02E286BD42908D84E2E9ECE0A6AB9D0A1310DD8E4DA
+// LINT_TAG 648941A6BD85352C86D345CF0112BBC389D3517FD4FFB3AFF414B1968E6DF4FA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4189,7 +4189,7 @@ public class NotificationTemplateService {
 
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
-                    "Adv. Product Quality", fmeRecord.getFmeWhoResp(), rtype, fmeRecord.getFmenumber(),
+                    "Failure Mode & Effects", fmeRecord.getFmeWhoResp(), rtype, fmeRecord.getFmenumber(),
                     emailOptions, escalation);
         } else {
             return true;
