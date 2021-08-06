@@ -10864,3 +10864,6 @@ TRUE_POSITION_OF_HOLE=True Position of Hole
 THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED=The imported image's resolution is not supported for the following reasons: Image does not meet Minimum Requirements of 1024*768
 AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_ITEM = An Action Due Date is required for Item (%1%).
 FME_REASSIGNED_TO = FME record has been reassigned to %1%
+FME_SUBSCRIPTION_RELATION_NOT_FOUND=The FME Subscription Relation Record was not found.
+FME_SUBSCRIPTIONS = FME Subscriptions
+FMESN = FMESN
