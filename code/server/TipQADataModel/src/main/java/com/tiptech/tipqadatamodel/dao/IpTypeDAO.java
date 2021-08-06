@@ -1,4 +1,4 @@
-// LINT_TAG 5366CBA7D4B13F04A96D565E508A861F6A995057393206A0233DE9FD7FA2CEB6
+// LINT_TAG 8F7D48BCCCEA2B74A7CB8DE837B3F17A4470BA5EDF45462C93C1DAAE833367BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,18 +7,23 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpType;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -112,6 +117,33 @@ public class IpTypeDAO {
         }
         return null;
 
+    }
+
+    public List<IpType> getLatestIpTypes(List<String> typeCodeList, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder();
+        sb.append("SELECT * FROM IP_TYPE MAIN_TABLE\n")
+                .append(" INNER JOIN (\n")
+                .append("  SELECT MAX(TYPE_REV) TYPE_REV, TYPE_CODE, BUSINESS_UNIT\n")
+                .append("  FROM IP_TYPE\n")
+                .append("  WHERE TYPE_CODE IN :typeCodeList\n")
+                .append("  AND BUSINESS_UNIT IN :buList\n")
+                .append("  GROUP BY TYPE_CODE, BUSINESS_UNIT\n")
+                .append("  ) MAX_REV_TABLE\n")
+                .append(" ON MAIN_TABLE.TYPE_CODE = MAX_REV_TABLE.TYPE_CODE\n")
+                .append(" AND MAIN_TABLE.TYPE_REV = MAX_REV_TABLE.TYPE_REV\n")
+                .append(" AND MAIN_TABLE.BUSINESS_UNIT = MAX_REV_TABLE.BUSINESS_UNIT\n")
+                .append("WHERE MAIN_TABLE.TYPE_CODE IN :typeCodeList\n")
+                .append(" AND MAIN_TABLE.BUSINESS_UNIT IN :buList");
+        NativeQuery<IpType> query = session.createNativeQuery(sb.toString(), IpType.class);
+        query.setParameterList("typeCodeList", typeCodeList);
+        query.setParameterList("buList", buList);
+        return query.list();
+    }
+
+    public Map<String, IpType> getLatestIpTypeMap(List<String> typeCodeList, List<String> buList) {
+        List<IpType> typeList = getLatestIpTypes(typeCodeList, buList);
+        return typeList.stream().collect(Collectors.toMap(IpType::getTypeCode, Function.identity()));
     }
 
 }

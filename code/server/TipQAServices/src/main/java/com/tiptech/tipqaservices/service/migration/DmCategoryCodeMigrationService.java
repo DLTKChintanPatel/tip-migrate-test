@@ -1,4 +1,4 @@
-// LINT_TAG E3B4B73A6771EE16F24CC778B1016364CC9F7153072A80D2B63E0D8D28F1565B
+// LINT_TAG 6B2CA03E57C576286FFE6C168C5D8306273B0C38E91DC9E947AFB014F0A40994
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -79,7 +79,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
             }
         } catch (Exception ex) {
             exportTracker.logExportFailure(recordType + "(DM)", String.join(", ", newDmCategoryCodes), ex);
-            isSuccess = false;
+            throw ex;
         }
         return  isSuccess;
     }
@@ -137,6 +137,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
         dmCategoryDAO.saveOrUpdate(dmCategoryExt);
         // Save DM Category To Approval Relations
         for (DmCatToAprovals dmCatToAprovals : dmCategory.getDmCatToApprovalsList()) {
+            dmCatToAprovals.setDmCatToAprovalsPk(0);
             dmCatToAprovals.setBusinessUnit(dmCategory.getBusinessUnit());
             dmCategoryDAO.saveOrUpdate(dmCatToAprovals);
         }

@@ -1,15 +1,15 @@
-// LINT_TAG 5369D3D1335836E0AF91ADEF6FE9E95069F304851A0D0D6D1E12076FE428D1AA
+// LINT_TAG 28ADE5F35E480F8AD0CA4F05CD4C502ABD8C7CB8C1EC552719DD5D5CF79333FF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,6 +43,9 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
     @Autowired
     private MemoService memoService;
 
+    @Autowired
+    GCaCodeMigrationService gCaCodeMigrationService;
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, List<String> businessUnitList) {
         boolean success = true;
         Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getCaTaskPlanTemplateSet().contains(template)).collect(Collectors.toSet());
@@ -51,6 +54,9 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
                 List<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperList = correctiveActionDAO.getCaTaskPlanTemplateUpperList(new ArrayList<>(filteredTemplateNames), businessUnitList);
                 List<Long> ulsnList = caTaskPlanTemplateUpperList.stream().map(CaTaskPlanTemplateUpper::getTemplateUlsn).collect(Collectors.toList());
                 List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerList = correctiveActionDAO.getCaTaskPlanTemplateLowerListByUlsn(ulsnList, businessUnitList);
+                exportCorrectCodes(resultantMigrationDTO, exportTracker, caTaskPlanTemplateLowerList, businessUnitList);
+                exportTracker.getCaTaskPlanTemplateSet().addAll(filteredTemplateNames);
+
                 for (CaTaskPlanTemplateUpper caTaskPlanTemplateUpper : caTaskPlanTemplateUpperList) {
                     // Filter and set templateLower list
                     List<CaTaskPlanTemplateLower> lowerList = caTaskPlanTemplateLowerList.stream().
@@ -58,12 +64,10 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
                             collect(Collectors.toList());
 
                     for (CaTaskPlanTemplateLower lower : lowerList) {
-                        MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("CA", "A", lower.getTaskPlanMtsn()), lower.getBusinessUnit());
-                        lower.setTaskPlanString(resp.getMemoHtml());
+                        lower.setTaskPlanString(memoService.getMemoTextHtml(lower.getTaskPlanMtsn(), "CA", "A", lower.getBusinessUnit()));
                     }
                     caTaskPlanTemplateUpper.setCaTaskPlanTemplateLowerList(lowerList);
                     resultantMigrationDTO.getCaTaskPlanTemplateUpperList().add(caTaskPlanTemplateUpper);
-                    exportTracker.getCaTaskPlanTemplateSet().add(caTaskPlanTemplateUpper.getTemplateName());
                     filteredTemplateNames.remove(caTaskPlanTemplateUpper.getTemplateName());
                     exportTracker.logExportSuccess(recordType, caTaskPlanTemplateUpper.getTemplateName() + ", CA");
                 }
@@ -78,6 +82,15 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
         return success;
     }
 
+    private void exportCorrectCodes(ResultantMigrationDTO resultantMigrationDTO,
+                                    ExportTracker exportTracker,
+                                    List<CaTaskPlanTemplateLower> caTaskPlanTemplateLowerList,
+                                    List<String> businessUnitList) {
+
+        Set<String> correctCodes = caTaskPlanTemplateLowerList.stream().map(CaTaskPlanTemplateLower::getCorrectCode).collect(Collectors.toSet());
+        gCaCodeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, "CA", correctCodes, businessUnitList);
+    }
+
     private Map<String, CaTaskPlanTemplateUpper> getExistingTaskPlanTemplateUpperMap(List<CaTaskPlanTemplateUpper> taskPlanTemplateUpperList, List<String> businessUnitList) {
         List<String> templateNames = taskPlanTemplateUpperList.stream().map(CaTaskPlanTemplateUpper::getTemplateName).collect(Collectors.toList());
         List<CaTaskPlanTemplateUpper> existingList = correctiveActionDAO.getCaTaskPlanTemplateUpperList(templateNames, businessUnitList);
@@ -90,53 +103,74 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
 
     private void saveOrUpdateTaskPlanTemplate(ImportTracker.OPERATION_TYPE operationType,
                                               CaTaskPlanTemplateUpper upper,
-                                              Map<String, CaTaskPlanTemplateUpper> existingTaskPlanTempUpperMap,
-                                              Date currentDate) throws Throwable {
+                                              Date currentDate,
+                                              ImportTracker importTracker,
+                                              Map<String, CaTaskPlanTemplateUpper> existingTaskPlanTempUpperMap) {
 
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             CaTaskPlanTemplateUpper previousRecord = existingTaskPlanTempUpperMap.get(upper.getTemplateName());
             // Delete Lower data if overwriting
             correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(previousRecord.getTemplateUlsn(), previousRecord.getBusinessUnit());
+            upper.setCaTaskPlanTemplateUppPk(previousRecord.getCaTaskPlanTemplateUppPk());
             upper.setTemplateUlsn(previousRecord.getTemplateUlsn());
             upper.setBusinessUnit(previousRecord.getBusinessUnit());
         } else {
+            upper.setCaTaskPlanTemplateUppPk(0);
             upper.setTemplateUlsn(0);
             upper.setBusinessUnit(userInfo.getBusinessUnit());
         }
+        List<CaTaskPlanTemplateLower> updatedLowerList = new ArrayList<>();
         for (CaTaskPlanTemplateLower lower : upper.getCaTaskPlanTemplateLowerList()) {
-            lower.setTemplateLlsn(0);
-            lower.setTemplateUlsn(upper.getTemplateUlsn());
-            lower.setWhoModified(userInfo.getLoginId());
-            lower.setDateModified(currentDate);
-            lower.setBusinessUnit(upper.getBusinessUnit());
-            lower.setTaskPlanMtsn(memoService.saveMemoHtml(
-                    "CA",
-                    lower.getBusinessUnit(),
-                    lower.getTaskPlanString(),
-                    lower.getTaskPlanMtsn()));
+            if (validateImportedRecord(importTracker.getRecordMapForImport().getCorrectCodeMap(), lower.getCorrectCode(), lower.getCorrectCode()) != null) {
+                lower.setTemplateLlsn(0);
+                lower.setCaTaskPlanTemplateLowPk(0);
+                lower.setTemplateUlsn(upper.getTemplateUlsn());
+                lower.setWhoModified(userInfo.getLoginId());
+                lower.setDateModified(currentDate);
+                lower.setBusinessUnit(upper.getBusinessUnit());
+                try {
+                    lower.setTaskPlanMtsn(memoService.saveMemoHtml(
+                            "CA",
+                            lower.getBusinessUnit(),
+                            lower.getTaskPlanString(),
+                            lower.getTaskPlanMtsn()));
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+                updatedLowerList.add(lower);
+            }
         }
-
+        upper.setCaTaskPlanTemplateLowerList(updatedLowerList);
         correctiveActionDAO.saveOrUpdateCaTaskPlanTemplate(upper);
     }
 
-    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) throws Throwable {
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
-                && !isNull(resultantMigrationDTO.getgTaskPlanTemplateUpperList())
-                && !resultantMigrationDTO.getgTaskPlanTemplateUpperList().isEmpty()) {
+                && !isNull(resultantMigrationDTO.getCaTaskPlanTemplateUpperList())
+                && !resultantMigrationDTO.getCaTaskPlanTemplateUpperList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Date currentDate = dateUtils.getCurrentDBDate();
             Map<String, CaTaskPlanTemplateUpper> existingTaskPlanTempMap = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getCaTaskPlanTemplateUpperList(), businessUnitList);
 
+            // Child Entity import
+            gCaCodeMigrationService.importBatch(importTracker, resultantMigrationDTO, businessUnitList);
+
             for (CaTaskPlanTemplateUpper upper : resultantMigrationDTO.getCaTaskPlanTemplateUpperList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskPlanTempMap.get(upper.getTemplateName()) != null, importTracker);
+                RecordAndStatus<CaTaskPlanTemplateUpper> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCaTaskPlanTempMap(), upper.getTemplateName(), upper);
                 if (!isNull(operationType)) {
                     try {
-                        saveOrUpdateTaskPlanTemplate(operationType, upper, existingTaskPlanTempMap, currentDate);
+                        saveOrUpdateTaskPlanTemplate(operationType, upper, currentDate, importTracker, existingTaskPlanTempMap);
                         importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, upper.getTemplateName(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, upper.getTemplateName());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

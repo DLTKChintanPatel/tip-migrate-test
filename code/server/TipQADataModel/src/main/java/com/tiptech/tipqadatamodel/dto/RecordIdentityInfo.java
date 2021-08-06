@@ -1,3 +1,4 @@
+// LINT_TAG 4611DCDBD2354064C94688B5A6F3376DCC346D9B76441C587993C815F6223452
 package com.tiptech.tipqadatamodel.dto;
 
 public class RecordIdentityInfo {
@@ -5,6 +6,7 @@ public class RecordIdentityInfo {
     private String code;
     private String businessUnit;
     private long revision;
+    private long extPk;
 
     public long getPk() {
         return pk;
@@ -36,5 +38,13 @@ public class RecordIdentityInfo {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public long getExtPk() {
+        return extPk;
+    }
+
+    public void setExtPk(long extPk) {
+        this.extPk = extPk;
     }
 }

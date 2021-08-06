@@ -1,8 +1,10 @@
-// LINT_TAG 5F60D2953DAA19FDFA0F827A234778C081088E3E857DB7E03D41F90188372F5F
+// LINT_TAG 138676EDA81A69A9083F6EFF3B8C3D8A137DBF547CFA10B5FBF6653F491846A2
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -42,9 +44,9 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
         if (!filteredCauseCodes.isEmpty()) {
             try {
                 List<GCauseCodes> gCauseCodesList = gCauseCodesDAO.getGCauseCodesList(new ArrayList<>(filteredCauseCodes), businessUnitList, null);
+                exportTracker.getCauseCodeSet().addAll(filteredCauseCodes);
                 for (GCauseCodes gCauseCodes : gCauseCodesList) {
                     resultantMigrationDTO.getgCauseCodesList().add(gCauseCodes);
-                    exportTracker.getCauseCodeSet().add(gCauseCodes.getCauseCode());
                     filteredCauseCodes.remove(gCauseCodes.getCauseCode());
                     exportTracker.logExportSuccess(recordType, gCauseCodes.getCauseCode() + ", " + moduleType);
                 }
@@ -76,6 +78,7 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
             Map<String, GCauseCodes> existingCauseCodeMap = getExistingCauseCodeMap(resultantMigrationDTO.getgCauseCodesList(), businessUnitList);
             for (GCauseCodes gCauseCodes : resultantMigrationDTO.getgCauseCodesList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCauseCodeMap.get(gCauseCodes.getCauseCode()) != null, importTracker);
+                RecordAndStatus<GCauseCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCauseCodeMap(), gCauseCodes.getCauseCode(), gCauseCodes);
                 if (!isNull(operationType)) {
                     try {
                         gCauseCodes.setDateRevised(currentDate);
@@ -90,9 +93,14 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
                         }
                         gCauseCodesDAO.saveOrUpdate(gCauseCodes);
                         importTracker.logSaveSuccessful(recordType, gCauseCodes.getCauseCode(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gCauseCodes.getCauseCode(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gCauseCodes.getCauseCode());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

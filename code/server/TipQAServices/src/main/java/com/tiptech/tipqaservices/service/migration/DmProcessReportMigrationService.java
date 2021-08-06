@@ -1,4 +1,4 @@
-// LINT_TAG E2762D20EA2A6024AFDE7232A41224049CAD40A49D572C200176E4ADC82AC8D2
+// LINT_TAG F89D77ADBE67820BD5335B05438E2ADD27B22A613A579B186C55F63EADEF4DEB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
@@ -14,7 +14,6 @@ import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -80,17 +79,17 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
 
         } catch (Exception ex) {
             exportTracker.logExportFailure(recordType + "(DM)", String.join(", ", newDmProcessReportHeaderSet), ex);
-            isSuccess = false;
+            throw ex;
         }
         return  isSuccess;
     }
 
     private void getAndSetAllMemoTexts(DmProcessReport dmProcessReport) {
-        if (dmProcessReport.getPageHeaderMtsn() > 0) {
+        if (dmProcessReport.getPageHeaderMtsn() != null && dmProcessReport.getPageHeaderMtsn() > 0) {
             MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("DM", "A", dmProcessReport.getPageHeaderMtsn()), dmProcessReport.getBusinessUnit());
             dmProcessReport.setPageHeaderText(resp.getMemoHtml());
         }
-        if (dmProcessReport.getPageFooterMtsn() > 0) {
+        if (dmProcessReport.getPageFooterMtsn() != null && dmProcessReport.getPageFooterMtsn() > 0) {
             MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("DM", "A", dmProcessReport.getPageFooterMtsn()), dmProcessReport.getBusinessUnit());
             dmProcessReport.setPageFooterText(resp.getMemoHtml());
         }

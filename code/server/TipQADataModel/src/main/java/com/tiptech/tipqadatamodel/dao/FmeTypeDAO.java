@@ -1,4 +1,4 @@
-// LINT_TAG C620B92E35528049AFE2B418C5FF0005C9938CF42AB30C5F11C595C28046AD79
+// LINT_TAG EACA31A29760A6DBC54C015897465D09653D630E944C090314B2315A312BD506
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
@@ -86,6 +86,11 @@ public class FmeTypeDAO extends BaseDAO {
     }
 
     public List<FmeTypeApprGroupRelDTO> getFmeTypeApprGroupRelList(String type, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getFmeTypeApprGroupRelList(session, type, businessUnitList);
+    }
+
+    public List<FmeTypeApprGroupRelDTO> getFmeTypeApprGroupRelList(Session session, String type, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT FME_APPROVALS.FME_TYPE, ");
         sql.append(" FME_APPROVALS.GROUP_ID, ");
@@ -103,7 +108,6 @@ public class FmeTypeDAO extends BaseDAO {
         sql.append(" AND FME_APPROVALS.FME_TYPE = :type ");
         sql.append(" ORDER BY FME_APPROVALS.ASMNT_ORDER \n");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("type", type);

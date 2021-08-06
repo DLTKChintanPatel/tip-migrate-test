@@ -1,14 +1,14 @@
-// LINT_TAG 8A7A499E791094EC48BD3EC3F5AB6B855AC4923F1E20B9A1225D3758711925F7
+// LINT_TAG 737FB496C3E9A9361516245F3CA66D283D5928D0F2B08B09350319FA4765552C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,12 +47,16 @@ public class GStandardTextMigrationService extends BaseMigrationService {
         Set<String> filteredDescriptions = descriptions.stream().filter(description -> !exportTracker.getStandardTextDescriptionSet().contains(description)).collect(Collectors.toSet());
         if (!filteredDescriptions.isEmpty()) {
             try {
+                exportTracker.getStandardTextDescriptionSet().addAll(filteredDescriptions);
                 List<GStandardText> gStandardTextList = gStandardTextDAO.getGStandardTextList(new ArrayList<>(filteredDescriptions), businessUnitList, null);
                 for (GStandardText gStandardText : gStandardTextList) {
-                    MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO("G", gStandardText.getRStatus(), gStandardText.getStandardTextMtsn()), gStandardText.getBusinessUnit());
-                    gStandardText.setStandartText(resp.getMemoHtml());
+                    gStandardText.setStandartText(memoService.getMemoTextHtml(
+                            gStandardText.getStandardTextMtsn(),
+                            "G",
+                            gStandardText.getRStatus(),
+                            gStandardText.getBusinessUnit()));
+
                     resultantMigrationDTO.getgStandardTextList().add(gStandardText);
-                    exportTracker.getStandardTextDescriptionSet().add(gStandardText.getShortDesc());
                     filteredDescriptions.remove(gStandardText.getShortDesc());
                     exportTracker.logExportSuccess(recordType, gStandardText.getShortDesc() + ", " + moduleType);
                 }
@@ -115,13 +119,19 @@ public class GStandardTextMigrationService extends BaseMigrationService {
             Map<String, GStandardText> existingStandardTextMap = getExistingStandardTextMap(resultantMigrationDTO.getgStandardTextList(), businessUnitList);
             for (GStandardText gStandardText : resultantMigrationDTO.getgStandardTextList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStandardTextMap.get(gStandardText.getShortDesc()) != null, importTracker);
+                RecordAndStatus<GStandardText> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getStandardTextMap(), gStandardText.getShortDesc(), gStandardText);
                 if (!isNull(operationType)) {
                     try {
                         saveOrUpdateStandardText(operationType, gStandardText, existingStandardTextMap, currentDate);
                         importTracker.logSaveSuccessful(recordType, gStandardText.getShortDesc(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gStandardText.getShortDesc(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gStandardText.getShortDesc());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

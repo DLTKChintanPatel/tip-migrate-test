@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.SrPartNumStatusAuditExt" optimistic-lock="version" table="SR_PART_NUM_STATUS_AUDIT_EXT">
     <comment>Supplier to Process Code Relationship History Extension Table. Each Supplier revision can be associated to multiple Process Codes.</comment>
     <id name="srPartNumStatusAuditPk" type="long">
-      <column name="SR_PART_NUM_STATUS_AUDIT_PK" precision="10" scale="0"/>
+      <column name="SR_PART_NUM_STATUS_AUDIT_PK" precision="10" scale="0" not-null="true"/>
       <generator class="foreign">
         <param name="property">srPartNumberStatusAudit</param>
       </generator>

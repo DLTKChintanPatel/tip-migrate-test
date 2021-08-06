@@ -1,4 +1,4 @@
-// LINT_TAG B9F8DC48325297FB06B40A8A8AA3861075F3DFE14DE8A082EF926E38C9F1CBB9
+// LINT_TAG 5BE9F8471E2FF5BA09B51D64573BB2B00A3EDA734B04189DC1EA3E7432B0A491
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
@@ -6,7 +6,9 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -42,9 +44,9 @@ public class GDefectLocationMigrationService extends BaseMigrationService {
         if (!filteredDefectLocations.isEmpty()) {
             try {
                 List<GDefectLocation> gDefectLocationList = defectLocationDAO.getGDefectLocationList(new ArrayList<>(filteredDefectLocations), businessUnitList, null);
+                exportTracker.getDefectLocationSet().addAll(filteredDefectLocations);
                 for (GDefectLocation gDefectLocation : gDefectLocationList) {
                     resultantMigrationDTO.getgDefectLocationList().add(gDefectLocation);
-                    exportTracker.getDefectLocationSet().add(gDefectLocation.getDefectLocation());
                     filteredDefectLocations.remove(gDefectLocation.getDefectLocation());
                     exportTracker.logExportSuccess(recordType, gDefectLocation.getDefectLocation() + ", " + moduleType);
                 }
@@ -77,9 +79,9 @@ public class GDefectLocationMigrationService extends BaseMigrationService {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Date currentDate = dateUtils.getCurrentDBDate();
             Map<String, GDefectLocation> existingDefectLocationMap = getExistingDefectLocationMap(resultantMigrationDTO.getgDefectLocationList(), businessUnitList);
-
             for (GDefectLocation gDefectLocation : resultantMigrationDTO.getgDefectLocationList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingDefectLocationMap.get(gDefectLocation.getDefectLocation()) != null, importTracker);
+                RecordAndStatus<GDefectLocation> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDefectLocationMap(), gDefectLocation.getDefectLocation(), gDefectLocation);
                 if (!isNull(operationType)) {
                     try {
                         gDefectLocation.setDateRevised(currentDate);
@@ -94,9 +96,14 @@ public class GDefectLocationMigrationService extends BaseMigrationService {
                         }
                         defectLocationDAO.saveOrUpdate(gDefectLocation);
                         importTracker.logSaveSuccessful(recordType, gDefectLocation.getDefectLocation(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gDefectLocation.getDefectLocation(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gDefectLocation.getDefectLocation());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

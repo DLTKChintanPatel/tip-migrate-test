@@ -1,13 +1,24 @@
-// LINT_TAG 240A196A771A00CC2B7277E13B3D3202CE299014B5609F9E441A6ADFEBADBD7E
+// LINT_TAG D90700C28D8682A2F6CE05A82A206E8F0632EA70824CA3CF9D94918A5CF7F9C3
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCategory;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
 import java.util.HashMap;
@@ -26,6 +37,20 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<DmProcessReport>> dmProcessReportMap = new HashMap<>();
     private Map<String, RecordAndStatus<DmCategory>> dmCategoryMap = new HashMap<>();
     private Map<String, RecordAndStatus<GTaskCode>> gTaskCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GtTypeMigrationDTO>> gtTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GProcessCodes>> processCodesMap = new HashMap<>();
+    private Map<String, RecordAndStatus<CaTypeMigrationDTO>> caTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GStandardText>> standardTextMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GCategory>> categoryCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GCauseCodes>> causeCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GCaCode>> correctCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GDefectLocation>> defectLocationMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GFactoryCode>> factoryCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<CaTaskPlanTemplateUpper>> caTaskPlanTempMap = new HashMap<>();
+    private Map<String, RecordAndStatus<CaProcessReport>> caProcessReportMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GtToolFamily>> gtToolFamilyMap = new HashMap<>();
+    private Map<String, RecordAndStatus<IpTypeMigrationDTO>> ipTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GOperationStatus>> gOperationStatusMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -108,5 +133,117 @@ public class RecordMapForImport {
 
     public void setgTaskCodeMap(Map<String, RecordAndStatus<GTaskCode>> gTaskCodeMap) {
         this.gTaskCodeMap = gTaskCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GtTypeMigrationDTO>> getGtTypeMap() {
+        return gtTypeMap;
+    }
+
+    public void setGtTypeMap(Map<String, RecordAndStatus<GtTypeMigrationDTO>> gtTypeMap) {
+        this.gtTypeMap = gtTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<GProcessCodes>> getProcessCodesMap() {
+        return processCodesMap;
+    }
+
+    public void setProcessCodesMap(Map<String, RecordAndStatus<GProcessCodes>> processCodesMap) {
+        this.processCodesMap = processCodesMap;
+    }
+
+    public Map<String, RecordAndStatus<CaTypeMigrationDTO>> getCaTypeMap() {
+        return caTypeMap;
+    }
+
+    public void setCaTypeMap(Map<String, RecordAndStatus<CaTypeMigrationDTO>> caTypeMap) {
+        this.caTypeMap = caTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<GStandardText>> getStandardTextMap() {
+        return standardTextMap;
+    }
+
+    public void setStandardTextMap(Map<String, RecordAndStatus<GStandardText>> standardTextMap) {
+        this.standardTextMap = standardTextMap;
+    }
+
+    public Map<String, RecordAndStatus<GCategory>> getCategoryCodeMap() {
+        return categoryCodeMap;
+    }
+
+    public void setCategoryCodeMap(Map<String, RecordAndStatus<GCategory>> categoryCodeMap) {
+        this.categoryCodeMap = categoryCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GCauseCodes>> getCauseCodeMap() {
+        return causeCodeMap;
+    }
+
+    public void setCauseCodeMap(Map<String, RecordAndStatus<GCauseCodes>> causeCodeMap) {
+        this.causeCodeMap = causeCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GCaCode>> getCorrectCodeMap() {
+        return correctCodeMap;
+    }
+
+    public void setCorrectCodeMap(Map<String, RecordAndStatus<GCaCode>> correctCodeMap) {
+        this.correctCodeMap = correctCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GDefectLocation>> getDefectLocationMap() {
+        return defectLocationMap;
+    }
+
+    public void setDefectLocationMap(Map<String, RecordAndStatus<GDefectLocation>> defectLocationMap) {
+        this.defectLocationMap = defectLocationMap;
+    }
+
+    public Map<String, RecordAndStatus<GFactoryCode>> getFactoryCodeMap() {
+        return factoryCodeMap;
+    }
+
+    public void setFactoryCodeMap(Map<String, RecordAndStatus<GFactoryCode>> factoryCodeMap) {
+        this.factoryCodeMap = factoryCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<CaTaskPlanTemplateUpper>> getCaTaskPlanTempMap() {
+        return caTaskPlanTempMap;
+    }
+
+    public void setCaTaskPlanTempMap(Map<String, RecordAndStatus<CaTaskPlanTemplateUpper>> caTaskPlanTempMap) {
+        this.caTaskPlanTempMap = caTaskPlanTempMap;
+    }
+
+    public Map<String, RecordAndStatus<CaProcessReport>> getCaProcessReportMap() {
+        return caProcessReportMap;
+    }
+
+    public void setCaProcessReportMap(Map<String, RecordAndStatus<CaProcessReport>> caProcessReportMap) {
+        this.caProcessReportMap = caProcessReportMap;
+    }
+
+    public Map<String, RecordAndStatus<GtToolFamily>> getGtToolFamilyMap() {
+        return gtToolFamilyMap;
+    }
+
+    public void setGtToolFamilyMap(Map<String, RecordAndStatus<GtToolFamily>> gtToolFamilyMap) {
+        this.gtToolFamilyMap = gtToolFamilyMap;
+    }
+
+    public Map<String, RecordAndStatus<IpTypeMigrationDTO>> getIpTypeMap() {
+        return ipTypeMap;
+    }
+
+    public void setIpTypeMap(Map<String, RecordAndStatus<IpTypeMigrationDTO>> ipTypeMap) {
+        this.ipTypeMap = ipTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<GOperationStatus>> getgOperationStatusMap() {
+        return gOperationStatusMap;
+    }
+
+    public void setgOperationStatusMap(Map<String, RecordAndStatus<GOperationStatus>> gOperationStatusMap) {
+        this.gOperationStatusMap = gOperationStatusMap;
     }
 }

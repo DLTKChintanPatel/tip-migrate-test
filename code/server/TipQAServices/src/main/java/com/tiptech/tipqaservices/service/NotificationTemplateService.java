@@ -1,4 +1,4 @@
-// LINT_TAG F610993CDDD4D24ACC43C495880A95F0ED9986808F6856B69FA9D6B7AD5AB1A8
+// LINT_TAG B144121955AFAA9E3DF70A9E5BB41AB74F5B7317BE1FF672E02D79FA85C1C293
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4020,7 +4020,7 @@ public class NotificationTemplateService {
         return emailResponse;
     }
 
-    public Pair<Boolean,Set<String>> writeEmailRecordForFme(FmeRecord fmeRecord, String templateDescription, String comments,
+    public Pair<Boolean,Set<String>>    writeEmailRecordForFme(FmeRecord fmeRecord, String templateDescription, String comments,
                                                             String toId, String ccLoginId, boolean escalation,
                                                             boolean isTaskAssignee, FmeTaskPlanDTO taskPlanRecord, boolean forApprovals) {
         Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
@@ -4172,7 +4172,7 @@ public class NotificationTemplateService {
                                  boolean escalation, FmeRecord fmeRecord, TEmailOptions emailOptions, String rtype,
                                  String comments, Set<String> primaryLogins, Set<String> ccLogins,
                                  Map<String, String> emailByLogin, FmeTaskPlanDTO taskPlanRecord, boolean forApprovals){
-        if (!primaryLogins.isEmpty()) {
+        if (!primaryLogins.isEmpty() && !isNull(notificationTemplate)) {
             //Format assigned to
             String formattedWhoResp = "";
             Set<String> assignedToLogin = new HashSet<>();

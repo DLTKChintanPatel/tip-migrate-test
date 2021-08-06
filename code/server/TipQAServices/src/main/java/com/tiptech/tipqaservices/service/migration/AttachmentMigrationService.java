@@ -1,4 +1,4 @@
-// LINT_TAG 982643A7947926F04B95A235192173FBDA29D963A0C34FF93A48C81F197EFE44
+// LINT_TAG 66B19CF7B1E6D49851E5257EDF8CAD27F0B4427B248E2814EFCAC949FF47C6AD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
+import java.sql.SQLException;
 import java.util.List;
 
 @Service(value = "AttachmentMigrationService")
@@ -38,7 +39,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
     }
 
     public boolean exportAttachmentGrp(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                       long attachmentGrp, String moduleType, String businessUnit) {
+                                       long attachmentGrp, String moduleType, String businessUnit) throws SQLException {
         boolean success = true;
         String key = getKey(attachmentGrp, moduleType, businessUnit);
         if (!exportTracker.getAttachmentSet().contains(key) && attachmentGrp > 0) {
@@ -62,8 +63,8 @@ public class AttachmentMigrationService extends BaseMigrationService {
                     }
                 }
             } catch (Exception ex) {
-                success = false;
                 exportTracker.logExportFailure(recordType, businessUnit + "," + moduleType + ", " + attachmentGrp, ex);
+                throw ex;
             }
         }
         return success;

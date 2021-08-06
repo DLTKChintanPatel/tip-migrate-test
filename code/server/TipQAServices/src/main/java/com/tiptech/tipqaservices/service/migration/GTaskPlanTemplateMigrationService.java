@@ -1,4 +1,4 @@
-// LINT_TAG 6521F9A16FF47CBFCD29EE49F5190B44738298A96C5C88909927BADB7225C134
+// LINT_TAG 6CB58FA6ADA2CD3403322CD3FBEACB13A4D85BAC0AB0320AC9E34C333B06AEAD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -55,6 +55,8 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                 List<Long> ulsnList = gTaskPlanTemplateUpperList.stream().map(GTaskPlanTemplateUpper::getTemplateULSN).collect(Collectors.toList());
                 List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerListByUlsn(ulsnList, businessUnitList);
                 exportTaskCodes(resultantMigrationDTO, exportTracker, moduleType, gTaskPlanTemplateLowerList, businessUnitList);
+                exportTracker.getDmTaskPlanTemplateSet().addAll(filteredTemplateNames);
+
                 for (GTaskPlanTemplateUpper gTaskPlanTemplateUpper : gTaskPlanTemplateUpperList) {
                     // Filter and set templateLower list
                     List<GTaskPlanTemplateLower> lowerList = gTaskPlanTemplateLowerList.stream().filter(lower -> lower.getTemplateULSN() == gTaskPlanTemplateUpper.getTemplateULSN()).collect(Collectors.toList());
@@ -64,7 +66,6 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                     gTaskPlanTemplateUpper.setGtaskPlanTemplateLower(lowerList);
 
                     resultantMigrationDTO.getgTaskPlanTemplateUpperList().add(gTaskPlanTemplateUpper);
-                    exportTracker.getDmTaskPlanTemplateSet().add(gTaskPlanTemplateUpper.getTemplateName());
                     filteredTemplateNames.remove(gTaskPlanTemplateUpper.getTemplateName());
                     exportTracker.logExportSuccess(recordType, gTaskPlanTemplateUpper.getTemplateName() + ", " + moduleType);
                 }

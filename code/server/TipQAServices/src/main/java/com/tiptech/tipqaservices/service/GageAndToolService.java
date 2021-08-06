@@ -1,4 +1,4 @@
-// LINT_TAG 4E7141447A996E7205537A9F0BE95699A4FD2FE3C3A064C0D843168ADC361EB2
+// LINT_TAG EF3B2295374B14869D2C0AD7E70C910F64358592425FBE8E29BBD6F74E211847
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5815,5 +5815,15 @@ public class GageAndToolService {
         }
         entries.add(entry);
         return csvFileGenerateService.generateCSV(fileName, header, entries);
+    }
+
+    public GtTypeExt getDefaultGtTypeExt(GtType gtType) {
+        GtTypeExt ext = new GtTypeExt();
+        ext.setGtype(gtType.getGtype());
+        ext.setTypeRev(gtType.getTypeRev());
+        ext.setBusinessUnit(gtType.getBusinessUnit());
+        ext.setGtTypePk(gtType.getGtTypePk());
+        ext.setGtType(gtType);
+        return ext;
     }
 }

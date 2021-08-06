@@ -1,4 +1,4 @@
-// LINT_TAG 25F960CD21B1971E4F41AFDAEE1FE60B303032A17B18E6E32500DAF53539C20
+// LINT_TAG DB5CE8613B11B54B4B24748FD9E0E520C75BEF3D31533B3EDD43C1E218117CB8
 package com.tiptech.tipqaservices.dto.migration;
 
 public class MigrationLoggerService {
@@ -11,6 +11,10 @@ public class MigrationLoggerService {
     }
 
     public void error(String message, Exception ex) {
+        log("ERROR: " + message);
+    }
+
+    public void error(String message, Throwable ex) {
         log("ERROR: " + message);
     }
 

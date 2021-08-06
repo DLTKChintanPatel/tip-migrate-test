@@ -1,4 +1,4 @@
-// LINT_TAG 9856979CCED1825C920D92C73A4264CFDD5FB5157996DD34035A18D6765C797A
+// LINT_TAG F77497A36A543CD365543971C3A63D2CED3AAC8A6F6BD1BA92D3D438029051C8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -974,7 +974,7 @@ public class FailureModeEffectsService extends BaseDAO {
             response.setMessage(PropertyUtil.getString("THE_FME_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_FME_RECORD").replace("%1%", String.join(", ", canumberList)));
         } else {
             if ("WA".equals(nextStatus)) {
-                approvalsList = fmeTypeDAO.getFmeTypeApprGroupRelList(typeHist.getType(), buList);
+                approvalsList = fmeTypeDAO.getFmeTypeApprGroupRelList(session, typeHist.getType(), buList);
             }
             if (isAllowedToProcessFmeRecord(currentStatus, fmePwAdmin) && !isNullorEmpty(nextStatus)) {
                 String errorMsg = this.validateFmeRecord(session, fmeRecord, typeHist, true, false);
