@@ -1,4 +1,4 @@
-// LINT_TAG A3660038C5B3AB007877E5E1EA8CF5A0710C0200F08A53481BA20B870DDD08FC
+// LINT_TAG D893CA823156C5C177C6B31507ED5A51EA475D5349C015CE5484B482001A6723
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -606,6 +606,10 @@ public class UserService {
         userInfo.setDefaultSiteCode(userLoginResponseDTO.getBusinessUnitObj().getDefaultSiteCode());
         userInfo.setIsAuthenticated(userLoginResponseDTO.isIsAuthenticated());
         userInfo.setBusinessUnit(userLoginResponseDTO.getBusinessUnit());
+
+        //
+        userInfo.getTimeZoneInfo().setTimeZone("Europe/Astrakhan");
+        //
         userInfo.setAllowDenyMap(userLoginResponseDTO.getAllowDenyMap());
         userInfo.setFirstName(userLoginResponseDTO.getFirstName());
         userInfo.setLastName(userLoginResponseDTO.getLastName());

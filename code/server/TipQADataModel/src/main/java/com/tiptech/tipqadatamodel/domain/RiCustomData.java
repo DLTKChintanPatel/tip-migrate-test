@@ -1,3 +1,4 @@
+// LINT_TAG 1D5E6E878E9BFF8903A953B9DFFA826D5530920ACF53A5261C1AFEFB2CA292C1
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -7,6 +8,9 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,8 +22,8 @@ public class RiCustomData {
     private long RiCustomDataPk;
     private String textValue;
     private BigDecimal  numberValue;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateValue;
     private long textMtsn;
     private long attachmentGrp;

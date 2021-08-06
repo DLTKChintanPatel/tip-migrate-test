@@ -1,4 +1,4 @@
-// LINT_TAG D583E87804ABBCE50BC25D2F665A81E16147C9952C71EE4F5517BDEE0AE4632F
+// LINT_TAG 7C73B318783345A078FB0A70E3360B221F5E1FBD55CB595FE9F8A9EC9D5C4DF2
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -9,9 +9,13 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -649,6 +653,18 @@ public class DateUtils {
             dateObj = format.parse(dateString);
         }
         return dateObj;
+    }
+
+    public Date convertTimeZone(Date date, String sourceTimeZoneId, String targetTimeZoneId) throws Exception {
+        ZoneId fromTimeZone = ZoneId.of(sourceTimeZoneId);
+        ZoneId toTimeZone = ZoneId.of(targetTimeZoneId);
+
+        LocalDateTime localDateTime = date.toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDateTime();
+        ZonedDateTime sourceZonedDateTime = ZonedDateTime.of(localDateTime, fromTimeZone);
+        ZonedDateTime targetZonedDateTime = sourceZonedDateTime.withZoneSameInstant(toTimeZone);
+        return Timestamp.valueOf(targetZonedDateTime.toLocalDateTime());
     }
 
 }
