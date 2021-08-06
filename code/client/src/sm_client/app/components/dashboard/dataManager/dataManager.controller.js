@@ -1,4 +1,4 @@
-// LINT_TAG 91818CBDF698B7107BDDD92A45A630AA24DAE645C8C23710CBA6BEB31DDECC8
+// LINT_TAG F8D1293BCC5105B768E39095D4169B162309C2D990F0F3428A631155DF72E931
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -96,14 +96,15 @@ class DataManagerController extends ComponentController {
             this.loadAggregateFunctions();
         }
         this.entityMapping = {
-            "AM": "AM_RECORD",
-            "CA": "CORRECT",
-            "IP": "IP_RECORD",
-            "NC": "NONCONFORM",
-            "RI": "RI_RECORD"
+            "AM":  "AM_RECORD",
+            "CA":  "CORRECT",
+            "IP":  "IP_RECORD",
+            "NC":  "NONCONFORM",
+            "RI":  "RI_RECORD",
+            "FME": "FME_RECORD"
         };
 
-        this.dataSourceForFreeForm = [ { "value": "AM_RECORD" }, { "value": "CORRECT" }, { "value": "IP_RECORD" }, { "value": "NONCONFORM" }, { "value": "RI_RECORD" } ];
+        this.dataSourceForFreeForm = [ { "value": "AM_RECORD" }, { "value": "CORRECT" }, { "value": "IP_RECORD" }, { "value": "NONCONFORM" }, { "value": "RI_RECORD" }, { "value": "FME_RECORD" } ];
 
         this.avaliableBusinessUnitList = this.getAllowedBusinessunits();
 
@@ -604,6 +605,10 @@ class DataManagerController extends ComponentController {
                 break;
             case "RSK":
                 uniqueId = 1114;
+                this.aggregateFunctionDisabled = false;
+                break;
+            case "FME":
+                uniqueId = 1111;
                 this.aggregateFunctionDisabled = false;
                 break;
             default:

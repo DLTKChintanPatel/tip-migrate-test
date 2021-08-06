@@ -91,9 +91,9 @@ class ItemMasterListController extends ItemMasterController {
         let self = this;
         setTimeout(() => {
             let columns = self.buildAdditionalGridColumns();
-            self.pivotGridConfig = updatePivotGridConfig(self.itemmasterdomain.itemMasterList, self.itemMasterListGridContainer, self, self.gridConfigList, 'imListPivotGeneric', columns);
-            self.pivotGridConfig.stateStoring = initGridStateStoring(self, self.itemMasterListGridContainer, 'imListPivotGeneric');
-            self.pivotGridConfig.pivotgridcontainer = self.itemMasterListGridContainer;
+            self.pivotGridConfig = updatePivotGridConfig(self.itemmasterdomain.itemMasterList, 'imListPivot', self, self.gridConfigList, 'imListPivotGeneric', columns);
+            self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'imListPivot', 'imListPivotGeneric');
+            self.pivotGridConfig.pivotgridcontainer = 'imListPivot';
             self.pivotGridConfig.stategenericname = 'imListPivotGeneric';
         }, 500);
     }

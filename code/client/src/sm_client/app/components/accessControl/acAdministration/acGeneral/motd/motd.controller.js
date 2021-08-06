@@ -1,4 +1,4 @@
-// LINT_TAG 52ECA453F04E8648B9C0883E0DF5CF9C0197A56CD02FA3D6E4AFC3CCC94195DC
+// LINT_TAG 12132F850888B7A1C9EDC1929452B109061E741DCF1FD13D217A744CBA80E936
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -148,9 +148,9 @@ class MotdController extends ComponentController {
         }
         return {
             ...record.gMotdExt,
-            "appliesToApq": record.gMotdExt.appliesToApq == true ? 'T' : 'F',
-            "appliesToRsk": record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
-            "appliesToFme": record.gMotdExt.appliesToFme == true ? 'T' : 'F',
+            "appliesToApq":          record.gMotdExt.appliesToApq == true ? 'T' : 'F',
+            "appliesToRsk":          record.gMotdExt.appliesToRsk == true ? 'T' : 'F',
+            "appliesToFme":          record.gMotdExt.appliesToFme == true ? 'T' : 'F',
             "appliesToGtStockRooms": this.getSelectedAppliesToGtStockRooms(gtDataSource),
         };
     }
@@ -205,6 +205,7 @@ class MotdController extends ComponentController {
         this.domain.selectedRow.appliesToDmv = false;
         this.domain.selectedRow.businessUnit = this.userData.businessUnit;
         this.domain.selectedRow.gMotdExt = this.getDefaultValuesForExtension(this.domain.selectedRow);
+        this.domain.hideCheckAllBtn = false;
         this.recordIsEdited();
         this.$state.go("app.motd.motddetail", {}, { "reload": "app.motd.motddetail" });
     }

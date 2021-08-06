@@ -1,4 +1,4 @@
-// LINT_TAG F8F3C325833540F97D8561E867C134DB8C0F956F7691FD646B094D7740F6B766
+// LINT_TAG 5C9731D65432713D4E320F7F3A2C021C67AFDBA2BEA1AD8600DB784240E9DDD7
 'use strict';
 
 class FmeTaskPlanService {
@@ -73,7 +73,7 @@ class FmeTaskPlanService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'items',
+                "dataField": 'item',
                 "caption":   lang.ITEMS,
                 "width":     300
             },

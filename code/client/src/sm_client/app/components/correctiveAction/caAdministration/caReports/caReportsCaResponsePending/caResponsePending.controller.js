@@ -1,4 +1,4 @@
-// LINT_TAG 93AB67EF60F19B381773A85B016BC4E80F083EAB07E5B8E2554A6CFE00FB489B
+// LINT_TAG 9A38512D8CB25400BE0C2A3D87BFF6D654D5B931652A70C03DFFC7ABC37740F8
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -175,10 +175,12 @@ class caResponsePendingController extends caReportsController {
             status.push(this.record.caStatus[i].value);
         }
         let params = {};
-        params.dateCreatedFrom = this.record.dateCreatedFrom;
-        params.dateCreatedTo =  this.record.dateCreatedTo;
-        params.dateCreatedFrom.setHours(0, 0, 0, 0);
-        params.dateCreatedTo.setHours(23, 59, 59, 999);
+        if (this.record.dateCreatedFrom != undefined && this.record.dateCreatedFrom != null) {
+            params.dateCreatedFrom = this.dateToFrmtDate(this.record.dateCreatedFrom);
+        }
+        if (this.record.dateCreatedTo != undefined && this.record.dateCreatedTo != null) {
+            params.dateCreatedTo = this.dateToFrmtDate(this.record.dateCreatedTo);
+        }
         params.caType = this.record.caType;
         params.caStatus = status ? status : [ 'WCA' ];
         params.isReportTypePDF = this.domain.reportType.value == "PDF";

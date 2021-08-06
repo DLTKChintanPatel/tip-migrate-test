@@ -1,4 +1,4 @@
-// LINT_TAG 3A6C25155D2C51F54D5C9120CEF8A825E99800A042CB2A39BF2E60354A1E928
+// LINT_TAG B7AF38873B33710CC8E983573EB43609182A65EE50072240B0D38B1C44F72781
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2142,7 +2142,7 @@ class AppController extends ComponentController {
                 break;
             }
             case 'FME': {
-                $("#dmMenuLink").addClass("bold-main-menu");
+                $("#fmeMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getFailureModeEffects(this.vari[0]);
                 break;
             }
@@ -6218,13 +6218,6 @@ class AppController extends ComponentController {
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
-            if ((this.openedModules.filter(row => row === "FME")).length == 0) {
-                modList = modList.filter(row => row.appliesToFme === "T");
-                this.openedModules.push("FME");
-            } else {
-                modList = [];
-            }
         } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             let gtModuleKey = "GT#" + this.selectedStockRoom.acGtsn;
             if ((this.openedModules.filter(row => row ===  gtModuleKey)).length == 0) {
@@ -6309,6 +6302,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
                 modList = modList.filter(row => row.gMotdExt.appliesToRsk === "T");
                 this.openedModules.push("RSK");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "FME")).length == 0) {
+                modList = modList.filter(row => row.gMotdExt.appliesToFme === "T");
+                this.openedModules.push("FME");
             } else {
                 modList = [];
             }
