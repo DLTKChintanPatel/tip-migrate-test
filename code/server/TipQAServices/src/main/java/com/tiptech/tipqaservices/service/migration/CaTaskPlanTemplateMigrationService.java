@@ -1,4 +1,4 @@
-// LINT_TAG 54D82A786EA3AB1A76F8E803636AB532B93C290BCC7215C7C8BAAA8271D7C7CF
+// LINT_TAG A013749C41FD5FBD0BC8732D447F3CD7D5B5535906A23EDA06AAF9F8A36D2E77
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -46,6 +46,9 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
     @Autowired
     GCaCodeMigrationService gCaCodeMigrationService;
 
+    @Autowired
+    AttachmentMigrationService attachmentMigrationService;
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, List<String> businessUnitList) {
         boolean success = true;
         Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getCaTaskPlanTemplateSet().contains(template)).collect(Collectors.toSet());
@@ -65,6 +68,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
 
                     for (CaTaskPlanTemplateLower lower : lowerList) {
                         lower.setTaskPlanString(memoService.getMemoTextHtml(lower.getTaskPlanMtsn(), "CA", "A", lower.getBusinessUnit()));
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, lower.getAttachGrpTaskPlan(), "G", lower.getBusinessUnit());
                     }
                     caTaskPlanTemplateUpper.setCaTaskPlanTemplateLowerList(lowerList);
                     resultantMigrationDTO.getCaTaskPlanTemplateUpperList().add(caTaskPlanTemplateUpper);
@@ -122,6 +126,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
         List<CaTaskPlanTemplateLower> updatedLowerList = new ArrayList<>();
         for (CaTaskPlanTemplateLower lower : upper.getCaTaskPlanTemplateLowerList()) {
             if (validateImportedRecord(importTracker.getRecordMapForImport().getCorrectCodeMap(), lower.getCorrectCode(), lower.getCorrectCode()) != null) {
+                String srcBusinessUnit = lower.getBusinessUnit();
                 lower.setTemplateLlsn(0);
                 lower.setCaTaskPlanTemplateLowPk(0);
                 lower.setTemplateUlsn(upper.getTemplateUlsn());
@@ -137,6 +142,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
                 } catch (Exception ex) {
                     ex.printStackTrace();
                 }
+                lower.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(importTracker, lower.getAttachGrpTaskPlan(), "G", srcBusinessUnit));
                 updatedLowerList.add(lower);
             }
         }
