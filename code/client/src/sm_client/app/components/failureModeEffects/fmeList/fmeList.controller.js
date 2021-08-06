@@ -1,4 +1,4 @@
-// LINT_TAG A8A872EB13E090AEEE01DCA91511FCB24E0BC28CE76443911B008B133081DFBA
+// LINT_TAG 8053D54CE6AB233C7F443BD76C72DFA90BA9D74E9AC1E4A50B2D2A3102AFDCF3
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -112,12 +112,12 @@ class FmeListController extends FailureModeEffectsController {
             "dataSource": 'vm.results'
         };
 
-        gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 8
-        };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.paging = {
+        //     "enabled":  false,
+        //     "pageSize": 8
+        // };
+        // gridConfig.scrolling.columnRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -358,7 +358,7 @@ class FmeListController extends FailureModeEffectsController {
 
     getRpnColor(row, rpn) {
         if (row && row.riskPriorityExtrThres && row.riskPriorityHighThres
-                && row.riskPriorityMedThres && row.riskPriorityLowThres
+                && row.riskPriorityMedThres
                 && row.riskPriorityExtrColor && row.riskPriorityHighColor
                 && row.riskPriorityMedColor && row.riskPriorityLowColor) {
             if (rpn >= row.riskPriorityExtrThres) {

@@ -1,4 +1,4 @@
-// LINT_TAG 4222E427CFFDA2B98ACBBBAFA33613AF1494824DE4ED74A59054D6D641823C8B
+// LINT_TAG 9351C8A39C73917E47833FB1763A28E7EC7B5E6DCC9747A65F646BAC94195932
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -69,24 +69,28 @@ class FailureModeEffectsController extends ComponentController {
         return (this.domain.isFmeCreating || this.domain.isFmeUpdating);
     }
 
+    isInFmeTaskPlan () {
+        return this.$state.current.name == 'app.failuremodeeffects.fmetaskplan';
+    }
+
     allowPrev() {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentFmeRecordIndex > 0 );
+        return ( !this.isInFmeTaskPlan() && this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentFmeRecordIndex > 0 );
     }
 
     allowNext() {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentFmeRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
+        return ( !this.isInFmeTaskPlan() && this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentFmeRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
     }
 
     canCreateFmeRecord() {
-        return !this.isEditingRecord() && this.domain.userHasEditAccess && lodash.get(this, "domain.fmePwadmin.allowDocumentCreation", "F") == "T";
+        return !this.isInFmeTaskPlan() && !this.isEditingRecord() && this.domain.userHasEditAccess && lodash.get(this, "domain.fmePwadmin.allowDocumentCreation", "F") == "T";
     }
 
     canDeleteFmeRecord() {
-        return !this.isEditingRecord() && !this.isScreenReadOnly();
+        return !this.isInFmeTaskPlan() && !this.isEditingRecord() && !this.isScreenReadOnly();
     }
 
     canProcessFmeRecord() {
-        return !this.isEditingRecord() &&
+        return !this.isInFmeTaskPlan() && !this.isEditingRecord() &&
             !this.isScreenReadOnly() &&
             (
                 (this.domain.currentTab == "fmeProcessing" && this.canProcessFmeRecordOnProcessingTab()) ||
@@ -526,7 +530,7 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     subscriptionEnabled () {
-        return this.domain.getFmeRecord() && this.domain.getFmeRecord().fmesn && this.domain.fmePwadmin && (this.domain.fmePwadmin.allowSubscribeOwnLogin === 'T' || this.domain.fmePwadmin.allowSubscribeAllLogin === 'T');
+        return !this.isInFmeTaskPlan() && this.domain.getFmeRecord() && this.domain.getFmeRecord().fmesn && this.domain.fmePwadmin && (this.domain.fmePwadmin.allowSubscribeOwnLogin === 'T' || this.domain.fmePwadmin.allowSubscribeAllLogin === 'T');
     }
 
     openSubscriptionPromp() {
@@ -536,7 +540,7 @@ class FailureModeEffectsController extends ComponentController {
             "allowSubscribeOwnLogin": this.domain.fmePwadmin.allowSubscribeOwnLogin,
             "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin
         };
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openFmeSubscriptionPrompt(params);
         }, 0);
     }
@@ -1498,14 +1502,16 @@ class FailureModeEffectsController extends ComponentController {
             'owner':                'OWNER',
             'dueDate':              'DATE_DUE',
             'category':             'CATEGORY_CODE',
-            'riskAssessmentLevel':  'RISK_ASSESSMENT_LEVEL',
-            'fmeDocumentCompleted': 'FMEP_DOCUMENT_COMPLETE'
+            'fmeDocumentCompleted': 'FMEA_DOCUMENT_COMPLETE'
         };
     }
 
     allowReverse() {
         let row = this.domain.getFmeRecord();
         if (!row) {
+            return false;
+        }
+        if (this.isInFmeTaskPlan()) {
             return false;
         }
         if (this.domain.currentRecordLockedByOther) {
@@ -1626,7 +1632,7 @@ class FailureModeEffectsController extends ComponentController {
 
     canReassign() {
         return (
-            this.domain.fmePwadmin && this.domain.fmePwadmin.alwReassign == 'T' &&
+            !this.isInFmeTaskPlan() && this.domain.fmePwadmin && this.domain.fmePwadmin.alwReassign == 'T' &&
             this.domain.selectedFmeListRow && this.domain.selectedFmeListRow.fmesn > 0
         );
     }
@@ -1661,7 +1667,7 @@ class FailureModeEffectsController extends ComponentController {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.fmeData) {
-                    let message = this.vari[0].FME_REASSIGNED_TO + " " + data.fmeData.fmeRecord.fmeWhoResp;
+                    let message = this.getVariMessage('FME_REASSIGNED_TO').replace('%1%', data.fmeData.fmeRecord.fmeWhoResp);
                     this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.setFmeData(data.fmeData);
                     this.domain.setSelectedListRow(data.fmeData.fmeRecord);

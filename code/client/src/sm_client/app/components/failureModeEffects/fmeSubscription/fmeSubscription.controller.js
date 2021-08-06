@@ -1,4 +1,4 @@
-// LINT_TAG 86DB07CDD86ED0BB4A31749103BB9ACE706C87BCD8D9C0302E754C4929C5A4A1
+// LINT_TAG 4BEB107BED2B08F3B025A73683566E7A68C369D811B69F1CBE36D91889C6C0DA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -212,10 +212,12 @@ class FmeSubscriptionController extends ComponentController {
 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if (self.fmeSubscriptionModified === false) {
-                self.currentFmeSubIndex = self.currentGridResults.findIndex(row => row.fmeSubscriptionRelationPk === e.selectedRowsData[0].fmeSubscriptionRelationPk);
-            } else {
-                e.component.selectRowsByIndexes(self.currentFmeSubIndex);
+            if (e.selectedRowsData.length > 0) {
+                if (self.fmeSubscriptionModified === false) {
+                    self.currentFmeSubIndex = self.currentGridResults.findIndex(row => row.fmeSubscriptionRelationPk === e.selectedRowsData[0].fmeSubscriptionRelationPk);
+                } else {
+                    e.component.selectRowsByIndexes(self.currentFmeSubIndex);
+                }
             }
         };
 

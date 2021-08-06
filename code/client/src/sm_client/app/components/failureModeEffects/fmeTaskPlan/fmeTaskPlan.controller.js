@@ -1,4 +1,4 @@
-// LINT_TAG C24EE14C0EAA44F1EF7C9E04D669B387068EC2CD19CEB056E2EA16550AC064DE
+// LINT_TAG 674C2D99E95A3453762306A23945D30213B7C92EFF2CB020D029D15F51FC73F9
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -71,6 +71,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         this.failureModeList = [];
         this.fmeTaskPlanRecordsForCaList = [];
         this.fmeTaskPlanGridData = [];
+        this.originalFmeTaskPlanGridData = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.fmeRecord.fmeStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
@@ -817,11 +818,11 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             let fmeType = this.domain.getFmeType();
             if (fmeType) {
                 if (taskPlan.reEvalRpn && taskPlan.reEvalRpn > fmeType.specifiedRpn && fmeType.specifiedRpn > 0) {
-                    if (fmeType.specifiedRpn == 'P') {
+                    if (fmeType.limitTaskPlanComplete == 'P') {
                         this.showMessageBox('THE_RE_EVALUATION_RPN_VALUE_IS_GREATER_THAN_SPECIFIED_AND_THE_TASK_ROW_CANNOT_BE_COMPLETED', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             resolve(false);
                         });
-                    } else if (fmeType.specifiedRpn == 'M') {
+                    } else if (fmeType.limitTaskPlanComplete == 'M') {
                         this.showMessageBox('THE_TASK_PLAN_ROW_RE_EVALUATION_RPN_IS_GREATER_THAN_SPECIFIED_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             resolve(choice == this.enums.MESSAGE_DIALOG_BOX.YES);
                         });
@@ -965,9 +966,13 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     saveAndNavBack() {
         let dataGrid = getGridInstance(this.fmeTaskPlanGridContainer);
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans().then((data) => {
-                if (data) {
-                    this.navBackToFmeProcessing();
+            this.validateDateActionDue().then(success => {
+                if (success) {
+                    this.saveTaskPlans().then((data) => {
+                        if (data) {
+                            this.navBackToFmeProcessing();
+                        }
+                    });
                 }
             });
         });
@@ -975,7 +980,16 @@ class FmeTaskPlanController extends FailureModeEffectsController {
 
     cancelAndNavBack() {
         this.isModified = false;
-        this.navBackToFmeProcessing();
+        this.fmeTaskPlanGridData.forEach(item => {
+            let foundItem = this.originalFmeTaskPlanGridData.find(item1 => item1.fmeTaskPlanPk == item.fmeTaskPlanPk);
+            if (foundItem) {
+                foundItem.revision = item.revision;
+            }
+        });
+        this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...angular.copy(this.originalFmeTaskPlanGridData));
+        this.saveTaskPlans().then((data) => {
+            this.navBackToFmeProcessing();
+        });
     }
 
     getLastSequence() {
@@ -1073,6 +1087,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             } else {
                 let newFmeTaskPlanGridData = this.filter('orderBy')(data.fmeTaskPlanList ? data.fmeTaskPlanList : [], 'taskSequence');
                 this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...newFmeTaskPlanGridData);
+                this.originalFmeTaskPlanGridData.splice(0, this.originalFmeTaskPlanGridData.length, ...angular.copy(newFmeTaskPlanGridData));
                 this.fmeTaskPlanGridData.forEach(this.updateRpn);
                 this.fmeTaskPlanGridData.forEach(this.updateReEvalRpn);
             }
@@ -1164,19 +1179,23 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         }
     }
 
-    validateDateActionDue(value, rowIndex, cellElement, self) {
-        if (self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate == 'T' && self.isNullOrEmpty(value)) {
-            self.showMessageBox("INVALID_ACTION_DUE_DATE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.timeout(() => {
-                    let dataGrid = getGridInstance(self.fmeTaskPlanGridContainer);
-                    dataGrid.focus(cellElement);
-                    dataGrid.editCell(rowIndex, "taskSequence");
-                }, 100);
-            });
-            return false;
-        } else {
-            return true;
-        }
+    validateDateActionDue () {
+        return this.$q((resolve, reject) => {
+            let fmeType = this.domain.getFmeType();
+            if (fmeType && fmeType.reqTaskActionDueDate == 'T') {
+                let taskPlans = this.fmeTaskPlanGridData.filter(item => item.assignTo && !item.dateActionDue);
+                if (taskPlans.length > 0) {
+                    let itemString = taskPlans.map(item => item.item || `${item.taskSequence}`).join(', ');
+                    this.messageDialogBoxService.show(this.getVariMessage('AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_ITEM').replace('%1%', itemString), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        resolve(false);
+                    });
+                } else {
+                    resolve(true);
+                }
+            } else {
+                resolve(true);
+            }
+        });
     }
 
     validateAssignTo(value, data, rowIndex, cellElement, self) {

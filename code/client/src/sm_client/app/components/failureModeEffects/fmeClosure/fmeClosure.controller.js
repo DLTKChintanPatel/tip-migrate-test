@@ -1,4 +1,4 @@
-// LINT_TAG 3CAAACDDCA2F1F2A07AFDD7A3A45036E2006BBE0CDC4400443D8DF2A03DC1BEE
+// LINT_TAG 282D7DC080ABC5AE8795E0DFF21C2E9DBCA5D7E5CDB7BFBC10733C2295A7F228
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -405,7 +405,7 @@ class FmeClosureController extends FailureModeEffectsController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "FMEP_DOCUMENT_COMPLETE"
+                "helpdoc_key":             "FMEA_DOCUMENT_COMPLETE"
             },
             {
                 "id":                      "closureComment",
