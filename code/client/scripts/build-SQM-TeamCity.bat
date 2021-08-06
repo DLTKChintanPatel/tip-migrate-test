@@ -4,7 +4,6 @@ Echo "TeamCity SQM Build version : " %DATE%
 cd iframe
 call npm install
 call jspm i
-call increase-memory-limit.cmd 
 
 REM Make backups of files that need to change for production build. 
 copy /Y .\src\sm_client\app\app.js .\src\sm_client\app\app.bak.js
@@ -32,8 +31,8 @@ del /Q .\product\*
 
 echo %time%
 call node-sass --output-style compressed ./src/sm_client/app/sass/app.scss > ./src/sm_client/app/app.css
-call npm run start --node-flags --max-old-space-size=20480
-call .\\node_modules\\.bin\\gulp js --max_old_space_size=20480
+call npm run start --node-flags 
+call .\\node_modules\\.bin\\gulp js 
 echo %time%
 
 REM Copy artifacts to product folder.

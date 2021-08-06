@@ -1,4 +1,4 @@
-// LINT_TAG 241573F0CB7FB232256270173E84EE771C884EDC347ED96798E7963B9A298B22
+// LINT_TAG 5FC6302D08D622EFBFCCEA6F5E09CDF2148870CC012A1F5EF5E1EB0B618199C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -704,6 +704,92 @@ class DashboardService {
                 }
             },
             {
+                "alignment":    'center',
+                "dataField":    'fmeCount',
+                "caption":      lang.FME_MODULE,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.fmeCount);
+                    if (options.data.fmeCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "FME"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1101,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'fmeTaskCount',
+                "caption":      lang.FME_TASKS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.fmeTaskCount);
+                    if (options.data.fmeTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "FME"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1140,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
@@ -1305,6 +1391,92 @@ class DashboardService {
                 }
             },
             {
+                "alignment":    'center',
+                "dataField":    'fmeCount',
+                "caption":      lang.FME_MODULE,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.fmeCount);
+                    if (options.data.fmeCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "FME"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1101,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'fmeTaskCount',
+                "caption":      lang.FME_TASKS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.fmeTaskCount);
+                    if (options.data.fmeTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "FME"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1140,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
@@ -1437,7 +1609,8 @@ class DashboardService {
             'ncTaskCount',
             'riCommCritCount',
             'riCriteriaCount',
-            'workOrderCount'
+            'workOrderCount',
+            'fmeCount'
         ];
         return ara;
     }
