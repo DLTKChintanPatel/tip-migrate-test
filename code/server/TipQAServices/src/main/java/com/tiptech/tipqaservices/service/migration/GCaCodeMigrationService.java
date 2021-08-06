@@ -1,4 +1,4 @@
-// LINT_TAG 10D11788310327BBB871BA7920FA5491FD2A8FFA3787EEDC5F12B7B0AB5E66F2
+// LINT_TAG 8F9159CAF32CE9A7D106E096BEE8A286BE9E37B491FC3680564A87C38E418D46
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
@@ -6,7 +6,9 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -42,9 +44,9 @@ public class GCaCodeMigrationService extends BaseMigrationService {
         if (!filteredCorrectCodes.isEmpty()) {
             try {
                 List<GCaCode> gCaCodeList = gCaCodeDAO.getGCaCodeList(new ArrayList<>(filteredCorrectCodes), businessUnitList, null);
+                exportTracker.getCorrectCodeSet().addAll(filteredCorrectCodes);
                 for (GCaCode gCaCode : gCaCodeList) {
                     resultantMigrationDTO.getgCaCodeList().add(gCaCode);
-                    exportTracker.getCorrectCodeSet().add(gCaCode.getCorrectCode());
                     filteredCorrectCodes.remove(gCaCode.getCorrectCode());
                     exportTracker.logExportSuccess(recordType, gCaCode.getCorrectCode() + ", " + moduleType);
                 }
@@ -79,6 +81,7 @@ public class GCaCodeMigrationService extends BaseMigrationService {
             Map<String, GCaCode> existingCaCodeMap = getExistingCaCodeMap(resultantMigrationDTO.getgCaCodeList(), businessUnitList);
             for (GCaCode gCaCode : resultantMigrationDTO.getgCaCodeList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCaCodeMap.get(gCaCode.getCorrectCode()) != null, importTracker);
+                RecordAndStatus<GCaCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCorrectCodeMap(), gCaCode.getCorrectCode(), gCaCode);
                 if (!isNull(operationType)) {
                     try {
                         gCaCode.setDateRevised(currentDate);
@@ -93,9 +96,14 @@ public class GCaCodeMigrationService extends BaseMigrationService {
                         }
                         gCaCodeDAO.saveOrUpdate(gCaCode);
                         importTracker.logSaveSuccessful(recordType, gCaCode.getCorrectCode(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gCaCode.getCorrectCode(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gCaCode.getCorrectCode());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

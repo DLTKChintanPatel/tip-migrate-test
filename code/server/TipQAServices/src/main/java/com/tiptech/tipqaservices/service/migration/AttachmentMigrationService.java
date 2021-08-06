@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
+import java.sql.SQLException;
 import java.util.List;
 
 @Service(value = "AttachmentMigrationService")
@@ -38,7 +39,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
     }
 
     public boolean exportAttachmentGrp(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                       long attachmentGrp, String moduleType, String businessUnit) {
+                                       long attachmentGrp, String moduleType, String businessUnit) throws SQLException {
         boolean success = true;
         String key = getKey(attachmentGrp, moduleType, businessUnit);
         if (!exportTracker.getAttachmentSet().contains(key) && attachmentGrp > 0) {
@@ -62,8 +63,8 @@ public class AttachmentMigrationService extends BaseMigrationService {
                     }
                 }
             } catch (Exception ex) {
-                success = false;
                 exportTracker.logExportFailure(recordType, businessUnit + "," + moduleType + ", " + attachmentGrp, ex);
+                throw ex;
             }
         }
         return success;

@@ -1,4 +1,4 @@
-// LINT_TAG 30F4ADD71FF6F946D81A8A9BDB2A29B3543573C4EC48E2B73858609C7E11B4A8
+// LINT_TAG 613C66C983A8779EEC61042CE96E7C89DD05958DFE6EB12D4880700F1EBDA7BE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -10,7 +10,9 @@ import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.GUiLayoutDTO;
+import com.tiptech.tipqaservices.dto.migration.BaseUiLayoutMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -61,7 +63,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
     UiLayoutDAO uiLayoutDAO;
 
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<Long> elementPks, String moduleType, List<String> businessUnitList) {
+    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<Long> elementPks, String moduleType, List<String> businessUnitList) throws SQLException {
         boolean success = true;
         Set<Long> filteredElementPks = elementPks.stream().filter(pk -> !exportTracker.getCustomElementPkSet().contains(pk)).collect(Collectors.toSet());
         if (!filteredElementPks.isEmpty()) {
@@ -80,7 +82,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredElementPks.toString()), ex);
-                success = false;
+                throw ex;
             }
         }
         return success;
@@ -171,7 +173,8 @@ public class CustomElementMigrationService extends BaseMigrationService {
 
     public void saveCustomElementRelRecordsAndUILayout(ResultantMigrationDTO migrationDTO, String typeCode,
                                             long typePk,
-                                            long typeRev,
+                                            long typeRevForCustomRecord,
+                                            long typeRevForUiLayout,
                                             String businessUnit,
                                             Date currentDate,
                                             GUiCustomRecords gUiCustomRecords,
@@ -184,7 +187,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
 
             gUiCustomRecords.setGUiCustomRecordsPk(0);
             gUiCustomRecords.setModuleFk(typePk);
-            gUiCustomRecords.setModuleRev(typeRev);
+            gUiCustomRecords.setModuleRev(typeRevForCustomRecord);
             gUiCustomRecords.setRevision(isNull(lastRec) ? 1 : lastRec.getRevision() + 1);
             gUiCustomRecords.setDateModified(currentDate);
             gUiCustomRecords.setWhoModified(userInfo.getLoginId());
@@ -208,8 +211,39 @@ public class CustomElementMigrationService extends BaseMigrationService {
             // UI Layouts
             for (GUiLayoutDTO dto : gUiLayoutDTOS) {
                 String modifiedLayoutString = uiLayoutService.replaceOldIdtoNewIdOfCustomElements(dto.getLayout(), importTracker.getElementExportIdToImportId());
-                uiLayoutDAO.saveOrUpdateUILayout(userInfo.getLoginId(), dto.getScreenName(), typeCode, typeRev, businessUnit, modifiedLayoutString);
+                uiLayoutDAO.saveOrUpdateUILayout(userInfo.getLoginId(), dto.getScreenName(), typeCode, typeRevForUiLayout, businessUnit, modifiedLayoutString);
             }
+        }
+    }
+
+    public void populateUiLayoutInMigrationDTO(ResultantMigrationDTO resultantMigrationDTO,
+                                               ExportTracker exportTracker,
+                                               BaseUiLayoutMigrationDTO typeMigrationDTO,
+                                               String type,
+                                               long moduleFk,
+                                               long typeRevForCustomRecord, //typeRevForCustomRecord and typeRevForUiLayout can be different
+                                               long typeRevForUiLayout,
+                                               String moduleName,
+                                               List<String> uiScreenNames,
+                                               String businessUnit,
+                                               List<String> businessUnitList) throws SQLException {
+        CustomElementsRelDTO relation = customDataCaptureService.getCustomElementsRelData(
+                type,
+                moduleFk,
+                typeRevForCustomRecord,
+                typeRevForUiLayout,
+                moduleName,
+                uiScreenNames,
+                businessUnit);
+
+        if (!relation.getCustomElements().isEmpty() && "T".equals(exportTracker.getRequestParams().getExportDataSegments())) {
+            Set<Long> elementPks = relation.getCustomElements().stream().map(CustomElementDTO::getGUiElementsPk).collect(Collectors.toSet());
+            exportBatch(resultantMigrationDTO, exportTracker, elementPks, moduleName, businessUnitList);
+            typeMigrationDTO.setgUiCustomRecords(relation.getgUiCustomRecords());
+            typeMigrationDTO.setgUiRecordsToElementsList(relation.getgUiRecordsToElementsList());
+        }
+        if ("T".equals(exportTracker.getRequestParams().getIncludeUiConfig())) {
+            typeMigrationDTO.setgUiLayoutList(relation.getgUiLayoutList());
         }
     }
 }

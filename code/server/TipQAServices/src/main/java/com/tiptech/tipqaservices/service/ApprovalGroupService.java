@@ -1,4 +1,4 @@
-// LINT_TAG DB3CBB71A4D9B27A45C710AD29E1E4533041DEBEA5A3113520EAC32BE1094750
+// LINT_TAG F6C47F9E3A27838AA4458FCAC53B23E951B10A2E4B9CEF8E7D2DD5E45D6EAA20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -382,6 +382,9 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case FME:
+                    loginIdToNotify = loginIdToCheckForNotification;
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -424,6 +427,7 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.IP.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.APQ.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RI.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.FME.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
@@ -572,7 +576,10 @@ public class ApprovalGroupService {
             case "RSK":
                 result = "T";
                 break;
-              default: 
+            case "FME":
+                result = "T";
+                break;
+            default:
                 break;
         }
         return result;

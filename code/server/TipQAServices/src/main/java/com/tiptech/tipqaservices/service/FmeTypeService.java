@@ -1,4 +1,4 @@
-// LINT_TAG 4FA1CCAEC3F8C0AF7C06B13F17F9407098E29F0A58CDCA3C1C62822646A47506
+// LINT_TAG 297F609B85AE7280D72B318A238688D7B69075F6C14569D03DF13209F42D0525
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -41,6 +41,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -320,8 +321,14 @@ public class FmeTypeService {
 
     public FmeTypeCaRelationResponseDTO getFmeTypeCaRelation(FmeTypeCaRelationRequestDTO request) throws Exception{
         FmeTypeCaRelationResponseDTO response = new FmeTypeCaRelationResponseDTO();
+
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response.setCaRelation(fmeTypeDAO.getFmeTypeCaRelation(businessUnitList, request.getFmeType()));
+        FmeTypeHist fmeType = fmeTypeDAO.getFmeTypeHist(request.getFmeType(), request.getFmeTypeRev(), businessUnitList);
+        if("T".equals(fmeType.getUseFmeTypeToCaTypeRel())) {
+            response.setCaRelation(fmeTypeDAO.getFmeTypeCaRelation(businessUnitList, request.getFmeType()));
+        } else {
+            response.setCaRelation(new ArrayList<>());
+        }
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
         List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
