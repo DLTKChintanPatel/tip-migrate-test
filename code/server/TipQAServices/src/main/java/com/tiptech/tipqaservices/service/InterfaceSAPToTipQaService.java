@@ -1,4 +1,4 @@
-// LINT_TAG 3F37B8142E81E2B6664D89CDE5B78A48600F691B33AEA16CAADE1CA3CECDF4F7
+// LINT_TAG 12570D00963E44B9750A13696ABD522ED862F7F782BF26DF494B1D06EB2E94F0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -2084,7 +2084,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             numberInDoubleType = numberJsonNode.asDouble();
 
         }
-        stgBomLower.setLlQuantity(BigDecimal.valueOf(numberInDoubleType))
+        stgBomLower.setLlQuantity(BigDecimal.valueOf(numberInDoubleType));
 
         return stgBomLower;
     }
