@@ -10868,3 +10868,5 @@ FME_SUBSCRIPTION_RELATION_NOT_FOUND=The FME Subscription Relation Record was not
 FME_SUBSCRIPTIONS = FME Subscriptions
 FMESN = FMESN
 DO_YOU_WISH_TO_DELETE_THIS_TASK_PLAN = Do you wish to delete this task plan?
+INSERT_SINGLE_TASK=Insert Task
+DELETE_SINGLE_TASK=Delete Task
