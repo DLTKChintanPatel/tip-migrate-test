@@ -1,4 +1,4 @@
-// LINT_TAG 99DF3F23B055AA3EC23A5BD3AB1CA5F82CE5923892D0BCB161362E03558FE222
+// LINT_TAG 250D61B5A0DEE86E52E8D4C3B9CD0DE8838181A35A7A1CA71DC0F9E20809F732
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
 
 @Service(value = "InterfaceCronsService")
@@ -2579,7 +2581,11 @@ public class InterfaceCronsService extends InterfaceERPService {
                     fmeTaskPlan.setRevision(fmeTaskPlan.getRevision() + 1);
                     fmeTaskPlan.setDateModified(currentDate);
                     fmeTaskPlan.setWhoModified("system");
-                    fmeTaskPlanDAO.saveOrUpdateFmeTaskPlan(fmeTaskPlan);
+
+                    FmeTaskPlan fmeTaskPlanCopy = new FmeTaskPlan();
+                    copyProperties(fmeTaskPlan, fmeTaskPlanCopy);
+
+                    fmeTaskPlanDAO.saveOrUpdateFmeTaskPlan(fmeTaskPlanCopy);
 
                     agentLog.addAgentLogDetails(agentInfo, logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
