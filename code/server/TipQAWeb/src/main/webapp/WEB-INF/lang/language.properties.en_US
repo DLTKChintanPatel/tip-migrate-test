@@ -10867,3 +10867,4 @@ FME_REASSIGNED_TO = FME record has been reassigned to %1%
 FME_SUBSCRIPTION_RELATION_NOT_FOUND=The FME Subscription Relation Record was not found.
 FME_SUBSCRIPTIONS = FME Subscriptions
 FMESN = FMESN
+DO_YOU_WISH_TO_DELETE_THIS_TASK_PLAN = Do you wish to delete this task plan?
