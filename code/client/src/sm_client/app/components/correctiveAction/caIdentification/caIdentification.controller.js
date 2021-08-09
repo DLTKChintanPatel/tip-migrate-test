@@ -1,4 +1,4 @@
-// LINT_TAG EEB06DC8524C469FF02DAD123FCE59E1F2BC2C8965D8703AA0D174460EA5FE49
+// LINT_TAG F974C7DAAA8071DEFAEE65A43A8ABCF4D2E13E70F1BB228EBA93CE15AC88DB56
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4512,7 +4512,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord && this.caType && this.caPwadmin) {
             let flag = this.caType[field] ? this.caType[field] : (this.caType.caTypeExt[field] ? this.caType.caTypeExt[field] : 'F');
             let pwadminFlag = this.caRecord.caStatus == 'CLS' ? this.caPwadmin.alwEditWoRevCls : this.caPwadmin.alwEditWoRev;
-            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit;
+            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit || this.caRecord.caStatus == 'VD';
         } else {
             return true;
         }
