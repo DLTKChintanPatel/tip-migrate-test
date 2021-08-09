@@ -7245,8 +7245,8 @@ public class InterfaceToTipQaDataService {
                             tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit,
                                     tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
                             
-                            if (savePersonnelOrAcids && (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
-                                    || EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()))) {
+                            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                                    || EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
                                 processPersonnelBumJob(agentInfo, logId, logs, stgPersonnel.getPersonnelId(), tmPersonnel
                                         , stgPersonnelBum.getBusinessUnit());
                             }
