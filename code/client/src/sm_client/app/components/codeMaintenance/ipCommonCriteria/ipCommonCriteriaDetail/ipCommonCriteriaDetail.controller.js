@@ -1,4 +1,4 @@
-// LINT_TAG E16B5C38180628257649BD90349A06BACBBFD636044A0018CFCD48668E1389F8
+// LINT_TAG 8D05B2F4139E539657C372C7E980DF75D4922703031778CA8B5D84F3380A9724
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -523,18 +523,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     // }
 
     enableDisableMeasurmentReq () {
-        if ( this.critRecord.measurementType == "A" ) {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.critRecord.measurementReq = "F";
-            this.critRecord.allowAttributeSpecs = "F";
-            this.emptyCharecteristicFields();
-        } else {
-            this.measurementReqDisable = false;
-            if ( !this.dataLoading ) {
-                this.critRecord.measurementReq == "F";
-            }
-        }
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B4F709C1171F2282167AC82F887FA703C006470CC71809FCF96003A2B87C8673
+// LINT_TAG 5B9B233C0A4450C4B37AE9AA288E18F2804CD4E5AF81C727DFA2E81ACC78619E
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -204,7 +204,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.classCodeChanged();
             this.skillLevelChanged();
             //this.enableDisableFrequencyFields();
-            this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
                 this.loadInstructionMemoText();
@@ -248,28 +247,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
 
     convertStringToBoolean ( property ) {
         return property == "T" ? true : false;
-    }
-
-    enableDisableMeasurmentReq () {
-        if ( this.critRecord.measurementType == "A" ) {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.measurementShowDisable = false;
-            this.critRecord.measurementReq = "F";
-            this.critRecord.allowAttributeSpecs = "F";
-            this.emptyCharecteristicFields();
-        } else if (this.critRecord.measurementType == "V") {
-            this.measurementReqDisable = false;
-            this.measurementShowDisable = true;
-            this.critRecord.measurementReq = "F";
-            this.critRecord.allowAttributeSpecs = "F";
-            this.toleranceControlDisable = false;
-            if ( !this.dataLoading ) {
-                this.critRecord.measurementReq == "F";
-            }
-        }
-        //this.defaultPreloadDataCaptureInfo();
-        this.dataChanged();
     }
 
     changeMeasurementReq () {
@@ -525,7 +502,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.critRecord.instText = "";
         this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
-        this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );

@@ -1,4 +1,4 @@
-// LINT_TAG C0CD7A9217A0890A66DDE97064CA7218D4A96E6B572428DDF62FB581A788AB97
+// LINT_TAG 7772E585A2F9E41E655618FB79EDE49E6098119579C3B260E428F714F060E82E
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -282,18 +282,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     enableDisableMeasurmentReq () {
-        if ( this.domain.selectedListRow.measurementType == "A" ) {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.domain.selectedListRow.measurementReq = "F";
-            this.emptyCharecteristicFields();
-        } else {
-            this.measurementReqDisable = false;
-            this.toleranceControlDisable = false;
-            if ( !this.dataLoading ) {
-                this.domain.selectedListRow.measurementReq == "T";
-            }
-        }
         this.defaultPreloadDataCaptureInfo();
         this.setDfltMachineDataTestName();
         this.dataChanged();
