@@ -1,10 +1,11 @@
-// LINT_TAG 99D7043D7BF2F01EB1F58630ED0DFB29271080A2C268ABFFE7FF36EF91D3971D
+// LINT_TAG C1D35A3D65FE8A2CDED5D3F58CA50DC554D848C91F42AD63EE219BD139A6428
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.ApqSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.ChSubscriptionRelation;
+import com.tiptech.tipqadatamodel.domain.FmeSubscriptionRelation;
 import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionDeleteRequestDTO;
@@ -13,28 +14,34 @@ import com.tiptech.tipqadatamodel.dto.CaSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FmeSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionSaveUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
-import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
-import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionSaveRequestDTO;
-import org.springframework.beans.BeanUtils;
-import org.springframework.context.annotation.Scope;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionListRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
 
 import java.util.Objects;
 
@@ -213,6 +220,56 @@ public class SubscriptionService {
             response.setMessage("APQ_SUBSCRIPTION_RELATION_NOT_FOUND");
         } else {
             subscriptionDAO.deleteObject(apqSubscriptionRelationToDelete);
+        }
+        return response ;
+    }
+
+    public FmeSubscriptionListResponseDTO getFmeSubscriptionList(FmeSubscriptionListRequestDTO request){
+        FmeSubscriptionListResponseDTO response = new FmeSubscriptionListResponseDTO();
+        response.setSubscriptions(subscriptionDAO.getFmeSubscriptionListByFmesn(null, request.getFmesn(),
+                request.getBusinessUnit(), false));
+        return response;
+    }
+
+    public FmeSubscriptionSaveUpdateResponseDTO updateSaveFmeSubscriptionRelation(FmeSubscriptionSaveUpdateRequestDTO request) throws Exception {
+        FmeSubscriptionSaveUpdateResponseDTO response = new FmeSubscriptionSaveUpdateResponseDTO();
+        FmeSubscriptionInfoDTO fmeSubscriptionRelation = request.getFmeSubscriptionRelation();
+        FmeSubscriptionRelation newFmeSubscriptionRelation = subscriptionDAO.getFmeSubscriptionRelationByFmeSnLoginId(fmeSubscriptionRelation.getLoginid(),
+                fmeSubscriptionRelation.getFmesn(), fmeSubscriptionRelation.getBusinessUnit());
+        if (request.isIsNew() && !Objects.isNull(newFmeSubscriptionRelation)) {
+            response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
+            return response;
+        } else {
+            newFmeSubscriptionRelation = new FmeSubscriptionRelation();
+        }
+
+        validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(fmeSubscriptionRelation.getLoginid());
+
+        if(isNullorEmpty(validationResp.getMessage())){
+            fmeSubscriptionRelation.setWhoModified(userInfo.getLoginId());
+            fmeSubscriptionRelation.setDateModified(utilDAO.getDBCurrentDate());
+            BeanUtils.copyProperties(fmeSubscriptionRelation, newFmeSubscriptionRelation);
+            subscriptionDAO.saveOrUpdate(newFmeSubscriptionRelation);
+            newFmeSubscriptionRelation = subscriptionDAO.getFmeSubscriptionRelationByFmeSnLoginId(fmeSubscriptionRelation.getLoginid(),
+                    fmeSubscriptionRelation.getFmesn(), fmeSubscriptionRelation.getBusinessUnit());
+            fmeSubscriptionRelation.setFmeSubscriptionRelationPk(newFmeSubscriptionRelation.getFmeSubscriptionRelationPk());
+            response.setFmeSubscriptionRelation(fmeSubscriptionRelation);
+        } else {
+            response.setMessage(validationResp.getMessage());
+        }
+
+        return response ;
+    }
+
+    public BaseDTO deleteFmeSubscriptionRelation(FmeSubscriptionDeleteRequestDTO request) {
+        BaseDTO response = new FmeSubscriptionSaveUpdateResponseDTO();
+        FmeSubscriptionRelation fmeSubscriptionRelationToDelete = subscriptionDAO.getFmeSubscriptionRelationByFmeSnLoginId(request.getLoginId(),
+                request.getFmesn(), request.getBusinessUnit());
+
+        if (Objects.isNull(fmeSubscriptionRelationToDelete)) {
+            response.setMessage("FME_SUBSCRIPTION_RELATION_NOT_FOUND");
+        } else {
+            subscriptionDAO.deleteObject(fmeSubscriptionRelationToDelete);
         }
         return response ;
     }

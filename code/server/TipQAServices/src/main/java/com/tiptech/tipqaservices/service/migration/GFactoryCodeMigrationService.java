@@ -1,9 +1,10 @@
-// LINT_TAG 21BA3617F170587109674D7F5BD24E4B2AD78644102EC54B27B64D3B5114A8A3
+// LINT_TAG 43636FD614B2360B77C90BFE4AE8DEE36885E1C0D7A07FEE56B1AA77EE674425
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -19,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -66,7 +66,7 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
         List<GFactoryCode> existingFactoryCodeList = factoryDAO.getFactoryCodeList(factoryCodes, businessUnitList);
         Map<String, GFactoryCode> existingFactoryCodeMap = new HashMap<>();
         if (!isNull(existingFactoryCodeList)) {
-            existingFactoryCodeMap = existingFactoryCodeList.stream().collect(Collectors.toMap(GFactoryCode::getFactoryCode, Function.identity()));
+            existingFactoryCodeMap = ListUtils.listToMap(existingFactoryCodeList, GFactoryCode::getFactoryCode);
         }
         return existingFactoryCodeMap;
     }

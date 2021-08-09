@@ -1,4 +1,4 @@
-// LINT_TAG B144121955AFAA9E3DF70A9E5BB41AB74F5B7317BE1FF672E02D79FA85C1C293
+// LINT_TAG 5F66F8DC702CD4A749B4A042CFB5153605573DF0264F7BB8D9BED288A06BFC58
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4054,7 +4054,7 @@ public class NotificationTemplateService {
         Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
         if (fmeRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default FME Escalation Template" : "Default FME Notification Template";
+                templateDescription = escalation ? "Default Escalation Template" : "Default Notification Template";
             }
             TEmailOptions emailOptions = this.getEmailOptions(session, fmeRecord.getBusinessUnit());
 
@@ -4137,7 +4137,7 @@ public class NotificationTemplateService {
             tx = session.beginTransaction();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(fmeRecord.getBusinessUnit());
-            String templateDescription = "Default FME Notification Template";
+            String templateDescription = "Default Reassignment Template";
             GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
                     templateDescription, "FME", businessUnitList);
@@ -4189,7 +4189,7 @@ public class NotificationTemplateService {
 
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
-                    "Adv. Product Quality", fmeRecord.getFmeWhoResp(), rtype, fmeRecord.getFmenumber(),
+                    "Failure Mode & Effects", fmeRecord.getFmeWhoResp(), rtype, fmeRecord.getFmenumber(),
                     emailOptions, escalation);
         } else {
             return true;
@@ -4304,24 +4304,25 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Task Requirements"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRequirements() : null));
         text = text.replace(generateKeyForFields("Task Failure Mode"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getFailureMode() : null));
         text = text.replace(generateKeyForFields("Task Effects"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getEffects() : null));
-        text = text.replace(generateKeyForFields("Task Severity"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getSeverity().toString() : null));
+        text = text.replace(generateKeyForFields("Task Severity"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getSeverity() != null ? taskPlanRecord.getSeverity().toString() : null) : null));
         text = text.replace(generateKeyForFields("Task Class"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getKlass() : null));
         text = text.replace(generateKeyForFields("Task Causes"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCauses() : null));
         text = text.replace(generateKeyForFields("Task Prevention Control"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getPreventionControl() : null));
-        text = text.replace(generateKeyForFields("Task Occurrence"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getOccurrence().toString() : null));
+        text = text.replace(generateKeyForFields("Task Occurrence"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getOccurrence() != null ? taskPlanRecord.getOccurrence().toString() : null) : null));
         text = text.replace(generateKeyForFields("Task Detection Control"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getDetectionControl() : null));
-        text = text.replace(generateKeyForFields("Task Detection"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getDetection().toString() : null));
+        text = text.replace(generateKeyForFields("Task Detection"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getDetection() != null ? taskPlanRecord.getDetection().toString() : null) : null));
         text = text.replace(generateKeyForFields("Task CA Required"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaRequired() : null));
         text = text.replace(generateKeyForFields("Task CA Number"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCanumber() : null));
         text = text.replace(generateKeyForFields("Task CA Status"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaStatus() : null));
         text = text.replace(generateKeyForFields("Task RPN"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRpn().toString() : null));
         text = text.replace(generateKeyForFields("Task Action"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAction() : null));
-        text = text.replace(generateKeyForFields("Task Assigned To"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
+        text = text.replace(generateKeyForFields("Task Assigned To"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
+        text = text.replace(generateKeyForFields("Task Assigned To Details"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
         text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
         text = text.replace(generateKeyForFields("Task Date Extended"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateExtended() : null));
-        text = text.replace(generateKeyForFields("Task Re-Evaluation Severity"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalSeverity().toString() : null));
-        text = text.replace(generateKeyForFields("Task Re-Evaluation Occurrence"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalOccurrence().toString() : null));
-        text = text.replace(generateKeyForFields("Task Re-Evaluation Detection"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalDetection().toString() : null));
+        text = text.replace(generateKeyForFields("Task Re-Evaluation Severity"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalSeverity() != null ? taskPlanRecord.getReEvalSeverity().toString() : null) : null));
+        text = text.replace(generateKeyForFields("Task Re-Evaluation Occurrence"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalOccurrence() != null ? taskPlanRecord.getReEvalOccurrence().toString() : null) : null));
+        text = text.replace(generateKeyForFields("Task Re-Evaluation Detection"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalDetection() != null ? taskPlanRecord.getReEvalDetection().toString() : null) : null));
         text = text.replace(generateKeyForFields("Task Next Escalation Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getNextEscDate() : null));
         text = text.replace(generateKeyForFields("Task Last Escalation ID"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getLastEscLoginid() : null));
         text = text.replace(generateKeyForFields("Task Date Completed"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateCompleted() : null));

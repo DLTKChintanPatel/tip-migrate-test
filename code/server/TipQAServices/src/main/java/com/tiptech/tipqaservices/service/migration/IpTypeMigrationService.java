@@ -1,4 +1,4 @@
-// LINT_TAG 8DCB9B04655D7C66AB8040052EDA4D30C7D8723516092BF4D1FAEE4F74B9615B
+// LINT_TAG A8164F27CBFCF5DE1AFBDDF6179CB52159F84D9A6729E85FF49044903EFA36D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
@@ -100,7 +100,9 @@ public class IpTypeMigrationService extends BaseMigrationService {
             try {
                 exportTracker.getIpTypeSet().addAll(filteredRecords);
                 List<String> typeList = new ArrayList<>(filteredRecords);
-                List<IpType> typeObjList = ipTypeDAO.getLatestIpTypes(typeList, businessUnitList);
+                List<String> buList = new ArrayList<>();
+                buList.add(exportTracker.getBusinessUnit());
+                List<IpType> typeObjList = ipTypeDAO.getLatestIpTypes(typeList, buList);
                 Set<String> operationStatusSet = new HashSet<>();
                 for (IpType dbTypeObj : typeObjList) {
                     IpTypeMigrationDTO typeMigrationDTO = new IpTypeMigrationDTO();
@@ -176,7 +178,9 @@ public class IpTypeMigrationService extends BaseMigrationService {
                                      ResultantMigrationDTO migrationDTO,
                                      List<IpTypeMigrationDTO> typeList) {
         List<String> types = typeList.stream().map(IpTypeMigrationDTO::getIpType).map(IpType::getTypeCode).collect(Collectors.toList());
-        Map<String, IpType> existingIpTypeMap = ipTypeDAO.getLatestIpTypeMap(types, importTracker.getConfiguration().getBusinessUnitList());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(importTracker.getConfiguration().getBusinessUnit());
+        Map<String, IpType> existingIpTypeMap = ipTypeDAO.getLatestIpTypeMap(types, businessUnitList);
         importChildEntityRecords(importTracker, migrationDTO);
         for (IpTypeMigrationDTO typeMigrationDTO : typeList) {
             importSingleType(importTracker, migrationDTO, typeMigrationDTO, existingIpTypeMap);
@@ -268,7 +272,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
         typeObj.setPageHeaderMtsn(saveMemoHtml(typeObj.getBusinessUnit(), typeMigrationDTO.getPageHeaderMtsnText()));
         typeObj.setPageFooterMtsn(saveMemoHtml(typeObj.getBusinessUnit(), typeMigrationDTO.getPageFooterMtsnText()));
 
-        typeObj.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, typeObj.getAttachmentGrp(), moduleName, srcBusinessUnit));
+        typeObj.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, typeObj.getAttachmentGrp(), moduleName, srcBusinessUnit, typeObj.getBusinessUnit()));
         ipTypeDAO.saveUpdateDeleteIpType(typeObj, existingRecord, existingRecord == null, false);
         importTracker.logSaveSuccessful(recordType, getRecordDetails(typeObj), operationType);
     }

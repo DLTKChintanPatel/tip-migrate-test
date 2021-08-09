@@ -1,4 +1,4 @@
-// LINT_TAG 6B2CA03E57C576286FFE6C168C5D8306273B0C38E91DC9E947AFB014F0A40994
+// LINT_TAG 77A37F2716CE43A7EDD0780C7B0928379B3F50845B4D4F2C0805D406012051AC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -21,7 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -105,7 +105,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
         List<DmCategory> categoryList = dmCategoryDAO.getDMCategoryList(categoryCodes, businessUnitList);
         Map<String, DmCategory> existingCategoryCodeMap = new HashMap<>();
         if (!isNull(categoryList)) {
-            existingCategoryCodeMap = categoryList.stream().collect(Collectors.toMap(DmCategory::getDmCategory, Function.identity()));
+            existingCategoryCodeMap = ListUtils.listToMap(categoryList, DmCategory::getDmCategory);
         }
         return existingCategoryCodeMap;
     }

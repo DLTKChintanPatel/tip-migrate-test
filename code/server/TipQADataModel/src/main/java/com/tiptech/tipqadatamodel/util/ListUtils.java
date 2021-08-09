@@ -1,4 +1,4 @@
-// LINT_TAG 5E000B80C186E762821797F9B3352A80CBD1E8AC66902F780117C205A8AB4C13
+// LINT_TAG 545AA1A02086F8436AE1632EDAB198FC7B93F25F3AED23BC64F2F56098E48ECC
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -33,6 +33,15 @@ public class ListUtils {
         for(V record: list) {
             K key = getKey.apply(record);
             addIntoListInsideMap(map, key, record);
+        }
+        return map;
+    }
+
+    public static <K extends Object, V extends Object> Map<K, V> listToMap(List<V> list, Function<V, K> getKey) {
+        Map<K,V> map = new HashMap<>();
+        for(V record: list) {
+            K key = getKey.apply(record);
+            map.put(key, record);
         }
         return map;
     }

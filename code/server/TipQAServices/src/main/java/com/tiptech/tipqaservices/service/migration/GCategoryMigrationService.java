@@ -1,9 +1,10 @@
-// LINT_TAG DE9E42DDAB7AF2C6D9BE3B16D0D273917AE21CBFD17FAEAF9B42ECB228E2C6FF
+// LINT_TAG 55BC77F9D017DAF3335FE38737F23FA37022C5597BFC5F689C7C75CFAE37DD4
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -19,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -66,7 +66,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
         List<GCategory> existingCategoryCodes = gCategoryDAO.getGCategoryList(categoryCodes, businessUnitList, null);
         Map<String, GCategory> existingCategoryCodeMap = new HashMap<>();
         if (!isNull(existingCategoryCodes)) {
-            existingCategoryCodeMap = existingCategoryCodes.stream().collect(Collectors.toMap(GCategory::getCategory, Function.identity()));
+            existingCategoryCodeMap = ListUtils.listToMap(existingCategoryCodes, GCategory::getCategory);
         }
         return existingCategoryCodeMap;
     }

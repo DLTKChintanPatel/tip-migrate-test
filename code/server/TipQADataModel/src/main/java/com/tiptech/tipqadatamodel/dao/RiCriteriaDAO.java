@@ -1,4 +1,4 @@
-// LINT_TAG 9126FBA9BCEBABB9AE97EF88A7321CE913D93AB5ABF4BEB9FF08BDFCB0AEC719
+// LINT_TAG DEC5D8495A6021BEAADD71328E9ADBA9A70D2F11CDAE18C17371277548DD485B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -1115,10 +1115,12 @@ public class RiCriteriaDAO extends BaseDAO{
         return recordList;
     }
 
-    public void saveRiSpecCriteria(Session session, RiCriteria riSpecCriteria) throws Exception {
-        ZNextId zNextIdRiCrit = getNext("RI_CRITERIA", riSpecCriteria.getBusinessUnit(), "CRIT_SN");
-        riSpecCriteria.setCritSn(zNextIdRiCrit.getNextId());
-        session.save( riSpecCriteria );
+    public void saveRiSpecCriteria(Session session, RiCriteria riSpecCriteria) {
+        if (isNull(riSpecCriteria.getCritSn()) || riSpecCriteria.getCritSn() == 0L) {
+            ZNextId zNextIdRiCrit = getNext("RI_CRITERIA", riSpecCriteria.getBusinessUnit(), "CRIT_SN");
+            riSpecCriteria.setCritSn(zNextIdRiCrit.getNextId());
+        }
+        session.saveOrUpdate(riSpecCriteria);
     }
     
 }

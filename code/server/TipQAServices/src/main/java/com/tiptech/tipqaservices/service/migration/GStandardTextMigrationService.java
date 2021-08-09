@@ -1,9 +1,10 @@
-// LINT_TAG 737FB496C3E9A9361516245F3CA66D283D5928D0F2B08B09350319FA4765552C
+// LINT_TAG 5AE703B2C201BABE7C5AF0DDE5806169198EE4DDE020DB1193ACB46B95D5C310
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -20,7 +21,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -42,6 +42,9 @@ public class GStandardTextMigrationService extends BaseMigrationService {
     @Autowired
     private UserInfo userInfo;
 
+    @Autowired
+    AttachmentMigrationService attachmentMigrationService;
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> descriptions, List<String> businessUnitList) {
         boolean success = true;
         Set<String> filteredDescriptions = descriptions.stream().filter(description -> !exportTracker.getStandardTextDescriptionSet().contains(description)).collect(Collectors.toSet());
@@ -55,6 +58,13 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                             "G",
                             gStandardText.getRStatus(),
                             gStandardText.getBusinessUnit()));
+
+                    attachmentMigrationService.exportAttachmentGrp(
+                            resultantMigrationDTO,
+                            exportTracker,
+                            gStandardText.getAttachmentGrp(),
+                            "G",
+                            gStandardText.getBusinessUnit());
 
                     resultantMigrationDTO.getgStandardTextList().add(gStandardText);
                     filteredDescriptions.remove(gStandardText.getShortDesc());
@@ -76,15 +86,15 @@ public class GStandardTextMigrationService extends BaseMigrationService {
         List<GStandardText> existingStandardTextList = gStandardTextDAO.getGStandardTextList(descriptions, businessUnitList, null);
         Map<String, GStandardText> existingStandardTextMap = new HashMap<>();
         if (!isNull(existingStandardTextList)) {
-            existingStandardTextMap = existingStandardTextList.stream().collect(Collectors.toMap(GStandardText::getShortDesc, Function.identity()));
+            existingStandardTextMap = ListUtils.listToMap(existingStandardTextList, GStandardText::getShortDesc);
         }
         return existingStandardTextMap;
     }
 
-    private void saveOrUpdateStandardText(ImportTracker.OPERATION_TYPE operationType,
-                                          GStandardText gStandardText,
-                                          Map<String, GStandardText> existingStandardTextMap,
-                                          Date currentDate) throws Exception {
+    private void saveOrUpdateStandardText(ImportTracker importTracker, ImportTracker.OPERATION_TYPE operationType, GStandardText gStandardText,
+                                          Map<String, GStandardText> existingStandardTextMap, Date currentDate) throws Exception {
+
+        String srcBusinessUnit = gStandardText.getBusinessUnit();
 
         gStandardText.setDateModified(currentDate);
         gStandardText.setWhoModified(userInfo.getLoginId());
@@ -106,6 +116,13 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                 gStandardText.getStandartText(),
                 gStandardText.getStandardTextMtsn()));
 
+        gStandardText.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(
+                importTracker,
+                gStandardText.getAttachmentGrp(),
+                "G",
+                srcBusinessUnit,
+                gStandardText.getBusinessUnit()));
+
         gStandardTextDAO.updateSaveStandardText(gStandardText, operationType == ImportTracker.OPERATION_TYPE.INSERT);
     }
 
@@ -122,7 +139,7 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                 RecordAndStatus<GStandardText> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getStandardTextMap(), gStandardText.getShortDesc(), gStandardText);
                 if (!isNull(operationType)) {
                     try {
-                        saveOrUpdateStandardText(operationType, gStandardText, existingStandardTextMap, currentDate);
+                        saveOrUpdateStandardText(importTracker, operationType, gStandardText, existingStandardTextMap, currentDate);
                         importTracker.logSaveSuccessful(recordType, gStandardText.getShortDesc(), operationType);
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {

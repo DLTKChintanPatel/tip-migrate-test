@@ -1,9 +1,10 @@
-// LINT_TAG A4C3D5FD1E00F0D6914B045DA6DC82C60EB305825C94130B433909FF056DA7B2
+// LINT_TAG FB852399BD985ED95DE63BCC13C072B77B31FAFDF636638B695CE171F8443965
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -19,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -66,7 +66,7 @@ public class GCaCodeMigrationService extends BaseMigrationService {
         List<GCaCode> existingCaCodeList = gCaCodeDAO.getGCaCodeList(caCodes, businessUnitList, null);
         Map<String, GCaCode> existingCaCodeMap = new HashMap<>();
         if (!isNull(existingCaCodeList)) {
-            existingCaCodeMap = existingCaCodeList.stream().collect(Collectors.toMap(GCaCode::getCorrectCode, Function.identity()));
+            existingCaCodeMap = ListUtils.listToMap(existingCaCodeList, GCaCode::getCorrectCode);
         }
         return existingCaCodeMap;
     }

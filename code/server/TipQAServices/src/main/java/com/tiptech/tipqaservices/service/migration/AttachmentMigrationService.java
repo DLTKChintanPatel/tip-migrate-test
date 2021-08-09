@@ -1,4 +1,4 @@
-// LINT_TAG 66B19CF7B1E6D49851E5257EDF8CAD27F0B4427B248E2814EFCAC949FF47C6AD
+// LINT_TAG 42D543A02D3D26647997D063C1E58B8DB4D705D156EDD3417B6AE65AA632F5AD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -128,7 +128,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
         return requestDTO;
     }
 
-    public long importAttachmentGrp(ImportTracker importTracker, long attachmentGrp, String moduleType, String srcBusinessUnit) {
+    public long importAttachmentGrp(ImportTracker importTracker, long attachmentGrp, String moduleType, String srcBusinessUnit, String destinationBusinessUnit) {
         String key = getKey(attachmentGrp, moduleType, srcBusinessUnit);
         long importedAttachmentGrp = 0;
         if (attachmentGrp > 0) {
@@ -142,7 +142,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
                 List<MigrationAttachmentDTO> attachmentList = importTracker.getAttachmentListByAttachmentKey().get(key);
                 for (MigrationAttachmentDTO attachment : attachmentList) {
                     try {
-                        importedAttachmentGrp = importSingleAttachment(importTracker, attachment, importedAttachmentGrp);
+                        importedAttachmentGrp = importSingleAttachment(importTracker, attachment, importedAttachmentGrp, destinationBusinessUnit);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, getRecordDetails(attachment), ImportTracker.OPERATION_TYPE.INSERT, ex);
                     }
@@ -153,7 +153,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
         return importedAttachmentGrp;
     }
 
-    private long importSingleAttachment(ImportTracker importTracker, MigrationAttachmentDTO attachment, long importedAttachmentGrp) throws Exception {
+    private long importSingleAttachment(ImportTracker importTracker, MigrationAttachmentDTO attachment, long importedAttachmentGrp, String destinationBusinessUnit) throws Exception {
         AttachmentUpdateRequestDTO updateReq = new AttachmentUpdateRequestDTO();
         // Setting default values for new attachment
         updateReq.setUpdateKind(UpdateKind.Insert);
@@ -173,7 +173,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
         // Setting important properties
         updateReq.setModuleType(attachment.getModuleType());
         updateReq.setAttachmentGrp(importedAttachmentGrp);
-        updateReq.setBusinessUnit(importTracker.getConfiguration().getBusinessUnit());
+        updateReq.setBusinessUnit(destinationBusinessUnit);
 
         updateReq.setAttachment(getBytesForImportingFile(importTracker, attachment));
 

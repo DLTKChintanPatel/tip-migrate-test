@@ -1,4 +1,4 @@
-// LINT_TAG C67C54AA7212DE13699D8F35566406FC5E1FDA9B0DC8E5B93CBD8730F26DE95D
+// LINT_TAG 887E74ADA3416264DD6EEF55477E7E2838D261FC8A3D85C5C00E1A0051C3AC0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -430,16 +431,18 @@ public class ReceiverResult extends DomainBase {
         return charDimensionPropertiesClob;
     }
 
-    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) throws Exception {
         this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+        this.charDimensionProperties = StringHelper.clobToString(charDimensionPropertiesClob);
     }
 
     public String getCharDimensionProperties() {
         return charDimensionProperties;
     }
 
-    public void setCharDimensionProperties(String charDimensionProperties) {
+    public void setCharDimensionProperties(String charDimensionProperties) throws Exception {
         this.charDimensionProperties = charDimensionProperties;
+        this.charDimensionPropertiesClob = StringHelper.stringToClob(charDimensionProperties);
     }
 
     @Override

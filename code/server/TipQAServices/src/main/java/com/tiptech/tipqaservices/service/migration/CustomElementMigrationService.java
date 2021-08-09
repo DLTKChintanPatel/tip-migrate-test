@@ -1,4 +1,4 @@
-// LINT_TAG 2DA6518183EB689C9521E31CD8B8009573D5616B46B5D6A765159C637113E624
+// LINT_TAG 42EA9EDC305C43165C60E2EC50449092C4DB55260AF46CA474ED000F0C1993D5
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
@@ -33,11 +34,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import static java.util.Objects.isNull;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
 
 @Service(value = "CustomElementMigrationService")
 public class CustomElementMigrationService extends BaseMigrationService {
@@ -109,7 +109,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
         List<GUiElements> existingElements = customElementDAO.getAllElementsByLabel(labels, businessUnitList);
         Map<String, GUiElements> existingElementsMap = new HashMap<>();
         if (!isNull(existingElements)) {
-            existingElementsMap = existingElements.stream().collect(Collectors.toMap(GUiElements::getLabel, Function.identity()));
+            existingElementsMap = ListUtils.listToMap(existingElements, GUiElements::getLabel);
         }
         return existingElementsMap;
     }

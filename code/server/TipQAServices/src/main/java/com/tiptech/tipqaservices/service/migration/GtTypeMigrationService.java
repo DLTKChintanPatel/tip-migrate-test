@@ -1,4 +1,4 @@
-// LINT_TAG D74D40001841BB43A500D69125E798C818302B947E8569BD6BEE33DC6807D032
+// LINT_TAG B93771CD2495FC8C9B5ADC6F631F31C003EC9FB988E145683DBD3071568C255F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
@@ -275,7 +275,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
                 typeObj.getToolFamily(), typeObj.getToolFamily()));
         typeObj.setCommentsMtsn(saveMemoHtml(businessUnit, typeMigrationDTO.getCommentsMtsnText()));
         typeObj.setCertReportMtsn(saveMemoHtml(businessUnit, typeMigrationDTO.getCertReportMtsnText()));
-        typeObj.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, typeObj.getAttachmentGrp(), moduleName, srcBusinessUnit));
+        typeObj.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, typeObj.getAttachmentGrp(), moduleName, srcBusinessUnit, typeObj.getBusinessUnit()));
         gtTypeDOA.saveOrUpdateGtType(typeObj, typeObj.getGtTypePk() == 0);
         importTracker.logSaveSuccessful(recordType, getRecordDetails(typeObj), operationType);
     }

@@ -1,12 +1,12 @@
-// LINT_TAG D90700C28D8682A2F6CE05A82A206E8F0632EA70824CA3CF9D94918A5CF7F9C3
+// LINT_TAG C2E62013FA9B3B014B729559667098A21F32919C5191DACAB7B7DD178E876EB
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
-import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -25,7 +25,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 public class RecordMapForImport {
     private Map<String, RecordAndStatus<GNotificationTemplate>> notificationTemplateMap = new HashMap<>();
@@ -58,7 +57,11 @@ public class RecordMapForImport {
 
     public static <T> Map<String, RecordAndStatus<T>> convertToListToRecordMap(List<T> list, Function<T, String> getKey) {
         if(list != null && !list.isEmpty()) {
-            return list.stream().collect(Collectors.toMap(getKey, RecordMapForImport::getDefaultRecordValue));
+            Map<String, RecordAndStatus<T>> map = new HashMap<>();
+            for(T record: list) {
+                map.put(getKey.apply(record), getDefaultRecordValue(record));
+            }
+            return map;
         }
         return new HashMap<>();
     }

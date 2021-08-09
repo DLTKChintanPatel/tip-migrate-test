@@ -1,9 +1,10 @@
-// LINT_TAG 8FE78336F80AFB2C31AD8F24C9997AA5D7C41408309323F3C0CF6392AC128F70
+// LINT_TAG 7DF98F0F2D336B38B63C87A1747AB13093F6B066EC3D02A72322C1C99193922C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -19,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -70,7 +70,7 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
         List<GtToolFamily> existingGtToolFamilytList = gtToolFamilyDAO.getGtToolFamilyList(toolFamilies, businessUnitList, null);
         Map<String, GtToolFamily> existingToolFamilyMap = new HashMap<>();
         if (!isNull(existingGtToolFamilytList)) {
-            existingToolFamilyMap = existingGtToolFamilytList.stream().collect(Collectors.toMap(GtToolFamily::getToolFamily, Function.identity()));
+            existingToolFamilyMap = ListUtils.listToMap(existingGtToolFamilytList, GtToolFamily::getToolFamily);
         }
         return existingToolFamilyMap;
     }

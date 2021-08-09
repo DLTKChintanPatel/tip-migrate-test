@@ -1,9 +1,10 @@
-// LINT_TAG D800235879B15CEA07DE572673C147A6AFD67CA4429083D58561D4A3A416978C
+// LINT_TAG 2CC3BB49B7502FD406D8E57D86F6FA42EB30E80E07927A33D43DDFA54293A26
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -19,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -66,7 +66,7 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
         List<GProcessCodes> existingProcessCodeList = gProcessCodesDAO.getGProcessCodesList(processCodees, businessUnitList, null);
         Map<String, GProcessCodes> existingProcessCodeMap = new HashMap<>();
         if (!isNull(existingProcessCodeList)) {
-            existingProcessCodeMap = existingProcessCodeList.stream().collect(Collectors.toMap(GProcessCodes::getProcessCode, Function.identity()));
+            existingProcessCodeMap = ListUtils.listToMap(existingProcessCodeList, GProcessCodes::getProcessCode);
         }
         return existingProcessCodeMap;
     }

@@ -1,9 +1,10 @@
-// LINT_TAG F89D77ADBE67820BD5335B05438E2ADD27B22A613A579B186C55F63EADEF4DEB
+// LINT_TAG 661B81F207CD9D939663F08B73C6CCD963FE93E70B2AA2FAFA920026FD9C7002
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
@@ -23,7 +24,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -100,7 +100,7 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
         List<DmProcessReport> existingReportList = dmProcessReportDAO.getDmProcessReportList(reportHeaders, businessUnitList);
         Map<String, DmProcessReport> existingReportMap = new HashMap<>();
         if (!isNull(existingReportList)) {
-            existingReportMap = existingReportList.stream().collect(Collectors.toMap(DmProcessReport::getRptHeader, Function.identity()));
+            existingReportMap = ListUtils.listToMap(existingReportList, DmProcessReport::getRptHeader);
         }
         return existingReportMap;
     }
