@@ -1,4 +1,4 @@
-// LINT_TAG F50EB7E367E6F8423EDA0A1AC493C1F278642BC3594BBB399C41F5820B24FDB1
+// LINT_TAG 8CE0F418CBA93716868523122B825ADADF046F2EB2A54C6114CB561727EC39C2
 'use strict';
 import $log from 'hlog';
 
@@ -839,6 +839,34 @@ class ShopFloorExecutionService {
                 "caption":      lang.UPPER_LEVEL_INVENTORY_ITEM_NUMBER,
                 "allowEditing": false,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llDesignRevision',
+                "allowEditing": userCanEdit && self.snPwadmin && self.snPwadmin.allowEditDesignRev == 'T',
+                "caption":      lang.LOWER_LEVEL_DESIGN_REVISION
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llPartRevision',
+                "caption":      lang.LOWER_LEVEL_BUILD_REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'allowRevDifference',
+                "allowEditing":       userCanEdit && self.snPwadmin && self.snPwadmin.allowEditRevDiffInConfig == 'T',
+                "caption":            lang.ALLOW_REVISION_DIFFERENCE,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowRevDifference == 'T' || data.allowRevDifference == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             }
         ];
         return columns;
