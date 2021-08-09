@@ -108,6 +108,14 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
         return response;
     }
 
+    public GPlanningApprovalType getGPlanningApprovalType(String planningApprovalType, List<String> businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "planningApprovalType", planningApprovalType));
+        GPlanningApprovalType response = querySingle(GPlanningApprovalType.class, conditions);
+        return response;
+    }
+
     public BaseDTO deleteOrReactivatePlannApprType(long plannApprPk) {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
