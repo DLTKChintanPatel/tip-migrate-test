@@ -1,4 +1,4 @@
-// LINT_TAG CA76140EA1BAD21D1108E275C7A14AB1939687EFF1F9C3A19C07A9CFF432C10C
+// LINT_TAG EEB06DC8524C469FF02DAD123FCE59E1F2BC2C8965D8703AA0D174460EA5FE49
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2666,7 +2666,7 @@ class CaIdentificationController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if ((!this.isFromCaUIConfig && ((this.caRecord && !this.caRecord.casn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
+                    if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
