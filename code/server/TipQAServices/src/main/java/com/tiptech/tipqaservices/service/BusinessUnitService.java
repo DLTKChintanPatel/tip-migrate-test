@@ -1,4 +1,4 @@
-// LINT_TAG 6E9FAA14D09A55E7EE4B54BC7D5AEA7DCD4E1BD8BBA4C7CEF9C69C892C9AD6AE
+// LINT_TAG BA80515CD41DDD8F343C4548C0309CF463B93A188DD0B994EB0A833FBC774749
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -993,8 +993,8 @@ public class BusinessUnitService {
         ipSetup.setSampMthdDflt("%");
         ipSetup.setDfltFirstarticle("T");
         ipSetup.setDfltLotByLot("T");
-        ipSetup.setDfltRework("F");
-        ipSetup.setDfltEngineering("F");
+        ipSetup.setDfltRework("T");
+        ipSetup.setDfltEngineering("T");
         ipSetup.setZ14StopSampling("T");
         ipSetup.setZ14NumStopSamp(10);
         ipSetup.setZ14InitSampLvl("Z14N");
