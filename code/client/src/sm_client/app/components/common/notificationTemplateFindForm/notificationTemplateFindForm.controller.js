@@ -1,4 +1,4 @@
-// LINT_TAG A115A0767EFB555B2BCE749F2EE56D11906FAC4B9D51F00631A859D504681C1B
+// LINT_TAG 1C204C26D72D139873A6952F9E7EA477D3D69ADC0604C144A33B566A68146203
 'use strict';
 import {
     cloneDeep,
@@ -184,7 +184,7 @@ class NotificationTemplateFindFormController {
         } else {
             let instance = $('#templateEditorContainerFindForm').dxHtmlEditor("instance");
             let selectionObj = instance.getSelection();
-            if (selectionObj && selectionObj.index != null) {
+            if (selectionObj && selectionObj.index != null && this.selectedField != 'CA/PA Description') {
                 instance.delete(selectionObj.index, selectionObj.length);
                 instance.insertText(selectionObj.index, `<${this.selectedField}>`);
             } else {
@@ -359,7 +359,9 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'CORRECT.CA_DRAW_NUM', 'displayValue': 'Drawing Number' },
                 { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' },
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
-                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' }
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'CA/PA Description', 'displayValue': 'Corrective Action / Preventive Action Description' },
+                { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' }
 
             ];
         }
