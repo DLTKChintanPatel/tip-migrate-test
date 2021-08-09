@@ -1,4 +1,4 @@
-// LINT_TAG 699AB68229C7F7E5AAB463BE468CAEB4F127FCB081D8F73E04937F232016C1BD
+// LINT_TAG ED05D7A7548668F8C4D25FE153C778AB88BDCB924754C362C3DA4C2AF82E08C3
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,7 @@ class FailureModeEffectsDomain {
         this.processEnabled = false;
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
+        this.allAttachmentBarSettings = [];
     }
 
     getProcessEnabled () {

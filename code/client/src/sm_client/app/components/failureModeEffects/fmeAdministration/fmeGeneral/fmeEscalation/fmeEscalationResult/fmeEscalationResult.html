@@ -20,7 +20,7 @@
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input id="nextEscDate" type="date" class="form-control" ng-model="vm.nextEscDate" ng-change="vm.escalationUpdated()"
+                    <input id="nextEscDate" type="date" class="form-control" ng-model="vm.nextEscDate" ng-change="vm.escalationUpdated()" max="9999-01-01"
                         ng-disabled="!vm.allowUpdate()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation')" >
                 </div>
             </div>
@@ -39,6 +39,7 @@
                 </div>
             </div>
             <div class="row">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <input type="text" class="form-control" ng-model="vm.resultObject.businessUnit" ng-disabled="vm.disableInput()" readonly name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit')" >

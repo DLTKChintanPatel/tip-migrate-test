@@ -1,4 +1,4 @@
-// LINT_TAG 5C9731D65432713D4E320F7F3A2C021C67AFDBA2BEA1AD8600DB784240E9DDD7
+// LINT_TAG F1C7D6636AE7B99790844BC040BB2A597F3CE3DFED17AD866E6DD75095F60812
 'use strict';
 
 class FmeTaskPlanService {
@@ -199,12 +199,16 @@ class FmeTaskPlanService {
                 "width":        300
             },
             {
-                "alignment":    'center',
-                "dataField":    'severity',
-                "dataType":     'number',
-                "caption":      lang.SEVERITY,
-                "allowEditing": true,
-                "lookup":       {
+                "alignment":          'center',
+                "dataField":          'severity',
+                "dataType":           'number',
+                "caption":            lang.SEVERITY,
+                "allowEditing":       true,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.addClass("red-color");
+                    columnHeader.append(`${lang.SEVERITY} *`);
+                },
+                "lookup": {
                     "dataSource":  this.oneToTen,
                     "valueExpr":   "value",
                     "displayExpr": "label"
@@ -273,12 +277,16 @@ class FmeTaskPlanService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'occurrence',
-                "dataType":     'number',
-                "caption":      lang.OCCURRENCE,
-                "allowEditing": true,
-                "lookup":       {
+                "alignment":          'center',
+                "dataField":          'occurrence',
+                "dataType":           'number',
+                "caption":            lang.OCCURRENCE,
+                "allowEditing":       true,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.addClass("red-color");
+                    columnHeader.append(`${lang.OCCURRENCE} *`);
+                },
+                "lookup": {
                     "dataSource":  this.oneToTen,
                     "valueExpr":   "value",
                     "displayExpr": "label"
@@ -326,11 +334,16 @@ class FmeTaskPlanService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'detection',
-                "caption":      lang.DETECTION,
-                "allowEditing": true,
-                "lookup":       {
+                "alignment":          'center',
+                "dataField":          'detection',
+                "dataType":           'number',
+                "caption":            lang.DETECTION,
+                "allowEditing":       true,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.addClass("red-color");
+                    columnHeader.append(`${lang.DETECTION} *`);
+                },
+                "lookup": {
                     "dataSource":  this.oneToTen,
                     "valueExpr":   "value",
                     "displayExpr": "label"
@@ -388,6 +401,7 @@ class FmeTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'action',
                 "caption":      lang.ACTION,
+                "width":        300,
                 "allowEditing": true
             },
             {
@@ -498,7 +512,7 @@ class FmeTaskPlanService {
             {
                 "alignment":    'center',
                 "dataField":    'nextEscDate',
-                "caption":      lang.NEXT_ESC_DATE,
+                "caption":      lang.DATE_NEXT_ESCALATION_DUE,
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "dataType":     'date'

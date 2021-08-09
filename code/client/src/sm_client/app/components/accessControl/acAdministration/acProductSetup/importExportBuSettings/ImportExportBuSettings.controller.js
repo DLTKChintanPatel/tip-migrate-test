@@ -1,4 +1,4 @@
-// LINT_TAG E735AAA73BDD22EB65A331BF88054C5E1338D7969C728D3925A8955A24DF3275
+// LINT_TAG 8722DAC5141FB0745B6A2BA3A242F1BA8108DF2CA173A71004FD3AC2B1838F65
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -449,7 +449,7 @@ class ImportExportBuSettingsController extends ComponentController {
             });
         });
 
-        this.messageDialogBoxService.show("If the destination Business Unit has the same record, would you like to override it?", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.getVariMessage("IF_THE_DESTINATION_BUSINESS_UNIT_HAS_THE_SAME_RECORD_WOULD_YOU_LIKE_TO_OVERWRITE_IT"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 // hitting escape will cancel
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES || res == this.enums.MESSAGE_DIALOG_BOX.NO) {
