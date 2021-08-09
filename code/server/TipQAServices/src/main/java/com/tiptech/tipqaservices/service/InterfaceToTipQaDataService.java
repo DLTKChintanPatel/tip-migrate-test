@@ -7160,6 +7160,7 @@ public class InterfaceToTipQaDataService {
                 List<StgPersonnelBum> stgPersonnelBums = null;
                 Boolean savePersonnelOrAcids = Boolean.FALSE;
                 Boolean savePersonnelOrAcidsBum = Boolean.FALSE;
+                String errorMessage = null;
                 if (!("A".equals(stgPersonnel.getTmAcRecord()))) {
                     //Should be T or B - Update TM Personnel
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -7190,15 +7191,21 @@ public class InterfaceToTipQaDataService {
                     tmPersonnel.setDateModified(dateUtils.getCurrentDBDate());
                     // Overwrite settings will not affect this field
                     tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
+                    try {
+                        savePersonnelOrAcids = insertOrUpdateTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId,
+                                newRecord, logs);
 
-                    savePersonnelOrAcids = insertOrUpdateTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId,
-                            newRecord, logs);
-
-                    TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
-                    applyOverwriteSettings(logId, agentInfo, tmPersonnel, tmPersonnelAudit, true, new HashMap<>(),
-                            defaultAuditPropToSkip);
-                    tmPersonnelAuditDAO.saveOrUpdatePersonnel(tmPersonnelAudit, true, agentInfo, logId, logs);
-
+                        TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
+                        applyOverwriteSettings(logId, agentInfo, tmPersonnel, tmPersonnelAudit, true, new HashMap<>(),
+                                defaultAuditPropToSkip);
+                        tmPersonnelAuditDAO.saveOrUpdatePersonnel(tmPersonnelAudit, true, agentInfo, logId, logs);
+                    } catch (Exception ex) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "Error saving TM Personnel record. Personnel Id " + stgPersonnel.getPersonnelId()
+                                , logs);
+                        savePersonnelOrAcids = false;
+                        errorMessage = ex.getMessage();
+                    }
                     //TM Personnel UPDATE Ends
                     //TM Personnel BUm Update BEGINS
                     stgPersonnelBums = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelId(agentInfo,
@@ -7208,7 +7215,7 @@ public class InterfaceToTipQaDataService {
                                 "Personnel record: " + stgPersonnel.getPersonnelId() + " No TM Personnel BUM Record " +
                                         "found",
                                 logs);
-                    } else {
+                    } else if(savePersonnelOrAcids) {
                         for (StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                     "Updating TM Personnel BUM record: " + stgPersonnel.getPersonnelId(), logs);
@@ -7238,8 +7245,8 @@ public class InterfaceToTipQaDataService {
                             tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit,
                                     tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
                             
-                            if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
-                                    || EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
+                            if (savePersonnelOrAcids && (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                                    || EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType()))) {
                                 processPersonnelBumJob(agentInfo, logId, logs, stgPersonnel.getPersonnelId(), tmPersonnel
                                         , stgPersonnelBum.getBusinessUnit());
                             }
@@ -7294,17 +7301,25 @@ public class InterfaceToTipQaDataService {
                             acIds.setRStatus("I");
                         }
                         acIds.setAttachmentGrpSignature(0);
-                        savePersonnelOrAcids = acIdsDAO.saveOrUpdateAcIds(acIds, newRecord, agentInfo, logId, logs);
-                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(),
-                                EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
-                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(),
-                                EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
+                        try {
+                            savePersonnelOrAcids = acIdsDAO.saveOrUpdateAcIds(acIds, newRecord, agentInfo, logId, logs);
+                            insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(),
+                                    EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
+                            insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(),
+                                    EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
 
-                        /*Inserting into AcIdsAudit*/
-                        AcIdsAudit acIdsAudit = new AcIdsAudit();
-                        copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
-                        acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true, agentInfo, logId, logs);
+                            /*Inserting into AcIdsAudit*/
+                            AcIdsAudit acIdsAudit = new AcIdsAudit();
+                            copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
+                            acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true, agentInfo, logId, logs);
 
+                        } catch (Exception ex) {
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "Error saving Ac Ids record. Login Id " + stgPersonnel.getLoginid()
+                                            , logs);
+                            savePersonnelOrAcids = false;
+                            errorMessage = ex.getMessage();
+                        }
                         //ACIDS UPDATE ENDS
                         stgPersonnelBums = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelId(agentInfo,
                                 stgPersonnel.getPersonnelId(), logId, logs);
@@ -7312,7 +7327,7 @@ public class InterfaceToTipQaDataService {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                     "Personnel record: " + stgPersonnel.getPersonnelId() + " No Login BUM Record found",
                                     logs);
-                        } else {
+                        } else if(savePersonnelOrAcids){
                             for (StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
 
                                 //ACIDS BUM UPDATE BEGINS
@@ -7368,6 +7383,7 @@ public class InterfaceToTipQaDataService {
                 }
                 /*Updating rstatus of stgPersonnel*/
                 stgPersonnel.setrStatus(savePersonnelOrAcids ? "C" : "E");
+                stgPersonnel.setErrorMsg(errorMessage);
                 stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, false, logId, agentInfo, logs);
             }
             response = true;
