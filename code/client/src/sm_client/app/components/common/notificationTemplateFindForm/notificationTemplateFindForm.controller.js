@@ -1,4 +1,4 @@
-// LINT_TAG 1C204C26D72D139873A6952F9E7EA477D3D69ADC0604C144A33B566A68146203
+// LINT_TAG B29999F137403E9C60095B0CE247B02E634FC955F40711609C82055AA68F7A77
 'use strict';
 import {
     cloneDeep,
@@ -349,8 +349,8 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
                 { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
                 { 'displayKey': 'CORRECT.DATE_RESPONSE_DUE', 'displayValue': 'Date Response Due' },
-                { 'displayKey': 'CORRECT.DATE_EXTENDED', 'displayValue': 'Date Extended' },
-                { 'displayKey': 'CORRECT.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
+                { 'displayKey': 'CA_TASK_PLAN.DATE_EXTENDED', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'CA_TASK_PLAN.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
                 { 'displayKey': 'CORRECT.CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
                 { 'displayKey': 'CORRECT.CUSTOMER_CANUMBER', 'displayValue': 'Customer CA Number' },
                 { 'displayKey': 'CORRECT.CA_CONTRACT', 'displayValue': 'Contract' },
