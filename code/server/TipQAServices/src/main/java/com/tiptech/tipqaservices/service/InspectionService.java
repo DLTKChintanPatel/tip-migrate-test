@@ -1,4 +1,4 @@
-// LINT_TAG 966F99AB219A6457011BB12BE2171D8468A92AC39DA5C036C430E8C0CADFCB53
+// LINT_TAG FBB493DAF99677E5119D3732A12A3C4BE2AD337963C73CA864E44BDAAD3118D9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4147,11 +4147,13 @@ public class InspectionService {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder( ipListData.get( 0 ).getWorkOrder(), ipListData.get( 0 ).getBusinessUnit() );
             long lotQty = 0;
             for ( IPInspectRecord ipListData1 : ipListData ) {
-                lotQty = lotQty + ipListData1.getLotQty().longValue();
+                if (!"T".equals(ipListData1.getReinspect())) {
+                    lotQty = lotQty + ipListData1.getLotQty().longValue();
+                }
             }
             
             System.out.println( workOrder.getOrderQty().longValue() );
-            if ( ( workOrder.getOrderQty().longValue() ) < ( lotQty + ipRec.getLotQty().longValue() ) && ipRec.getReinspect().equals( "F" ) ) {
+            if ( ( workOrder.getOrderQty().longValue() ) < ( lotQty + ipRec.getLotQty().longValue() ) && !"T".equals(ipRec.getReinspect()) ) {
                 warning.setDuplicateWarning( "NO_REMAINING_QTY_TO_INSPECT" );
                 //warning.setReinspectionWarnData();
             }
