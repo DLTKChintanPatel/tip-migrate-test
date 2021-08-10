@@ -1,4 +1,4 @@
-// LINT_TAG DAB37A4FBAA084C6D696AA5B5C7C9E6E05CD20F73F9D61C506C9F6AFB3BD1579
+// LINT_TAG 13665DC28D120E5381DF589FB202DDDEE84F13043C3369AB8D1DC7AF8C897076
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -568,6 +568,51 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.FINDING,
             "allowEditing": allowEdit
         },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'kCriterion',
+            "caption":      lang.K_CRITERION,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'fCriterion',
+            "caption":      lang.F_CRITERION,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'kQualityIndex',
+            "caption":      lang.K_QUALITY_INDEX,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'fValue',
+            "caption":      lang.F_VALUE,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":          'center',
+            "minWidth":           '100',
+            "dataField":          'critIs100PctRequired',
+            "dataType":           'boolean',
+            "caption":            lang.CRIT_IS_100_PCT_REQUIRED,
+            "cssClass":           'readonly',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
+                return cellvalue;
+            }
+        }
         ];
         return columns;
     }

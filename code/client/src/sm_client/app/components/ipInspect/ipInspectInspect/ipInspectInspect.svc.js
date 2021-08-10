@@ -1,4 +1,4 @@
-// LINT_TAG C2B891205FC499A6E02EAFFE601EF3144BE72791E96F32D4E12766DBC6D05A50
+// LINT_TAG 80A51B52EBC84C44C36F3FFCD4CBD02C084C51DC404FD42C73EEA5870A64056A
 'use strict';
 import $log from 'hlog';
 
@@ -613,6 +613,51 @@ class ipInspectInspectService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'kCriterion',
+                "caption":      lang.K_CRITERION,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'fCriterion',
+                "caption":      lang.F_CRITERION,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'kQualityIndex',
+                "caption":      lang.K_QUALITY_INDEX,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'fValue',
+                "caption":      lang.F_VALUE,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":          'center',
+                "minWidth":           '100',
+                "dataField":          'critIs100PctRequired',
+                "dataType":           'boolean',
+                "caption":            lang.CRIT_IS_100_PCT_REQUIRED,
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
+                    return cellvalue;
+                }
+            }
         ];
     }
 
