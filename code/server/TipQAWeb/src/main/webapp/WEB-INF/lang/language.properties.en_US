@@ -10729,7 +10729,8 @@ INACTIVE_CATEGORY_EXIST=This SR Category type already exists in the history reco
 SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION = Supplier, PO Number, Release Number and PO Line Number combination
 DUPLICATE_PO_NUMBER_LINE_COMBINATION=This PO Number and PO Line Number combination has already been added to the priority list
 PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED = Based on your Security Group parameters, processing a document of this NC Type to a state of closed is not allowed.\nPlease contact your System Administrator.
-DUPLICATE_TEMPLATE_NAME = A duplicate Active Task Plan Template Name already exists in the database. Please re-enter.SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION = Supplier, PO Number, Release Number and PO Line Number combination
+DUPLICATE_TEMPLATE_NAME = A duplicate Active Task Plan Template Name already exists in the database. Please re-enter.
+SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION = Supplier, PO Number, Release Number and PO Line Number combination
 NO_VALID_APQ_TYPES=There are no APQ Types available to select from.
 ALLOW_USER_TO_VIEW_DISPOSITION_TAB_PRIOR_TO_THE_STATUS_OF_WCL=Allow user to view Disposition Tab prior to the status of WCL
 RECEIVER_OUT = Receiver Out

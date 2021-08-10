@@ -1,4 +1,4 @@
-// LINT_TAG ECFA05547F76BCAD3EBD56471576252BE521DF578B5621CECDD5BB33F4E0093D
+// LINT_TAG 2C6471C59CFF18A543FC894346EBF7A84508A7ADE1DB2369FDFB2E98E7A744F5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3766,6 +3766,12 @@ public class ReceivingInspectionService {
             validationType = ValidationType.fromString(riSetup.getPartFamilyValidate());
             resultPair = validationService.validatePartFamily(session, rec.getPartFamily(), buList, validationType);
             addThisFailure(fails, resultPair, validationType, "partFamily", warningsAccepted);
+        }
+
+        if(!"O".equals(rec.getIitype())) {
+            validationType = ValidationType.fromString(riSetup.getWarehouseValidate());
+            resultPair = validationService.validateWarehouse(session, rec.getWarehouse(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
         }
 
         if(StringUtils.isNotEmpty(rec.getPartRevision()) && !"T".equals(riSetup.getIgnorePartRev())) {
