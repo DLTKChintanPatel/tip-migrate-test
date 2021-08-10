@@ -1,4 +1,4 @@
-// LINT_TAG 1F3CFAF23F6A6D71CE965949AA0F667C21176229264A640CAE878B2015EC7DA0
+// LINT_TAG C1ADEA8EA2C0B6B09C3873DBCB9A18B6A755A7B0DBCFFE0D1F487683E6FAC872
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9922,6 +9922,14 @@ class DataService {
 
     getSfeMultipleOperationClockOnWarningData(params) {
         return this.doPut('sf/getMultipleOperationClockWarningData', params);
+    }
+
+    getUpperLevelListForUpdateFromNc(params) {
+        return this.doPut("tc/getUpperLevelListForUpdateFromNc", params);
+    }
+
+    updateTraceableConfigurationFromNc(params) {
+        return this.doPut("tc/updateConfigurationFromNc", params);
     }
 
     static factory($q, $http, restService) {

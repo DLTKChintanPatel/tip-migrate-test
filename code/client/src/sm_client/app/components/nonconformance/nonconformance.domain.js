@@ -1,4 +1,4 @@
-// LINT_TAG 5D1B12ADCE3ACBA9155DF48943ED365BA69406055E7060F931C44E43B4C580E7
+// LINT_TAG 9A5623C4B083C85441159C0749721E59146FFE406A3F5C82367286C35619A3CF
 'use strict';
 import $log from 'hlog';
 
@@ -46,6 +46,7 @@ class NonconformanceDomain {
         this.dispositionNeedsToBeSaved = false;
         this.childNcNotSaved = false;
         this.findFormLoaded = {};
+        this.updateTcModalRecord = {};
     }
 
     dumpToLog () {
@@ -77,6 +78,7 @@ class NonconformanceDomain {
         this.hasCanumber = false;
         this.childNcNotSaved = false;
         this.clearMemoText();
+        this.updateTcModalRecord = {};
     }
 
     setPwadmin ( pwadmin ) {

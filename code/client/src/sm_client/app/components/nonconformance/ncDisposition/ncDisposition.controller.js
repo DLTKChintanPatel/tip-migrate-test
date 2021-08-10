@@ -1,6 +1,7 @@
-// LINT_TAG B8A1B35700FFEF1ED2FC9D1C3E1CF6A8DA69F81728D0AAF58122AF479D73BF95
+// LINT_TAG 96064D388C823B722F33795D1FF5E18FAD22E63A088B7551C4B64BEE980A8BBE
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
 import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
@@ -1762,7 +1763,8 @@ class ncDispositionController extends NonconformanceController {
                         resolve();
                     }
                 });
-                Promise.all( [ promise, promise1 ] ).then(() => {
+                let promise2 = (!cleanup) ? this.saveConfigFromNcDisposition() : this.$q.resolve([]);
+                Promise.all( [ promise, promise1, promise2 ] ).then(() => {
                     let ncLineList = angular.copy(this.ncData.nclinesD);
                     for (var i = 0; i < ncLineList.length; i++) {
                         ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -6150,6 +6152,27 @@ class ncDispositionController extends NonconformanceController {
         return false;
     }
 
+
+    isEligibleToInitUpdateConfigFromDisposition(ncType, ncLineItem) {
+        let dispCodeList = lodash.get(ncLineItem, 'dispositions', []);
+        return this.isEligibleToInitUpdateTC(ncLineItem, dispCodeList) && lodash.get(ncType, 'allowConfigUpdateWd', null) == 'T';
+    }
+
+    saveConfigFromNcDisposition() {
+        this.domain.updateConfigFromModalPromise = this.$q.defer();
+        let ncType = this.ncType;
+        let ncLineItem = this.ncLineItem;
+        if (this.isEligibleToInitUpdateConfigFromDisposition(ncType, ncLineItem)) {
+            let serialList = this.ncSerialMasterListBasedOnLetterForAssign.map(item => item.sn);
+            let ncPartNumber = lodash.get(this, 'domain.ncData.ncPn');
+            let subAssyPartNum = lodash.get(ncLineItem, 'dispPn');
+            let subAssySerialNum = lodash.get(ncLineItem, 'dispPnSn');
+            this.initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNum, subAssySerialNum);
+        } else {
+            this.domain.updateConfigFromModalPromise.resolve([]);
+        }
+        return this.domain.updateConfigFromModalPromise.promise;
+    }
 }
 
 export default ncDispositionController;

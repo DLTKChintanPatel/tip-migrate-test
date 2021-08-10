@@ -1,6 +1,7 @@
-// LINT_TAG 6DA5ED9BE955D90E1DF77E01BB862E1B520A08E16D58F8D43CB7420FA7A11AD5
+// LINT_TAG 24F1E3E7EA1934ED1D964B12FC84DCB05BE8AFF4C7067E467531CF7107836B3B
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -580,6 +581,9 @@ class ncClosureController extends NonconformanceController {
     }
 
     saveData ( cleanup ) {
+        let deferred = this.$q.defer();
+        let promise = (!cleanup) ? this.saveConfigFromNcClosure() : this.$q.resolve([]);
+        promise.then(() => {
         let ncLineList = angular.copy( this.ncData.nclinesCls );
         for ( var i = 0; i < ncLineList.length; i++ ) {
             ncLineList[i].ndate = this.dateToFrmtDate( ncLineList[i].ndate );
@@ -590,9 +594,6 @@ class ncClosureController extends NonconformanceController {
             "businessUnit":  this.userData.businessUnit,
             "loginId":       this.userData.loginId
         };
-
-        //this.domain.clearMemoText();
-        let deferred = this.$q.defer();
 
         if ( cleanup ) {
             super.saveAndCleanup( params, cleanup );
@@ -637,6 +638,7 @@ class ncClosureController extends NonconformanceController {
                 }
             } );
         }
+        });
         return deferred.promise;
     }
 
@@ -1820,6 +1822,33 @@ class ncClosureController extends NonconformanceController {
                 }
             }
         }
+    }
+
+    getNcLineDofCurrentCls() {
+        let ncLineDList = lodash.get(this, 'domain.ncData.nclinesD', []);
+        let currentClsNcLineD = ncLineDList.find(item => item.ncLetter == this.ncLineItem.ncLetter && item.lineNumber == this.ncLineItem.lineNumber);
+        return !this.isNullOrUndefined(currentClsNcLineD) ? currentClsNcLineD : {};
+    }
+
+    isEligibleToInitUpdateConfigFromClosure(ncType, ncLineItem) {
+        let dispCodeList = lodash.get(this, 'domain.ncData.ncPreDispCodes', []);
+        return this.isEligibleToInitUpdateTC(ncLineItem, dispCodeList) && lodash.get(ncType, 'allowConfigUpdateWcl', null) == 'T';
+    }
+
+    saveConfigFromNcClosure() {
+        this.domain.updateConfigFromModalPromise = this.$q.defer();
+        let ncType = this.ncType;
+        let ncLineItem = this.getNcLineDofCurrentCls();
+        if (this.isEligibleToInitUpdateConfigFromClosure(ncType, ncLineItem)) {
+            let serialList = this.ncSerialMasterListBasedOnLetterForAssign.map(item => item.sn);
+            let ncPartNumber = lodash.get(this, 'domain.ncData.ncPn');
+            let subAssyPartNum = lodash.get(ncLineItem, 'dispPn');
+            let subAssySerialNum = lodash.get(ncLineItem, 'dispPnSn');
+            this.initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNum, subAssySerialNum);
+        } else {
+            this.domain.updateConfigFromModalPromise.resolve([]);
+        }
+        return this.domain.updateConfigFromModalPromise.promise;
     }
 }
 
