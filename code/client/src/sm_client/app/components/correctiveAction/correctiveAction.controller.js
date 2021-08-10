@@ -1,4 +1,4 @@
-// LINT_TAG 55E72AA7DCA40C32E34BCB998042F1BC341E4DBEB17ADF4368E535A08831A96
+// LINT_TAG A551879CD83DC47CDB5C53ECEA5EE5A38748795913EFC4FB638E5D54B76A24A9
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -871,21 +871,25 @@ class CorrectiveActionController extends ComponentController {
 
     cancelChanges () {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
-                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
-                    this.unlockCa(this.domain.getCaRecord().casn);
-                }
-                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
-                this.domain.setIsCaCreating( false );
-                this.domain.setIsCaUpdating( false );
+            if (this.domain.getIsCaCreating()) {
+                this.messageDialogBoxService.show(this.getVariMessage('WARN_ON_NAVIGATION'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.domain.clear();
+                        this.domain.setCaData({});
+                        this.domain.setIsCaCreating(false);
+                        this.domain.setIsCaUpdating(false);
+                        this.$state.go('app.correctiveaction.calist');
+                    }
+                });
             } else {
-                this.domain.clear();
-                // this.domain.setCAList( {} );
-                this.domain.setCaData( {} );
-                this.domain.setIsCaCreating( false );
-                this.domain.setIsCaUpdating( false );
-
-                this.$state.go( 'app.correctiveaction.calist' );
+                if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
+                    if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                        this.unlockCa(this.domain.getCaRecord().casn);
+                    }
+                    this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+                    this.domain.setIsCaCreating( false );
+                    this.domain.setIsCaUpdating( false );
+                }
             }
         });
     }

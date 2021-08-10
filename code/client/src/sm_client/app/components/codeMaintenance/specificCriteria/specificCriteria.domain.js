@@ -1,4 +1,4 @@
-// LINT_TAG C56767BA3342ABB912E3DD05F34E1B7E81E43ACB0A33993B89A535F218E5E855
+// LINT_TAG AA6120B2624BA68A1CE73362055269AEB9FE473A3A7AEA9222B486B1AD05F7E7
 'use strict';
 import $log from 'hlog';
 
@@ -33,6 +33,7 @@ class SpecificCriteriaDomain {
         this.fromWorkInstruction = false;
         this.allAttachmentBarSettings = [];
         this.gridSettings = {};
+        this.charDimPropertiesChanged = false;
     }
 
     clear () {
