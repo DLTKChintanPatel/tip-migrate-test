@@ -6,7 +6,7 @@
 	</queryString>
 	<field name="item" class="java.lang.String"/>
 	<field name="functions" class="java.lang.String"/>
-	<field name="requirement" class="java.lang.String"/>
+	<field name="requirements" class="java.lang.String"/>
 	<field name="failureMode" class="java.lang.String"/>
 	<field name="effects" class="java.lang.String"/>
 	<field name="severity" class="java.lang.Long"/>
@@ -49,7 +49,7 @@
 				<textFieldExpression><![CDATA["Item"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="120" y="20" width="54" height="34" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="3b801c60-347a-4eb3-9f4d-572d80f5d1f6">
+				<reportElement positionType="Float" mode="Opaque" x="120" y="20" width="55" height="34" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="3b801c60-347a-4eb3-9f4d-572d80f5d1f6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -61,7 +61,7 @@
 				<textFieldExpression><![CDATA["Severity"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="120" y="0" width="224" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="ab0642a5-7d71-44ef-be3f-26caf10c4ac3">
+				<reportElement positionType="Float" mode="Opaque" x="120" y="0" width="225" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="ab0642a5-7d71-44ef-be3f-26caf10c4ac3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -136,7 +136,6 @@
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="295" y="20" width="50" height="34" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="5e29c2c1-563e-4e69-ab4f-4ff4f7f6137c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{reEvalRpnColor}]]></propertyExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.75"/>
@@ -163,7 +162,7 @@
 				<textFieldExpression><![CDATA[$F{item}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="120" y="0" width="54" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="c60adca5-9a71-41c9-bf9e-e0ffc0089b66">
+				<reportElement positionType="Float" mode="Transparent" x="120" y="0" width="55" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="c60adca5-9a71-41c9-bf9e-e0ffc0089b66">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -235,8 +234,9 @@
 				<textFieldExpression><![CDATA[$F{reEvalDetection}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="295" y="0" width="50" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a748bc7c-030c-4be9-a7a3-2f9d03d60ff3">
+				<reportElement positionType="Float" mode="Opaque" x="295" y="0" width="50" height="45" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a748bc7c-030c-4be9-a7a3-2f9d03d60ff3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{reEvalRpnColor}]]></propertyExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.25"/>
@@ -244,7 +244,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{action}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{reEvalRpn}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

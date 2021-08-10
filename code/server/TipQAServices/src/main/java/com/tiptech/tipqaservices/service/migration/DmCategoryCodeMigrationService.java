@@ -1,4 +1,4 @@
-// LINT_TAG E3B4B73A6771EE16F24CC778B1016364CC9F7153072A80D2B63E0D8D28F1565B
+// LINT_TAG 77A37F2716CE43A7EDD0780C7B0928379B3F50845B4D4F2C0805D406012051AC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -21,7 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -79,7 +79,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
             }
         } catch (Exception ex) {
             exportTracker.logExportFailure(recordType + "(DM)", String.join(", ", newDmCategoryCodes), ex);
-            isSuccess = false;
+            throw ex;
         }
         return  isSuccess;
     }
@@ -105,7 +105,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
         List<DmCategory> categoryList = dmCategoryDAO.getDMCategoryList(categoryCodes, businessUnitList);
         Map<String, DmCategory> existingCategoryCodeMap = new HashMap<>();
         if (!isNull(categoryList)) {
-            existingCategoryCodeMap = categoryList.stream().collect(Collectors.toMap(DmCategory::getDmCategory, Function.identity()));
+            existingCategoryCodeMap = ListUtils.listToMap(categoryList, DmCategory::getDmCategory);
         }
         return existingCategoryCodeMap;
     }
@@ -137,6 +137,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
         dmCategoryDAO.saveOrUpdate(dmCategoryExt);
         // Save DM Category To Approval Relations
         for (DmCatToAprovals dmCatToAprovals : dmCategory.getDmCatToApprovalsList()) {
+            dmCatToAprovals.setDmCatToAprovalsPk(0);
             dmCatToAprovals.setBusinessUnit(dmCategory.getBusinessUnit());
             dmCategoryDAO.saveOrUpdate(dmCatToAprovals);
         }

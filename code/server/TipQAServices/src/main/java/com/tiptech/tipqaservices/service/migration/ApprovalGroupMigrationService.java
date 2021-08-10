@@ -1,4 +1,4 @@
-// LINT_TAG 9EEBA390334349FD5DF7670C3CD4CE20E0C2C22AFDC9E35BD3D3603105C6829D
+// LINT_TAG 24FBE272DD551F4E6BC3EE7A8D71C6588E25FD317D10537AEAB1C2BDE79B8AB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
@@ -22,7 +23,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -47,30 +47,28 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                       List<String> apprGrps, List<String> businessUnitList) {
         boolean isSuccess = true;
-        if (apprGrps.isEmpty()) {
-            return isSuccess;
-        }
-
         Set<String> newApprGrps = apprGrps.stream()
                 .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item))
                 .collect(Collectors.toSet());
 
-        try {
-            exportTracker.getApprovalGroupSet().addAll(newApprGrps);
-            List<GApprGroups> apprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(new ArrayList<>(newApprGrps), businessUnitList);
-            List<GApprGroupsToLoginRel> apprGroupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(new ArrayList<>(newApprGrps), businessUnitList);
-            resultantMigrationDTO.getApprGroupsToLoginRelList().addAll(apprGroupsToLoginRels);
-            for (GApprGroups gApprGroups : apprGroupsList) {
-                resultantMigrationDTO.getApprGroupList().add(gApprGroups);
-                newApprGrps.remove(gApprGroups.getApprovalGroup());
-                exportTracker.logExportSuccess(recordType, gApprGroups.getApprovalGroup());
+        if (!newApprGrps.isEmpty()) {
+            try {
+                exportTracker.getApprovalGroupSet().addAll(newApprGrps);
+                List<GApprGroups> apprGroupsList = gApprovalGroupsDAO.getApprovalGroupsList(new ArrayList<>(newApprGrps), businessUnitList);
+                List<GApprGroupsToLoginRel> apprGroupsToLoginRels = gApprovalGroupsDAO.getApprovalGroupToLoginRelList(new ArrayList<>(newApprGrps), businessUnitList);
+                resultantMigrationDTO.getApprGroupsToLoginRelList().addAll(apprGroupsToLoginRels);
+                for (GApprGroups gApprGroups : apprGroupsList) {
+                    resultantMigrationDTO.getApprGroupList().add(gApprGroups);
+                    newApprGrps.remove(gApprGroups.getApprovalGroup());
+                    exportTracker.logExportSuccess(recordType, gApprGroups.getApprovalGroup());
+                }
+                for (String approvalGroup : newApprGrps) {
+                    exportTracker.logExportFailure(recordType, approvalGroup, null);
+                }
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, String.join(", ", newApprGrps), ex);
+                throw ex;
             }
-            for (String approvalGroup : newApprGrps) {
-                exportTracker.logExportFailure(recordType, approvalGroup, null);
-            }
-        } catch (Exception ex) {
-            exportTracker.logExportFailure(recordType, String.join(", ", newApprGrps), ex);
-            isSuccess = false;
         }
         return isSuccess;
     }
@@ -80,7 +78,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
         List<GApprGroups> existingApprGroups = gApprovalGroupsDAO.getApprovalGroupsList(apprGroups, businessUnitList);
         Map<String, GApprGroups> existingApprGroupMap = new HashMap<>();
         if (!isNull(existingApprGroups)) {
-            existingApprGroupMap = existingApprGroups.stream().collect(Collectors.toMap(GApprGroups::getApprovalGroup, Function.identity()));
+            existingApprGroupMap = ListUtils.listToMap(existingApprGroups, GApprGroups::getApprovalGroup);
         }
         return existingApprGroupMap;
     }

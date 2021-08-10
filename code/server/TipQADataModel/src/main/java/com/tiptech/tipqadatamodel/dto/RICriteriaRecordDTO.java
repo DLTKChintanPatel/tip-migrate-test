@@ -1,4 +1,4 @@
-// LINT_TAG 73851224CFD802BBB98B01689192F6214BAD4382A1A0767FB2D7D7FF22DF6C19
+// LINT_TAG BEB4A4A1ACE62F46DBC4E6E33050AA9AF9C9EF86C6FC95F095A9248CDA34942F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -37,6 +37,7 @@ public class RICriteriaRecordDTO {
     private long instAttachmentGrp;
     private String toolNumbersRequired;
     private Long minimumNumberToolsRequired;
+    private String charDimensionProperties;
     
     // misc tables
     private String componentPartDesc; // gItemMaster
@@ -75,6 +76,7 @@ public class RICriteriaRecordDTO {
     private String toleranceType;
     private Long spcCritSn;
     private String firstarticle;
+    private String gdtPrimary;
     
     //fields for validation 
     private boolean hasBeenOverridden;
@@ -656,5 +658,21 @@ public class RICriteriaRecordDTO {
 
     public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired) {
         this.minimumNumberToolsRequired = minimumNumberToolsRequired;
+    }
+
+    public String getCharDimensionProperties() {
+        return charDimensionProperties;
+    }
+
+    public void setCharDimensionProperties(String charDimensionProperties) {
+        this.charDimensionProperties = charDimensionProperties;
+    }
+
+    public String getGdtPrimary() {
+        return gdtPrimary;
+    }
+
+    public void setGdtPrimary(String gdtPrimary) {
+        this.gdtPrimary = gdtPrimary;
     }
 }

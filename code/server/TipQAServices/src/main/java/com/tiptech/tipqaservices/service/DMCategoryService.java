@@ -1,4 +1,4 @@
-// LINT_TAG C6B9809560BB20AD3330ADBCC354131729081F5B6394CF74014D2E58D036AC52
+// LINT_TAG 32B2B01FA0970AB3F01ABAD6700ECECCA421E5D463C52F83EED83F5485D96B9F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -24,14 +24,15 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.DmCatToApprovalsRequestDTO;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -312,6 +313,9 @@ public class DMCategoryService {
                     if ("T".equals(acidsRec.getReceiveDmEmail())) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
+                    break;
+                case FME:
+                    loginIdToNotify = loginIdToCheckForNotification;
                     break;
                 default:
                     throw new IllegalStateException("Unsupported module name :" + moduleName.toString());

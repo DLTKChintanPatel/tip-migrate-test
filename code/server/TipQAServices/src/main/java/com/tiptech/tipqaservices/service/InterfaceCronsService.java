@@ -1,4 +1,4 @@
-// LINT_TAG F2121031053B7A36C58A12949D1FCCAB940D403FC3975A7B6B3F936EE9AD1BA7
+// LINT_TAG 250D61B5A0DEE86E52E8D4C3B9CD0DE8838181A35A7A1CA71DC0F9E20809F732
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
 
 @Service(value = "InterfaceCronsService")
@@ -2445,7 +2447,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
                 agentLog.addAgentLogDetails(agentInfo, logId,
                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Started to send email for APQ Record with Fmesn: " + recordEsc.getFmesn() + ".",
+                        "Started to send email for FME Record with Fmesn: " + recordEsc.getFmesn() + ".",
                         logs);
 
                 EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForFmeEscalation(recordEsc,
@@ -2547,7 +2549,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 boolean sendToSupervisor = !StringHelper.isNullorEmpty(fmeTaskPlan.getLastEscLoginid());
                 agentLog.addAgentLogDetails(agentInfo, logId,
                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Started to send email for APQ Task Planning with APQSN: " + fmeTaskPlan.getFmesn()
+                        "Started to send email for FME Task Planning with FMESN: " + fmeTaskPlan.getFmesn()
                                 + " and TPSN: " + fmeTaskPlan.getTpsn() + ".",
                         logs);
 
@@ -2579,7 +2581,11 @@ public class InterfaceCronsService extends InterfaceERPService {
                     fmeTaskPlan.setRevision(fmeTaskPlan.getRevision() + 1);
                     fmeTaskPlan.setDateModified(currentDate);
                     fmeTaskPlan.setWhoModified("system");
-                    fmeTaskPlanDAO.saveOrUpdateFmeTaskPlan(fmeTaskPlan);
+
+                    FmeTaskPlan fmeTaskPlanCopy = new FmeTaskPlan();
+                    copyProperties(fmeTaskPlan, fmeTaskPlanCopy);
+
+                    fmeTaskPlanDAO.saveOrUpdateFmeTaskPlan(fmeTaskPlanCopy);
 
                     agentLog.addAgentLogDetails(agentInfo, logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,

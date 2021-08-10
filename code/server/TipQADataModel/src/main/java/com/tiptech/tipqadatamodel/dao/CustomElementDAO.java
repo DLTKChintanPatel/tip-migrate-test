@@ -1,4 +1,4 @@
-// LINT_TAG A192DF00130A0A7E8BE4D81BF09766D4AA902CD060BDD557F0A46070CC2D5A70
+// LINT_TAG 62A6360B2D33767AD2676374F9403E30B5782320D1BFF61836ACABC1B184DEC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1987,5 +1987,12 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameterList("labels", labels);
         query.setParameterList("businessUnitList", businessUnitList);
         return query.list();
+    }
+
+    public List<SnCustDataCalcHist> getSnCustCalcHistDataListBySnsn(long minStepSn, String businessUnit) {
+        List<QueryCondition>  conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", minStepSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SnCustDataCalcHist.class, conditions);
     }
 }

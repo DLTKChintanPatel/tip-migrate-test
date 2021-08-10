@@ -1,4 +1,4 @@
-// LINT_TAG A8C42F2317D00D5DA22D3D55C57BCDCF059847B6E75601888315AFC2632B1D0E
+// LINT_TAG EA087DDC891A992F7159638911E6B5AE9C77A975C81DDD6585808CA56200AE03
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
@@ -84,8 +84,8 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                     exportTracker.logExportFailure(recordType, description + ", " + moduleType, null);
                 }
             } catch (Exception ex) {
-                success = false;
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDescriptions), ex);
+                throw ex;
             }
         }
         return success;

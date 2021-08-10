@@ -1,4 +1,4 @@
-// LINT_TAG A8874752415BE4C6BD802A799487F241218392EFEEE28CF336A8A861DEB20D6B
+// LINT_TAG 8A3B49A3F22A9C6FB101BA43A3884884476099C7126FFF4377DF6105D707F461
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1067,7 +1067,13 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED, \n"); //90
         sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED, \n"); //91
         sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n");
-        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2 \n");
+        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2, \n");
+        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY, \n");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); //95
+        } else {
+            sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); //95
+        }
 
 
         sql.append(String.format("FROM %s RES \n", resultTable));
@@ -1254,6 +1260,10 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineDataTestName((String) item[89]);
                 dto.setToolNumbersRequired((String) item[92]);
                 dto.setMinimumNumberToolsRequired(!isNull(item[93]) ? Long.valueOf(((Number)item[93]).toString()) : null);
+            }
+            dto.setGdtPrimary((String) item[94]);
+            if (!isNull(item[95])) {
+                dto.setCharDimensionProperties((String) item[95]);
             }
 
             response.add(dto);

@@ -1,4 +1,4 @@
-// LINT_TAG 3D7BF5CD3B958CA50AC2CCADB8FF25AB84BFFAC58FEACB96A30C28541E7F52FD
+// LINT_TAG A02FA90483C7C24AA4B02D7662EBDE1E8F13E6B76ED40BD01BFFBA18BFA7FF17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.CaSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -21,22 +22,26 @@ import com.tiptech.tipqaservices.dto.ApqSubscriptionListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionSaveUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
-import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionListRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeSubscriptionSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import com.tiptech.tipqaservices.service.SubscriptionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
@@ -301,7 +306,54 @@ public class SubscriptionController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "/subscription/getFmeSubscriptionList", method = RequestMethod.PUT)
+    public FmeSubscriptionListResponseDTO getFmeSubscriptionList(@RequestBody FmeSubscriptionListRequestDTO request) {
+        FmeSubscriptionListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.getFmeSubscriptionList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FmeSubscriptionListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/updateSaveFmeSubscriptionRelation", method = RequestMethod.PUT)
+    public FmeSubscriptionSaveUpdateResponseDTO updateSaveFmeSubscriptionRelation(@RequestBody FmeSubscriptionSaveUpdateRequestDTO request) {
+        FmeSubscriptionSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.updateSaveFmeSubscriptionRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FmeSubscriptionSaveUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/deleteFmeSubscriptionRelation", method = RequestMethod.PUT)
+    public BaseDTO deleteFmeSubscriptionRelation(@RequestBody FmeSubscriptionDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.deleteFmeSubscriptionRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
 
 

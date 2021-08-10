@@ -11,14 +11,10 @@
 	<field name="dateModified" class="java.util.Date"/>
 	<field name="dueDate" class="java.util.Date"/>
 	<field name="fmeExtension" class="java.util.Date"/>
-	<field name="dateRiskCompleted" class="java.util.Date"/>
 	<field name="owner" class="java.lang.String"/>
 	<field name="fmeWhoResp" class="java.lang.String"/>
 	<field name="scheduleStatus" class="java.lang.String"/>
 	<field name="category" class="java.lang.String"/>
-	<field name="riskAssessmentLevel" class="java.lang.String"/>
-	<field name="riskCompletedBy" class="java.lang.String"/>
-	<field name="riskCompleted" class="java.lang.String"/>
 	<field name="processingText" class="java.lang.String"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
 	<columnHeader>
@@ -30,12 +26,12 @@
 				<textElement textAlignment="Center">
 					<font isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Advanced Product Quality Planning Processing"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Failure Mode & Effects Planning Processing"]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="76" splitType="Immediate">
+		<band height="111" splitType="Immediate">
 			<textField isBlankWhenNull="true">
 				<reportElement x="141" y="0" width="148" height="18" uuid="66b223d8-68d4-4ecb-814a-36b8455c83c4"/>
 				<textFieldExpression><![CDATA[$F{owner}]]></textFieldExpression>
@@ -94,7 +90,7 @@
 				<textFieldExpression><![CDATA[$F{fmeWhoResp}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="140" y="38" width="148" height="18" uuid="de27b16c-3820-4fe3-8d61-d97d078e9831"/>
+				<reportElement x="141" y="38" width="148" height="18" uuid="de27b16c-3820-4fe3-8d61-d97d078e9831"/>
 				<textFieldExpression><![CDATA[$F{dueDate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
@@ -113,70 +109,17 @@
 				<reportElement x="400" y="40" width="148" height="18" uuid="2803dc79-e9e2-4f62-b6b5-77e3feffa4e7"/>
 				<textFieldExpression><![CDATA[$F{category}]]></textFieldExpression>
 			</textField>
-		</band>
-		<band height="112">
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="554" height="15" backcolor="#A1A1A1" uuid="eb83d6d1-8466-4cd6-803c-c893a79408d1"/>
-				<textElement textAlignment="Center">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Risk Assessment Summary"]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="141" y="15" width="99" height="18" uuid="35d43746-3fac-4226-8cba-bebeab2be22a"/>
-				<textFieldExpression><![CDATA[$F{riskAssessmentLevel}]]></textFieldExpression>
-			</textField>
 			<staticText>
-				<reportElement x="0" y="15" width="130" height="18" uuid="28c37b7f-b68e-49c9-99ea-f52ab23c63cd"/>
-				<textElement textAlignment="Right">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Risk Assessment Level]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="20" y="35" width="110" height="18" uuid="cc1aa5b7-108b-4308-a3ea-030e6c8c3dc5"/>
-				<textElement textAlignment="Right">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Completed By]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="21" y="73" width="109" height="18" uuid="81a8cebf-9d7c-4a87-b12a-4a10bef10965"/>
+				<reportElement x="21" y="74" width="109" height="18" uuid="81a8cebf-9d7c-4a87-b12a-4a10bef10965"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Comments]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="240" y="15" width="150" height="18" uuid="ca098761-f197-4ada-93eb-c36c7b340af2"/>
-				<textElement textAlignment="Right">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Risk Assessment Completed]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="289" y="35" width="101" height="18" uuid="21f47b18-54de-40ca-a3d5-c877a30f3ce2"/>
-				<textElement textAlignment="Right">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Date Completed]]></text>
-			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="141" y="35" width="148" height="18" uuid="6442bf06-fa4a-4ff0-a98f-c0a1066d362d"/>
-				<textFieldExpression><![CDATA[$F{riskCompletedBy}]]></textFieldExpression>
-			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="141" y="73" width="407" height="37" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8"/>
+				<reportElement stretchType="RelativeToTallestObject" x="141" y="74" width="407" height="37" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8"/>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{processingText}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="400" y="15" width="148" height="18" uuid="e4bd21a4-f19f-4a4e-857b-5d1a522febf4"/>
-				<textFieldExpression><![CDATA[$F{riskCompleted}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="400" y="35" width="148" height="18" uuid="b654594c-c754-4b6c-92b5-a60741aba348"/>
-				<textFieldExpression><![CDATA[$F{category}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="21">

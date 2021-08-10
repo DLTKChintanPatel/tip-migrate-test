@@ -2365,6 +2365,10 @@ public class ReceivingInspectionService {
         logger.debug(" sampleSize: " + sampleSize);
         receiverResult.setSampleSize(sampleSize);
 
+        if (!isNullorEmpty(dto.getCharDimensionProperties())) {
+            receiverResult.setCharDimensionProperties(dto.getCharDimensionProperties());
+        }
+
         if(discontinueSampling) {
             receiverResult.setPercentQty(100L);
             receiverResult.setSampleSize(riRecord.getLotQty());
@@ -3434,6 +3438,12 @@ public class ReceivingInspectionService {
                 if(changed) {
                     long newResultMtsn = memosDAO.updateMemo(session, "RI", first.getResultText(), req.getBusinessUnit(), riResultMtsn);
                     receiverResult.setResultMtsn(newResultMtsn);
+                    resultUpdated = true;
+                }
+
+                if (!isNullorEmpty(first.getCharDimensionProperties()) &&
+                        !first.getCharDimensionProperties().equals(receiverResult.getCharDimensionProperties())) {
+                    receiverResult.setCharDimensionProperties(first.getCharDimensionProperties());
                     resultUpdated = true;
                 }
 
