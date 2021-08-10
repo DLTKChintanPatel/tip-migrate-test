@@ -1,4 +1,4 @@
-// LINT_TAG B3A98562C5FA90185213BD805096DD56178C4D8137896C6FB096D3010A099929
+// LINT_TAG AD42687B020A6E8C33754232576433A2F717B0AFBFEF10A892B1C9CFA8FB4757
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -539,16 +539,19 @@ class IpInspectController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay( elementToView ) {
+    prepareElementToDisplay( elementToView, isFieldReadOnly = false ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
         //Convert String to JSON object
         if (elementToView.attributes) {
@@ -3177,49 +3180,51 @@ class IpInspectController extends ComponentController {
     }
 
     saveTraceable () {
-        let qtySum = 0;
-        for (let item of this.ipTraceGridData) {
-            qtySum = parseFloat(qtySum) + parseFloat(item.quantity);
-        }
-        if ( this.domain.locus == 'SFE' ) {
-            if (qtySum > this.domain.woInfo.orderQty) {
-                this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
+        getGridInstance(this.ipTraceGridContainer).saveEditData().then(() => {
+            let qtySum = 0;
+            for (let item of this.ipTraceGridData) {
+                qtySum = parseFloat(qtySum) + parseFloat(item.quantity);
             }
-        } else {
-            if (qtySum > this.newRec.lotQty) {
-                this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
+            if ( this.domain.locus == 'SFE' ) {
+                if (qtySum > this.domain.woInfo.orderQty) {
+                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
+            } else {
+                if (qtySum > this.newRec.lotQty) {
+                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
             }
-        }
 
-        //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
-        if (this.ipTraceGridData.length == 1 && this.isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
-            this.ipTraceGridData[0].quantity = this.newRec.lotQty;
-        }
+            //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
+            if (this.ipTraceGridData.length == 1 && this.isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
+                this.ipTraceGridData[0].quantity = this.newRec.lotQty;
+            }
 
-        this.domain.ipDto.serialList = [];
-        this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
-        this.domain.ipDto.serialList.forEach( function(elem) {
-            if ( elem.dateCode ) {
-                elem.dateCode = elem.dateCode.toUpperCase();
+            this.domain.ipDto.serialList = [];
+            this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
+            this.domain.ipDto.serialList.forEach( function(elem) {
+                if ( elem.dateCode ) {
+                    elem.dateCode = elem.dateCode.toUpperCase();
+                }
+                if ( elem.heatCode ) {
+                    elem.heatCode = elem.heatCode.toUpperCase();
+                }
+                if ( elem.lotCode ) {
+                    elem.lotCode = elem.lotCode.toUpperCase();
+                }
+            } );
+            if ( this.isSerialized() ) {
+                this.newRec.lotQty = this.domain.ipDto.serialList.length;
             }
-            if ( elem.heatCode ) {
-                elem.heatCode = elem.heatCode.toUpperCase();
+            $log.info( "serialList: ", this.domain.ipDto.serialList );
+            angular.element( '#ipTraceabilityModal' ).modal( 'hide' );
+            if (this.workOrderLotInteg) {
+                this.workOrderLotInteg = false;
+                this.saveNewIpRecord();
             }
-            if ( elem.lotCode ) {
-                elem.lotCode = elem.lotCode.toUpperCase();
-            }
-        } );
-        if ( this.isSerialized() ) {
-            this.newRec.lotQty = this.domain.ipDto.serialList.length;
-        }
-        $log.info( "serialList: ", this.domain.ipDto.serialList );
-        angular.element( '#ipTraceabilityModal' ).modal( 'hide' );
-        if (this.workOrderLotInteg) {
-            this.workOrderLotInteg = false;
-            this.saveNewIpRecord();
-        }
+        });
     }
 
     cancelTraceable() {
@@ -4522,6 +4527,7 @@ class IpInspectController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
@@ -4609,6 +4615,7 @@ class IpInspectController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -5492,6 +5499,22 @@ class IpInspectController extends ComponentController {
                 resolve( true );
             }
         });
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
     }
 }
 

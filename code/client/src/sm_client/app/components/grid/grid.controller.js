@@ -1,4 +1,4 @@
-// LINT_TAG 312FCA10A821B8C88EF95E819B625C9B076BEDC241646ECDD09C6C4E1087A8A1
+// LINT_TAG A095AA46AA28F96CD8F26D6693BD426F71ADDAC612F18C06F4BFE4539D0EA983
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -50,6 +50,7 @@ export function updatePivotGridConfig ( listGridData, pivotGridContainer, pageSc
             "store":  listGridData,
             "fields": columns
         });
+        pivotGridDataSource._retrieveFields = false;
         pivotGridConfig.gridConfig.dataSource = pivotGridDataSource;
         pivotGridConfig.fieldChooserOptions.dataSource = pivotGridDataSource;
         var fieldchooser = $("#pivotgridfieldchoosercontainer").dxPivotGridFieldChooser("instance");

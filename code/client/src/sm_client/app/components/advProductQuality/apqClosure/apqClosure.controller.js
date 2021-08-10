@@ -1,4 +1,4 @@
-// LINT_TAG F5AA8C5358D12C9140F70FBC883B3712A3BAEBEE0D31970317664BCB5773EA71
+// LINT_TAG C7AE99000C6A973C80842F67F6F6B75214091FF385A751492F34F810F331FC88
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -83,7 +83,14 @@ class ApqClosureController extends AdvProductQualityController {
             if (this.isClosureViewOnly()) {
                 this.setScreenViewOnly();
             }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isClosureViewOnly() {

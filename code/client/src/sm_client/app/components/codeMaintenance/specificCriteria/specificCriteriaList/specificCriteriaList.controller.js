@@ -1,4 +1,4 @@
-// LINT_TAG FFA41E2AA64F69657716E03CE12A72943DBB924C28F59A5674733DC4E09E1998
+// LINT_TAG 12F770B96419BCF27F2733932AF6438CC68FDFD844E2C4912E7010A3BBB64A57
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -111,7 +111,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     loadListData() {
         this.specificCriteriaList = this.specificcriteriadomain.criteriaGridData ? this.specificcriteriadomain.criteriaGridData : [];
-        this.pivotGridConfig = updatePivotGridConfig( this.specificCriteriaList );
+        //this.pivotGridConfig = updatePivotGridConfig( this.specificCriteriaList );
         if (this.specificcriteriadomain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;

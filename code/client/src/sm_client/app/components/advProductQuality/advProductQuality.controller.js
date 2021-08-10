@@ -1,4 +1,4 @@
-// LINT_TAG BB6CEA0AA06549D4ADE85569E6B7BAE76963E6FF20A559D5DE8A5AD9E97AA288
+// LINT_TAG 2FD890D5D0B8346CEC86F7F0632D010B1E6A66CC5E316DB0CAE5B4E41687F471
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -12,6 +12,7 @@ import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.con
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openApqStatusPresentationModal } from "./apqTaskPlan/apqStatusPresentationModal/apqStatusPresentationModal.controller";
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class AdvProductQualityController extends ComponentController {
     constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -37,6 +38,7 @@ class AdvProductQualityController extends ComponentController {
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
         this.apqTypeToApqProcessReportList = null;
         this.apqProcessReportTypeList = null;
+        this.domain.allAttachmentBarSettings = [];
         let self = this;
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
@@ -312,18 +314,22 @@ class AdvProductQualityController extends ComponentController {
     }
 
     saveChanges() {
-        this.scope.$broadcast( this.BROADCAST_MESSAGES.SAVE_APQ );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( this.BROADCAST_MESSAGES.SAVE_APQ );
+        });
     }
 
     cancelChanges() {
-        this.domain.setIsApqCreating(false);
-        this.domain.setIsApqUpdating(false);
-        if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
-            this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
-        } else {
-            this.setApqDataInScreen(this.getEmptyApqData());
-            this.$state.go('app.advproductquality.apqlist');
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.setIsApqCreating(false);
+            this.domain.setIsApqUpdating(false);
+            if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
+                this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
+            } else {
+                this.setApqDataInScreen(this.getEmptyApqData());
+                this.$state.go('app.advproductquality.apqlist');
+            }
+        });
     }
 
     allowPrintReport() {
@@ -675,6 +681,8 @@ class AdvProductQualityController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -1310,29 +1318,31 @@ class AdvProductQualityController extends ComponentController {
     }
 
     processToNextStatus(approvalOrLoginId) {
-        this.requireGroupForProcess = false;
-        let apqsn = this.domain.getApqRecord().apqsn;
-        this.lockApq(apqsn);
-        let params = {
-            "apqsn":             apqsn,
-            "businessUnit":      this.userData.businessUnit,
-            "conditions":        this.getListQueryConditions(),
-            "approvalOrLoginId": approvalOrLoginId
-        };
-        this.advProductQualityService.processToNextStatus(params).then(data => {
-            if (data.validationFailed) {
-                this.handleProcessValidationErrors(data.message);
-            } else if (data.approvalOrLoginIdRequired) {
-                this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
-            } else if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.saveDataCompleted(data.apqData, data.apqListRow, false);
-                this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
-                this.navigateToTabBasedOnStatus();
-            }
-            this.unlockApq(apqsn);
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.requireGroupForProcess = false;
+            let apqsn = this.domain.getApqRecord().apqsn;
+            this.lockApq(apqsn);
+            let params = {
+                "apqsn":             apqsn,
+                "businessUnit":      this.userData.businessUnit,
+                "conditions":        this.getListQueryConditions(),
+                "approvalOrLoginId": approvalOrLoginId
+            };
+            this.advProductQualityService.processToNextStatus(params).then(data => {
+                if (data.validationFailed) {
+                    this.handleProcessValidationErrors(data.message);
+                } else if (data.approvalOrLoginIdRequired) {
+                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                    openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                } else if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.saveDataCompleted(data.apqData, data.apqListRow, false);
+                    this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
+                    this.navigateToTabBasedOnStatus();
+                }
+                this.unlockApq(apqsn);
+            });
         });
     }
 

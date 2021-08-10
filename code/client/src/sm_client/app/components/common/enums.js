@@ -1,4 +1,4 @@
-// LINT_TAG 6069946976673D2924961757D5D429B90F11E281C0BCFAA744901EC362D6F486
+// LINT_TAG 11FB8AF358CAD6F6EA447C0A9894A051AA4CC022B6BE010536E8C7DD95C38895
 'use strict';
 
 class Enums {
@@ -12,6 +12,7 @@ class Enums {
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
         this.MODULE_NAME.APQ = 'APQ';
+        this.MODULE_NAME.FME = 'FME';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
@@ -1565,9 +1566,9 @@ class Enums {
         this.FME_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "fmeTypeRelProcessReportGridContainer";
         this.FME_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "fmeTypeRelProcessReportGridGenericName";
 
-        // FME Type Task Plan Template Relation
-        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "fmeTypeRelTaskPlanTemplateGridContainer";
-        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "fmeTypeRelTaskPlanTemplateGridGenericName";
+        // FME Type Process Report Relation
+        this.FME_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER = "fmeTypeRelCaTypeGridContainer";
+        this.FME_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "fmeTypeRelCaTypeGridGenericName";
 
         //FME Process List
         this.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER = "failureModeEffectsGridContainer";
@@ -1794,6 +1795,10 @@ class Enums {
 
         //SM Qualitative Analysis audit grid
         this.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME = 'smQualitativeAnalysisAuditGenericName';
+
+        //FME Subscription grid
+        this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
+        this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
     }
 }
 

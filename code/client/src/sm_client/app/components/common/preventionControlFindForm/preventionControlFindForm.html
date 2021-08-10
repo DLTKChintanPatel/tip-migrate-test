@@ -3,22 +3,22 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].FIND_DETECTION_CONTROL}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_PREVENTION_CONTROL}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="findPreventionControlQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findPreventionControlCodeQuery')">
+                    <li id="findPreventionControlQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findPreventionControlQuery')">
                         <a id="preventionControlQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="findPreventionControlQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findbLocationQueryResult')">
+                    <li id="findPreventionControlQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findPreventionControlQueryResult')">
                         <a id="preventionControlListTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findPreventionControlCodeQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findPreventionControls()">
+                <div id="findPreventionControlQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findPreventionControls()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -29,10 +29,10 @@
                     </br> 
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="PreventionControl">{{vm.vari[0].DETECTION_CONTROL}}</label>
+                            <label for="PreventionControl">{{vm.vari[0].PREVENTION_CONTROL}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm uppercase" list="bLocationMRUList" ng-model="vm.findForm.preventionControlCode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.preventionControl"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>

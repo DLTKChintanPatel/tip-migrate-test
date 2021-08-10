@@ -1,4 +1,4 @@
-// LINT_TAG 209C1A3F862BEA1CCDEE014D6634618C5995595C61EF59E3B7BAB0A3C1C8523E
+// LINT_TAG D1EFB05FD14B175D480B08C32E3F146C95CCCCF1CB2DE03DDD419B78E1B269EE
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -122,7 +122,16 @@ class ApqIdentificationController extends AdvProductQualityController {
                 this.setScreenViewOnly();
             }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.apqSupplier.isReadOnly", false));
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isIdentificationViewOnly() {

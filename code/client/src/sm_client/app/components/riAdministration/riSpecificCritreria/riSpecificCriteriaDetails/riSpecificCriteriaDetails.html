@@ -623,6 +623,13 @@
                             {{ vm.vari[0].CUSTOM }}
                         </label>                   
                     </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label ng-attr-title="{{vm.vari[0].POSITION }}">
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
+                            ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceControlCustom" ng-model="vm.critRecord.toleranceType" value="P" >
+                            {{ vm.vari[0].POSITION }}
+                        </label>                   
+                    </div>
                 </div>        
             </div>
         </div>
@@ -687,6 +694,30 @@
                         name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].POSITIVE_TOLERANCE, 'Tolerance', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:62')" />                      
                     </div>
                 </div>  
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DIM_X_MAX}}">{{vm.vari[0].DIM_X_MAX }}</label>
+                        <input type="text" ng-change="vm.charDimPropertiesChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' || vm.positionDimEnabled"
+                        ng-model="vm.critRecord.dimXMax" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>                      
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DIM_X_MIN}}">{{vm.vari[0].DIM_X_MIN }}</label>
+                        <input type="text" ng-change="vm.charDimPropertiesChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' || vm.positionDimEnabled"
+                        ng-model="vm.critRecord.dimXMin" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>                      
+                    </div>
+                </div> 
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DIM_Y_MAX}}">{{vm.vari[0].DIM_Y_MAX }}</label>
+                        <input type="text" ng-change="vm.charDimPropertiesChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' || vm.positionDimEnabled"
+                        ng-model="vm.critRecord.dimYMax" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>                      
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DIM_Y_MIN}}">{{vm.vari[0].DIM_Y_MIN }}</label>
+                        <input type="text" ng-change="vm.charDimPropertiesChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' || vm.positionDimEnabled"
+                        ng-model="vm.critRecord.dimYMin" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>                        
+                    </div>
+                </div> 
             </div>
         </div>
     </div>

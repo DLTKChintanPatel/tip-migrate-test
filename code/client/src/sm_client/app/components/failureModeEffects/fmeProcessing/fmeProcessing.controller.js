@@ -1,4 +1,4 @@
-// LINT_TAG 2530FE9B44663CED96937ADE5970C276361F7798BE27B80C58783D777D2AEE4
+// LINT_TAG DCDD0857B75414BC3C2E72594EA4DD8F56A705B331835784C44C17CE1FDFE67
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -80,7 +80,6 @@ class FmeProcessingController extends FailureModeEffectsController {
             this.initAttachmentBars();
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
-            // this.assignUILayoutDataSources(this.riskAssessmentView);
             this.assignUILayoutDataSources(this.standardView);
             this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
@@ -96,7 +95,14 @@ class FmeProcessingController extends FailureModeEffectsController {
             if (this.isProcessingViewOnly()) {
                 this.setScreenViewOnly();
             }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isProcessingViewOnly() {
@@ -697,7 +703,7 @@ class FmeProcessingController extends FailureModeEffectsController {
             },
             {
                 "id":                      "owner",
-                "elementType":             "searchableinput",
+                "elementType":             "mixedcasesearchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              false,

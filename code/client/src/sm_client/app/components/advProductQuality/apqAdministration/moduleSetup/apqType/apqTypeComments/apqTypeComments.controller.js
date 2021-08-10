@@ -1,7 +1,8 @@
-// LINT_TAG 461B79A04D8FF4CE8C586556B952BD32B0B1A124B8673AC7FF52660BC05486CE
+// LINT_TAG AA2B4575795540B880E5C927F6FC8F144815DA8C995F64DCAAE947785113DE47
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachmentBar/attachmentBar';
 
 class ApqTypeCommentsController extends ApqTypeController {
     constructor(apqTypeCommentsService, dataService, $state, apqTypeDomain, $q, $scope, $timeout, apqTypeService, messageDialogBoxService) {
@@ -10,6 +11,7 @@ class ApqTypeCommentsController extends ApqTypeController {
         this.loading = false;
         this.initializeAttachmentBar();
         this.loadApqTypeComments();
+        this.hasSavedAttachmentBars = false;
 
         this.scope.$on('APQ_TYPE_RECORD_CHANGED', (event, arg) => {
             this.initializeAttachmentBar();
@@ -34,6 +36,7 @@ class ApqTypeCommentsController extends ApqTypeController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.apqTypeAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.apqTypeAttachmentSettings ];
     }
 
     saveApqTypeAttachment(attachmentGrp) {
@@ -91,6 +94,37 @@ class ApqTypeCommentsController extends ApqTypeController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    cleanup (eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(goingToState, goingToStateParams);
+                        });
+                    }
+                }
+                if (!super.getGoingToState().includes("app.apqtype")) {
+                    this.domain.apqTypeGridData = [];
+                }
+                doLogout = false; }
+                break;
+        }
+        return doLogout;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DED84BB71BC8B43DC447E50FE861255372E09380B8F23EFEA9DE8C6D92E4A94F
+// LINT_TAG A963B317A1A0DFE77F00A45E3286E143EEA2719EE58DD8A45DCB956FE35EBCB7
 'use strict';
 import $log from 'hlog';
 
@@ -8,12 +8,13 @@ class PreventionControlDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
+        this.activeQuery = true;
         this.queryData = [];
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
-        this.currentGridResults = {};
+        this.currentGridResults = [];
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = null;
     }

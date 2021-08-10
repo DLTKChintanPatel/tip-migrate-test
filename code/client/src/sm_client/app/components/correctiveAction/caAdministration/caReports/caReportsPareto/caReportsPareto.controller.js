@@ -1,4 +1,4 @@
-// LINT_TAG 95743494AEBFA735D2E7C90218D16883F48DA13056D20802B7FF228E3745C48C
+// LINT_TAG BCD24EB1152540731DB82D2DA835C7837FD40CE828D00C5C6560A90E910F589E
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -167,39 +167,41 @@ class caReportsParetoController extends caReportsController {
             return;
         }
         let params = {
-            "caType":          types,
-            "dateCreatedFrom": this.record.dateCreatedFrom,
-            "dateCreatedTo":   this.record.dateCreatedTo,
-            //dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
-            //dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "caNumber":        this.record.caNumber != undefined ? this.record.caNumber : "",
-            "caPn":            this.record.caPn != undefined ? this.record.caPn : "",
-            "caCommodity":     this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caLocation":      this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":       this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "caDeptResp":      this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
-            "caRecNum":        this.record.caRecNum != undefined ? this.record.caRecNum : "",
-            "caPo":            this.record.caPo != undefined ? this.record.caPo : "",
+            "caType":         types,
+            "caNumber":       this.record.caNumber != undefined ? this.record.caNumber : "",
+            "caPn":           this.record.caPn != undefined ? this.record.caPn : "",
+            "caCommodity":    this.record.caCommodity != undefined ? this.record.caCommodity : "",
+            "caLocation":     this.record.caLocation != undefined ? this.record.caLocation : "",
+            "caWhoResp":      this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
+            "caDeptResp":     this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
+            "caRecNum":       this.record.caRecNum != undefined ? this.record.caRecNum : "",
+            "caPo":           this.record.caPo != undefined ? this.record.caPo : "",
             //caLn: this.record.caLn != undefined ? this.record.caLn : null,
-            "caSupplier":      this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caFactoryCode":   this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "customerNumber":  this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "minPareto":       this.record.minPareto,
-            "caContract":      this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":       this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":      this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":   this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "workCenter":      this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatus":        status,
-            "paretoOption":    this.record.paretoOption,
-            "groupBy":         this.record.groupBy,
-            "showBlank":       this.record.showBlank,
+            "caSupplier":     this.record.caSupplier != undefined ? this.record.caSupplier : "",
+            "caFactoryCode":  this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
+            "customerNumber": this.record.customerNumber != undefined ? this.record.customerNumber : "",
+            "minPareto":      this.record.minPareto,
+            "caContract":     this.record.caContract != undefined ? this.record.caContract : "",
+            "caProject":      this.record.caProject != undefined ? this.record.caProject : "",
+            "caPriority":     this.record.caPriority != undefined ? this.record.caPriority : "",
+            "caProgramcode":  this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
+            "workCenter":     this.record.workCenter != undefined ? this.record.workCenter : "",
+            "caStatus":       status,
+            "paretoOption":   this.record.paretoOption,
+            "groupBy":        this.record.groupBy,
+            "showBlank":      this.record.showBlank,
             //includeInactive: this.record.includeInactive,
-            "businessUnit":    this.userData.businessUnit,
+            "businessUnit":   this.userData.businessUnit,
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
             params.caLn = this.record.caLn;
+        }
+        if (this.record.dateCreatedFrom != undefined && this.record.dateCreatedFrom != null) {
+            params.dateCreatedFrom = this.dateToFrmtDate(this.record.dateCreatedFrom);
+        }
+        if (this.record.dateCreatedTo != undefined && this.record.dateCreatedTo != null) {
+            params.dateCreatedTo = this.dateToFrmtDate(this.record.dateCreatedTo);
         }
 
         return params;

@@ -1,18 +1,16 @@
-// LINT_TAG A520EF3105B608F51AE5C29F2BD2F0ADC46FD9FF87C7F42D1D2290FE9CC46A03
+// LINT_TAG CB640A8157B01A2C401CED27D11366F291720C7F8F29EEDC4D0AA1A31F79B919
 'use strict';
 import $log from 'hlog';
 import FailureModeController from '../failureMode.controller';
 
 class FailureModeFormViewController extends FailureModeController {
-    constructor(failureModeFormViewService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $location, $timeout, failuremodeservice, messageDialogBoxService) {
-        super(failureModeFormViewService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(failureModeFormViewService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(failureModeFormViewService, dataService, $state, failuremodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.failureModeFormViewService = failureModeFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.failureModeService = failuremodeservice;
         this.domain = failuremodedomain;
 
         this.record = {};
@@ -33,8 +31,8 @@ class FailureModeFormViewController extends FailureModeController {
             if (self.record.failureMode && self.record.failureMode != "") {
                 self.saveData(self.record);
             } else {
-                self.messageDialogBoxService.show(self.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.timeout(() => {
+                self.messageDialogBoxService.show(self.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    self.timeout(() => {
                         $('#failureMode').focus();
                     }, 100);
                 });
@@ -44,7 +42,6 @@ class FailureModeFormViewController extends FailureModeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-            self.record = [];
             self.record = {
                 "businessUnit": self.userData.businessUnit,
             };
@@ -56,7 +53,7 @@ class FailureModeFormViewController extends FailureModeController {
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.messageDialogBoxService.show(self.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(self.getVariMessage('SAVE_DATA_WARNING'), self.enums.MESSAGE_DIALOG_BOX.OK);
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

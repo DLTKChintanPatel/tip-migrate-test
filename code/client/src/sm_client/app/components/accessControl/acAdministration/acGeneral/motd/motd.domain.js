@@ -1,4 +1,4 @@
-// LINT_TAG 566F7601AE6EC51ACB7F14F952307BD2BEDFD18A1CEE4431747936A895770123
+// LINT_TAG 97784B2DE2D489BB21EC6E61749C2BD48A658C001D6460E94C95865301B9298A
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,9 @@ class MotdDomain {
         this.accessType = "";
         this.readOnly = false;
         this.allAttachmentBarSettings = [];
+        this.assetTypeStockRoomList = [];
+        this.gtAccessList = [];
+        this.hideCheckAllBtn = false;
     }
 
     clear () {
@@ -27,6 +30,10 @@ class MotdDomain {
 
     dumpToLog () {
         $log.info( 'motdDomain ', MOTD.get( this ) );
+    }
+
+    getStockRoomDetailDescription(gtAccess) {
+        return gtAccess.gtype + " " + gtAccess.stockRoom + " - " + (gtAccess.gtTypeDesc != null ? gtAccess.gtTypeDesc : "");
     }
 
     static factory () {

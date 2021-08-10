@@ -1,4 +1,4 @@
-// LINT_TAG D4A9888513007512CBD5E17E61BFEFCB9D1FBF3EDF833C7761062CB4116E7A96
+// LINT_TAG DAB37A4FBAA084C6D696AA5B5C7C9E6E05CD20F73F9D61C506C9F6AFB3BD1579
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -195,19 +195,34 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "dataField":    'gdtPrimary',
+            "caption":      lang.GDT,
+            "cellTemplate": function (cellElement, cellInfo) {
+                cellElement.append("<div>" + cellInfo.text + "</div>")
+                    .css("font-family", "verisurfgdt");
+            },
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
             "minWidth":     '100',
             "dataField":    'measure',
             "dataType":     'string',
             "caption":      lang.VARIABLE_ACTUAL,
-            "cellTemplate": function ( container, options ) {
-                if (options.data.measure != null && options.data.minDecimalPrecision != null) {
-                    container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
+            "allowEditing": allowEdit,
+            "cellTemplate": function (container, options) {
+                if (options.data.measure) {
+                    container.append(`${Number(options.data.measure).toFixed(options.data.minDecimalPrecision)} `);
                 } else {
-                    container[0].innerText = options.data.measure;
+                    container.append(`${""} `);
                 }
-                if ( options.data.measurementType == 'A' ) {
+                if (options.data.measurementType == 'A') {
                     container.addClass('readonly');
                 } else if (options.data.measurementType == 'V') {
+                    if (options.data.gdtPrimary == '#' && !thisScope.isNullOrEmptyString(options.data.charDimensionProperties)) {
+                        container.append(thisScope.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp(${options.rowIndex})"></i>`)(thisScope.scope));
+                    }
                     if (options.data.measure !== null && options.data.measure !== undefined) {
                         if (!options.data.isMeasurementFailed) {
                             container.addClass('tip-green-background');
@@ -216,8 +231,7 @@ class ReceivingInspectionCriteriaService {
                         }
                     }
                 }
-            },
-            "allowEditing": allowEdit
+            }
         },
         {
             "alignment":    'center',

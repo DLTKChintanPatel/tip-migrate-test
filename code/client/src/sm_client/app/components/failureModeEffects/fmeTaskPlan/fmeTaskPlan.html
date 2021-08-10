@@ -25,12 +25,16 @@
                     ng-mousedown="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
-                    ng-click="vm.openFmeTaskCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.canCreateCa()"
+                    ng-mousedown="vm.openFmeTaskPlanRecordsForCaModal()">{{vm.vari[0].CREATE_CA}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
-                    ng-click="vm.clickDelete()">{{vm.vari[0].DELETE_TASKS}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly || vm.fmeRecord.fmeStatus != 'WP'"
+                    ng-click="vm.insertTask()">{{vm.vari[0].INSERT_SINGLE_TASK}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly || vm.fmeRecord.fmeStatus != 'WP'"
+                    ng-click="vm.clickDelete()">{{vm.vari[0].DELETE_SINGLE_TASK}}</button>
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()"

@@ -1,4 +1,4 @@
-// LINT_TAG 361364C9F1A1E1D1033D1BAA253FCF389D7359248903F01A67F650952159563
+// LINT_TAG D75F2F66886C39BDD440247EF0E279B6400710F8486B30315228256EC0CE4886
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -363,7 +363,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
     clickComplete() {
         let row = this.getSelectedRow();
         if (row) {
-            if (row.isHeader == "T" && !this.isAssociatedTaskPlansOfHeaderCompleted(row)) {
+            if (row && row.isHeader == "T" && !this.isAssociatedTaskPlansOfHeaderCompleted(row)) {
                 this.showMessageBox('ONE_OR_MORE_TASKS_ASSOCIATED_TO_THIS_HEADER_TASK_ARE_NOT_COMPLETE', this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (row.riskAssessmentReq == "T" && (!row.riskAssessmentLevel || row.riskAssessmentLevel == "" || row.riskAssessmentLevel == undefined)) {
                 this.showMessageBox('RSK_ASSESSMENT_EVALUATION_REQUIRED_FOR_TASK', this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -951,7 +951,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
     draggingAllowed(self, draggingIndex, targetIndex) {
         let index;
         for (index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index += 1) {
-            if (self.apqTaskPlanGridData[index].isHeader === "T") {
+            if (self.apqTaskPlanGridData[index] && self.apqTaskPlanGridData[index].isHeader === "T") {
                 return false;
             }
         }

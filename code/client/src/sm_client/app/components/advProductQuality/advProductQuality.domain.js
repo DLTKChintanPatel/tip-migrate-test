@@ -1,4 +1,4 @@
-// LINT_TAG B79C18BE77D69755FEAA144C7C23BA33C7FF4C5DA1865269D2BAC8692E5FCD24
+// LINT_TAG 2DCCEDA95428D4520D4E0276B34CD13AC71B82AA2C120355354A3A8CCC2329DC
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +36,7 @@ class AdvProductQualityDomain {
         this.subscribedRecords = [];
         this.showTaskPlanningDetail = false;
         this.apqTaskPlanGridData = [];
+        this.allAttachmentBarSettings = [];
     }
 
     getProcessEnabled () {

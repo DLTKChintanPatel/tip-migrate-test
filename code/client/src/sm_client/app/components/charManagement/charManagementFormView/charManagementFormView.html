@@ -7,9 +7,9 @@
                         <i id="autoScanCircle" class="fa fa-circle pull-right" style="font-size:24px;color:red;margin-top: 10px;"></i>
                     </div>
                     <div class="col-sm-9">
-                        <button class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly" type="button" name="button" ng-click="vm.autoScan()">
+                        <button class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
                             {{vm.autoScanLabel}}</button>
-                        <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly" type="button" name="button" ng-click="vm.manualScanToggle()">
+                        <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing" type="button" name="button" ng-click="vm.manualScanToggle()">
                             {{vm.manualScanLabel}}</button>
                     </div>
                 </div>
@@ -20,7 +20,7 @@
                 <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.default()">
                         {{vm.vari[0].DEFAULT}}</button>
-                    <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.complete()">
+                    <button class="btn btn-sm btn-primary" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
                         {{vm.vari[0].COMPLETE}}</button>
                 </div>
                 <div class="col-sm-2" style="margin-left: 0px;margin-right: 0px">
@@ -30,7 +30,7 @@
             </div>
         </div>   
     </div>
-    <div class="row" style="margin-top: 50px;" ng-if="vm.charManagementRecord">
+    <div class="row" style="margin-top: 50px;">
         <div id="tab_identification" class="col-md-12"> 
             <div class="fixed-footer-button" ng-show="!vm.charDimensionPaneVisible">
                 <canvas id="cornerPan"></canvas>
@@ -195,34 +195,34 @@
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-4">
-                            <label class="pull-right">{{vm.vari[0].DIA_Y_MAX}}</label>
+                            <label class="pull-right">{{vm.vari[0].DIM_Y_MAX}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.diaYMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimYMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-4">
-                            <label class="pull-right">{{vm.vari[0].DIA_Y_MIN}}</label>
+                            <label class="pull-right">{{vm.vari[0].DIM_Y_MIN}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.diaYMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimYMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-4">
-                            <label class="pull-right">{{vm.vari[0].DIA_X_MAX}}</label>
+                            <label class="pull-right">{{vm.vari[0].DIM_X_MAX}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.diaXMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimXMax" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" ng-if="vm.currentBubbleRow.toleranceType == 'P'">
                         <div class="col-sm-4">
-                            <label class="pull-right">{{vm.vari[0].DIA_X_MIN}}</label>
+                            <label class="pull-right">{{vm.vari[0].DIM_X_MIN}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.diaXMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
+                            <input type="text" ng-change="vm.charDimModified()" ng-model="vm.currentBubbleRow.dimXMin" ng-disabled="!vm.charDimEnabled" class="form-control"/>
                         </div>
                     </div>
                 </div>
@@ -472,7 +472,7 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_EXPIRES}}">{{vm.vari[0].DATE_EXPIRES }}</label>
-                                            <input type="date" ng-model="vm.dateExpires" ng-disabled="vm.isScreenReadOnly || vm.charManagementRecord.periodType != 'E'" class="form-control"
+                                            <input type="date" ng-model="vm.charManagementRecord.dateExpires" ng-disabled="vm.isScreenReadOnly || vm.charManagementRecord.periodType != 'E'" class="form-control"
                                             ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataModified()"/>                
                                         </div>
                                     </div>       

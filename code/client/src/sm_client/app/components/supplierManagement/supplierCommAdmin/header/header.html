@@ -7,7 +7,7 @@
                     <label for="headerLines" >{{vm.vari[0].BLANK_LINES_IN_HEADER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" validate-number class="form-control input-sm" id="headerLines" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.dfltLinesHeader" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].BLANK_LINES_IN_HEADER, 'In_Header', '0c757db87b8b180283343a4c8654f9f90ea80aa04a9c5ce4a6955dc1b7262bed:0')">
+                    <input type="number" onkeypress="if(event.charCode == 46 || this.value.length >= 10){return false;}" max="9999999999" min="0" class="form-control input-sm" id="headerLines" ng-disabled="vm.supplierCommAdminService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.supplierCommAdminService.commAdminData.dfltLinesHeader" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].BLANK_LINES_IN_HEADER, 'In_Header', '0c757db87b8b180283343a4c8654f9f90ea80aa04a9c5ce4a6955dc1b7262bed:0')">
                 </div>
             </div>
             <div class="col-sm-12">
