@@ -1068,14 +1068,14 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED, \n"); //91
         sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n");
         sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2, \n");
-        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY, \n");
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); //95
-        } else {
-            sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); //95
+        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY \n");
+        if (!"S".equals(inspOrigin)) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); //95
+            } else {
+                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); //95
+            }
         }
-
-
         sql.append(String.format("FROM %s RES \n", resultTable));
         sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
         sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RES.CRIT_SN AND RI_CRITERIA.CRIT_REV = RES.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
@@ -1086,7 +1086,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(String.format("AND RES.%s = :risn \n", snField));
         sql.append("ORDER BY CRIT_CODE_ORDER ASC ");
 
-        logger.debug("getRiCriteriaRecores: " + sql.toString());
+        logger.debug("getRiCriteriaRecords: " + sql.toString());
 
         NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -1262,7 +1262,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMinimumNumberToolsRequired(!isNull(item[93]) ? Long.valueOf(((Number)item[93]).toString()) : null);
             }
             dto.setGdtPrimary((String) item[94]);
-            if (!isNull(item[95])) {
+            if ((!"S".equals(inspOrigin)) && (!isNull(item[95]))) {
                 dto.setCharDimensionProperties((String) item[95]);
             }
 
