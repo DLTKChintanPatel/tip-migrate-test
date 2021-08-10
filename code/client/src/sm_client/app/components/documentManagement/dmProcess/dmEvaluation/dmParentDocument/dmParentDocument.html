@@ -9,7 +9,7 @@
                         ng-disabled="!vm.allowCheckIn()">{{vm.vari[0].CHECK_IN}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.undoCheckOut()"
                         ng-disabled="!vm.allowUndoCheckout()">{{vm.vari[0].UNDO_CHECK_OUT}}</button>
-                    <span ng-if="vm.useSecuredFileSystemAccess()"><label>{{vm.vari[0].PREFERRED_CHECK_OUT_DIRECTORY}}:</label> {{vm.domain.dmData.dmType.defaultDocPath}}</span>
+                    <span ng-if="vm.useSecuredFileSystemAccess()" ng-attr-title="{{vm.vari[0].IT_IS_PREFERRED_THAT_ALL_DOCUMENTS_CHECKED_OUT_FOR_THIS_DM_TYPE_USE_THIS_DIRECTORY}}"><label>{{vm.vari[0].PREFERRED_CHECK_OUT_DIRECTORY}}:</label> {{vm.domain.dmData.dmType.defaultDocPath ? vm.domain.dmData.dmType.defaultDocPath : vm.vari[0].NOT_SPECIFIED}}</span>
                 </div>
                 <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isFromUIConfiguration" ng-click="vm.viewDocFamily()">{{vm.vari[0].VIEW_DOCUMENT_FAMILY}}</button>
