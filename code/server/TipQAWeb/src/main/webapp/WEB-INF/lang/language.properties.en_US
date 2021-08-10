@@ -10873,3 +10873,16 @@ INSERT_SINGLE_TASK=Insert Task
 DELETE_SINGLE_TASK=Delete Task
 INVALID_DATE_ACTION_DUE = Please enter a valid Date Action Due before continuing
 LAST_PM_DATE = Last PM Date
+UPDATE_TRACEABLE_CONFIGURATION = Update Traceable Configuration
+TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION = A Traceable Configuration exists containing this Lower Level Part Number / Serial Number Combination (%1% / %2%).
+PLEASE_SELECT_AN_OPTION_FROM_THE_FOLLOWING_LIST = Please select an option from the following list.
+REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION = Remove the Lower Level Serial Number (%1%) from the Configuration.
+REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION = Remove and Replace the Lower Level Serial Number (%1%) from the Configuration.
+REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION = Remove and Replace the Lower Level Part Number / Serial Number (%1% / %2%) from the Configuration.
+DO_NOT_UPDATE_THE_CONFIGURATION_AT_THIS_TIME = Do not Update the Configuration at this Time.
+REPLACEMENT_SERIAL_NUMBER = Replacement Serial Number
+REPLACEMENT_PART_NUMBER = Replacement Part Number
+ASSOCIATED_UPPER_LEVEL_TRACEABLE_CONFIGURATION_IS_LOCKED_AND_CANNOT_BE_UPDATED = The associated Upper Level Traceable Configuration is locked for editing and cannot be updated at this time
+PLEASE_ENTER_A_REPLACEMENT_SERIAL_NUMBER_BEFORE_CONTINUING = Please enter a Replacement Serial Number before continuing
+PLEASE_ENTER_A_REPLACEMENT_PART_NUMBER_BEFORE_CONTINUING = Please enter a Replacement Part Number before continuing
+
