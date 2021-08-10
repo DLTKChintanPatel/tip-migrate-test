@@ -1,4 +1,4 @@
-// LINT_TAG FC0DB35A05B7D16135B72584E38E37CE4C465E1032BAD41A8F3323DE84FCC771
+// LINT_TAG 7EDE82A3E270E9668E7B0E90BFE873025BFF7AFF78D594581F68C0760FF08F4D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -282,8 +282,10 @@ public class CharManagementService {
                     setIpCriteriaApproval(ipCriteria, ipSetup, curDate);
                     inspectionDAO.saveOnlyIpCriteriaAndHist(session, ipCriteria, true);
                     criteriaToBubble.put(ipCriteria.getCritCode(), bubble.getBubbleNo());
-                    bubble.setBubbleState("C");
-                    charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate));
+                    if (i == 0) {
+                        bubble.setBubbleState("C");
+                        charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate));
+                    }
                     criteriaList.add(ipCriteria);
                 }
             }
