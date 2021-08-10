@@ -9308,6 +9308,11 @@ public class ReceivingInspectionService {
                                             List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface, boolean bypassValidationCheck) throws Exception {
 
         RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
+        List<String> buList = new ArrayList<>();
+        buList.add(riRecord.getBusinessUnit());
+        if (gBusinessUnit.getParentBu() != null) {
+            buList.add(gBusinessUnit.getParentBu());
+        }
         if(!bypassValidationCheck) {
             boolean receiverValidated = validateReceiverForAutomation(riRecord, riSetup, gBusinessUnit);
             if (!receiverValidated) {
@@ -9316,6 +9321,7 @@ public class ReceivingInspectionService {
         }
         Session session = sessionFactory.getCurrentSession();
         List<RiTransact> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), gBusinessUnit.getBusinessUnit());
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
         if (tlist != null && !tlist.isEmpty()) {
             //This should have happened only if traceability is coming from host
             for (RiTransact item : tlist) {
@@ -9358,6 +9364,19 @@ public class ReceivingInspectionService {
             riRecord.setApprovedBy("system");
             riRecord.setRiApproved("T");
             riRecord.setDateApproved(now);
+        }
+        //set default location Accrept
+        if (!isNull(itemMaster)) {
+            if (!isNullorEmpty(itemMaster.getDfltLocationAccept())) {
+                riRecord.setLocationAccept(itemMaster.getDfltLocationAccept());
+            } else {
+                if (!isNullorEmpty(riRecord.getWarehouse())) {
+                    List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), buList);
+                    if (warehouseList != null && warehouseList.size() > 0) {
+                        riRecord.setLocationAccept(warehouseList.get(0).getLocationAccept());
+                    }
+                }
+            }
         }
         receivingDAO.saveRiRecord(session, riRecord);
         nonconformanceService.processRIRecordTraceableConfigurationUpdate(riRecord, session);
