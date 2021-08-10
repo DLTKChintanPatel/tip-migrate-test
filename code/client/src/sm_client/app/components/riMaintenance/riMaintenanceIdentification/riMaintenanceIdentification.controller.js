@@ -1,4 +1,4 @@
-// LINT_TAG 37C34B8B1F463EB25C26A8D94230797F1DDFCE14B0CE50BDDC5D56901074B780
+// LINT_TAG 7D3759B45BF3E3DDCF34A38BE5DA0C4C32447F47F5D9EE874928F9A6C39F112D
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -1639,8 +1639,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "WAREHOUSE",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
-                "drawRedBorder":           false,
+                "isRequired":              false, // this.domain.riSetup.warehouseValidate == 'V',
+                "drawRedBorder":           this.domain.drawRedBorderRiIdent['warehouse'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               8,
                 "bindValue":               "warehouse",
