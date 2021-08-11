@@ -1,4 +1,4 @@
-// LINT_TAG 9078770E3ADAF29BF750ECC1ACA87AFF082E277E37CEFC5E5DA0F77EED011477
+// LINT_TAG 4D0FFB275E8FD4C535FBDEF7E65B863B5E3F66F3F9B481E884C8552CA633280
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -199,6 +199,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.NcActionHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
@@ -8440,5 +8441,19 @@ public class NonconformanceService {
             filteredSerialList.add(serial);
         }
         return filteredSerialList;
-            }
-        }
+    }
+
+    public NcActionHistoryResponseDTO updateActionHistory(NcActionHistoryRequestDTO request) {
+        NcActionHistoryResponseDTO response = new NcActionHistoryResponseDTO();
+        NcAging ncAging = request.getNcAging();
+        ncAging.setAgingMtsn(memosDAO.updateMemo(
+                "NC",
+                request.getActionHistoryComments(),
+                request.getBusinessUnit(),
+                ncAging.getAgingMtsn()));
+
+        nonconformanceDAO.saveOrUpdate(ncAging);
+        response.setNcAging(ncAging);
+        return response;
+    }
+}
