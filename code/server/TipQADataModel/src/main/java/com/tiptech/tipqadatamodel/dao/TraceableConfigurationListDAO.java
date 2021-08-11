@@ -1,4 +1,4 @@
-// LINT_TAG 11C8B64F9A97BC56F9FE3ED5AB8907009933AF30CFEC146C5B40E218767A928B
+// LINT_TAG 67888C1DA24C6051A44F7AF76D5613011935398335244312EAD69E79AB7D743F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1012,4 +1012,25 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return query.list();
     }
 
+    public List<SnUpperLevel> getUpperLevelListForUpdateFromNc(List<String> serialNumList, String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "ulSerialNumber", serialNumList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "isConfigComplete", "F"));
+        List <SnUpperLevel> response = queryList(SnUpperLevel.class, conditions);
+        return response;
+    }
+
+    public List<SnLowerLevel> getLowerLevelForUpdateTcFromNc(long ulsn, BigDecimal ulRev, String serialNumber, String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", ulsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llSerialNumber", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List <SnLowerLevel> response = queryList(SnLowerLevel.class, conditions);
+        return response;
+    }
 }

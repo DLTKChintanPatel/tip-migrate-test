@@ -3960,12 +3960,12 @@ public class ReceivingInspectionService {
     }
 
     @Transactional
-    public BaseDTO deleteRiRecord(RiRecordDeleteRequestDTO req) throws Exception {
+    public BaseDTO deleteOrReactivateRiRecord(RiRecordDeleteRequestDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
         RiRecord record = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         if(!isNull(record)) {
-            record.setRStatus("I");
+            record.setRStatus(req.getrStatus());
             receivingDAO.saveRiRecord(session, record);
         } else {
             response.setMessage("RECORD_NOT_FOUND");

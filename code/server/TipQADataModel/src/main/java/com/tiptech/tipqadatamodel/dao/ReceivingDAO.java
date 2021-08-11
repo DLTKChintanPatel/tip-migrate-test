@@ -1521,7 +1521,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE, \n");
         sql.append("  G_ITEM_MASTER.MODEL_NUMBER, \n");
         sql.append("  RI_RECORD.DATE_APPROVED, \n");
-        sql.append("  RI_RECORD.APPROVED_BY \n");
+        sql.append("  RI_RECORD.APPROVED_BY, \n");
+        sql.append("  RI_RECORD.R_STATUS \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1822,6 +1823,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setModelNumber((String)item[95]);
             dto.setDateApproved((Date)item[96]);
             dto.setApprovedBy((String)item[97]);
+            dto.setrStatus((String)item[98]);
             results.add(dto);
         }
 
