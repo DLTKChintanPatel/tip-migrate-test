@@ -468,14 +468,14 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T}}</label>
-                                    <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.critRecord.allowAttributeSpecs == 'T' || vm.isScreenReadOnly"
+                                    <select class="form-control" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.critRecord.allowAttributeSpecs == 'T' || vm.isScreenReadOnly"
                                     ng-focus="vm.helpModalListener(vm.vari[0].GD_AND_T, 'GD_T', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:51')">
                                         <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                    <input type="text" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs == 'T' || vm.isScreenReadOnly" class="form-control" 
+                                    <input type="text" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs == 'T' || vm.isScreenReadOnly" class="form-control" 
                                     ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:52')" />
                                     <!-- ng-class="{'required-field': vm.drawRedBorder}" readonly /> -->
                                 </div>

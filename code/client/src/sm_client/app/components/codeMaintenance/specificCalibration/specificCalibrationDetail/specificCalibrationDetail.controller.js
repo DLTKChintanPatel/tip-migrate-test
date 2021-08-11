@@ -1,4 +1,4 @@
-// LINT_TAG 5AA472F308D82D6BF4DD5852641E76C7D57F13D80A3B928F54D6D63D749D5AE
+// LINT_TAG 37ADEC474C04675F6F0872D304BF020F0E27308BA013508E3206366F71D20B88
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -415,8 +415,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
-        this.measurementReqDisable = true;
-        this.measurementShowDisable = true;
+        this.measurementReqDisable = false;
+        this.measurementShowDisable = false;
         this.critRecord = this.specificcalibrationdomain.modifiedCritRecord ? angular.copy( this.specificcalibrationdomain.modifiedCritRecord ) : angular.copy( this.specificcalibrationdomain.selectedListRow );
         if ( this.critRecord ) {
             this.specificcalibrationdomain.toolNum = this.critRecord.toolNum;

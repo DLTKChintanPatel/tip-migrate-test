@@ -1,4 +1,4 @@
-// LINT_TAG 5B9B233C0A4450C4B37AE9AA288E18F2804CD4E5AF81C727DFA2E81ACC78619E
+// LINT_TAG 7E72351B25566162C0B59F96940EAE7F49D6FB2767B1D4DE52CCEE2580B0CC3A
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -183,42 +183,45 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 angular.element('#specificCalibrationQueryWarningMess').modal('show');
             } else {
                 this.critRecord = data.gtCalCriteriaList[0];
+
+                this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
+                this.measurementReqDisable = false;this.measurementShowDisable = false;
+                this.specMinDisable = true;this.negativeToleranceDisable = true;this.targetDisable = true;
+                this.bilateralToleranceDisable = true;this.specMaxDisable = true;this.positiveToleranceDisable = true;
+                if ( this.critRecord ) {
+                    this.critDate = this.frmtDateToDate( this.critRecord.critDate );
+                    this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
+                    this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
+                    this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
+                    this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
+                    this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
+                    this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+                    this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
+                    this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
+                    this.classCodeChanged();
+                    this.skillLevelChanged();
+                    //this.enableDisableFrequencyFields();
+
+                    if (this.critRecord.measurementReq == "T") {
+                        this.toleranceControlDisable = false;
+                    }
+                    this.handleTolearenceTypeSelection();
+                    if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
+                        this.loadInstructionMemoText();
+                    }
+                    this.updateHeaderInfo( this.critRecord );
+                    this.numberRowsPerPiece = this.critRecord.preloadQtyType == "S" ? false : true;
+                } else {
+                    this.defaultcalibrationdomain.deleteDisable = true;
+                    this.updateHeaderInfo();
+                }
+                this.manageScreenAccess();
+                this.getValue();
+                setTimeout( function () {
+                    self.dataLoading = false;
+                }, 300 );
             }
         });
-
-        this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
-        this.measurementReqDisable = true;this.measurementShowDisable = true;
-        this.specMinDisable = true;this.negativeToleranceDisable = true;this.targetDisable = true;
-        this.bilateralToleranceDisable = true;this.specMaxDisable = true;this.positiveToleranceDisable = true;
-        this.critRecord = this.defaultcalibrationdomain.modifiedCritRecord ? angular.copy( this.defaultcalibrationdomain.modifiedCritRecord ) : angular.copy( this.defaultcalibrationdomain.selectedListRow );
-        if ( this.critRecord ) {
-            this.critDate = this.frmtDateToDate( this.critRecord.critDate );
-            this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
-            this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
-            this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
-            this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
-            this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
-            this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
-            this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
-            this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
-            this.classCodeChanged();
-            this.skillLevelChanged();
-            //this.enableDisableFrequencyFields();
-            this.handleTolearenceTypeSelection();
-            if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
-                this.loadInstructionMemoText();
-            }
-            this.updateHeaderInfo( this.critRecord );
-            this.numberRowsPerPiece = this.critRecord.preloadQtyType == "S" ? false : true;
-        } else {
-            this.defaultcalibrationdomain.deleteDisable = true;
-            this.updateHeaderInfo();
-        }
-        this.manageScreenAccess();
-        this.getValue();
-        setTimeout( function () {
-            self.dataLoading = false;
-        }, 300 );
     }
 
     manageScreenAccess () {
