@@ -1,4 +1,4 @@
-// LINT_TAG 41A6D2B85C332101A4126446C8E32E369BC1CAC01D80DD5CC88EE6D57C137EC4
+// LINT_TAG B9CE4772D94E964D2095B155B26E74D1F8143BD778386D5D7B3D5348599BCD5C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -146,7 +146,7 @@ class PersonnelIdFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'firstInitial',
-                "caption":   lang.FIRST_INITIAL,
+                "caption":   lang.MIDDLE_INITIAL,
             },
             {
                 "alignment": 'center',

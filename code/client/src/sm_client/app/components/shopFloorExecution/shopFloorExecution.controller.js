@@ -3414,14 +3414,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     firstRecordDataCapture(groupManagementInfo, isFromSfeInstruction) {
-        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0) {
+        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch) {
             this.domain.currentSelectedBatchIndex = 0;
             this.setRecordDataCapture(groupManagementInfo, isFromSfeInstruction);
         }
     }
 
     lastRecordDataCapture(groupManagementInfo, isFromSfeInstruction) {
-        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1)) {
+        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch) {
             this.domain.currentSelectedBatchIndex = this.domain.batchList.length - 1;
             this.setRecordDataCapture(groupManagementInfo, isFromSfeInstruction);
         }
@@ -3473,11 +3473,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allowPrevDataCapture () {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0);
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch);
     }
 
     allowNextDataCapture () {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1));
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch);
     }
 
     loadShopRecordToolsData(openShopDataModal, groupManagementInfo) {

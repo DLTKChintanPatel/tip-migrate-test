@@ -1,4 +1,4 @@
-// LINT_TAG E303389D0FC78B76BAFC596FE8898D9CC1C6175CCBF2C5E7B026CD847BEE42D3
+// LINT_TAG C1ADEA8EA2C0B6B09C3873DBCB9A18B6A755A7B0DBCFFE0D1F487683E6FAC872
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6161,8 +6161,8 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
-    deleteRiRecord(params) {
-        return this.doPut("ri/deleteRiRecord", params);
+    deleteOrReactivateRiRecord(params) {
+        return this.doPut("ri/deleteOrReactivateRiRecord", params);
     }
 
     saveRITransactList(params) {
@@ -10437,6 +10437,14 @@ class DataService {
 
     importBuSettings(file, overwriteSettings, businessUnit) {
         return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
+    }
+
+    getUpperLevelListForUpdateFromNc(params) {
+        return this.doPut("tc/getUpperLevelListForUpdateFromNc", params);
+    }
+
+    updateTraceableConfigurationFromNc(params) {
+        return this.doPut("tc/updateConfigurationFromNc", params);
     }
 
     static factory($q, $http, restService) {

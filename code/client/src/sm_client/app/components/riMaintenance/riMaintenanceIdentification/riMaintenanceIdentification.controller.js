@@ -1,4 +1,4 @@
-// LINT_TAG 7D3759B45BF3E3DDCF34A38BE5DA0C4C32447F47F5D9EE874928F9A6C39F112D
+// LINT_TAG B1D3E494B1E64D267950AC9F78D7D43FCF71C58E47D343A6F1456A8196C06836
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -107,7 +107,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     initializeRiIdentificationFields() {
-        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI));
+        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.domain.isRecordInactive());
         this.initializeUILayout();
     }
 

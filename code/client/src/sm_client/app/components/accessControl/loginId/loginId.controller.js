@@ -1,4 +1,4 @@
-// LINT_TAG 9D246DEDD84B803E4C0A447B84771EBB394F6965F7AF3873C3A846C5B334D3BC
+// LINT_TAG 21BB126E5FDED6E552672B5BB98AD6D435C975D39394242B800926606CA5235E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -877,6 +877,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentSelectedLoginIdDetail.email = selectedRowData.email;
             this.domain.currentSelectedLoginIdDetail.inspStampId = selectedRowData.inspStampId;
             this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit = selectedRowData.businessUnit;
+            this.domain.currentSelectedLoginIdDetail.firstInitial = selectedRowData.firstInitial;
             this.domain.loginIdDataModified = true;
             this.dataModified();
         }
