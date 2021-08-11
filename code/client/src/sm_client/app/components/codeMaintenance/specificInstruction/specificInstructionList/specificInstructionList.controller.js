@@ -1,4 +1,4 @@
-// LINT_TAG D89EB34FCFC782C07916529755CAA976C293C76B288913361461F3174525960C
+// LINT_TAG BAA8D728C3949C0EECB64BB6D9C3D6F209E7C6CA1AFE3DADF6142E1EA58ADA5A
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -96,16 +96,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
             "store":    this.domain.specificInstructionGridData.slice(),
             "paginate": false
         });
-    }
-
-    canCreateSpecificInstruction() {
-        return !(
-            this.domain.accessType != 'E' ||
-            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
-            (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
-            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-        );
     }
 
     canEditSpecificInstruction() {

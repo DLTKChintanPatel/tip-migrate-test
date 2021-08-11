@@ -1,4 +1,4 @@
-// LINT_TAG E054F7711C03FA212DE2B7ECB3989D8508782F329E3D84BC01D493719A05BF4A
+// LINT_TAG 5DBEED255DD51EE11E72A4FB429EB38DB92945F478E5AB7D2AA4A071F2887425
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -170,6 +170,11 @@ class OperationFindFormController extends ComponentController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.operationListGridData = data.data.operationList;
+                    if (lookupParams.filteringOpMethod && lookupParams.filteringOpMethod.length > 0) {
+                        this.operationListGridData = this.operationListGridData.filter(item => {
+                            return lookupParams.filteringOpMethod.includes(item.launchExternalType);
+                        });
+                    }
                     if (!this.operationListGridData || !(this.operationListGridData.length > 0)) {
                         this.isOKDisabled = true;
                     }

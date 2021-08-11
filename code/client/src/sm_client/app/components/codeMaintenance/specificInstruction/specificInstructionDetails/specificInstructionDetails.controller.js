@@ -1,4 +1,4 @@
-// LINT_TAG C4A34AAA9ED720D75269161D88E150B693ADB59AC6DD85871EBFFB7BB756C9C1
+// LINT_TAG 28F39DE22FB8065CD7FE3CEAC68C0A3BE1016F65D1BD5FB9C87B03BF7C931498
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -356,7 +356,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     initializeVariables () {
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
         this.domain.deleteDisable = false;
         this.domain.isCopyHeaderDisable = false;
         this.domain.reactivateDisable = false;
@@ -372,16 +372,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.loadSpecificInstrucion();
     }
 
-    canCreateSpecificInstruction() {
-        return !(
-            !this.domain.accessType != 'E' ||
-            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
-            (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E') ||
-            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-        );
-    }
-
     checkForEditable () {
         this.screenIsViewOnly = false;
         if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ) {
@@ -395,7 +385,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
                 || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
                 || (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
-                || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest());
+                || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
+                || !this.canEditSpecInst();
             $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
             this.domain.recreateDisable = this.domain.accessType != 'E' || this.screenIsViewOnly;
@@ -621,7 +612,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             this.auditTrailCustomDataCaptureView = data.elements;
                             this.buildCustomDataElements(true);
                         }
-                        this.domain.cancelDataModified();
+                        this.domain.cancelDataModified(this);
                     }
                 });
             }
@@ -748,11 +739,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                         self.specificInstructionRecord.specificInstruction = angular.copy(data.memoHtml);
                         self.loadElements();
-                        self.domain.cancelDataModified();
+                        self.domain.cancelDataModified(self);
                     } );
             } else {
                 self.specificInstructionRecord.specificInstruction = '';
-                self.domain.cancelDataModified();
+                self.domain.cancelDataModified(self);
             }
             this.timeout(() => {
                 if (this.screenIsViewOnly) {
@@ -834,7 +825,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         //this.loadSpecificInstrucion();
                         this.checkForEditable();
                         this.domain.isSpecficInstructionAddToPlan = false;
-                        this.domain.cancelDataModified();
+                        this.domain.cancelDataModified(this);
                     }
                 } );
             }
@@ -1118,7 +1109,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.assignUILayoutDataSources(this.customDataCaptureView);
                         this.buildCustomDataElements(false);
                     }
-                    this.domain.cancelDataModified();
+                    this.domain.cancelDataModified(this);
                 }
             });
         }
@@ -1168,9 +1159,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 element.append(html);
                 html = self.$compile(html)(self.$scope);
             }
-            self.domain.cancelDataModified();
+            self.domain.cancelDataModified(self);
         }
-        this.domain.cancelDataModified();
+        this.domain.cancelDataModified(this);
     }
 
     updateSpecificInstructionGridData () {
