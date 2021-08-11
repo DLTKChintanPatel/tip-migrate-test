@@ -1,10 +1,11 @@
-// LINT_TAG FD6771BFE1D9BB5BF5C20B7BA2A7E989D18A4503CDDCC6888A2A9224C3D69E89
+// LINT_TAG 77541F411E20A309E692B9750DEA2C2FC19E5EB7E68AB4F6BC2CAF416A42508C
 package com.tiptech.tipqadatamodel.domain;
+
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -13,8 +14,8 @@ public class ApqAppr extends DomainBase {
     private long apqsn;
     private String presp;
     private String revision;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date datetimeAppr;
     private String approvedby;
     private String approvalStatus;
