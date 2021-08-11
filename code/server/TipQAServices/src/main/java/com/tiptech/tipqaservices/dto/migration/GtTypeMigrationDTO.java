@@ -1,3 +1,4 @@
+// LINT_TAG 8308013B6A0A6EDBA92B2FC49FD13CB47658AF02CA89BD169BC5AA5F076FC4E5
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.GtType;

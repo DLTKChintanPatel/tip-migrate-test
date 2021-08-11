@@ -1,4 +1,4 @@
-// LINT_TAG 2C6471C59CFF18A543FC894346EBF7A84508A7ADE1DB2369FDFB2E98E7A744F5
+// LINT_TAG B4E440F4813500EE0FAD9923A995151CA615CC21EAEBDE851889C2DBB03B3229
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3816,7 +3816,10 @@ public class ReceivingInspectionService {
                 return response;
             }
         } else {
-            riRecord = receivingDAO.getRiRecord(session, dtoRec.getBusinessUnit(), dtoRec.getRisn(), null);
+            RiRecord origRiRecord = receivingDAO.getRiRecord(session, dtoRec.getBusinessUnit(), dtoRec.getRisn(), null);
+            riRecord = new RiRecord();
+            copyProperties(origRiRecord, riRecord);
+            session.evict(origRiRecord);
         }
 
         boolean partNumberChanged = !isNew
@@ -3957,12 +3960,12 @@ public class ReceivingInspectionService {
     }
 
     @Transactional
-    public BaseDTO deleteRiRecord(RiRecordDeleteRequestDTO req) throws Exception {
+    public BaseDTO deleteOrReactivateRiRecord(RiRecordDeleteRequestDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
         RiRecord record = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         if(!isNull(record)) {
-            record.setRStatus("I");
+            record.setRStatus(req.getrStatus());
             receivingDAO.saveRiRecord(session, record);
         } else {
             response.setMessage("RECORD_NOT_FOUND");
