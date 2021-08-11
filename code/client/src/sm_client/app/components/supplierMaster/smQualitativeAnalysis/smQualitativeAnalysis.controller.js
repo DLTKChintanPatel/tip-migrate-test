@@ -1,4 +1,4 @@
-// LINT_TAG 6FF5187EFE2FD4E6AC6E031EB387ACAAB1C76A9F1A57AB0ED27F896ACB7420AB
+// LINT_TAG D7F9575FAE5AABA735F96EB1DC39973606179F5CD1820AF8FA91CC8265A9CB2A
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -46,6 +46,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.smQAGridData = [];
         this.smQAAuditGridData = [];
         this.originalSmQAGridData = [];
+        this.selectedQaRowIndex = null;
 
         let self = this;
         $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
@@ -70,6 +71,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
+            self.selectedQaRowIndex = null;
 
             self.loadQAData();
         });
@@ -224,12 +226,16 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             superOnContentReady(e);
             var dataGrid = getGridInstance(this.smQAContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            if (keys.length == 0 || this.selectedQaRowIndex == null) {
                 e.component.selectRowsByIndexes(0);
+                this.selectedQaRowIndex = 0;
+            } else if (this.selectedQaRowIndex != null) {
+                e.component.selectRowsByIndexes(this.selectedQaRowIndex);
             }
         };
         gridConfig['onCellClick'] = (e) =>{
             $log.info('onCellClick ', e);
+            this.selectedQaRowIndex = e.rowIndex;
             e.component.selectRows(e.key, false);
         };
         gridConfig['onRowClick'] = (e) => {
@@ -268,6 +274,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         };
         gridConfig['onSelectionChanged'] = (e) => {
             this.targetRow = e.currentDeselectedRowKeys[0];
+            this.selectedQaRowIndex = this.smQAGridData.indexOf(e.selectedRowsData[0]);
             if (this.targetRow) {
                 saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                     this.targetRow = null;
@@ -324,7 +331,10 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.smQAGridData = angular.copy(this.originalSmQAGridData);
             this.domain.recordEdited = false;
-            dataGrid.refresh();
+            var dataGrid = getGridInstance(this.smQAContainer);
+            if (dataGrid) {
+                dataGrid.refresh();
+            }
         });
     }
 

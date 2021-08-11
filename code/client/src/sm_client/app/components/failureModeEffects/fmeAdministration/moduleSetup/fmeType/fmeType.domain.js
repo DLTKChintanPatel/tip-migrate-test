@@ -1,4 +1,4 @@
-// LINT_TAG 3F4CAE2691467BC3AEA48EFE74D36C5A4F5D727C77B7419A56D406A8E8C022CA
+// LINT_TAG 89CAE1C765A0207627A104E8FCB3EF7FBD579BE67FCF17A9488933C4CC75D4AA
 'use strict';
 
 const AP = new WeakMap();
@@ -63,6 +63,7 @@ class FmeTypeDomain {
         this.savedFmeTypeGridResults = [];
         this.showHistory = false;
         this.mapSource = {};
+        this.allAttachmentBarSettings = [];
     }
 
     clearFlags() {

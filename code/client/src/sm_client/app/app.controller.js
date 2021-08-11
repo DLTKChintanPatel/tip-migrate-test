@@ -1,4 +1,4 @@
-// LINT_TAG B7AF38873B33710CC8E983573EB43609182A65EE50072240B0D38B1C44F72781
+// LINT_TAG DE843D03996D748D43678D54A7D41606AEE51702AC91F34F0D3692645263AD65
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2636,11 +2636,11 @@ class AppController extends ComponentController {
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRIInspect2 ? this.userData.menuAccessMap.RIfrmRIInspect2.accessType : "N"
                             },
                             {
-                                "isVisible":  true,
+                                "isVisible":  this.userCanViewPage('RIfrmRiCharacteristicManagement2'),
                                 "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                 "url":        "app.charmanagement.charmanagementquery",
                                 "parentName": "app.charmanagement",
-                                "accessType": "E"
+                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2 ? this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2.accessType : "N"
                             }
                         ]
                     },
@@ -2952,11 +2952,11 @@ class AppController extends ComponentController {
                                     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpInspect4 ? this.userData.menuAccessMap.IPfrmIpInspect4.accessType : "N"
                                 },
                                 {
-                                    "isVisible":  true,
+                                    "isVisible":  this.userCanViewPage('IPfrmIpCharacteristicManagement4'),
                                     "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                     "url":        "app.charmanagement.charmanagementquery",
                                     "parentName": "app.charmanagement",
-                                    "accessType": "E"
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4 ? this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType : "N"
                                 }
                             ]
                         } ]

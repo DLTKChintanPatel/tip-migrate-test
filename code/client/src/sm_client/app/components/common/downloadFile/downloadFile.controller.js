@@ -1,4 +1,4 @@
-// LINT_TAG 69D27D181903AB198541EB2658F8C31BE2504D348E0C454767AF4F813A345B83
+// LINT_TAG 7CFA4E76E80AA90D5A65C5CCA9660134D2D4E6898692F4F3BB7DE73C8B0E25B4
 'use strict';
 import $log from 'hlog';
 var controller = {};
@@ -23,8 +23,9 @@ class DownloadFileController {
     }
 
     isActivated () {
-        let vari = this.dataService.returnLanguage();
-        return vari && vari[0] && vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        return true;
+        // let vari = this.dataService.returnLanguage();
+        // return vari && vari[0] && vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     }
 
     downloadFileFromServer (method, name, fields, overrideFilename, preserveOnLogout) {

@@ -1,4 +1,4 @@
-// LINT_TAG 57ACFE4E60803F8A36785EB6CFBD66449D63EB4F160F7969B226E75167203CA2
+// LINT_TAG 1E32865BFB7E4FE13C494B772C478C0706BCAD77C0CE8813B0AD4F6655169FCC
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -325,6 +325,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
+            this.pepareCharDimProperties();
             if (this.critRecord.toleranceType == "C" ) {
                 this.isToleranceControlCustom = true;
             }
@@ -990,6 +991,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = false;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "D" ) {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -997,6 +999,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "B" ) {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -1004,6 +1007,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = false;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "U" ) {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -1011,6 +1015,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = false;
                 this.negativeToleranceDisable = false;
                 this.targetDisable = false;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "N" ) {
                 this.specMinDisable = false;
                 this.specMaxDisable = true;
@@ -1018,6 +1023,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "X" ) {
                 this.specMinDisable = true;
                 this.specMaxDisable = false;
@@ -1025,6 +1031,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if ( this.critRecord.toleranceType == "M" ) {
                 this.specMinDisable = false;
                 this.specMaxDisable = false;
@@ -1032,6 +1039,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if (this.critRecord.toleranceType == "C") {
                 this.specMinDisable = false;
                 this.specMaxDisable = false;
@@ -1039,6 +1047,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = false;
                 this.negativeToleranceDisable = false;
                 this.targetDisable = false;
+                this.positionDimEnabled = true;
             } else if (this.critRecord.toleranceType == "A") {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -1046,6 +1055,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
             } else if (this.critRecord.toleranceType == "K") {
                 this.specMinDisable = true;
                 this.specMaxDisable = true;
@@ -1053,6 +1063,16 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+                this.positionDimEnabled = true;
+            } else if (this.critRecord.toleranceType == "P") {
+                this.specMinDisable = true;
+                this.specMaxDisable = true;
+                this.bilateralToleranceDisable = true;
+                this.positiveToleranceDisable = true;
+                this.negativeToleranceDisable = true;
+                this.targetDisable = true;
+                this.positionDimEnabled = false;
+                this.critRecord.gdtPrimary = "#";
             }
             this.emptyCharecteristicFields();
             this.dataChanged();
@@ -1119,6 +1139,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.target = null;
             this.critRecord.validateAlphanumVal = 'F';
             this.critRecord.alphaNumericTarget = null;
+            this.critRecord.dimXMax = null;
+            this.critRecord.dimXMin = null;
+            this.critRecord.dimYMax = null;
+            this.critRecord.dimYMin = null;
         }
     }
 
@@ -1956,6 +1980,24 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
+    }
+
+    pepareCharDimProperties() {
+        let charDimProperties;
+        if (this.isNullOrEmptyString(this.critRecord.charDimensionProperties)) {
+            charDimProperties = {};
+        } else {
+            charDimProperties = JSON.parse(this.critRecord.charDimensionProperties);
+            this.critRecord.dimXMax = charDimProperties.dimXMax;
+            this.critRecord.dimXMin = charDimProperties.dimXMin;
+            this.critRecord.dimYMax = charDimProperties.dimYMax;
+            this.critRecord.dimYMin = charDimProperties.dimYMin;
+        }
+    }
+
+    charDimPropertiesChanged() {
+        this.domain.charDimPropertiesChanged = true;
+        this.dataChanged();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A5CAA4A040F5F94D8AD09B4F27813C2179EFE46CEFB0C0597FD4E555E69928DE
+// LINT_TAG D836B6B0ED3D33192C76CCE7F6B4386B578501AE511011FFE38A9FAA190A5E6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -513,6 +513,9 @@ class SpecificCriteriaController extends ComponentController {
 
     saveDataToDb () {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.charDimPropertiesChanged) {
+                this.prepareCharDimPropertiesForDB();
+            }
             $log.info( "saveDataToDb" );
             let params = {
                 "critRecord":           angular.copy(this.domain.modifiedCritRecord),
@@ -1477,6 +1480,23 @@ class SpecificCriteriaController extends ComponentController {
 
     allowNext() {
         return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1);
+    }
+
+    prepareCharDimPropertiesForDB() {
+        this.domain.charDimPropertiesChanged = false;
+        let charDimProperties;
+        if (this.isNullOrEmptyString(this.domain.modifiedCritRecord.charDimensionProperties)) {
+            charDimProperties = {};
+        } else {
+            charDimProperties = JSON.parse(this.domain.modifiedCritRecord.charDimensionProperties);
+        }
+        if (this.domain.modifiedCritRecord.toleranceType == "P") {
+            charDimProperties.dimXMax = this.domain.modifiedCritRecord.dimXMax;
+            charDimProperties.dimXMin = this.domain.modifiedCritRecord.dimXMin;
+            charDimProperties.dimYMax = this.domain.modifiedCritRecord.dimYMax;
+            charDimProperties.dimYMin = this.domain.modifiedCritRecord.dimYMin;
+        }
+        this.domain.modifiedCritRecord.charDimensionProperties = JSON.stringify(charDimProperties);
     }
 }
 

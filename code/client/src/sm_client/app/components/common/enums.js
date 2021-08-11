@@ -1,4 +1,4 @@
-// LINT_TAG CA6F4C7F693FA9011FDDC850DBA7AAA87CA9F573FB60C5A12E0A689E3ED0FF88
+// LINT_TAG 11FB8AF358CAD6F6EA447C0A9894A051AA4CC022B6BE010536E8C7DD95C38895
 'use strict';
 
 class Enums {
@@ -1795,6 +1795,10 @@ class Enums {
 
         //SM Qualitative Analysis audit grid
         this.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME = 'smQualitativeAnalysisAuditGenericName';
+
+        //FME Subscription grid
+        this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
+        this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
     }
 }
 
