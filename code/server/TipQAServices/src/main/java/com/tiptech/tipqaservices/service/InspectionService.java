@@ -1,4 +1,4 @@
-// LINT_TAG FBB493DAF99677E5119D3732A12A3C4BE2AD337963C73CA864E44BDAAD3118D9
+// LINT_TAG 13B3068A1B6D03FB1E72A8829CF43F2124FB41A17F2D8067F6BEFA8A24C0D007
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -141,9 +141,6 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
-import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
-import com.tiptech.tipqaservices.dto.GProcessCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.IpFirstPassYieldReportDTO;
 import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
@@ -153,6 +150,8 @@ import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
+import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.GProcessCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
@@ -186,6 +185,7 @@ import com.tiptech.tipqaservices.dto.IpCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
+import com.tiptech.tipqaservices.dto.IpFirstPassYieldReportDTO;
 import com.tiptech.tipqaservices.dto.IpModifyKeyDataRequestDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpNumCustDataCalcHistDTO;
@@ -276,6 +276,7 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -4136,52 +4137,46 @@ public class InspectionService {
                 ipListData.add(ipRecord);
             }
         }
-        List<Long> ipsnList = new ArrayList<>();
+        
+        List<IpTransact> transactData = new ArrayList<>();
+
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder( ipListData.get( 0 ).getWorkOrder(), ipListData.get( 0 ).getBusinessUnit() );
+        long lotQty = 0;
         for ( IPInspectRecord ipListData1 : ipListData ) {
-            ipsnList.add( ipListData1.getIpsn() );
+            if (!"T".equals(ipListData1.getReinspect())) {
+                transactData.addAll(inspectionDAO.getIpTransactionData( businessUnits, Arrays.asList(new Long[]{ipListData1.getIpsn()})));
+                lotQty = lotQty + ipListData1.getLotQty().longValue();
+            }
         }
-        
-        if ( ipsnList.size() > 0 ) {
-            List<IpTransact> transactData = inspectionDAO.getIpTransactionData( businessUnits, ipsnList );
-            
-            GWorkOrders workOrder = workOrderDAO.getGWorkOrder( ipListData.get( 0 ).getWorkOrder(), ipListData.get( 0 ).getBusinessUnit() );
-            long lotQty = 0;
-            for ( IPInspectRecord ipListData1 : ipListData ) {
-                if (!"T".equals(ipListData1.getReinspect())) {
-                    lotQty = lotQty + ipListData1.getLotQty().longValue();
+
+        System.out.println( workOrder.getOrderQty().longValue() );
+        if ( ( workOrder.getOrderQty().longValue() ) < ( lotQty + ipRec.getLotQty().longValue() ) && !"T".equals(ipRec.getReinspect()) ) {
+            warning.setDuplicateWarning( "NO_REMAINING_QTY_TO_INSPECT" );
+            //warning.setReinspectionWarnData();
+        }
+
+        List<String> overlap = new ArrayList<>();
+
+        for ( SerialDTO serialList1 : serialList ) {
+            for ( IpTransact transactData1 : transactData ) {
+                if ( !isNullorEmpty(serialList1.getSerialNum()) && serialList1.getSerialNum().equals(transactData1.getSerialNum()) ) {
+                    overlap.add( serialList1.getSerialNum() );
                 }
             }
-            
-            System.out.println( workOrder.getOrderQty().longValue() );
-            if ( ( workOrder.getOrderQty().longValue() ) < ( lotQty + ipRec.getLotQty().longValue() ) && !"T".equals(ipRec.getReinspect()) ) {
-                warning.setDuplicateWarning( "NO_REMAINING_QTY_TO_INSPECT" );
-                //warning.setReinspectionWarnData();
-            }
-            
-            List<String> overlap = new ArrayList<>();
-            
-            for ( SerialDTO serialList1 : serialList ) {
-                for ( IpTransact transactData1 : transactData ) {
-                    if ( !isNullorEmpty(serialList1.getSerialNum()) && serialList1.getSerialNum().equals(transactData1.getSerialNum()) ) {
-                        overlap.add( serialList1.getSerialNum() );
-                    }
-                }
-            }
-
-            //Can not have mixed inspections
-            if ( ipRec.getReinspect().equals( "T" ) && overlap.size() != serialList.size() ) {
-                warning.setDuplicateWarning( "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" );
-                warning.setReinspectionWarnData( overlap );
-            }
-
-            //Can not inspect already inspected tracable elements
-            if ( ipRec.getReinspect().equals( "F" ) && overlap.size() > 0 ) {
-                warning.setDuplicateWarning( "IP_DUPLICATE_NON_REINSPECT" );
-                warning.setReinspectionWarnData( overlap );
-            }
-            
         }
-        
+
+        //Can not have mixed inspections
+        if ( ipRec.getReinspect().equals( "T" ) && overlap.size() != serialList.size() ) {
+            warning.setDuplicateWarning( "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" );
+            warning.setReinspectionWarnData( overlap );
+        }
+
+        //Can not inspect already inspected tracable elements
+        if ( ipRec.getReinspect().equals( "F" ) && overlap.size() > 0 ) {
+            warning.setDuplicateWarning( "IP_DUPLICATE_NON_REINSPECT" );
+            warning.setReinspectionWarnData( overlap );
+        }
+
         return warning;
     }
     
