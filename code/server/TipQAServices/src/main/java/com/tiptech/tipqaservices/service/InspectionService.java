@@ -1,4 +1,4 @@
-// LINT_TAG 13B3068A1B6D03FB1E72A8829CF43F2124FB41A17F2D8067F6BEFA8A24C0D007
+// LINT_TAG 9E85CA32E55D9E9275C5D77AB0CF658870EA1077E9BF3F36647300998C3EE6BB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4140,41 +4140,45 @@ public class InspectionService {
         
         List<IpTransact> transactData = new ArrayList<>();
 
-        GWorkOrders workOrder = workOrderDAO.getGWorkOrder( ipListData.get( 0 ).getWorkOrder(), ipListData.get( 0 ).getBusinessUnit() );
-        long lotQty = 0;
-        for ( IPInspectRecord ipListData1 : ipListData ) {
-            if (!"T".equals(ipListData1.getReinspect())) {
-                transactData.addAll(inspectionDAO.getIpTransactionData( businessUnits, Arrays.asList(new Long[]{ipListData1.getIpsn()})));
-                lotQty = lotQty + ipListData1.getLotQty().longValue();
-            }
-        }
+        if (!ipListData.isEmpty()) {
 
-        System.out.println( workOrder.getOrderQty().longValue() );
-        if ( ( workOrder.getOrderQty().longValue() ) < ( lotQty + ipRec.getLotQty().longValue() ) && !"T".equals(ipRec.getReinspect()) ) {
-            warning.setDuplicateWarning( "NO_REMAINING_QTY_TO_INSPECT" );
-            //warning.setReinspectionWarnData();
-        }
-
-        List<String> overlap = new ArrayList<>();
-
-        for ( SerialDTO serialList1 : serialList ) {
-            for ( IpTransact transactData1 : transactData ) {
-                if ( !isNullorEmpty(serialList1.getSerialNum()) && serialList1.getSerialNum().equals(transactData1.getSerialNum()) ) {
-                    overlap.add( serialList1.getSerialNum() );
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(ipListData.get(0).getWorkOrder(), ipListData.get(0).getBusinessUnit());
+            long lotQty = 0;
+            for (IPInspectRecord ipListData1 : ipListData) {
+                if (!"T".equals(ipListData1.getReinspect())) {
+                    transactData.addAll(inspectionDAO.getIpTransactionData(businessUnits, Arrays.asList(new Long[]{ipListData1.getIpsn()})));
+                    lotQty = lotQty + ipListData1.getLotQty().longValue();
                 }
             }
-        }
 
-        //Can not have mixed inspections
-        if ( ipRec.getReinspect().equals( "T" ) && overlap.size() != serialList.size() ) {
-            warning.setDuplicateWarning( "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" );
-            warning.setReinspectionWarnData( overlap );
-        }
+            System.out.println(workOrder.getOrderQty().longValue());
+            if ((workOrder.getOrderQty().longValue()) < (lotQty + ipRec.getLotQty().longValue()) && !"T".equals(ipRec.getReinspect())) {
+                warning.setDuplicateWarning("NO_REMAINING_QTY_TO_INSPECT");
+                //warning.setReinspectionWarnData();
+            }
 
-        //Can not inspect already inspected tracable elements
-        if ( ipRec.getReinspect().equals( "F" ) && overlap.size() > 0 ) {
-            warning.setDuplicateWarning( "IP_DUPLICATE_NON_REINSPECT" );
-            warning.setReinspectionWarnData( overlap );
+            List<String> overlap = new ArrayList<>();
+
+            for (SerialDTO serialList1 : serialList) {
+                for (IpTransact transactData1 : transactData) {
+                    if (!isNullorEmpty(serialList1.getSerialNum()) && serialList1.getSerialNum().equals(transactData1.getSerialNum())) {
+                        overlap.add(serialList1.getSerialNum());
+                    }
+                }
+            }
+
+            //Can not have mixed inspections
+            if (ipRec.getReinspect().equals("T") && overlap.size() != serialList.size()) {
+                warning.setDuplicateWarning("SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION");
+                warning.setReinspectionWarnData(overlap);
+            }
+
+            //Can not inspect already inspected tracable elements
+            if (ipRec.getReinspect().equals("F") && overlap.size() > 0) {
+                warning.setDuplicateWarning("IP_DUPLICATE_NON_REINSPECT");
+                warning.setReinspectionWarnData(overlap);
+            }
+
         }
 
         return warning;
