@@ -1,4 +1,4 @@
-// LINT_TAG 4348F22C1AC414D61F11114EC361300CC63F56BDE0EB4814D7D467D34A326E4B
+// LINT_TAG D19F30E00EC8284AAC205CF11F483CC62E39780F907DDF7188FDD25DF370F81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1751,13 +1751,14 @@ class ncDiscrepancyController extends NonconformanceController {
         let self = this;
 
         if ( this.ncRecord.ncsn && this.ncData.nclines.length > 0 ) {
-            let promise;
+            let promise1;
             if (!cleanup && doValidateBOM) {
-                promise = this.validateBOM();
+                promise1 = this.validateBOM();
             } else {
-                promise = this.$q.resolve([]);
+                promise1 = this.$q.resolve([]);
             }
-            promise.then(() => {
+            let promise2 = (!cleanup) ? this.saveConfigFromNcDiscrepancy() : this.$q.resolve([]);
+            Promise.all([ promise1, promise2 ]).then(() => {
                 let ncLineList = angular.copy(this.ncData.nclines);
                 for (let i = 0; i < ncLineList.length; i++) {
                     ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -5021,6 +5022,27 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.getCollapsiblePanelState(this.messageDialogBoxService, '#subAssayCollapse', this.enums.NC_DISCREPANCY_SUBASSY_PANEL);
         }
+    }
+
+    isEligibleToInitUpdateConfigFromDiscrepancy(ncType, ncLineItem) {
+        let dispCodeList = lodash.get(ncLineItem, 'ncPreDispCodes', []);
+        return this.isEligibleToInitUpdateTC(ncLineItem, dispCodeList) && lodash.get(ncType, 'allowConfigUpdateNew', null) == 'T';
+    }
+
+    saveConfigFromNcDiscrepancy() {
+        this.domain.updateConfigFromModalPromise = this.$q.defer();
+        let ncType = this.ncType;
+        let ncLineItem = this.ncLineItem;
+        if (this.isEligibleToInitUpdateConfigFromDiscrepancy(ncType, ncLineItem)) {
+            let serialList = this.ncSerialMasterListBasedOnLetterForAssign.map(item => item.sn);
+            let ncPartNumber = lodash.get(this, 'domain.ncData.ncPn');
+            let subAssyPartNum = lodash.get(ncLineItem, 'dispPn');
+            let subAssySerialNum = lodash.get(ncLineItem, 'dispPnSn');
+            this.initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNum, subAssySerialNum);
+        } else {
+            this.domain.updateConfigFromModalPromise.resolve([]);
+        }
+        return this.domain.updateConfigFromModalPromise.promise;
     }
 }
 

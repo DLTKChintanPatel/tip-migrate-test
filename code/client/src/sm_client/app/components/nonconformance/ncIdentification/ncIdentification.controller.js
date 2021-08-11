@@ -1,4 +1,4 @@
-// LINT_TAG EB71D1ED58A84B83641F70402281C4383C883B5022574379EB1681385C9E0206
+// LINT_TAG CC901AB1B9B03C191F930B721689FB0592E512620B931D1EB48A3391081247B2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2299,7 +2299,9 @@ class NcIdentificationController extends NonconformanceController {
                 this.setAccess();
                 this.enableDisableFields();
                 if (!this.isFromNcUIConfig) {
-                    if (this.ncType.lockCustomerNumber != 'T') {
+                    if (this.userData.restrictCustomer) {
+                        this.lookUpUIElementById['customerNumber'].showSearch = false;
+                    } else if (this.ncType.lockCustomerNumber != 'T') {
                         this.lookUpUIElementById['customerNumber'].isReadOnly = this.isFieldReadOnly('editCustomerWoReverse');
                     }
                     if (this.ncType.lockDueDate != 'T') {
@@ -3646,7 +3648,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":          "CUSTOMER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              this.isFieldReadOnly('editCustomerWoReverse'),
+            "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "customerNumber",
             "ngClickEventName":        "openCustomerFindForm",

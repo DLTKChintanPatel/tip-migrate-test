@@ -1,4 +1,4 @@
-// LINT_TAG D235A4EA01A4E6F087A0068C2448EA7423457117D5D196C74F24ADF7311199D9
+// LINT_TAG F959AC3CF2706E8D1A73C48F604955EEC43FA8D91BC32676A7361BD25FC5B462
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3948,8 +3948,8 @@ class DataService {
     getLetterSetupList(params) {
         return this.doPut('supplierCommunication/getLetterSetupList', params);
     }
-    getLetterSetupDetails(params) {
-        return this.doPut('supplierCommunication/getLetterSetupDetails', params);
+    getLetterSetupDetails(params, hideLoadPanel = false) {
+        return this.doPut('supplierCommunication/getLetterSetupDetails', params, hideLoadPanel);
     }
     deleteLetterSetup(params) {
         return this.doPut('supplierCommunication/deleteLetterSetup', params);
@@ -6161,8 +6161,8 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
-    deleteRiRecord(params) {
-        return this.doPut("ri/deleteRiRecord", params);
+    deleteOrReactivateRiRecord(params) {
+        return this.doPut("ri/deleteOrReactivateRiRecord", params);
     }
 
     saveRITransactList(params) {
@@ -10437,6 +10437,18 @@ class DataService {
 
     importBuSettings(file, overwriteSettings, businessUnit) {
         return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
+    }
+
+    getUpperLevelListForUpdateFromNc(params) {
+        return this.doPut("tc/getUpperLevelListForUpdateFromNc", params);
+    }
+
+    updateTraceableConfigurationFromNc(params) {
+        return this.doPut("tc/updateConfigurationFromNc", params);
+    }
+
+    updateActionHistory(params) {
+        return this.doPut('nc/updateActionHistory', params);
     }
 
     static factory($q, $http, restService) {
