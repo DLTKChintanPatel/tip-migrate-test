@@ -1,4 +1,4 @@
-// LINT_TAG FB7781480CB0235237760D1AF96F020DCAC4704AD8DA0A13D0BF75BE48C13C80
+// LINT_TAG B3472B2E674077E311BF52E821109A69416E234F2CD6FE47A34DB810B740C42A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -4159,13 +4159,16 @@ public class InspectionDAO extends BaseDAO {
         return query.list();
     }
 
-    public void saveOnlyIpCriteriaAndHist (Session session, IpCriteria ipCriteria) {
-        ZNextId zNextIdIpCrit = null;
-        zNextIdIpCrit = getNext("IP_CRITERIA", ipCriteria.getBusinessUnit(), "CRIT_SN");
-        ipCriteria.setCritSn(zNextIdIpCrit.getNextId());
-        session.save(ipCriteria);
-        IpCriteriaHist ipResultHist = new IpCriteriaHist();
-        PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
-        session.save(ipResultHist);
+    public void saveOnlyIpCriteriaAndHist (Session session, IpCriteria ipCriteria, boolean updateHistory) {
+        if (isNull(ipCriteria.getCritSn()) || ipCriteria.getCritSn() == 0L) {
+            ZNextId zNextIdIpCrit = getNext("IP_CRITERIA", ipCriteria.getBusinessUnit(), "CRIT_SN");
+            ipCriteria.setCritSn(zNextIdIpCrit.getNextId());
+        }
+        session.saveOrUpdate(ipCriteria);
+        if (updateHistory) {
+            IpCriteriaHist ipResultHist = new IpCriteriaHist();
+            PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
+            session.save(ipResultHist);
+        }
     }
 }

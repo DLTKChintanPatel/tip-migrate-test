@@ -1,4 +1,4 @@
-// LINT_TAG 3F37B8142E81E2B6664D89CDE5B78A48600F691B33AEA16CAADE1CA3CECDF4F7
+// LINT_TAG 12570D00963E44B9750A13696ABD522ED862F7F782BF26DF494B1D06EB2E94F0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -801,9 +801,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendor.generateDefaultValues(agentInfo);
         stgVendor.setVNumber(vendorObject.get("Lifnr").asText());
         stgVendor.setVName(vendorObject.get("Name1").asText());
-        stgVendor.setPoYrToDateAmt(convertLongToBigDecimal(vendorObject.get("Um01s").asLong()));
-        stgVendor.setPymntYrToDateAmt(convertLongToBigDecimal(vendorObject.get("Um01h").asLong()));
-        stgVendor.setPrevsYrPoTotalAmt(convertLongToBigDecimal(vendorObject.get("Um01s1").asLong()));
+        stgVendor.setPoYrToDateAmt(getJsonNodeAsBigDecimal(vendorObject.get("Um01s")));
+        stgVendor.setPymntYrToDateAmt(getJsonNodeAsBigDecimal(vendorObject.get("Um01h")));
+        stgVendor.setPrevsYrPoTotalAmt(getJsonNodeAsBigDecimal(vendorObject.get("Um01s1")));
         stgVendor.setSubtierType("P"); //default value
         stgVendor.setVType(vendorObject.get("Ktokk").asText());
         stgVendor.setTransType(getTransType(vendorObject.get("Loevm").asText()));
@@ -1049,9 +1049,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgReceiver.setLineNumber(receiverObject.get("Ebelp").asLong());
         stgReceiver.setCommRefNum(receiverObject.get("CommRefNum").asText());
         stgReceiver.setInspRequired(receiverObject.get("Qmatv").asText());
-        stgReceiver.setLotQty(convertLongToBigDecimal(receiverObject.get("Menge").asLong()));
+        stgReceiver.setLotQty(getJsonNodeAsBigDecimal(receiverObject.get("Menge")));
         stgReceiver.setDateRec(parseDateFromJSON(receiverObject.get("Bldat").asText()));
-        stgReceiver.setPurchPrice(convertLongToBigDecimal(receiverObject.get("Netpr").asLong()));
+        stgReceiver.setPurchPrice(getJsonNodeAsBigDecimal(receiverObject.get("Netpr")));
         stgReceiver.setLocation(receiverObject.get("Lgort").asText());
         stgReceiver.setUnitOfMeasure(receiverObject.get("Meins").asText());
         stgReceiver.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue());
@@ -1158,7 +1158,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPoDistributions.setReceiverNum(stgReceiver.getReceiverNum());
         stgPoDistributions.setPoNumber(poDistributionObject.get("Ebeln").asText());
         stgPoDistributions.setPoLine(poDistributionObject.get("Ebelp").asLong());
-        stgPoDistributions.setQuantityOrdered(convertLongToBigDecimal(poDistributionObject.get("Menge").asLong()));
+        stgPoDistributions.setQuantityOrdered(getJsonNodeAsBigDecimal(poDistributionObject.get("Menge")));
         stgPoDistributions.setProject(poDistributionObject.get("Prctr").asText());
         if(isNullorEmpty(stgPoDistributions.getProject())) {
             stgPoDistributions.setProject(poDistributionObject.get("PsPspPnr").asText());
@@ -1200,7 +1200,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgReceiverDates.setReceiverNum(stgReceiver.getReceiverNum());
         stgReceiverDates.setDateOrgPromised(parseDateFromJSON(receiverDateObject.get("Slfdt").asText()));
         stgReceiverDates.setScheduleDate(parseDateFromJSON(receiverDateObject.get("Eindt").asText()));
-        stgReceiverDates.setLotQty(convertLongToBigDecimal(receiverDateObject.get("Menge").asLong()));
+        stgReceiverDates.setLotQty(getJsonNodeAsBigDecimal(receiverDateObject.get("Menge")));
         stgReceiverDates.setShipmentNum(1L);
         stgReceiverDates.setHostLastImportDate(stgReceiver.getHostLastImportDate());
         return stgReceiverDates;
@@ -1225,7 +1225,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgSerialNum.generateDefaultValues(agentInfo);
         stgSerialNum.setReceiverNum(serialNumberObject.get("Mblnr").asText());
         stgSerialNum.setSerialNumber(serialNumberObject.get("Gernr").asText());
-        stgSerialNum.setQuantity(convertLongToBigDecimal(serialNumberObject.get("Anzsn").asLong()));
+        stgSerialNum.setQuantity(getJsonNodeAsBigDecimal(serialNumberObject.get("Anzsn")));
         if(stgSerialNum.getQuantity() == null || BigDecimal.ZERO.compareTo(stgSerialNum.getQuantity()) == 0) {
             stgSerialNum.setQuantity(BigDecimal.ONE);
         }
@@ -1536,8 +1536,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
 
-    private BigDecimal convertLongToBigDecimal(Long value) {
-        return isNull(value) ? null : BigDecimal.valueOf(value);
+    private BigDecimal getJsonNodeAsBigDecimal(JsonNode node) {
+        return node == null || node.isNull() || isNullorEmpty(node.asText()) ? null : BigDecimal.valueOf(node.asDouble());
     }
 
     private Date getMaxDate(Date date1, Date date2) {
@@ -1623,7 +1623,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     public StgBomLower populateBomLowerFromJSON(JsonNode lowerBomObject, AgentInfoDTO agentInfo, Long upperBomId) {
         StgBomLower stgBomLower = new StgBomLower();
-        BigDecimal componentConfigId = convertLongToBigDecimal(lowerBomObject.get("Stlkn").asLong());
+        BigDecimal componentConfigId = getJsonNodeAsBigDecimal(lowerBomObject.get("Stlkn"));
 
         if (componentConfigId != null) {
             String llComponentBomConfigId = componentConfigId.toString();
@@ -1634,7 +1634,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setBusinessUnit(agentInfo.getBusinessUnit());
         stgBomLower.setLlOrder(new BigDecimal(lowerBomObject.get("Stlkn").asLong()));
         stgBomLower.setLlPartNumber(lowerBomObject.get("Idnrk").asText());
-        stgBomLower.setLlQuantity(lowerBomObject.get("Menge").decimalValue());
+        stgBomLower.setLlQuantity(getJsonNodeAsBigDecimal(lowerBomObject.get("Menge")));
         stgBomLower.setLlEffectStartDate(parseDateFromJSON(lowerBomObject.get("Datuv").asText()));
         stgBomLower.setLlEffectEndDate(parseDateFromJSON(lowerBomObject.get("Datub").asText()));
         stgBomLower.setLlComponentReleaseDate(stgBomLower.getLlEffectStartDate());
@@ -1753,7 +1753,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         inventory.setLocationDescription(inventoryObject.get("Lgobe").asText());
         inventory.setLotNumber(inventoryObject.get("Charg").asText());
         inventory.setBin(inventoryObject.get("Lgpla").asText());
-        inventory.setTransactionQuantity(convertLongToBigDecimal(inventoryObject.get("Labst").asLong()));
+        inventory.setTransactionQuantity(getJsonNodeAsBigDecimal(inventoryObject.get("Labst")));
         inventory.setLotExpirationDate(parseDateFromJSON(inventoryObject.get("Vfdat").asText()));
 
         ArrayNode navInventory = (ArrayNode) inventoryObject.get("NavInventory").get("results");
@@ -1764,7 +1764,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 STGInventoryTransaction stgInventoryTransaction = new STGInventoryTransaction();
                 BeanUtils.copyProperties(inventory, stgInventoryTransaction);
                 stgInventoryTransaction.setSerialNumber(navInv.get("Sernr").asText());
-                stgInventoryTransaction.setTransactionQuantity(convertLongToBigDecimal(navInv.get("Labst").asLong()));
+                stgInventoryTransaction.setTransactionQuantity(getJsonNodeAsBigDecimal(navInv.get("Labst")));
                 inventoryTransactionList.add(stgInventoryTransaction);
             }
         }
@@ -1793,7 +1793,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgWorkOrder.setPlanner(workOrderObject.get("Plgrp").asText());
         stgWorkOrder.setPartRevision(workOrderObject.get("Revlv").asText());
         stgWorkOrder.setJobDate(parseDateFromJSON(workOrderObject.get("Ftrms").asText()));
-        stgWorkOrder.setOrderQty(convertLongToBigDecimal(workOrderObject.get("Gamng").asLong()));
+        stgWorkOrder.setOrderQty(getJsonNodeAsBigDecimal(workOrderObject.get("Gamng")));
         stgWorkOrder.setBomConfigId(workOrderObject.get("BomConfigId").asText());
         stgWorkOrder.setWorkOrderType("P");
         stgWorkOrder.setWorkOrderStatus("REL");
@@ -2063,11 +2063,14 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setLlPartNumber(isNullorEmpty(hostWoBOM.get("Matnr40").asText()) ? "N/A" : hostWoBOM.get("Matnr40").asText());
         stgBomLower.setLlPartRev(isNullorEmpty(hostWoBOM.get("Revlv").asText()) ? "N/A" : hostWoBOM.get("Revlv").asText());
         stgBomLower.setLlMakeBuy(hostWoBOM.get("MakeBuy").asText());
-        stgBomLower.setLlOrder(convertLongToBigDecimal(hostWoBOM.get("Posnr").asLong()));
+        stgBomLower.setLlOrder(getJsonNodeAsBigDecimal(hostWoBOM.get("Posnr")));
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyymmdd");
-        Date lleffectStartDate = isNullorEmpty(hostWoBOM.get("Datuv").asText()) ? null : dateFormat.parse(hostWoBOM.get("Datuv").asText());
-        stgBomLower.setLlEffectStartDate(lleffectStartDate);
-        stgBomLower.setLlQuantity(hostWoBOM.get("Menge").decimalValue());
+        Date llEffectStartDate = isNullorEmpty(hostWoBOM.get("Datuv").asText()) ? null : dateFormat.parse(hostWoBOM.get("Datuv").asText());
+        Date llEffectEndDate = isNullorEmpty(hostWoBOM.get("Datub").asText()) ? null : dateFormat.parse(hostWoBOM.get("Datub").asText());
+        stgBomLower.setLlEffectStartDate(llEffectStartDate);
+        stgBomLower.setLlEffectEndDate(llEffectEndDate);
+        stgBomLower.setLlQuantity(getJsonNodeAsBigDecimal(hostWoBOM.get("Menge")));
+
         return stgBomLower;
     }
 
@@ -2196,7 +2199,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgRepairOrder.setSerialNumber(hostRepairOrder.get("Sernr").asText());
         stgRepairOrder.setProblemDescription(hostRepairOrder.get("Ktext").asText());
         stgRepairOrder.setDateCreated(parseDateFromJSON(hostRepairOrder.get("Erdat").asText()));
-        stgRepairOrder.setQuantity(hostRepairOrder.get("Gamng").decimalValue());
+        stgRepairOrder.setQuantity(getJsonNodeAsBigDecimal(hostRepairOrder.get("Gamng")));
         stgRepairOrder.setWorkOrder(hostRepairOrder.get("Refnr").asText());
         stgRepairOrder.setHostLastModifiedDate(new Date(hostRepairOrder.get("hostLastModifiedDate").asLong()));
         return stgRepairOrder;

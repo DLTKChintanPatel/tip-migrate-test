@@ -1,4 +1,4 @@
-// LINT_TAG 8B88D013AEC36DD5D1831CFF7A2708F9494E03D95B921344D94CF0560F7743B1
+// LINT_TAG 97E76BBCE40230A39C73F0404AD7AABE07265F5DE49654313183667CC0D9FE52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -470,7 +470,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( req.getDocTitle() ) ) {
             sql.append("AND ");
-            sql.append(equalOrLike("UPPER (D.DOC_TITLE)", req.getDocTitle()));
+            sql.append(equalOrLike("UPPER (D.DOC_TITLE)", req.getDocTitle().toUpperCase()));
             sql.append(" \n");
         }
         if ( StringUtils.isNotEmpty( req.getDmTypeCode() ) ) {

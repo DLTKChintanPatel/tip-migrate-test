@@ -1,4 +1,4 @@
-// LINT_TAG 517F49B3BE1885AE1860C0CBE36173049E4AA717EF5AF09DA207BDC2AFBE0CAC
+// LINT_TAG FBB493DAF99677E5119D3732A12A3C4BE2AD337963C73CA864E44BDAAD3118D9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1621,6 +1621,9 @@ public class InspectionService {
             ipResult.setBlankInstMtsn( 0L );
             ipResult.setIsTextRevised( "F" );
             ipResult.setResultMtsn( 0L );
+            if (!isNullorEmpty(dto.getCharDimProperties())) {
+                ipResult.setCharDimensionProperties(dto.getCharDimProperties());
+            }
             if("R".equals( ipResult.getCritType() ) && commonCriteriaByProcessCode != null && commonCriteriaByProcessCode.get(ipResult.getCritCode()) != null) {
                 ipResult.setProcessSpec(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessSpec());
                 ipResult.setProcessCategory(commonCriteriaByProcessCode.get(ipResult.getCritCode()).getProcessCategory());
@@ -2229,6 +2232,7 @@ public class InspectionService {
             inspectionCriteriaDTO.setDefectLocation( ipResult.getDefectLocation() );
             
             inspectionCriteriaDTO.setAttachmentGrp( ipResult.getInstAttachmentGrp() );
+            inspectionCriteriaDTO.setCharDimProperties(ipResult.getCharDimensionProperties());
 
             // get firstarticle flag
             ipCriteria = null;
@@ -2305,6 +2309,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setAlphaNumericTarget(ipCriteria.getAlphaNumericTarget());
                     inspectionCriteriaDTO.setConfigurationReportable(ipCriteria.getConfigurationReportable());
                     inspectionCriteriaDTO.setMachineDataTestName(ipCriteria.getMachineDataTestName());
+                    inspectionCriteriaDTO.setGdtPrimary(ipCriteria.getGdtPrimary());
                 }
                 
             } else {  //Common Criteria. 
@@ -2426,7 +2431,7 @@ public class InspectionService {
     }
     
     private List<InspectionCriteriaDTO> getCriteria ( IpRecord ipRec, List<String> buList, String loginId, String[] processCodes, IpSetup ipSetup, IpType ipType ) throws Exception, Throwable {
-        
+
         int lotQty = ipRec.getLotQty().intValueExact();
         List<IpCriteriaIntfc> ipCriteriaList = inspectionDAO.getSpecificCriteria(
                 processCodes,
@@ -2882,6 +2887,7 @@ public class InspectionService {
         inspectionCriteriaDTO.setInstructionsMTSN( ipCriteria.getInstMtsn() );
         inspectionCriteriaDTO.setResultMtsn( 0L );
         inspectionCriteriaDTO.setResultAttachmentGrp( 0L );
+        inspectionCriteriaDTO.setCharDimProperties(ipCriteria.getCharDimensionProperties());
         
         specificCriteriaDTOList.add( inspectionCriteriaDTO );
         
@@ -4141,11 +4147,13 @@ public class InspectionService {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder( ipListData.get( 0 ).getWorkOrder(), ipListData.get( 0 ).getBusinessUnit() );
             long lotQty = 0;
             for ( IPInspectRecord ipListData1 : ipListData ) {
-                lotQty = lotQty + ipListData1.getLotQty().longValue();
+                if (!"T".equals(ipListData1.getReinspect())) {
+                    lotQty = lotQty + ipListData1.getLotQty().longValue();
+                }
             }
             
             System.out.println( workOrder.getOrderQty().longValue() );
-            if ( ( workOrder.getOrderQty().longValue() ) < ( lotQty + ipRec.getLotQty().longValue() ) && ipRec.getReinspect().equals( "F" ) ) {
+            if ( ( workOrder.getOrderQty().longValue() ) < ( lotQty + ipRec.getLotQty().longValue() ) && !"T".equals(ipRec.getReinspect()) ) {
                 warning.setDuplicateWarning( "NO_REMAINING_QTY_TO_INSPECT" );
                 //warning.setReinspectionWarnData();
             }
