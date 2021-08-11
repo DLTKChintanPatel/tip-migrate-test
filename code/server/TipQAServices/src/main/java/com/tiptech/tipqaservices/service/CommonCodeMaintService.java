@@ -6276,7 +6276,8 @@ public class CommonCodeMaintService {
 
     public SaveUpdateGPlanningApprovalTypeResponseDTO saveUpdateGPlanningApprovalType(SaveUpdateGPlanningApprovalTypeRequestDTO request) throws SQLException {
         SaveUpdateGPlanningApprovalTypeResponseDTO response = new SaveUpdateGPlanningApprovalTypeResponseDTO();
-        GPlanningApprovalType gPlanningApprovalType = planningApprovalTypeDAO.getGPlanningApprovalType(request.getApprovalType().getPlanningApprovalType(), request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GPlanningApprovalType gPlanningApprovalType = planningApprovalTypeDAO.getGPlanningApprovalType(request.getApprovalType().getPlanningApprovalType(), businessUnitList);
         if(gPlanningApprovalType != null && request.isIsNew()){
             response.setMessage("DUPLICATE_RECORD");
         } else {
