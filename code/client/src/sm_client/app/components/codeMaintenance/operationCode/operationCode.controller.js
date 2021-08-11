@@ -1,4 +1,4 @@
-// LINT_TAG 666D8E07BF54CBC7921757CC356CFCD118A882C7C5C823743A1D79947B1C802A
+// LINT_TAG ADBA81C851E822559E84814F0F269CAD7CAD524DC460F4BA44610989B4F0B3D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -85,6 +85,35 @@ class OperationCodeController extends ComponentController {
         this.initializeStateVariables();
         this.operationCodeAuditTrailListGridContainer = this.enums.OPERATION_CODE_AUDIT_TRAIL_CONTAINER;
         this.operationCodeAuditTrailListGenericName = this.enums.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME;
+
+        if (this.operationCodeService.getSfePwadmin) {
+            this.getSfePwadmin();
+        }
+    }
+
+    //get SFE PwAdmin Data
+    getSfePwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.operationCodeService.getSfePwadmin(params)
+            .then(data => {
+                $log.info('get sfepwadmin: ', data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    angular.element("#warningModalParent").modal("show");
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.sfePwAdmin = data.sfePwAdmin;
+                    let sfePwAdmin = this.domain.sfePwAdmin;
+                    if (sfePwAdmin && sfePwAdmin.alwEditRouteInspStepOnly == "T") {
+                        this.domain.alwEditRouteInspStepOnly = true;
+                    } else {
+                        this.domain.alwEditRouteInspStepOnly = false;
+                    }
+                }
+            });
     }
 
     hideManufactureElements() {

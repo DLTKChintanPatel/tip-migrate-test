@@ -1,4 +1,4 @@
-// LINT_TAG 776C4868E87F592C85BE38790B9AB4642D363C147FF9DC44F70E2CE6A2577997
+// LINT_TAG 7F11AED3EF610A954602DFE919B73B255C9ADBD1E4E807CE1A19E4146AC271E3
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -37,7 +37,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         $scope.$on( 'OPERATION_RECORD_CHANGED', function () {
             self.initializeVariables();
             if (self.domain.currentSelectedOperationRecord.goperationPk) {
-                self.screenIsViewOnly = false;
+                self.screenIsViewOnly = !self.domain.checkRecordIsEditable();
                 self.viewPieceGrid = false;
                 self.disableEditPieceLevelData = true;
                 self.loadElements();
@@ -61,7 +61,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         super.activate();
         this.initializeVariables();
         if (this.domain.currentSelectedOperationRecord.goperationPk) {
-            this.screenIsViewOnly = false;
+            this.screenIsViewOnly = !this.domain.checkRecordIsEditable();
             this.disableEditPieceLevelData = true;
             this.initializeCustomVariable();
             this.loadElements();

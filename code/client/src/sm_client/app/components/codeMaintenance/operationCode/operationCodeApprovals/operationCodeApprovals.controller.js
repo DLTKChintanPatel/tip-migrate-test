@@ -1,4 +1,4 @@
-// LINT_TAG 69471E75E260C425C63B6092B2D1743F61545DD6FA1D8CAC65882780B3021DF4
+// LINT_TAG 184E272BDEFBA119A8D8146466310B129C6766E35C379831A8557F6E4EF1B60C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -24,7 +24,7 @@ class OperationCodeApprovalsController extends OperationCodeController {
     }
 
     viewOnlyCheck() {
-        this.screenIsViewOnly = false;
+        this.screenIsViewOnly = !this.domain.checkRecordIsEditable();
         if (this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 135A96ECBBB60D3B9396BF2D81767EE950DB140A98FD6D266641D2EABB22C27C
+// LINT_TAG 39123381C33D7848D20D64F0A61CAABE40C2C5D8E088D406CD6F18E9C1C321D3
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -84,9 +84,14 @@ class OperationCodeDetailsController extends OperationCodeController {
             "":  this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-            "N": this.vari[0].NORMAL_MANUFACTURING,
-            "P": this.vari[0].PARENT_OPERATION
         };
+        if (!this.domain.alwEditRouteInspStepOnly) {
+            this.operationMethodList = {
+                ...this.operationMethodList,
+                "N": this.vari[0].NORMAL_MANUFACTURING,
+                "P": this.vari[0].PARENT_OPERATION
+            };
+        }
         this.reqSfeWitnessList = [ 'N', 'M', 'P' ];
         this.requiredToolsList = [];
         this.clonedRequiredToolList = [];
@@ -106,7 +111,7 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = angular.copy( this.operationRecord );
-        this.screenIsViewOnly = false;
+        this.screenIsViewOnly = !this.domain.checkRecordIsEditable();
 
         this.updateIsApprovalStatus();
 
@@ -132,7 +137,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                         }
                     }
                     this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E';
-                    this.screenIsViewOnly = this.screenIsViewOnly || !this.mdManufacturingPlanDomain.ifMfgPlanLatest() || this.viewOnlyCheckForMfgPlan();
+                    this.screenIsViewOnly = this.screenIsViewOnly || !this.mdManufacturingPlanDomain.ifMfgPlanLatest() || this.viewOnlyCheckForMfgPlan() || !this.domain.checkRecordIsEditable();
                 }
             } else if (this.domain.currentSelectedOperationRecord.planNumber) {
                 this.screenIsViewOnly = true;
@@ -283,10 +288,15 @@ class OperationCodeDetailsController extends OperationCodeController {
             "":  this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-            "N": this.vari[0].NORMAL_MANUFACTURING,
-            "P": this.vari[0].PARENT_OPERATION
         };
-        this.screenIsViewOnly = false;
+        if (!this.domain.alwEditRouteInspStepOnly) {
+            this.operationMethodList = {
+                ...this.operationMethodList,
+                "N": this.vari[0].NORMAL_MANUFACTURING,
+                "P": this.vari[0].PARENT_OPERATION
+            };
+        }
+        this.screenIsViewOnly = !this.domain.checkRecordIsEditable();
         this.isNew = true;
         this.updateIsApprovalStatus();
         this.initializeDmTemplate();

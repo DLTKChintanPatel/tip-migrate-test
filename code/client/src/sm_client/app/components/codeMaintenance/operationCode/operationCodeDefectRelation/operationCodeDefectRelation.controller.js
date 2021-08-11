@@ -1,4 +1,4 @@
-// LINT_TAG 2EA8EEE65C68069991D3F777C33B57A5C98CB0FC1F8259A8A2F45DED54B762FB
+// LINT_TAG 8033E00E9AF3B61B7A5D30AF76818A8071BD39D3F2248F17BB5ABC5FEEBEEF55
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -102,7 +102,7 @@ class OperationCodeDefectController extends OperationCodeController {
     }
 
     loadDefectRelationList () {
-        this.screenIsViewOnly = false;
+        this.screenIsViewOnly = !this.domain.checkRecordIsEditable();
         if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
