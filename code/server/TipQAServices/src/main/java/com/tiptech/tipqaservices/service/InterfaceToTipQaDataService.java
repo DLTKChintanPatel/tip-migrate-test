@@ -1,4 +1,4 @@
-// LINT_TAG BD831821ADC4313755528FAEC22B84CDB732890EF37AF14EA1267106F9A5455F
+// LINT_TAG A7429871400E1A26D8F823A105399B54C2345579982927156146D9E36976757C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6307,6 +6307,7 @@ public class InterfaceToTipQaDataService {
         Boolean newRecord = false;
         boolean isCombined = false;
         boolean prefixReceiver = false;
+        boolean previouslyCombined = false;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
@@ -6339,7 +6340,12 @@ public class InterfaceToTipQaDataService {
             isCombined = false;
         }
 
-        if(riRecord == null || (riRecord != null && "W".equals(riRecord.getInspStatus()))) {
+        if (riRecord == null) {
+            previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
+                    stgReceiver.getHostOrderNumber());
+        }
+
+        if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()))) {
 
             if (isNull(riRecord)) {
                 riRecord = new RiRecord();
@@ -6607,10 +6613,17 @@ public class InterfaceToTipQaDataService {
             receiversToautomate.add(riRecord);
 
         } else {
+            if (previouslyCombined) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
+                                "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process because it has already been processed with another Combined Receiver.",
+                        logs);
+            } else {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
                             "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process since the receiving inspection has already been started.",
                     logs);
+            }
             response = false;
         }
         return response;
