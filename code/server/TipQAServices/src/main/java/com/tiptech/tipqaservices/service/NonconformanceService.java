@@ -1,4 +1,4 @@
-// LINT_TAG 4D0FFB275E8FD4C535FBDEF7E65B863B5E3F66F3F9B481E884C8552CA633280
+// LINT_TAG 279C1B37CAA85DD9216C99EE13C06C3E674107B7D36F5A14239850A760978F23
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1227,46 +1227,24 @@ public class NonconformanceService {
         boolean isStatusFound = false;
 
         while (!isStatusFound) {
-            result.getNext();
-            if("T".equals(ncTypeHistObj.getMoveCcaToCls())){
-
-                if(currentStatus == result.NEW){
+            if("T".equals(ncTypeHistObj.getMoveCcaToCls()) && currentStatus != NonconformanceStatus.WCL) {
+                result = result.getNext();
+                if (currentStatus == NonconformanceStatus.WCA) {
+                    if (result != NonconformanceStatus.CLS) {
+                        result = NonconformanceStatus.WA;
+                    }
                     result = result.getNext();
-                    if(result == result.WCA){
-                        result = result.getNext();
-                    }
-                } else if(currentStatus == result.SPR) {
+                } else if (result == NonconformanceStatus.WCA) {
                     result = result.getNext();
-                    if(result == result.WCA){
-                        result = result.getNext();
-                    }
-                }else if(currentStatus == result.WCA){
-                       result = result.getNext();
-                    if(result == result.WPD) {
-                        result = result.getNext();
-                    }
-                    if(result == result.WD) {
-                        result = result.getNext();
-                    }
-                    if(result == result.WA) {
-                        result = result.getNext();
-                    }
-                }else if(currentStatus == result.WA){
-                    result = currentStatus.SPR;
-                    result = result.getNext();
-                      if(result.WCA != result){
-                        result = currentStatus.WA;
-                        result = result.getNext();
-                      }
-                }else{
+                } else if (result == NonconformanceStatus.WCL || result == NonconformanceStatus.CLS) {
+                    result = NonconformanceStatus.SPR;
                     result = result.getNext();
                 }
-            }else{
+            } else {
                 result = result.getNext();
             }
             isStatusFound = statusIsConfigured(anNcType, ncTypeHistObj, result, ncPwadmin);
         }
-
         return result;
     }
 
