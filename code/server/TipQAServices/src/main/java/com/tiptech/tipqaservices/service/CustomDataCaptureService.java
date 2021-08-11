@@ -1,4 +1,4 @@
-// LINT_TAG 2EC024B9D86402169FDBA9395917C913FED380376FAF49E6F0D6B2534C00ED26
+// LINT_TAG 6FD4EA1A0B7098E2DF4EF69F96F7E13F3960DEC6DDD76F549BDA30616E205CFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3210,16 +3210,23 @@ public class CustomDataCaptureService {
 
     public void copyOperationTimeLapseDataFromPreviousRecToUpdatedRec(Map<Long, Long> previousModulePkToUpdatedModulePk, List<Long> previousModulePks) {
         if(previousModulePks != null && !previousModulePks.isEmpty() && previousModulePkToUpdatedModulePk != null && !previousModulePkToUpdatedModulePk.isEmpty()) {
+            List<Long> updatedModulePks = previousModulePkToUpdatedModulePk.values().stream().collect(Collectors.toList());
+            //adding updatedPks also to prevent duplicate record being inserted
+            previousModulePks.addAll(updatedModulePks);
             List<OperationTimeLapseData> operationTimeLapseDataList = customElementDao.getTimeLapseOperationDataByModulePkList(previousModulePks);
+            List<Long> alreadyInsertedModulePks = operationTimeLapseDataList.stream().map(record -> record.getModulePk()).collect(Collectors.toList());
             if(operationTimeLapseDataList != null && !operationTimeLapseDataList.isEmpty()) {
                 List<OperationTimeLapseData> updatedTimeLapseDataList = new ArrayList<>();
                 String[] ignoredProperties = {"operationTimeLapseDataPk", "modulePk"};
 
                 for(OperationTimeLapseData operationTimeLapseData : operationTimeLapseDataList) {
-                    OperationTimeLapseData newTimeLapseData = new OperationTimeLapseData();
-                    BeanUtils.copyProperties(operationTimeLapseData, newTimeLapseData, ignoredProperties);
-                    newTimeLapseData.setModulePk(previousModulePkToUpdatedModulePk.get(operationTimeLapseData.getModulePk()));
-                    updatedTimeLapseDataList.add(newTimeLapseData);
+                    //If we already have time lapse setup for the specific module record, then do not need to copy again
+                    if(!updatedModulePks.contains(operationTimeLapseData.getModulePk()) && !alreadyInsertedModulePks.contains(previousModulePkToUpdatedModulePk.get(operationTimeLapseData.getModulePk()))) {
+                        OperationTimeLapseData newTimeLapseData = new OperationTimeLapseData();
+                        BeanUtils.copyProperties(operationTimeLapseData, newTimeLapseData, ignoredProperties);
+                        newTimeLapseData.setModulePk(previousModulePkToUpdatedModulePk.get(operationTimeLapseData.getModulePk()));
+                        updatedTimeLapseDataList.add(newTimeLapseData);
+                    }
                 }
                 customElementDao.saveOrUpdateObjects(updatedTimeLapseDataList);
             }

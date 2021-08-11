@@ -1,4 +1,4 @@
-// LINT_TAG A7FEC2FAC509E2EE502B5A238E298068154B1A152602F069C16D9CE1A2998752
+// LINT_TAG E0E426FFCC19844A2A04E6E007432BB1756398B17C53D7B34FAB52AEC62E5FFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1317,6 +1317,10 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateWarehouse(String warehouse, List<String> aBusinessUnits, ValidationType aValidationType) {
+        return validateWarehouse(null, warehouse, aBusinessUnits, aValidationType);
+    }
+
+    public ResultAndMessage validateWarehouse(Session session, String warehouse, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(warehouse, aValidationType)) {
@@ -1324,8 +1328,12 @@ public class ValidationService {
         } else if(StringUtils.isEmpty(warehouse)) {
             resultPair.isSuccessful = false;
         } else {
-            List<GWarehouse> list = warehouseDAO.getWarehouseList(aBusinessUnits, warehouse, null, null, null, null);
-
+            List<GWarehouse> list;
+            if (!isNull(session)) {
+                list = warehouseDAO.getWarehouseList(session, aBusinessUnits, warehouse, null, null, null, null);
+            } else {
+                list = warehouseDAO.getWarehouseList(aBusinessUnits, warehouse, null, null, null, null);
+            }
             resultPair.isSuccessful = (list.size() > 0);
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3B1007A39DEE9D9CB0C55FD990D8035D791CBD84B8B47A1DF90123B4F6FF94D5
+// LINT_TAG 95D988511AEA2D14F6834D52E57F7005041C57F61D7C419ADA3BEE5DE9D11F26
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -59,8 +60,10 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
+import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
@@ -83,6 +86,8 @@ import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateTraceableConfigurationFromNcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpperLevelConfigListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -91,10 +96,14 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponse;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
@@ -353,6 +362,15 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private GLotTransactionsDAO gLotTransactionDao;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
+    private NcTypeDAO ncTypeDAO;
+
+    @Autowired
+    private ItemMasterService itemMasterService;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -1251,7 +1269,8 @@ public class TraceableConfigurationListService {
 
                 if(lowerConfigurationDTO.isIsDeleted()) {
                     memosDAO.deleteMemo("SN", requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn());
-                } else if(lowerConfigurationDTO.isIsInserted()) {
+                }
+                else if(lowerConfigurationDTO.isIsInserted()) {
                     SnLowerLevel newSnLowerLevel = new SnLowerLevel();
                     newSnLowerLevel.setLlOrder(1);
                     newSnLowerLevel.setAttachmentGrp(0);
@@ -4786,5 +4805,130 @@ public class TraceableConfigurationListService {
         return response;
     }
 
+    public UpperLevelConfigListResponseDTO getUpperLevelListForUpdateFromNc(GetUpperLevelForUpdateFromNcRequestDTO request) {
+        UpperLevelConfigListResponseDTO response = new UpperLevelConfigListResponseDTO();
+        List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
+        List<SnUpperLevel> upperLevelsForUpdate = new ArrayList<>();
+        List<SnLowerLevel> lowerLevels = new ArrayList<>();
+        if (!isNullorEmpty(request.getPartNumber()) && !request.getSerialNumberList().isEmpty()) {
+            snUpperLevelList = traceableConfigurationListDAO.getUpperLevelListForUpdateFromNc(request.getSerialNumberList(), request.getPartNumber(), request.getBusinessUnit());
+        }
+        for (SnUpperLevel upperLevel : snUpperLevelList) {
+            lowerLevels = traceableConfigurationListDAO.getLowerLevelForUpdateTcFromNc(upperLevel.getUlsn(), upperLevel.getUlRev(),
+                    request.getSubAssySerialNumber(), request.getSubAssyPartNumber(), request.getBusinessUnit());
+            if (!lowerLevels.isEmpty()) {
+                 upperLevelsForUpdate.add(upperLevel);
+            }
+        }
+        response.setSnUpperLevelList(upperLevelsForUpdate);
+        return response;
+    }
+
+    public TraceableConfigurationUpdateLowerLevelResponseDTO updateConfigurationFromNc(UpdateTraceableConfigurationFromNcRequestDTO request) throws Exception {
+        TraceableConfigurationUpdateLowerLevelResponseDTO response = new TraceableConfigurationUpdateLowerLevelResponseDTO();
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(request.getBusinessUnit(), request.getUlsn(), request.getUlRev());
+        RecordLockStatusDTO upperLevelLockStatus = recordLockingService.getRecordLockStatus(snUpperLevel.getUlsn(), "SN", userInfo.getLoginId(), snUpperLevel.getBusinessUnit(), false);
+        if (upperLevelLockStatus.isIsLocked()) {
+            response.setMessage("ASSOCIATED_UPPER_LEVEL_TRACEABLE_CONFIGURATION_IS_LOCKED_AND_CANNOT_BE_UPDATED");
+        } else {
+            recordLockingService.lockRecord(snUpperLevel.getUlsn(), "SN", userInfo.getLoginId(), snUpperLevel.getBusinessUnit(), false);
+            TraceableConfigurationUpdateLowerLevelRequestDTO updateConfigRequestDTO = perpareLowerLevelsForUpdateBasedOnUpdateOption(request, snUpperLevel);
+            response = updateLowerLevel(updateConfigRequestDTO);
+            recordLockingService.unLockRecord(snUpperLevel.getUlsn(), "SN", userInfo.getLoginId(), snUpperLevel.getBusinessUnit());
+        }
+        return response;
+    }
+
+    public TraceableConfigurationUpdateLowerLevelRequestDTO perpareLowerLevelsForUpdateBasedOnUpdateOption(UpdateTraceableConfigurationFromNcRequestDTO request,
+                                                                                            SnUpperLevel upperLevel) throws Exception {
+
+        TraceableConfigurationGetResponseDTO lowerLevelGetReqDTO = new TraceableConfigurationGetResponseDTO();
+        lowerLevelGetReqDTO.setUlsn(upperLevel.getUlsn());
+        lowerLevelGetReqDTO.setUlRev(upperLevel.getUlRev());
+        lowerLevelGetReqDTO.setBusinessUnit(upperLevel.getBusinessUnit());
+        List<LowerConfigurationDTO> lowerLevelConfigurations = loadLowerLevel(lowerLevelGetReqDTO);
+        NcTypeExtDTO ncType = ncTypeDAO.getNcTypeExtDTO(request.getNcType(), request.getNcTypeRev(), request.getNcBusinessUnit());
+
+        TraceableConfigurationUpdateLowerLevelRequestDTO prepareRequestDtoForUpdatingConfig = new TraceableConfigurationUpdateLowerLevelRequestDTO();
+        prepareRequestDtoForUpdatingConfig.setUlsn(upperLevel.getUlsn());
+        prepareRequestDtoForUpdatingConfig.setUlRev(upperLevel.getUlRev());
+        prepareRequestDtoForUpdatingConfig.setBusinessUnit(upperLevel.getBusinessUnit());
+        prepareRequestDtoForUpdatingConfig.setLoginId(userInfo.getLoginId());
+
+        List<LowerConfigurationDTO> lowerLevelsForUpdate = new ArrayList<>();
+        for (LowerConfigurationDTO lowerLevelConfig : lowerLevelConfigurations) {
+            if (request.getSubAssySerialNumber().equals(lowerLevelConfig.getLlSerialNumber())) {
+                if ("removeLlSerialNumber".equals(request.getUpdateOption())) {
+                    setLowerLevelFieldsForRemoveLLSerial(lowerLevelConfig, ncType.getAllowConfigUpdateWo());
+                } else if ("removeAndReplaceLlSerialNumber".equals(request.getUpdateOption())) {
+                    setLowerLevelFieldsForRemoveAndReplaceLLSerial(lowerLevelConfig, request.getReplaceSerialNumber(),
+                            request.getReplacePartNumber(), request.getBusinessUnit(), ncType.getAllowConfigUpdateWo());
+                } else if ("removeAndReplaceLlPartAndSerialNumber".equals(request.getUpdateOption())) {
+                    setLowerLevelFieldsForRemoveAndReplaceLLPartAndSerial(lowerLevelConfig, request.getReplaceSerialNumber(),
+                            request.getReplacePartNumber(), request.getBusinessUnit(), ncType.getAllowConfigUpdateWo());
+                }
+            }
+            lowerLevelConfig.setIsModified(true);
+            lowerLevelsForUpdate.add(lowerLevelConfig);
+        }
+        prepareRequestDtoForUpdatingConfig.setLowerConfigurationList(lowerLevelsForUpdate);
+        return prepareRequestDtoForUpdatingConfig;
+    }
+
+    private void setLowerLevelFieldsForRemoveLLSerial(LowerConfigurationDTO lowerLevelConfig, String allowConfigUpdateWo) {
+        lowerLevelConfig.setLlSerialNumber(null);
+        if ("T".equals(allowConfigUpdateWo) && !isNullorEmpty(lowerLevelConfig.getWorkOrder())) {
+            lowerLevelConfig.setWorkOrder(null);
+        }
+    }
+
+    private void setLowerLevelFieldsForRemoveAndReplaceLLSerial(LowerConfigurationDTO lowerLevelConfig, String replaceSerialNum,
+                                                                String replacePartNumber, String businessUnit, String allowConfigUpdateWo) {
+        lowerLevelConfig.setLlSerialNumber(replaceSerialNum);
+        if ("T".equals(allowConfigUpdateWo) && !isNullorEmpty(lowerLevelConfig.getWorkOrder())) {
+            lowerLevelConfig.setWorkOrder(null);
+            GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(replaceSerialNum, replacePartNumber, businessUnit);
+            if (!isNull(gSerialAssign)) {
+                lowerLevelConfig.setWorkOrder(gSerialAssign.getWorkOrder());
+            }
+        }
+    }
+
+    private void setLowerLevelFieldsForRemoveAndReplaceLLPartAndSerial(LowerConfigurationDTO lowerLevelConfig, String replaceSerialNum,
+                                                                       String replacePartNumber, String businessUnit,
+                                                                       String allowConfigUpdateWo) throws Exception {
+        lowerLevelConfig.setLlSerialNumber(replaceSerialNum);
+        if (!isNullorEmpty(replacePartNumber) && !replacePartNumber.equals(lowerLevelConfig.getLlPartNumber())) {
+            lowerLevelConfig.setLlPartNumber(replacePartNumber);
+            populateItemMasterAssociatedLowerLevelFields(lowerLevelConfig, replacePartNumber, businessUnit);
+        }
+        if ("T".equals(allowConfigUpdateWo) && !isNullorEmpty(lowerLevelConfig.getWorkOrder())) {
+            lowerLevelConfig.setWorkOrder(null);
+            GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(replaceSerialNum, replacePartNumber, businessUnit);
+            if (!isNull(gSerialAssign)) {
+                lowerLevelConfig.setWorkOrder(gSerialAssign.getWorkOrder());
+            }
+        }
+    }
+
+    private void populateItemMasterAssociatedLowerLevelFields(LowerConfigurationDTO lowerLevelConfig, String replacePartNumber, String businessUnit) throws Exception {
+        ItemMasterRequestDTO itemMasterRequestDTO = new ItemMasterRequestDTO();
+        itemMasterRequestDTO.setPartNumber(replacePartNumber);
+        itemMasterRequestDTO.setBusinessUnit(businessUnit);
+        ItemMasterResponseDTO itemMasterResponse = itemMasterService.getItemMaster(itemMasterRequestDTO);
+        if (!isNull(itemMasterResponse.getItemMaster())) {
+            ItemMasterDTO itemMaster = itemMasterResponse.getItemMaster();
+            lowerLevelConfig.setTraceByTraceCode(itemMaster.getTraceByTraceCode());
+            lowerLevelConfig.setTraceByLotCode(itemMaster.getTraceByLotCode());
+            lowerLevelConfig.setTraceByHeatCode(itemMaster.getTraceByHeatCode());
+            lowerLevelConfig.setTraceByDateCode(itemMaster.getTraceByDateCode());
+            lowerLevelConfig.setTraceByReceiverNumber(itemMaster.getTraceByReceiverNumber());
+            lowerLevelConfig.setTraceBySerialNumber(itemMaster.getTraceBySerialNumber());
+            lowerLevelConfig.setTraceByWorkOrder(itemMaster.getTraceByWorkOrder());
+            lowerLevelConfig.setTraceByShelfLife(itemMaster.getTraceByShelfLife());
+            lowerLevelConfig.setTraceByUid(itemMaster.getTraceByUid());
+            lowerLevelConfig.setTraceByInventoryItemNumber(itemMaster.getTraceByInventoryItemNumber());
+        }
+    }
 }
 
