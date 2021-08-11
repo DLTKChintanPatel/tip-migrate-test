@@ -1,4 +1,4 @@
-// LINT_TAG 1D16F29A7FA13324780327E9B495773C13BFF6C68B15988D6F9D28BECDB7D953
+// LINT_TAG 6C586D79D175832E175739ED060B62601CBF4B3DF4F3E41788256409BC4CF1BC
 'use strinct';
 import $log from 'hlog';
 
@@ -8,6 +8,10 @@ class NcActionHistoryService {
     }
     getActionHistoryList(request) {
         return this.dataService.getNcActionHistoryList(request).then(result => result.data);
+    }
+
+    updateActionHistory(request) {
+        return this.dataService.updateActionHistory(request).then(result => result.data);
     }
 
     getActionHistoryGridColumns(lang, vm, $scope, $compile) {
