@@ -1,4 +1,4 @@
-// LINT_TAG 434CB92391FE03964F4FD1E49593CDD3183C056CC9621FC4AD3F1B9A7AD6626B
+// LINT_TAG 77D38009AE53C4A7E1EA024E66243065F85D792F4DFD5DEA63682ABE316C3FED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -258,6 +258,66 @@ class GtProcessToolCriteriaService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
+            {
+                "alignment":    'center',
+                "dataField":    'negativeTolerance',
+                "caption":      lang.NEGATIVE_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.negativeTolerance).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.negativeTolerance;
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'bilateralTolerance',
+                "caption":      lang.BILETERAL_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.bilateralTolerance).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.bilateralTolerance;
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'positiveTolerance',
+                "caption":      lang.POSITIVE_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.positiveTolerance).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.positiveTolerance;
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gdtDescription',
+                "caption":      lang.GDT_DESC,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
             // {
             //     "alignment":    "center",
             //     "dataField":    '',
@@ -371,62 +431,6 @@ class GtProcessToolCriteriaService {
                 "caption":      lang.MINIMUM_DECIMAL_PRECISION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'negativeTolerance',
-                "caption":      lang.NEGATIVE_TOLERANCE,
-                "allowEditing": false,
-                "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
-                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.negativeTolerance).toFixed(options.data.minimumDecimalPrecision);
-                    } else {
-                        container[0].innerText = options.data.negativeTolerance;
-                    }
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'bilateralTolerance',
-                "caption":      lang.BILETERAL_TOLERANCE,
-                "allowEditing": false,
-                "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
-                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.bilateralTolerance).toFixed(options.data.minimumDecimalPrecision);
-                    } else {
-                        container[0].innerText = options.data.bilateralTolerance;
-                    }
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'positiveTolerance',
-                "caption":      lang.POSITIVE_TOLERANCE,
-                "allowEditing": false,
-                "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
-                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.positiveTolerance).toFixed(options.data.minimumDecimalPrecision);
-                    } else {
-                        container[0].innerText = options.data.positiveTolerance;
-                    }
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'gdtPrimary',
-                "caption":      lang.GDT,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'gdtDescription',
-                "caption":      lang.GDT_DESC,
-                "allowEditing": false,
-                "cssClass":     'readonly'
             }
         ];
     }
