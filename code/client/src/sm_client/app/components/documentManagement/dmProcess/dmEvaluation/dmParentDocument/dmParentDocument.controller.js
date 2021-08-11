@@ -1,4 +1,4 @@
-// LINT_TAG 5B219F882764D9C2B9A5A930D042D12B503A5E648BA4BEF93D50EEC9E16CA782
+// LINT_TAG 156A663C452AE6841021D6B574976192E53398F88C293DFEDA8B728567D2BF03
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1054,7 +1054,8 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     useSecuredFileSystemAccess () {
-        return this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        return true;
+        // return this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     }
 
     checkInLegacy(fileSelected) {

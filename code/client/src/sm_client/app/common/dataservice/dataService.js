@@ -3948,8 +3948,8 @@ class DataService {
     getLetterSetupList(params) {
         return this.doPut('supplierCommunication/getLetterSetupList', params);
     }
-    getLetterSetupDetails(params) {
-        return this.doPut('supplierCommunication/getLetterSetupDetails', params);
+    getLetterSetupDetails(params, hideLoadPanel = false) {
+        return this.doPut('supplierCommunication/getLetterSetupDetails', params, hideLoadPanel);
     }
     deleteLetterSetup(params) {
         return this.doPut('supplierCommunication/deleteLetterSetup', params);
