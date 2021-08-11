@@ -1,4 +1,4 @@
-// LINT_TAG 9C4444933F3AFB29EE10EEE764C3A9553F573212F6E4B447CB7C6C957422692F
+// LINT_TAG 29CD54DAD938AD070AD644C4072E8C75A889FA95BA9ED09FE9502E826E789083
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -256,9 +256,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
-            if (this.critRecord.toleranceType == "C" ) {
-                this.isToleranceControlCustom = true;
-            }
+            this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
             if (!this.rispecificcriteriadomain.recordCreationInProcess) {
                 if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {

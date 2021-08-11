@@ -1,4 +1,4 @@
-// LINT_TAG BEE56A5A38126DC18FECC96516E7471E26F79B370253325D07CDD76C9074363F
+// LINT_TAG E206E72C6CB1F6DA275638D7933B7F17268FDF639677E180D6EF0AE00E2001B
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -326,9 +326,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             this.pepareCharDimProperties();
-            if (this.critRecord.toleranceType == "C" ) {
-                this.isToleranceControlCustom = true;
-            }
+            this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
             if (!this.specificcriteriadomain.recordCreationInProcess) {
                 if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {

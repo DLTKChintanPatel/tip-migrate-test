@@ -1,4 +1,4 @@
-// LINT_TAG C2B891205FC499A6E02EAFFE601EF3144BE72791E96F32D4E12766DBC6D05A50
+// LINT_TAG 676B744936C692DCC351269E1A3804E261DBAB48E4BD58AF34482B454C7D0CB5
 'use strict';
 import $log from 'hlog';
 
@@ -373,17 +373,6 @@ class ipInspectInspectService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'gdtPrimary',
-                "caption":      lang.GDT,
-                "cellTemplate": function (cellElement, cellInfo) {
-                    cellElement.append("<div>" + cellInfo.text + "</div>")
-                        .css("font-family", "verisurfgdt");
-                },
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
                 "alignment": "center",
                 "dataField": 'piece',
                 "caption":   lang.PIECE,
@@ -613,6 +602,76 @@ class ipInspectInspectService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'units2',
+                "caption":      lang.UOM,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'minimumDecimalPrecision',
+                "caption":      lang.MINIMUM_DECIMAL_PRECISION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'measurementType',
+                "caption":      lang.AV_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gdtDescription',
+                "caption":      lang.GDT_DESC,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'negativeTolerance',
+                "caption":      lang.NEGATIVE_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'bilateralTolerance',
+                "caption":      lang.BILETERAL_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'positiveTolerance',
+                "caption":      lang.POSITIVE_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceType',
+                "caption":      lang.TOLERANCE_CONTROL,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
     }
 

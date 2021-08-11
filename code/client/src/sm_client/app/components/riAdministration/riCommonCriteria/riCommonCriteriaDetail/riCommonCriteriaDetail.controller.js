@@ -1,4 +1,4 @@
-// LINT_TAG 7772E585A2F9E41E655618FB79EDE49E6098119579C3B260E428F714F060E82E
+// LINT_TAG FF970FF04920CD773E74886E3952774BB851F412E123232125D583E2ED6F2DE8
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -233,9 +233,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             // this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
-            if (this.domain.selectedListRow.toleranceType == "C") {
-                this.isToleranceTypeCustom = true;
-            }
+            this.isToleranceTypeCustom = this.domain.selectedListRow.toleranceType == "C";
             this.methodChanged();
             if (!this.domain.recordCreationInProcess) {
                 if (!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F") {

@@ -1,4 +1,4 @@
-// LINT_TAG 8D05B2F4139E539657C372C7E980DF75D4922703031778CA8B5D84F3380A9724
+// LINT_TAG 4D70A24499AA86376DC69881E8702854AF7D91246D9D4BC1F0072609E08B9052
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -236,9 +236,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             //this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
-            if (this.critRecord.toleranceType == "C") {
-                this.isToleranceTypeCustom = true;
-            }
+            this.isToleranceTypeCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
             this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
