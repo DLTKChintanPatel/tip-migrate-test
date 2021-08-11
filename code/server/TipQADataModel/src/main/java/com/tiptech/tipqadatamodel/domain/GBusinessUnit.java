@@ -1,4 +1,4 @@
-// LINT_TAG C33D68D902CF97E5A517D22320046E73BEC425226709D40E51B50D2A8CE468FA
+// LINT_TAG 91643580F4852D46F3C756DAF4B983432CE71CC835703A66CC2354DC9DF4D905
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -201,6 +201,10 @@ public class GBusinessUnit  extends DomainBase {
      //Non DB
      private String isCommentRevised;
      private String commentText;
+
+     //Extenstion
+
+    private GBusinessUnitExt gBusinessUnitExt;
 
     public Long getEscLevelLimit() {
         return escLevelLimit;
@@ -1429,5 +1433,13 @@ public class GBusinessUnit  extends DomainBase {
 
     public void setAllowClockMultipleOp(String allowClockMultipleOp) {
         this.allowClockMultipleOp = allowClockMultipleOp;
+    }
+
+    public GBusinessUnitExt getgBusinessUnitExt() {
+        return gBusinessUnitExt;
+    }
+
+    public void setgBusinessUnitExt(GBusinessUnitExt gBusinessUnitExt) {
+        this.gBusinessUnitExt = gBusinessUnitExt;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6E9FAA14D09A55E7EE4B54BC7D5AEA7DCD4E1BD8BBA4C7CEF9C69C892C9AD6AE
+// LINT_TAG 3048E13A458BEC329E7F8FC0FCE71F8BE108BC0E7C0C7D93669C1CEC3D2620DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnitExt;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
@@ -411,6 +412,7 @@ public class BusinessUnitService {
             GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(reqBuObj.getBusinessUnit(), session);
             
             buFromDb = new GBusinessUnit();
+            GBusinessUnitExt buExtFromDb = new GBusinessUnitExt();
             String[] ignoreProperties = {"reportHeaderImage"};
             BeanUtils.copyProperties(buFromDbOld, buFromDb, ignoreProperties);
             
@@ -430,6 +432,12 @@ public class BusinessUnitService {
             buFromDb.setRevisedBy(userInfo.getLoginId());
             buFromDb.setDateRevised(utilDAO.getDBCurrentDate(session));
             buFromDb.setGBusinessUnitPk(0);
+            BeanUtils.copyProperties(buFromDb, buExtFromDb);
+            if(reqBuObj.getgBusinessUnitExt() != null) {
+                buExtFromDb.setTimeZoneId(reqBuObj.getgBusinessUnitExt().getTimeZoneId());
+            }
+            buExtFromDb.setgBusinessUnit(buFromDb);
+            buFromDb.setgBusinessUnitExt(buExtFromDb);
             if("T".equals(reqBuObj.getIsCommentRevised())){
                 buFromDb.setHomescreenCommentsMtsn(memoService.saveMemoHtml("AC", reqBuObj.getBusinessUnit(), reqBuObj.getCommentText(), buFromDb.getHomescreenCommentsMtsn()));
             }
@@ -443,6 +451,7 @@ public class BusinessUnitService {
                     for (GBusinessUnit oldChildBu : childBusinessUnitList) {
                         if (!oldChildBu.getBusinessUnit().equals(buFromDb.getBusinessUnit())) {
                             GBusinessUnit newChildBu = new GBusinessUnit();
+                            GBusinessUnitExt newChildBuExt = new GBusinessUnitExt();
                             BeanUtils.copyProperties(oldChildBu, newChildBu);
                             newChildBu.setControlInspectionsAtMbu(buFromDb.getControlInspectionsAtMbu());
                             newChildBu.setBusinessUnitRev(newChildBu.getBusinessUnitRev() + 1);
@@ -450,6 +459,12 @@ public class BusinessUnitService {
                             newChildBu.setDateRevised(utilDAO.getDBCurrentDate(session));
                             newChildBu.setGBusinessUnitPk(0);
                             oldChildBu.setRStatus("I");
+                            BeanUtils.copyProperties(newChildBu, newChildBuExt);
+                            if(oldChildBu.getgBusinessUnitExt() != null) {
+                                newChildBuExt.setTimeZoneId(oldChildBu.getgBusinessUnitExt().getTimeZoneId());
+                            }
+                            newChildBu.setgBusinessUnitExt(newChildBuExt);
+                            newChildBuExt.setgBusinessUnit(newChildBu);
                             businessUnitDao.updateBusinessUnit(session, newChildBu, null, oldChildBu);
                         }
                     }
@@ -526,6 +541,15 @@ public class BusinessUnitService {
         businessUnit.setDateRevised(utilDAO.getDBCurrentDate(session));
         businessUnit.setBusinessUnitRev(1);
         businessUnit.setRevisedBy(userInfo.getLoginId());
+        GBusinessUnitExt businessUnitExt = new GBusinessUnitExt();
+        if(businessUnit.getgBusinessUnitExt() != null) {
+            BeanUtils.copyProperties(businessUnit.getgBusinessUnitExt(), businessUnitExt);
+        }
+        BeanUtils.copyProperties(businessUnit, businessUnitExt);
+        businessUnit.setgBusinessUnitExt(businessUnitExt);
+        businessUnitExt.setgBusinessUnit(businessUnit);
+
+
         if ("T".equals(businessUnit.getBuIsMasterBu())) {
             businessUnit.setParentBu(businessUnit.getBusinessUnit());
         } else if (!isNullorEmpty(businessUnit.getParentBu())) {

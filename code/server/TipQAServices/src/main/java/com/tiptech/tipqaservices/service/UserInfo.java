@@ -1,4 +1,4 @@
-// LINT_TAG C8DCC9F9565630E56143E673D508C5BEC79DF2462DA6533C550D092606C9958C
+// LINT_TAG 21B355D80A8E19B78E4B6FBB544E5FC75AB96E8CB3EC01DD7E197BC62A2FFB1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.domain.TimeZoneInfo;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import org.apache.logging.log4j.LogManager;
@@ -30,7 +30,7 @@ import java.util.Set;
 public class UserInfo implements Serializable {
 
     @Autowired
-    private TimeZoneInfo timeZoneInfo;
+    private UserTimeZoneInfo timeZoneInfo;
 
     private boolean isAuthenticated;
     private String businessUnit;
@@ -221,11 +221,11 @@ public class UserInfo implements Serializable {
         this.defaultSiteCode = defaultSiteCode;
     }
 
-    public TimeZoneInfo getTimeZoneInfo() {
+    public UserTimeZoneInfo getTimeZoneInfo() {
         return timeZoneInfo;
     }
 
-    public void setTimeZoneInfo(TimeZoneInfo timeZoneInfo) {
+    public void setTimeZoneInfo(UserTimeZoneInfo timeZoneInfo) {
         this.timeZoneInfo = timeZoneInfo;
     }
 

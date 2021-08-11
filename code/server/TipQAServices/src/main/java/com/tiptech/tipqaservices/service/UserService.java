@@ -1,4 +1,4 @@
-// LINT_TAG D893CA823156C5C177C6B31507ED5A51EA475D5349C015CE5484B482001A6723
+// LINT_TAG 865A882AF6EAB7720B5104124CF59F6B7A535699BF46042B8DDC41CFE5E6A017
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -85,6 +85,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TimeZone;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 
@@ -511,6 +512,11 @@ public class UserService {
         Map<String, Set<String>> approvalGroups = approvalGroupService.getAllApprovalGrousByLoginId(loginId, gBusinessUnit.getBusinessUnit());
         userLoginResponseDTO.setApprovalGroups(approvalGroups);
 
+        //set time zone
+        String timeZoneId = gBusinessUnit.getgBusinessUnitExt() == null ? TimeZone.getDefault().getID()
+                : gBusinessUnit.getgBusinessUnitExt().getTimeZoneId();
+        userInfo.getTimeZoneInfo().setTimeZone(timeZoneId);
+
         //Update the UserInfo object with UserLoginResponseDTO object
         this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);
         userInfo.setApplicationId(APPLICATION_ID.valueOf(licenseRequestDTO.getModuleId()));
@@ -606,10 +612,6 @@ public class UserService {
         userInfo.setDefaultSiteCode(userLoginResponseDTO.getBusinessUnitObj().getDefaultSiteCode());
         userInfo.setIsAuthenticated(userLoginResponseDTO.isIsAuthenticated());
         userInfo.setBusinessUnit(userLoginResponseDTO.getBusinessUnit());
-
-        //
-        userInfo.getTimeZoneInfo().setTimeZone("Europe/Astrakhan");
-        //
         userInfo.setAllowDenyMap(userLoginResponseDTO.getAllowDenyMap());
         userInfo.setFirstName(userLoginResponseDTO.getFirstName());
         userInfo.setLastName(userLoginResponseDTO.getLastName());

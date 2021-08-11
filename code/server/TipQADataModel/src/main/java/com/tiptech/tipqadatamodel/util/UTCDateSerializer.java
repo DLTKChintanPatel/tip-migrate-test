@@ -1,4 +1,4 @@
-// LINT_TAG C057D9A263ADC5558A610DEB20EEA28D53BEA3A693DB9B2BEAA51A9B7C68DEFC
+// LINT_TAG D03F24FA2724E79A27174F75CDC542FDC2DF63B5E5882419F43752184B4D8C37
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.core.JsonGenerator;
@@ -6,7 +6,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
 
-import com.tiptech.tipqadatamodel.domain.TimeZoneInfo;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -18,7 +18,7 @@ import java.util.Date;
 public class UTCDateSerializer extends JsonSerializer<Date>{
 
     @Autowired
-    private TimeZoneInfo timeZoneInfo;
+    private UserTimeZoneInfo timeZoneInfo;
 
     @Autowired
     private DateUtils dateUtils;

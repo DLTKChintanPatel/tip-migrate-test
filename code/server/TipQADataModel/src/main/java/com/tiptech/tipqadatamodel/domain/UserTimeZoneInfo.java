@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 @Component(value = "TimeZoneInfo")
 @Scope(value = "session", proxyMode = ScopedProxyMode.TARGET_CLASS)
-public class TimeZoneInfo {
+public class UserTimeZoneInfo {
     private String timeZone;
     private String timeZoneOffset;
 

@@ -1,8 +1,9 @@
-// LINT_TAG D583E87804ABBCE50BC25D2F665A81E16147C9952C71EE4F5517BDEE0AE4632F
+// LINT_TAG 380F0F06A7FCF8E3FC71DE84AC903E215A9167AC83B49B72E76DE5F469669608
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -15,13 +16,16 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -678,4 +682,23 @@ public class DateUtils {
         return Timestamp.valueOf(targetZonedDateTime.toLocalDateTime());
     }
 
+
+    public List<TimeZoneInfo> getAllTimeZoneList() {
+        Set<String> timeZones = ZoneId.getAvailableZoneIds();
+        LocalDateTime localDateTime = LocalDateTime.now();
+        List<TimeZoneInfo> timeZoneInfoList = new ArrayList<>();
+
+        for(String zoneId : timeZones) {
+            TimeZoneInfo timeZoneInfo = new TimeZoneInfo();
+            ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.of(zoneId));
+            ZoneOffset zoneOffset = zonedDateTime.getOffset();
+            String offset = zoneOffset.getId().replaceAll("Z", "+00:00");
+
+            timeZoneInfo.setZoneId(zoneId);
+            timeZoneInfo.setOffset(offset);
+            timeZoneInfo.generateLabel();
+            timeZoneInfoList.add(timeZoneInfo);
+        }
+        return timeZoneInfoList;
+    }
 }

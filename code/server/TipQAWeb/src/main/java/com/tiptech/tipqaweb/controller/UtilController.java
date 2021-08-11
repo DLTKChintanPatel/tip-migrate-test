@@ -1,4 +1,4 @@
-// LINT_TAG 59B2AD2755E51E51C831D5E393B7F5D0BE52372D9B0B75C5FF3878692F3C84E8
+// LINT_TAG 4BC83319054C30BD1D29F38920BA3FBEB5D69A8BC49A90E3A1326D756D7BAF08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaweb.controller;
 
 
+import com.tiptech.tipqadatamodel.dto.TimeZoneListDTO;
 import com.tiptech.tipqaservices.service.UtilService;
 import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -46,6 +47,20 @@ public class UtilController {
         }
         return response;
         
+    }
+
+    @RequestMapping(value = "getAllTimeZoneList", method = RequestMethod.PUT)
+    public @ResponseBody TimeZoneListDTO getAllTimeZoneList() {
+        TimeZoneListDTO response = new TimeZoneListDTO();
+        try {
+            response = utilService.getAllTimeZoneInfo();
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new TimeZoneListDTO();
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
     
 }

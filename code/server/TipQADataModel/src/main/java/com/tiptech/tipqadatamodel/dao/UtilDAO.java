@@ -1,4 +1,4 @@
-// LINT_TAG A5FBE642885009EE0C8B7F125ECEDEFD20B0376E1CB678DE8A50DEEDD78434CE
+// LINT_TAG 3484B6F5F3CD6A89C23C47491B4C8FCD36BAB931BC9A7BA8E20EF4144C39D557
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -43,9 +43,9 @@ public class UtilDAO extends BaseDAO {
         try {
             StringBuilder sql = new StringBuilder(1024);
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("SELECT TO_CHAR(systimestamp, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL");
+                sql.append("SELECT TO_CHAR(systimestamp, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL"); //TODO
             } else {
-                sql.append("SELECT CONVERT(VARCHAR(19), GETDATE(), 20)");
+                sql.append("SELECT CONVERT(VARCHAR(19), GETUTCDATE(), 20)");
             }
             NativeQuery query = session.createNativeQuery(sql.toString());
 
