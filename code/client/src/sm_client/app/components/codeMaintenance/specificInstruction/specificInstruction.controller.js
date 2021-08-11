@@ -1,4 +1,4 @@
-// LINT_TAG A6634253484545D55CC133E0651F22474C850D5FB94574C9F225DF6DBAD7F191
+// LINT_TAG 9943CE08064884ABBDDA4EF1FE5330EE6A638C46BCCF6462898EA3104ADAD2D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -131,7 +131,7 @@ class SpecificInstructionController extends ComponentController {
             || this.objectIsEmpty(lodash.get(this.domain, "selectedStep", {}))
             || (this.domain.alwEditRouteInspStepOnly
                 && lodash.get(this.domain, "selectedStep.launchExternalType", false)
-                && this.domain.allowedOperationMethods.includes(this.domain.selectedStep.launchExternalType));
+                && this.domain.allowedOpMethods.includes(this.domain.selectedStep.launchExternalType));
     }
 
     //get SFE PwAdmin Data
@@ -145,7 +145,6 @@ class SpecificInstructionController extends ComponentController {
                 $log.info('get sfepwadmin: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
-                    angular.element("#warningModalParent").modal("show");
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.sfePwAdmin = data.sfePwAdmin;
@@ -273,7 +272,7 @@ class SpecificInstructionController extends ComponentController {
         findFormParams.appliesTo = [];
         findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
         if (this.domain.alwEditRouteInspStepOnly) {
-            findFormParams.filteringOpMethod = this.domain.allowedOperationMethods;
+            findFormParams.filterByOpMethod = this.domain.allowedOpMethods;
         }
         angular.element("#OperationFind").modal("show");
         openOperationFindForm( this, findFormParams );

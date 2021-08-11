@@ -1,4 +1,4 @@
-// LINT_TAG ADBA81C851E822559E84814F0F269CAD7CAD524DC460F4BA44610989B4F0B3D9
+// LINT_TAG 4A86358612C9813B67D194076D563D9933EF2A49D38A502DF64C67AB4EE79584
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -102,7 +102,6 @@ class OperationCodeController extends ComponentController {
                 $log.info('get sfepwadmin: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
-                    angular.element("#warningModalParent").modal("show");
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.sfePwAdmin = data.sfePwAdmin;
