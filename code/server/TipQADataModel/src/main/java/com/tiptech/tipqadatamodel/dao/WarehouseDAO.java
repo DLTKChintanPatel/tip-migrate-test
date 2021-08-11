@@ -1,4 +1,4 @@
-// LINT_TAG F15A92F54E7F16E657C72792B60F1847A2CACA9EA46F72044A9CDC394F72095
+// LINT_TAG 5A1278675AC0E101AEBA5433BE71522F3998A44D21E06B1629A17F0FE63553E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,8 +43,12 @@ public class WarehouseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GWarehouse> getWarehouseList(List<String> businessUnits, String warehouse, String location, String country,String reqBaanAutomation, String autoCompleteReceiver){
+    public List<GWarehouse> getWarehouseList(List<String> businessUnits, String warehouse, String location, String country,String reqBaanAutomation, String autoCompleteReceiver) {
         Session session = sessionFactory.getCurrentSession();
+        return getWarehouseList(session, businessUnits, warehouse, location, country, reqBaanAutomation, autoCompleteReceiver);
+    }
+
+    public List<GWarehouse> getWarehouseList(Session session, List<String> businessUnits, String warehouse, String location, String country,String reqBaanAutomation, String autoCompleteReceiver) {
         Criteria cr = session.createCriteria(GWarehouse.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));

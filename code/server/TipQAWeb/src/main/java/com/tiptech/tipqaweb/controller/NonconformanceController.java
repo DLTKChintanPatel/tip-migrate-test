@@ -1,4 +1,4 @@
-// LINT_TAG 22534692178BBCAF5468B286574F380C372684AE51B78E262CCDE5B7658FEF15
+// LINT_TAG 95B2DC3D36E1C65B887216E592586DB64B29C0B6A9693255ACC3644FCCE495
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,6 +65,7 @@ import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCResponseDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.NcActionHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
@@ -2327,6 +2328,21 @@ public class NonconformanceController {
             response = new NcWorkflowHoldStatusResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "nc/updateActionHistory", method = RequestMethod.PUT)
+    public @ResponseBody NcActionHistoryResponseDTO updateActionHistory(@RequestBody NcActionHistoryRequestDTO request) {
+        NcActionHistoryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = nonconformanceService.updateActionHistory(request);
+            }
+        } catch (Exception e) {
+            response = new NcActionHistoryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

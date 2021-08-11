@@ -4265,13 +4265,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public boolean isRCVLotsInterfaceExist(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
         try {
             StringBuilder sql = new StringBuilder(1024);
-//            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_LOTS_INTERFACE'");
-            sql.append(" SELECT * FROM APPS.RCV_LOTS_INTERFACE WHERE ROWNUM=1");
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_LOTS_INTERFACE'");
+//            sql.append(" SELECT * FROM APPS.RCV_LOTS_INTERFACE WHERE ROWNUM=1");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             List<Object[]> resultList = sqlQuery.list();
-//            if(resultList.size() != 0) {
+            if(resultList.size() != 0) {
                 return true;
-//            }
+            }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.isRCVLotsInterfaceExist Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -4284,13 +4284,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public boolean isRCVSerialsInterfaceExist(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
         try {
             StringBuilder sql = new StringBuilder(1024);
-//            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_SERIALS_INTERFACE'");
-            sql.append(" SELECT * FROM APPS.RCV_SERIALS_INTERFACE WHERE ROWNUM=1");
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'RCV_SERIALS_INTERFACE'");
+//            sql.append(" SELECT * FROM APPS.RCV_SERIALS_INTERFACE WHERE ROWNUM=1");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             List<Object[]> resultList = sqlQuery.list();
-//            if(resultList.size() != 0) {
+            if(resultList.size() != 0) {
                 return true;
-//            }
+            }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.isRCVSerialsInterfaceExist Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -4303,13 +4303,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public boolean isMTLTransactionLotsInterfaceExist(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
         try {
             StringBuilder sql = new StringBuilder(1024);
-//            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_TRANSACTION_LOTS_INTERFACE'");
-            sql.append(" SELECT * FROM APPS.MTL_TRANSACTION_LOTS_INTERFACE WHERE ROWNUM=1");
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_TRANSACTION_LOTS_INTERFACE'");
+//            sql.append(" SELECT * FROM APPS.MTL_TRANSACTION_LOTS_INTERFACE WHERE ROWNUM=1");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             List<Object[]> resultList = sqlQuery.list();
-//            if(resultList.size() != 0) {
+            if(resultList.size() != 0) {
                 return true;
-//            }
+            }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.isRCVLotsInterfaceExist Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -4322,13 +4322,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public boolean isMTLSerialNumberInterfaceExists(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
         try {
             StringBuilder sql = new StringBuilder(1024);
-//            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_SERIAL_NUMBERS_INTERFACE'");
-            sql.append(" SELECT * FROM APPS.MTL_SERIAL_NUMBERS_INTERFACE WHERE ROWNUM=1");
+            sql.append(" SELECT * FROM ALL_OBJECTS WHERE object_type IN ('TABLE','VIEW') AND object_name = 'MTL_SERIAL_NUMBERS_INTERFACE'");
+//            sql.append(" SELECT * FROM APPS.MTL_SERIAL_NUMBERS_INTERFACE WHERE ROWNUM=1");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             List<Object[]> resultList = sqlQuery.list();
-//            if(resultList.size() != 0) {
+            if(resultList.size() != 0) {
                 return true;
-//            }
+            }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.isMTLSerialNumberIntterfaceSxists Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
