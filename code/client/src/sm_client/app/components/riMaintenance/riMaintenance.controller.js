@@ -1,4 +1,4 @@
-// LINT_TAG 495F538A9004A60BE2F362C63DCC8047DDE8F11FB3559B567C6B3E1AF5F4B0C5
+// LINT_TAG 19FABF6B9EF8E934A47FAFF28A097B740C8A57CB22D39DFD086FD5F6323202EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -47,6 +47,9 @@ class RiMaintenanceController extends ComponentController {
             this.domain.isScreenReadOnly = false;
         }
 
+        if (!this.$state.previousState.name.includes('rimaintenance')) {
+            this.clearSourceInspQueryCheckBox();
+        }
         if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
             this.riSetupData();
         }
@@ -417,6 +420,12 @@ class RiMaintenanceController extends ComponentController {
                     }
                 });
         }
+    }
+
+    clearSourceInspQueryCheckBox() {
+        this.domain.queryCheckBoxData.waitingSourceInspection = false;
+        this.domain.queryCheckBoxData.startedSourceInspection = false;
+        this.domain.queryCheckBoxData.completedSourceInspection = false;
     }
 }
 
