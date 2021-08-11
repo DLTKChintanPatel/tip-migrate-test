@@ -1,4 +1,4 @@
-// LINT_TAG C1ADEA8EA2C0B6B09C3873DBCB9A18B6A755A7B0DBCFFE0D1F487683E6FAC872
+// LINT_TAG F959AC3CF2706E8D1A73C48F604955EEC43FA8D91BC32676A7361BD25FC5B462
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10445,6 +10445,10 @@ class DataService {
 
     updateTraceableConfigurationFromNc(params) {
         return this.doPut("tc/updateConfigurationFromNc", params);
+    }
+
+    updateActionHistory(params) {
+        return this.doPut('nc/updateActionHistory', params);
     }
 
     static factory($q, $http, restService) {
