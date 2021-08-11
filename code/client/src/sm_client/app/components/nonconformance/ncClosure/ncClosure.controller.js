@@ -1,6 +1,7 @@
-// LINT_TAG 733FA3C6D95EB069F500490A5C79CCBAE53EF7B599F9662F6A3AA4B26F408C83
+// LINT_TAG 24F1E3E7EA1934ED1D964B12FC84DCB05BE8AFF4C7067E467531CF7107836B3B
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -582,69 +583,70 @@ class ncClosureController extends NonconformanceController {
     }
 
     saveData ( cleanup ) {
-        let ncLineList = angular.copy( this.ncData.nclinesCls );
-        for ( var i = 0; i < ncLineList.length; i++ ) {
-            ncLineList[i].ndate = this.dateToFrmtDate( ncLineList[i].ndate );
-        }
-        let params = {
-            "ncLineClsList": ncLineList,
-            "ncsn":          this.ncRecord.ncsn,
-            "businessUnit":  this.userData.businessUnit,
-            "loginId":       this.userData.loginId
-        };
-
-        //this.domain.clearMemoText();
         let deferred = this.$q.defer();
-
-        if ( cleanup ) {
-            super.saveAndCleanup( params, cleanup );
-            deferred.resolve( [] );
-        } else {
-            let self = this;
-            this.updateMemosTextForLetter();
-            if (this.isPhysicalQtyGreaterThanNcQty()) {
-                let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.doFocus("physicalQty");
-                return;
+        let promise = (!cleanup) ? this.saveConfigFromNcClosure() : this.$q.resolve([]);
+        promise.then(() => {
+            let ncLineList = angular.copy( this.ncData.nclinesCls );
+            for ( var i = 0; i < ncLineList.length; i++ ) {
+                ncLineList[i].ndate = this.dateToFrmtDate( ncLineList[i].ndate );
             }
-            this.ncClosureService.saveNcClosure( params ).then( data => {
-                let dataaaaa = angular.copy(data);
-                $log.info( 'Received: ', dataaaaa );
-                let message = data.message;
-                if ( message ) {
-                    self.warningMessage = self.getVariMessage(message);
-                    angular.element( '#warningMessNcClose' ).modal( 'show' );
-                    deferred.resolve([]);
-                } else {
-                    self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber).then(() => {
-                        self.ncData.nclinesCls = data.ncLineClsList;
-                        self.sortLines();
-                        super.ncDataWasSaved();
-                        self.dataLoading = true;
-                        self.domain.lineItemUpdated = true;
-                        self.checkIfTaskPlanExist();
-                        self.ncLineItem = self.getNCLine(self.scope.currentNumber);
-                        self.ncLineItem.lineQty = self.getLineQtyFromNclineD(self.ncLineItem.letterAndLine);
-                        self.domain.setNcData(self.ncData);
-                        self.updateWithNcRecord(self.ncData.ncRecord);
-                        if (!self.processClick) {
-                            self.checkFromState();
-                            let isAutoDisplayPopup67 = self.ncType ? (self.ncType.frcDsplyClsPop == 'T' && self.ncRecord.ncStatus == 'WCL' && self.ncType.typeClsPopup == 67) : false;
-                            if (isAutoDisplayPopup67 && self.ncLineItem.popupComplete == 'F') {
-                                self.openPopup67();
-                            }
-                        }
-                        self.updateViews(self).then(() => {
-                            deferred.resolve([]);
-                        });
-                        setTimeout(function () {
-                            self.dataLoading = false;
-                        }, 250);
-                    });
+            let params = {
+                "ncLineClsList": ncLineList,
+                "ncsn":          this.ncRecord.ncsn,
+                "businessUnit":  this.userData.businessUnit,
+                "loginId":       this.userData.loginId
+            };
+
+            if ( cleanup ) {
+                super.saveAndCleanup( params, cleanup );
+                deferred.resolve( [] );
+            } else {
+                let self = this;
+                this.updateMemosTextForLetter();
+                if (this.isPhysicalQtyGreaterThanNcQty()) {
+                    let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.doFocus("physicalQty");
+                    return;
                 }
-            } );
-        }
+                this.ncClosureService.saveNcClosure( params ).then( data => {
+                    let dataaaaa = angular.copy(data);
+                    $log.info( 'Received: ', dataaaaa );
+                    let message = data.message;
+                    if ( message ) {
+                        self.warningMessage = self.getVariMessage(message);
+                        angular.element( '#warningMessNcClose' ).modal( 'show' );
+                        deferred.resolve([]);
+                    } else {
+                        self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber).then(() => {
+                            self.ncData.nclinesCls = data.ncLineClsList;
+                            self.sortLines();
+                            super.ncDataWasSaved();
+                            self.dataLoading = true;
+                            self.domain.lineItemUpdated = true;
+                            self.checkIfTaskPlanExist();
+                            self.ncLineItem = self.getNCLine(self.scope.currentNumber);
+                            self.ncLineItem.lineQty = self.getLineQtyFromNclineD(self.ncLineItem.letterAndLine);
+                            self.domain.setNcData(self.ncData);
+                            self.updateWithNcRecord(self.ncData.ncRecord);
+                            if (!self.processClick) {
+                                self.checkFromState();
+                                let isAutoDisplayPopup67 = self.ncType ? (self.ncType.frcDsplyClsPop == 'T' && self.ncRecord.ncStatus == 'WCL' && self.ncType.typeClsPopup == 67) : false;
+                                if (isAutoDisplayPopup67 && self.ncLineItem.popupComplete == 'F') {
+                                    self.openPopup67();
+                                }
+                            }
+                            self.updateViews(self).then(() => {
+                                deferred.resolve([]);
+                            });
+                            setTimeout(function () {
+                                self.dataLoading = false;
+                            }, 250);
+                        });
+                    }
+                } );
+            }
+        });
         return deferred.promise;
     }
 
@@ -1860,6 +1862,33 @@ class ncClosureController extends NonconformanceController {
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.doFocus("physicalQty");
         }
+    }
+
+    getNcLineDofCurrentCls() {
+        let ncLineDList = lodash.get(this, 'domain.ncData.nclinesD', []);
+        let currentClsNcLineD = ncLineDList.find(item => item.ncLetter == this.ncLineItem.ncLetter && item.lineNumber == this.ncLineItem.lineNumber);
+        return !this.isNullOrUndefined(currentClsNcLineD) ? currentClsNcLineD : {};
+    }
+
+    isEligibleToInitUpdateConfigFromClosure(ncType, ncLineItem) {
+        let dispCodeList = lodash.get(this, 'domain.ncData.ncPreDispCodes', []);
+        return this.isEligibleToInitUpdateTC(ncLineItem, dispCodeList) && lodash.get(ncType, 'allowConfigUpdateWcl', null) == 'T';
+    }
+
+    saveConfigFromNcClosure() {
+        this.domain.updateConfigFromModalPromise = this.$q.defer();
+        let ncType = this.ncType;
+        let ncLineItem = this.getNcLineDofCurrentCls();
+        if (this.isEligibleToInitUpdateConfigFromClosure(ncType, ncLineItem)) {
+            let serialList = this.ncSerialMasterListBasedOnLetterForAssign.map(item => item.sn);
+            let ncPartNumber = lodash.get(this, 'domain.ncData.ncPn');
+            let subAssyPartNum = lodash.get(ncLineItem, 'dispPn');
+            let subAssySerialNum = lodash.get(ncLineItem, 'dispPnSn');
+            this.initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNum, subAssySerialNum);
+        } else {
+            this.domain.updateConfigFromModalPromise.resolve([]);
+        }
+        return this.domain.updateConfigFromModalPromise.promise;
     }
 }
 

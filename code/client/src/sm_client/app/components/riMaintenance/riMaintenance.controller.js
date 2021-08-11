@@ -1,4 +1,4 @@
-// LINT_TAG 33A19941604C085DC4F01D18B9A8ADD9290EE728DF6827FAA35059E03AD091E4
+// LINT_TAG 495F538A9004A60BE2F362C63DCC8047DDE8F11FB3559B567C6B3E1AF5F4B0C5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -149,8 +149,10 @@ class RiMaintenanceController extends ComponentController {
 
     doFocus() {
         if (this.domain.focusId) { //set focus for validation.
-            $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
-            this.domain.focusId = "";
+            this.timeout(() => {
+                $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
+                this.domain.focusId = "";
+            }, 300);
         }
     }
 

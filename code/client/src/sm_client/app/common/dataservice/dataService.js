@@ -1,4 +1,4 @@
-// LINT_TAG 1586E67B4AA7760023402C32885F789E4FE8208940C64A7ABE2887385A456C4C
+// LINT_TAG C1ADEA8EA2C0B6B09C3873DBCB9A18B6A755A7B0DBCFFE0D1F487683E6FAC872
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3948,8 +3948,8 @@ class DataService {
     getLetterSetupList(params) {
         return this.doPut('supplierCommunication/getLetterSetupList', params);
     }
-    getLetterSetupDetails(params) {
-        return this.doPut('supplierCommunication/getLetterSetupDetails', params);
+    getLetterSetupDetails(params, hideLoadPanel = false) {
+        return this.doPut('supplierCommunication/getLetterSetupDetails', params, hideLoadPanel);
     }
     deleteLetterSetup(params) {
         return this.doPut('supplierCommunication/deleteLetterSetup', params);
@@ -10437,6 +10437,14 @@ class DataService {
 
     importBuSettings(file, overwriteSettings, businessUnit) {
         return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
+    }
+
+    getUpperLevelListForUpdateFromNc(params) {
+        return this.doPut("tc/getUpperLevelListForUpdateFromNc", params);
+    }
+
+    updateTraceableConfigurationFromNc(params) {
+        return this.doPut("tc/updateConfigurationFromNc", params);
     }
 
     static factory($q, $http, restService) {
