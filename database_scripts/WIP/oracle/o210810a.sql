@@ -7,7 +7,6 @@
    issue: TWJ-2264
    desc: Update notification template content for DATE_ACTION_DUE and DATE_EXTENDED coming from CA_TASK_PLAN
 */
-SET DEFINE OFF;
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -32,7 +31,7 @@ BEGIN
         G_NOTIFICATION_TEMPLATE
     SET
         CONTENT =
-    (SELECT
+    (
         REPLACE(CONTENT, 'CORRECT.DATE_ACTION_DUE', 'CA_TASK_PLAN.DATE_ACTION_DUE'))
     WHERE
     MODULE_TYPE = 'CA' 
@@ -43,7 +42,7 @@ BEGIN
         G_NOTIFICATION_TEMPLATE
     SET
         CONTENT =
-    (SELECT
+    (
         REPLACE(CONTENT, 'CORRECT.DATE_EXTENDED', 'CA_TASK_PLAN.DATE_EXTENDED'))
     WHERE
     MODULE_TYPE = 'CA' 
