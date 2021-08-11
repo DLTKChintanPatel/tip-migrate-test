@@ -1,4 +1,4 @@
-// LINT_TAG D235A4EA01A4E6F087A0068C2448EA7423457117D5D196C74F24ADF7311199D9
+// LINT_TAG 1273583B138C8CF4D794338B984866EEFFF4FD07F36679F551D0F1BCDE4CFAB2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -212,6 +212,10 @@ class DataService {
 
     getCurrentDBTime() {
         return this.doPut('getCurrentDBDate', {});
+    }
+
+    getAllTimeZoneList() {
+        return this.doPut('getAllTimeZoneList', {});
     }
 
     initStartMs() {

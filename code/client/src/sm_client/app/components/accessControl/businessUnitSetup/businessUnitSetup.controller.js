@@ -1,4 +1,4 @@
-// LINT_TAG 57CCD3D86A60348FFA8F4D10A290A8AC623D3EB4404E564917676D19C3756189
+// LINT_TAG 8A2C233882A110D5E986E4C24B8096518CE0421CF161DC73C3C412BEBFDA7CA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -221,6 +221,11 @@ class BusinessUnitSetupController extends ComponentController {
             if (buObjReq.reportHeaderImage) {
                 tempReportHeaderImage = angular.copy(buObjReq.reportHeaderImage);
                 delete buObjReq.reportHeaderImage;
+            }
+
+            if (buObjReq.timeZoneInfo) {
+                buObjReq.gBusinessUnitExt = buObjReq.gBusinessUnitExt || {};
+                buObjReq.gBusinessUnitExt.timeZoneId = buObjReq.timeZoneInfo.zoneId;
             }
 
             let params = {
