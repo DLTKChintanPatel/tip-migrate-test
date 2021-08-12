@@ -10003,7 +10003,6 @@ SEPARATE_WITH_SEMICOLON=Independiente con punto y coma
 COMPLAINT_HANDLING_COMPLAINT_TAB_DESCRIPTION=Gestión de Reclamaciones queja Ficha Descripción
 COUNTRY_CODE_AUDIT_TRAIL=Código de País de auditoría
 MAKE=Fabricar
-WORK_ORDER_INSPECTIONS=Orden de Trabajo Inpsections
 PROD_TO_RETURN=Producto para ser devuelto
 AUTO_PROCESS_RI_DISP_OUT=Crear salientes de disposición Records para Receptores automatizados
 SLD_WCA_NC_LETTER=WCA - Carolina del Norte Carta

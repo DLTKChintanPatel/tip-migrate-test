@@ -9999,7 +9999,6 @@ SEPARATE_WITH_SEMICOLON=Separate With Semicolon
 COMPLAINT_HANDLING_COMPLAINT_TAB_DESCRIPTION=Complaint Handling Complaint Tab Description
 COUNTRY_CODE_AUDIT_TRAIL=Country Code Audit Trail
 MAKE=Make
-WORK_ORDER_INSPECTIONS=Work Order Inpsections
 PROD_TO_RETURN=Product to be Returned
 AUTO_PROCESS_RI_DISP_OUT=Create Outbound Disposition Records for Automated Receivers
 SLD_WCA_NC_LETTER=WCA - NC Letter
@@ -10893,4 +10892,4 @@ F_CRITERION = FCriterion
 K_QUALITY_INDEX = KQualityIndex
 F_VALUE = FValue
 CRIT_IS_100_PCT_REQUIRED = Is 100% Inspection Required
-
+WORK_ORDER_INSPECTIONS=Work Order Inspections

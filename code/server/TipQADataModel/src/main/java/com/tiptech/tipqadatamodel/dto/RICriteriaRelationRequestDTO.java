@@ -11,7 +11,7 @@ public class RICriteriaRelationRequestDTO extends BaseRequestDTO {
     private String commodityCode;
     private String partGroup;
     private String warehouse;
-    private Long critCodeOrder = 0L;
+    private Long critCodeOrder;
 
     //private String businessUnit;
     //private String rStatus;     //I for Deletion, A - For Active
