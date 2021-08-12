@@ -1,4 +1,4 @@
-// LINT_TAG 9C1A6D783574FF1F7E59674C9D5CD8122A7EB77B263F21D5688AAE2953D97DFA
+// LINT_TAG 22638DA9A81DEBA215B049E6384AAB76F866D4C588A8F5109F0F89B92DCBC711
 /**
  * Base controller class
  */
@@ -39,6 +39,7 @@ class ComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.auditTrailModule = "";
+        this.auditCustomElementListByAuditIndex = [];
         this.selectedGridColumnsWithOriginalOrder = null;
         //Added to clear domain on business Unit change
         if (domain) {
@@ -1519,12 +1520,14 @@ class ComponentController {
             this.initAuditTrailGridData();
             this.initAuditTrailMemoAttach();
             this.currentResultRemarkMemoText = "";
+            this.auditCustomElementListByAuditIndex = [];
             setTimeout(() => {
                 for (let i = 0; i < this.allAuditTrails.length; i++) {
                     let gridInstanceTmp = getGridInstance(this.auditTrailGridContainers[i]);
                     if (gridInstanceTmp !== undefined) {
                         getGridInstance(this.auditTrailGridContainers[i]).updateDimensions();
                     }
+                    this.auditCustomElementListByAuditIndex.push([]);
                 }
                 MYSCOPE.get(this).$apply();
             }, 0);
@@ -1670,6 +1673,7 @@ class ComponentController {
             $log.info('onSelectionChanged', e);
             this.loadAuditGridMemoAttach(e);
             this.loadAuditResultRemark(e.selectedRowsData[0]);
+            this.loadAuditDataSegments(e);
         };
 
         return gridConfig;
@@ -1688,6 +1692,23 @@ class ComponentController {
                     self.loadMemoText(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
                     self.setupAttachment(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
                 }
+            }
+        }
+    }
+
+    loadAuditDataSegments(e) {
+        let table = e.model.vm.gridcontainer.slice(14);
+        let selectedAuditRecord = e.selectedRowsData[0];
+
+        for (let i = 0; i < this.allAuditTrails.length; i++) {
+            if (this.allAuditTrails[i].tableName == table) {
+                let param = {
+                    "auditTrailIndex":     i,
+                    "tableName":           table,
+                    "selectedAuditRecord": selectedAuditRecord,
+                };
+                MYSCOPE.get(this).$broadcast('LOAD_DATA_SEGMENT_FOR_AUDIT_REV', param);
+                break;
             }
         }
     }

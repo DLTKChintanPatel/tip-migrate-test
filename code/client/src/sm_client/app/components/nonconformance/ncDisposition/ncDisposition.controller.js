@@ -1,4 +1,4 @@
-// LINT_TAG 96064D388C823B722F33795D1FF5E18FAD22E63A088B7551C4B64BEE980A8BBE
+// LINT_TAG AD344D941EF4898B4349A5B7FB9286D2B4743420CFA89FDF119E10B5315DBDD1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1310,7 +1310,8 @@ class ncDispositionController extends NonconformanceController {
                     this.processToNextNcStatus();
                 });
             } else {
-                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
+                let docRevision = this.getDocRevision(this.ncLineItem, this.ncData.nclinesD);
+                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
                     this.processToNextNcStatus();
                 });
             }
@@ -1652,6 +1653,10 @@ class ncDispositionController extends NonconformanceController {
             let ncLineList = angular.copy(this.ncData.nclinesD);
             for (var i = 0; i < ncLineList.length; i++) {
                 ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+
+                if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
+                    ncLineList[i].isLetterUpdating = "T";
+                }
             }
             let params = {
                 "ncLineDList":       ncLineList,
@@ -1687,7 +1692,9 @@ class ncDispositionController extends NonconformanceController {
                         this.openPopup67();
                     }
 
-                    this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
+                    let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineDList);
+
+                    this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
                         this.ncData.nclinesD = data.ncLineDList;
                         this.resetMemoTextFlags();
                         super.ncDataWasSaved();
@@ -3463,7 +3470,7 @@ class ncDispositionController extends NonconformanceController {
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements();
+        let loadCustomElementPromise = this.loadCustomElements(this.ncData.nclinesD.length == 0);
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             console.log(`LOADED CUSTOM ELEMENTS`);
             let ncType = this.ncType.typeCode;
@@ -4478,7 +4485,8 @@ class ncDispositionController extends NonconformanceController {
             }
         });
         return this.saveExistingNCData(this.ncData, cleanup).then(() => {
-            return this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+            let docRevision = this.getDocRevision(this.ncLineItem, this.ncData.nclinesD);
+            return this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision);
         });
     }
 

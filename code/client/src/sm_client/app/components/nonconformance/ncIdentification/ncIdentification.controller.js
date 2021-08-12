@@ -1,4 +1,4 @@
-// LINT_TAG CC901AB1B9B03C191F930B721689FB0592E512620B931D1EB48A3391081247B2
+// LINT_TAG EA086EB4142B47F19A73D577F17B97D780789892C3C13975439CABDE9D25D300
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -953,7 +953,7 @@ class NcIdentificationController extends NonconformanceController {
                 } else {
                     this.getNcRecordInfo(data).then(() => {
                         //Can not save cutom element data without NCSN
-                        this.saveCustomElementsData().then(() => {
+                        this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
                             this.dataService.childNcCreating = false;
                             this.saveCustomDataFromOtherModule = false;
 

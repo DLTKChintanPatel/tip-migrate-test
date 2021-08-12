@@ -1,4 +1,4 @@
-// LINT_TAG AB78071D07AB0DBB678ADE0237F7BA77A33EBA07B92EB5FE4D1C977F6809908B
+// LINT_TAG DB76FE5D65C6F8E77175EDCD7D33C292478CB86B50FF8C5573F6CFC6E24B632A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -427,6 +427,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     saveData ( cleanup ) {
         return this.$q((resolve, reject) => {
             let ncLineList = angular.copy(this.ncDomainData.nclinesCaCo);
+            for (let i = 0; i < ncLineList.length; i++) {
+                if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
+                    ncLineList[i].isLetterUpdating = "T";
+                }
+            }
             let self = this;
             let params = {
                 "ncLineCList":  ncLineList,
@@ -454,7 +459,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             angular.element('#warningMessNcCause').modal('show');
                             resolve([]);
                         } else {
-                            self.saveCustomElementsData(self.ncLineItem.ncLetter).then(() => {
+                            let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineCList);
+
+                            self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
                                 self.ncDomainData.nclinesCaCo = data.ncLineCList;
                                 self.domain.lineItemUpdated = true;
                                 super.ncDataWasSaved();
@@ -1062,7 +1069,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements();
+        let loadCustomElementPromise = this.loadCustomElements(this.ncDomainData.nclinesCaCo.length == 0);
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
