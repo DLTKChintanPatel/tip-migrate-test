@@ -899,7 +899,7 @@ public class RiRecordDAO extends BaseDAO{
 
     public Boolean receiverPreviouslyCombined(String receiverNum, String businessUnit, String hostOrderNumber) {
         Boolean response;
-        if ( hostOrderNumber.isEmpty()) {
+        if (StringHelper.isNullorEmpty(hostOrderNumber)) {
             response = false;
         } else {
             StringBuilder sql = new StringBuilder(6144);
