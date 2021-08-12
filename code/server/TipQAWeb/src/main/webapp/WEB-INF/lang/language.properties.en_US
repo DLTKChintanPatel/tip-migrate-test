@@ -10893,3 +10893,4 @@ K_QUALITY_INDEX = KQualityIndex
 F_VALUE = FValue
 CRIT_IS_100_PCT_REQUIRED = Is 100% Inspection Required
 WORK_ORDER_INSPECTIONS=Work Order Inspections
+MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER_NEEDS_TO_BE_GREATER_THAN_ZERO=The "Maximum number allowed per Serial Number" value needs to be greater than 0
