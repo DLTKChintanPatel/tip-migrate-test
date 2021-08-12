@@ -1,4 +1,4 @@
-// LINT_TAG 6E665A099A5057249161386E1570D316273F98D2D8F149E147D0013CAFC3077A
+// LINT_TAG 1A0D4C3B1CC92DDBC729F062A73877984D6E7A6E01C41A9BEB467267E8569E04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,6 @@
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -30,16 +26,16 @@ public class ChCustomData extends DomainBase {
     private Date dateValue;
     private long textMtsn;
     private long attachmentGrp;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date startTime;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date endTime;
     private Long elapsedTime;
     private String whoModified;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
     private long chsn;
