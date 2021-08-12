@@ -1,4 +1,4 @@
-// LINT_TAG 8E33046EE496FD69C004EB96337F01E32655E9946598530B18D6D8778CD56F68
+// LINT_TAG 8DE6D57571DA285DF9104F7225EC1043A6040B9D461BAFFD33C31742153E8C9F
 package com.tiptech.tipqaservices.enums;
 
 public final class MigrationEnums {
@@ -41,7 +41,9 @@ public final class MigrationEnums {
         ApqType("apqtypelist"),
         GtType("gttypelist"),
         CaType("catypelist"),
-        IpType("iptypelist");
+        IpType("iptypelist"),
+        SrValidStatus("supplierstatuscodes"),
+        AmType("amtypelist");
         private final String fileName;
         BU_MIGRATION_OBJECTS (String fileName) {
             this.fileName = fileName;

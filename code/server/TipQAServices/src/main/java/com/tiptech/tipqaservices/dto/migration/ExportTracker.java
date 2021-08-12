@@ -1,4 +1,4 @@
-// LINT_TAG 7F8DA8744DBA1D885053598E201351F4D8DBC11F248ACEC00D91B9130D47462F
+// LINT_TAG 1C8A229F6CAD7BA83432950B7228F2AE527ECFD2E3C2BC6BAE0F23E100866128
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -48,6 +48,8 @@ public class ExportTracker {
     private Set<String> gtTypeSet = new HashSet<>();
     private Set<String> caTypeSet = new HashSet<>();
     private Set<String> ipTypeSet = new HashSet<>();
+    private Set<String> supplierStatusSet = new HashSet<>();
+    private Set<String> amTypeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -381,5 +383,21 @@ public class ExportTracker {
 
     public void setIpTypeSet(Set<String> ipTypeSet) {
         this.ipTypeSet = ipTypeSet;
+    }
+
+    public Set<String> getSupplierStatusSet() {
+        return supplierStatusSet;
+    }
+
+    public void setSupplierStatusSet(Set<String> supplierStatusSet) {
+        this.supplierStatusSet = supplierStatusSet;
+    }
+
+    public Set<String> getAmTypeSet() {
+        return amTypeSet;
+    }
+
+    public void setAmTypeSet(Set<String> amTypeSet) {
+        this.amTypeSet = amTypeSet;
     }
 }

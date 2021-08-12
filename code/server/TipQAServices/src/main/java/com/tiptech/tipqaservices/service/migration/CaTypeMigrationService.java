@@ -1,4 +1,4 @@
-// LINT_TAG 4F752398F8F9B49C002B98E175B6F38B6B7DF88C3AA8FE47F6E5A34F1E32681B
+// LINT_TAG 1B4F499D91CE020273DC59753178F152682FD14BB73419967150934DE61CFA9B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -412,7 +412,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
                         caTypeMigrationDTO.getgUiRecordsToElementsList(),
                         caTypeMigrationDTO.getgUiLayoutList(),
                         importTracker);
-
+                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
             } catch (Exception ex) {
                 importTracker.logException(recordType, caTypeMigrationDTO.getCaType().getType(), ex);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);

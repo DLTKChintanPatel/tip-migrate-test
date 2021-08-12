@@ -1,4 +1,4 @@
-// LINT_TAG C2E62013FA9B3B014B729559667098A21F32919C5191DACAB7B7DD178E876EB
+// LINT_TAG 2B94F55EA68E88DB5C1469E422FFC65C2F4DB13FC80AD39281A9805DD4CC7AA2
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
+import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
 import java.util.HashMap;
@@ -50,6 +51,8 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<GtToolFamily>> gtToolFamilyMap = new HashMap<>();
     private Map<String, RecordAndStatus<IpTypeMigrationDTO>> ipTypeMap = new HashMap<>();
     private Map<String, RecordAndStatus<GOperationStatus>> gOperationStatusMap = new HashMap<>();
+    private Map<String, RecordAndStatus<SrValidStatus>> supplierStatusMap = new HashMap<>();
+    private Map<String, RecordAndStatus<AmTypeMigrationDTO>> amTypeMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -248,5 +251,21 @@ public class RecordMapForImport {
 
     public void setgOperationStatusMap(Map<String, RecordAndStatus<GOperationStatus>> gOperationStatusMap) {
         this.gOperationStatusMap = gOperationStatusMap;
+    }
+
+    public Map<String, RecordAndStatus<SrValidStatus>> getSupplierStatusMap() {
+        return supplierStatusMap;
+    }
+
+    public void setSupplierStatusMap(Map<String, RecordAndStatus<SrValidStatus>> supplierStatusMap) {
+        this.supplierStatusMap = supplierStatusMap;
+    }
+
+    public Map<String, RecordAndStatus<AmTypeMigrationDTO>> getAmTypeMap() {
+        return amTypeMap;
+    }
+
+    public void setAmTypeMap(Map<String, RecordAndStatus<AmTypeMigrationDTO>> amTypeMap) {
+        this.amTypeMap = amTypeMap;
     }
 }

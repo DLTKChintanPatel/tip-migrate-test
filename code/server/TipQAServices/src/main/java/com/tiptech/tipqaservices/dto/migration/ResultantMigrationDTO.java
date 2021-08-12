@@ -1,9 +1,10 @@
-// LINT_TAG 30EAB0242B418AE173D2B9859FC34E3F23863EBC8BDE052D8385EFA11A83C09F
+// LINT_TAG D746D8D25199D3282872EBA8D21BBF480EE85D39FCA49BFC61DAD9550955E5E2
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -15,9 +16,9 @@ import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
@@ -26,8 +27,8 @@ import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
+import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
 import java.util.ArrayList;
@@ -72,6 +73,8 @@ public class ResultantMigrationDTO {
     private List<GtTypeMigrationDTO> gtTypeList = new ArrayList<>();
     private List<CaTypeMigrationDTO> caTypeList = new ArrayList<>();
     private List<IpTypeMigrationDTO> ipTypeList = new ArrayList<>();
+    private List<SrValidStatus> supplierStatusList = new ArrayList<>();
+    private List<AmTypeMigrationDTO> amTypeList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -375,5 +378,21 @@ public class ResultantMigrationDTO {
 
     public void setIpTypeList(List<IpTypeMigrationDTO> ipTypeList) {
         this.ipTypeList = ipTypeList;
+    }
+
+    public List<SrValidStatus> getSupplierStatusList() {
+        return supplierStatusList;
+    }
+
+    public void setSupplierStatusList(List<SrValidStatus> supplierStatusList) {
+        this.supplierStatusList = supplierStatusList;
+    }
+
+    public List<AmTypeMigrationDTO> getAmTypeList() {
+        return amTypeList;
+    }
+
+    public void setAmTypeList(List<AmTypeMigrationDTO> amTypeList) {
+        this.amTypeList = amTypeList;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 224CD13193710F9C201C63605E6B09A60922216813D633987F16625A496295C0
+// LINT_TAG 2F96C74399B6D8457FCEF4EA86E7A5168BA4B314ECFB650CD47E70249D1EC01B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -296,9 +296,9 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         saveOrUpdateApqType(apqType, apqTypeMigration.getApqTypeCommentText(), currentDate, existingApqTypes, importTracker, operationType);
 
         // Delete existing relations
-        apqTypeDAO.deleteApprovalGroupRelations(apqType.getType(), apqType.getBusinessUnit());
-        apqTypeDAO.deleteTaskPlanTemplateRelations(apqType.getType(), apqType.getBusinessUnit());
-        apqTypeDAO.deleteProcessReportRelations(apqType.getType(), apqType.getBusinessUnit());
+        apqTypeDAO.deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqApprovals.class);
+        apqTypeDAO.deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqTaskPlanTmplt.class);
+        apqTypeDAO.deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqTypeRptTypeRel.class);
 
         // Approval Group Relations
         saveApprovalGroupRelations(apqType, apqTypeMigration.getApqApprovals(), currentDate, importTracker);
