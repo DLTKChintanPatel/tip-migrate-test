@@ -1,4 +1,4 @@
-// LINT_TAG 531E63CDE277BA96EB5E622C651CC4EFBD4F73A92117601B61F9244776AC9CAC
+// LINT_TAG D836B6B0ED3D33192C76CCE7F6B4386B578501AE511011FFE38A9FAA190A5E6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -513,7 +513,9 @@ class SpecificCriteriaController extends ComponentController {
 
     saveDataToDb () {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.pepareCharDimPropertiesForDB();
+            if (this.domain.charDimPropertiesChanged) {
+                this.prepareCharDimPropertiesForDB();
+            }
             $log.info( "saveDataToDb" );
             let params = {
                 "critRecord":           angular.copy(this.domain.modifiedCritRecord),
@@ -1480,7 +1482,8 @@ class SpecificCriteriaController extends ComponentController {
         return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
-    pepareCharDimPropertiesForDB() {
+    prepareCharDimPropertiesForDB() {
+        this.domain.charDimPropertiesChanged = false;
         let charDimProperties;
         if (this.isNullOrEmptyString(this.domain.modifiedCritRecord.charDimensionProperties)) {
             charDimProperties = {};

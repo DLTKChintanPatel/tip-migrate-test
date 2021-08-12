@@ -1,4 +1,4 @@
-// LINT_TAG 20A74BC5228999C1A5C0EE941C1F434FFE90F75F31DE1A2BB18BA7595CE777E0
+// LINT_TAG 73BAF201E1A557923C7EFA3C71424F9550DB4EBB11A02FA1DCAEA31BF5384CD1
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -287,6 +287,10 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         }
         super.initializeRiRecord();
         this.changeSelectedRow();
+    }
+
+    isSourceInspActive() {
+        return this.domain.riSetup && this.domain.riSetup.activateSrcInsp == 'T';
     }
 }
 

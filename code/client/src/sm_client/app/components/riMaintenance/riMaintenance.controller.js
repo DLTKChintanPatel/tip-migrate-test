@@ -1,4 +1,4 @@
-// LINT_TAG 33A19941604C085DC4F01D18B9A8ADD9290EE728DF6827FAA35059E03AD091E4
+// LINT_TAG 19FABF6B9EF8E934A47FAFF28A097B740C8A57CB22D39DFD086FD5F6323202EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -47,6 +47,9 @@ class RiMaintenanceController extends ComponentController {
             this.domain.isScreenReadOnly = false;
         }
 
+        if (!this.$state.previousState.name.includes('rimaintenance')) {
+            this.clearSourceInspQueryCheckBox();
+        }
         if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
             this.riSetupData();
         }
@@ -149,8 +152,10 @@ class RiMaintenanceController extends ComponentController {
 
     doFocus() {
         if (this.domain.focusId) { //set focus for validation.
-            $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
-            this.domain.focusId = "";
+            this.timeout(() => {
+                $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
+                this.domain.focusId = "";
+            }, 300);
         }
     }
 
@@ -415,6 +420,12 @@ class RiMaintenanceController extends ComponentController {
                     }
                 });
         }
+    }
+
+    clearSourceInspQueryCheckBox() {
+        this.domain.queryCheckBoxData.waitingSourceInspection = false;
+        this.domain.queryCheckBoxData.startedSourceInspection = false;
+        this.domain.queryCheckBoxData.completedSourceInspection = false;
     }
 }
 

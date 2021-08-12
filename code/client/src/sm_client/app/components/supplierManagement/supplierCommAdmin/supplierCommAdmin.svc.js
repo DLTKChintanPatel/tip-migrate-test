@@ -1,4 +1,4 @@
-// LINT_TAG 8F955878CFD5AA3BD282FD6C39CEDA3F9DCC0EC348C6E62CC55312FCB969BCB
+// LINT_TAG 23A08F30A5D34A54DF81A4047FDE4C996362FCE9B2C50B14153CCAC007A0C634
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -150,8 +150,8 @@ class SupplierCommAdminService {
         return columns;
     }
 
-    getLetterSetupDetails(params) {
-        return this.dataService.getLetterSetupDetails(params).then(result => result.data);
+    getLetterSetupDetails(params, hideLoadPanel = false) {
+        return this.dataService.getLetterSetupDetails(params, hideLoadPanel).then(result => result.data);
     }
 
     getLetterSetupListData(params) {

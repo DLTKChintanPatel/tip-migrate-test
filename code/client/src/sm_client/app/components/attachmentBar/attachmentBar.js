@@ -1,4 +1,4 @@
-// LINT_TAG 60AACF21A3AE510A3D063707E90275D7FE3FACCBA39BC5FE8BBF1CBD09D18CB9
+// LINT_TAG 9253B03011ECA30D643E95FDFA14E988212373B29544EF034152A2344EF48CDE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -48,10 +48,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         thisScope.businessUnitObj = thisScope.userData.businessUnitObj;
     }
     var self = $scope;
-    thisScope.activateSecuredFileSystemAccess = self && self.vari && self.vari[0] && self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+    thisScope.activateSecuredFileSystemAccess = true; // self && self.vari && self.vari[0] && self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
         self.vari = self.dataService.returnLanguage();
-        thisScope.activateSecuredFileSystemAccess = self && self.vari && self.vari[0] && self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        // thisScope.activateSecuredFileSystemAccess = self && self.vari && self.vari[0] && self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     } );
     let dmTemplateWarningIssued = false;
     $scope.$on('DM_TEMPLATE_WARNING', function (event, arg) {
@@ -1123,6 +1123,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             case 'CH':  return false;
             case 'TM':  return false;
             case 'TCM': return false;
+            case 'APQ': return false;
+            case 'FME': return false;
             case 'G':   return false;
             default:   return !thisScope.settings.isNotLegacy;
         }
