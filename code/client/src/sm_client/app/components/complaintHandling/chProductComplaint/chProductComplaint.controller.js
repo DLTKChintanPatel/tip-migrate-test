@@ -1,4 +1,4 @@
-// LINT_TAG CF1254C250966C244B6EE3EC3B7FAE68B5CC148B68F286F64E74DB5244AF84D1
+// LINT_TAG 9270624CDF18BF727896462ED0D8C25C1B60329F5BF1C4B2F8938A49566E180C
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2602,11 +2602,13 @@ class ChProductComplaintController extends ComplaintHandlingController {
     saveCommentAttachments ( attachmentGrp ) {
         this.chProductComplaint.product.attachmentGrp = attachmentGrp;
         this.chProductComplaint.product.isAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     saveProblemAttachments ( attachmentGrp ) {
         this.chProductComplaint.complaint.attachmentGrp = attachmentGrp;
         this.chProductComplaint.complaint.isAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     updateCommentsText () {
