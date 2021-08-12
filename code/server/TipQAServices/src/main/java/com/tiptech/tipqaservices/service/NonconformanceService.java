@@ -1,4 +1,4 @@
-// LINT_TAG 279C1B37CAA85DD9216C99EE13C06C3E674107B7D36F5A14239850A760978F23
+// LINT_TAG 72E96AA3D305A5F8BB9AD5EEA35D4BDE9745454125FA0A2C06F8E5E90E6F4EEF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1228,17 +1228,15 @@ public class NonconformanceService {
 
         while (!isStatusFound) {
             if("T".equals(ncTypeHistObj.getMoveCcaToCls()) && currentStatus != NonconformanceStatus.WCL) {
-                result = result.getNext();
-                if (currentStatus == NonconformanceStatus.WCA) {
-                    if (result != NonconformanceStatus.CLS) {
-                        result = NonconformanceStatus.WA;
+                if (result == NonconformanceStatus.WCA) {
+                    result = NonconformanceStatus.WCL;
+                } else if (result ==  NonconformanceStatus.WA) {
+                    result = NonconformanceStatus.WCA;
+                } else {
+                    result = result.getNext();
+                    if (result == NonconformanceStatus.WCA) {
+                        result = result.getNext();
                     }
-                    result = result.getNext();
-                } else if (result == NonconformanceStatus.WCA) {
-                    result = result.getNext();
-                } else if (result == NonconformanceStatus.WCL || result == NonconformanceStatus.CLS) {
-                    result = NonconformanceStatus.SPR;
-                    result = result.getNext();
                 }
             } else {
                 result = result.getNext();
