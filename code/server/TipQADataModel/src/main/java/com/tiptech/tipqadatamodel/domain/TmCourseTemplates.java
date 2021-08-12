@@ -1,7 +1,12 @@
-// LINT_TAG 37301557F8150605B805F3BF551B2D3722A97CE231DDC2C005F50C914C29F002
+// LINT_TAG C95873167EEAFB35FB23EF640966F16C957238C46431DB80E51F8FD064912405
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -37,6 +42,8 @@ public class TmCourseTemplates  extends DomainBase {
      private String businessUnit;
      private String RStatus;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String testingReq;
      private String gradeReq;
