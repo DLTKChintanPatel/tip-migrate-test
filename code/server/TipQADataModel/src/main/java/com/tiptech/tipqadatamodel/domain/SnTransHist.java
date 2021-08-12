@@ -1,4 +1,4 @@
-// LINT_TAG BC5738500A0BF31044DEEC456096E0B1F5F6ADAC739C5EF0659D8EC2CE433128
+// LINT_TAG D23A01B9667987A65716005405FA26CFC391B7DA163BFDFFD7CA05025DA08DC1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -19,8 +22,8 @@ public class SnTransHist  extends DomainBase {
      protected String serialnum;
      protected String partNumber;
      protected String operation;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date opdatetime;
      protected String operator;
      protected String defectnum;
@@ -60,8 +63,8 @@ public class SnTransHist  extends DomainBase {
      protected String lotCode;
      protected long revision;
      protected String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      protected Date dateModified;
      protected String isTextRevised;
      protected String isAttachmentRevised;

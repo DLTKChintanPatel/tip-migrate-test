@@ -1,4 +1,4 @@
-// LINT_TAG D48F26757D3192B326A33EFC120F9F05C0399E70E7962F64C474FBEDF27F5058
+// LINT_TAG 690540FC9F418EF98BF3F2C312F911CDB5A54EE009F08B3D1E1AAF56081D2F48
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -8,6 +8,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -26,8 +29,8 @@ public class GRepairOrders  extends DomainBase {
      private String customerNumber;
      private String serviceRequestNumber;
      private String requestType;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateCreated;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -43,8 +46,8 @@ public class GRepairOrders  extends DomainBase {
      private BigDecimal qtyReceived;
      private BigDecimal qtyShipped;
      private BigDecimal qtyInWip;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String hostMrpType;

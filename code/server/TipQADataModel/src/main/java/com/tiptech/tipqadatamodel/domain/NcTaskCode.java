@@ -1,12 +1,13 @@
-// LINT_TAG 3B7E4C3347FD6C60172225ED91DB1532B4C0778F45A0AF63B2B5B756D638E623
+// LINT_TAG 4D0DCCC7A9CF761F15197A47E495AEF1575638E5F1AE43B6519DB8886070462E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -28,8 +29,8 @@ public class NcTaskCode  extends DomainBase {
     private String skillLevel;
     private String preventPriorTaskEditSeq;
     private String taskPlanType;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String revisedBy;
 

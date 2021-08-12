@@ -1,10 +1,11 @@
-// LINT_TAG 85265C4A03D54A46308B01EB1C2FF8734461E7DF91FB0505C702DC88E2C542AA
+// LINT_TAG 9D12B0EB00E9A9AEDE7AAAA76D74B3D2BB5E5C3F3C29F05692213F72008E91E9
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -15,19 +16,19 @@ public class GWorkOrdersAudit extends DomainBase{
     private String workOrder;
     private String partNumber;
     private String subjobNum;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date adddate;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date jobdate;
     private String project;
     private BigDecimal orderQty;
     private String partRevision;
     private String planner;
     private String RStatus;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date schCompleteDate;
     private String templateRouteCodeUsed;
     private Long templateRouteRevUsed;
@@ -38,8 +39,8 @@ public class GWorkOrdersAudit extends DomainBase{
     private String businessUnit;
     private BigDecimal partStdCost;
     private String workOrderType;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date configEffDate;
     private String bomConfigId;
     private String productGroup;
@@ -51,8 +52,8 @@ public class GWorkOrdersAudit extends DomainBase{
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModifiedRouting;
     private Long routeRev;
     private String routingFromHost;
@@ -61,8 +62,8 @@ public class GWorkOrdersAudit extends DomainBase{
     private String repairNumber;
     private String hostMrpType;
     private String hostOrganization;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date hostLastImportDate;
     private long workOrderNoteMtsn;
     private long attachmentGrp;

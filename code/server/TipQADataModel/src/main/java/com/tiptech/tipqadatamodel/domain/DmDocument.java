@@ -1,4 +1,4 @@
-// LINT_TAG 5AA9901C5701300EE2D77769CCB75F42023A0A81C7AF73DBF94CCCA9B0D213CA
+// LINT_TAG A45B22A3BA59A655DDC9EE5F9633A6BABD28387C7D96CBC7442396797CA6107
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 
@@ -36,8 +39,8 @@ public class DmDocument extends DomainBase {
     private Long relMtsn;
     private long attachGrpRel;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String revSupersedesPreRev;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -76,8 +79,8 @@ public class DmDocument extends DomainBase {
     private Long ncsn;
     private String poNumber;
     private Long poLine;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateCreate;
     private String contract;
     private String project;

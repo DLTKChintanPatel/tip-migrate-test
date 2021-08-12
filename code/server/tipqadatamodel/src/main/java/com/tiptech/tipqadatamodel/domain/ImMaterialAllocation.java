@@ -1,10 +1,10 @@
-// LINT_TAG 47587B7C2329CAD46F374C75F06142770D3085A85A1FBFAC5D399000C890A754
+// LINT_TAG BB07AF98E288D4CC9264A698EAA852BAC086BE9DCA614A45684250437D69DFAE
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -15,13 +15,15 @@ public class ImMaterialAllocation {
     private String inventoryItemNumber;
     private String allocationStatus;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String businessUnit;
     private Long elementId;
     private String isCured;
     private String cureLoginId;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCured;
     private String ovenAutoclave;
     private Date coolerExpirationDate;

@@ -1,12 +1,13 @@
-// LINT_TAG 563B889330D361A6F85B25CC1942955A2DD872891FF93ADB223274D230C7815E
+// LINT_TAG 14A707E37A256C77B4606A82F6AAC3F209BFFEF90DE48616C8C41D9D2153F849
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -23,8 +24,8 @@ public class NclineCHist  extends DomainBase {
      private Long correctMtsn;
      private Long causeMtsn;
      private String loginid;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date ndate;
      private Long ncLetterOrd;
      private String popupComplete;

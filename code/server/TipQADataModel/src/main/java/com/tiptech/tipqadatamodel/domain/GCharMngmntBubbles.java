@@ -1,10 +1,10 @@
-// LINT_TAG C1ADFBCBBE8EC700DC98DB121D2BDCA50DA121562187A9277F0085F4A5ADB3AD
+// LINT_TAG 87B654C8C0F1DB98049DD0FF071558C33CC1A12D27EB097AB9FE8758C94DE67B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.sql.Clob;
 import java.util.Date;
@@ -21,8 +21,8 @@ public class GCharMngmntBubbles extends DomainBase {
     private String mappedField;
     private Clob charDimProperties;
     private String businessUnit;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String rStatus;

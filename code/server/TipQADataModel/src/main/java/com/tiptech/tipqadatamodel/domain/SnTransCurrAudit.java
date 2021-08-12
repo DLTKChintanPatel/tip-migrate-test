@@ -1,7 +1,12 @@
-// LINT_TAG DED571023D6402E10D85402B0F7226BE54214A3F5F476B6EB66281F2D0F526C
+// LINT_TAG 4455B31CA346A9EF137134CC0B18E0F4E79D8C1CC1A27B9EADFCB3B1FB2C44C8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -36,6 +41,8 @@ public class SnTransCurrAudit  extends DomainBase {
      private String lotCode;
      private long revision;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String storedUid;
      private String rawUid;

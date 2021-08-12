@@ -1,4 +1,4 @@
-// LINT_TAG BF0C678FAE8750B6EA5018C0F3EB8AD074308AF472A3C6EAB30F0F34959DBEC0
+// LINT_TAG BAEC42039C98CCE6D8E5FCD1C9C53D87ABB423CBF36C1754B64590DA04B6E1C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -39,8 +41,8 @@ public class TcmInventory extends DomainBase {
     private Long attachmentGrp;
     private long revision;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String receiverDisposition;
     private String certificateNumber;
@@ -54,18 +56,18 @@ public class TcmInventory extends DomainBase {
     private Date shelfLifeExpirationDate;
     private long poLine;
     private long poReleaseNum;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateReceiverCompleted;
     private Long remainingRoomMinutes;
     private Long transactionSn;
     private String workOrder;
     private String containerOpened;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateContainerOpened;    
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String partNumber;
     private String partBuyer;

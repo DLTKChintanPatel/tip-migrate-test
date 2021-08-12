@@ -1,4 +1,4 @@
-// LINT_TAG AF5D909942F4DE508FA22950878A5993915848F497189EE14E6DCE2F9D32B68C
+// LINT_TAG F8B54FEE0D91F0929E91D2365076ACADC775BDEAE40EB9D15969A3B6A10D1C64
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -19,8 +22,8 @@ public class SnTransHistAudit  extends DomainBase {
      private String serialnum;
      private String partNumber;
      private String operation;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date opdatetime;
      private String operator;
      private String defectnum;
@@ -62,8 +65,8 @@ public class SnTransHistAudit  extends DomainBase {
      private String lotCode;
      private long revision;
      private String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateModified;
      private String isTextRevised;
      private String isAttachmentRevised;
@@ -78,8 +81,8 @@ public class SnTransHistAudit  extends DomainBase {
      private String fromHost;
      private String hostMrpType;
      private String hostOrganization;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date hostLastImportDate;
      private String traceCode;
      private Long nextOperationStepOrder;

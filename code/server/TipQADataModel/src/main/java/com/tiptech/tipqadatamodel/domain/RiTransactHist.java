@@ -1,4 +1,4 @@
-// LINT_TAG 6B711B3D730CB8783EEB06A558249F433B2E6541BD1E71E4D84CA04D12A0161
+// LINT_TAG 66A68015144A37583F5536020C3BD5164A1524B17644AC1066BE57DDF32C8C8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -34,8 +37,8 @@ public class RiTransactHist  extends DomainBase {
      private String supplierSn;
      private String usedInReceipt;
      private String uidConfirmed;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateConfirmed;
      private String whoConfirmed;
      private String storedUid;

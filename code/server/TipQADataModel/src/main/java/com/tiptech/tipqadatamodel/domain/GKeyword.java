@@ -1,11 +1,12 @@
-// LINT_TAG 2019DFCD34BB50CDEDDB79A7AFE18E184DFE9493A742F9FD07A59A70C5AFEA41
+// LINT_TAG 23700EBF7989F6C1CDDB57B95BD7F5F78E3EE222734EDE92B02D2B1DCB142AC6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -24,8 +25,8 @@ public class GKeyword  extends DomainBase {
      private String appliesToDmViewer;
      private String RStatus;
      private String whoModified;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
 
     public GKeyword() {

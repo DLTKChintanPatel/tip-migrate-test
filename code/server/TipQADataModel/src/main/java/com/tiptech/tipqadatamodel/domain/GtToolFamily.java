@@ -1,7 +1,12 @@
-// LINT_TAG 87916C146AA22A01A4780400019D02EE92C9CFC7FBB538DEA70A74EB66A2CDC1
+// LINT_TAG 826DC2D81207C38CAAE0E850AED88E3834199D38B25CECCC8ECAE91E9818AB69
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -21,6 +26,8 @@ public class GtToolFamily  extends DomainBase {
      private Long prcntBadFreq;
      private Long minFreq;
      private Long maxFreq;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String RStatus;

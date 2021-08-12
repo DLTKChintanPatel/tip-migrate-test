@@ -1,6 +1,11 @@
-// LINT_TAG D1FCA8C6FF93F484D2189DDFF433E0EE03D1340578FF5387FB5D024CB6AA8FA4
+// LINT_TAG CDB6BABA0959C5A0E2FFE0F739595F691ADD14B0285DF5A9B0C175F66F1DB888
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -13,6 +18,8 @@ public class GManufacturingChangeRecord extends DomainBase {
     private String changeEvent;
     private String changed;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String businessUnit;
     private String approvalStatus;

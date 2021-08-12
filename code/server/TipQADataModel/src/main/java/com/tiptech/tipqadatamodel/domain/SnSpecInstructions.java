@@ -1,12 +1,12 @@
-// LINT_TAG 6A0C3748502C18B97DCC6D5BD118E6C76CC43954DAEFD53E79AD3EE42D304406
+// LINT_TAG D761431C16E77C910ABC0B689793D6C4654315E768A879B1B34751D1CF33C17
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Comparator;
 import java.util.Date;
@@ -24,8 +24,8 @@ public class SnSpecInstructions extends DomainBase {
     private Long specInstOrder;
     private Long specInstMtsn;
     private long attachmentGrp;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     @JsonProperty("RStatus")

@@ -1,4 +1,4 @@
-// LINT_TAG 45C98884C0174EF44DC577CC502A567A1EED8A0E1FC4CF14D997CD53495E4124
+// LINT_TAG 8A50B5D424F4049B92C63F0D0D93209297FA9E4522805E0586D00B5AD9AC3EBB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,8 +23,8 @@ public class CalineD  extends DomainBase {
      private String caLetter;
      private Long discrepMtsn;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisedDate;
      private String popupComplete;
      private long attachmentGrp;
