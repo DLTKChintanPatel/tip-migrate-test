@@ -2112,7 +2112,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
                         StgBomUpper previouslyProcessedBomUpper = null;
                         for(JsonNode hostWoBOM : hostWorkOrderBOMList) {
-                            StgBomUpper stgBomUpper = populateWOBomUpperFromJSON(hostWoBOM, logDTO.getAgentInfo());
+                            StgBomUpper stgBomUpper = populateWOBomUpperFromJSON(workOrderObject, logDTO.getAgentInfo());
                             stgBomUpper.setHostOrganization(plantCode);
                             stgBomUpper.setHostLastImportDate(hostLastImportDate);
                             stgBomUpper.setHostLastModifiedDate(hostRecordDate);
