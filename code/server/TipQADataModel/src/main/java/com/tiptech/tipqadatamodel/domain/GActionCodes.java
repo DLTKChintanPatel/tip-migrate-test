@@ -1,12 +1,12 @@
-// LINT_TAG F68C1C494C4EFE043248DC7D69E2C84FAC37937D9561D47E47C2F8BFE80106DC
+// LINT_TAG 5A11361E05D72EBFF3F4A37DEFF3E5BE0FAB08EF720F9F2E13EE8CCFA38912CE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 
 import java.util.Date;
@@ -24,8 +24,8 @@ public class GActionCodes  extends DomainBase {
      private String isReplacementAction;
      private String RStatus;
     private String revisedBy;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public GActionCodes() {
