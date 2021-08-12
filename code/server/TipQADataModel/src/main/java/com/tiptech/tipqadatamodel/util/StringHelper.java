@@ -1,4 +1,4 @@
-// LINT_TAG 2FAF1295FAA128DF6D8FB8191D819A56AA4972E649F4B90F4501842C4876EB4F
+// LINT_TAG 67A6A327466BAD85EC88399AD4F4BAE3F573D4A349F3155D6EC0E15AA085F909
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -493,7 +493,7 @@ public final class StringHelper {
 
     public static Clob stringToClob(String str) throws Exception {
         Clob clobObject = null;
-        if (str != null) {
+        if (!isNullorEmpty(str)) {
             clobObject = new javax.sql.rowset.serial.SerialClob(str.toCharArray());
         }
         return clobObject;

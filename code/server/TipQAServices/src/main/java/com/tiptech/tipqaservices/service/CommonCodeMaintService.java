@@ -1,4 +1,4 @@
-// LINT_TAG DA2151258747DF342AFB86D08114D6871038CC507ADB2CCF73343469FA2B191E
+// LINT_TAG 8155E4BCB8F7DCC5613A63BBB9E86CE47091068E44F02103603B00E36CB3FF07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3967,6 +3967,11 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
+                crit.setBilateralTolerance(calHist.getBilateralTolerance());
+                crit.setPositiveTolerance(calHist.getPositiveTolerance());
+                crit.setNegativeTolerance(calHist.getNegativeTolerance());
+                crit.setGdtPrimary(calHist.getGdtPrimary());
+                crit.setGdtDescription(calHist.getGdtDescription());
             } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                 //If history doesn't have criteria then return the latest crit record from regular table
@@ -3996,6 +4001,11 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
+                crit.setBilateralTolerance(calHist.getBilateralTolerance());
+                crit.setPositiveTolerance(calHist.getPositiveTolerance());
+                crit.setNegativeTolerance(calHist.getNegativeTolerance());
+                crit.setGdtPrimary(calHist.getGdtPrimary());
+                crit.setGdtDescription(calHist.getGdtDescription());
             } else {
                 //blank criteria
                 //crit.setCritDesc("INFO");
