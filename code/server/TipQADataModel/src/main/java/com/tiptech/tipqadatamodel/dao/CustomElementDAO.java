@@ -1,4 +1,4 @@
-// LINT_TAG 62A6360B2D33767AD2676374F9403E30B5782320D1BFF61836ACABC1B184DEC6
+// LINT_TAG 1C8EF1F065CF7F75BFEA7A5E38D8B73BA04B02FB2D3365150E58D0FCA63F13E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -493,6 +493,24 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameterList("elementIdList", elementIdList);
         List<NcCustomData> result = query.list();
         return result;
+    }
+
+    public List<NcCustomData> getNcCustomElementDataListForAudit(long ncSn, String ncLetter, long ncLine, String screenName, List<Long> elementIdList, String businessUnit) {
+        List<NcCustomData> ncCustomAuditDataList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncsn", ncSn));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "screenName", screenName));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "elementId", elementIdList));
+        if (!StringHelper.isNullorEmpty(ncLetter)) {
+            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncLetter", ncLetter));
+        }
+        if(ncLine != 0) {
+            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncLine", ncLine));
+        }
+        ncCustomAuditDataList = queryList(NcCustomData.class, conditions);
+
+        return ncCustomAuditDataList;
     }
 
     public List<ChCustomData> getChCustomElementsData(long chSn, String chLetter, String screenName, List<Long> elementIdList, String businessUnit) {

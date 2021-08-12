@@ -1,4 +1,4 @@
-// LINT_TAG 9078770E3ADAF29BF750ECC1ACA87AFF082E277E37CEFC5E5DA0F77EED011477
+// LINT_TAG C4BD475F93615313DCCAAC53F39D5E9D2693BA9B0DA217E730C65FBA219C943A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4061,13 +4061,14 @@ public class NonconformanceService {
                     setDeafultNclineFields(nclineUpdate);
                 } else {
                     updatesNcline.setRevision(fetchedNcline.getRevision());
-                    String[] excludedProperties = {"ndate", "ncDesc","isAttachmentRevised","isInvestAttachmentRevised","isInvestTextRevised","isTextRevised","nclinePk","isPopupRevised","popupComplete","attachmentGrpInvestigation","ncInvestigation"};
+                    String[] excludedProperties = {"ndate", "ncDesc","isAttachmentRevised","isInvestAttachmentRevised","isInvestTextRevised","isTextRevised","nclinePk","isPopupRevised","popupComplete","attachmentGrpInvestigation","ncInvestigation", "isLetterUpdating"};
                     canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties)
                             || ("T".equalsIgnoreCase(ncline.getIsTextRevised()))
                             || ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised()))
                             || ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised()))
                             || ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised()))
-                             || (ncline.getWcaCommentsEdited() != null && ncline.getWcaCommentsEdited()));
+                            || (ncline.getWcaCommentsEdited() != null && ncline.getWcaCommentsEdited())
+                            || ("T".equals(ncline.getIsLetterUpdating())));
                     nclineUpdate = fetchedNcline;
                 }
                 if (!canSave) {
@@ -4101,6 +4102,8 @@ public class NonconformanceService {
                     }
                     nonconformanceDAO.updateNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
                 }
+
+                nclineUpdate.setIsLetterUpdating("F");
                 nclineListResponse.add(nclineUpdate);
                 
                 if(ncline.getWcaCommentsEdited() != null && ncline.getWcaCommentsEdited()){
@@ -5896,12 +5899,13 @@ public class NonconformanceService {
             BeanUtils.copyProperties(nclineC, updatesNclineC,getNullPropertyNames(nclineC));
 
             updatesNclineC.setRevision(fetchedNclineC.getRevision());
-            String[] excludedProperties = {"ndate", "causeDescription", "correctiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isCauseTextRevised", "isCaTextRevised", "nclineCPk", "isPopupRevised","popupComplete"};
+            String[] excludedProperties = {"ndate", "causeDescription", "correctiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isCauseTextRevised", "isCaTextRevised", "nclineCPk", "isPopupRevised","popupComplete", "isLetterUpdating"};
             canSave = (PropertyHelper.isModified(fetchedNclineC, updatesNclineC, false, excludedProperties)
                     || ("T".equalsIgnoreCase(nclineC.getIsCauseTextRevised()))
                     || ("T".equalsIgnoreCase(nclineC.getIsCaTextRevised()))
                     || ("T".equalsIgnoreCase(nclineC.getIsCaAttachmentRevised()))
-                    || ("T".equalsIgnoreCase(nclineC.getIsCauseAttachmentRevised())));
+                    || ("T".equalsIgnoreCase(nclineC.getIsCauseAttachmentRevised()))
+                    || ("T".equalsIgnoreCase(nclineC.getIsLetterUpdating())));
             nclineCUpdate = fetchedNclineC;
             if (!canSave) {
                 nclineCListResponse.add(nclineCUpdate);
@@ -5916,6 +5920,7 @@ public class NonconformanceService {
             nclineCUpdate.setRevision(nclineCUpdate.getRevision() + 1);
             updateNclineCMemoText(nclineCUpdate);
             nonconformanceDAO.updateNcLineCaCo(nclineCUpdate);
+            nclineCUpdate.setIsLetterUpdating("F");
             nclineCListResponse.add(nclineCUpdate);
         }
         response.setNcLineCList(nclineCListResponse);
@@ -6029,13 +6034,14 @@ public class NonconformanceService {
 //                setDeafultNclineFields(nclineUpdate);
             } else {
                 updatesNclineD.setRevision(fetchedNclineD.getRevision());
-                String[] excludedProperties = {"ndate", "dispDescription", "letterAndLine","isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised", "ncInvestigation"};
+                String[] excludedProperties = {"ndate", "dispDescription", "letterAndLine","isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised", "ncInvestigation", "isLetterUpdating"};
                 canSave = (PropertyHelper.isModified(fetchedNclineD, updatesNclineD, false, excludedProperties)
                         || ("T".equalsIgnoreCase(nclineD.getIsTextRevised()))
                         || ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised()))
                         || ("T".equalsIgnoreCase(nclineD.getIsInvestTextRevised()))
                         || ("T".equalsIgnoreCase(nclineD.getIsInvestAttachmentRevised()))
-                        || (nclineD.getClosureCommentsEdited() != null && nclineD.getClosureCommentsEdited()));
+                        || (nclineD.getClosureCommentsEdited() != null && nclineD.getClosureCommentsEdited())
+                        || ("T".equals(nclineD.getIsLetterUpdating())));
                 nclineDUpdate = fetchedNclineD;
             }
             if (!canSave) {
@@ -6085,6 +6091,7 @@ public class NonconformanceService {
                 updateNclineDMemoText(nclineDUpdate);
                 nonconformanceDAO.updateNcLineD(nclineDUpdate);
             }
+            nclineDUpdate.setIsLetterUpdating("F");
             nclineDListResponse.add(nclineDUpdate);
             
             if(nclineD.getClosureCommentsEdited() != null && nclineD.getClosureCommentsEdited()){
@@ -6274,10 +6281,11 @@ public class NonconformanceService {
             BeanUtils.copyProperties(nclineCls, updatesNclineCls,getNullPropertyNames(nclineCls));
             if(fetchedNclineCls != null) {
                 updatesNclineCls.setRevision(fetchedNclineCls.getRevision());
-                String[] excludedProperties = {"ndate", "clsCommentsText", "isAttachmentRevised", "isTextRevised", "nclineClsPk", "isPopupRevised", "popupLnComplete", "letterAndLine", "lineQty"};
+                String[] excludedProperties = {"ndate", "clsCommentsText", "isAttachmentRevised", "isTextRevised", "nclineClsPk", "isPopupRevised", "popupLnComplete", "letterAndLine", "lineQty", "isLetterUpdating"};
                 canSave = (PropertyHelper.isModified(fetchedNclineCls, updatesNclineCls, false, excludedProperties)
                         || ("T".equalsIgnoreCase(nclineCls.getIsTextRevised()))
-                        || ("T".equalsIgnoreCase(nclineCls.getIsAttachmentRevised())));
+                        || ("T".equalsIgnoreCase(nclineCls.getIsAttachmentRevised()))
+                        || ("T".equalsIgnoreCase(nclineCls.getIsLetterUpdating())));
                 nclineClsUpdate = fetchedNclineCls;
             } else {
                 canSave = true;
@@ -6297,6 +6305,7 @@ public class NonconformanceService {
             nclineClsUpdate.setRevision(nclineClsUpdate.getRevision() + 1);
             updateNclineClsMemoText(nclineClsUpdate);
             nonconformanceDAO.updateNcLineCls(nclineClsUpdate);
+            nclineClsUpdate.setIsLetterUpdating("F");
             nclineClsListResponse.add(nclineClsUpdate);
         }
         for(NclineCls nclineCls :nclineClsListResponse){
