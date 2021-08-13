@@ -3037,8 +3037,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                                       SessionFactory sessionFactoryORA, Long logId, List<AgentLogDTO> logs, Date now) throws Exception {
         Transaction tx = null;
         Session session = null;
+        Session session1 = null;
         Long nextSequenceFromMTL = null;
         try {
+            session1 =  sessionFactoryORA.openSession();
+            boolean rcvTableExists = isRCVSerialsInterfaceExist(agentInfo, session1, logId, logs);
+            boolean mtlTableExists = isMTLSerialNumberInterfaceExists(agentInfo, session1, logId, logs);
+
+            if (session1 != null) {
+                session1.close();
+            }
+
             session = sessionFactoryORA.openSession();
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(gHostTrans.getBusinessUnit());
             String traceableFromHost = getRiRecordTraceFromHost(agentInfo, gHostTrans, orgId, sessionFactoryORA, logId, logs);
@@ -3052,8 +3061,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTransDisp.setDateModified(now);
             gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
             Long transactionOwner = getTransactionOwner(agentInfo);
-            boolean rcvTableExists = isRCVSerialsInterfaceExist(agentInfo, session, logId, logs);
-            boolean mtlTableExists = isMTLSerialNumberInterfaceExists(agentInfo, session, logId, logs);
 
             nextSequenceFromMTL = getNextSequenceFromMTLMaterialTransaction(agentInfo, session, logId, logs);
             StringBuilder sql = new StringBuilder(1024);
@@ -3104,8 +3111,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                                     Long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Session session = null;
+        Session session1 = null;
         Transaction tx = null;
         try {
+            session1 =  sessionFactoryORA.openSession();
+            boolean rcvTableExists = isRCVLotsInterfaceExist(agentInfo, session1, logId, logs);
+            boolean mtlTableExists = isMTLTransactionLotsInterfaceExist(agentInfo, session1, logId, logs);
+
+            if (session1 != null) {
+                session1.close();
+            }
             session = sessionFactoryORA.openSession();
             Long nextSequenceFromMTL = getNextSequenceFromMTLMaterialTransaction(agentInfo, session, logId, logs);
             String lotCode = gHostTransDisp.getLotCode();
@@ -3114,8 +3129,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String traceFromHost = getRiRecordTraceFromHost(agentInfo, gHostTrans, orgId, sessionFactoryORA, logId, logs);
             String sendReceiverNumberAsLotCode = gBusinessUnit.getReceiverAsLotCode();
             Long transactionOwner = getTransactionOwner(agentInfo);
-            boolean rcvTableExists = isRCVLotsInterfaceExist(agentInfo, session, logId, logs);
-            boolean mtlTableExists = isMTLTransactionLotsInterfaceExist(agentInfo, session, logId, logs);
 
 
             if ("LOT".equals(traceFromHost) && "F".equals(sendReceiverNumberAsLotCode)) {
@@ -4276,7 +4289,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             logger.error("InterfaceTipQaToOracleDAO.isRCVLotsInterfaceExist Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+                    "Table or view does not exist: RCV_LOTS_INTERFACE ", logs, stackTrace);
         }
         return false;
     }
@@ -4293,9 +4306,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 //            }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.isRCVSerialsInterfaceExist Exception ", e);
+
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+                    "Table or view does not exist:  RCV_SERIALS_INTERFACE ", logs, stackTrace);
         }
         return false;
     }
@@ -4314,7 +4328,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             logger.error("InterfaceTipQaToOracleDAO.isRCVLotsInterfaceExist Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+                    "Table or view does not exist: MTL_TRANSACTION_LOTS_INTERFACE ", logs, stackTrace);
         }
         return false;
     }
@@ -4333,7 +4347,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             logger.error("InterfaceTipQaToOracleDAO.isMTLSerialNumberIntterfaceSxists Exception ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+                    "Table or view does not exist: MTL_SERIAL_NUMBERS_INTERFACE ", logs, stackTrace);
         }
         return false;
     }

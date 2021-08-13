@@ -1,4 +1,4 @@
-// LINT_TAG A7B18E5DD25155372A89ADE6425FA298F0C51D00B7AA231C32076506B79D3D7D
+// LINT_TAG 25A2DA091D97812E880D7D5B7120165F5D4230ABBBF4DBAB2A401C4328BA0C37
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -17,9 +17,12 @@ import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateTraceableConfigurationFromNcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpperLevelConfigListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
@@ -1187,6 +1190,36 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TcLowerLevelListsForMassCompleteResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/getUpperLevelListForUpdateFromNc", method = RequestMethod.PUT)
+    public UpperLevelConfigListResponseDTO getUpperLevelListForUpdateFromNc(@RequestBody GetUpperLevelForUpdateFromNcRequestDTO request) {
+        UpperLevelConfigListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getUpperLevelListForUpdateFromNc(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UpperLevelConfigListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/updateConfigurationFromNc", method = RequestMethod.PUT)
+    public TraceableConfigurationUpdateLowerLevelResponseDTO updateConfigurationFromNc(@RequestBody UpdateTraceableConfigurationFromNcRequestDTO request) {
+        TraceableConfigurationUpdateLowerLevelResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.updateConfigurationFromNc(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TraceableConfigurationUpdateLowerLevelResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

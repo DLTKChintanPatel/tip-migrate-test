@@ -145,7 +145,7 @@ public class SupplierPerformanceReportService {
         }
 
         //calculate targetMonths for PO Details based On report setup parameter "Period to show"
-        long targetMonthsPoDetails = letterSetupQm.getPeriodsPoDelivery();
+        long targetMonthsPoDetails = letterSetupQm.getPeriodsPoDelivery() - 1;
         Date activityDateLimitPoDetails = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsPoDetails));
         //endYear and endMonth are in the past
         int endYearPoDetails = DateUtils.getYearFromDate(activityDateLimitPoDetails);
@@ -159,7 +159,7 @@ public class SupplierPerformanceReportService {
         }
 
         //calculate targetMonths for CA Details based On report setup parameter "Period to show"
-        long targetMonthsCaDetails = reportSetup.getPeriodsCaSummary();
+        long targetMonthsCaDetails = reportSetup.getPeriodsCaSummary() - 1;
         Date activityDateLimitCaDetails = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsCaDetails));
         //endYear and endMonth are in the past
         int endYearCaDetails = DateUtils.getYearFromDate(activityDateLimitCaDetails);
@@ -173,7 +173,7 @@ public class SupplierPerformanceReportService {
         }
 
         //calculate targetMonths for NC Details based On report setup parameter "Period to show"
-        long targetMonthsNcDetails = reportSetup.getPeriodsNcSummary();
+        long targetMonthsNcDetails = reportSetup.getPeriodsNcSummary() - 1;
         Date activityDateLimitNcDetails = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsNcDetails));
         //endYear and endMonth are in the past
         int endYearNcDetails = DateUtils.getYearFromDate(activityDateLimitNcDetails);
@@ -187,7 +187,7 @@ public class SupplierPerformanceReportService {
         }
 
         //calculate targetMonths for Blended Rating based On report setup parameter "Period to show"
-        long targetMonthsBlendedRating = reportSetup.getPeriodsBlendedRating();
+        long targetMonthsBlendedRating = reportSetup.getPeriodsBlendedRating() - 1;
         Date activityDateBlendedRating = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsBlendedRating));
         //endYear and endMonth are in the past
         int endYearBlendedRating = DateUtils.getYearFromDate(activityDateBlendedRating);
@@ -201,7 +201,7 @@ public class SupplierPerformanceReportService {
         }
 
         //calculate targetMonths for One Month Rating based On report setup parameter "Period to show"
-        long targetMonthsMonthlyRating = reportSetup.getPeriods6MonthTrend();
+        long targetMonthsMonthlyRating = reportSetup.getPeriods6MonthTrend() - 1;
         Date activityDateMonthlyRating = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsMonthlyRating));
         //endYear and endMonth are in the past
         int endYearMonthlyRating = DateUtils.getYearFromDate(activityDateMonthlyRating);
@@ -215,7 +215,7 @@ public class SupplierPerformanceReportService {
         }
 
         //calculate targetMonths for Year Month Range based On report setup parameter "Period to show"
-        long targetMonthsYearMonthRange = reportSetup.getPeriodsYearMonth();
+        long targetMonthsYearMonthRange = reportSetup.getPeriodsYearMonth() - 1;
         Date activityDateYearMonthRange = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsYearMonthRange));
         //endYear and endMonth are in the past
         int endYearYearMonthRange = DateUtils.getYearFromDate(activityDateYearMonthRange);

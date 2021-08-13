@@ -1998,4 +1998,11 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         return query.list();
     }
+
+    public List<SnCustDataCalcHist> getSnCustCalcHistDataListBySnsn(long minStepSn, String businessUnit) {
+        List<QueryCondition>  conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", minStepSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SnCustDataCalcHist.class, conditions);
+    }
 }
