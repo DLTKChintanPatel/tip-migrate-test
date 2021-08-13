@@ -1,4 +1,4 @@
-// LINT_TAG 8692EC41528B6C12ED25CE61AD515DE9F8B9078836DF115CD897FD3968C04B84
+// LINT_TAG B3986649A8006BA0E9FCE0DC79E9935913484780F294F1961DA57F2D181390E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -397,7 +397,7 @@ class TcListController extends TraceableConfigurationController {
             if (params) {
                 this.tcListService.queryTraceableList(params).then(data => {
                     let message = data.message;
-                    if (message) {
+                    if (message && !this.isMessageTypeInfo(message, data.messageType, this.messageDialogBoxService)) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element('#warningMessageTcList').modal('show');
                     } else {
