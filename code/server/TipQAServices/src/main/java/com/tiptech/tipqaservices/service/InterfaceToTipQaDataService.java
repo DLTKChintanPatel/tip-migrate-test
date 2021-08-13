@@ -1117,8 +1117,8 @@ public class InterfaceToTipQaDataService {
                             ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
                         } else {
                             ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
-                            stgBomUpper.setrStatus(response ? "C" : "E");
                         }
+                        stgBomUpper.setrStatus(response ? "C" : "E");
                     }
 
                     try {
