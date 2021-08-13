@@ -1,4 +1,4 @@
-// LINT_TAG DA2151258747DF342AFB86D08114D6871038CC507ADB2CCF73343469FA2B191E
+// LINT_TAG 8DE3C35F9BEABD1B743C642A63787829D4D4F9C3A1461F0BA20892DCF3B84D49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3838,15 +3838,24 @@ public class CommonCodeMaintService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
-
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
         List<String> securityGroups = userInfo.getSecurityGroups();
 
         String active = "A";
         if(StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes());
-
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes(), maxplus);
+        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            tlist.subList(max, tlist.size()).clear();
+        }
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 
         for(GtMasterDTO rec : tlist) {
@@ -4167,6 +4176,13 @@ public class CommonCodeMaintService {
             specialHandling(qOptions);
         }
 
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+
         StringBuilder sb = new StringBuilder(256);
         if("C".equals(req.getRadioChoice())) {
             switch(req.getStatus()) {
@@ -4253,7 +4269,7 @@ public class CommonCodeMaintService {
             sb.append(temp);
         }
 
-        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice(), req);
+        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice(), req, maxplus);
         for(GtProcessItemDTO item : tlist) {
             item.setInspStatus(req.getStatus());
             if ("P".equals(req.getRadioChoice())) {
@@ -4261,6 +4277,12 @@ public class CommonCodeMaintService {
             } else {
                 item.setProcedureCodeToDisplay(item.getCommRefNum());
             }
+        }
+
+        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            tlist.subList(max, tlist.size()).clear();
         }
 
         response.setRecords(tlist);

@@ -1,4 +1,4 @@
-// LINT_TAG E906ED45FCEC61576C89B578E0276CF391DA378FB02D8930FD98CD880738EA65
+// LINT_TAG F33B3A16703A3EB48781979543E0EDEB9A05DCF03E87E08C089B199D8CC132D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.habarisoft.scroogexhtml.ScroogeXHTML;
 import com.habarisoft.scroogexhtml.converter.DocumentType;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpTest;
@@ -73,6 +75,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
@@ -185,6 +188,9 @@ public class TrainingManagementService {
 
     @Autowired
     private ValidationService validationService;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
@@ -1141,7 +1147,13 @@ public class TrainingManagementService {
 //        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
-        
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
         List<String> additionalCriteria = new ArrayList<>();
         
         // special handling at this time
@@ -1153,8 +1165,13 @@ public class TrainingManagementService {
 
         additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = '" + active + "' ");
         
-        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(userInfo.getBusinessUnit(), qOptions, additionalCriteria);
-        
+        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(userInfo.getBusinessUnit(), qOptions, additionalCriteria, maxplus);
+        if (!list.isEmpty() && max > 0 && list.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            list.subList(max, list.size()).clear();
+        }
+
         response.setPersonnelToSkillRelList(list);
         
         return response;
@@ -1406,9 +1423,14 @@ public class TrainingManagementService {
         TmCourseTemplateResponseDTO response = new TmCourseTemplateResponseDTO();
         
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
-        
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
         String rs = null;
         if(StringUtils.isEmpty(req.getrStatus())) {
             rs = "A";
@@ -1416,8 +1438,13 @@ public class TrainingManagementService {
             rs = req.getrStatus();
         }
         
-        List<TmCourseTemplates> tlist = trainingManagementDAO.queryTmCourseTemplates(buList, qOptions, rs);
-        
+        List<TmCourseTemplates> tlist = trainingManagementDAO.queryTmCourseTemplates(buList, qOptions, rs, maxplus);
+        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            tlist.subList(max, tlist.size()).clear();
+        }
+
         response.setCourseTemplates(tlist);
         return response;
     }
@@ -1700,7 +1727,13 @@ public class TrainingManagementService {
         
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), buList.get(0), TmPwadmin.class);
-        
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
         
@@ -1739,7 +1772,7 @@ public class TrainingManagementService {
         
         String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
         
-        List<TmPersonnelDTO> list = trainingManagementDAO.queryPersonnelMaster(qOptions, buList, active, additionalCriteria);
+        List<TmPersonnelDTO> list = trainingManagementDAO.queryPersonnelMaster(qOptions, buList, active, additionalCriteria, maxplus);
 
         List<TmPersonnelDTO> filteredListWithoutDuplicate = new ArrayList<>();
         
@@ -1751,7 +1784,11 @@ public class TrainingManagementService {
                 tmPersonnelDTO.setTmpersonnelJobDTO(jobList);
             }
         }
-        
+        if (!filteredListWithoutDuplicate.isEmpty() && max > 0 && filteredListWithoutDuplicate.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            filteredListWithoutDuplicate.subList(max, filteredListWithoutDuplicate.size()).clear();
+        }
         response.setTmPersonnelDTO(filteredListWithoutDuplicate);
         
         return response;
@@ -1793,13 +1830,25 @@ public class TrainingManagementService {
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         
         List<String> additionalCriteria = new ArrayList<>();
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
         
         // no special handling at this time
         
         String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
         
-        List<TmClassScheduleDTO> list = trainingManagementDAO. queryClassSchedule(active, buList, qOptions, additionalCriteria);
-        
+        List<TmClassScheduleDTO> list = trainingManagementDAO.queryClassSchedule(active, buList, qOptions, additionalCriteria, maxplus);
+        if (!list.isEmpty() && max > 0 && list.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            list.subList(max, list.size()).clear();
+        }
+
         for(TmClassScheduleDTO dto : list){
             List<TmSchedulingDTO> scheduleResult= trainingManagementDAO.getTrainingScheduleQueryResult(dto.getTrainingClassSn(), dto.getSkillLevel(), dto.getBusinessUnit());
             dto.setTmSchedulingDTO(scheduleResult);

@@ -1,4 +1,4 @@
-// LINT_TAG 5449DF894B4F17667B65A6AFF263F0AEEEBBABCB9428159A5796C647B2F08363
+// LINT_TAG BB0032776BD4ED03F8BDC9BB9D00E3A35E59A18C7D782AB1F5BD8AA02C7DF481
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2596,7 +2596,8 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtMasterResponseListDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2634,7 +2635,8 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtProcessResponseListDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

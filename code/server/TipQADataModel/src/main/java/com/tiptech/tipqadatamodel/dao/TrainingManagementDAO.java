@@ -1,4 +1,4 @@
-// LINT_TAG 2C0D7A4F7667EE08C12C180E2333838D26ACA7236109FCDA049088373E7F5FA0
+// LINT_TAG 34C77EA9653D36C191C867CCF56204B0512EB6F47D81FCE96B9A5AAFC910A69B
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -79,7 +79,7 @@ public class TrainingManagementDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit) {
+    public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
         StringBuilder sql = new StringBuilder(1024);
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -162,7 +162,9 @@ public class TrainingManagementDAO extends BaseDAO {
                 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(qStr);
-        
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         query.setParameter("status", active);
         query.setParameterList("buList", buList);
         
@@ -829,7 +831,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return new TmJobCodeToSkillLevelRelationDetailsDTO(element);
     }
     
-    public List<TmCourseTemplates> queryTmCourseTemplates(List<String> buList, QueryOptionsDTO qOptions, String rStatus) {
+    public List<TmCourseTemplates> queryTmCourseTemplates(List<String> buList, QueryOptionsDTO qOptions, String rStatus, int limit) {
         StringBuilder sql = new StringBuilder(6144);
         sql.append("SELECT ");
         sql.append("TM_COURSE_TEMPLATES.ACTUAL_COST, \n");
@@ -887,6 +889,9 @@ public class TrainingManagementDAO extends BaseDAO {
         if(StringHelper.stringListHasSubstring(qOptions.getCriteria(), "buList")) {
             query.setParameterList("buList", buList);
         }
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
@@ -936,7 +941,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return tmClassSchedule;        
     }
     
-    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit) {
+    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit, int limit) {
         
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -1019,6 +1024,9 @@ public class TrainingManagementDAO extends BaseDAO {
         query.setParameter("bu", buList.get(0));
         if(qStr.contains("buList")) {
             query.setParameterList("buList", buList);
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         Map<String, List> vars = qOptions.getLists();
