@@ -30,11 +30,15 @@
             </div>
         </div>   
     </div>
-    <div class="row" style="margin-top: 50px;">
+    <div class="row" style="margin-top: 20px;">
+        <div class="row text-center">
+            <label">{{vm.pageLabel}}</label>
+        </div>
         <div id="tab_identification" class="col-md-12"> 
             <div class="fixed-footer-button" ng-show="!vm.charDimensionPaneVisible">
                 <canvas id="cornerPan"></canvas>
             </div>
+            
             <div style="overflow: hidden;">
                 <ul id="rightClickMenu" class="bubbleRightClickOptions">
                     <li ng-click="vm.mapToHeaderField()" ng-if="vm.showAllListItem">{{vm.vari[0].MAP_TO_HEADER}}</li>
@@ -44,6 +48,12 @@
                 </ul>
             </div>
             <div class="row" style="overflow: hidden;">
+                <div style="position: absolute; z-index:100; top:200px; right: 5px" ng-show="!vm.charDimensionPaneVisible">
+                    <button class="btn btn-default" ng-if="vm.allowNextPage()" ng-click="vm.nextPage()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                </div>
+                <div style="position: absolute; z-index:100; top:200px; left: 3px" ng-show="!vm.charDimensionPaneVisible">
+                    <button class="btn btn-default" ng-if="vm.allowPrevPage()" ng-click="vm.prevPage()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                </div>
                 <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
             </div>
             <br>

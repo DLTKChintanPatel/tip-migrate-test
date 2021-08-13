@@ -1,4 +1,4 @@
-// LINT_TAG E5B37D41EF4237C5E806BB0D06DA74B9337AC052BB60DFD17040524C68358599
+// LINT_TAG 10BFF03861F5F6BC8B04518836B033A357B27630EB0B8EB57C56E065F7C41394
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -706,50 +706,9 @@ class CharManagementFormViewController extends CharManagementController {
         let loadingTask = pdfjsLib.getDocument(typedarray);
         loadingTask.promise.then(function(pdf) {
             console.log('PDF loaded');
-
-            // Fetch the first page
-            let pageNumber = 1;
-            pdf.getPage(pageNumber).then(function(page) {
-                let testViewport = page.getViewport({ "scale": 1 });
-
-                if (testViewport.height < 750 && testViewport.width < 1150) {
-                    self.messageDialogBoxService.show(self.getVariMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED"), self.enums.MESSAGE_DIALOG_BOX.OK);
-                    self.cancelChanges();
-                    $("#myLoadPanel").dxLoadPanel("instance").hide();
-                    return;
-                }
-
-                console.log('Page loaded');
-                self.scale = 3000 / page.getViewport().viewBox[3];
-
-                if (self.scale < 2) {
-                    self.greyScaleParam = 200;
-                    self.whiteSpaceParam = 35;
-                } else {
-                    self.scale = 2.5;
-                }
-
-                let viewport = page.getViewport({ "scale": self.scale });
-
-                // Prepare canvas using PDF page dimensions
-                let context = self.originalCanvas.getContext('2d');
-                self.originalCanvas.height = viewport.height;
-                self.originalCanvas.width = viewport.width;
-
-                // Render PDF page into canvas context
-                let renderContext = {
-                    "canvasContext": context,
-                    "viewport":      viewport
-                };
-                let renderTask = page.render(renderContext);
-
-                renderTask.promise.then(function () {
-                    console.log('Page rendered');
-                    //preparing easel canvus when pdf render complete
-                    self.initPanCanvas();
-                    self.prepareEaselCanvas();
-                });
-            });
+            self.totalPage = pdf.numPages;
+            self.pdf = pdf;
+            self.loadPage(1);
         }, function (reason) {
             console.error(reason);
         });
@@ -2344,6 +2303,81 @@ class CharManagementFormViewController extends CharManagementController {
                 break;
         }
         return doLogout;
+    }
+
+    loadPage(pageNumber) {
+        let self = this;
+        this.pdf.getPage(pageNumber).then(function(page) {
+            let testViewport = page.getViewport({ "scale": 1 });
+
+            if (testViewport.height < 750 && testViewport.width < 1150) {
+                self.messageDialogBoxService.show(self.getVariMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.cancelChanges();
+                $("#myLoadPanel").dxLoadPanel("instance").hide();
+                return;
+            }
+
+            console.log('Page loaded');
+            self.scale = 3000 / page.getViewport().viewBox[3];
+
+            if (self.scale < 2) {
+                self.greyScaleParam = 200;
+                self.whiteSpaceParam = 35;
+            } else {
+                self.scale = 2.5;
+            }
+
+            let viewport = page.getViewport({ "scale": self.scale });
+
+            // Prepare canvas using PDF page dimensions
+            let context = self.originalCanvas.getContext('2d');
+            self.originalCanvas.height = viewport.height;
+            self.originalCanvas.width = viewport.width;
+
+            // Render PDF page into canvas context
+            let renderContext = {
+                "canvasContext": context,
+                "viewport":      viewport
+            };
+            let renderTask = page.render(renderContext);
+
+            renderTask.promise.then(function () {
+                console.log('Page rendered');
+                self.currentPage = pageNumber;
+                self.pageLabel = "Page " + self.currentPage + " of " + self.totalPage;
+                //preparing easel canvus when pdf render complete
+                self.initPanCanvas();
+                self.prepareEaselCanvas();
+            });
+        });
+    }
+
+    allowPrevPage() {
+        return this.currentPage > 1;
+    }
+
+    allowNextPage() {
+        return this.currentPage < this.totalPage;
+    }
+
+    prevPage() {
+        if (this.domain.recordEdited) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.initUi();
+        this.loadPage(this.currentPage - 1);
+    }
+
+    nextPage() {
+        if (this.domain.recordEdited) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.initUi();
+        this.loadPage(this.currentPage + 1);
     }
 }
 
