@@ -1,4 +1,4 @@
-// LINT_TAG 30B0A4F34DA7051AE9E446B95525125412656D8CCAD0545D037BD37BB9DF79E5
+// LINT_TAG 2F6AF797B09EE41D4887959AD41EAD88BBFD34418154321E7FFBD09FB46ED8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -561,10 +561,24 @@ public class ShopFloorService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
-        List<SFEWorkOrderDTO> res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus() );
-            
+        List<SFEWorkOrderDTO> res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
+
+        SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
+        if (!res.isEmpty() && max > 0 && res.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            res.subList(max, res.size()).clear();
+        }
+
         List<SFEWorkOrderDTO> pass = new ArrayList<>();
 
         for ( SFEWorkOrderDTO rec : res ) {
@@ -573,9 +587,7 @@ public class ShopFloorService {
             }
         }
         // TODO handle project control here??
-        
-        SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
-        
+
         if(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp())) {
             this.updateRouteOperation(pass, response, req.getShowGroupOp());
         } else {
@@ -909,9 +921,16 @@ public class ShopFloorService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
-        List<SFETraceableItemDTO> res = shopFloorDAO.getTraceableItemList( userInfo.getLoginId(), buList, customer, qOptions );
+        List<SFETraceableItemDTO> res = shopFloorDAO.getTraceableItemList( userInfo.getLoginId(), buList, customer, qOptions, maxplus );
 
         List<SFETraceableItemDTO> pass = new ArrayList<>();
 
@@ -924,6 +943,11 @@ public class ShopFloorService {
         // TODO handle project control here??
         // Done, send the result
         SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
+        if (!pass.isEmpty() && max > 0 && pass.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            pass.subList(max, pass.size()).clear();
+        }
         response.setList( pass );
         return response;
     }
