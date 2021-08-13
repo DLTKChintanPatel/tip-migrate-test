@@ -1,4 +1,4 @@
-// LINT_TAG CDB7FA3FA093B1B9C001912CACD64F73922BF1A5EF3E77C46D5AAF0AF097F34
+// LINT_TAG 8B43D59309650928298E7D61D0A9303D7E4B27920A8785826E08215348E4F3F8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,6 +10,7 @@ import viewTransactionsList from './viewTransactionsList/viewTransactionsList';
 import viewTransactionsDomain from './viewTransactions.domain';
 import queryBuilder from './../../common/queryBuilder/queryBuilder';
 import tipqaUi from './../../common/tipqaui/tipqaUi';
+import messageDialogBox from './../../messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 
@@ -18,7 +19,8 @@ let viewTransactions = angular.module('app.viewtransactions', [
     'ui.bootstrap',
     viewTransactionsList.name,
     queryBuilder.name,
-    tipqaUi.name
+    tipqaUi.name, 
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

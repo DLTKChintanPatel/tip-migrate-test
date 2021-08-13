@@ -1,4 +1,4 @@
-// LINT_TAG D0AC555270FFB16FA7CC33E5289FB3FD6AF41C25E706B15BA75A61468C2679AA
+// LINT_TAG 6D1ACF048090758AD1ECADBB0FE018E00684F70E48247C945752F781544FA1FD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,13 +11,15 @@ import viewAllocationsList from './viewAllocationsList/viewAllocationsList';
 import viewAllocationsDomain from './viewAllocations.domain';
 import queryBuilder from './../../common/queryBuilder/queryBuilder';
 import tipqaUi from './../../common/tipqaui/tipqaUi';
+import messageDialogBox from './../../messageDialogBox/messageDialogBox';
 
 let viewAllocations = angular.module('app.viewAllocations', [
     'ui.router',
     'ui.bootstrap',
     viewAllocationsList.name,
     queryBuilder.name,
-    tipqaUi.name
+    tipqaUi.name, 
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
