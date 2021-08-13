@@ -1,4 +1,4 @@
-// LINT_TAG 6D1ACF048090758AD1ECADBB0FE018E00684F70E48247C945752F781544FA1FD
+// LINT_TAG 5C34862BC4E7C9F3CA3E5886167EA06AD194E0C0FE4BE9C2A6518C4B6D802D31
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +18,7 @@ let viewAllocations = angular.module('app.viewAllocations', [
     'ui.bootstrap',
     viewAllocationsList.name,
     queryBuilder.name,
-    tipqaUi.name, 
+    tipqaUi.name,
     messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -26,12 +26,12 @@ let viewAllocations = angular.module('app.viewAllocations', [
 
         $stateProvider
             .state('app.viewallocations', {
-                abstract: true,
-                url: '/viewallocations',
-                template: '<viewallocations></viewallocations>'
+                "abstract": true,
+                "url":      '/viewallocations',
+                "template": '<viewallocations></viewallocations>'
             });
     })
-.directive('viewallocations', viewAllocationsComponent)
-.factory('viewAllocationsDomain', viewAllocationsDomain.factory)
-.factory('viewAllocationsService', viewAllocationsService.factory)
+    .directive('viewallocations', viewAllocationsComponent)
+    .factory('viewAllocationsDomain', viewAllocationsDomain.factory)
+    .factory('viewAllocationsService', viewAllocationsService.factory);
 export default viewAllocations;

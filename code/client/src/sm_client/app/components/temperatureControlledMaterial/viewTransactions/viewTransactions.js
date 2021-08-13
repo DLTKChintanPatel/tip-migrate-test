@@ -1,4 +1,4 @@
-// LINT_TAG 8B43D59309650928298E7D61D0A9303D7E4B27920A8785826E08215348E4F3F8
+// LINT_TAG 58C243639541EFEFA32CCAEDE9700B60B35BC46E7D84042C9E74B27301E505F6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,7 +19,7 @@ let viewTransactions = angular.module('app.viewtransactions', [
     'ui.bootstrap',
     viewTransactionsList.name,
     queryBuilder.name,
-    tipqaUi.name, 
+    tipqaUi.name,
     messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -27,12 +27,12 @@ let viewTransactions = angular.module('app.viewtransactions', [
 
         $stateProvider
             .state('app.viewtransactions', {
-                abstract: true,
-                url: '/viewtransactions',
-                template: '<viewtransactions></viewtransactions>'
+                "abstract": true,
+                "url":      '/viewtransactions',
+                "template": '<viewtransactions></viewtransactions>'
             });
     })
-.directive('viewtransactions', viewTransactionsComponent)
-.factory('viewtransactionsdomain', viewTransactionsDomain.factory)
-.factory('viewtransactionsservice', viewTransactionsService.factory)
+    .directive('viewtransactions', viewTransactionsComponent)
+    .factory('viewtransactionsdomain', viewTransactionsDomain.factory)
+    .factory('viewtransactionsservice', viewTransactionsService.factory);
 export default viewTransactions;
