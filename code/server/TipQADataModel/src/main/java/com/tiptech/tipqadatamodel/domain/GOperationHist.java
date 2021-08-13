@@ -1,12 +1,10 @@
-// LINT_TAG FA6247499A657846A6A2F1FDD41868525E766334DBF1ADB6DC8A821473E8B3C
+// LINT_TAG 99D65D3187ED59274BC74EFFE87D14584183340403586F56AAEFC993917F2853
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -49,8 +47,8 @@ public class GOperationHist  extends DomainBase {
      private String limitConfigAccess;
      private String hostMrpType;
      private String hostOrganization;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date hostLastImportDate;
      private String launchExternalType;
      private String opControlFromHost;

@@ -1,4 +1,4 @@
-// LINT_TAG 9DD5C534EE82588F8E23FD09614B8907FD9161B5045006419841054009A4B8CA
+// LINT_TAG 54AB0FDB7A3C03463371B5C4981E1940A91F47D9721923ED22CC57DDC3124D59
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -86,8 +86,8 @@ public class NonconformHist  extends DomainBase {
      private String operationCode;
      private String manufacturer;
      private String modLinkBroken;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDeserializer.class)
      private Date dueDate;
      private String popupComplete;
      @JsonSerialize(using=UTCDateSerializer.class)

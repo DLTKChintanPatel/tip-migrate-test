@@ -1,11 +1,9 @@
-// LINT_TAG DE43E350C1017BE5204E96C9FCD91D83DFF2B9B3257354CE8B53E90A7268B8B5
+// LINT_TAG E158FF1A5FD46C8AFB320FF7DA08AE9A981D953ED2DED6F1E7A6AB5608D6675E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -31,8 +29,8 @@ public class DmDocumentHist extends DomainBase {
     private String dmCategory;
     private String deptNumber;
     private String dmTypeCode;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCheckedout;
     private String checkedoutBy;
     private Long evalMtsn;
@@ -44,27 +42,27 @@ public class DmDocumentHist extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String revSupersedesPreRev;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateVerified;
     private String verifiedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date docReviewDate;
     private String isVerified;
     private String businessUnit;
     private String filename;
     private Long approvalMtsn;
     private long attachGrpAppr;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private String docPath;
     private long dmrsn;
     private String docSuperseded;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateReleased;
     private String factoryCode;
     private String location;
@@ -94,26 +92,26 @@ public class DmDocumentHist extends DomainBase {
     private String programCode;
     private Long escsn;
     private String whoModifiedSecondary;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModifiedSecondary;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCreateSecondary;
     private String filenameSecondary;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateFileModifiedPrimary;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateFileModifiedSecondary;
     private String statusSecondary;
     private String alwReleaseSecdOnly;
     private String docPathSecondary;
     private long dmrsnSecondary;
     private String alwEditPeriodicReviewC;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCheckedin;
     private String checkedinBy;
     private String statusChkoutinundo;

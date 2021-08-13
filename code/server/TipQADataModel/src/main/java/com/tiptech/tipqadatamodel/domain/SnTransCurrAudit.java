@@ -1,4 +1,4 @@
-// LINT_TAG 4455B31CA346A9EF137134CC0B18E0F4E79D8C1CC1A27B9EADFCB3B1FB2C44C8
+// LINT_TAG 644ED339E87872D0943617D4AA3247544C9D439F9126EB1009943BABB97E27A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -20,6 +20,8 @@ public class SnTransCurrAudit  extends DomainBase {
      private long snsn;
      private String serialnum;
      private String operator;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date opdatetime;
      private String partNumber;
      private String partRevision;

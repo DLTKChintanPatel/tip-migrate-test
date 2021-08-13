@@ -1,12 +1,13 @@
-// LINT_TAG 7F2242B88C6E32C346D06568F59B0EF0641692866A85666198CBEF74C46B83E6
+// LINT_TAG 95A56279CD6F4F5A18DC0DF38F76067805432085F9C7643BB82C97B91895F6BF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -23,8 +24,8 @@ public class NclineCls  extends DomainBase {
      private BigDecimal physicalQty;
      private Long closeMtsn;
      private String loginid;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date ndate;
      private String popupLnComplete;
      private Long ncLetterOrd;

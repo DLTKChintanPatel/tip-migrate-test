@@ -1,4 +1,4 @@
-// LINT_TAG 91643580F4852D46F3C756DAF4B983432CE71CC835703A66CC2354DC9DF4D905
+// LINT_TAG A46B756D4DE82368B227DA0E9E9DF3CEBD250C9A45848A80974659E1E610C440
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,8 +6,8 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -28,8 +28,8 @@ public class GBusinessUnit  extends DomainBase {
      private String businessUnitDesc;
      private String administrator;
      private String revisedBy;
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
      private String businessName;
      private String businessAdd1;

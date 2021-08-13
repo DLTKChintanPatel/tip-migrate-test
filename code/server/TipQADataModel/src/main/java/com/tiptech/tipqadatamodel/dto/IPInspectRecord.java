@@ -1,4 +1,4 @@
-// LINT_TAG 2147B2775FA31638F737697DB5CA8532A3AD74388319B740095C7658FA126D70
+// LINT_TAG 5E40AC265E38F5F98585FBBB55DF08F28ACF93563FEC0D2F5FF76661A4BEC7FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,11 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -22,8 +23,8 @@ import java.util.List;
  */
 public class IPInspectRecord {
 
-    @JsonSerialize( using = JsonDateDetailedSerializer.class )
-    @JsonDeserialize( using = JsonDateDetailedDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateInsp;
     private String workOrder;
     private String partNumber;
@@ -55,8 +56,8 @@ public class IPInspectRecord {
     private BigDecimal qtyScrap;
     private BigDecimal qtyMrb;
     private String country;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateCompleted;
     private String hostOrderNumber;
     private Long ipsn;
@@ -86,8 +87,8 @@ public class IPInspectRecord {
     private String hostOrganization;
     private String typeCode;
     private String isSerialized;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateModified;
     private String whoModified;
     private Long revision;

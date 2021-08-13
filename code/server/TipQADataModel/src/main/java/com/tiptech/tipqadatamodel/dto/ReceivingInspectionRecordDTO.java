@@ -1,10 +1,13 @@
-// LINT_TAG B1159237F1CF7DF37097F3105B467EEFAB2CE47EB173C03BEEB055E0AC21599
+// LINT_TAG C655C75CDABC4CE5C53A992C24E3C9DE541571AF1B7E597D646DB20F628F3031
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -109,8 +112,8 @@ public class ReceivingInspectionRecordDTO {
     private Date dateSourceInspDue;
     private String modelNumber;
     private String approvedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateApproved;
 
     public String getApprovedBy() {

@@ -1,11 +1,12 @@
-// LINT_TAG F0FAC2DFDD155F633AE64F0275DD38D4695BBF33921DE8339502E809056AC34C
+// LINT_TAG 1FEF142D29DA9ACAE96B8061AFFF864F752DF9C605FE49A9892E7F697EC02E6
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -17,8 +18,8 @@ public class RiSubTierAssoAudit extends DomainBase{
     private String subTierName;
     private String subTierNumber;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private Long riRecordRevision;
     private String RStatus;

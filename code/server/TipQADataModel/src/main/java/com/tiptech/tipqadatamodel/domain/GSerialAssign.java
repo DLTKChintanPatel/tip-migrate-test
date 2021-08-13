@@ -1,4 +1,4 @@
-// LINT_TAG FA20475DB2D532E243BDC647F36691B4D31236403BBF30563F1FD7D30EC518E4
+// LINT_TAG 35E23AC7AE89450B48DC27D4F310E4FA9B8C6E9C85E35FEEB862F232760696E1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,8 +23,8 @@ public class GSerialAssign  extends DomainBase {
      protected String partNumber;
      protected String workOrder;
      protected String operator;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date opdatetime;
      protected String assignRevision;
      protected String lastOperation;

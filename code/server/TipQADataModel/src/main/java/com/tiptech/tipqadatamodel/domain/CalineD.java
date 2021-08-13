@@ -1,4 +1,4 @@
-// LINT_TAG 8A50B5D424F4049B92C63F0D0D93209297FA9E4522805E0586D00B5AD9AC3EBB
+// LINT_TAG EBD7096C89DD2A703BD8C190FDA093FF5A71078E0DA54CC4281DE14C22ED1AB7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -38,8 +38,8 @@ public class CalineD  extends DomainBase {
      private String isAttachmentRevised;
      private String eraImplemented;
      private String eraPerformedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateEraComplete;
      private Long eraMtsn;
      private long eraAttachmentGrp;
@@ -47,16 +47,16 @@ public class CalineD  extends DomainBase {
      private String isEraAttachmentRevised;
      private String containImplemented;
      private String containPerformedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateContainComplete;
      private Long containMtsn;
      private long containAttachmentGrp;
      private String isContainTextRevised;
      private String isContainAttachmentRevised;
      private String d2ProblemDefined;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateContainmentDue;
      private String isLetterDeleted;
      private String defectLocation;

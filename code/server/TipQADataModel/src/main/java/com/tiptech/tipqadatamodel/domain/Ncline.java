@@ -1,4 +1,4 @@
-// LINT_TAG 23B9F16844F4E421158D021D636D6C2360C967A852F9269217D51B00743A052B
+// LINT_TAG 26B79F83B7A2C54360989AF7732DEBA1040F800B6DA0428C06FE8BCD5D3BBBF5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,8 +6,9 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -27,8 +28,8 @@ public class Ncline  extends DomainBase {
      private String defectCode;
      private Long nclineMtsn;
      private String loginid;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date ndate;
      private String canumber;
      private Long ncLetterOrd;

@@ -1,4 +1,4 @@
-// LINT_TAG 972FC0A64726FD8471DA071A46CC46C1E6BAE07312EA69745CA189D62D60B9D3
+// LINT_TAG 6DB79007C05DA66F4A951C57999C76ED3B55AA1007AA12F0031DE7C12536BF95
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,12 +26,12 @@ public class RiMaster  extends DomainBase {
      protected String useAsSkipLot;
      protected Long lotsSkipped;
      protected Long skipFrequency;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date lastSkipDate;
      protected Long lastSkipSn;
-    @JsonSerialize(using= UTCDateSerializer.class)
-    @JsonDeserialize(using= UTCDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date lastInspection;
      protected Long overrideDays;
      protected Long qualLotsReq;
@@ -42,19 +42,19 @@ public class RiMaster  extends DomainBase {
     @JsonDeserialize(using=JsonDateDeserializer.class)
      protected Date firstDate;
      protected String forceFOnNextR;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date changeDate;
      protected String RStatus;
      protected String businessUnit;
      protected String skipWhoMod;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date skipDateMod;
      protected Long skipRev;
      protected String frstRcptWhoMod;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date frstRcptDateMod;
      protected Long frstRcptRev;
      protected String allowSkipLotTmpl;

@@ -1,4 +1,4 @@
-// LINT_TAG 690540FC9F418EF98BF3F2C312F911CDB5A54EE009F08B3D1E1AAF56081D2F48
+// LINT_TAG 4B5FB23B8CB53D9197715BD79F1CBA81481434684E8B7E709E43EADFD864FABE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -32,14 +32,14 @@ public class GRepairOrders  extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateCreated;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateClosed;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date resolveByDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date promiseDate;
      private String unitOfMeasure;
      private BigDecimal quantity;

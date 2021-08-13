@@ -1,4 +1,4 @@
-// LINT_TAG 6FAEA75E1D611AC28F9EEE7091E112F21B3A8D0EA1998EE7F2ED00F29F082190
+// LINT_TAG B68DF9155C7A5625A11F04DD254B6660531DABCEF136D861285BE004AFF37E6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.sql.Clob;
 import java.util.Date;
@@ -30,8 +30,8 @@ public class GInterfaceProfile extends DomainBase {
     private String schemaName;
     private String schemaPassword;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private Clob erpProperties;
     private String erpPropertiesString;

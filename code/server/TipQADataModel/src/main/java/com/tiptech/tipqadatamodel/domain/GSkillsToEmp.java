@@ -1,4 +1,4 @@
-// LINT_TAG 5C1E161FA3F53FECED27A16CA34F897413721D811EABCA3319922FE8DA135290
+// LINT_TAG 4D08F4C4AC2FE7C119B5CBEAE02B174D180B4E542D8823384080C3AA1E66F35D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -30,7 +30,7 @@ public class GSkillsToEmp  extends DomainBase {
      protected long revision;
      protected Date dateExtended;
      protected String reasonModified;
-    @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date dateModified;
      protected String whoModified;

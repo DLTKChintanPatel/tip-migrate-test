@@ -1,4 +1,4 @@
-// LINT_TAG 56EA0B1CB22950C3A0EE7939849BDC7E2C4D7E9B1AB80B77D277079E8972DFE
+// LINT_TAG 648BC7097894A85316A813EE481C70E79FB9133B6EBD61834E9192F6107F0EA4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -41,8 +41,8 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private BigDecimal aql;
      private String measurementReq;
      private String planCode;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private Long sampleSize;

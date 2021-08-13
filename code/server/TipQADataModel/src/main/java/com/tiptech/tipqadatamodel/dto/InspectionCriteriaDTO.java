@@ -1,14 +1,16 @@
-// LINT_TAG 56B45F60F2A8925ABD95C1E3691A3D07E1FCDD1C394AA2828861DC97151B650
+// LINT_TAG 4C6EA19A1BD0390CF82BD931DCF3F1CB7250B9C82093483DB4D0C42AEB90CD8B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.util.Date;
+
 import static java.util.Objects.isNull;
 
 public class InspectionCriteriaDTO implements TipQADataModelIF {
@@ -52,8 +54,8 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private Long instructionsMTSN;
     private Long blankInstructionsMTSN;
     private String blankInstructions;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date revisionDate;
     private Long critGroupOrder;
     private Long critCodeOrder;
@@ -63,8 +65,8 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private Long resultAttachmentGrp;
     private Long attachmentGrpViewable;
     private String whoModified;
-    @JsonDeserialize(using = JsonDateDeserializer.class)
-    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
     private Date dateModified;
     private String prvntIfPriorCritIncmp;
     private Long rowOrder;

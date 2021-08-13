@@ -1,11 +1,10 @@
-// LINT_TAG 6B0D0BBA99DD87DBA9316252A13347FBB1CE15E114A8979DF16368A6AFBC296D
+// LINT_TAG 4CA2CC2B8DAF0438F019213C8C3779C7219EF158B25CAF57FE2176B03F165F73
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -52,25 +51,25 @@ public class ChIdentification  extends DomainBase {
      @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      @JsonSerialize(using= UTCDateSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date processDateNew;
      @JsonSerialize(using= UTCDateSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date processDateWc;
      @JsonSerialize(using= UTCDateSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date processDateWe;
      @JsonSerialize(using= UTCDateSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date processDateWa;
      @JsonSerialize(using= UTCDateSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date processDateWca;
      @JsonSerialize(using= UTCDateSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date processDateWcl;
      @JsonSerialize(using= UTCDateSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private String popupComplete;

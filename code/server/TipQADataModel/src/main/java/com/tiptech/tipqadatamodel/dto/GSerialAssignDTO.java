@@ -1,4 +1,4 @@
-// LINT_TAG CCF408FD9F95D80BE82896E73E3C52C8EC2FB499180E8039CBC58F34D557F098
+// LINT_TAG 7696D38805916D417A9A3D31A5958B5AE551A8DC1E00886C9C89B9CF89212376
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -25,8 +26,8 @@ public class GSerialAssignDTO {
     private String storedUid;
     private String rawUid;
     private String operator;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date opdatetime;
     private String workOrder;
     private String concatenatedUid;
@@ -44,8 +45,8 @@ public class GSerialAssignDTO {
     private String salesOrderNum;
     private Long revision;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private Long assetNumber;
     private Long custSnMtsn;

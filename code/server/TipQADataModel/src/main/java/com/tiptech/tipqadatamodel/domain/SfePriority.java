@@ -1,4 +1,4 @@
-// LINT_TAG 858711C82ED9ABC496C88C6F576591207D8A514A1700F4D729A1BEAE677F96EC
+// LINT_TAG 822BAABD9F80D4065349A312553A8E77B9DF83341EED8553E1FB7CA861CF5BA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -20,10 +20,12 @@ public class SfePriority  extends DomainBase {
      private String workOrder;
      private long prioritySn;
      private String businessUnit;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateAdded;
      private String addedBy;
-    @JsonSerialize(using = UTCDateSerializer.class)
-    @JsonDeserialize(using = UTCDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String priority;

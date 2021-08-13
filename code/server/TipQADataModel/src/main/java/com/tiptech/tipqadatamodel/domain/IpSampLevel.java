@@ -1,9 +1,15 @@
+// LINT_TAG 909E39DD7B23B194EA91F6AF1338E6BE10281B22576BDD3F00E3AE247FDF5984
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -17,14 +23,22 @@ public class IpSampLevel extends DomainBase{
     private String prevLevel;
     private String changeDirection;
     private String changeId;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date changeDate;
     private String changeSource;
     private String changeReason;
     private long currLvlRev;
     private String useAsSamp;
     private String rStatus;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date ncStartDate;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date ipStartDate;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date scrStartDate;
     private String businessUnit;
     private String discontinue;

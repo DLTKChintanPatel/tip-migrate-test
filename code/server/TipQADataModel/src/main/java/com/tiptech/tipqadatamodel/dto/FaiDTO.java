@@ -1,4 +1,4 @@
-// LINT_TAG 46D174FE3B90A7E10FC00156EB36704A7CD18182211FD94DF29278EC5CABB6A4
+// LINT_TAG 90A421D147C1AA10A4705B616FD23D8FD204100F8CA2E08932BF7D3ABDC51ACF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -22,16 +23,16 @@ public class FaiDTO extends BaseDTO {
     private String partNumber;
     private String partRevision;
     private String operationCode;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date firstDate;
     private String forceFiOnNextR;
     private Long ipFirstRecptId;
     private String businessUnit;
     private Long revision;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModified;
     private String partType;
     private String faiType;
@@ -39,15 +40,15 @@ public class FaiDTO extends BaseDTO {
     private Long ipsn;
     private String serialNum;
     private String reviewedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date reviewDate;
     private String faiOrgCode;
     private String poNumber;
     private String faiComplete;
     private String completedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateCompleted;
     private String hardCopy;
     private String reasonForReactivation;
@@ -58,8 +59,8 @@ public class FaiDTO extends BaseDTO {
     private Long faiScopeAttachGrp;
     private String isFaiScopeTextRevised;
     private String isFaiAttachmentRevised;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date configEffectiveDate;
     private String designChange;
     private String mfgSources;

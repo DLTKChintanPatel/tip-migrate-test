@@ -1,7 +1,12 @@
-// LINT_TAG C49BACF3F31FB96BB640031E20ECB4555333202D202BCC9AD779FF4AF0138925
+// LINT_TAG 1EF4EC2099EBEA0D4C7975B759E0A95DA0DE8474CBA00E2DABF599A22A099F60
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -19,6 +24,8 @@ public class IpResultToolUsage  extends DomainBase {
      private String critType;
      private Long critSn;
      private String loginid;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateUsed;
      private String businessUnit;
      private long revision;

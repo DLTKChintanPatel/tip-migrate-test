@@ -1,12 +1,10 @@
-// LINT_TAG 66A68015144A37583F5536020C3BD5164A1524B17644AC1066BE57DDF32C8C8
+// LINT_TAG F46FDEDC5C53AF447BE1E74765B3E37A114BA465A9C4ABD5EB6C2A32D49AF3CC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -29,8 +27,8 @@ public class RiTransactHist  extends DomainBase {
      private String whoResp;
      private BigDecimal qtySn;
      private Long riNcsn;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateTransact;
      private long riTransactSn;
      private String businessUnit;
@@ -58,8 +56,8 @@ public class RiTransactHist  extends DomainBase {
      private String systemLot;
      private String hostOrderNumber;
      private Long riTransactPk;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date shelfLifeExpire;
      private String inventoryItemNumber;
 

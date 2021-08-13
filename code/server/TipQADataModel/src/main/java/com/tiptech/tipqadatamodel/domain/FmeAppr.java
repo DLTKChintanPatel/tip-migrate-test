@@ -1,10 +1,10 @@
-// LINT_TAG 3BD006050FF79ABC4DD336580850C3C943C08DE84D66C0581275544A372F8D5D
+// LINT_TAG 8EA3A02AC76A8C53680CC372C66E2063F7C542F1B53EEEFDE4831665BF3594C
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -13,8 +13,8 @@ public class FmeAppr extends DomainBase {
     private long fmesn;
     private String presp;
     private String revision;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date datetimeAppr;
     private String approvedby;
     private String approvalStatus;
