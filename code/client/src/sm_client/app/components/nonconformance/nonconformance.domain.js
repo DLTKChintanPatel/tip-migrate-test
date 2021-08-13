@@ -1,4 +1,4 @@
-// LINT_TAG 9A5623C4B083C85441159C0749721E59146FFE406A3F5C82367286C35619A3CF
+// LINT_TAG B2F5FF35F963FFC9464408C066D2E3A7F2442AC15C3C7652CF0146E051D232D1
 'use strict';
 import $log from 'hlog';
 
@@ -256,6 +256,24 @@ class NonconformanceDomain {
 
     setReassignEnabled ( reassignEnabled ) {
         this.reassignEnabled = reassignEnabled;
+    }
+
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
+    }
+
+    isTabDisabled (tabName) {
+        let flg = false;
+        if ("ncCauseCorrectiveAction".localeCompare(tabName) == 0) {
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateNca == "F";
+        } else if ("ncDisposition".localeCompare(tabName) == 0) {
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateDis == "F";
+        } else if ("ncApprovals".localeCompare(tabName) == 0) {
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateApp == "F";
+        } else if ("ncClosure".localeCompare(tabName) == 0) {
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateCls == "F";
+        }
+        return flg;
     }
 
     static factory () {

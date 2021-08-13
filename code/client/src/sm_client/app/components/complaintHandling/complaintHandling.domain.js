@@ -1,4 +1,4 @@
-// LINT_TAG 420608794D6B1101E32A81C181FD071953E1CE945B656AD018384830BC0EBF82
+// LINT_TAG 5E6CAACBBA11ECB6741ECDAA8609BDBAFDC5F596E12231BE9D1A08C6D65C66D6
 'use strict';
 import $log from 'hlog';
 
@@ -10,6 +10,7 @@ class ComplaintHandlingDomain {
         this.chData = {};
         this.siState = null;
         this.chType = {};
+        this.chTypeObject = {};
         this.chSerialMasterList = {};
         this.isChNonTraceble = false;
         this.isChLotControlled = false;
@@ -206,6 +207,24 @@ class ComplaintHandlingDomain {
 
     setReassignEnabled ( reassignEnabled ) {
         this.reassignEnabled = reassignEnabled;
+    }
+
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
+    }
+
+    isTabDisabled (tabName) {
+        let flg = false;
+        if ("chEvaluation".localeCompare(tabName) == 0) {
+            flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWe == "F";
+        } else if ("chCauseCorrectiveAction".localeCompare(tabName) == 0) {
+            flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWca == "F";
+        } else if ("chApprovals".localeCompare(tabName) == 0) {
+            flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWa == "F";
+        } else if ("chClosure".localeCompare(tabName) == 0) {
+            flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWcl == "F";
+        }
+        return flg;
     }
 
     static factory () {
