@@ -1,4 +1,4 @@
-// LINT_TAG 9C1A6D783574FF1F7E59674C9D5CD8122A7EB77B263F21D5688AAE2953D97DFA
+// LINT_TAG 8F1EF6B81C6C31CF7E4EFB9C39F30502ED9515400D5A93CCF04B75BC2E7F544A
 /**
  * Base controller class
  */
@@ -2793,6 +2793,14 @@ class ComponentController {
         } else {
             this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
         }
+    }
+
+    isMessageTypeInfo(message, messageType, messageDialogBoxService) {
+        if (messageType == "INFO") {
+            messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 }
 
