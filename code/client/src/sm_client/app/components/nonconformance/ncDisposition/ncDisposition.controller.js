@@ -1,4 +1,4 @@
-// LINT_TAG AD344D941EF4898B4349A5B7FB9286D2B4743420CFA89FDF119E10B5315DBDD1
+// LINT_TAG 2274BDDCFF8EAA4884E75B49E9A20DB766B12E88CACACFB064B64F14C5EDB7C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1692,6 +1692,7 @@ class ncDispositionController extends NonconformanceController {
                         this.openPopup67();
                     }
 
+                    this.setCustomElementsReadOnlyLogic(!data.ncLineDList || data.ncLineDList.length == 0);
                     let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineDList);
 
                     this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
@@ -3470,7 +3471,7 @@ class ncDispositionController extends NonconformanceController {
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements(this.ncData.nclinesD.length == 0);
+        let loadCustomElementPromise = this.loadCustomElements(!this.ncData.nclinesD || this.ncData.nclinesD.length == 0);
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             console.log(`LOADED CUSTOM ELEMENTS`);
             let ncType = this.ncType.typeCode;

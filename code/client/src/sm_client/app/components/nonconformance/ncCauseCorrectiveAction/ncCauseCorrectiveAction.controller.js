@@ -1,4 +1,4 @@
-// LINT_TAG DB76FE5D65C6F8E77175EDCD7D33C292478CB86B50FF8C5573F6CFC6E24B632A
+// LINT_TAG 7CE8856A2D713FD6E754D41E53D32E4CF8E00F1E5CD1A0A71EC3A5D445C9B18B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -459,6 +459,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             angular.element('#warningMessNcCause').modal('show');
                             resolve([]);
                         } else {
+                            this.setCustomElementsReadOnlyLogic(!data.ncLineCList || data.ncLineCList.length == 0);
                             let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineCList);
 
                             self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
@@ -1069,7 +1070,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements(this.ncDomainData.nclinesCaCo.length == 0);
+        let loadCustomElementPromise = this.loadCustomElements(!this.ncDomainData.nclinesCaCo || this.ncDomainData.nclinesCaCo.length == 0);
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;

@@ -1,4 +1,4 @@
-// LINT_TAG AA7BBD35134A0BD880AED80C03EE0FDB779E0CF81662B290E0560C6CCAB180C
+// LINT_TAG 2E8C6D6577DA24D35864E7154682F98B9951669BCF2B79F52A9E3DFF02DE8096
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -4636,12 +4636,12 @@ class NonconformanceController extends ComponentController {
                 //Stamp
                 this.dataService.getCurrentDBTime().then(result => {
                     element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
-                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                    this.ncscope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
                 });
             } else {
                 //Un-Stamp
                 element.dataSource[element.bindValue] = "";
-                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                this.ncscope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
     }
@@ -5222,6 +5222,7 @@ class NonconformanceController extends ComponentController {
                                 if (dataFromDb[i].attachmentGrp && this.auditCustomElementListByAuditIndex[auditTrailIndex][j].attachmentSettings) {
                                     this.copyAttachmentFromSourceModuleToDestModule("NC", dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                         "NC", this.userData.businessUnit).then(data => {
+                                        this.auditCustomElementListByAuditIndex[auditTrailIndex][j].attachmentSettings.attachmentGrp = data;
                                     });
                                 }
                                 break;
@@ -5275,6 +5276,19 @@ class NonconformanceController extends ComponentController {
             }
         }
         return docRevision;
+    }
+
+    setCustomElementsReadOnlyLogic(isReadOnly) {
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    this.lookUpUIElementById[key].isReadOnly = isReadOnly;
+                    if (this.lookUpUIElementById[key].elementType == 'attachmentbarWithTextarea') {
+                        this.lookUpUIElementById[key].attachmentSettings.isViewOnly = isReadOnly;
+                    }
+                }
+            }
+        }
     }
 }
 

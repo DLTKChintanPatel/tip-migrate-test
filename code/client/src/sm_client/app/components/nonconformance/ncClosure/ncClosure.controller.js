@@ -1,4 +1,4 @@
-// LINT_TAG 917AB7D8015FBED027F5B07C35DF2E0780902B1C371E38CDD543665EAA441DA8
+// LINT_TAG 1D7B02374CE452E9C9A45F9A42675859C59E1E30C41D769B5F81737EE520B40
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -622,6 +622,7 @@ class ncClosureController extends NonconformanceController {
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                         deferred.resolve([]);
                     } else {
+                        this.setCustomElementsReadOnlyLogic(!data.ncLineClsList || data.ncLineClsList.length == 0);
                         let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineClsList);
 
                         self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber, null, docRevision).then(() => {
@@ -999,7 +1000,7 @@ class ncClosureController extends NonconformanceController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements(this.ncData.nclinesCls.length == 0);
+        let loadCustomElementPromise = this.loadCustomElements(!this.ncData.nclinesCls || this.ncData.nclinesCls.length == 0);
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
