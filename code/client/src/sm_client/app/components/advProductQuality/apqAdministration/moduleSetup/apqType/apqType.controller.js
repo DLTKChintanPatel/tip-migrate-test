@@ -1,4 +1,4 @@
-// LINT_TAG 3CAB474727A556E409A30FA2849BE67D8EE87E0A1CEEE891AC2F05F19D3277C4
+// LINT_TAG 415AAC64BFFEE0F2343B87EF108FDC840ACE7A16A2AE2994F83CF5225F9E54A0
 'use strict';
 
 import $log from 'hlog';
@@ -17,6 +17,7 @@ class ApqTypeController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
+        this.hasSavedAttachmentBars = false;
         this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {
@@ -405,6 +406,16 @@ class ApqTypeController extends ComponentController {
                 if (shouldPreventStateChange) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.$state.current.name.includes('apqtypecomments')) {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(goingToState, goingToStateParams);
+                        });
+                    }
                 }
                 if (!super.getGoingToState().includes("app.apqtype")) {
                     this.domain.apqTypeGridData = [];
