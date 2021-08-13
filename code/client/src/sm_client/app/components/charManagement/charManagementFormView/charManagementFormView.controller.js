@@ -1,4 +1,4 @@
-// LINT_TAG 10BFF03861F5F6BC8B04518836B033A357B27630EB0B8EB57C56E065F7C41394
+// LINT_TAG 25CC08032E067714AA969A740CC8EB41F8A65EDA8753A0111CE9BBADAB44891D
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2348,6 +2348,7 @@ class CharManagementFormViewController extends CharManagementController {
                 //preparing easel canvus when pdf render complete
                 self.initPanCanvas();
                 self.prepareEaselCanvas();
+                self.scope.$apply();
             });
         });
     }
@@ -2361,21 +2362,11 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     prevPage() {
-        if (this.domain.recordEdited) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
         this.initUi();
         this.loadPage(this.currentPage - 1);
     }
 
     nextPage() {
-        if (this.domain.recordEdited) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
         this.initUi();
         this.loadPage(this.currentPage + 1);
     }
