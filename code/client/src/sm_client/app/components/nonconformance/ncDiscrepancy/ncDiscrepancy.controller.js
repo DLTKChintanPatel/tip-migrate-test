@@ -1,4 +1,4 @@
-// LINT_TAG BFDB5F4AD840763A42B21BA1D0D9925DF0A5B97BACCDC5462BE093639FC4F12C
+// LINT_TAG B432BBFF8170E2D0D0216F7929E61B71155A4E66320185EF58FC0075B096A00A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1799,8 +1799,6 @@ class ncDiscrepancyController extends NonconformanceController {
                                 if (data.ncLineC) {
                                     this.ncData.nclinesCaCo = data.ncLineC;
                                 }
-
-                                this.setCustomElementsReadOnlyLogic(!data.ncLineList || data.ncLineList.length == 0);
                                 let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineList);
 
                                 self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
@@ -2756,7 +2754,7 @@ class ncDiscrepancyController extends NonconformanceController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements(!this.ncData.nclines || this.ncData.nclines.length == 0);
+        let loadCustomElementPromise = this.loadCustomElements();
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let params = {
                 "loginId":      this.userData.loginId,
