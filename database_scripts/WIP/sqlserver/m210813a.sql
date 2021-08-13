@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
-   date: 08/10/2021
+   date: 08/13/2021
    versions: 10.0.0.16
    issue: TWJ-2264
    desc: Update notification template content for DATE_ACTION_DUE and DATE_EXTENDED coming from CA_TASK_PLAN
@@ -10,8 +10,7 @@
 
 DECLARE @filename varchar(10)
     DECLARE @res int
-    DECLARE @ex int
-    select @filename = 'm210810a'
+    select @filename = 'm210813a'
 
         execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
     if @res = 1

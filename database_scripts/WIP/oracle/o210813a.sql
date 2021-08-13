@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
-   date: 08/10/2021
+   date: 08/13/2021
    versions: 10.0.0.16
    issue: TWJ-2264
    desc: Update notification template content for DATE_ACTION_DUE and DATE_EXTENDED coming from CA_TASK_PLAN
@@ -10,10 +10,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210810a';
+  filename := 'o210813a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
