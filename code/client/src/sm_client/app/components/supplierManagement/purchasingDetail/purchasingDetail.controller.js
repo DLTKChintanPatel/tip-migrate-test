@@ -1,4 +1,4 @@
-// LINT_TAG FC6D0891006F1A5B6F1205A96FB2B427760C46DF66112D1DE83DF1C88E0E0A96
+// LINT_TAG 23CCD038CF104E176DA241480A0EC7B125CA2F8EFBC9B729BE51D2B9C51C36BB
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -346,9 +346,9 @@ class PurchasingDetailController extends SupplierManagementController {
     viewReactivateButton() {
         let canReactivate = false;
         if ( (this.pdService.userCanEdit)
-            && (this.pdService.currentPOLine.currentPOLine)
-            && (this.domain.pdService.currentPOLine.businessUnit == this.userData.businessUnit)
-            && (this.domain.pdService.currentPOLine.rstatus == 'I')
+            && (this.pdService.currentPOLine)
+            && (this.pdService.currentPOLine.businessUnit == this.userData.businessUnit)
+            && (this.pdService.currentPOLine.rstatus == 'I')
         ) {
             canReactivate = true;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 75B3B50C586C4A25931001AADDF5925E89FEE616AE329D22D1862C04290DAEDA
+// LINT_TAG D2BC45D3EF50F06371838FF9A39E87EC3C92E9BBE16878FD428C2417C5C1A846
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -637,18 +637,21 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         console.log( "saveCauseAttachments" );
         this.chLineItem.attachGrpCause = attachmentGrp;
         this.chLineItem.isCauseAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     saveCorrectiveActionAttachments ( attachmentGrp ) {
         console.log( "saveCorrectiveActionAttachments" );
         this.chLineItem.attachGrpCorr = attachmentGrp;
         this.chLineItem.isCaAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     savePreventiveActionAttachments ( attachmentGrp ) {
         console.log( "savePreventiveActionAttachments" );
         this.chLineItem.attachGrpPrev = attachmentGrp;
         this.chLineItem.isPaAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     updateCauseDescription () {

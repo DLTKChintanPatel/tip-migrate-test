@@ -1,4 +1,4 @@
-// LINT_TAG 46B45760455D0E76659695984C5E2C9859668D695992AAF2AB734392FF32220D
+// LINT_TAG 5058156B3BE7C746BE0DE4C5672FEED39FD8082ED8AFA63C1192AA789B295F32
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -49,7 +49,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         }, this);
 
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
-            if (!this.domain.saveDataDisable) {
+            if (!super.getGoingToState().includes("tmskillleveltraining") && !super.getGoingToState().includes("tmskillleveldetail") && !this.domain.saveDataDisable) {
                 event.preventDefault();
                 this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -79,7 +79,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
 
     loadCommentData () {
         this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow ? this.domain.selectedListRow.attachmentGrp2 : 0;
-        if (this.domain.selectedListRow.isTrainingTextRevised != "T") {
+        if (this.domain.selectedListRow.isTrainingTextRevised != "T" && this.domain.saveDataDisable) {
             if (this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0) {
                 let memoRequestDto = {
                     "moduleType":   "G",

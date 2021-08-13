@@ -1,4 +1,4 @@
-// LINT_TAG 999D3539675D7C667970866C6E2D01C4A52FAA657DA8863BF1C46258D160690D
+// LINT_TAG 8AE3AED8F1D21B9B082FC2ED66461596896E8D0AE38C23015A0819EC1A7D6EDF
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -270,6 +270,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.allAttachmentBarSettings = [];
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
             || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
+        this.initializeCustomInstDataMeasurementVariables();
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
                 element.drawRedBackGround = false;
@@ -1115,11 +1116,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         // this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
                         //this.setSpecificInstructions();
                         //this.getSavedElementsInstData();
+                        if (this.domain.isNewBatch) {
+                            this.domain.currentSelectedBatchIndex = this.newBatchIndex;
+                        }
                         this.isCustomElementEdited = false;
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
                         this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
                         this.domain.customElementsUpdated = false;
+                        this.getBatchInfo();
                         //this.domain.externalDomain.refreshData = true;
                         this.$scope.$emit('UPDATE_OP_STATUS');
                         // this.materialExpirSupOverrides = [];
@@ -2390,6 +2395,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
                 this.customDataCalcIndex += 1;
                 this.customDataCalc();
+                this.evaluateFormula(customCalcElement.id);
             }
         });
     }

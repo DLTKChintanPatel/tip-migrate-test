@@ -1,4 +1,4 @@
-// LINT_TAG C46B0DE5B3A2827C50232F4C45FEDE221E08F946ECBFE115CE3A81ED8D327621
+// LINT_TAG C115FE30A46D4BB206F2404D120314ED7F220273B7169523DA3BAE8E4F16D9BA
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -81,7 +81,7 @@ class DmTypeActivationController extends DmTypeController {
     }
 
     useSecuredFileSystemAccess () {
-        return this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        return true; // this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     }
 
     lookupAssignedTo() {

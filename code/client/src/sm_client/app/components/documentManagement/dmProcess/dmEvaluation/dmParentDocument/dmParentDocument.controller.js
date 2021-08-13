@@ -1,4 +1,4 @@
-// LINT_TAG 5B219F882764D9C2B9A5A930D042D12B503A5E648BA4BEF93D50EEC9E16CA782
+// LINT_TAG 79048A5922704A5AFD8488C0926B466AE8D4EF4EB1E15A36F5CB0767B352C2C6
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1006,7 +1006,7 @@ class DmParentDocumentController extends dmEvaluationController {
             downloadFileParams.businessUnit = data.businessUnit;
             downloadFileParams.useDmDocument = true;
             downloadFileParams._csrf = data._csrf;
-            return downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams, data.filenameata);
+            return downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams, data.filename);
             // this.dataService.updateRequests(false); //Show load panel
             // return this.$http({
             //     "method":  'POST',
@@ -1054,7 +1054,8 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     useSecuredFileSystemAccess () {
-        return this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        return true;
+        // return this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
     }
 
     checkInLegacy(fileSelected) {

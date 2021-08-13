@@ -1,4 +1,4 @@
-// LINT_TAG 358D861AE93ABB61D17A26B7B1FE6700A8D10E5ABB36E5BF090A91102D9DDD51
+// LINT_TAG ED6AD8BD7BD7FCADF7BC879A8303A4666FE7D405D8B2173D367E6383C6E72CA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -128,10 +128,12 @@ class IpTypeParamsController extends ComponentController {
     }
 
     cancelEdit() {
-        this.resetFlags();
-        this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-        this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_CHILD' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.resetFlags();
+            this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+            this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_CHILD' );
+        });
     }
 
     resetFlags() {
@@ -188,111 +190,112 @@ class IpTypeParamsController extends ComponentController {
     }
 
     saveDataToDb (isDeleting) {
-        $log.info( "saveDataToDb" );
-        this.domain.selectedListRow.commentsText = this.domain.selectedListRow.commentsText ? this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText ) : null;
-        this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
-        this.domain.selectedListRow.reportFooterCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
-        this.domain.selectedListRow.labelSn = this.domain.selectedListRow.labelSn === '1' ? 1 : 0;
-        let params = {
-            "ipTypeRecord":   this.domain.selectedListRow,
-            "businessUnit":   this.domain.selectedListRow.businessUnit,
-            "isCreating":     ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false : true,
-            "isUpdating":     !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
-            "isDeleting":     isDeleting ? isDeleting : false,
-            "isReactivating": this.domain.isReactivating ? true : false,
-            "useHistory":     this.useHistory
-        };
-        this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
-            $log.info( "saveDataToDb result: ", data );
-            this.domain.savingRecord = false;
-            if ( data.data.message) {
-                if (data.data.message != "INACTIVE_IP_TYPE_EXISTS") {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(() => {
-                            $("#typeCodeFld").focus();
-                        });
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.selectedListRow.commentsText = this.domain.selectedListRow.commentsText ? this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText ) : null;
+            this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
+            this.domain.selectedListRow.reportFooterCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
+            this.domain.selectedListRow.labelSn = this.domain.selectedListRow.labelSn === '1' ? 1 : 0;
+            let params = {
+                "ipTypeRecord":   this.domain.selectedListRow,
+                "businessUnit":   this.domain.selectedListRow.businessUnit,
+                "isCreating":     ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false : true,
+                "isUpdating":     !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
+                "isDeleting":     isDeleting ? isDeleting : false,
+                "isReactivating": this.domain.isReactivating ? true : false,
+                "useHistory":     this.useHistory
+            };
+            this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
+                $log.info( "saveDataToDb result: ", data );
+                this.domain.savingRecord = false;
+                if ( data.data.message) {
+                    if (data.data.message != "INACTIVE_IP_TYPE_EXISTS") {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => {
+                                $("#typeCodeFld").focus();
+                            });
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then((response) => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.useHistory = true;
+                                } else {
+                                    this.useHistory = false;
+                                }
+                                this.saveDataToDb(false);
+                            });
+                    }
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then((response) => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.useHistory = true;
-                            } else {
-                                this.useHistory = false;
-                            }
-                            this.saveDataToDb(false);
-                        });
-                }
-            } else {
-                // if(data.data.message == "NO_MODIFICATION_MADE"){
-                //     this.cancelEdit()
-                // }
-                if (data.data.ipTypeRecord) {
-                    if (data.data.ipTypeRecord.labelSn === 0) {
-                        data.data.ipTypeRecord.labelSn = '0';
-                    } else if (data.data.ipTypeRecord.labelSn === 1) {
-                        data.data.ipTypeRecord.labelSn = '1';
-                    }
-                }
-
-                if ( params.isUpdating ) {
-                    this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.data.ipTypeRecord;
-
-                    let rowIndex = -1;
-                    for (let i = 0; i < this.domain.ipTypeParamsGridData.length; ++i) {
-                        if (this.domain.ipTypeParamsGridData[i].typeCode == data.data.ipTypeRecord.typeCode) {
-                            rowIndex = i;
-                            break;
-                        }
-                    }
-                    if (rowIndex > -1) {
-                        this.domain.ipTypeParamsGridData[rowIndex] = data.data.ipTypeRecord;
-                    }
-                } else if (params.isCreating) {
-                    this.domain.ipTypeParamsGridData.push( data.data.ipTypeRecord );
-                    this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
-                } else if (params.isDeleting) {
-                    // if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 ) {
-                    //     let rowIndex = this.domain.ipTypeParamsGridData.indexOf( this.domain.selectedListRow );
-                    //     if ( rowIndex > -1 ) {
-                    //         this.domain.ipTypeParamsGridData.splice( rowIndex, 1 );
-                    //     }
+                    // if(data.data.message == "NO_MODIFICATION_MADE"){
+                    //     this.cancelEdit()
                     // }
-                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                    if (data.data.ipTypeRecord) {
+                        if (data.data.ipTypeRecord.labelSn === 0) {
+                            data.data.ipTypeRecord.labelSn = '0';
+                        } else if (data.data.ipTypeRecord.labelSn === 1) {
+                            data.data.ipTypeRecord.labelSn = '1';
                         }
                     }
-                    if (this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0) {
-                        let rowIndex = this.domain.ipTypeParamsGridData.indexOf(this.domain.selectedListRow);
-                        if (rowIndex > -1) {
-                            this.domain.ipTypeParamsGridData.splice(rowIndex, 1);
-                        }
-                    }
-                    this.domain.selectedListRow = null;
-                    this.domain.originalRecord = null;
-                    this.resetFlags();
-                    this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
-                    return;
-                }
 
-                this.domain.selectedListRow = data.data.ipTypeRecord;
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.resetFlags();
-                this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
-                // this.parentRecordChanged();
-                if (params.isUpdating || params.isCreating) {
-                    this.ipTypeParamsScope.$broadcast( 'SAVE_CONFIGURATION' );
-                    if (this.$state.current.name.includes('iptypeparamsuiconfig')) {
-                        if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectidentuiconfigidentification')) {
-                            this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
-                        } else if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')) {
-                            this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate' } );
+                    if ( params.isUpdating ) {
+                        this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.data.ipTypeRecord;
+
+                        let rowIndex = -1;
+                        for (let i = 0; i < this.domain.ipTypeParamsGridData.length; ++i) {
+                            if (this.domain.ipTypeParamsGridData[i].typeCode == data.data.ipTypeRecord.typeCode) {
+                                rowIndex = i;
+                                break;
+                            }
+                        }
+                        if (rowIndex > -1) {
+                            this.domain.ipTypeParamsGridData[rowIndex] = data.data.ipTypeRecord;
+                        }
+                    } else if (params.isCreating) {
+                        this.domain.ipTypeParamsGridData.push( data.data.ipTypeRecord );
+                        this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
+                    } else if (params.isDeleting) {
+                        // if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 ) {
+                        //     let rowIndex = this.domain.ipTypeParamsGridData.indexOf( this.domain.selectedListRow );
+                        //     if ( rowIndex > -1 ) {
+                        //         this.domain.ipTypeParamsGridData.splice( rowIndex, 1 );
+                        //     }
+                        // }
+                        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                            let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                            if ( rowIndex > -1 ) {
+                                this.domain.currentGridResults.splice( rowIndex, 1 );
+                            }
+                        }
+                        if (this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0) {
+                            let rowIndex = this.domain.ipTypeParamsGridData.indexOf(this.domain.selectedListRow);
+                            if (rowIndex > -1) {
+                                this.domain.ipTypeParamsGridData.splice(rowIndex, 1);
+                            }
+                        }
+                        this.domain.selectedListRow = null;
+                        this.domain.originalRecord = null;
+                        this.resetFlags();
+                        this.$state.go( "app.iptypeparams.iptypeparamslist", {},  { "reload": 'app.iptypeparams.iptypeparamslist' } );
+                        return;
+                    }
+
+                    this.domain.selectedListRow = data.data.ipTypeRecord;
+                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                    this.resetFlags();
+                    this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+                    // this.parentRecordChanged();
+                    if (params.isUpdating || params.isCreating) {
+                        this.ipTypeParamsScope.$broadcast( 'SAVE_CONFIGURATION' );
+                        if (this.$state.current.name.includes('iptypeparamsuiconfig')) {
+                            if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectidentuiconfigidentification')) {
+                                this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
+                            } else if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')) {
+                                this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate' } );
+                            }
                         }
                     }
                 }
-            }
-        } );
+            });
+        });
     }
 
     createNewRecord() {
