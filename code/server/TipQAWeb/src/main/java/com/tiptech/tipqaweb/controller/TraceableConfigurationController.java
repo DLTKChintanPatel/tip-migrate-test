@@ -1,4 +1,4 @@
-// LINT_TAG 25A2DA091D97812E880D7D5B7120165F5D4230ABBBF4DBAB2A401C4328BA0C37
+// LINT_TAG 330955106879B49952E2B7CAD30ACF2A01210A8591E1C9B5A033D513AD60B6BB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -657,6 +657,7 @@ public class TraceableConfigurationController {
             logger.error(e.getMessage(), e);
             response = new TcConfigListResponseDTO();
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

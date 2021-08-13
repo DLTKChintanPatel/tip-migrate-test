@@ -1,4 +1,4 @@
-// LINT_TAG 4B39764EC898223F514940DF9EEB1A1998685A470E1A5139D19A32051277B00E
+// LINT_TAG 53467F1D90798702D484F8D7DC52BC57C74DBE176CDF1A48AD8D4D6087A19913
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
@@ -50,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
@@ -161,6 +163,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.BaseSupplierChildHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierHistoryRequestDTO;
@@ -383,6 +386,9 @@ public class SupplierMasterService {
     @Autowired
     private NonconformanceService nonconformanceService;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
         columns.add("G_VENDOR_SITES.ENTID_D_CAGE_CODE");
@@ -540,8 +546,14 @@ public class SupplierMasterService {
             specialHandling(qOptions);
         }
         removeSiteCodeJoins(qOptions, buInfo);
-        
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qOptions, req );
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qOptions, req, maxplus);
         List<SupplierListResultDTO> supList = new ArrayList<>();
 
         for ( SupplierListResultDTO result : temp ) {
@@ -557,6 +569,11 @@ public class SupplierMasterService {
         }
 
         SupplierListResponseDTO response = new SupplierListResponseDTO();
+        if (!supList.isEmpty() && max > 0 && supList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            supList.subList(max, supList.size()).clear();
+        }
 
         response.setSupplierListResponseDTO( supList );
         response.setBusinessUnit( userInfo.getBusinessUnit() );
