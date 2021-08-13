@@ -1,4 +1,4 @@
-// LINT_TAG F5E223B59ACEF46A6CCEFA96978D1C761517151477A14B4178ACC5E020BF25C0
+// LINT_TAG EBCBCB5D2D1637B16D74FA212D0B696950C6AF931F43518A1BF238311389E8D7
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -562,7 +562,9 @@ class MdManufacturingPlanController extends masterDataController {
             'printPlanApprovals':     this.printPlanApprovals,
             "printPlanHeader":        this.printPlanHeader,
             "printSumPlanApprovals":  this.printSumPlanApprovals,
-            'selectedRouteOpSteps':   selectedRouteOpSteps ? selectedRouteOpSteps : null
+            'selectedRouteOpSteps':   selectedRouteOpSteps ? selectedRouteOpSteps : null,
+            'includeAttachments':     this.domain.includeAttachments,
+            'includeGraphicImage':    this.domain.includeGraphicImage
 
         };
         return params;
