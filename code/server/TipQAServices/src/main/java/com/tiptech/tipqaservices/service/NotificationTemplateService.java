@@ -1,4 +1,4 @@
-// LINT_TAG 7801C3462735B264F1E79C2F62FC1F5216026F6E101B9A4448FBB3DC1AE82D6A
+// LINT_TAG F6891A070B3E09F4BC5D9F41364C7A88A6A7522FAEFA49809048B932BCC45D06
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2042,6 +2042,8 @@ public class NotificationTemplateService {
                 sanitizeString(dmRecord.getWhoModified()));
         text = text.replace(generateKeyForFields(forSubject, "WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
                 getLoginIdDetailsString(dmRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields(forSubject, "DM_DOCUMENT.DOCUMENT_IDENTIFIER"),
+                sanitizeString(dmRecord.getDocumentIdentifier()));
 
         if (isNullorEmpty(comments)) {
             text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "without comment");
