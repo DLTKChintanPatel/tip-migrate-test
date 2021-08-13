@@ -1,4 +1,4 @@
-// LINT_TAG B3986649A8006BA0E9FCE0DC79E9935913484780F294F1961DA57F2D181390E3
+// LINT_TAG 8614711508411D88B0D7A946781AEF87095B7DF5C52AECED271053737DF0651
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -873,11 +873,11 @@ class TcListController extends TraceableConfigurationController {
             case "stateChange":
                 this.goingToStateWithoutSaving = super.getGoingToState();
                 this.goingToStateParam = super.getGoingToStateParams();
-                if (event && this.domain.isShopFloorTc && 
-                !this.alreadyWarnedForClockOn && 
+                if (event && this.domain.isShopFloorTc &&
+                !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        this.alreadyWarnedForClockOn = true
+                        this.alreadyWarnedForClockOn = true;
                         if ( result.clockedOn ) {
                             this.getClockState();
                         }

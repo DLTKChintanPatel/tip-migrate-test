@@ -1,4 +1,4 @@
-// LINT_TAG 16A489CCBDBE1796C4B50B325712FF72992E0B286F487E40547D2D6A836539BC
+// LINT_TAG 822585F7A150F9E79DB5F575153C9CE485430295C16B5DFB3AC6A09F26B86759
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,18 +13,18 @@ import queryBuilder from '../../common/queryBuilder/queryBuilder';
 import MessageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let supplierQuery = angular.module('supplierquery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'querybuilder', MessageDialogBox.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'querybuilder', MessageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.suppliermaster.supplierquery', {
-                url: '/supplierquery',
-                template: '<supplierquery></supplierquery>'
+                "url":      '/supplierquery',
+                "template": '<supplierquery></supplierquery>'
             });
     })
-.directive('supplierquery', supplierQueryComponent)
-.factory('supplierQueryService', supplierQueryService.factory);
+    .directive('supplierquery', supplierQueryComponent)
+    .factory('supplierQueryService', supplierQueryService.factory);
 
 export default supplierQuery;
