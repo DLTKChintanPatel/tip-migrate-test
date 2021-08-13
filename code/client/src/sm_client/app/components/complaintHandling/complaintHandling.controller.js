@@ -1,4 +1,4 @@
-// LINT_TAG 8BB29C4E9932355DF4B4BCCC89345E09320472002351A0F5CDE1F0DF1947D4B6
+// LINT_TAG 480000565959CACB168286BE51B90DFE9D9F35B154075EC2780F12831CD545C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1261,6 +1261,7 @@ class ComplaintHandlingController extends ComponentController {
             }
             if (pass) {
                 this.domain.setChType(chType);
+                this.domain.setChTypeObject(chType);
                 this.navigateToIdentification(null, true);
             }
         }

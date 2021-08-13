@@ -1,4 +1,4 @@
-// LINT_TAG 5E6CAACBBA11ECB6741ECDAA8609BDBAFDC5F596E12231BE9D1A08C6D65C66D6
+// LINT_TAG 2FB75998929EAA7070E3672BD7BDFEA98207F3E9D4150E08360C033527CACFBD
 'use strict';
 import $log from 'hlog';
 
@@ -41,6 +41,7 @@ class ComplaintHandlingDomain {
         // this.setChList({});
         // this.setChData({});
         this.chType = {};
+        this.chTypeObject = {};
         this.chData = {};
         this.siState = null;
         this.chRecord = {};
@@ -110,6 +111,14 @@ class ComplaintHandlingDomain {
 
     getChType () {
         return this.chType;
+    }
+
+    setChTypeObject ( typeObject ) {
+        this.chTypeObject = typeObject;
+    }
+
+    getChTypeObject () {
+        return this.chTypeObject;
     }
 
     setIsStateFromChUIConfig ( value ) {
