@@ -28,21 +28,22 @@
 	<field name="isWas" class="java.lang.String"/>
 	<field name="deleted" class="java.lang.Boolean"/>
 	<field name="operationDesc" class="java.lang.String"/>
+	<field name="attachNames" class="java.util.List"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
 		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 			<frame>
 				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="40" uuid="e0934ace-1eba-429f-ab04-aaae49511d5f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<box>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineWidth="0.75"/>
 					<topPen lineWidth="0.75"/>
 					<leftPen lineWidth="0.75"/>
-					<bottomPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.0"/>
 					<rightPen lineWidth="0.75"/>
 				</box>
 				<textField textAdjust="ScaleFont" isBlankWhenNull="true">
@@ -136,6 +137,56 @@
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{specInstructionEditorDTO})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["SpecInstructionEditorSubReport.jasper"]]></subreportExpression>
 			</subreport>
+		</band>
+		<band height="47">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<frame>
+				<reportElement x="0" y="0" width="752" height="46" uuid="08c8ea7a-c3b5-4988-84a7-045f7bbb7031"/>
+				<box>
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<frame>
+					<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="46" uuid="fe0407b2-da78-4273-a18d-42214a973c07">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+						<pen lineWidth="0.75"/>
+						<topPen lineWidth="0.75"/>
+						<leftPen lineWidth="0.75"/>
+						<bottomPen lineWidth="0.75"/>
+						<rightPen lineWidth="0.75"/>
+					</box>
+					<subreport>
+						<reportElement positionType="Float" stretchType="ElementGroupHeight" x="4" y="22" width="748" height="22" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="145d0cc1-b1bc-421b-aeaf-c756d136dd88">
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<printWhenExpression><![CDATA[$F{attachNames} != null && $F{attachNames}.size() > 0]]></printWhenExpression>
+						</reportElement>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachNames})]]></dataSourceExpression>
+						<subreportExpression><![CDATA["attachmentSubReport.jasper"]]></subreportExpression>
+					</subreport>
+					<textField textAdjust="ScaleFont">
+						<reportElement stretchType="ElementGroupHeight" x="4" y="3" width="400" height="18" uuid="b1aa2452-ce87-4fb7-9fbd-b44c206693e6">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<printWhenExpression><![CDATA[$F{attachNames} != null && $F{attachNames}.size() >0]]></printWhenExpression>
+						</reportElement>
+						<box leftPadding="0"/>
+						<textElement textAlignment="Left" verticalAlignment="Middle">
+							<font size="10" isBold="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA["Attachments:"]]></textFieldExpression>
+					</textField>
+				</frame>
+			</frame>
 		</band>
 	</detail>
 </jasperReport>
