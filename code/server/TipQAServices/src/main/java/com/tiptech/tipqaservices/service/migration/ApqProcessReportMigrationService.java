@@ -1,4 +1,4 @@
-// LINT_TAG 6438005314625B00666785F2292479E60B19F6CC50AE2F4B8AB43CB0ABE7CA76
+// LINT_TAG A8F55023487D2C5B6E5417A33740C4B55F3218B85FD299DA8CD6429D8223123C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -56,7 +56,7 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", filteredReportTypes), ex);
-                success = false;
+                throw ex;
             }
         }
         return success;
@@ -81,7 +81,7 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
 
     private void saveOrUpdateApqProcessReport(ApqProcessReport apqProcessReport,
                                               ImportTracker.OPERATION_TYPE operationType,
-                                              Map<String, ApqProcessReport> existingReportMap) throws IOException, IOException {
+                                              Map<String, ApqProcessReport> existingReportMap) throws IOException {
 
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             ApqProcessReport previousRecord = existingReportMap.get(apqProcessReport.getApqRptType());
@@ -140,7 +140,6 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
                     }
                 } else {
                     importTracker.logDuplicate(recordType, apqProcessReport.getApqRptType());
-                    recordAndStatus.setRecord(existingReportMap.get(apqProcessReport.getApqRptType()));
                     recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }

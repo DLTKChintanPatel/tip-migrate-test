@@ -1,9 +1,14 @@
-// LINT_TAG D746D8D25199D3282872EBA8D21BBF480EE85D39FCA49BFC61DAD9550955E5E2
+// LINT_TAG E81E91830BBFD422D4A86BDCEECFABE4E0E3DE6196BBF438FDBE04379BA1DFB2
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.ChCustomerType;
+import com.tiptech.tipqadatamodel.domain.ChEventLocation;
+import com.tiptech.tipqadatamodel.domain.ChProcessReport;
+import com.tiptech.tipqadatamodel.domain.ChProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
@@ -75,6 +80,11 @@ public class ResultantMigrationDTO {
     private List<IpTypeMigrationDTO> ipTypeList = new ArrayList<>();
     private List<SrValidStatus> supplierStatusList = new ArrayList<>();
     private List<AmTypeMigrationDTO> amTypeList = new ArrayList<>();
+    private List<ChCustomerType> chCustomerTypeList = new ArrayList<>();
+    private List<ChEventLocation> chEventLocationList = new ArrayList<>();
+    private List<ChProcessReport> chProcessReportList = new ArrayList<>();
+    private List<ChProductGroup> chProductGroupList = new ArrayList<>();
+    private List<ChProductSubgroup> chProductSubgroupList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -394,5 +404,45 @@ public class ResultantMigrationDTO {
 
     public void setAmTypeList(List<AmTypeMigrationDTO> amTypeList) {
         this.amTypeList = amTypeList;
+    }
+
+    public List<ChCustomerType> getChCustomerTypeList() {
+        return chCustomerTypeList;
+    }
+
+    public void setChCustomerTypeList(List<ChCustomerType> chCustomerTypeList) {
+        this.chCustomerTypeList = chCustomerTypeList;
+    }
+
+    public List<ChEventLocation> getChEventLocationList() {
+        return chEventLocationList;
+    }
+
+    public void setChEventLocationList(List<ChEventLocation> chEventLocationList) {
+        this.chEventLocationList = chEventLocationList;
+    }
+
+    public List<ChProcessReport> getChProcessReportList() {
+        return chProcessReportList;
+    }
+
+    public void setChProcessReportList(List<ChProcessReport> chProcessReportList) {
+        this.chProcessReportList = chProcessReportList;
+    }
+
+    public List<ChProductGroup> getChProductGroupList() {
+        return chProductGroupList;
+    }
+
+    public void setChProductGroupList(List<ChProductGroup> chProductGroupList) {
+        this.chProductGroupList = chProductGroupList;
+    }
+
+    public List<ChProductSubgroup> getChProductSubgroupList() {
+        return chProductSubgroupList;
+    }
+
+    public void setChProductSubgroupList(List<ChProductSubgroup> chProductSubgroupList) {
+        this.chProductSubgroupList = chProductSubgroupList;
     }
 }

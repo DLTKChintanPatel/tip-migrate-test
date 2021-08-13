@@ -1,4 +1,4 @@
-// LINT_TAG 1C8A229F6CAD7BA83432950B7228F2AE527ECFD2E3C2BC6BAE0F23E100866128
+// LINT_TAG 86DC060DE3889E7BBE7303A294868C90E0B82F2EFD6ECAD7A3F6EB366AC914E4
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -50,6 +50,11 @@ public class ExportTracker {
     private Set<String> ipTypeSet = new HashSet<>();
     private Set<String> supplierStatusSet = new HashSet<>();
     private Set<String> amTypeSet = new HashSet<>();
+    private Set<String> chCustomerTypeSet = new HashSet<>();
+    private Set<String> chEventLocationSet = new HashSet<>();
+    private Set<String> chProcessReportSet = new HashSet<>();
+    private Set<String> chProductGroupSet = new HashSet<>();
+    private Set<String> chProductSubgroupSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -399,5 +404,45 @@ public class ExportTracker {
 
     public void setAmTypeSet(Set<String> amTypeSet) {
         this.amTypeSet = amTypeSet;
+    }
+
+    public Set<String> getChCustomerTypeSet() {
+        return chCustomerTypeSet;
+    }
+
+    public void setChCustomerTypeSet(Set<String> chCustomerTypeSet) {
+        this.chCustomerTypeSet = chCustomerTypeSet;
+    }
+
+    public Set<String> getChEventLocationSet() {
+        return chEventLocationSet;
+    }
+
+    public void setChEventLocationSet(Set<String> chEventLocationSet) {
+        this.chEventLocationSet = chEventLocationSet;
+    }
+
+    public Set<String> getChProcessReportSet() {
+        return chProcessReportSet;
+    }
+
+    public void setChProcessReportSet(Set<String> chProcessReportSet) {
+        this.chProcessReportSet = chProcessReportSet;
+    }
+
+    public Set<String> getChProductGroupSet() {
+        return chProductGroupSet;
+    }
+
+    public void setChProductGroupSet(Set<String> chProductGroupSet) {
+        this.chProductGroupSet = chProductGroupSet;
+    }
+
+    public Set<String> getChProductSubgroupSet() {
+        return chProductSubgroupSet;
+    }
+
+    public void setChProductSubgroupSet(Set<String> chProductSubgroupSet) {
+        this.chProductSubgroupSet = chProductSubgroupSet;
     }
 }

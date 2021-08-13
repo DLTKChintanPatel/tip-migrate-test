@@ -1,4 +1,4 @@
-// LINT_TAG EBAAA665E74C59CC2732F939CC07F41324880A4BF4A7677031951A2A2D3288FD
+// LINT_TAG F9BC0877F14270DAED6D70CF372F808591A69776E68CFD476C0C480A7A76657F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4110,9 +4110,7 @@ public class AuditDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "auditTypeCode", auditTypeCodes));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        if (!StringHelper.isNullorEmpty(rStatus)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
-        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         List<AmType> amTypeList = queryList(AmType.class, conditions);
         for (AmType amType : amTypeList) {
             if (amType.getAmTypeExt() == null) {

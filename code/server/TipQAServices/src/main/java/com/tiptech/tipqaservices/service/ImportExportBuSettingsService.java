@@ -1,4 +1,4 @@
-// LINT_TAG EF070FD1150ECE5ADF2D844E5860E57C2998EDCEC87758DFD8DFDAD0F13DFB8A
+// LINT_TAG D3CE442ABF5F10CEA255C4642CA911C6AEE8F576B9A514019580830639FEC52D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,11 @@ import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.ChCustomerType;
+import com.tiptech.tipqadatamodel.domain.ChEventLocation;
+import com.tiptech.tipqadatamodel.domain.ChProcessReport;
+import com.tiptech.tipqadatamodel.domain.ChProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
@@ -327,7 +332,7 @@ public class ImportExportBuSettingsService {
         );
         amTypeMigrationService.exportBatch(migrationDTO,
                 exportTracker,
-                new HashSet<>(exportTracker.getRequestParams().getCaTypeList()),
+                new HashSet<>(exportTracker.getRequestParams().getAmTypeList()),
                 businessUnitList
         );
         // TODO: export types
@@ -339,6 +344,7 @@ public class ImportExportBuSettingsService {
         gtTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, migrationDTO);
         ipTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, migrationDTO);
         caTypeMigrationService.importBatch(importTracker, migrationDTO);
+        amTypeMigrationService.importBatch(importTracker, migrationDTO);
         // TODO: import types
     }
 
@@ -464,6 +470,11 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getIpTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.IpType.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getSupplierStatusList(), MigrationEnums.BU_MIGRATION_OBJECTS.SrValidStatus.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getAmTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.AmType.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getChCustomerTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.ChCustomerType.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getChEventLocationList(), MigrationEnums.BU_MIGRATION_OBJECTS.ChEventLocation.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getChProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.ChProcessReport.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getChProductGroupList(), MigrationEnums.BU_MIGRATION_OBJECTS.ChProductGroup.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getChProductSubgroupList(), MigrationEnums.BU_MIGRATION_OBJECTS.ChProductSubgroup.getFileName());
     }
 
     private <T> void setMigrationObjectListForImport(ResultantMigrationDTO migrationDTO,
@@ -525,6 +536,11 @@ public class ImportExportBuSettingsService {
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.IpType, IpTypeMigrationDTO.class, ResultantMigrationDTO::setIpTypeList, RecordMapForImport::setIpTypeMap, IpTypeMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.SrValidStatus, SrValidStatus.class, ResultantMigrationDTO::setSupplierStatusList, RecordMapForImport::setSupplierStatusMap, SrValidStatus::getSupplierStatus);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.AmType, AmTypeMigrationDTO.class, ResultantMigrationDTO::setAmTypeList, RecordMapForImport::setAmTypeMap, AmTypeMigrationService::getKey);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ChCustomerType, ChCustomerType.class, ResultantMigrationDTO::setChCustomerTypeList, RecordMapForImport::setChCustomerTypeMap, ChCustomerType::getCustomerType);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ChEventLocation, ChEventLocation.class, ResultantMigrationDTO::setChEventLocationList, RecordMapForImport::setChEventLocationMap, ChEventLocation::getEventLocation);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ChProcessReport, ChProcessReport.class, ResultantMigrationDTO::setChProcessReportList, RecordMapForImport::setChProcessReportMap, ChProcessReport::getChRptType);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ChProductGroup, ChProductGroup.class, ResultantMigrationDTO::setChProductGroupList, RecordMapForImport::setChProductGroupMap, ChProductGroup::getProductGroup);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ChProductSubgroup, ChProductSubgroup.class, ResultantMigrationDTO::setChProductSubgroupList, RecordMapForImport::setChProductSubgroupMap, ChProductSubgroup::getProductSubgroup);
     }
 
 }

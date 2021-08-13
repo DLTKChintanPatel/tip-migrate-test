@@ -1,9 +1,14 @@
-// LINT_TAG 2B94F55EA68E88DB5C1469E422FFC65C2F4DB13FC80AD39281A9805DD4CC7AA2
+// LINT_TAG B55C3493B6B2189EA477A667434FE160D26672087C8DCFECC183465465018EC8
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.ChCustomerType;
+import com.tiptech.tipqadatamodel.domain.ChEventLocation;
+import com.tiptech.tipqadatamodel.domain.ChProcessReport;
+import com.tiptech.tipqadatamodel.domain.ChProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -53,6 +58,11 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<GOperationStatus>> gOperationStatusMap = new HashMap<>();
     private Map<String, RecordAndStatus<SrValidStatus>> supplierStatusMap = new HashMap<>();
     private Map<String, RecordAndStatus<AmTypeMigrationDTO>> amTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<ChCustomerType>> chCustomerTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<ChEventLocation>> chEventLocationMap = new HashMap<>();
+    private Map<String, RecordAndStatus<ChProcessReport>> chProcessReportMap = new HashMap<>();
+    private Map<String, RecordAndStatus<ChProductGroup>> chProductGroupMap = new HashMap<>();
+    private Map<String, RecordAndStatus<ChProductSubgroup>> chProductSubgroupMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -267,5 +277,45 @@ public class RecordMapForImport {
 
     public void setAmTypeMap(Map<String, RecordAndStatus<AmTypeMigrationDTO>> amTypeMap) {
         this.amTypeMap = amTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<ChCustomerType>> getChCustomerTypeMap() {
+        return chCustomerTypeMap;
+    }
+
+    public void setChCustomerTypeMap(Map<String, RecordAndStatus<ChCustomerType>> chCustomerTypeMap) {
+        this.chCustomerTypeMap = chCustomerTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<ChEventLocation>> getChEventLocationMap() {
+        return chEventLocationMap;
+    }
+
+    public void setChEventLocationMap(Map<String, RecordAndStatus<ChEventLocation>> chEventLocationMap) {
+        this.chEventLocationMap = chEventLocationMap;
+    }
+
+    public Map<String, RecordAndStatus<ChProcessReport>> getChProcessReportMap() {
+        return chProcessReportMap;
+    }
+
+    public void setChProcessReportMap(Map<String, RecordAndStatus<ChProcessReport>> chProcessReportMap) {
+        this.chProcessReportMap = chProcessReportMap;
+    }
+
+    public Map<String, RecordAndStatus<ChProductGroup>> getChProductGroupMap() {
+        return chProductGroupMap;
+    }
+
+    public void setChProductGroupMap(Map<String, RecordAndStatus<ChProductGroup>> chProductGroupMap) {
+        this.chProductGroupMap = chProductGroupMap;
+    }
+
+    public Map<String, RecordAndStatus<ChProductSubgroup>> getChProductSubgroupMap() {
+        return chProductSubgroupMap;
+    }
+
+    public void setChProductSubgroupMap(Map<String, RecordAndStatus<ChProductSubgroup>> chProductSubgroupMap) {
+        this.chProductSubgroupMap = chProductSubgroupMap;
     }
 }

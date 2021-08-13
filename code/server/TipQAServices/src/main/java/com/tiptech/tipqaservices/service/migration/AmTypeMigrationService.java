@@ -1,4 +1,4 @@
-// LINT_TAG BF931F0C00DCC0BA9E6562BEB705444356B6B50ADC61459CABF2D218F740AAD3
+// LINT_TAG BD941BD1EF2ECE5949EEA49B06FA7B1681BA706775C44F433760EF73E9C8C74F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
@@ -82,7 +82,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
                 List<String> newAmTypesList = new ArrayList<>(newAmTypes);
                 exportTracker.getAmTypeSet().addAll(newAmTypesList);
 
-                List<AmType> amTypeList = auditDAO.getAmTypeList(newAmTypesList, businessUnitList, null);
+                List<AmType> amTypeList = auditDAO.getAmTypeList(newAmTypesList, businessUnitList, "A");
                 mapSupplierStatusAndExport(resultantMigrationDTO, exportTracker, amTypeList, businessUnitList);
                 mapNotifcationTempltAndExport(resultantMigrationDTO, exportTracker, amTypeList, businessUnitList);
                 Map<String, List<AmTypeCaTypeRel>> amTypeToCaTypeRelations = getCaTypeRelationsMap(resultantMigrationDTO, exportTracker, newAmTypesList, businessUnitList);
@@ -96,7 +96,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
                             exportTracker,
                             amTypeMigrationDTO,
                             amType.getAuditTypeCode(),
-                            amType.getAmTypePk(),
+                            amType.getAmTypeKey(),
                             amType.getTypeRev(),
                             amType.getTypeRev(),
                             "AM",
