@@ -1,4 +1,4 @@
-// LINT_TAG 8A2C233882A110D5E986E4C24B8096518CE0421CF161DC73C3C412BEBFDA7CA
+// LINT_TAG 8621A94CB716211172936E3551131AAD60D22BBDE0D890CCF46A2C54CDD6E114
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,6 +24,7 @@ class BusinessUnitSetupController extends ComponentController {
         }
 
         super.activate();
+        this.loadAllTimeZoneList();
 
         let self = this;
         $scope.$on('tip:logout', () => {
@@ -577,6 +578,20 @@ class BusinessUnitSetupController extends ComponentController {
         if (!this.domain.saveDataDisable) {
             event.preventDefault();
             this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    loadAllTimeZoneList() {
+        if (this.domain.allTimeZoneList.length === 0) {
+            this.dataService.getAllTimeZoneList()
+                .then(data => {
+                    if (data.data.essage) {
+                        console.log("error");
+                        return;
+                    }
+                    this.domain.allTimeZoneList = data.data.timeZoneList;
+                    this.domain.currentServerTimeZone = data.data.currentServerTimeZone;
+                });
         }
     }
 }

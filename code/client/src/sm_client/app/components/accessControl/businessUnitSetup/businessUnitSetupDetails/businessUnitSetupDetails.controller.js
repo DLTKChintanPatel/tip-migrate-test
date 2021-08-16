@@ -1,4 +1,4 @@
-// LINT_TAG 9A8EE57EE79DC60A1684C7DED5ED732B7751C2E69A277DA375F545AF9142D374
+// LINT_TAG 29EE55070C5E11A5A6172391CC1D0834BC39AC348480432E6633210DFF9ECF7D
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -246,21 +246,6 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             timezoneId = this.domain.currentBuRecord.gBusinessUnitExt.timeZoneId;
         }
         this.domain.currentBuRecord.timeZoneInfo = this.domain.allTimeZoneList.find(timezone => timezone.zoneId === timezoneId);
-    }
-
-    loadAllTimeZoneList() {
-        if (this.domain.allTimeZoneList.length === 0) {
-            this.businessUnitSetupDetailsService.getAllTimeZoneList()
-                .then(data => {
-                    if (data.message) {
-                        console.log("error");
-                        return;
-                    }
-                    this.domain.allTimeZoneList = data.timeZoneList;
-                    this.domain.currentServerTimeZone = data.currentServerTimeZone;
-                    this.updateTimeZone();
-                });
-        }
     }
 }
 
