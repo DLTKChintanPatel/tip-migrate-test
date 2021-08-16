@@ -1438,7 +1438,7 @@ public class ReceivingInspectionService {
                     main.add(i, newDto);
                     added = true;
                     break;
-                } else if(newOrder <= curOrder) {
+                } else if(newOrder < curOrder) {
                     main.add(i, newDto);
                     added = true;
                     break;

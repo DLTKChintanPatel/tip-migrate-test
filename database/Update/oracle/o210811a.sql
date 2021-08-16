@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/02/2021
+       date: 08/11/2021
    versions: 10.0.0.16
       issue: TWJ-2370
        desc: Add Middle Initial in Query Builder for TM > Personnel Master 
@@ -13,7 +13,7 @@ DECLARE
   res NUMBER;
   cnt NUMBER;
 BEGIN
-  filename := 'o210802a';
+  filename := 'o210811a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
