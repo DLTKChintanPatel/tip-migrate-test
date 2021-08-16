@@ -1,4 +1,4 @@
-// LINT_TAG D3CE442ABF5F10CEA255C4642CA911C6AEE8F576B9A514019580830639FEC52D
+// LINT_TAG 4618399A3778B644D2642E657172D0D729CAA9D1A77E6B0B0AA228D9F0FFA8B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -75,8 +76,6 @@ import com.tiptech.tipqaservices.dto.migration.ApqTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.CaTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.DmTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
-import com.tiptech.tipqaservices.dto.migration.GAqlSampleMigrationDTO;
-import com.tiptech.tipqaservices.dto.migration.GAutoLevelMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GSampleLevelMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GSamplePlanMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GtTypeMigrationDTO;
@@ -96,6 +95,8 @@ import com.tiptech.tipqaservices.service.migration.DmCategoryCodeMigrationServic
 import com.tiptech.tipqaservices.service.migration.DmProcessReportMigrationService;
 import com.tiptech.tipqaservices.service.migration.DmTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.GOperationStatusMigrationService;
+import com.tiptech.tipqaservices.service.migration.GSampleLevelMigrationService;
+import com.tiptech.tipqaservices.service.migration.GSamplePlanMigrationService;
 import com.tiptech.tipqaservices.service.migration.GtToolFamilyMigrationService;
 import com.tiptech.tipqaservices.service.migration.GtTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.IpTypeMigrationService;
@@ -445,9 +446,8 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDmProcessReportList(), MigrationEnums.BU_MIGRATION_OBJECTS.DmProcessReport.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getDefectCodesList(), MigrationEnums.BU_MIGRATION_OBJECTS.GDefectCodes.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getClassCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GClassCode.getFileName());
-        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgAutoLevelList(), MigrationEnums.BU_MIGRATION_OBJECTS.GAutoLevelMigrationDTO.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgAutoLevelList(), MigrationEnums.BU_MIGRATION_OBJECTS.GAutoLevel.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgSampleLevelList(), MigrationEnums.BU_MIGRATION_OBJECTS.GSampleLevelMigrationDTO.getFileName());
-        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgAqlSampleList(), MigrationEnums.BU_MIGRATION_OBJECTS.GAqlSampleMigrationDTO.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgSamplePlanList(), MigrationEnums.BU_MIGRATION_OBJECTS.GSamplePlanMigrationDTO.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgOperationStatusList(), MigrationEnums.BU_MIGRATION_OBJECTS.GOperationStatus.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getChSourceCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.ChSource.getFileName());
@@ -509,14 +509,13 @@ public class ImportExportBuSettingsService {
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GApprGroupsToLoginRel, GApprGroupsToLoginRel.class, ResultantMigrationDTO::setApprGroupsToLoginRelList, null, null);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.DmCategory, DmCategory.class, ResultantMigrationDTO::setDmCategoryList, RecordMapForImport::setDmCategoryMap, DmCategoryCodeMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.DmProcessReport, DmProcessReport.class, ResultantMigrationDTO::setDmProcessReportList, RecordMapForImport::setDmProcessReportMap, DmProcessReportMigrationService::getKey);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GDefectCodes, GDefectCodes.class, ResultantMigrationDTO::setDefectCodesList, null, null);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GClassCode, GClassCode.class, ResultantMigrationDTO::setClassCodeList, null, null);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GAutoLevelMigrationDTO, GAutoLevelMigrationDTO.class, ResultantMigrationDTO::setgAutoLevelList, null, null);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GSampleLevelMigrationDTO, GSampleLevelMigrationDTO.class, ResultantMigrationDTO::setgSampleLevelList, null, null);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GAqlSampleMigrationDTO, GAqlSampleMigrationDTO.class, ResultantMigrationDTO::setgAqlSampleList, null, null);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GSamplePlanMigrationDTO, GSamplePlanMigrationDTO.class, ResultantMigrationDTO::setgSamplePlanList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GDefectCodes, GDefectCodes.class, ResultantMigrationDTO::setDefectCodesList, RecordMapForImport::setDefectCodesMap, GDefectCodes::getDefectCode);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GClassCode, GClassCode.class, ResultantMigrationDTO::setClassCodeList, RecordMapForImport::setClassCodeMap, GClassCode::getClassification);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GAutoLevel, GAutoLevel.class, ResultantMigrationDTO::setgAutoLevelList, RecordMapForImport::setgAutoLevelMap, GAutoLevel::getAutoLevel);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GSampleLevelMigrationDTO, GSampleLevelMigrationDTO.class, ResultantMigrationDTO::setgSampleLevelList, RecordMapForImport::setgSampleLevelMap, GSampleLevelMigrationService::getKey);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GSamplePlanMigrationDTO, GSamplePlanMigrationDTO.class, ResultantMigrationDTO::setgSamplePlanList, RecordMapForImport::setgSamplePlanMap, GSamplePlanMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GOperationStatus, GOperationStatus.class, ResultantMigrationDTO::setgOperationStatusList, RecordMapForImport::setgOperationStatusMap, GOperationStatusMigrationService::getKey);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ChSource, ChSource.class, ResultantMigrationDTO::setChSourceCodeList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ChSource, ChSource.class, ResultantMigrationDTO::setChSourceCodeList, RecordMapForImport::setChSourceMap, ChSource::getSourceCode);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.SrQICCodes, SrQICCodes.class, ResultantMigrationDTO::setSrQicCodeList, null, null);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GTaskPlanTemplateUpper, GTaskPlanTemplateUpper.class, ResultantMigrationDTO::setgTaskPlanTemplateUpperList, RecordMapForImport::setgTaskPlanTempMap, GTaskPlanTemplateUpper::getTemplateName);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GProcessCodes, GProcessCodes.class, ResultantMigrationDTO::setgProcessCodesList, RecordMapForImport::setProcessCodesMap, GProcessCodes::getProcessCode);

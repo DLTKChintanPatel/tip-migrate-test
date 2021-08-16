@@ -1,4 +1,4 @@
-// LINT_TAG B55C3493B6B2189EA477A667434FE160D26672087C8DCFECC183465465018EC8
+// LINT_TAG 314781312FDC4745286CC32334CF1698D4FBCE8287140B72A7AB0C64867F7AC5
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -9,12 +9,16 @@ import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GClassCode;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -63,6 +67,12 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<ChProcessReport>> chProcessReportMap = new HashMap<>();
     private Map<String, RecordAndStatus<ChProductGroup>> chProductGroupMap = new HashMap<>();
     private Map<String, RecordAndStatus<ChProductSubgroup>> chProductSubgroupMap = new HashMap<>();
+    private Map<String, RecordAndStatus<ChSource>> chSourceMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GAutoLevel>> gAutoLevelMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GSamplePlanMigrationDTO>> gSamplePlanMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GSampleLevelMigrationDTO>> gSampleLevelMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GDefectCodes>> defectCodesMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GClassCode>> classCodeMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -317,5 +327,53 @@ public class RecordMapForImport {
 
     public void setChProductSubgroupMap(Map<String, RecordAndStatus<ChProductSubgroup>> chProductSubgroupMap) {
         this.chProductSubgroupMap = chProductSubgroupMap;
+    }
+
+    public Map<String, RecordAndStatus<ChSource>> getChSourceMap() {
+        return chSourceMap;
+    }
+
+    public void setChSourceMap(Map<String, RecordAndStatus<ChSource>> chSourceMap) {
+        this.chSourceMap = chSourceMap;
+    }
+
+    public Map<String, RecordAndStatus<GAutoLevel>> getgAutoLevelMap() {
+        return gAutoLevelMap;
+    }
+
+    public void setgAutoLevelMap(Map<String, RecordAndStatus<GAutoLevel>> gAutoLevelMap) {
+        this.gAutoLevelMap = gAutoLevelMap;
+    }
+
+    public Map<String, RecordAndStatus<GSamplePlanMigrationDTO>> getgSamplePlanMap() {
+        return gSamplePlanMap;
+    }
+
+    public void setgSamplePlanMap(Map<String, RecordAndStatus<GSamplePlanMigrationDTO>> gSamplePlanMap) {
+        this.gSamplePlanMap = gSamplePlanMap;
+    }
+
+    public Map<String, RecordAndStatus<GSampleLevelMigrationDTO>> getgSampleLevelMap() {
+        return gSampleLevelMap;
+    }
+
+    public void setgSampleLevelMap(Map<String, RecordAndStatus<GSampleLevelMigrationDTO>> gSampleLevelMap) {
+        this.gSampleLevelMap = gSampleLevelMap;
+    }
+
+    public Map<String, RecordAndStatus<GDefectCodes>> getDefectCodesMap() {
+        return defectCodesMap;
+    }
+
+    public void setDefectCodesMap(Map<String, RecordAndStatus<GDefectCodes>> defectCodesMap) {
+        this.defectCodesMap = defectCodesMap;
+    }
+
+    public Map<String, RecordAndStatus<GClassCode>> getClassCodeMap() {
+        return classCodeMap;
+    }
+
+    public void setClassCodeMap(Map<String, RecordAndStatus<GClassCode>> classCodeMap) {
+        this.classCodeMap = classCodeMap;
     }
 }

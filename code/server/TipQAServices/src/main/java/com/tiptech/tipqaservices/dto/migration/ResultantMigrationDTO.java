@@ -1,4 +1,4 @@
-// LINT_TAG E81E91830BBFD422D4A86BDCEECFABE4E0E3DE6196BBF438FDBE04379BA1DFB2
+// LINT_TAG 62D9D2345BF6328617E3CE151DA86D2BE976B287D6D75D044BC3BC43D63DCD2
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -55,7 +56,7 @@ public class ResultantMigrationDTO {
     private List<DmProcessReport> dmProcessReportList = new ArrayList<>();
     private List<GDefectCodes> defectCodesList = new ArrayList<>();
     private List<GClassCode> classCodeList = new ArrayList<>();
-    private List<GAutoLevelMigrationDTO> gAutoLevelList = new ArrayList<>();
+    private List<GAutoLevel> gAutoLevelList = new ArrayList<>();
     private List<GSampleLevelMigrationDTO> gSampleLevelList = new ArrayList<>();
     private List<GAqlSampleMigrationDTO> gAqlSampleList = new ArrayList<>();
     private List<GSamplePlanMigrationDTO> gSamplePlanList = new ArrayList<>();
@@ -206,11 +207,11 @@ public class ResultantMigrationDTO {
         this.classCodeList = classCodeList;
     }
 
-    public List<GAutoLevelMigrationDTO> getgAutoLevelList() {
+    public List<GAutoLevel> getgAutoLevelList() {
         return gAutoLevelList;
     }
 
-    public void setgAutoLevelList(List<GAutoLevelMigrationDTO> gAutoLevelList) {
+    public void setgAutoLevelList(List<GAutoLevel> gAutoLevelList) {
         this.gAutoLevelList = gAutoLevelList;
     }
 

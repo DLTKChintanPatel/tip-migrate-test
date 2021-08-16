@@ -1,4 +1,4 @@
-// LINT_TAG 8E0494B3924658CED53A7B3ADE95C89350C5843011983B1C52D1A7118212BBEE
+// LINT_TAG D2CFEBD0D89EC7FD3DBC30549E1F32EB25D63DF6B91FBB7340E8EFFDAB78E0C9
 package com.tiptech.tipqaservices.enums;
 
 public final class MigrationEnums {
@@ -19,7 +19,7 @@ public final class MigrationEnums {
         DmProcessReport("dmprocessreport"),
         GDefectCodes("gdefectcodes"),
         GClassCode("gclasscode"),
-        GAutoLevelMigrationDTO("gautolevelmigrationdto"),
+        GAutoLevel("gautolevel"),
         GSampleLevelMigrationDTO("gsamplelevelmigrationdto"),
         GAqlSampleMigrationDTO("gaqlsamplemigrationdto"),
         GSamplePlanMigrationDTO("gsampleplanmigrationdto"),
