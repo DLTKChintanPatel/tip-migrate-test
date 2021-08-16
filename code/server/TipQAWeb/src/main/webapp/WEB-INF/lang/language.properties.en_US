@@ -10881,3 +10881,5 @@ K_QUALITY_INDEX = KQualityIndex
 F_VALUE = FValue
 CRIT_IS_100_PCT_REQUIRED = Is 100% Inspection Required
 TIMEZONE = Timezone
+INTERFACE_TIMEZONE = Interface Timezone
+TIME_ZONE_VALIDATION_WARN = Please Enter Time Zone value

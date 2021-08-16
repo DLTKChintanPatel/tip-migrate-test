@@ -1,4 +1,4 @@
-// LINT_TAG E8E1939180E0BE6B0B635180653082D8675E4780FB26B1680C2F7D0BD23628B7
+// LINT_TAG 7FFF480E67AE388306A63C60EBE264A12A4E39AAC7C0331CDF73D56C1B7CB7EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,11 +7,10 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
-
+import org.springframework.beans.BeanUtils;
 
 import java.util.Date;
 import java.util.Objects;
-import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -41,6 +40,7 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
         super.setRevisedBy((String)queryResult[8]);
         super.setDateRevised((Date)queryResult[9]);
         super.setErpPropertiesString((String) queryResult[10]);
+        super.setTimeZoneId((String) queryResult[11]);
     }
     
     

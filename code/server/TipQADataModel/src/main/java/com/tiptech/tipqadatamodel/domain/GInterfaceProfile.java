@@ -1,4 +1,4 @@
-// LINT_TAG B68DF9155C7A5625A11F04DD254B6660531DABCEF136D861285BE004AFF37E6B
+// LINT_TAG 5C393C6AFD3267290CF68718F53E8BA982AA67B84118713345CB25A5964D52E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ public class GInterfaceProfile extends DomainBase {
     private Date dateRevised;
     private Clob erpProperties;
     private String erpPropertiesString;
+    private String timeZoneId;
 
     public String getProfileName() {
         return profileName;
@@ -122,6 +123,14 @@ public class GInterfaceProfile extends DomainBase {
 
     public void setErpPropertiesString(String erpPropertiesString) {
         this.erpPropertiesString = erpPropertiesString;
+    }
+
+    public String getTimeZoneId() {
+        return timeZoneId;
+    }
+
+    public void setTimeZoneId(String timeZoneId) {
+        this.timeZoneId = timeZoneId;
     }
 
     @Override

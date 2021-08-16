@@ -1,10 +1,11 @@
-// LINT_TAG 3F9FB65402886A6B4E59528B45D8641397827754B09018375CDAAF0D0573FAF9
+// LINT_TAG DED56655F1337C1883E7B66E744EF435914CC8651073D52E72DD018D7CC88CF6
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class EnumTypes {
@@ -890,6 +891,19 @@ public final class EnumTypes {
             this.value = value;
         }
 
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum TIMEZONE_ID {
+        UTC("UTC"),
+        DEFAULT(TimeZone.getDefault().getID());
+
+        private final String value;
+        TIMEZONE_ID(String value) {
+            this.value = value;
+        }
         public String getValue() {
             return value;
         }
