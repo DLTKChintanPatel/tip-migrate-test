@@ -1,4 +1,4 @@
-// LINT_TAG 224EC7ED0D0AADE8E1E8CDD61F036422A828E21E5BFF3F2C98DC9D15D7CFB02A
+// LINT_TAG 575FB43BDCC925857CC9542F1A6B9DBDCCA470A6AD487A560266D83E847DBFF6
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -297,13 +297,14 @@ class GTMasterCalibrationController extends GTMasterController {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
+            let gtType = this.$state.current.name.includes('gttypeuiconfig') ? this.gttypedomain.gtType : this.gtType;
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.currentScreenName,
                 //"typeCode": this.gtType.gtType,
-                "typeCode":     this.$state.current.name.includes('gttypeuiconfig') ? this.gttypedomain.gtType.gtype : this.domain.gtMaster.gtype,
+                "typeCode":     gtType.gtype,
                 "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": gtType.businessUnit
             };
             super.loadUILayout(params, true).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
