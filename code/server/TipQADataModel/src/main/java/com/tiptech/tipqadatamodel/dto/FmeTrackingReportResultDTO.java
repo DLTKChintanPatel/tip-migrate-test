@@ -1,33 +1,35 @@
-// LINT_TAG 54F35FB28735954423D912199E6122D813A6E3EB83F1D5D077A64B8FF9E147C6
+// LINT_TAG AAD2D0CBCC2BBEA9D63A0542E376813199BE24E751FA590667E5E420E118FD79
 package com.tiptech.tipqadatamodel.dto;
 
-import java.util.Date;
+import static java.util.Objects.isNull;
 
 public class FmeTrackingReportResultDTO {
-    private String fmePn;
-    private String partDesc;
-    private String fmeNumber;
+    private String fmenumber;
     private String fmeStatus;
     private String owner;
-    private String fmePnDesc;
-    private String scheduleStatus;
-    private Date dueDate;
-    private Date fmeExtension;
+    private String fmePn;
+    private String function;
+    private String failureMode;
+    private String causes;
+    private Long rpn;
+    private String canumber;
+    private String caStatus;
 
     public FmeTrackingReportResultDTO() {}
 
     public FmeTrackingReportResultDTO(Object[] item) {
         int i = 0;
-        this.fmeNumber = (String) item[i++];
+        this.fmenumber = (String) item[i++];
         this.fmeStatus = (String) item[i++];
         this.owner = (String) item[i++];
-        this.dueDate = (item[i] == null) ? null: (Date) item[i];
-        ++i;
-        this.fmeExtension = (item[i] == null) ? null: (Date) item[i];
-        ++i;
         this.fmePn = (String) item[i++];
-        this.partDesc = (String) item[i++];
-        this.scheduleStatus = (String) item[i++];
+        this.function = (String) item[i++];
+        this.failureMode = (String) item[i++];
+        this.causes = (String) item[i++];
+        this.rpn = !isNull(item[i]) ? ((Number)item[i]).longValue() : null;
+        i++;
+        this.canumber = (String) item[i++];
+        this.caStatus = (String) item[i++];
     }
 
     public String getFmePn() {
@@ -38,20 +40,12 @@ public class FmeTrackingReportResultDTO {
         this.fmePn = fmePn;
     }
 
-    public String getPartDesc() {
-        return partDesc;
+    public String getFmenumber() {
+        return fmenumber;
     }
 
-    public void setPartDesc(String partDesc) {
-        this.partDesc = partDesc;
-    }
-
-    public String getFmeNumber() {
-        return fmeNumber;
-    }
-
-    public void setFmeNumber(String fmeNumber) {
-        this.fmeNumber = fmeNumber;
+    public void setFmenumber(String fmenumber) {
+        this.fmenumber = fmenumber;
     }
 
     public String getFmeStatus() {
@@ -70,35 +64,51 @@ public class FmeTrackingReportResultDTO {
         this.owner = owner;
     }
 
-    public String getFmePnDesc() {
-        return fmePnDesc;
+    public String getFunction() {
+        return function;
     }
 
-    public void setFmePnDesc(String fmePnDesc) {
-        this.fmePnDesc = fmePnDesc;
+    public void setFunction(String function) {
+        this.function = function;
     }
 
-    public String getScheduleStatus() {
-        return scheduleStatus;
+    public String getFailureMode() {
+        return failureMode;
     }
 
-    public void setScheduleStatus(String scheduleStatus) {
-        this.scheduleStatus = scheduleStatus;
+    public void setFailureMode(String failureMode) {
+        this.failureMode = failureMode;
     }
 
-    public Date getDueDate() {
-        return dueDate;
+    public String getCauses() {
+        return causes;
     }
 
-    public void setDueDate(Date dueDate) {
-        this.dueDate = dueDate;
+    public void setCauses(String causes) {
+        this.causes = causes;
     }
 
-    public Date getFmeExtension() {
-        return fmeExtension;
+    public Long getRpn() {
+        return rpn;
     }
 
-    public void setFmeExtension(Date fmeExtension) {
-        this.fmeExtension = fmeExtension;
+    public void setRpn(Long rpn) {
+        this.rpn = rpn;
+    }
+
+    public String getCanumber() {
+        return canumber;
+    }
+
+    public void setCanumber(String canumber) {
+        this.canumber = canumber;
+    }
+
+    public String getCaStatus() {
+        return caStatus;
+    }
+
+    public void setCaStatus(String caStatus) {
+        this.caStatus = caStatus;
     }
 }

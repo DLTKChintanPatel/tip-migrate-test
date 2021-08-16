@@ -263,5 +263,24 @@ public class GSamplePlanDAO extends BaseDAO{
         GSamplePlansExt resultList = (GSamplePlansExt) cr.uniqueResult();
         return resultList;
     }
-    
+
+    public List<GSamplePlans> getSamplePlanList(List<String> planCodeList, List<String> businessUnitList) {
+        List<GSamplePlans> gSamplePlanResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "planCode", planCodeList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        gSamplePlanResponseList = queryList(GSamplePlans.class, conditions);
+
+        return gSamplePlanResponseList;
+    }
+
+    public List<GSamplePlansExt> getSamplePlanExtListByPkList(List<Long> planCodeExtPkList, List<String> businessUnitList) {
+        List<GSamplePlansExt> gSamplePlanExtResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "GSamplePlansPk", planCodeExtPkList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        gSamplePlanExtResponseList = queryList(GSamplePlansExt.class, conditions);
+
+        return gSamplePlanExtResponseList;
+    }
 }

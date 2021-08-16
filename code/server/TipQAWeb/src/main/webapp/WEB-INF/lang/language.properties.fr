@@ -10003,7 +10003,6 @@ SEPARATE_WITH_SEMICOLON=Séparez les Semicolon
 COMPLAINT_HANDLING_COMPLAINT_TAB_DESCRIPTION=Plainte de traitement des plaintes Onglet Description
 COUNTRY_CODE_AUDIT_TRAIL=Code de pays Audit Trail
 MAKE=Faire
-WORK_ORDER_INSPECTIONS=Ordre de travail Inpsections
 PROD_TO_RETURN=Produit à Retourné
 AUTO_PROCESS_RI_DISP_OUT=Créer Outbound disposition des documents pour les récepteurs automatisés
 SLD_WCA_NC_LETTER=WCA - Lettre NC

@@ -1,4 +1,4 @@
-// LINT_TAG D95FD48261E783CB01F357483BEBE4632F26481C9C40005E6E001A2758A6C0AD
+// LINT_TAG 7D3B154677588A53A59092BB9D7B6D741BB5DDA53D4B4E6B86A60245EC9C47AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
+import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
@@ -45,13 +46,17 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -1426,5 +1431,90 @@ public class CaTypeDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         CaType caType = (CaType) cr.uniqueResult();
         return caType;
+    }
+
+    public List<CaType> getCaTypeListByTypes(List<String> caTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "type", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CaType.class, conditions);
+    }
+
+    public <T> List<T> getCaTypeRelDataByCaTypes(List<String> caTypes, List<String> businessUnitList, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "caType", caTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
+    }
+
+    public Map<String, RecordIdentityInfo> getCaTypeIdentityInfo(List<String> caTypes, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT TYPE_REV, TYPE, BUSINESS_UNIT, CA_TYPE_PK FROM CA_TYPE WHERE TYPE IN :caTypes AND BUSINESS_UNIT IN :businessUnitList");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("caTypes", caTypes);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.addScalar("TYPE_REV", StandardBasicTypes.LONG);
+        query.addScalar("TYPE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.addScalar("CA_TYPE_PK", StandardBasicTypes.LONG);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for (Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L: (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            identityInfo.setPk(element[3] == null ? 0L: (Long)element[3]);
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+
+    public Map<String, RecordIdentityInfo> getCaTypeHistIdentityInfo(List<String> caTypes, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT MAX(TYPE_REV) AS MAXREV, TYPE, BUSINESS_UNIT FROM CA_TYPE_HIST WHERE TYPE IN :caTypes AND BUSINESS_UNIT IN :businessUnitList GROUP BY TYPE, BUSINESS_UNIT");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.addScalar("TYPE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.setParameterList("caTypes", caTypes);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for (Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L: (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+
+    public <T> void deleteCaTypeRelations(List<String> businessUnitList, String caType, String typeField, Class<T> className) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, typeField, caType));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+            List<T> relations = queryList(className, conditions, session);
+            if (relations != null && !relations.isEmpty()) {
+                for (T record: relations) {
+                    session.delete(record);
+                }
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            ex.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 }

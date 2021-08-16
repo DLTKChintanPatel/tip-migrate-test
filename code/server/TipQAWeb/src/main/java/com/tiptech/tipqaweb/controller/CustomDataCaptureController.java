@@ -1,4 +1,4 @@
-// LINT_TAG 8446EF4DDCF957265555E6DB34041B0D33C5BEA3EBEDDDFB9E87229EF47B3B60
+// LINT_TAG BE5218622DFA839EB9DAFB8A6A9DD17057E17CB59D27185B3E890C10F92F1025
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,8 @@ import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.FmeCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
@@ -807,6 +809,22 @@ public class CustomDataCaptureController {
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "fme/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody
+    FmeCustomDataGetResponseDTO getSavedCustomElementDataForFme(@RequestBody FmeCustomDataGetRequestDTO request) {
+        FmeCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getFmeCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new FmeCustomDataGetResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

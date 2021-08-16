@@ -1,4 +1,4 @@
-// LINT_TAG 90D65DB2DABE8FE6226931C8F01D66DEE8231C94074BF1528F128510A085EE7A
+// LINT_TAG 8A3B49A3F22A9C6FB101BA43A3884884476099C7126FFF4377DF6105D707F461
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1067,9 +1067,15 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED, \n"); //90
         sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED, \n"); //91
         sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n");
-        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2 \n");
-
-
+        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2, \n");
+        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY \n");
+        if (!"S".equals(inspOrigin)) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); //95
+            } else {
+                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); //95
+            }
+        }
         sql.append(String.format("FROM %s RES \n", resultTable));
         sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
         sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RES.CRIT_SN AND RI_CRITERIA.CRIT_REV = RES.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
@@ -1080,7 +1086,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(String.format("AND RES.%s = :risn \n", snField));
         sql.append("ORDER BY CRIT_CODE_ORDER ASC ");
 
-        logger.debug("getRiCriteriaRecores: " + sql.toString());
+        logger.debug("getRiCriteriaRecords: " + sql.toString());
 
         NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -1254,6 +1260,10 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineDataTestName((String) item[89]);
                 dto.setToolNumbersRequired((String) item[92]);
                 dto.setMinimumNumberToolsRequired(!isNull(item[93]) ? Long.valueOf(((Number)item[93]).toString()) : null);
+            }
+            dto.setGdtPrimary((String) item[94]);
+            if ((!"S".equals(inspOrigin)) && (!isNull(item[95]))) {
+                dto.setCharDimensionProperties((String) item[95]);
             }
 
             response.add(dto);
@@ -1511,7 +1521,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE, \n");
         sql.append("  G_ITEM_MASTER.MODEL_NUMBER, \n");
         sql.append("  RI_RECORD.DATE_APPROVED, \n");
-        sql.append("  RI_RECORD.APPROVED_BY \n");
+        sql.append("  RI_RECORD.APPROVED_BY, \n");
+        sql.append("  RI_RECORD.R_STATUS \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1812,6 +1823,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setModelNumber((String)item[95]);
             dto.setDateApproved((Date)item[96]);
             dto.setApprovedBy((String)item[97]);
+            dto.setrStatus((String)item[98]);
             results.add(dto);
         }
 

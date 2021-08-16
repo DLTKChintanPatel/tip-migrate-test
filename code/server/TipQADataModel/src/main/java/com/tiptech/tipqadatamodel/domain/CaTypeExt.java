@@ -1,4 +1,4 @@
-// LINT_TAG A1AC68676A9D053B22324A4BE0F4B107D2654C0AE783903CDAA7CB06FBA3D74D
+// LINT_TAG 9AB3BEC70341E4D432E3F254E99E6AF5CA54E32778C22B7477D1E6945FE20FF7
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -57,6 +57,15 @@ public class CaTypeExt {
         this.notiTempltEscalation = "Default CA Escalation Template";
         this.notiTempltAssigned = "Default CA Escalation Template";
         this.notiTempltReassigned = "Default CA Notification Template";
+        this.reqTaskActionDueDate = "F";
+        this.statusForTaskEmail = "P";
+        this.sendTaskEmailAssigned = "T";
+        this.sendTaskEmailApproved = "F";
+        this.sendTaskEmailPrior = "F";
+        this.ownerValidate = "O";
+        this.reqApprRejectComment = "N";
+        this.reqApprRejectReason = "N";
+        this.editOwnerWoReverse = "F";
     }
 
     public Long getDfltEffectivenessDays() {

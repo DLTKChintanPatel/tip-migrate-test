@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
   filename := 'o210802a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -25,8 +27,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		
-      -- Do nothing.
+	  Execute Immediate 'UPDATE G_HOST_INFO SET MRP_VERSION = ''N/A'' WHERE MRP_VERSION IS NULL';
+      BEGIN
+		  Execute Immediate 'ALTER TABLE G_HOST_INFO MODIFY MRP_VERSION VARCHAR2(50 CHAR) NOT NULL';
+		EXCEPTION
+		  WHEN already_not_null THEN
+			NULL;
+	  END;
       
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
+import com.tiptech.tipqadatamodel.domain.GSampleLevels;
+import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.NonUniqueResultException;
@@ -180,5 +182,15 @@ public class GAqlSampleDAO extends BaseDAO{
         } else {
             return list.get(0);
         }
+    }
+
+    public List<GAqlSampleExt> getGAqlSampleExtListByPkList(List<Long> aqlSamplePkList, List<String> businessUnitList) {
+        List<GAqlSampleExt> gAqlSampleExtResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "gAqlSamplePk", aqlSamplePkList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        gAqlSampleExtResponseList = queryList(GAqlSampleExt.class, conditions);
+
+        return gAqlSampleExtResponseList;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9ED6860042F12FBAF96ABA8AECE3176F82AA4AABEDDB8BBC6BC57A822EAFAB8C
+// LINT_TAG B67B0170E057A743643C4EFF00F13A40E413FF1DB17638BA9587121D8970BB01
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,7 +8,6 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
-import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
@@ -25,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
@@ -1092,11 +1093,13 @@ public class CorrectiveActionService extends BaseDAO {
                 caTaskPlan.setRevision(canSave ? caTaskPlanOrig.getRevision() + 1 : caTaskPlanOrig.getRevision());
             }
             taskComplete = caTaskPlanDTO.isIsTaskCompleting();
+            CaTaskPlan caTaskPlanCpy = new CaTaskPlan();
+            copyProperties(caTaskPlanDTO,caTaskPlanCpy);
             //Send email when previous task is completed
             if(priorTaskCompleted && "T".equals(caTypeHistObj.getSendTaskEmailPrior()) && "W".equals(caTypeHistObj.getStatusForTaskEmail())
                     && "WFL".equals(caRecord.getCaStatus()) && !isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
                 notificationTemplateService.writeEmailRecordForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), null, false, caTaskPlanDTO.getAssignTo(), "", true, caTaskPlanDTO.getAssignTo(),
-                        false, caTaskPlanDTO.getCorrectCode(), caTaskPlanDTO.getCorrectLongDesc(), false, false);
+                        false, caTaskPlanCpy, false, false);
             }
             if (canSave) {
                 caTaskPlan.setWhoModified(request.getLoginId());
@@ -1105,6 +1108,8 @@ public class CorrectiveActionService extends BaseDAO {
             }
             priorTaskCompleted = taskComplete;
             BeanUtils.copyProperties(caTaskPlan, caTaskPlanDTO);
+            //reset isTaskCompleteing flag
+            caTaskPlanDTO.setIsTaskCompleting(false);
             responseList.add(caTaskPlanDTO);
             response.setCaTaskPlans(responseList);
         }
@@ -1129,8 +1134,10 @@ public class CorrectiveActionService extends BaseDAO {
                 && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()))
                 || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo())))
                 && "T".equals(caTypeHistObj.getSendTaskEmailAssigned())){
+            CaTaskPlan caTaskPlanCpy = new CaTaskPlan();
+            copyProperties(caTaskPlanDTO,caTaskPlanCpy);
             notificationTemplateService.writeEmailRecordForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), "", false, caTaskPlanDTO.getAssignTo(), "", true,
-                    caTaskPlanDTO.getAssignTo(), false, caTaskPlanDTO.getCorrectCode(), caTaskPlanDTO.getCorrectLongDesc(), false, false);
+                    caTaskPlanDTO.getAssignTo(), false, caTaskPlanCpy, false, false);
         }
         //Clear escalation fields on clear of assigned to field
         if (isNullorEmpty(caTaskPlanDTO.getAssignTo()) && !isNullorEmpty(caTaskPlanOrig.getAssignTo())) {
@@ -2350,7 +2357,7 @@ public class CorrectiveActionService extends BaseDAO {
                 for(CaTaskPlan caTaskPlan : caTaskPlansFromDb) {
                     if(!isNullorEmpty(caTaskPlan.getAssignTo())) {
                         notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltAssigned(), null, false, caTaskPlan.getAssignTo(), "", true, caTaskPlan.getAssignTo(),
-                                false, caTaskPlan.getCorrectCode(), caTaskPlan.getCorrectLongDesc(), false, false);
+                                false, caTaskPlan, false, false);
                     }
                 }
             }
@@ -2703,7 +2710,7 @@ public class CorrectiveActionService extends BaseDAO {
             if (!isNullorEmpty(caTaskPlan.getAssignTo())) {
                 notificationTemplateService.writeEmailRecordForCa(carecord, caTypeHistObj.getNotiTempltAssigned(), "",
                         false, caTaskPlan.getAssignTo(), "", true, caTaskPlan.getAssignTo(), false,
-                        caTaskPlan.getCorrectCode(), caTaskPlan.getCorrectLongDesc(), false, false);
+                        caTaskPlan, false, false);
             }
         }
     }
@@ -3836,6 +3843,13 @@ public class CorrectiveActionService extends BaseDAO {
         } else if ("AM".equals(request.getLinkedDocument().getModLinkFrom())) {
             AmRecord amRecord = auditDAO.getAmRecord(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(amRecord)) {
+                response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        } else if ("FME".equals(request.getLinkedDocument().getModLinkFrom())) {
+            FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            if (isNull(fmeRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;

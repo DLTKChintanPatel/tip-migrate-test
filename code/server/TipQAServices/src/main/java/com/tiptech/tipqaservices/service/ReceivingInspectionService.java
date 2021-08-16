@@ -1,4 +1,4 @@
-// LINT_TAG ECFA05547F76BCAD3EBD56471576252BE521DF578B5621CECDD5BB33F4E0093D
+// LINT_TAG B4E440F4813500EE0FAD9923A995151CA615CC21EAEBDE851889C2DBB03B3229
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1438,7 +1438,7 @@ public class ReceivingInspectionService {
                     main.add(i, newDto);
                     added = true;
                     break;
-                } else if(newOrder <= curOrder) {
+                } else if(newOrder < curOrder) {
                     main.add(i, newDto);
                     added = true;
                     break;
@@ -2364,6 +2364,10 @@ public class ReceivingInspectionService {
         BigDecimal sampleSize = this.getSampleSize(session, planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
         logger.debug(" sampleSize: " + sampleSize);
         receiverResult.setSampleSize(sampleSize);
+
+        if (!isNullorEmpty(dto.getCharDimensionProperties())) {
+            receiverResult.setCharDimensionProperties(dto.getCharDimensionProperties());
+        }
 
         if(discontinueSampling) {
             receiverResult.setPercentQty(100L);
@@ -3437,6 +3441,12 @@ public class ReceivingInspectionService {
                     resultUpdated = true;
                 }
 
+                if (!isNullorEmpty(first.getCharDimensionProperties()) &&
+                        !first.getCharDimensionProperties().equals(receiverResult.getCharDimensionProperties())) {
+                    receiverResult.setCharDimensionProperties(first.getCharDimensionProperties());
+                    resultUpdated = true;
+                }
+
                 String who = userInfo.getLoginId();
                 Date now = dateUtils.getCurrentDBDate();
                 if(resultUpdated) {
@@ -3758,6 +3768,12 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, "partFamily", warningsAccepted);
         }
 
+        if(!"O".equals(rec.getIitype())) {
+            validationType = ValidationType.fromString(riSetup.getWarehouseValidate());
+            resultPair = validationService.validateWarehouse(session, rec.getWarehouse(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
+        }
+
         if(StringUtils.isNotEmpty(rec.getPartRevision()) && !"T".equals(riSetup.getIgnorePartRev())) {
 
             validationType = validationService.convertNMPtoValidationType(riSetup.getCheckPartRev());
@@ -3800,7 +3816,10 @@ public class ReceivingInspectionService {
                 return response;
             }
         } else {
-            riRecord = receivingDAO.getRiRecord(session, dtoRec.getBusinessUnit(), dtoRec.getRisn(), null);
+            RiRecord origRiRecord = receivingDAO.getRiRecord(session, dtoRec.getBusinessUnit(), dtoRec.getRisn(), null);
+            riRecord = new RiRecord();
+            copyProperties(origRiRecord, riRecord);
+            session.evict(origRiRecord);
         }
 
         boolean partNumberChanged = !isNew
@@ -3941,12 +3960,12 @@ public class ReceivingInspectionService {
     }
 
     @Transactional
-    public BaseDTO deleteRiRecord(RiRecordDeleteRequestDTO req) throws Exception {
+    public BaseDTO deleteOrReactivateRiRecord(RiRecordDeleteRequestDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
         RiRecord record = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         if(!isNull(record)) {
-            record.setRStatus("I");
+            record.setRStatus(req.getrStatus());
             receivingDAO.saveRiRecord(session, record);
         } else {
             response.setMessage("RECORD_NOT_FOUND");
@@ -9289,6 +9308,11 @@ public class ReceivingInspectionService {
                                             List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface, boolean bypassValidationCheck) throws Exception {
 
         RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
+        List<String> buList = new ArrayList<>();
+        buList.add(riRecord.getBusinessUnit());
+        if (gBusinessUnit.getParentBu() != null) {
+            buList.add(gBusinessUnit.getParentBu());
+        }
         if(!bypassValidationCheck) {
             boolean receiverValidated = validateReceiverForAutomation(riRecord, riSetup, gBusinessUnit);
             if (!receiverValidated) {
@@ -9297,6 +9321,7 @@ public class ReceivingInspectionService {
         }
         Session session = sessionFactory.getCurrentSession();
         List<RiTransact> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), gBusinessUnit.getBusinessUnit());
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
         if (tlist != null && !tlist.isEmpty()) {
             //This should have happened only if traceability is coming from host
             for (RiTransact item : tlist) {
@@ -9339,6 +9364,19 @@ public class ReceivingInspectionService {
             riRecord.setApprovedBy("system");
             riRecord.setRiApproved("T");
             riRecord.setDateApproved(now);
+        }
+        //set default location Accrept
+        if (!isNull(itemMaster)) {
+            if (!isNullorEmpty(itemMaster.getDfltLocationAccept())) {
+                riRecord.setLocationAccept(itemMaster.getDfltLocationAccept());
+            } else {
+                if (!isNullorEmpty(riRecord.getWarehouse())) {
+                    List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), buList);
+                    if (warehouseList != null && warehouseList.size() > 0) {
+                        riRecord.setLocationAccept(warehouseList.get(0).getLocationAccept());
+                    }
+                }
+            }
         }
         receivingDAO.saveRiRecord(session, riRecord);
         nonconformanceService.processRIRecordTraceableConfigurationUpdate(riRecord, session);

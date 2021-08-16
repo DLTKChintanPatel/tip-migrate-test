@@ -1,3 +1,4 @@
+// LINT_TAG CAB4605C54D34C4B0465655787CF1E890CCF2FB05527B5DCCDD967BE81D574E0
 package com.tiptech.tipqadatamodel.dao;
 
 import org.hibernate.Session;
@@ -348,6 +349,56 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
+    public Map<String,Map<String,Integer>> getAssignedFmeCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, FME_WHO_RESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM FME_RECORD \n");
+        sql.append("WHERE FME_WHO_RESP IN ( :whoRespList ) \n");
+
+        sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = FME_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (FME_STATUS <> 'VD') \n");
+        sql.append("AND (FME_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY BUSINESS_UNIT, FME_WHO_RESP ");
+
+        LOGGER.debug("getAssignedFmeCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getAssignedToFmeTaskCounts(Session session, List<String> assignTo) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT FME_RECORD.BUSINESS_UNIT, FME_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM FME_RECORD \n");
+        sql.append("INNER JOIN (SELECT DISTINCT FMESN, BUSINESS_UNIT, ASSIGN_TO FROM FME_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) FME_TASK_PLAN " +
+                "ON FME_RECORD.FMESN = FME_TASK_PLAN.FMESN AND FME_RECORD.BUSINESS_UNIT = FME_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE FME_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+
+        sql.append("AND (FME_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = FME_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+
+        sql.append("AND (FME_RECORD.FME_STATUS <> 'VD') \n");
+        sql.append("AND (FME_RECORD.FME_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY FME_RECORD.BUSINESS_UNIT, FME_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getAssignedToFmeTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("assignToList", assignTo);
+
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
 
     public Map<String,Map<String,Integer>> getAssignedToNcTaskCounts(Session session, List<String> assignTo) {
 

@@ -1,4 +1,4 @@
-// LINT_TAG 484F6CE8DDCF67FB7DCD5A6F69561B624991269A481F7B20A88F1808D4D8BDA9
+// LINT_TAG B9950C4552A58506B686FAE7F4124FCBEC67EFF27091DC3C4DE151A400B72F4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,11 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
+
+import java.util.ArrayList;
 import java.util.List;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -26,7 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GCaCodeDAO")
 @Transactional
-public class GCaCodeDAO {
+public class GCaCodeDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -66,5 +70,15 @@ public class GCaCodeDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GCaCode> CaCode = cr.list();   
         return CaCode;
+    }
+
+    public List<GCaCode> getGCaCodeList(List<String> correctCodeList, List<String> businessUnitList, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "correctCode", correctCodeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GCaCode.class, conditions);
     }
 }

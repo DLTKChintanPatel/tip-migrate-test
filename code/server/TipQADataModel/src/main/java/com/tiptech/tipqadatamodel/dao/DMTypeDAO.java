@@ -1,4 +1,4 @@
-// LINT_TAG C0343E6379EBD413C4B70AF0E5216CA559DE29786A5794DA6580E7EABB3B49A1
+// LINT_TAG E3EE208F4B067A291E3D2FA57A56AE3658FCF9BA4C048C1D66EAC924992380B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
-import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmType;
@@ -17,9 +15,12 @@ import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -102,6 +103,15 @@ public class DMTypeDAO extends BaseDAO{
             resList = new ArrayList<>();
         }
         return resList;
+    }
+
+    public List<DmTypeToAprovals> getDmTypeApprovalList(List<String> businessUnitList, List<String> typeCodes ) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", typeCodes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
+        List<DmTypeToAprovals> response = queryList(DmTypeToAprovals.class, conditions);
+        return response;
     }
     
     public DmType saveOrUpdateDmType(DmType dmType) throws Throwable {
@@ -416,12 +426,90 @@ public class DMTypeDAO extends BaseDAO{
     }
 
     public List<DmType> getDMTypesToCreate(List<String> businessUnit, List<String> dmTypesToCreate) {
+        return getDMTypes(businessUnit, dmTypesToCreate, false);
+    }
+
+    public List<DmType> getDMTypes(List<String> businessUnit, List<String> dmTypes, boolean forceFilter) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
-        if (dmTypesToCreate.size() > 0) {
-            conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", dmTypesToCreate));
+        if (dmTypes.size() > 0 || forceFilter) {
+            conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", dmTypes));
         }
         List<DmType> dmTypeList = queryList(DmType.class, conditions);
         return dmTypeList;
+    }
+
+    public Map<String, RecordIdentityInfo> getDmTypeHistIdentityInfo(List<String> businessUnit, List<String> dmTypes) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT MAX(REVISION) AS MAXREV, DM_TYPE_CODE, BUSINESS_UNIT FROM DM_TYPE_HIST WHERE DM_TYPE_CODE IN :dmTypeCode AND BUSINESS_UNIT IN :businessUnit GROUP BY DM_TYPE_CODE, BUSINESS_UNIT");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.addScalar("DM_TYPE_CODE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.setParameterList("dmTypeCode", dmTypes);
+        query.setParameterList("businessUnit", businessUnit);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for(Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L: (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+    public Map<String, RecordIdentityInfo> getDmTypeIdentityInfo(List<String> businessUnit, List<String> dmTypes) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT DM_TYPE.REVISION, DM_TYPE.DM_TYPE_CODE, DM_TYPE.BUSINESS_UNIT, DM_TYPE.DM_TYPE_PK, DM_TYPE_EXT.DM_TYPE_PK EXT_PK FROM DM_TYPE")
+                .append(" LEFT JOIN DM_TYPE_EXT ON DM_TYPE_EXT.DM_TYPE_PK = DM_TYPE.DM_TYPE_PK")
+        .append(" WHERE DM_TYPE.DM_TYPE_CODE IN :dmTypeCode AND DM_TYPE.BUSINESS_UNIT IN :businessUnit");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("dmTypeCode", dmTypes);
+        query.setParameterList("businessUnit", businessUnit);
+        query.addScalar("REVISION", StandardBasicTypes.LONG);
+        query.addScalar("DM_TYPE_CODE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.addScalar("DM_TYPE_PK", StandardBasicTypes.LONG);
+        query.addScalar("EXT_PK", StandardBasicTypes.LONG);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for(Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L: (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            identityInfo.setPk(element[3] == null ? 0L: (Long)element[3]);
+            identityInfo.setExtPk(element[4] == null ? 0L: (Long)element[4]);
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+
+    public <T> void deleteDmTypeRelations(List<String> businessUnitList, String dmType, String typeField, Class<T> className) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, typeField, dmType));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+            List<T> relations = queryList(className, conditions, session);
+            if(relations != null && !relations.isEmpty()) {
+                for(T record: relations) {
+                    session.delete(record);
+                }
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            ex.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 }

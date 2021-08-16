@@ -1,4 +1,4 @@
-// LINT_TAG 7A8DAA1882E3536B4E9333B263F898094D196053F4503C501D1A1AE0C3729A0B
+// LINT_TAG 6FD4EA1A0B7098E2DF4EF69F96F7E13F3960DEC6DDD76F549BDA30616E205CFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.AmCustomData;
@@ -35,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -118,6 +120,7 @@ import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
 import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
@@ -130,6 +133,7 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GUiLayoutDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
@@ -273,6 +277,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private RoutingCodeService routingCodeService;
+
+    @Autowired
+    private UiLayoutDAO uiLayoutDAO;
     
     public class AttributeClass {
         
@@ -912,6 +919,7 @@ public class CustomDataCaptureService {
                 customElementsDto.add(customElement);
             }
         }
+        response.setgUiRecordsToElements(recordsToElements);
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);
         return response;
@@ -1464,8 +1472,8 @@ public class CustomDataCaptureService {
         uiElement.setElementType(request.getElementType());
         uiElement.setRStatus("A");
         uiElement.setRevision(1);
-        uiElement.setWhoModified(request.getLoginId());
-        uiElement.setDateModified(dateUtils.getCurrentDBDate());
+        uiElement.setWhoModified(isNull(request.getWhoModified()) ? request.getLoginId() : request.getWhoModified());
+        uiElement.setDateModified(isNull(request.getDateModified()) ? dateUtils.getCurrentDBDate() : request.getDateModified());
         uiElement.setMruCapable(request.getMruCapable());
         uiElement.setGroupName(request.getGroupName());
         uiElement.setBusinessUnit(request.getBusinessUnit());
@@ -3202,16 +3210,23 @@ public class CustomDataCaptureService {
 
     public void copyOperationTimeLapseDataFromPreviousRecToUpdatedRec(Map<Long, Long> previousModulePkToUpdatedModulePk, List<Long> previousModulePks) {
         if(previousModulePks != null && !previousModulePks.isEmpty() && previousModulePkToUpdatedModulePk != null && !previousModulePkToUpdatedModulePk.isEmpty()) {
+            List<Long> updatedModulePks = previousModulePkToUpdatedModulePk.values().stream().collect(Collectors.toList());
+            //adding updatedPks also to prevent duplicate record being inserted
+            previousModulePks.addAll(updatedModulePks);
             List<OperationTimeLapseData> operationTimeLapseDataList = customElementDao.getTimeLapseOperationDataByModulePkList(previousModulePks);
+            List<Long> alreadyInsertedModulePks = operationTimeLapseDataList.stream().map(record -> record.getModulePk()).collect(Collectors.toList());
             if(operationTimeLapseDataList != null && !operationTimeLapseDataList.isEmpty()) {
                 List<OperationTimeLapseData> updatedTimeLapseDataList = new ArrayList<>();
                 String[] ignoredProperties = {"operationTimeLapseDataPk", "modulePk"};
 
                 for(OperationTimeLapseData operationTimeLapseData : operationTimeLapseDataList) {
-                    OperationTimeLapseData newTimeLapseData = new OperationTimeLapseData();
-                    BeanUtils.copyProperties(operationTimeLapseData, newTimeLapseData, ignoredProperties);
-                    newTimeLapseData.setModulePk(previousModulePkToUpdatedModulePk.get(operationTimeLapseData.getModulePk()));
-                    updatedTimeLapseDataList.add(newTimeLapseData);
+                    //If we already have time lapse setup for the specific module record, then do not need to copy again
+                    if(!updatedModulePks.contains(operationTimeLapseData.getModulePk()) && !alreadyInsertedModulePks.contains(previousModulePkToUpdatedModulePk.get(operationTimeLapseData.getModulePk()))) {
+                        OperationTimeLapseData newTimeLapseData = new OperationTimeLapseData();
+                        BeanUtils.copyProperties(operationTimeLapseData, newTimeLapseData, ignoredProperties);
+                        newTimeLapseData.setModulePk(previousModulePkToUpdatedModulePk.get(operationTimeLapseData.getModulePk()));
+                        updatedTimeLapseDataList.add(newTimeLapseData);
+                    }
                 }
                 customElementDao.saveOrUpdateObjects(updatedTimeLapseDataList);
             }
@@ -3242,5 +3257,39 @@ public class CustomDataCaptureService {
         }
         response.setSuccess(success);
         return response;
+    }
+
+    public CustomElementsRelDTO getCustomElementsRelData(
+            String type,
+            long moduleFk,
+            long typeRevForCustomRecord,
+            long typeRevForUiLayout,
+            String moduleName,
+            List<String> uiScreenNames,
+            String businessUnit) throws SQLException {
+
+
+        CustomElementsRelDTO resp = new CustomElementsRelDTO();
+        CustomElementGetRequestDTO customElementGetReq = new  CustomElementGetRequestDTO(moduleFk, typeRevForCustomRecord, moduleName, null, 0, businessUnit);
+        CustomElementGetResponseDTO customElementGetResp = getElementsByCustomRecord(null, customElementGetReq);
+
+        List<GUiLayout> gUiLayouts = uiLayoutDAO.getUILayoutList(type, typeRevForUiLayout, uiScreenNames, businessUnit);
+        List<GUiLayoutDTO> gUiLayoutDTOS = new ArrayList<>();
+        for (GUiLayout gUiLayout : gUiLayouts) {
+            GUiLayoutDTO dto = new GUiLayoutDTO();
+            PropertyHelper.copyProperties(gUiLayout, dto);
+            if (!isNull(gUiLayout.getLayout())) {
+                Clob clobObject = gUiLayout.getLayout();
+                String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                dto.setLayout(clobString);
+            }
+            gUiLayoutDTOS.add(dto);
+        }
+
+        resp.setgUiLayoutList(gUiLayoutDTOS);
+        resp.setCustomElements(customElementGetResp.getElements());
+        resp.setgUiCustomRecords(customElementGetResp.getCustomRecordDetail());
+        resp.setgUiRecordsToElementsList(customElementGetResp.getgUiRecordsToElements());
+        return resp;
     }
 }

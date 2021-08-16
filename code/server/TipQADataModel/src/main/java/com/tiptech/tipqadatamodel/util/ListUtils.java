@@ -1,6 +1,9 @@
-// LINT_TAG 5E000B80C186E762821797F9B3352A80CBD1E8AC66902F780117C205A8AB4C13
+// LINT_TAG 545AA1A02086F8436AE1632EDAB198FC7B93F25F3AED23BC64F2F56098E48ECC
 package com.tiptech.tipqadatamodel.util;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
@@ -13,5 +16,33 @@ public class ListUtils {
     public static <T> Predicate<T> distinctByKey(Function<? super T, ?> keyExtractor) {
         Map<Object, Boolean> seen = new ConcurrentHashMap<>();
         return t -> seen.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
+    }
+
+    /**
+     * will add value into a list where the list is the value of a map
+     */
+    public static <K, V extends Object> void addIntoListInsideMap(Map<K, List<V>> map, K key, V value) {
+        if(!map.containsKey(key)) {
+            map.put(key, new ArrayList<>());
+        }
+        map.get(key).add(value);
+    }
+
+    public static <K extends Object, V extends Object> Map<K, List<V>> groupList(List<V> list, Function<V, K> getKey) {
+        Map<K,List<V>> map = new HashMap<>();
+        for(V record: list) {
+            K key = getKey.apply(record);
+            addIntoListInsideMap(map, key, record);
+        }
+        return map;
+    }
+
+    public static <K extends Object, V extends Object> Map<K, V> listToMap(List<V> list, Function<V, K> getKey) {
+        Map<K,V> map = new HashMap<>();
+        for(V record: list) {
+            K key = getKey.apply(record);
+            map.put(key, record);
+        }
+        return map;
     }
 }

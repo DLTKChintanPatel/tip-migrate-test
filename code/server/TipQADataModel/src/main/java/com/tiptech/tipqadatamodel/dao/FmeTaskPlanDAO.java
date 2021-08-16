@@ -1,4 +1,4 @@
-// LINT_TAG 5CCBD27CEFD05273B4E5A7F6AC777F831A49B451D28B16027269966D9F868CBD
+// LINT_TAG 9A392D8871717EB5FD18F935A3F1128BA35651824E37B3126064D6DC096ECC79
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -64,8 +64,8 @@ public class FmeTaskPlanDAO extends BaseDAO {
             List<Object[]> items = query.list();
             if (!isNull(items)) {
                 for (Object[] item : items) {
-                    Long fmesn = (Long) item[0];
-                    Long tpsn = (Long) item[1];
+                    Long fmesn = ((Number)item[0]).longValue();
+                    Long tpsn = ((Number)item[1]).longValue();
                     String caStatus = (String) item[2];
                     Triple<String, Long, Long> key = new ImmutableTriple<String, Long, Long>(entry.getKey(), fmesn, tpsn);
                     FmeTaskPlanDTO dto = dtoMap.get(key);

@@ -1,9 +1,10 @@
-// LINT_TAG BCCA8A66F30AE4B799C8CEB7421A5DB35ED7D4A0961E88BB5DD18AB294A43E80
+// LINT_TAG A1F7DEA6C44021C368D8F4EC3018304D1BE19F799D9EFF04CF778AAE33B090AB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -481,15 +482,17 @@ public class IpResult  extends DomainBase {
         return charDimensionPropertiesClob;
     }
 
-    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) {
+    public void setCharDimensionPropertiesClob(Clob charDimensionPropertiesClob) throws Exception {
         this.charDimensionPropertiesClob = charDimensionPropertiesClob;
+        this.charDimensionProperties = StringHelper.clobToString(charDimensionPropertiesClob);
     }
 
     public String getCharDimensionProperties() {
         return charDimensionProperties;
     }
 
-    public void setCharDimensionProperties(String charDimensionProperties) {
+    public void setCharDimensionProperties(String charDimensionProperties) throws Exception {
         this.charDimensionProperties = charDimensionProperties;
+        this.charDimensionPropertiesClob = StringHelper.stringToClob(charDimensionProperties);
     }
 }

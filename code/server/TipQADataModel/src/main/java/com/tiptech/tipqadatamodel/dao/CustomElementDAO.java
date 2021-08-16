@@ -1,4 +1,4 @@
-// LINT_TAG BC12620F748A17577A173C897B307CDC2411AC5E08A12F49ED7ABDA023B560E0
+// LINT_TAG D0D0BAB49ACBC599EDDDFDC01D5B291431E09915DEC5D0A7631CCEE7F2D5854D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.SrCustomData;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections4.ListUtils;
 import org.hibernate.Criteria;
@@ -1446,7 +1447,11 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT A.OPERATION_TIME_LAPSE_DATA_PK,");
+        sb.append(" SELECT ");
+        if (!ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append(" TOP 2 ");
+        }
+        sb.append(" A.OPERATION_TIME_LAPSE_DATA_PK,");
         sb.append(" A.G_OPERATION_PK,");
         sb.append(" A.G_UI_ELEMENT_PK,");
         sb.append(" A.DATA_SEGMENT_PK,");
@@ -1475,6 +1480,11 @@ public class CustomElementDAO extends BaseDAO {
         sb.append(" WHERE A.G_OPERATION_PK = :gOperationPk AND A.G_UI_ELEMENT_PK = :gUiElementPk");
         if(modulePk != null) {
             sb.append(" AND A.MODULE_PK = :modulePk \n");
+        }
+        sb.append(" ORDER BY A.OPERATION_TIME_LAPSE_DATA_PK DESC\n");
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append(" FETCH FIRST 2 ROWS ONLY ");
         }
 
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1961,5 +1971,38 @@ public class CustomElementDAO extends BaseDAO {
         }
         List<SnCustomData> result = query.list();
         return result;
+    }
+
+    public List<GUiElements> getAllElementsByLabel(List<String> labels, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT a.*\n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_UI_ELEMENTS a \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	a.LABEL IN :labels \n");
+        sql.append(" 	AND a.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append(" 	AND a.REVISION = ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		MAX(b.REVISION) \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		G_UI_ELEMENTS b \n");
+        sql.append(" 	WHERE \n");
+        sql.append(" 		b.LABEL = a.LABEL \n");
+        sql.append(" 		AND b.ELEMENT_ID = a.ELEMENT_ID  \n");
+        sql.append(" 		AND b.BUSINESS_UNIT = a.BUSINESS_UNIT) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GUiElements.class);
+        query.setParameterList("labels", labels);
+        query.setParameterList("businessUnitList", businessUnitList);
+        return query.list();
+    }
+
+    public List<SnCustDataCalcHist> getSnCustCalcHistDataListBySnsn(long minStepSn, String businessUnit) {
+        List<QueryCondition>  conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", minStepSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SnCustDataCalcHist.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9C44B16070CB58803195C095203825BE7EF4B5D7954040ABC26D525A8CBE893C
+// LINT_TAG 4E914691F659B4CF74FE6E5335304EDE9F10BCEEE45CAA4B063FA1B8C244FE16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,10 +15,12 @@ import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
+import java.util.List;
 
 /**
  *
@@ -109,4 +111,35 @@ public class UiLayoutDAO extends BaseDAO{
             }
         }            
      }
+
+    public List<GUiLayout> getUILayoutList(String typeCode, Long typeRev, List<String> screenNames, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_UI_LAYOUT a \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	a.TYPE_CODE = :typeCode \n");
+        sql.append(" 	AND a.TYPE_REV <= :typeRev \n");
+        sql.append("    AND a.SCREEN_NAME IN :screenNames \n");
+        sql.append(" 	AND a.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND a.TYPE_REV = ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		MAX(b.TYPE_REV) \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		G_UI_LAYOUT b \n");
+        sql.append(" 	WHERE \n");
+        sql.append(" 		b.TYPE_CODE = a.TYPE_CODE \n");
+        sql.append(" 		AND b.SCREEN_NAME = a.SCREEN_NAME \n");
+        sql.append(" 		AND b.BUSINESS_UNIT = a.BUSINESS_UNIT ) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GUiLayout.class);
+        query.setParameter("typeCode", typeCode);
+        query.setParameter("typeRev", typeRev);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("screenNames", screenNames);
+        List<GUiLayout> list = query.list();
+        return list;
+    }
 }

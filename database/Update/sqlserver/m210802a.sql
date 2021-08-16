@@ -33,7 +33,7 @@ Begin
 		DROP INDEX G_HOST_INFO001 ON G_HOST_INFO;
 	end;
 
-	set @ex = dbo.columnExists('G_HOST_INFO', 'BUSINESS_UNIT');
+	set @ex = dbo.columnExists('G_HOST_INFO', 'MRP_VERSION');
 	if @ex > 0
 	begin
 		ALTER TABLE G_HOST_INFO ALTER COLUMN MRP_VERSION nvarchar(50) NOT NULL;

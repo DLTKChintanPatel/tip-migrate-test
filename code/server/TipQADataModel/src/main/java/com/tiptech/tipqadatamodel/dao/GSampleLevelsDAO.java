@@ -129,4 +129,24 @@ public class GSampleLevelsDAO extends BaseDAO{
         GSampleLevelsExt resultList = (GSampleLevelsExt) cr.uniqueResult();
         return resultList;
     }
+
+    public List<GSampleLevels> getGSampleLevelList(List<String> sampleLevelList, List<String> businessUnitList) {
+        List<GSampleLevels> gSampleLevelResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "inspectionLevel", sampleLevelList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        gSampleLevelResponseList = queryList(GSampleLevels.class, conditions);
+
+        return gSampleLevelResponseList;
+    }
+
+    public List<GSampleLevelsExt> getGSampleLevelExtListByPkList(List<Long> sampleLevelPkList, List<String> businessUnitList) {
+        List<GSampleLevelsExt> gSampleLevelExtResponseList = new ArrayList<>();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "GSampleLevelsPk", sampleLevelPkList));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
+        gSampleLevelExtResponseList = queryList(GSampleLevelsExt.class, conditions);
+
+        return gSampleLevelExtResponseList;
+    }
 }
