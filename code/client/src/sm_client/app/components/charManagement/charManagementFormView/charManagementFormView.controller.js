@@ -1,4 +1,4 @@
-// LINT_TAG 25CC08032E067714AA969A740CC8EB41F8A65EDA8753A0111CE9BBADAB44891D
+// LINT_TAG 2002033D70936524E5F53DD67A6ED31CC0C5F5D4308DD1FF25A118E15538D12C
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -26,8 +26,9 @@ class CharManagementFormViewController extends CharManagementController {
         this.dataService = dataService;
         this.timeout = $timeout;
         this.toggledOverlay = false;
+        this.pageChanging = false;
         this.initUi();
-        this.loadData();
+        this.loadDrawingFile();
         this.currentBubbleRecord = {};
         this.charMangementCritListContainer = this.enums.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER;
         this.charMangementCritListGenericName = this.enums.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME;
@@ -67,7 +68,7 @@ class CharManagementFormViewController extends CharManagementController {
 
         self.scope.$on('RECORD_CHANGED', () => {
             self.initUi();
-            self.loadData();
+            self.loadDrawingFile();
         });
     }
 
@@ -146,31 +147,22 @@ class CharManagementFormViewController extends CharManagementController {
         });
         this.scale = 2.5;
         this.attachmentSize = 300;
-        this.savedBlob = {};
-        this.bubbleElements = [];
-        this.newBubbleNo = 0;
         this.fileName = "";
         this.currentBubbleId = -1;
         this.detectionParams = {};
         this.originalParams = {};
-        this.autoScans = [];
         this.combineMode = false;
         this.mergeLabel = this.vari[0].MERGE;
         this.bubblesToCombine = [];
+        this.autoScans = [];
         this.greyScaleParam = 100;
         this.whiteSpaceParam = 20;
-        this.manualMode = false;
-        this.autoScanOngoing = false;
         this.bubbleRightClicked = false;
         this.showAllListItem = false;
         this.bubbleClicked = false;
         this.transform = {};
         this.cornerScale = .08;
         this.panRectangleCommand = null;
-        this.manualScanLabel = this.getVariMessage("MANUAL_MODE");
-        this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
-        this.domain.bubbleList = [];
-        this.domain.updatedBubbleList = [];
         this.charDimensionsList = [];
         this.currentBubbleRecord = null;
         this.currentBubbleRow = null;
@@ -178,6 +170,17 @@ class CharManagementFormViewController extends CharManagementController {
         this.panStage = null;
         this.charDimStage = new createjs.Stage("charDim");
         this.originalCanvas = document.getElementById("original");
+
+        if (!this.pageChanging) {
+            this.bubbleElements = [];
+            this.newBubbleNo = 0;
+            this.domain.bubbleList = [];
+            this.domain.updatedBubbleList = [];
+            this.manualMode = false;
+            this.autoScanOngoing = false;
+            this.manualScanLabel = this.getVariMessage("MANUAL_MODE");
+            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+        }
 
         this.critInstructionElement = {
             "id":         "critInstruction",
@@ -477,9 +480,7 @@ class CharManagementFormViewController extends CharManagementController {
             height = scan.height;
             width = scan.width;
         } else if (!x) {
-            this.autoScanOngoing = false;
-            $("#autoScanCircle").css("color", "red");
-            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+            this.stopAutoScan(false);
             this.scope.$apply();
             return;
         }
@@ -589,7 +590,8 @@ class CharManagementFormViewController extends CharManagementController {
             'text':      text,
             'rectangle': rectangle,
             'location':  this.detectionParams,
-            'rStatus':   'A'
+            'rStatus':   'A',
+            'pageNo':    this.currentPage
         };
         this.bubbleElements.push(newElement);
         let bubble = this.getBubble(this.newBubbleNo, this.domain.bubbleList);
@@ -662,9 +664,7 @@ class CharManagementFormViewController extends CharManagementController {
                 self.cropAndDetect();
             }
         } else if (self.autoScanOngoing) {
-            self.autoScanOngoing = false;
-            $("#autoScanCircle").css("color", "red");
-            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+            self.stopAutoScan(false);
             this.scope.$apply();
         }
     }
@@ -752,23 +752,28 @@ class CharManagementFormViewController extends CharManagementController {
         return text;
     }
 
-    autoScan() {
+    autoScan(pageChanged) {
         let self = this;
-        if (this.autoScanOngoing) {
-            this.autoScanOngoing = false;
-            $("#autoScanCircle").css("color", "red");
-            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
-        } else {
+        if (this.autoScanOngoing && !pageChanged) {
+            this.stopAutoScan(true);
+            return;
+        }
+        if (!pageChanged) {
             if (this.bubbleElements && this.bubbleElements.length > 0) {
                 this.removeBubbles(this.bubbleElements);
             }
             this.autoScanOngoing = true;
             this.autoScanLabel = this.getVariMessage("STOP_SCAN");
             $("#autoScanCircle").css("color", "green");
-            this.imageToAutoScan.load(self.originalCanvas.toDataURL('image/png'), function() {
-                self.imageToAutoScanLoaded(self);
-            });
+            if (this.currentPage != 1) {
+                this.currentPage = 2;
+                this.prevPage();
+                return;
+            }
         }
+        this.imageToAutoScan.load(self.originalCanvas.toDataURL('image/png'), function() {
+            self.imageToAutoScanLoaded(self);
+        });
     }
 
     imageToAutoScanLoaded() {
@@ -1331,7 +1336,7 @@ class CharManagementFormViewController extends CharManagementController {
         }
     }
 
-    loadData() {
+    loadDrawingFile() {
         let self = this;
         if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
             let params = {
@@ -1359,7 +1364,8 @@ class CharManagementFormViewController extends CharManagementController {
 
     loadBubbles() {
         let self = this;
-        if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
+        if (!this.objectIsEmpty(this.charManagementRecord)
+            && this.charManagementRecord.gCharManagementPk && !this.pageChanging) {
             let params = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit
@@ -1375,6 +1381,12 @@ class CharManagementFormViewController extends CharManagementController {
                         }
                     }
                 });
+        } else if (this.pageChanging) {
+            this.drawBubbles(this);
+            if (this.autoScanOngoing) {
+                this.autoScan(this.pageChanging);
+            }
+            this.pageChanging = false;
         }
     }
 
@@ -1499,14 +1511,14 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         for (let i = this.bubbleElements.length - 1; i >= 0; i--) {
-            if (this.bubbleElements[i].location.y > this.detectionParams.y
-                || (this.bubbleElements[i].location.y == this.detectionParams.y && this.bubbleElements[i].location.x > this.detectionParams.x)) {
-                let id = this.bubbleElements[i].id;
-                this.bubbleElements[i].id = id + 1;
-                this.bubbleElements[i].text.text = id + 1;
+            let bubbleElement = this.bubbleElements[i];
+            if (this.checkBubbleNoGreater(bubbleElement)) {
+                let id = bubbleElement.id;
+                bubbleElement.id = id + 1;
+                bubbleElement.text.text = id + 1;
                 this.bubbleUpdated(id, 1, false);
             } else {
-                this.newBubbleNo = this.bubbleElements[i].id + 1;
+                this.newBubbleNo = bubbleElement.id + 1;
                 break;
             }
         }
@@ -1524,7 +1536,8 @@ class CharManagementFormViewController extends CharManagementController {
             "bubbleState":          "N",
             "bubbleTextString":     text,
             "businessUnit":         this.userData.businessUnit,
-            "rStatus":              "A"
+            "rStatus":              "A",
+            "pageNo":               this.currentPage
         };
         bubble.charDimPropertiesString = this.initCharDimProperties(text);
         this.domain.bubbleList.push(bubble);
@@ -1535,11 +1548,13 @@ class CharManagementFormViewController extends CharManagementController {
 
     drawBubbles(self) {
         self.domain.bubbleList.forEach(bubble => {
-            this.newBubbleNo = bubble.bubbleNo;
-            let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
-            self.detectionParams = bubbleLocation;
-            self.detectionParams.bubbleState = bubble.bubbleState;
-            self.postDetection(bubble.bubbleTextString, true);
+            if (bubble.pageNo == self.currentPage && bubble.rStatus == "A") {
+                self.newBubbleNo = bubble.bubbleNo;
+                let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
+                self.detectionParams = bubbleLocation;
+                self.detectionParams.bubbleState = bubble.bubbleState;
+                self.postDetection(bubble.bubbleTextString, true);
+            }
         });
     }
 
@@ -1649,7 +1664,7 @@ class CharManagementFormViewController extends CharManagementController {
         } else {
             this.toggledOverlay = true;
             this.reset();
-            this.loadData();
+            this.loadDrawingFile();
             this.initHeaderDrawer();
         }
     }
@@ -2362,13 +2377,35 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     prevPage() {
+        this.pageChanging = true;
         this.initUi();
         this.loadPage(this.currentPage - 1);
     }
 
     nextPage() {
+        this.pageChanging = true;
         this.initUi();
         this.loadPage(this.currentPage + 1);
+    }
+
+    checkBubbleNoGreater(bubbleElement) {
+        if (bubbleElement.pageNo != this.currentPage) {
+            return bubbleElement.pageNo > this.currentPage;
+        }
+        if (bubbleElement.location.y > this.detectionParams.y) {
+            return true;
+        }
+        return (bubbleElement.location.y == this.detectionParams.y
+            && bubbleElement.location.x > this.detectionParams.x);
+    }
+
+    stopAutoScan(forced) {
+        if (forced || this.currentPage == this.totalPage) {
+            this.autoScanOngoing = false;
+            $("#autoScanCircle").css("color", "red");
+            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+        }
+        this.nextPage();
     }
 }
 
