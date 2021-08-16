@@ -1,4 +1,4 @@
-// LINT_TAG 2FB75998929EAA7070E3672BD7BDFEA98207F3E9D4150E08360C033527CACFBD
+// LINT_TAG F2943748F08B9E3AAEE8C4EC576F999FC5EDD4CA296462CEF2DB65DE488EFDDF
 'use strict';
 import $log from 'hlog';
 
@@ -224,13 +224,13 @@ class ComplaintHandlingDomain {
 
     isTabDisabled (tabName) {
         let flg = false;
-        if ("chEvaluation".localeCompare(tabName) == 0) {
+        if ("chEvaluation" == tabName) {
             flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWe == "F";
-        } else if ("chCauseCorrectiveAction".localeCompare(tabName) == 0) {
+        } else if ("chCauseCorrectiveAction" == tabName) {
             flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWca == "F";
-        } else if ("chApprovals".localeCompare(tabName) == 0) {
+        } else if ("chApprovals" == tabName) {
             flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWa == "F";
-        } else if ("chClosure".localeCompare(tabName) == 0) {
+        } else if ("chClosure" == tabName) {
             flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWcl == "F";
         }
         return flg;
