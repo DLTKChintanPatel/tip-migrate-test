@@ -1,4 +1,4 @@
-// LINT_TAG AD296B9FD2EE54AFF676DA65617F3E90CCB9513F87F7F9F91CCCC96FD83D2F80
+// LINT_TAG C5CE908BA1714F320A7327214EC8882DBF9350AC33CF465338710F2027995659
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -28,20 +28,22 @@ class NcActionHistoryController extends NonconformanceController {
         let self = this;
         this.screenIsViewOnly = true;
 
-        this.checkRecordLockStatus(this.ncRec.ncsn).then( data => {
-            if (!this.objectIsEmpty(data)) {
-                if (data.message) {
-                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                    let warningMessage = self.generateRecordLockInfoMessage(data);
-                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (self.notificationService) {
-                        self.notificationService.subscribe("NC" + self.ncRec.ncsn + self.userData.businessUnit, self);
+        if (this.ncRec) {
+            this.checkRecordLockStatus(this.ncRec.ncsn).then( data => {
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                        let warningMessage = self.generateRecordLockInfoMessage(data);
+                        self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (self.notificationService) {
+                            self.notificationService.subscribe("NC" + self.ncRec.ncsn + self.userData.businessUnit, self);
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
 
         if ( this.userData.suppliers && this.userData.suppliers.length > 0 ) {
             $state.go( this.$state.previousState.name );
@@ -78,6 +80,15 @@ class NcActionHistoryController extends NonconformanceController {
                 this.springlogout();
             }
         });
+
+        $scope.$on('NC_RECORD_SAVE', () => {
+            self.saveActionHistoryRecord();
+        });
+        $scope.$on('CANCEL_DATA_ACTION_HISTORY', () => {
+            self.domain.isNcUpdating = false;
+            self.selectedActionHistory = angular.copy(self.latestActionHistoryRecord);
+            self.loadComments(self.selectedActionHistory);
+        });
     }
 
     loadData () {
@@ -93,7 +104,8 @@ class NcActionHistoryController extends NonconformanceController {
                     angular.element( "#warningMessNcAction" ).modal( "show" );
                 } else {
                     if ( data.ncActionHistoryList ) {
-                        this.ncActionHistoryData = data.ncActionHistoryList;
+                        this.ncActionHistoryData = angular.copy(data.ncActionHistoryList);
+                        this.setLatestActionHistoryRecord(data.ncActionHistoryList);
                     } else {
                         this.ncActionHistoryData = [];
                     }
@@ -130,18 +142,30 @@ class NcActionHistoryController extends NonconformanceController {
             if ( !keys.length ) {
                 e.component.selectRowsByIndexes( 0 );
                 let selKey = e.component.getSelectedRowKeys()[0];
+                this.selectedActionHistory = selKey;
                 self.loadComments(selKey);
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.isNcUpdating) {
                 let params = {
                     "mtsn":         e.data.agingMtsn,
                     "businessUnit": e.data.businessUnit
                 };
+                this.selectedActionHistory = e.data;
                 this.getActionHistoryComments( params );
                 this.getActionHistoryAttachmentSetting(e.data);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (this.domain.isNcUpdating) {
+                let visibleRows = e.component.getVisibleRows();
+                let index = visibleRows.findIndex(row => row.data.ncAgingPk == this.selectedActionHistory.ncAgingPk);
+                if (index != -1) {
+                    e.component.selectRowsByIndexes(index);
+                }
             }
         };
         gridConfig.onKeyDown = ( e ) => {
@@ -150,7 +174,7 @@ class NcActionHistoryController extends NonconformanceController {
             // if (e.dataField) {
             if (e.event.keyCode == 38 || e.event.keyCode == 40) {
                 let selKey = e.component.getSelectedRowKeys();
-                if (selKey.length) {
+                if (selKey.length && !this.domain.isNcUpdating) {
                     let currentKey = selKey[0];
                     let index = e.component.getRowIndexByKey(currentKey);
                     if (e.event.keyCode == 38) {
@@ -158,6 +182,7 @@ class NcActionHistoryController extends NonconformanceController {
                         if (index >= 0) {
                             e.component.selectRowsByIndexes([ index ]);
                             selKey = e.component.getSelectedRowKeys()[0];
+                            self.selectedActionHistory = selKey;
                             self.loadComments(selKey);
                         }
                     } else if (e.event.keyCode == 40 ) {
@@ -165,6 +190,7 @@ class NcActionHistoryController extends NonconformanceController {
                         if (index < self.ncActionHistoryData.length) {
                             e.component.selectRowsByIndexes([ index ]);
                             selKey = e.component.getSelectedRowKeys()[0];
+                            self.selectedActionHistory = selKey;
                             self.loadComments(selKey);
                         }
                     }
@@ -190,9 +216,7 @@ class NcActionHistoryController extends NonconformanceController {
             };
             this.getActionHistoryComments( params );
         }
-        if (selKey && selKey.attachmentGrp) {
-            this.getActionHistoryAttachmentSetting(selKey);
-        }
+        this.getActionHistoryAttachmentSetting(selKey);
     }
 
     getActionHistoryComments ( params ) {
@@ -210,7 +234,7 @@ class NcActionHistoryController extends NonconformanceController {
 
     getActionHistoryAttachmentSetting(record) {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
+            "isViewOnly":          !this.canEditActionHistory(),
             "moduleType":          "NC",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -220,6 +244,7 @@ class NcActionHistoryController extends NonconformanceController {
             "attachmentGrp":       record && record.attachmentGrp ? record.attachmentGrp : 0,
             "viewingDoc":          false
         };
+        this.setupAttachBars(this.commentsAttachSettings);
     }
 
     drilldownActionBy(index) {
@@ -235,11 +260,19 @@ class NcActionHistoryController extends NonconformanceController {
         }
     }
 
-    cleanup ( eventType ) {
+    cleanup(eventType, event) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange": {
+                if (this.domain.isNcUpdating) {
+                    this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (event) {
+                        event.preventDefault();
+                    }
+                    doLogout = false;
+                    break;
+                }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
@@ -272,13 +305,60 @@ class NcActionHistoryController extends NonconformanceController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
             "value":    'vm.currentActionHistoryComments',
-            "readOnly": 'true',
+            "readOnly": '!vm.canEditActionHistory()',
             "disabled": 'false'
         };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.isNcUpdating = true;
+                }
+            });
+        };
         return editorConfig;
+    }
+
+    setLatestActionHistoryRecord(actionHistoryList) {
+        actionHistoryList.sort((a, b) => (a.ncAgingPk > b.ncAgingPk) ? -1 : 1);
+        this.latestActionHistoryRecord = actionHistoryList.length > 0 ? angular.copy(actionHistoryList[0]) : null;
+    }
+
+    commentAttachmentSaveEvent(attachmentGrp) {
+        if (this.selectedActionHistory) {
+            this.selectedActionHistory.attachmentGrp = attachmentGrp;
+            this.domain.isNcUpdating = true;
+        }
+    }
+
+    canEditActionHistory() {
+        return (this.domain.userHasEditAccess
+            && this.selectedActionHistory
+            && this.domain.selectedListRow
+            && this.latestActionHistoryRecord
+            && this.domain.selectedListRow.ncStatus != 'CLS'
+            && this.latestActionHistoryRecord.afterResp == this.userData.loginId
+            && this.latestActionHistoryRecord.ncAgingPk == this.selectedActionHistory.ncAgingPk);
+    }
+
+    saveActionHistoryRecord() {
+        let params = {
+            "ncAging":               this.selectedActionHistory,
+            "businessUnit":          this.userData.businessUnit,
+            "actionHistoryComments": this.currentActionHistoryComments,
+        };
+        this.ncActionHistoryService.updateActionHistory(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.isNcUpdating = false;
+                this.latestActionHistoryRecord = angular.copy(data.ncAging);
+                this.selectedActionHistory.agingMtsn = data.ncAging.agingMtsn;
+            }
+        });
     }
 }
 

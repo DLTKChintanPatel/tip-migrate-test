@@ -1,4 +1,4 @@
-// LINT_TAG 313C19254156E8FFC13B74ECF94E2FAF7CBA0AC577C7A2855725D51C01FE4371
+// LINT_TAG 2843FF7B179EE6C4E1AF6D07D7BB3DC96EAD51A80E46CFC648BDE40C5DE263CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1402,17 +1402,12 @@ class GTMasterController extends CodeMaintenanceController {
 
     /**Load custom element in screen */
     loadCustomElements() {
-        let businessUnit  = "";
-        if (this.domain.gtMaster && this.domain.gtMaster.businessUnit) {
-            businessUnit = this.domain.gtMaster.businessUnit;
-        } else {
-            businessUnit = this.userData.businessUnit;
-        }
+        let gtType = this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.domain.gtType;
 
         let params = {
-            "moduleFk":     this.isFromGtMasterUIConfig ? this.gttypedomain.gtType.gtTypePk : this.domain.gtType.gtTypePk,
-            "moduleRev":    this.isFromGtMasterUIConfig ? this.gttypedomain.gtType.typeRev : this.domain.gtType.typeRev,
-            "businessUnit": businessUnit,
+            "moduleFk":     gtType.gtTypePk,
+            "moduleRev":    gtType.typeRev,
+            "businessUnit": gtType.businessUnit,
             "moduleName":   "GT",
             "screenName":   this.currentScreenName
         };

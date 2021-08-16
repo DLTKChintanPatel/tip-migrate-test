@@ -1,4 +1,4 @@
-// LINT_TAG 493C90FF93F1D81E90EB18A10AB46A3289D717059CBC4E1F0F4503503173E4FC
+// LINT_TAG D0ADA338B7927FE2C331B135709572AE3619791C2463A25E21EFA12E76257BBE
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -69,7 +69,7 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
         if (this.domain.selectedListRow) {
             $('#ipSetupComments').attr('contenteditable', this.domain.setScreenAccess());
             this.ipSetupAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
-            this.ipSetupAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
+            // this.ipSetupAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto = {
                 "moduleType":   "IP",
                 "rStatus":      "A",
@@ -128,7 +128,7 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
         editorConfig.readOnly = '!vm.domain.setScreenAccess() ';
         editorConfig.bindingOptions = {
             "value":    'vm.ipSetupComments',
-            "readOnly": '!vm.domain.setScreenAccess()',
+            "readOnly": 'false',
             "disabled": 'false'
         };
         return editorConfig;

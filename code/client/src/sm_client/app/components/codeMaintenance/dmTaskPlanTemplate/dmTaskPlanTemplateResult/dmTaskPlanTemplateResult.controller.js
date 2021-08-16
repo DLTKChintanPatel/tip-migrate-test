@@ -1,4 +1,4 @@
-// LINT_TAG 6A420982D13098249B397012A8CF6068B273F1945DE78B05DFE19BCD4D0E66BE
+// LINT_TAG 1D16CE1CB28732BF56BDE695258D0367316EC065A06BD8ED4E5364A67F8A6A55
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -157,20 +157,22 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     loadAttachmentSettings() {
-        this.taskCodeAttachSettings = {
-            "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.currentSelectedRecord.rstatus != 'A'  || this.domain.recordEdited  || this.domain.screenReadOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit,
-            "moduleType":          'G',
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.domain.currentSelectedRelation.attachGrpTaskPlan,
-            "viewingDoc":          false,
-            "isNotLegacy":         true
-        };
-        this.setupAttachBars(this.taskCodeAttachSettings);
-        this.allAttachmentBarSettings = [ this.taskCodeAttachSettings ];
+        this.timeout(() => {
+            this.taskCodeAttachSettings = {
+                "isViewOnly":          this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.currentSelectedRecord.rstatus != 'A'  || this.domain.recordEdited  || this.domain.screenReadOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit,
+                "moduleType":          'G',
+                "canInsertAttachment": true,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       this.domain.currentSelectedRelation.attachGrpTaskPlan,
+                "viewingDoc":          false,
+                "isNotLegacy":         true
+            };
+            this.setupAttachBars(this.taskCodeAttachSettings);
+            this.allAttachmentBarSettings = [ this.taskCodeAttachSettings ];
+        }, 0);
     }
 
     saveAttachments(grp) {
@@ -396,7 +398,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
-                        if(self.domain.currentSelectedRecord.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
+                        if (self.domain.currentSelectedRecord.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
                             $('<div>')
                                 .appendTo(cellElement)
                                 .dxTextBox({
@@ -716,14 +718,14 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         "businessUnit":      this.userData.businessUnit,
                         "appliesTo":         this.domain.fromModule
                     };
-        
+
                     params.lowerTemplateList[0].taskCode = params.lowerTemplateList[0].taskCode.toUpperCase();
-        
+
                     if (this.templateText != this.originalTemplateText) {
                         params.templateText = this.templateText;
                         params.templateTextUpdated = true;
                     }
-        
+
                     this.dmTaskPlanTemplateResultService.saveOrUpdateRecord(params).then(data => {
                         if (data.message) {
                             let message = data.message;
@@ -753,7 +755,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                         this.gridListData[i] = this.domain.currentSelectedRelation;
                                     }
                                 });
-        
+
                                 if (params.isNew == true) {
                                     this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].push(angular.copy(data.lowerTemplateList[0]));
                                 } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 6E0B991EABD614AF758B71F0A07C0BA0184C0BC260042C23ACB78E046627F029
+// LINT_TAG 1E059D826E5D7243DE3F0BF32FF09828F3224D8C0DCA9C25EE71BAC7C5AA2803
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1123,6 +1123,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             case 'CH':  return false;
             case 'TM':  return false;
             case 'TCM': return false;
+            case 'APQ': return false;
+            case 'FME': return false;
             case 'G':   return false;
             default:   return !thisScope.settings.isNotLegacy;
         }
@@ -1758,8 +1760,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             }
 
             scope.$watchCollection( function ( scope_ ) {
-                return scope_.settings
-                ;
+                return scope_.settings;
             },
             function ( newValue, oldValue, scope_ ) {
                 if ( newValue && !angular.equals(newValue, oldValue) ) {

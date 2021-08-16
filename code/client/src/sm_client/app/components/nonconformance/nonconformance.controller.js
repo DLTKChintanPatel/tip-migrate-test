@@ -1,4 +1,4 @@
-// LINT_TAG 2E9083F15AA3300D66FCA6BFBBAC93A795C08D93357B257EDB6562D5EFE4B11D
+// LINT_TAG E3A0B41F30FFD0329EE3E37D70DC285794F4D8BA90B7B877BB9FE2E001A9B08D
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -809,6 +809,7 @@ class NonconformanceController extends ComponentController {
                 this.navigateToPage('nclist');
             }
         });
+        this.ncscope.$broadcast('CANCEL_DATA_ACTION_HISTORY');
     }
 
     prevRecord() {
