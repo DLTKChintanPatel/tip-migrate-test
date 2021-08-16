@@ -1,4 +1,4 @@
-// LINT_TAG 62DD3AFCC2C619FD6AC8A9967D2D79C9249C1963226A60D699AB632BBD4BC48B
+// LINT_TAG 66B883EC5256D71F4F5D03C158ABECFC9FE1B8FA3A57ADF48192BD841E0D713E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -953,6 +953,10 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         }
         e.setValue(args.value);
         this.opRecordedEdited = true;
+    }
+
+    canDeleteOpStep(self) {
+        return !self.domain.alwEditRouteInspStepOnly || (self.domain.alwEditRouteInspStepOnly && !self.domain.allowedOpMethods.includes(self.domain.currentSelectedRoutingOperationStep.launchExternalType));
     }
 
     openOperationFindForm(index) {
