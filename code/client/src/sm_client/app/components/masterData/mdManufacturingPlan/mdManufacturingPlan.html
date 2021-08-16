@@ -256,11 +256,11 @@
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPTIONS}}">{{vm.vari[0].OPTIONS}}</legend>
                                 <div class="equal-margin has-feedback">
-                                    <input type="checkbox" ng-model="vm.domain.includeAttachments"/>
+                                    <input type="checkbox" ng-model="vm.domain.includeAttachments" ng-change="vm.attachmentValueChanged()"/>
                                     <label>{{vm.vari[0].INCLUDE_RELATED_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="equal-margin has-feedback">
-                                    <input type="checkbox" ng-model="vm.domain.includeGraphicImage"/>
+                                    <input type="checkbox" ng-model="vm.domain.includeGraphicImage" ng-change="vm.graphicImageValueChanged()"/>
                                     <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
                                 </div>
                             </fieldset>

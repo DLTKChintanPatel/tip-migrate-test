@@ -1,4 +1,4 @@
-// LINT_TAG EBCBCB5D2D1637B16D74FA212D0B696950C6AF931F43518A1BF238311389E8D7
+// LINT_TAG A6F779C6ACDD55AAA9DA0889B0E0B1442FD0460946E4056EF07C09F83D9467D9
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -736,6 +736,14 @@ class MdManufacturingPlanController extends masterDataController {
                     return data.data;
                 }
             });
+    }
+
+    attachmentValueChanged() {
+        window.localStorage.setItem("includeAttachments", this.domain.includeAttachments);
+    }
+
+    graphicImageValueChanged() {
+        window.localStorage.setItem("includeGraphicImage", this.domain.includeGraphicImage);
     }
 }
 

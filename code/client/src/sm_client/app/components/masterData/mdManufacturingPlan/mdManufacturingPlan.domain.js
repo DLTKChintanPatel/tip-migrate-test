@@ -1,4 +1,4 @@
-// LINT_TAG D2028A18C0294503BDD5FB4CCDBA5B0AC8A79FD4CDF534092507DF3B95CDFCE9
+// LINT_TAG 89DB1990008849254166F88FA03BE7BD5B25B9AA6D9683D942EF8C1AA37F1F8E
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -36,6 +36,10 @@ class MdManufacturingPlanDomain {
         this.allAttachmentBarSettings = [];
         this.includeAttachments = false;
         this.includeGraphicImage = false;
+        if (typeof (window.Storage) !== "undefined") {
+            this.includeAttachments = window.localStorage.getItem("includeAttachments") && window.localStorage.getItem("includeAttachments") == "true" ? true : false;
+            this.includeGraphicImage = window.localStorage.getItem("includeGraphicImage") && window.localStorage.getItem("includeGraphicImage") == "true" ? true : false;
+        }
     }
 
     ifMfgPlanLatest() {
