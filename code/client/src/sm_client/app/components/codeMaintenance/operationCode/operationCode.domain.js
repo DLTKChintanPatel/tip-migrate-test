@@ -1,4 +1,4 @@
-// LINT_TAG B657AEC49BD7459E85A10B7F2CFBFB1B84669E398ADC9A9481FF5086DE060154
+// LINT_TAG DD59D739F71960CB9A9ACCC6DD07D2A4821CD18331C23E772480CC613C87D80B
 
 import $log from 'hlog';
 
@@ -28,7 +28,7 @@ class OperationCodeDomain {
         this.currentRecordIndex = 0;
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true;
-        this.deleteDisable = false;
+        this.deleteDisable = !this.checkRecordIsEditable();
         this.saveDataDisable = true;
         this.isNewOperationCodeMode = false;
         this.showCurrentOperationSelected = true;
