@@ -1,4 +1,4 @@
-// LINT_TAG 9943CE08064884ABBDDA4EF1FE5330EE6A638C46BCCF6462898EA3104ADAD2D4
+// LINT_TAG C5A246F148CA480D0095D23E24FAB515D8C175F07C671EBCE86C7C1FE8FFDFDD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -123,15 +123,14 @@ class SpecificInstructionController extends ComponentController {
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
             (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
             (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-        ) && this.canEditSpecInst();
+        ) && (!this.isFromMfgPlan || this.canEditSpecInst());
     }
 
     canEditSpecInst() {
         return !this.domain.alwEditRouteInspStepOnly
-            || this.objectIsEmpty(lodash.get(this.domain, "selectedStep", {}))
-            || (this.domain.alwEditRouteInspStepOnly
-                && lodash.get(this.domain, "selectedStep.launchExternalType", false)
-                && this.domain.allowedOpMethods.includes(this.domain.selectedStep.launchExternalType));
+            || (!this.isFromMfgPlan && this.domain.allowedOpMethods.includes(lodash.get(this.domain, "currentSelectedSpecificInstructionRecord.launchExternalType", "")))
+            || (this.isFromMfgPlan
+                && this.domain.allowedOpMethods.includes(lodash.get(this.domain, "selectedStep.launchExternalType", "")));
     }
 
     //get SFE PwAdmin Data
@@ -551,14 +550,14 @@ class SpecificInstructionController extends ComponentController {
         if (selectedRowsData && selectedRowsData.length > 0) {
             let selectedIndex = this.domain.operationStepsGridData.indexOf(selectedRowsData[0]);
             this.domain.selectedStep = this.domain.operationStepsGridData[selectedIndex];
-            this.domain.createNewDisable = !this.canCreateSpecificInstruction();
             let dataGrid = getGridInstance(this.operationStepsGridContainer);
             dataGrid.selectRows(this.domain.selectedStep, false);
         } else {
             this.domain.selectedStep = {};
-            this.domain.createNewDisable = !this.canCreateSpecificInstruction();
             this.deselectAllOperationStepRows();
         }
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+        this.domain.deleteDisable = !this.canEditSpecInst();
         this.domain.syncOperationStepSelection = false;
     }
 

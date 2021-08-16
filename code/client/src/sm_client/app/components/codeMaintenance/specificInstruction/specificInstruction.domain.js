@@ -1,5 +1,5 @@
 
-// LINT_TAG AA62E70ADCB07F5C9C0CB79FBDA85D241239C3279B8E69535513A414D88C0EC0
+// LINT_TAG 33812376D1B61B8FECA45AC92C161B9A55238CB0D626A9235779EA7D41BAAB6D
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -62,7 +62,7 @@ class SpecificInstructionDomain {
     cancelDataModified(self) {
         this.isDataModified = false;
         this.createNewDisable = !self.canCreateSpecificInstruction();
-        this.deleteDisable = false;
+        this.deleteDisable = !self.canEditSpecInst();
         this.saveDataDisable = true;
     }
 

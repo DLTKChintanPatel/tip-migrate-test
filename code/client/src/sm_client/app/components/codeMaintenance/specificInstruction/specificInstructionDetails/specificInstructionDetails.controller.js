@@ -1,4 +1,4 @@
-// LINT_TAG 28F39DE22FB8065CD7FE3CEAC68C0A3BE1016F65D1BD5FB9C87B03BF7C931498
+// LINT_TAG 84902E7AAE6FB8A67BE27D3C31C82B2B08B8D700E9F5E7A2095C6F54AC9D5921
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -357,7 +357,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     initializeVariables () {
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-        this.domain.deleteDisable = false;
+        this.domain.deleteDisable = !this.canEditSpecInst();
         this.domain.isCopyHeaderDisable = false;
         this.domain.reactivateDisable = false;
         this.domain.auditTrailDisable = false;
