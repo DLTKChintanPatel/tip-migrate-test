@@ -1,4 +1,4 @@
-// LINT_TAG 7F11AED3EF610A954602DFE919B73B255C9ADBD1E4E807CE1A19E4146AC271E3
+// LINT_TAG B682AEE7A1F886DCBF96BB244922E8E10E9AB2983F1B6F4C284D63664754021A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -321,6 +321,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.whoModified = null;
         this.customRecordRev = null;
         this.applyUserAccess();
+        this.domain.deleteDisable = !this.domain.checkRecordIsEditable();
         //this.$timeout( () => {  }, 0); // sync only
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];

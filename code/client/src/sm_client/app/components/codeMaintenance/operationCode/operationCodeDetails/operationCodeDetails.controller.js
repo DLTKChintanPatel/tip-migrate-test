@@ -1,4 +1,4 @@
-// LINT_TAG 39123381C33D7848D20D64F0A61CAABE40C2C5D8E088D406CD6F18E9C1C321D3
+// LINT_TAG C88AEDE50BA274B2057AB00A8A0075B2F60A741EB1569143AC0F3C11197523C3
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -142,6 +142,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             } else if (this.domain.currentSelectedOperationRecord.planNumber) {
                 this.screenIsViewOnly = true;
             }
+            this.domain.deleteDisable = !this.domain.checkRecordIsEditable();
         }
         this.dmTemplateAttachmentSettings = {
             "isViewOnly":          false,
@@ -296,7 +297,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                 "P": this.vari[0].PARENT_OPERATION
             };
         }
-        this.screenIsViewOnly = !this.domain.checkRecordIsEditable();
+        this.screenIsViewOnly = false;
         this.isNew = true;
         this.updateIsApprovalStatus();
         this.initializeDmTemplate();
@@ -571,7 +572,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex] = this.operationRecord;
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
-        this.domain.deleteDisable = false;
+        this.domain.deleteDisable = !this.domain.checkRecordIsEditable();
         this.domain.createNewDisable = false;
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.isNew = false;
@@ -632,7 +633,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.originalOperationRecord = angular.copy( this.operationRecord );
                             this.isDataModified = false;
                             this.domain.saveDataDisable = true;
-                            this.domain.deleteDisable = false;
+                            this.domain.deleteDisable = !this.domain.checkRecordIsEditable();
                             this.domain.createNewDisable = false;
                             this.isNew = false;
                             this.updateIsApprovalStatus();
