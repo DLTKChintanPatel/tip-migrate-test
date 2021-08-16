@@ -1,4 +1,4 @@
-// LINT_TAG 6A5F7DE43052E06DD9384B48D9C24ADF3F40C1313BE140CFB4E6039AC31CBD5F
+// LINT_TAG AD42687B020A6E8C33754232576433A2F717B0AFBFEF10A892B1C9CFA8FB4757
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3180,49 +3180,51 @@ class IpInspectController extends ComponentController {
     }
 
     saveTraceable () {
-        let qtySum = 0;
-        for (let item of this.ipTraceGridData) {
-            qtySum = parseFloat(qtySum) + parseFloat(item.quantity);
-        }
-        if ( this.domain.locus == 'SFE' ) {
-            if (qtySum > this.domain.woInfo.orderQty) {
-                this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
+        getGridInstance(this.ipTraceGridContainer).saveEditData().then(() => {
+            let qtySum = 0;
+            for (let item of this.ipTraceGridData) {
+                qtySum = parseFloat(qtySum) + parseFloat(item.quantity);
             }
-        } else {
-            if (qtySum > this.newRec.lotQty) {
-                this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
+            if ( this.domain.locus == 'SFE' ) {
+                if (qtySum > this.domain.woInfo.orderQty) {
+                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
+            } else {
+                if (qtySum > this.newRec.lotQty) {
+                    this.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_LOT'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
             }
-        }
 
-        //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
-        if (this.ipTraceGridData.length == 1 && this.isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
-            this.ipTraceGridData[0].quantity = this.newRec.lotQty;
-        }
+            //TWJ-4371: if only one lot code entered and qty is empty, then quantity should default to lot quantity
+            if (this.ipTraceGridData.length == 1 && this.isNullOrEmpty(this.ipTraceGridData[0].quantity) && !this.isSerialized()) {
+                this.ipTraceGridData[0].quantity = this.newRec.lotQty;
+            }
 
-        this.domain.ipDto.serialList = [];
-        this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
-        this.domain.ipDto.serialList.forEach( function(elem) {
-            if ( elem.dateCode ) {
-                elem.dateCode = elem.dateCode.toUpperCase();
+            this.domain.ipDto.serialList = [];
+            this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
+            this.domain.ipDto.serialList.forEach( function(elem) {
+                if ( elem.dateCode ) {
+                    elem.dateCode = elem.dateCode.toUpperCase();
+                }
+                if ( elem.heatCode ) {
+                    elem.heatCode = elem.heatCode.toUpperCase();
+                }
+                if ( elem.lotCode ) {
+                    elem.lotCode = elem.lotCode.toUpperCase();
+                }
+            } );
+            if ( this.isSerialized() ) {
+                this.newRec.lotQty = this.domain.ipDto.serialList.length;
             }
-            if ( elem.heatCode ) {
-                elem.heatCode = elem.heatCode.toUpperCase();
+            $log.info( "serialList: ", this.domain.ipDto.serialList );
+            angular.element( '#ipTraceabilityModal' ).modal( 'hide' );
+            if (this.workOrderLotInteg) {
+                this.workOrderLotInteg = false;
+                this.saveNewIpRecord();
             }
-            if ( elem.lotCode ) {
-                elem.lotCode = elem.lotCode.toUpperCase();
-            }
-        } );
-        if ( this.isSerialized() ) {
-            this.newRec.lotQty = this.domain.ipDto.serialList.length;
-        }
-        $log.info( "serialList: ", this.domain.ipDto.serialList );
-        angular.element( '#ipTraceabilityModal' ).modal( 'hide' );
-        if (this.workOrderLotInteg) {
-            this.workOrderLotInteg = false;
-            this.saveNewIpRecord();
-        }
+        });
     }
 
     cancelTraceable() {

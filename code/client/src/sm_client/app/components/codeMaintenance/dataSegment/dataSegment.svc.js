@@ -1,4 +1,4 @@
-// LINT_TAG 4D006887EE383CBF966819FE68DA96202A6F1E004AE0EE12347448E09CE82305
+// LINT_TAG 24BD52A8D807B62A36FA92E5B1E955D8CB64D607140FBB801DCC54D19136E0C1
 'use strict';
 
 class DataSegmentService {
@@ -40,6 +40,19 @@ class DataSegmentService {
             { "id": 'customDataCalculation', "name": lang.CUSTOM_DATA_CALCULATION },
             { "id": 'recordAsset', "name": lang.RECORD_ASSET_NUMBER_FAMILY },
             { "id": 'receiverInterface', "name": lang.RECEIVER_INTERFACE }
+        ];
+        elementTypes.sort((a, b) => a.name.localeCompare(b.name));
+        return elementTypes;
+    }
+
+    getPieceSegmentTypeList(lang) {
+        let elementTypes = [
+            { "id": 'checkbox', "name": lang.CHECK_BOX },
+            { "id": 'date', "name": lang.DATE },
+            { "id": 'datetimewithstamp', "name": lang.DATE_AND_TIME },
+            { "id": 'input', "name": lang.TEXT_FIELD },
+            { "id": 'number', "name": lang.NUMERIC_FIELD },
+            { "id": 'dropdown', "name": lang.DROPDOWN_SELECT }
         ];
         elementTypes.sort((a, b) => a.name.localeCompare(b.name));
         return elementTypes;

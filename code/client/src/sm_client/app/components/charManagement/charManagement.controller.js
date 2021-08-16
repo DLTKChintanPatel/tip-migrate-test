@@ -1,4 +1,4 @@
-// LINT_TAG 8CEAA843DD41DA8DF246E4421C9F967194A6756420EEA702BD534F18AF2A850D
+// LINT_TAG 6A97DFF26FD27A267445AE3D1776667C698D17B9DF14981DC690296FFBE1B500
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -306,13 +306,15 @@ class CharManagementController extends ComponentController {
 
     cancelChanges() {
         if (this.domain.newRecord) {
+            this.resetEditFlags();
+            this.domain.fileRef = null;
             this.domain.currentSelectedRecord = null;
             this.navigateToQuery();
         } else {
+            this.resetEditFlags();
             this.domain.currentSelectedRecord =  angular.copy(this.domain.originalSelectedRecord);
             this.scope.$broadcast('RECORD_CHANGED');
         }
-        this.resetEditFlags();
     }
 
     deleteOrRectivateRecord(deleting) {

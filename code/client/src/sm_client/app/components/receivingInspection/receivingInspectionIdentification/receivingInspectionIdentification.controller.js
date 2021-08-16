@@ -1,4 +1,4 @@
-// LINT_TAG CD7FD8C8DDD89DCC423FA765FEB9DDD61A6C8E209813BA9091C2665A8BD4A724
+// LINT_TAG 7DE83F5B332F806B1DEFDED7702383B6A8F0B3FB911F61E593E1DD2608131204
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1475,8 +1475,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "displayLabelID":          "WAREHOUSE",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
-                "drawRedBorder":           false,
+                "isRequired":              this.domain.riSetup.warehouseValidate == 'V',
+                "drawRedBorder":           this.domain.drawRedBorderRiIdent['warehouse'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               255,
                 "bindValue":               "warehouse",
