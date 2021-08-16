@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/04/2021
+       date: 08/16/2021
    versions: 10.0.0.16
       issue: TWJ-4605
        desc: Add SERIAL_NUMBER field in CH Process Query Builder and Quick Field
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm210804a'
+select @filename = 'm210816a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
