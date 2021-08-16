@@ -1,4 +1,4 @@
-// LINT_TAG 8A6347CC1EBF3236BF5111F778EF11D5D108CFFFAC1467AA401B0B7300A91E6C
+// LINT_TAG 232095653FB28E6A174965C1BCF91369C31E1B3C9F66FB4F262EBC45E1DA5CDA
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -87,6 +87,13 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         });
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
+            if (!this.domain.screenIsViewOnly) {
+                if (this.domain.selectedTemplateName && this.domain.selectedTemplateName.businessUnit != this.userData.businessUnit) {
+                    this.screenIsReadOnlyforBU = true;
+                } else {
+                    this.screenIsReadOnlyforBU = false;
+                }
+            }
             self.templateTaskCodeGridData = self.domain.taskPlanTemplateNameData;
             self.taskCodeAttachSettings.attachmentGrp = 0;
             self.taskCodeNotes = "";
@@ -108,7 +115,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 angular.element('#taskCodeDataWarningModal').modal('show');
             }
         });
-        let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disabledLowerDataField;
+        let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disabledLowerDataField || this.screenIsReadOnlyforBU;
         this.taskCodeAttachSettings = {
             "isViewOnly":          isAttachmentViewOnly,
             "moduleType":          "NC",
@@ -405,7 +412,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": 'vm.domain.screenIsViewOnly || vm.screenIsReadOnlyforBU',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
