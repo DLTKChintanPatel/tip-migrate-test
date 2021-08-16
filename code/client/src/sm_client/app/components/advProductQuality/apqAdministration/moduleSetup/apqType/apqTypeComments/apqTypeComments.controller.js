@@ -1,4 +1,4 @@
-// LINT_TAG AA2B4575795540B880E5C927F6FC8F144815DA8C995F64DCAAE947785113DE47
+// LINT_TAG 66A19315C33B7DCCFC5DF0CE6C684E21F7A7B02F5A2DD82D6355F8BBE97866C9
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
@@ -11,7 +11,6 @@ class ApqTypeCommentsController extends ApqTypeController {
         this.loading = false;
         this.initializeAttachmentBar();
         this.loadApqTypeComments();
-        this.hasSavedAttachmentBars = false;
 
         this.scope.$on('APQ_TYPE_RECORD_CHANGED', (event, arg) => {
             this.initializeAttachmentBar();
@@ -94,37 +93,6 @@ class ApqTypeCommentsController extends ApqTypeController {
             "disabled": 'false'
         };
         return editorConfig;
-    }
-
-    cleanup (eventType, event) {
-        $log.info("cleanup eventType =" + eventType);
-        let doLogout = true;
-        switch (eventType) {
-            case "stateChange": {
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                let shouldPreventStateChange = this.checkShouldPreventStateChange();
-                if (shouldPreventStateChange) {
-                    event.preventDefault();
-                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (!this.hasSavedAttachmentBars) {
-                        event.preventDefault();
-                        let goingToState = super.getGoingToState();
-                        let goingToStateParams = super.getGoingToStateParams();
-                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                            this.hasSavedAttachmentBars = true;
-                            this.$state.go(goingToState, goingToStateParams);
-                        });
-                    }
-                }
-                if (!super.getGoingToState().includes("app.apqtype")) {
-                    this.domain.apqTypeGridData = [];
-                }
-                doLogout = false; }
-                break;
-        }
-        return doLogout;
     }
 }
 
