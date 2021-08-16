@@ -1,4 +1,4 @@
-// LINT_TAG 7EF1689BC6F2662352654B5A506D1B8B05B1205D3FB30943543AE71530083D20
+// LINT_TAG 114840B35BFA546A4213AD769029CFF845CDDF6B10D22FD92F793BCE3E0F7582
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -42,6 +42,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+
+        if ($state.previousState.name != "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting") {
+            this.getSfePwadmin();
+        }
 
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', ( event, arg ) => {
             this.getManufacturingPlanRouteCodeData();
@@ -119,6 +123,28 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     navigateToRouteTab() {
         this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+    }
+
+    //get SFE PwAdmin Data
+    getSfePwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.mdManufacturingPlanRoutingService.getSfePwadmin(params)
+            .then(data => {
+                $log.info('get sfepwadmin: ', data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.sfePwAdmin = data.sfePwAdmin;
+                    let sfePwAdmin = this.domain.sfePwAdmin;
+                    if (sfePwAdmin && sfePwAdmin.alwEditRouteInspStepOnly == "T") {
+                        this.domain.alwEditRouteInspStepOnly = true;
+                    }
+                }
+            });
     }
 
     allowCreate() {
@@ -582,6 +608,11 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.fromCopyPlan = true;
                 this.currentSelectedIndex = null;
                 this.defaultSelectAll = true;
+                if (this.domain.alwEditRouteInspStepOnly) {
+                    this.filterByOpMethod = this.domain.allowedOpMethods;
+                } else {
+                    this.filterByOpMethod = null;
+                }
                 openRouteCodeFindForm(this, false, false);
             }
         });

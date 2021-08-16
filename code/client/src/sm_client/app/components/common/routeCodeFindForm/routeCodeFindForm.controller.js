@@ -1,4 +1,4 @@
-// LINT_TAG 4CF572BB099AC1DC0857A80A04E2E6A93847EAA0D0492DDA74ADA1D8C683B774
+// LINT_TAG 9D018E80715EBA3A53E529933F8970C8401D9C095FCD9642846ABA5F2C8BB93F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -291,10 +291,15 @@ class RouteCodeFindFormController {
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.data.message] || data.data.message;
+                        this.warningMessage = this.vari[0][data.message] || data.message;
                         angular.element('#warningMess').modal('show');
                     } else if (data.routeOperationStepList) {
                         this.routeCodeStepListGridData = data.routeOperationStepList || [];
+                        if (parentScope.filterByOpMethod) {
+                            this.routeCodeStepListGridData = this.routeCodeStepListGridData.filter(item => {
+                                return parentScope.filterByOpMethod.includes(item.launchExternalType);
+                            });
+                        }
                     }
                 });
         }
