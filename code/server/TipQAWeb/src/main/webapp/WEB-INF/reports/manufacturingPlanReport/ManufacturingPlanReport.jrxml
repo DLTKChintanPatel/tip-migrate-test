@@ -27,6 +27,8 @@
 	<parameter name="printSumPlanApprovals" class="java.lang.Boolean"/>
 	<parameter name="summaryPlanApprovalData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="pageHeaderInfo" class="java.lang.String"/>
+	<parameter name="companyLogo" class="java.awt.Image"/>
+	<parameter name="showGraphicHeader" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -34,11 +36,20 @@
 		<band splitType="Stretch"/>
 	</title>
 	<pageHeader>
-		<band height="35">
+		<band height="53">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="ScaleFont">
-				<reportElement x="0" y="0" width="280" height="15" forecolor="#969595" uuid="e5cae392-653c-4649-b32d-010b38a799b8">
+			<image>
+				<reportElement positionType="Float" x="0" y="0" width="75" height="30" uuid="553c7c02-cb51-482c-932a-c0b0f829e932">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showGraphicHeader}))]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
+			</image>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="80" y="0" width="280" height="15" forecolor="#969595" uuid="e5cae392-653c-4649-b32d-010b38a799b8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement>
 					<font isBold="true"/>
@@ -46,7 +57,7 @@
 				<textFieldExpression><![CDATA["Manufacturing Plan Report"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="0" y="15" width="751" height="15" forecolor="#969595" uuid="8bc11b58-c3d8-4f6c-a894-41cc77e5167e">
+				<reportElement x="80" y="15" width="691" height="15" forecolor="#969595" uuid="8bc11b58-c3d8-4f6c-a894-41cc77e5167e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
