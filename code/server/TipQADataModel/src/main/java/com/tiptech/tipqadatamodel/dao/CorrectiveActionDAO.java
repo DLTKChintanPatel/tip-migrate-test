@@ -4284,4 +4284,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         return querySingle(GCategory.class, conditions);
     }
 
+    public List<CaTaskPlanTemplateUpper> getCaTaskPlanTemplateUpperList(List<String> templateNameList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "category", caCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
+        return querySingle(GCategory.class, conditions);
+    }
+
 }
