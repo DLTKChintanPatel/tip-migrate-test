@@ -1,4 +1,4 @@
-// LINT_TAG 459DC8DE219F07095CC2E12CDBB6874DEC0972069A234902B91D5E3C4CF7ED67
+// LINT_TAG 6896567B5D8141C919F3F52AAA4EB5D23F2817A3F1B0B76D036BF91BB4587C6D
 'use strict';
 
 import FmeTypeController from '../fmeType.controller';
@@ -11,7 +11,6 @@ class FmeTypeCommentsController extends FmeTypeController {
         this.loading = false;
         this.initializeAttachmentBar();
         this.loadFmeTypeComments();
-        this.hasSavedAttachmentBars = false;
 
         this.scope.$on('FME_TYPE_RECORD_CHANGED', (event, arg) => {
             this.initializeAttachmentBar();
@@ -94,37 +93,6 @@ class FmeTypeCommentsController extends FmeTypeController {
             "disabled": 'false'
         };
         return editorConfig;
-    }
-
-    cleanup (eventType, event) {
-        $log.info("cleanup eventType =" + eventType);
-        let doLogout = true;
-        switch (eventType) {
-            case "stateChange": {
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                let shouldPreventStateChange = this.checkShouldPreventStateChange();
-                if (shouldPreventStateChange) {
-                    event.preventDefault();
-                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (!this.hasSavedAttachmentBars) {
-                        event.preventDefault();
-                        let goingToState = super.getGoingToState();
-                        let goingToStateParams = super.getGoingToStateParams();
-                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                            this.hasSavedAttachmentBars = true;
-                            this.$state.go(goingToState, goingToStateParams);
-                        });
-                    }
-                }
-                if (!super.getGoingToState().includes("app.fmetype")) {
-                    this.domain.fmeTypeGridData = [];
-                }
-                doLogout = false; }
-                break;
-        }
-        return doLogout;
     }
 }
 
