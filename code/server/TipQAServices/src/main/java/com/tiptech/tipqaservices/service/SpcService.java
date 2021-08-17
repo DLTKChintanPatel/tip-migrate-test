@@ -1,4 +1,4 @@
-// LINT_TAG 3C79A18C6666AC0CBC4A70DE4C384A2E47FBC98E33BEF310DFABD3F6A467DF91
+// LINT_TAG 8A2DB1B514BC3DCC7C3489CB4DBC90335CBEF66AAA31D616B3B986C6C8D69DB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,6 @@ import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateRequestDTO;
@@ -68,7 +67,6 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.StringJoiner;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -100,7 +98,7 @@ public class SpcService {
     private MemoService memoService;
 
     @Autowired
-    private EmailService emailService;
+    private NotificationTemplateService notificationTemplateService;
 
     @Autowired
     private UtilDAO utilDAO;
@@ -1053,15 +1051,10 @@ public class SpcService {
     }
 
     private void sendEmail(String recipient, List<String> events, SpcSession session, SpcCriteria criterion) {
-        StringJoiner eventJoiner = new StringJoiner(" ");
-        for (String event : events) {
-            eventJoiner.add(PropertyUtil.getString(event));
-        }
         String criterionInfo = !isNull(criterion.getCritCode()) ? criterion.getCritCode() : ((Long) criterion.getCritSn()).toString();
         try {
-            emailService.createEmailRecord(null, criterionInfo + " " + session.getSessionSn(), "SPC", recipient, eventJoiner.toString(),
-                    userInfo.getLoginId(), criterion.getBusinessUnit(), "", new ArrayList<>(),
-                    "", 0, 0, null, null, null, null, false, false, "", "", "", null, null, null);
+            notificationTemplateService.writeEmailRecordForSpc(recipient, criterionInfo, session.getSessionSn(),
+                    userInfo.getLoginId(), events, criterion.getBusinessUnit());
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
