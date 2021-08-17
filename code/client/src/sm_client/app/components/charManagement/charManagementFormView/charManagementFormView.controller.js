@@ -1,4 +1,4 @@
-// LINT_TAG 5623DC60B745CABA35B623BA49505D823AEA9C9D2E80BF4AC0C5D76F938F2F4
+// LINT_TAG 855932DDEF420B4E086D36D091738B45900EA9B325511A2934288302D9A7E71B
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -582,18 +582,27 @@ class CharManagementFormViewController extends CharManagementController {
         container.addChild(circle);
         let text = this.prepareText(this.newBubbleNo, bx, by, '#ffffff', "20px Arial");
         container.addChild(text);
-        let newElement = {
-            'id':        this.newBubbleNo,
-            'value':     textVal,
-            'container': container,
-            'circle':    circle,
-            'text':      text,
-            'rectangle': rectangle,
-            'location':  this.detectionParams,
-            'rStatus':   'A',
-            'pageNo':    this.currentPage
-        };
-        this.bubbleElements.push(newElement);
+
+        let bubbleElement = this.getBubbleElement(this.newBubbleNo);
+        if (!bubbleElement) {
+            bubbleElement = {
+                'id':        this.newBubbleNo,
+                'value':     textVal,
+                'container': container,
+                'circle':    circle,
+                'text':      text,
+                'rectangle': rectangle,
+                'location':  this.detectionParams,
+                'rStatus':   'A',
+                'pageNo':    this.currentPage
+            };
+            this.bubbleElements.push(bubbleElement);
+        } else {
+            bubbleElement.container = container;
+            bubbleElement.rectangle = rectangle;
+            bubbleElement.text = text;
+        }
+
         let bubble = this.getBubble(this.newBubbleNo, this.domain.bubbleList);
         if (bubble && bubble.bubbleType == "H") {
             self.drawLinkedIcon(newElement, this.detectionParams.x + this.detectionParams.width - 10, this.detectionParams.y - 30);
@@ -601,7 +610,6 @@ class CharManagementFormViewController extends CharManagementController {
         this.stage.addChild(container);
         this.stage.update();
         this.detectionParams = {};
-        let bubbleElement = this.bubbleElements[this.bubbleElements.length - 1];
         container.on("mousedown", function (evt) {
             self.bubbleClicked = true;
             if (evt.nativeEvent.button == 0) {
@@ -760,7 +768,7 @@ class CharManagementFormViewController extends CharManagementController {
         }
         if (!pageChanged) {
             if (this.bubbleElements && this.bubbleElements.length > 0) {
-                this.removeBubbles(this.bubbleElements);
+                this.removeAllBubbles();
             }
             this.autoScanOngoing = true;
             this.autoScanLabel = this.getVariMessage("STOP_SCAN");
@@ -1988,6 +1996,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     resetBubbles() {
+        let deferred = this.$q.defer();
         let self = this;
         this.domain.updatedBubbleList = [];
         this.domain.bubbleList.forEach(b => {
@@ -1997,7 +2006,9 @@ class CharManagementFormViewController extends CharManagementController {
         this.saveRecord(this.charManagementRecord).then(() => {
             self.clearBubbles();
             self.stage.update();
+            deferred.resolve();
         });
+        return deferred.promise;
     }
 
     mapToHeaderField() {
@@ -2407,6 +2418,19 @@ class CharManagementFormViewController extends CharManagementController {
         } else {
             this.nextPage();
         }
+    }
+
+    removeAllBubbles() {
+        let self = this;
+        this.bubbleElements.forEach(bubble => {
+            self.stage.removeChild(bubble.rectangle);
+            self.stage.removeChild(bubble.container);
+        });
+        this.domain.bubbleList.forEach(bubble => {
+            self.bubbleUpdated(bubble.bubbleNo, 0, true);
+        });
+        this.bubbleElements = [];
+        this.stage.update();
     }
 }
 
