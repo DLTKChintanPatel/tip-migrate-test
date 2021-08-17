@@ -1,4 +1,4 @@
-// LINT_TAG F5E223B59ACEF46A6CCEFA96978D1C761517151477A14B4178ACC5E020BF25C0
+// LINT_TAG E09DE58B99BCE03485575A54C4E74B079B22B4E953222CA3942D615211261404
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -562,7 +562,9 @@ class MdManufacturingPlanController extends masterDataController {
             'printPlanApprovals':     this.printPlanApprovals,
             "printPlanHeader":        this.printPlanHeader,
             "printSumPlanApprovals":  this.printSumPlanApprovals,
-            'selectedRouteOpSteps':   selectedRouteOpSteps ? selectedRouteOpSteps : null
+            'selectedRouteOpSteps':   selectedRouteOpSteps ? selectedRouteOpSteps : null,
+            'includeAttachments':     this.domain.includeAttachments,
+            'includeGraphicImage':    this.domain.includeGraphicImage
 
         };
         return params;
@@ -734,6 +736,14 @@ class MdManufacturingPlanController extends masterDataController {
                     return data.data;
                 }
             });
+    }
+
+    attachmentValueChanged() {
+        window.localStorage.setItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS, this.domain.includeAttachments);
+    }
+
+    graphicImageValueChanged() {
+        window.localStorage.setItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE, this.domain.includeGraphicImage);
     }
 }
 
