@@ -1,8 +1,10 @@
-// LINT_TAG A21C947F6E93F1896F7BA4F3C3BE9753F6AF6AEBF31FD5382BF95B779796B450
+// LINT_TAG DD7D9A88E8C0564A3EB15AB4D4929A140F951E593A7BE634271252DC959D08CA
 'use strict';
 const AP = new WeakMap();
+import Enums from "../../common/enums";
 class MdManufacturingPlanDomain {
     constructor() {
+        this.enums = new Enums();
         this.clear();
     }
 
@@ -34,6 +36,12 @@ class MdManufacturingPlanDomain {
         this.summeryChanges = [];
         this.selectedRouteStepForNavigationPurpose = null;
         this.allAttachmentBarSettings = [];
+        this.includeAttachments = false;
+        this.includeGraphicImage = false;
+        if (typeof (window.Storage) !== "undefined") {
+            this.includeAttachments = window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS) && window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS) == "true" ? true : false;
+            this.includeGraphicImage = window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE) && window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE) == "true" ? true : false;
+        }
         this.alwEditRouteInspStepOnly = false;
         this.allowedOpMethods = [ "I", "S" ];
     }

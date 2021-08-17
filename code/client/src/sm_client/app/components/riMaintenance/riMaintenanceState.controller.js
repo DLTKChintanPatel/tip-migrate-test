@@ -1,4 +1,4 @@
-// LINT_TAG 676E175BB1432D0A38F526C6C80559F23F43DC205E6F801871E0B53796F21123
+// LINT_TAG B6CA01AE0FE809E792C2B48A89B2F9F38000F7EC81E3CD9E121A1B11867DDAE1
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -962,7 +962,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     // Reverse Function
 
     canReverse() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.currentSelectedRI.inspStatus != 'W';
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.getInspStatus() != 'W';
     }
 
     clickReverseButton() {
@@ -990,11 +990,11 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             "risn":         this.domain.currentSelectedRI.risn,
             "businessUnit": this.userData.businessUnit
         };
-        this.riMaintenanceService.riReverse(params).then(data => {
+        this.riMaintenanceService.riReverseRiRecord(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.scope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
+                this.initializeRiRecord();
             }
         });
     }
