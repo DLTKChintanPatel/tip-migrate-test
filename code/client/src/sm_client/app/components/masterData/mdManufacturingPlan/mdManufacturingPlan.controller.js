@@ -1,4 +1,4 @@
-// LINT_TAG A6F779C6ACDD55AAA9DA0889B0E0B1442FD0460946E4056EF07C09F83D9467D9
+// LINT_TAG E09DE58B99BCE03485575A54C4E74B079B22B4E953222CA3942D615211261404
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -739,11 +739,11 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     attachmentValueChanged() {
-        window.localStorage.setItem("includeAttachments", this.domain.includeAttachments);
+        window.localStorage.setItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS, this.domain.includeAttachments);
     }
 
     graphicImageValueChanged() {
-        window.localStorage.setItem("includeGraphicImage", this.domain.includeGraphicImage);
+        window.localStorage.setItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE, this.domain.includeGraphicImage);
     }
 }
 

@@ -1,8 +1,10 @@
-// LINT_TAG 89DB1990008849254166F88FA03BE7BD5B25B9AA6D9683D942EF8C1AA37F1F8E
+// LINT_TAG C5377310FD37105E031CCF8F086EA29A5460ADC4ADD71E121755B23A45D80D1A
 'use strict';
 const AP = new WeakMap();
+import Enums from "../../common/enums";
 class MdManufacturingPlanDomain {
     constructor() {
+        this.enums = new Enums();
         this.clear();
     }
 
@@ -37,8 +39,8 @@ class MdManufacturingPlanDomain {
         this.includeAttachments = false;
         this.includeGraphicImage = false;
         if (typeof (window.Storage) !== "undefined") {
-            this.includeAttachments = window.localStorage.getItem("includeAttachments") && window.localStorage.getItem("includeAttachments") == "true" ? true : false;
-            this.includeGraphicImage = window.localStorage.getItem("includeGraphicImage") && window.localStorage.getItem("includeGraphicImage") == "true" ? true : false;
+            this.includeAttachments = window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS) && window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS) == "true" ? true : false;
+            this.includeGraphicImage = window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE) && window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE) == "true" ? true : false;
         }
     }
 
