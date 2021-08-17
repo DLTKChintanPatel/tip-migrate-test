@@ -943,6 +943,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPoLineItem.setPartNumber(poLineObject.get("Ematn").asText());
         stgPoLineItem.setPartRevision(poLineObject.get("Revlv").asText());
         stgPoLineItem.setSupplier(poLineObject.get("Emlif").asText());
+        stgPoLineItem.setSiteCode(poLineObject.get("City").asText());
         stgPoLineItem.setContractHeader(poLineObject.get("Konnr").asText());
         stgPoLineItem.setContractLineItem(poLineObject.get("Ktpnr").asLong());
         stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
