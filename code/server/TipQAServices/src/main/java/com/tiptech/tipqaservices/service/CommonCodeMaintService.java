@@ -1,4 +1,4 @@
-// LINT_TAG 8DE3C35F9BEABD1B743C642A63787829D4D4F9C3A1461F0BA20892DCF3B84D49
+// LINT_TAG 87370CF909F926B9B9D90EABD1726359C092934C387D6B7FEAA22B748393AB7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3851,10 +3851,9 @@ public class CommonCodeMaintService {
             active = req.getrStatus();
         }
         List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes(), maxplus);
-        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+        if (tlist != null && max > 0 && tlist.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-            tlist.subList(max, tlist.size()).clear();
         }
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 
@@ -3865,7 +3864,9 @@ public class CommonCodeMaintService {
                 reslist.add(dto);
             }
         }
-
+        if (max > 0 && reslist.size() > max) {
+            reslist.subList(max, reslist.size()).clear();
+        }
         response.setGtMasterResponseList(reslist);
 
         return response;
@@ -4279,7 +4280,7 @@ public class CommonCodeMaintService {
             }
         }
 
-        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+        if (tlist != null && max > 0 && tlist.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
             tlist.subList(max, tlist.size()).clear();

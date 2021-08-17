@@ -1,4 +1,4 @@
-// LINT_TAG 99A906BDE150FEEFB5488F42585ED240170BE9468C58904D634F37DB06FC02B7
+// LINT_TAG BADBC969A9650932CAB66C1EE757936BA8B84F3B40F740C55A5F99580E6ECF11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -285,7 +285,7 @@ public class TCMInventoryMasterService {
             maxplus = max + 1;
         }
         List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus);
-        if (!tList.isEmpty() && max > 0 && tList.size() > max) {
+        if (tList != null && max > 0 && tList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
             tList.subList(max, tList.size()).clear();
@@ -1362,7 +1362,7 @@ public class TCMInventoryMasterService {
         }
 
         List<ViewTransactionDTO> transactionList = tcmInventoryDAO.getViewTransactionQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, maxplus);
-        if (!transactionList.isEmpty() && max > 0 && transactionList.size() > max) {
+        if (transactionList != null && max > 0 && transactionList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
             transactionList.subList(max, transactionList.size()).clear();
@@ -1384,7 +1384,7 @@ public class TCMInventoryMasterService {
         }
 
         List<ViewAllocationDTO> viewAllocationList = tcmInventoryDAO.getViewAllocationQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, maxplus);
-        if (!viewAllocationList.isEmpty() && max > 0 && viewAllocationList.size() > max) {
+        if (viewAllocationList != null && max > 0 && viewAllocationList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
             viewAllocationList.subList(max, viewAllocationList.size()).clear();

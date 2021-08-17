@@ -1,4 +1,4 @@
-// LINT_TAG F0ABD822A172096798D93E12AB15958C10E7BD882685879B7314585EB47697FD
+// LINT_TAG 7623A70BE6B4208E2B2E7508C56C776028656B586D3CB6D07AAD99EB3F484F7F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1742,7 +1742,7 @@ public class ManufacturingPlanService {
         }
 
         List<ManufacturingPlanDTO> manufacturinPlanList = manufacturingPlanDAO.getManufacturingPlanQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, request.getRadioChoice(), maxplus);
-        if (!manufacturinPlanList.isEmpty() && max > 0 && manufacturinPlanList.size() > max) {
+        if (manufacturinPlanList != null && max > 0 && manufacturinPlanList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
             manufacturinPlanList.subList(max, manufacturinPlanList.size()).clear();

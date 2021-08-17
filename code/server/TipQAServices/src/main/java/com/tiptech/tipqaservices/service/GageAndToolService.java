@@ -1,4 +1,4 @@
-// LINT_TAG 151F2C85176715B5E3446BB9B83DFC2F75421D1DD82702811370C74C9E2EC2D3
+// LINT_TAG BCD84B631778F329FD6E492F79740CE8F385AD7639A8B989645B9B288C43FF47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -894,17 +894,12 @@ public class GageAndToolService {
 
         Iterator it = optMap.entrySet().iterator();
         QueryOptionsDTO qOpt;
-        boolean exceedMaxLimit = false;
         while(it.hasNext()) {
             Map.Entry pair = (Map.Entry)it.next();
             if("C".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
                 List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtCustTrans(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
-                if (!interim.isEmpty() && max > 0 && interim.size() > max) {
-                    exceedMaxLimit = true;
-                    interim.subList(max, interim.size()).clear();
-                }
             }
             if("E".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
@@ -915,31 +910,19 @@ public class GageAndToolService {
                 
                 List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtToolUse(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
-                if (!interim.isEmpty() && max > 0 && interim.size() > max) {
-                    exceedMaxLimit = true;
-                    interim.subList(max, interim.size()).clear();
-                }
             }
             if("S".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
                 List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtVendUse(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
-                if (!interim.isEmpty() && max > 0 && interim.size() > max) {
-                    exceedMaxLimit = true;
-                    interim.subList(max, interim.size()).clear();
-                }
             }
             if("T".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
                 List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtTransUse(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
-                if (!interim.isEmpty() && max > 0 && interim.size() > max) {
-                    exceedMaxLimit = true;
-                    interim.subList(max, interim.size()).clear();
-                }
             }
         }
-        if (exceedMaxLimit) {
+        if (!interim.isEmpty() && max > 0 && interim.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
         }
@@ -947,6 +930,9 @@ public class GageAndToolService {
         // we get all records that matches the current business unit and other join conditions.
         // Post processing based on the query field is required in such cases to properly show the query result.
         List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(interim, qOptions);
+        if (max > 0 && postProcssedResult.size() > max) {
+            postProcssedResult.subList(max, postProcssedResult.size()).clear();
+        }
         response.setRecords(postProcssedResult);
 
         return response;

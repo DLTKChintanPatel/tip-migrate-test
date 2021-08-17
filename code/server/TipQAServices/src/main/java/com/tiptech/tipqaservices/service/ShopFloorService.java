@@ -1,4 +1,4 @@
-// LINT_TAG 2F6AF797B09EE41D4887959AD41EAD88BBFD34418154321E7FFBD09FB46ED8A
+// LINT_TAG 1D45E011322421A9834C2A7A755BE61945F4F88D49163A4FC31FB3ACF4233801
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -573,10 +573,9 @@ public class ShopFloorService {
         List<SFEWorkOrderDTO> res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
 
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
-        if (!res.isEmpty() && max > 0 && res.size() > max) {
+        if (res != null && max > 0 && res.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-            res.subList(max, res.size()).clear();
         }
 
         List<SFEWorkOrderDTO> pass = new ArrayList<>();
@@ -585,6 +584,9 @@ public class ShopFloorService {
             if ( !exportLicenseSvc.exportRestricted( rec.getPartNumber(), "", Boolean.TRUE ) ) {
                 pass.add( rec );
             }
+        }
+        if (max > 0 && pass.size() > max) {
+            pass.subList(max, pass.size()).clear();
         }
         // TODO handle project control here??
 
@@ -931,6 +933,12 @@ public class ShopFloorService {
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
         List<SFETraceableItemDTO> res = shopFloorDAO.getTraceableItemList( userInfo.getLoginId(), buList, customer, qOptions, maxplus );
+        SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
+
+        if (res != null && max > 0 && res.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
 
         List<SFETraceableItemDTO> pass = new ArrayList<>();
 
@@ -942,10 +950,7 @@ public class ShopFloorService {
 
         // TODO handle project control here??
         // Done, send the result
-        SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
-        if (!pass.isEmpty() && max > 0 && pass.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        if (max > 0 && pass.size() > max) {
             pass.subList(max, pass.size()).clear();
         }
         response.setList( pass );
