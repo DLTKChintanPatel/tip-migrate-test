@@ -1,4 +1,4 @@
-// LINT_TAG 9253B03011ECA30D643E95FDFA14E988212373B29544EF034152A2344EF48CDE
+// LINT_TAG 1E059D826E5D7243DE3F0BF32FF09828F3224D8C0DCA9C25EE71BAC7C5AA2803
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1760,8 +1760,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             }
 
             scope.$watchCollection( function ( scope_ ) {
-                return scope_.settings
-                ;
+                return scope_.settings;
             },
             function ( newValue, oldValue, scope_ ) {
                 if ( newValue && !angular.equals(newValue, oldValue) ) {

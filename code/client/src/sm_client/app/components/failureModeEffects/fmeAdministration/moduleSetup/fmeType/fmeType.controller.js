@@ -1,4 +1,4 @@
-// LINT_TAG 30DCB223C4A56C64E9BEB57952BBE2EB71781079D708679C5B9065874DA5E2CB
+// LINT_TAG 9C32B121D4218D79A8A85CD17E2DE408C8B08A174296B18442F11098B7A1C53
 'use strict';
 
 import $log from 'hlog';
@@ -17,6 +17,7 @@ class FmeTypeController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
+        this.hasSavedAttachmentBars = false;
         this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {
@@ -421,6 +422,16 @@ class FmeTypeController extends ComponentController {
                 if (shouldPreventStateChange) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.$state.current.name.includes('fmetypecomments')) {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(goingToState, goingToStateParams);
+                        });
+                    }
                 }
                 if (!super.getGoingToState().includes("app.fmetype")) {
                     this.domain.fmeTypeGridData = [];
