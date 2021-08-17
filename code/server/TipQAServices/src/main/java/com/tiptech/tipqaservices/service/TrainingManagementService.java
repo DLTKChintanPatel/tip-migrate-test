@@ -1,4 +1,4 @@
-// LINT_TAG F33B3A16703A3EB48781979543E0EDEB9A05DCF03E87E08C089B199D8CC132D9
+// LINT_TAG BC8B06C1A1429B53243780184C258F3780059E1D295B794B006DF1C340E28ED7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1425,12 +1425,6 @@ public class TrainingManagementService {
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if (max > 0) {
-            maxplus = max + 1;
-        }
         String rs = null;
         if(StringUtils.isEmpty(req.getrStatus())) {
             rs = "A";
@@ -1438,12 +1432,7 @@ public class TrainingManagementService {
             rs = req.getrStatus();
         }
         
-        List<TmCourseTemplates> tlist = trainingManagementDAO.queryTmCourseTemplates(buList, qOptions, rs, maxplus);
-        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-            tlist.subList(max, tlist.size()).clear();
-        }
+        List<TmCourseTemplates> tlist = trainingManagementDAO.queryTmCourseTemplates(buList, qOptions, rs);
 
         response.setCourseTemplates(tlist);
         return response;

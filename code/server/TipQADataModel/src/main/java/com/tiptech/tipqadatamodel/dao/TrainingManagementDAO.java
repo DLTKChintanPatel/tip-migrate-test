@@ -1,4 +1,4 @@
-// LINT_TAG 34C77EA9653D36C191C867CCF56204B0512EB6F47D81FCE96B9A5AAFC910A69B
+// LINT_TAG 5DAF9EBFEC537E39FD7D8C745B9A01F4C3C682996CCD542BEDEB3C5DC20F7611
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -831,7 +831,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return new TmJobCodeToSkillLevelRelationDetailsDTO(element);
     }
     
-    public List<TmCourseTemplates> queryTmCourseTemplates(List<String> buList, QueryOptionsDTO qOptions, String rStatus, int limit) {
+    public List<TmCourseTemplates> queryTmCourseTemplates(List<String> buList, QueryOptionsDTO qOptions, String rStatus) {
         StringBuilder sql = new StringBuilder(6144);
         sql.append("SELECT ");
         sql.append("TM_COURSE_TEMPLATES.ACTUAL_COST, \n");
@@ -888,9 +888,6 @@ public class TrainingManagementDAO extends BaseDAO {
         query.setParameter("busUnit", buList.get(0));
         if(StringHelper.stringListHasSubstring(qOptions.getCriteria(), "buList")) {
             query.setParameterList("buList", buList);
-        }
-        if (limit > 0) {
-            query.setMaxResults(limit);
         }
         
         Map<String, List> vars = qOptions.getLists();
