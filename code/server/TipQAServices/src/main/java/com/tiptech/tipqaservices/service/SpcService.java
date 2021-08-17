@@ -1,4 +1,4 @@
-// LINT_TAG B6D4009492C8FBDDCFEABC605C4333351D6065D3C73966D923879B85655448C2
+// LINT_TAG 7AA44D408EB45420020D8517C40128D75B2CE94CE32A40CB19D1E5CF84A7AC1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateRequestDTO;
@@ -309,7 +310,7 @@ public class SpcService {
         SpcSetupDTO setup = setups.get(0);
         for(int i = 0; i < request.getMeasures().size(); i++) {
             BigDecimal measure = request.getMeasures().get(i);
-            boolean endSubgroup = i < request.getMeasures().size() - 1;
+            boolean endSubgroup = i == request.getMeasures().size() - 1;
             if (!isNull(criterion) && (criterion.getSpecMax() != null && criterion.getSpecMin() != null && criterion.getSpecMin().compareTo(criterion.getSpecMax()) <= 0)) {
                 long critSn = criterion.getCritSn();
                 spcDAO.registerNumResult(businessUnit, sessionSn, critSn, measure);
@@ -452,6 +453,9 @@ public class SpcService {
                     executeWecoTests(subgroupsXbar, xbarBar, xbarSigma, setup, wecoResults, false);
                     executeWecoTests(subgroupsRange, Rbar, rangeSigma, setup, wecoResults, true);
                     sendWecoEmails(session, criterion, setup, wecoResults);
+                    for (SpcWecoResult wecoResult1 : wecoResults) {
+                        spcDAO.updateSaveWecoResult(wecoResult1);
+                    }
                 }
                 SpcNumResultRegisterResponseDTO measureResponse = new SpcNumResultRegisterResponseDTO();
                 results = spcDAO.listResults(businessUnit, sessionSn, critSn, 1);
@@ -688,64 +692,58 @@ public class SpcService {
         List<String> events = new ArrayList<>();
         SpcWecoResult lastWecoResult = wecoResults.get(wecoResults.size() - 1);
         if ("T".equals(lastWecoResult.getXbar1OutsideZoneA())) {
-            events.add("XBAR_WECO_1_OUTSIDE_ZONE_A");
+            events.add("A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT");
         }
         if ("T".equals(lastWecoResult.getXbar2Of3SuccInZoneA())) {
-            events.add("XBAR_WECO_2_OF_3_SUCC_IN_ZONE_A");
+            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE");
         }
         if ("T".equals(lastWecoResult.getXbar4Of5SuccInZoneB())) {
-            events.add("XBAR_WECO_4_OF_5_SUCC_IN_ZONE_B");
+            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE");
         }
         if ("T".equals(lastWecoResult.getXbar8SuccInZoneC())) {
-            events.add("XBAR_WECO_8_SUCC_IN_ZONE_C");
+            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND");
         }
         if ("T".equals(lastWecoResult.getXbar9SuccInZoneC())) {
-            events.add("XBAR_WECO_9_SUCC_IN_ZONE_C");
+            events.add("NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND");
         }
         if ("T".equals(lastWecoResult.getXbar6ConsTrend())) {
-            events.add("XBAR_WECO_6_CONS_TREND");
+            events.add("SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN");
         }
         if ("T".equals(lastWecoResult.getXbar14ConsAlt())) {
-            events.add("XBAR_WECO_14_CONS_ALT");
+            events.add("FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN");
         }
         if ("T".equals(lastWecoResult.getXbar8ConsNotInZoneC())) {
-            events.add("XBAR_WECO_8_CONS_NOT_IN_ZONE_C");
-        }
-        if ("T".equals(lastWecoResult.getXbar8ConsNotInZoneC())) {
-            events.add("XBAR_WECO_8_CONS_NOT_IN_ZONE_C");
+            events.add("MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getXbar15ConsInZoneC())) {
-            events.add("XBAR_WECO_15_CONS_IN_ZONE_C");
+            events.add("MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getRange1OutsideZoneA())) {
-            events.add("RANGE_WECO_1_OUTSIDE_ZONE_A");
+            events.add("A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT");
         }
         if ("T".equals(lastWecoResult.getRange2Of3SuccInZoneA())) {
-            events.add("RANGE_WECO_2_OF_3_SUCC_IN_ZONE_A");
+            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE");
         }
         if ("T".equals(lastWecoResult.getRange4Of5SuccInZoneB())) {
-            events.add("RANGE_WECO_4_OF_5_SUCC_IN_ZONE_B");
+            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE");
         }
         if ("T".equals(lastWecoResult.getRange8SuccInZoneC())) {
-            events.add("RANGE_WECO_8_SUCC_IN_ZONE_C");
+            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND");
         }
         if ("T".equals(lastWecoResult.getRange9SuccInZoneC())) {
-            events.add("RANGE_WECO_9_SUCC_IN_ZONE_C");
+            events.add("NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND");
         }
         if ("T".equals(lastWecoResult.getRange6ConsTrend())) {
-            events.add("RANGE_WECO_6_CONS_TREND");
+            events.add("SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN");
         }
         if ("T".equals(lastWecoResult.getRange14ConsAlt())) {
-            events.add("RANGE_WECO_14_CONS_ALT");
+            events.add("FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN");
         }
         if ("T".equals(lastWecoResult.getRange8ConsNotInZoneC())) {
-            events.add("RANGE_WECO_8_CONS_NOT_IN_ZONE_C");
-        }
-        if ("T".equals(lastWecoResult.getRange8ConsNotInZoneC())) {
-            events.add("RANGE_WECO_8_CONS_NOT_IN_ZONE_C");
+            events.add("MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getRange15ConsInZoneC())) {
-            events.add("RANGE_WECO_15_CONS_IN_ZONE_C");
+            events.add("MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C");
         }
         if (!events.isEmpty()) {
             if ("FROMRI".equals(session.getMachine()) && "T".equals(setup.getSendRiViolationEmail())) {
@@ -1055,13 +1053,13 @@ public class SpcService {
     }
 
     private void sendEmail(String recipient, List<String> events, SpcSession session, SpcCriteria criterion) {
-        StringJoiner eventJoiner = new StringJoiner(" ");
+        StringJoiner eventJoiner = new StringJoiner("\n");
         for (String event : events) {
-            eventJoiner.add(event);
+            eventJoiner.add(PropertyUtil.getString(event));
         }
         String criterionInfo = !isNull(criterion.getCritCode()) ? criterion.getCritCode() : ((Long) criterion.getCritSn()).toString();
         try {
-            emailService.createEmailRecord(null, criterionInfo + " " + session.getSessionSn(), "SPC", recipient, eventJoiner.toString(),
+            emailService.createEmailRecord(null, criterionInfo + " " + session.getSessionSn(), null, recipient, eventJoiner.toString(),
                     userInfo.getLoginId(), criterion.getBusinessUnit(), "", new ArrayList<>(),
                     "", 0, 0, null, null, null, null, false, false, "", "", "", null, null, null);
         } catch (Exception e) {
