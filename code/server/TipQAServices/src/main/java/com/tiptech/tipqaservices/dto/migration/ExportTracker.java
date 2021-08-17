@@ -1,4 +1,4 @@
-// LINT_TAG 86DC060DE3889E7BBE7303A294868C90E0B82F2EFD6ECAD7A3F6EB366AC914E4
+// LINT_TAG 7A7AFC1AFAF09EBAD6033B4BDCBA9EF09D564FE50BD739ACDC60DF98A93F9A0
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -55,6 +55,11 @@ public class ExportTracker {
     private Set<String> chProcessReportSet = new HashSet<>();
     private Set<String> chProductGroupSet = new HashSet<>();
     private Set<String> chProductSubgroupSet = new HashSet<>();
+    private Set<String> dispCodeSet = new HashSet<>();
+    private Set<String> programCodeSet = new HashSet<>();
+    private Set<String> locationCodeSet = new HashSet<>();
+    private Set<String> standardDispSet = new HashSet<>();
+    private Set<String> ncProcessReportSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -444,5 +449,45 @@ public class ExportTracker {
 
     public void setChProductSubgroupSet(Set<String> chProductSubgroupSet) {
         this.chProductSubgroupSet = chProductSubgroupSet;
+    }
+
+    public Set<String> getDispCodeSet() {
+        return dispCodeSet;
+    }
+
+    public void setDispCodeSet(Set<String> dispCodeSet) {
+        this.dispCodeSet = dispCodeSet;
+    }
+
+    public Set<String> getProgramCodeSet() {
+        return programCodeSet;
+    }
+
+    public void setProgramCodeSet(Set<String> programCodeSet) {
+        this.programCodeSet = programCodeSet;
+    }
+
+    public Set<String> getLocationCodeSet() {
+        return locationCodeSet;
+    }
+
+    public void setLocationCodeSet(Set<String> locationCodeSet) {
+        this.locationCodeSet = locationCodeSet;
+    }
+
+    public Set<String> getStandardDispSet() {
+        return standardDispSet;
+    }
+
+    public void setStandardDispSet(Set<String> standardDispSet) {
+        this.standardDispSet = standardDispSet;
+    }
+
+    public Set<String> getNcProcessReportSet() {
+        return ncProcessReportSet;
+    }
+
+    public void setNcProcessReportSet(Set<String> ncProcessReportSet) {
+        this.ncProcessReportSet = ncProcessReportSet;
     }
 }

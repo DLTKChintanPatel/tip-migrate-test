@@ -1,4 +1,4 @@
-// LINT_TAG C9BE72063B97BC8FEF835EDD74D8F5D49112A4F23864EF42BB3E1937CDAEC3FC
+// LINT_TAG B4F745B633C587B4048091D728C1B181F56DDEC38B3E0D27CC45E60FEF4FF5BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,12 +10,8 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
-
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -28,12 +24,16 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author mob
  */
 
 @Repository(value = "ProgramDAO")
+@Transactional
 public class ProgramDAO extends BaseDAO {
     
     @Transactional
@@ -246,5 +246,11 @@ public class ProgramDAO extends BaseDAO {
 
         return response;
     }
-    
+
+    public List<GProgramCode> getGProgramCodeList(List<String> codes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "programCode", codes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GProgramCode.class, conditions);
+    }
 }

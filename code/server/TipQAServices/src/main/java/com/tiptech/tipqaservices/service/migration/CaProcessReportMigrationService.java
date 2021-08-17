@@ -1,4 +1,4 @@
-// LINT_TAG 14B883F4D19786230E9755198A11D7C67F39ACF598820CA52D529C84C3A0109E
+// LINT_TAG 46C00F472BEAC01D68AC5D783599BE4B8692D7E2AF3B93254901D7D2FD07FABA
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -38,8 +38,7 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
     @Autowired
     private UserInfo userInfo;
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> reportTypes, List<String> businessUnitList) {
-        boolean success = true;
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> reportTypes, List<String> businessUnitList) {
         Set<String> filteredReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getCaProcessReportSet().contains(reportType)).collect(Collectors.toSet());
         if (!filteredReportTypes.isEmpty()) {
             try {
@@ -49,17 +48,16 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
                     getAndSetAllMemoTexts(caProcessReport);
                     resultantMigrationDTO.getCaProcessReportList().add(caProcessReport);
                     filteredReportTypes.remove(caProcessReport.getCaRptType());
-                    exportTracker.logExportSuccess(recordType, caProcessReport.getCaRptType() + ", CA");
+                    exportTracker.logExportSuccess(recordType, caProcessReport.getCaRptType());
                 }
                 for (String reportType : filteredReportTypes) {
-                    exportTracker.logExportFailure(recordType, reportType + ", CA", null);
+                    exportTracker.logExportFailure(recordType, reportType, null);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(CA)", String.join(", ", filteredReportTypes), ex);
-                success = false;
+                exportTracker.logExportFailure(recordType, String.join(", ", filteredReportTypes), ex);
+                throw ex;
             }
         }
-        return success;
     }
 
     private void getAndSetAllMemoTexts(CaProcessReport caProcessReport) {

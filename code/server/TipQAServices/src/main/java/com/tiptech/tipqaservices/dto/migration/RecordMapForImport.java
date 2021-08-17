@@ -1,4 +1,4 @@
-// LINT_TAG 314781312FDC4745286CC32334CF1698D4FBCE8287140B72A7AB0C64867F7AC5
+// LINT_TAG 27E5236272B6FEA2B154372AC0CF00B8567F5B03995B699E84A8821AA740254A
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -18,16 +18,23 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
+import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
+import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
@@ -73,6 +80,13 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<GSampleLevelMigrationDTO>> gSampleLevelMap = new HashMap<>();
     private Map<String, RecordAndStatus<GDefectCodes>> defectCodesMap = new HashMap<>();
     private Map<String, RecordAndStatus<GClassCode>> classCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GComplaintCode>> complaintCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GDispCodes>> dispCodesMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GProgramCode>> programCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GLocationCodes>> locationCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GStandardDisp>> standardDispMap = new HashMap<>();
+    private Map<String, RecordAndStatus<NcProcessReport>> ncProcessReportMap = new HashMap<>();
+    private Map<String, RecordAndStatus<SrQICCodes>> srQicCodesMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -375,5 +389,61 @@ public class RecordMapForImport {
 
     public void setClassCodeMap(Map<String, RecordAndStatus<GClassCode>> classCodeMap) {
         this.classCodeMap = classCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GComplaintCode>> getComplaintCodeMap() {
+        return complaintCodeMap;
+    }
+
+    public void setComplaintCodeMap(Map<String, RecordAndStatus<GComplaintCode>> complaintCodeMap) {
+        this.complaintCodeMap = complaintCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GDispCodes>> getDispCodesMap() {
+        return dispCodesMap;
+    }
+
+    public void setDispCodesMap(Map<String, RecordAndStatus<GDispCodes>> dispCodesMap) {
+        this.dispCodesMap = dispCodesMap;
+    }
+
+    public Map<String, RecordAndStatus<GProgramCode>> getProgramCodeMap() {
+        return programCodeMap;
+    }
+
+    public void setProgramCodeMap(Map<String, RecordAndStatus<GProgramCode>> programCodeMap) {
+        this.programCodeMap = programCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GLocationCodes>> getLocationCodeMap() {
+        return locationCodeMap;
+    }
+
+    public void setLocationCodeMap(Map<String, RecordAndStatus<GLocationCodes>> locationCodeMap) {
+        this.locationCodeMap = locationCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GStandardDisp>> getStandardDispMap() {
+        return standardDispMap;
+    }
+
+    public void setStandardDispMap(Map<String, RecordAndStatus<GStandardDisp>> standardDispMap) {
+        this.standardDispMap = standardDispMap;
+    }
+
+    public Map<String, RecordAndStatus<NcProcessReport>> getNcProcessReportMap() {
+        return ncProcessReportMap;
+    }
+
+    public void setNcProcessReportMap(Map<String, RecordAndStatus<NcProcessReport>> ncProcessReportMap) {
+        this.ncProcessReportMap = ncProcessReportMap;
+    }
+
+    public Map<String, RecordAndStatus<SrQICCodes>> getSrQicCodesMap() {
+        return srQicCodesMap;
+    }
+
+    public void setSrQicCodesMap(Map<String, RecordAndStatus<SrQICCodes>> srQicCodesMap) {
+        this.srQicCodesMap = srQicCodesMap;
     }
 }

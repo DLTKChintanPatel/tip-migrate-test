@@ -1,4 +1,4 @@
-// LINT_TAG 62D9D2345BF6328617E3CE151DA86D2BE976B287D6D75D044BC3BC43D63DCD2
+// LINT_TAG 4FD4374B5C0D81DF85A7B77ACE3218913300D3F886B1D5E07E9B5684DFF9AD91
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -22,15 +22,20 @@ import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
@@ -86,6 +91,11 @@ public class ResultantMigrationDTO {
     private List<ChProcessReport> chProcessReportList = new ArrayList<>();
     private List<ChProductGroup> chProductGroupList = new ArrayList<>();
     private List<ChProductSubgroup> chProductSubgroupList = new ArrayList<>();
+    private List<GDispCodes> gDispCodesList = new ArrayList<>();
+    private List<GProgramCode> gProgramCodeList = new ArrayList<>();
+    private List<GLocationCodes> gLocationCodesList = new ArrayList<>();
+    private List<GStandardDisp> gStandardDispList = new ArrayList<>();
+    private List<NcProcessReport> ncProcessReportList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -445,5 +455,45 @@ public class ResultantMigrationDTO {
 
     public void setChProductSubgroupList(List<ChProductSubgroup> chProductSubgroupList) {
         this.chProductSubgroupList = chProductSubgroupList;
+    }
+
+    public List<GDispCodes> getgDispCodesList() {
+        return gDispCodesList;
+    }
+
+    public void setgDispCodesList(List<GDispCodes> gDispCodesList) {
+        this.gDispCodesList = gDispCodesList;
+    }
+
+    public List<GProgramCode> getgProgramCodeList() {
+        return gProgramCodeList;
+    }
+
+    public void setgProgramCodeList(List<GProgramCode> gProgramCodeList) {
+        this.gProgramCodeList = gProgramCodeList;
+    }
+
+    public List<GLocationCodes> getgLocationCodesList() {
+        return gLocationCodesList;
+    }
+
+    public void setgLocationCodesList(List<GLocationCodes> gLocationCodesList) {
+        this.gLocationCodesList = gLocationCodesList;
+    }
+
+    public List<GStandardDisp> getgStandardDispList() {
+        return gStandardDispList;
+    }
+
+    public void setgStandardDispList(List<GStandardDisp> gStandardDispList) {
+        this.gStandardDispList = gStandardDispList;
+    }
+
+    public List<NcProcessReport> getNcProcessReportList() {
+        return ncProcessReportList;
+    }
+
+    public void setNcProcessReportList(List<NcProcessReport> ncProcessReportList) {
+        this.ncProcessReportList = ncProcessReportList;
     }
 }

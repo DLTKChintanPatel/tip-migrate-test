@@ -1,4 +1,4 @@
-// LINT_TAG 5C0B0E6ED4C0068F82FF6320F24EDCEA5F090DADEC3A4A4DF9B48AEDEA023ACE
+// LINT_TAG B3FAD903984FE4E35AE96CE47C5E2A90EC56FBBD2E217BBF97D2979DF29A08A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
@@ -38,8 +38,8 @@ public class ChSourceMigrationService extends BaseMigrationService {
     @Autowired
     UserInfo userInfo;
 
-    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker resultantExportSet, ExportTracker exportTracker, Set<String> chSourceCodeList, List<String> businessUnitList) {
-        chSourceCodeList = chSourceCodeList.stream().filter(chSourceCode -> !resultantExportSet.getChSourceCodeSet().contains(chSourceCode)).collect(Collectors.toSet());
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> chSourceCodeList, List<String> businessUnitList) {
+        chSourceCodeList = chSourceCodeList.stream().filter(chSourceCode -> !exportTracker.getChSourceCodeSet().contains(chSourceCode)).collect(Collectors.toSet());
         if (!chSourceCodeList.isEmpty()) {
             try {
                 List<ChSource> chSourceObjList = chSourceDAO.getChSourceCodeList(new ArrayList<>(chSourceCodeList), businessUnitList);
