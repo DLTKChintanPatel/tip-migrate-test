@@ -1,4 +1,4 @@
-// LINT_TAG C8F3CDD74D7AAAE8B91D8A37A45CC5CE6884EB91F6438B136E6BF3D7F852F174
+// LINT_TAG E4F6C5EAA627F7A4D4CD8AF98D5D4FAA54B9DB52F2D715376E3F82E501A7AB55
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -64,16 +64,18 @@ class OperationFindFormController extends ComponentController {
                 "name": this.vari[0].SIMPLE_PF_INSPECT
             };
             this.methodTypes.push( item );
-            item = {
-                "id":   "N",
-                "name": this.vari[0].NORMAL_MANUFACTURING
-            };
-            this.methodTypes.push( item );
-            item = {
-                "id":   "P",
-                "name": this.vari[0].PARENT_OPERATION
-            };
-            this.methodTypes.push( item );
+            if (!(lookupParams.filterByOpMethod && lookupParams.filterByOpMethod.length > 0)) {
+                item = {
+                    "id":   "N",
+                    "name": this.vari[0].NORMAL_MANUFACTURING
+                };
+                this.methodTypes.push( item );
+                item = {
+                    "id":   "P",
+                    "name": this.vari[0].PARENT_OPERATION
+                };
+                this.methodTypes.push( item );
+            }
             item = {
                 "id":   null,
                 "name": ""
