@@ -1,4 +1,4 @@
-// LINT_TAG 8F1EF6B81C6C31CF7E4EFB9C39F30502ED9515400D5A93CCF04B75BC2E7F544A
+// LINT_TAG 6F06513213C7A14A8235C83C88257B7346B3E449FA5CDC4DCEFAD125331800B8
 /**
  * Base controller class
  */
@@ -2793,6 +2793,35 @@ class ComponentController {
         } else {
             this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
         }
+    }
+
+    commonLogoutEventListener() {
+        $log.info("tip:logout");
+        this.removeOrAddListeners(false);
+        let doLogout = this.cleanup("tip:logout");
+        if (angular.isUndefined(doLogout)) {
+            doLogout = true;
+        }
+        if (doLogout) {
+            this.logout(true);
+        } else {
+            this.springlogout();
+        }
+    }
+
+    /**
+     *
+     * @param {EventListener | Function} listener the callback that will be called on logout, if null/undefined then this.commonLogoutEventListener will be called
+     *
+     */
+    addLogoutEventListener(listener) {
+        MYSCOPE.get(this).$on('tip:logout', () => {
+            if (listener) {
+                listener();
+            } else {
+                this.commonLogoutEventListener();
+            }
+        });
     }
 
     isMessageTypeInfo(message, messageType, messageDialogBoxService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 11FB8AF358CAD6F6EA447C0A9894A051AA4CC022B6BE010536E8C7DD95C38895
+// LINT_TAG 6E76DE7C96F680D05A51AFB920634C34CCF7D237C74AB8CE19C4D9902A46F038
 'use strict';
 
 class Enums {
@@ -1799,6 +1799,11 @@ class Enums {
         //FME Subscription grid
         this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
         this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
+
+        this.LOCAL_STORAGE_KEYS = {
+            "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
+            "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
+        };
     }
 }
 

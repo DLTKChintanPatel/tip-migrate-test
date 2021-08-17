@@ -84,25 +84,25 @@
             </li>
             <li id="chEvaluation" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.userCanViewEvaluation">
                 <a id="tab_4" ng-attr-title="{{vm.vari[0].WATING_EVALUATION}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chevaluation"
-                    aria-controls="tab_disposition" role="tab">
+                    aria-controls="tab_disposition" role="tab"  ng-class="{strike:vm.domain.isTabDisabled('chEvaluation')}">
                         {{vm.vari[0].EVALUATION}}
                     </a>
             </li>
             <li id="chCauseCorrectiveAction" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.userCanViewCCA">
                 <a id="tab_4" ng-attr-title="{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chcausecorrectiveaction"
-                    aria-controls="tab_disposition" role="tab">
+                    aria-controls="tab_disposition" role="tab" ng-class="{strike:vm.domain.isTabDisabled('chCauseCorrectiveAction')}">
                         {{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}
                     </a>
             </li>
             <li id="chApprovals" role="presentation" ui-sref-active="active"  style="max-width:19em" ng-if="vm.domain.userCanViewApprovals">
                     <a id="tab_6" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chapprovals"
-                        aria-controls="tab_disposition" role="tab">
+                        aria-controls="tab_disposition" role="tab" ng-class="{strike:vm.domain.isTabDisabled('chApprovals')}">
                             {{vm.vari[0].APPROVALS}}
                         </a>
             </li>
             <li id="chClosure" role="presentation" ui-sref-active="active" style="max-width:8em" ng-if="vm.domain.userCanViewClosure">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" ui-sref="app.complainthandling.chclosure"
-                    aria-controls="tab_disposition" role="tab">
+                    aria-controls="tab_disposition" role="tab" ng-class="{strike:vm.domain.isTabDisabled('chClosure')}">
                         {{vm.vari[0].CLOSURE}}
                     </a>
             </li>
