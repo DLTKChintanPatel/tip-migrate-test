@@ -1,4 +1,4 @@
-// LINT_TAG 66B883EC5256D71F4F5D03C158ABECFC9FE1B8FA3A57ADF48192BD841E0D713E
+// LINT_TAG CEEF808FF01B1CFD7EDC72A5BD21187780430B7A69AF9FAE4A72CEA867512283
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -570,6 +570,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
+                                "readOnly":       !self.canEditOpStep(self, options.data),
                                 "onValueChanged": (e) => {
                                     if (!self.opRecordedEdited) {
                                         self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -589,8 +590,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 }
                 if ( col.dataField === 'workCenter' ) {
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'deptCode', false);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.Scope));
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'workCenter', false);
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform"  ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.Scope));
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -600,6 +601,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
+                                "readOnly":       !self.canEditOpStep(self, options.data),
                                 "onValueChanged": (e) => {
                                     if (!self.opRecordedEdited) {
                                         self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -631,7 +633,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 if (col.dataField === 'alternateGrp') {
                     col.cellTemplate = (container, options) => {
                         let additionalCondition = options.data.altOperation !== 'Y';
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'opControlInspection', additionalCondition);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'alternateGrp', additionalCondition);
                     };
                 }
                 if (col.dataField === 'stepOrderDesc') {
@@ -664,11 +666,6 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'routingSequenceId', false);
                     };
                 }
-                if (col.dataField === 'alternateGrp') {
-                    col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'alternateGrp', false);
-                    };
-                }
             });
         };
 
@@ -680,7 +677,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             };
 
             if ( e.parentType == 'dataRow' ) {
-                let canOpEditSpecInst = !self.domain.alwEditRouteInspStepOnly || self.domain.allowedOpMethods.includes(e.row.data.launchExternalType);
+                let canOpEditSpecInst = self.canEditOpStep(self, e.row.data);
                 if ( e.dataField == 'launchExternalType' ) {
                     e.editorElement.addClass( "uppercase" );
                     e.editorOptions.readOnly = !canOpEditSpecInst;
@@ -820,25 +817,25 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     };
                 } else if (e.dataField == 'opControlInspection') {
                     if (!canOpEditSpecInst || e.row.data.launchExternalType == 'P') {
-                        e.editorOptions.readOnly = true;
+                        e.editorOptions.disabled = true;
                         e.editorElement.addClass( "readonly" );
                     }
                     e.editorOptions.onValueChanged = (args) => this.onValueChangedForEditableCheckboxInStepGrid(e, args);
                 } else if (e.dataField == 'opControlManufacturing') {
                     if (!canOpEditSpecInst || e.row.data.launchExternalType == 'P') {
-                        e.editorOptions.readOnly = true;
+                        e.editorOptions.disabled = true;
                         e.editorElement.addClass( "readonly" );
                     }
                     e.editorOptions.onValueChanged = (args) => this.onValueChangedForEditableCheckboxInStepGrid(e, args);
                 } else if (e.dataField == 'opControlOsp') {
                     if (!canOpEditSpecInst || e.row.data.launchExternalType == 'P') {
-                        e.editorOptions.readOnly = true;
+                        e.editorOptions.disabled = true;
                         e.editorElement.addClass( "readonly" );
                     }
                     e.editorOptions.onValueChanged = (args) => this.onValueChangedForEditableCheckboxInStepGrid(e, args);
                 } else if (e.dataField == 'reworkStep') {
                     if (!canOpEditSpecInst || e.row.data.launchExternalType == 'P') {
-                        e.editorOptions.readOnly = true;
+                        e.editorOptions.disabled = true;
                         e.editorElement.addClass( "readonly" );
                     }
                     e.editorOptions.onValueChanged = (args) => this.onValueChangedForEditableCheckboxInStepGrid(e, args);
@@ -931,12 +928,15 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
     checkAndAddReadOnlyToCellTemplate(self, container, options, dataField, additionalCondition) {
         container.append(options.data[dataField]);
-        if ((self.domain.alwEditRouteInspStepOnly && !self.domain.allowedOpMethods.includes(options.data.launchExternalType)
-        || additionalCondition)) {
+        if (!self.canEditOpStep(self, options.data) || additionalCondition) {
             container.addClass('readonly');
         } else {
             container.removeClass('readonly');
         }
+    }
+
+    canEditOpStep(self, data) {
+        return !self.domain.alwEditRouteInspStepOnly || self.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
     }
 
     onValueChangedForEditableCheckboxInStepGrid(e, args) {
@@ -1035,8 +1035,12 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
-            self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
+            this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             datagrid.selectRows(this.selectedStep, false);
+            if (this.domain.alwEditRouteInspStepOnly
+                && !this.domain.allowedOpMethods.includes(this.selectedStep.launchExternalType)) {
+                return;
+            }
             this.findFormLoaded.workCenterFindForm = true;
             this.$timeout(() => {
                 openWorkCenterFindForm(this);
@@ -1068,6 +1072,10 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.selectedStep = this.gridKey;
             this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             datagrid.selectRows(this.selectedStep, false);
+            if (this.domain.alwEditRouteInspStepOnly
+                && !this.domain.allowedOpMethods.includes(this.selectedStep.launchExternalType)) {
+                return;
+            }
             this.findFormLoaded.departmentFindForm = true;
             this.$timeout(() => {
                 openDepartmentFindForm(this);
