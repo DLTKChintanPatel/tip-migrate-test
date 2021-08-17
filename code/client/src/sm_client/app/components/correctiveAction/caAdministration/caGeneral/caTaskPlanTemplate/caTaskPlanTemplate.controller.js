@@ -1,4 +1,4 @@
-// LINT_TAG BD4485AA6A862D187CE66B32369E07AC574DA70390CD7B6B87E4353703205E17
+// LINT_TAG A27F1A77ACB1563395BDD511DDD5E7C278483A7A28C97BDD71792BA53831D33
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,10 +35,9 @@ class CaTaskPlanTemplateController extends ComponentController {
                         angular.element('#generalTaskPlanWarningModal').modal('show');
                     } else {
                         this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
+                        this.Scope.$broadcast('TEMPLATE_NAME_CHANGED');
                         if (onClick) {
                             this.navigateToResultTab();
-                        } else {
-                            this.Scope.$broadcast('TEMPLATE_NAME_CHANGED');
                         }
                     }
                 });

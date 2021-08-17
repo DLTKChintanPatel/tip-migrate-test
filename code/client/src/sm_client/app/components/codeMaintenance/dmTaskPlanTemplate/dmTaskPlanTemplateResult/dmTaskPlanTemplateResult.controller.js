@@ -1,4 +1,4 @@
-// LINT_TAG 1D16CE1CB28732BF56BDE695258D0367316EC065A06BD8ED4E5364A67F8A6A55
+// LINT_TAG 3A0DD5E91149B73F13D7ACE53985B3DC2158F386DD7497FE9CD9F40D7E1A274D
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -44,8 +44,21 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
         let self = this;
-
+        if (!self.domain.screenReadOnly) {
+            if (self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.businessUnit != self.userData.businessUnit) {
+                self.screenIsReadOnlyforBU = true;
+            } else {
+                self.screenIsReadOnlyforBU = false;
+            }
+        }
         $scope.$on('DM_TASK_TEMPLATE_UPPER_RECORD_CHANGED', function (event, arg) {
+            if (!self.domain.screenIsViewOnly) {
+                if (self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.businessUnit != self.userData.businessUnit) {
+                    self.screenIsReadOnlyforBU = true;
+                } else {
+                    self.screenIsReadOnlyforBU = false;
+                }
+            }
             self.changeRecordTo(self.domain.currentSelectedRecord);
             if (!self.objectIsEmpty(self.domain.currentSelectedRecord) && self.objectIsEmpty(self.domain.originalRelationData[self.domain.currentSelectedRecord.templateName])) {
                 self.loadData();
@@ -338,6 +351,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 row.cancel = true;
             } else if (row.rowType == 'data' && row.column.dataField == 'assignTo') {
                 row.component.columnOption("assignTo", "allowEditing", row.data.header == 'F');
+            } else if (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
+                row.cancel = true;
             } else {
                 this.domain.currentSelectedRelation = row.data;
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
@@ -431,7 +446,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' ) && !self.screenIsReadOnlyforBU) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -449,7 +464,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                     this.refreshDataGrid();
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' )) {
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' ) && !self.screenIsReadOnlyforBU) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
@@ -869,12 +884,12 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     allowNext() {
         let index = this.domain.currentRelationGridResults.indexOf(this.domain.currentSelectedRelation);
-        return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index != this.domain.currentRelationGridResults.length - 1;
+        return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index != this.domain.currentRelationGridResults.length - 1 && !this.screenIsReadOnlyforBU && !!self.domain.screenIsViewOnly;
     }
 
     allowPrev() {
         let index = this.domain.currentRelationGridResults.indexOf(this.domain.currentSelectedRelation);
-        return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index;
+        return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index && !this.screenIsReadOnlyforBU && !self.domain.screenIsViewOnly;
     }
 
     getEditorConfig() {
