@@ -3729,7 +3729,9 @@ public class InterfaceToTipQaDataService {
                 pickList.setSerialNumber(null);
             }
 
-            if(lotCodeCountMap.get(pickList.getLlComponentBomConfigId()) != null &&  lotCodeCountMap.get(pickList.getLlComponentBomConfigId()).size() > 1 || totalQtyIssued.compareTo(pickList.getQtyIssued()) != 0 ) {
+            if(
+                    (pickList.getLlComponentBomConfigId() != null && lotCodeCountMap.get(pickList.getLlComponentBomConfigId()) != null &&  lotCodeCountMap.get(pickList.getLlComponentBomConfigId()).size() > 1) ||
+                            (totalQtyIssued != null && pickList.getQtyIssued() != null && totalQtyIssued.compareTo(pickList.getQtyIssued()) != 0) ) {
                 pickList.setBatchLotCode(null);
             }
 
