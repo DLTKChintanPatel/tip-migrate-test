@@ -1,4 +1,4 @@
-// LINT_TAG D1E4B0613028DB4B0F27242F936F9454C1D17A82DAAF512F7A2DA880AB2BE331
+// LINT_TAG BD59A3F1349F3D22096FD1685F6A615566F6D7B0078191FA50C5C778A702D202
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
@@ -3578,7 +3579,8 @@ public class ValidationService {
             resultPair.isSuccessful = true;
         } else {
             CaCategory caCategory = correctiveActionDAO.getCaCategoryCode(value, businessUnitList);
-            resultPair.isSuccessful = (!isNull(caCategory) && value.equals(caCategory.getCaCategory()));
+            GCategory gCategoryforCa = correctiveActionDAO.getGCategoryCodeForCA(value, businessUnitList);
+            resultPair.isSuccessful = (!isNull(caCategory) && value.equals(caCategory.getCaCategory())) || (!isNull(gCategoryforCa) && value.equals(gCategoryforCa.getCategory()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Category Code", value);
             }
