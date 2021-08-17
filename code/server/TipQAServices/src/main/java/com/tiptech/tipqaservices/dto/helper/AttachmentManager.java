@@ -1,4 +1,4 @@
-// LINT_TAG 3118C1B9F14EB8184520E006507268E224F7496A953F7D19F8782C430B5E1C5D
+// LINT_TAG F771D255F3960CEDBD9DA20366CA401E1C475D102D128588B2F93C21ADEE4D63
 package com.tiptech.tipqaservices.dto.helper;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -52,6 +52,10 @@ public class AttachmentManager {
             result = attachments.get(idx);
         }
         return result;
+    }
+    
+    public List<AttachmentResponseDTO> getAttachmentList() {
+        return attachments;
     }
 
     public int size() {
