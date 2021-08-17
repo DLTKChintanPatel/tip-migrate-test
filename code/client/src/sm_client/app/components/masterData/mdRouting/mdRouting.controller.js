@@ -1,9 +1,10 @@
-// LINT_TAG 6EFA73E51420ABBC041B4534DC04D775508568BA536127F011EC4D0C63F297A1
+// LINT_TAG FF9E4494F82C4061989E4000F589E6D552562B732DEFA02176388245C0797D27
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 class mdRoutingController extends masterDataController {
     constructor ( dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
@@ -21,6 +22,10 @@ class mdRoutingController extends masterDataController {
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
+        }
+
+        if (!$state.previousState.name.includes("app.masterdata.mdrouting")) {
+            this.getSfePwadmin();
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
@@ -82,6 +87,25 @@ class mdRoutingController extends masterDataController {
                     }
                 });
         }
+    }
+
+    //get SFE PwAdmin Data
+    getSfePwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.mdRoutingService.getSfePwadmin(params)
+            .then(data => {
+                $log.info('get sfepwadmin: ', data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.sfePwAdmin = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfePwAdmin.alwEditRouteInspStepOnly", "F") == "T";
+                }
+            });
     }
 
     navigateToListTab() {
