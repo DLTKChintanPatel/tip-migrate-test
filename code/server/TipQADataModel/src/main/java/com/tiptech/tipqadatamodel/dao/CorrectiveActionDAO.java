@@ -1,4 +1,4 @@
-// LINT_TAG 4F25DFB0EED7E2783C085D2E0ACF47E38B359964D5389E289BAD7D66FFC319E7
+// LINT_TAG F6609FB743E2BE1689D79B369F93915855665368D35EE02B19E32B461903BE4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -4391,6 +4392,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(CaCategory.class, conditions);
+    }
+
+    public GCategory getGCategoryCodeForCA(String caCategory, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "category", caCategory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
+        return querySingle(GCategory.class, conditions);
     }
 
     public List<CaTaskPlanTemplateUpper> getCaTaskPlanTemplateUpperList(List<String> templateNameList, List<String> businessUnitList) {
