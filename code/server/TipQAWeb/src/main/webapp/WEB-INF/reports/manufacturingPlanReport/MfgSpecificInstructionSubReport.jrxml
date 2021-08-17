@@ -140,6 +140,7 @@
 		</band>
 		<band height="47">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{attachNames} != null && $F{attachNames}.size() >0]]></printWhenExpression>
 			<frame>
 				<reportElement x="0" y="0" width="752" height="46" uuid="08c8ea7a-c3b5-4988-84a7-045f7bbb7031"/>
 				<box>

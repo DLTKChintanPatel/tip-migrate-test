@@ -1,4 +1,4 @@
-// LINT_TAG 63D519E5E550A6AFC1B7885988D28FFC7F26EB07CF0F5A280DD15323A509BB4D
+// LINT_TAG 6966AE3C638396536C4878CFB874642E87A1A6773EB13F1A569AE5DBD5964FDD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -49,7 +49,6 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
@@ -143,7 +142,6 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -159,17 +157,11 @@ import javax.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.math.BigDecimal;
-import java.nio.file.Files;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -181,7 +173,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -3568,10 +3559,6 @@ public class ManufacturingPlanService {
         }
     }
 
-    private String getCurrentLocalDateTimeStamp() throws SQLException {
-        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
-    }
-
     public ReportResponseDTO generateManufacturingPlanReport(GetManufacturingPlanReportRequestDTO request) throws  Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -3582,55 +3569,18 @@ public class ManufacturingPlanService {
         List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
         AttachmentManager attachMgr = new AttachmentManager();
         ReportResponseDTO responsePdf = this.fillManufacturingPlanReport(compiledReportFilePath, request, attachmentList, attachMgr);
-        if (request.isIncludeAttachments() && attachMgr.size() > 0) {
-            String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "manufacturingPlanReport";
-            File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
-            String strDate = getCurrentLocalDateTimeStamp();
-            String zipFileName = "ManufacturingPlanReport";
-            String folderName = zipFileName + "_" + strDate;
-            String actualfolderPath = reportTempFolder + File.separator + folderName;
-            File file = new File(actualfolderPath);
-            if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-                //for (Map.Entry attach : attachmentsList.entrySet()) {
-                for (int i = 0; i < attachMgr.size(); i++) {
-                    try {
-                        OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + attachMgr.getNewName(i));
-                        AttachmentResponseDTO attach = attachMgr.getAttachment(i);
-                        if (attach != null && attach.getAttachment() != null) {
-                            attachOutStream.write(attach.getAttachment());
-                        }
-                        attachOutStream.close();
-                    } catch (FileNotFoundException fnfe) {
-                        fnfe.printStackTrace(); //File does not exist
-                    }
-                }
-                OutputStream pdfOutStream = new FileOutputStream(
-                        actualfolderPath + File.separator + responsePdf.getFilename());
-                if (responsePdf.getAttachment() != null) {
-                    pdfOutStream.write(responsePdf.getAttachment());
-                }
-                pdfOutStream.close();
-
-                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
-                reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
-                reportZip.close();
-                File zipFile = new File(actualfolderPath + ".zip");
-                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
-                response.setAttachment(zipByteArr);
-                response.setFilename(zipFileName + ".zip");
-                if (file.exists()) {
-                    FileUtils.forceDelete(file);
-                }
-                if (zipFile.exists()) {
-                    FileUtils.forceDelete(zipFile);
-                }
-            }
-        } else if (attachmentList.size() > 0) {
+        if (request.isIncludeAttachments() && (attachmentList.size() > 0 || attachMgr.size() > 0)) {
             ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
             reportToWrite.setReportResponse(responsePdf);
-            reportToWrite.setAttachmentList(attachmentList);
+            if (attachmentList.size() > 0) {
+                reportToWrite.setAttachmentList(attachmentList);
+            }
+            else if (attachMgr.size() > 0) {
+                reportToWrite.setAttachmentResponseList(attachMgr.getAttachmentList());
+                reportToWrite.setAttachResponseListAvailable(true);
+            }
             reportToWriteList.add(reportToWrite);
-            response = reportService.generateZipReport(reportToWriteList, "ManufacturingPlanReport", request.getBusinessUnit());
+            response = reportService.generateZipReport(reportToWriteList, "ManufacturingPlanReport", request.getBusinessUnit(), false);
         } else {
             response = responsePdf;
         }
@@ -4232,16 +4182,16 @@ public class ManufacturingPlanService {
             specInstructionsReportDTO.setDeleted(isDeleted);
             specInstructionsReportDTO.setIsWas(isWasValue);
             List<String> attachNames = new ArrayList<>();
-            if ( specInstructions.getAttachmentGrpViewable() > 0) {
+            if ( isInsertAttachment && specInstructions.getAttachmentGrpViewable() > 0) {
                 List<String> list = reportService.getAttachmentList(attachMgr,
                         new AttachmentRequestDTO("SN", "A", specInstructions.getAttachmentGrpViewable(), specInstructions.getBusinessUnit()),
-                        isInsertAttachment );
+                        true );
                 attachNames.addAll(list);
             }
-            if ( specInstructions.getAttachmentGrp() > 0) {
+            if ( isInsertAttachment && specInstructions.getAttachmentGrp() > 0) {
                 List<String> list = reportService.getAttachmentList(attachMgr,
                         new AttachmentRequestDTO("SN", "A", specInstructions.getAttachmentGrp(), specInstructions.getBusinessUnit()),
-                        isInsertAttachment );
+                        true );
                 attachNames.addAll(list);
             }
             specInstructionsReportDTO.setAttachNames(attachNames);
