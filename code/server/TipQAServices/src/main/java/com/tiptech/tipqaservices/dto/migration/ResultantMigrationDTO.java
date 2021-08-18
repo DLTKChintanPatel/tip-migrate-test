@@ -1,4 +1,4 @@
-// LINT_TAG 4FD4374B5C0D81DF85A7B77ACE3218913300D3F886B1D5E07E9B5684DFF9AD91
+// LINT_TAG C365BDCF2B6227C86586A10215DC82F4153B5EAD1E5845841FDA4C9636DA5286
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
+import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -36,10 +38,11 @@ import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
-import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
 import java.util.ArrayList;
@@ -53,7 +56,6 @@ public class ResultantMigrationDTO {
     private List<GCategory> gCategoryList = new ArrayList<>();
     private List<GCaCode> gCaCodeList = new ArrayList<>();
     private List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = new ArrayList<>();
-    private List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerList = new ArrayList<>();
     private List<GDefectLocation> gDefectLocationList = new ArrayList<>();
     private List<GApprGroups> apprGroupList = new ArrayList<>();
     private List<GApprGroupsToLoginRel> apprGroupsToLoginRelList = new ArrayList<>();
@@ -96,6 +98,11 @@ public class ResultantMigrationDTO {
     private List<GLocationCodes> gLocationCodesList = new ArrayList<>();
     private List<GStandardDisp> gStandardDispList = new ArrayList<>();
     private List<NcProcessReport> ncProcessReportList = new ArrayList<>();
+    private List<FmeProcessReport> fmeProcessReportList = new ArrayList<>();
+    private List<NcTaskCode> ncTaskCodeList = new ArrayList<>();
+    private List<GInspSkillClass> skillClassList = new ArrayList<>();
+    private List<SkillLevelMigrationDTO> skillLevelList = new ArrayList<>();
+    private List<TmTrainingType> tmTrainingTypeList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -151,14 +158,6 @@ public class ResultantMigrationDTO {
 
     public void setNcTaskPlanTemplateUpperList(List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList) {
         this.ncTaskPlanTemplateUpperList = ncTaskPlanTemplateUpperList;
-    }
-
-    public List<NcTaskPlanTemplateLower> getNcTaskPlanTemplateLowerList() {
-        return ncTaskPlanTemplateLowerList;
-    }
-
-    public void setNcTaskPlanTemplateLowerList(List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerList) {
-        this.ncTaskPlanTemplateLowerList = ncTaskPlanTemplateLowerList;
     }
 
     public List<GDefectLocation> getgDefectLocationList() {
@@ -495,5 +494,45 @@ public class ResultantMigrationDTO {
 
     public void setNcProcessReportList(List<NcProcessReport> ncProcessReportList) {
         this.ncProcessReportList = ncProcessReportList;
+    }
+
+    public List<FmeProcessReport> getFmeProcessReportList() {
+        return fmeProcessReportList;
+    }
+
+    public void setFmeProcessReportList(List<FmeProcessReport> fmeProcessReportList) {
+        this.fmeProcessReportList = fmeProcessReportList;
+    }
+
+    public List<NcTaskCode> getNcTaskCodeList() {
+        return ncTaskCodeList;
+    }
+
+    public void setNcTaskCodeList(List<NcTaskCode> ncTaskCodeList) {
+        this.ncTaskCodeList = ncTaskCodeList;
+    }
+
+    public List<GInspSkillClass> getSkillClassList() {
+        return skillClassList;
+    }
+
+    public void setSkillClassList(List<GInspSkillClass> skillClassList) {
+        this.skillClassList = skillClassList;
+    }
+
+    public List<SkillLevelMigrationDTO> getSkillLevelList() {
+        return skillLevelList;
+    }
+
+    public void setSkillLevelList(List<SkillLevelMigrationDTO> skillLevelList) {
+        this.skillLevelList = skillLevelList;
+    }
+
+    public List<TmTrainingType> getTmTrainingTypeList() {
+        return tmTrainingTypeList;
+    }
+
+    public void setTmTrainingTypeList(List<TmTrainingType> tmTrainingTypeList) {
+        this.tmTrainingTypeList = tmTrainingTypeList;
     }
 }

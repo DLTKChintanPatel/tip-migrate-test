@@ -1,4 +1,4 @@
-// LINT_TAG D51D8027E4D8C2C6062FCD5CB98537A9C741852487DD232430F86B0F9B3D4997
+// LINT_TAG 43313568C70F0D550A1BD41B29211C0C749A692E32EA47E096DE375000823011
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
@@ -27,7 +27,7 @@ public class BaseMigrationService {
             return false;
         } else {
             RecordAndStatus status = map.getOrDefault(key, new RecordAndStatus<>(null, MigrationEnums.MigrationStatus.FAIL));
-            return status.getStatus() == MigrationEnums.MigrationStatus.PASS;
+            return status.getStatus() != MigrationEnums.MigrationStatus.FAIL;
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 27E5236272B6FEA2B154372AC0CF00B8567F5B03995B699E84A8821AA740254A
+// LINT_TAG EA7695ADB8B36706C1DF464B01E24DE6B18C83BDBC54A1B5CCA22B74C2862DDC
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
+import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -34,8 +36,11 @@ import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
 import java.util.HashMap;
@@ -87,6 +92,12 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<GStandardDisp>> standardDispMap = new HashMap<>();
     private Map<String, RecordAndStatus<NcProcessReport>> ncProcessReportMap = new HashMap<>();
     private Map<String, RecordAndStatus<SrQICCodes>> srQicCodesMap = new HashMap<>();
+    private Map<String, RecordAndStatus<FmeProcessReport>> fmeProcessReportMap = new HashMap<>();
+    private Map<String, RecordAndStatus<NcTaskPlanTemplateUpper>> ncTaskPlanMap = new HashMap<>();
+    private Map<String, RecordAndStatus<NcTaskCode>> ncTaskCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GInspSkillClass>> skillClassMap = new HashMap<>();
+    private Map<String, RecordAndStatus<SkillLevelMigrationDTO>> skillLevelMap = new HashMap<>();
+    private Map<String, RecordAndStatus<TmTrainingType>> trainingTypeMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -445,5 +456,53 @@ public class RecordMapForImport {
 
     public void setSrQicCodesMap(Map<String, RecordAndStatus<SrQICCodes>> srQicCodesMap) {
         this.srQicCodesMap = srQicCodesMap;
+    }
+
+    public Map<String, RecordAndStatus<FmeProcessReport>> getFmeProcessReportMap() {
+        return fmeProcessReportMap;
+    }
+
+    public void setFmeProcessReportMap(Map<String, RecordAndStatus<FmeProcessReport>> fmeProcessReportMap) {
+        this.fmeProcessReportMap = fmeProcessReportMap;
+    }
+
+    public Map<String, RecordAndStatus<NcTaskPlanTemplateUpper>> getNcTaskPlanMap() {
+        return ncTaskPlanMap;
+    }
+
+    public void setNcTaskPlanMap(Map<String, RecordAndStatus<NcTaskPlanTemplateUpper>> ncTaskPlanMap) {
+        this.ncTaskPlanMap = ncTaskPlanMap;
+    }
+
+    public Map<String, RecordAndStatus<NcTaskCode>> getNcTaskCodeMap() {
+        return ncTaskCodeMap;
+    }
+
+    public void setNcTaskCodeMap(Map<String, RecordAndStatus<NcTaskCode>> ncTaskCodeMap) {
+        this.ncTaskCodeMap = ncTaskCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GInspSkillClass>> getSkillClassMap() {
+        return skillClassMap;
+    }
+
+    public void setSkillClassMap(Map<String, RecordAndStatus<GInspSkillClass>> skillClassMap) {
+        this.skillClassMap = skillClassMap;
+    }
+
+    public Map<String, RecordAndStatus<SkillLevelMigrationDTO>> getSkillLevelMap() {
+        return skillLevelMap;
+    }
+
+    public void setSkillLevelMap(Map<String, RecordAndStatus<SkillLevelMigrationDTO>> skillLevelMap) {
+        this.skillLevelMap = skillLevelMap;
+    }
+
+    public Map<String, RecordAndStatus<TmTrainingType>> getTrainingTypeMap() {
+        return trainingTypeMap;
+    }
+
+    public void setTrainingTypeMap(Map<String, RecordAndStatus<TmTrainingType>> trainingTypeMap) {
+        this.trainingTypeMap = trainingTypeMap;
     }
 }

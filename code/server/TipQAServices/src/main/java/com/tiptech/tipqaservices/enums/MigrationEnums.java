@@ -1,4 +1,4 @@
-// LINT_TAG 58600C54444F19DD818C285E606DC2DCB85AFDCCE3B2C6BEC3CFBAAC5FD2AD7B
+// LINT_TAG 989B1C1780D968324EF606E0F3EED7A3791A82DAFF0BAB6776477E30E9E6A429
 package com.tiptech.tipqaservices.enums;
 
 public final class MigrationEnums {
@@ -11,7 +11,6 @@ public final class MigrationEnums {
         GCategory("gcategory"),
         GCaCode("gcacode"),
         NcTaskPlanTemplateUpper("nctaskplantemplateupper"),
-        NcTaskPlanTemplateLower("nctaskplantemplatelower"),
         GDefectLocation("gdefectlocation"),
         GApprGroups("gapprgroups"),
         GApprGroupsToLoginRel("gapprgroupstologinrel"),
@@ -53,7 +52,12 @@ public final class MigrationEnums {
         GProgramCode("gprogramcode"),
         GLocationCodes("glocationcodes"),
         GStandardDisp("gstandarddisp"),
-        NcProcessReport("ncprocessreport");
+        NcProcessReport("ncprocessreport"),
+        FmeProcessReport("fmeprocessreport"),
+        NcTaskCode("nctaskcode"),
+        GInspSkillClass("ginspskillclass"),
+        SkillLevelMigrationDTO("skilllevelmigrationdto"),
+        TmTrainingType("tmtrainingtype");
         private final String fileName;
         BU_MIGRATION_OBJECTS (String fileName) {
             this.fileName = fileName;

@@ -1,4 +1,4 @@
-// LINT_TAG 7A7AFC1AFAF09EBAD6033B4BDCBA9EF09D564FE50BD739ACDC60DF98A93F9A0
+// LINT_TAG 66F7F214F621133B83E3A62088E5F8F39C7E7E12BC4A7F4EAAB7B177969C39A9
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -60,6 +60,11 @@ public class ExportTracker {
     private Set<String> locationCodeSet = new HashSet<>();
     private Set<String> standardDispSet = new HashSet<>();
     private Set<String> ncProcessReportSet = new HashSet<>();
+    private Set<String> fmeProcessReportSet = new HashSet<>();
+    private Set<String> ncTaskCodeSet = new HashSet<>();
+    private Set<String> skillClassSet = new HashSet<>();
+    private Set<String> skillLevelSet = new HashSet<>();
+    private Set<String> trainingTypeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -489,5 +494,45 @@ public class ExportTracker {
 
     public void setNcProcessReportSet(Set<String> ncProcessReportSet) {
         this.ncProcessReportSet = ncProcessReportSet;
+    }
+
+    public Set<String> getFmeProcessReportSet() {
+        return fmeProcessReportSet;
+    }
+
+    public void setFmeProcessReportSet(Set<String> fmeProcessReportSet) {
+        this.fmeProcessReportSet = fmeProcessReportSet;
+    }
+
+    public Set<String> getNcTaskCodeSet() {
+        return ncTaskCodeSet;
+    }
+
+    public void setNcTaskCodeSet(Set<String> ncTaskCodeSet) {
+        this.ncTaskCodeSet = ncTaskCodeSet;
+    }
+
+    public Set<String> getSkillClassSet() {
+        return skillClassSet;
+    }
+
+    public void setSkillClassSet(Set<String> skillClassSet) {
+        this.skillClassSet = skillClassSet;
+    }
+
+    public Set<String> getSkillLevelSet() {
+        return skillLevelSet;
+    }
+
+    public void setSkillLevelSet(Set<String> skillLevelSet) {
+        this.skillLevelSet = skillLevelSet;
+    }
+
+    public Set<String> getTrainingTypeSet() {
+        return trainingTypeSet;
+    }
+
+    public void setTrainingTypeSet(Set<String> trainingTypeSet) {
+        this.trainingTypeSet = trainingTypeSet;
     }
 }

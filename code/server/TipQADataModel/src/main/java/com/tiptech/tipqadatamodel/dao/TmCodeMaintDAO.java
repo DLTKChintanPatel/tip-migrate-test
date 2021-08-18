@@ -1,4 +1,4 @@
-// LINT_TAG 7633493536D931F2020C6CACE6D28CBC5C71FB9035951D29063913FDA4A70065
+// LINT_TAG 4624D34A1C67C70D9925F59393733315D4AD88725959F46E6883ACBAF09A45F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -490,5 +490,18 @@ public class TmCodeMaintDAO extends BaseDAO{
         List<TmCourseTemplates> courseTemplateList = cr.list();   
         return courseTemplateList;        
     }
-    
+
+    public List<TmTrainingType> getTmTrainingTypeList(List<String> types, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "trainingType", types));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmTrainingType.class, conditions);
+    }
+
+    public List<GInspSkillClass> getGInspSkillClassList(List<String> skillClassList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "skillClass", skillClassList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GInspSkillClass.class, conditions);
+    }
 }
