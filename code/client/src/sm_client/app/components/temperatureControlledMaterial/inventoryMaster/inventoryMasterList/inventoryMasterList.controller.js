@@ -1,4 +1,4 @@
-// LINT_TAG 3EF3969E3989DADDE88FD8C847AD00D348546941093446538A0F6BB8D6AA4503
+// LINT_TAG 168A85BDB559F9094E0CB7B9AE4EF9F41CC1105FEF4DD88AD85C3B60508D7B48
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -10,7 +10,7 @@ import {
     gridGetSelectedRowsDataAll
 } from './../../../grid/grid.controller';
 
-import { setupConditionFormat, openConditionFormat } from './../../../common/conditionFormat/conditionFormat.controller';
+import { setupConditionFormat, openConditionFormat, formatGridRows } from './../../../common/conditionFormat/conditionFormat.controller';
 
 class InventoryMasterListController extends InventoryMasterController {
     constructor(inventoryMasterListService, dataService, $state, inventoryMasterDomain, inventoryMasterService, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
@@ -59,8 +59,8 @@ class InventoryMasterListController extends InventoryMasterController {
             $scope.$broadcast('PREP_QUERYBUILDER', self.queryArg);
         });
 
-        $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
-            setupConditionFormat(self, "SN");
+        $scope.$on('CONDITIONFORMAT_READY', (event, val) => {
+            setupConditionFormat(self, this.enums.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_INVENTORY_MASTER);
         });
 
         this.loadAttachmentSettings();
@@ -266,7 +266,7 @@ class InventoryMasterListController extends InventoryMasterController {
                         openConditionFormat();
                     },
                     "onInitialized": function (e) {
-                        self.getPwAdmin(e);
+                        self.getTcmImSetup(e);
                     },
                 }
             };
@@ -283,8 +283,29 @@ class InventoryMasterListController extends InventoryMasterController {
                 }
             }
         };
+        gridConfig.onRowPrepared = (e) => this.formatRows(e);
 
         return gridConfig;
+    }
+
+    getTcmImSetup(e)  {
+        let params = {
+            "securityGroup": this.userData.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    'TCM'
+        };
+        let self = this;
+        this.dataService.getModuleSetupData(params).then(result => {
+            let data = result.data;
+            if (data) {
+                const moduleSetup = data.tcmPwadmin.conditionalFormattingAllowance;
+                self.timeout(()=>{
+                    e.component.option({
+                        "disabled": !data.tcmPwadmin || !moduleSetup
+                    });
+                }, 0);
+            }
+        });
     }
 
     allowRequalification() {
@@ -536,6 +557,20 @@ class InventoryMasterListController extends InventoryMasterController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    refreshGrid() {
+        let dataGrid = getGridInstance(this.inventoryMasterListGridContainer);
+        dataGrid.repaint();
+    }
+
+    formatRows(e) {
+        let conditionalFormatMap = this.enums.CONDITIONAL_FORMAT.TCM_INVENTORY_MASTER;
+        let getterMap = {};
+        getterMap[conditionalFormatMap.partNumber] = (data) => data.partNumber;
+        getterMap[conditionalFormatMap.shelfLifeExpirationDate] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
+
+        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
     }
 }
 

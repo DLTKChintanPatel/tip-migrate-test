@@ -1,10 +1,11 @@
-// LINT_TAG D48C002450DE2E404B31223C3D9AE7EFD00E016C11044BF748887265C71A699
+// LINT_TAG 5689E73C204A2124B223785967E8B9192772192C52FF2B6CE249CCD12CB4E5E2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
-
+import Enums from "../enums";
+let enums = new Enums();
 var parentScope = {};
 var cfc;
 
@@ -1318,6 +1319,130 @@ export function setupConditionFormat(pageScope, moduleType) {
 export function openConditionFormat() {
     $log.info("openConditionFormat");
     angular.element("#conditionFormatModal").modal("show");
+}
+
+function doesTextCriteriaMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        for (let i = 0; i < arr.length; i++) {
+            let val = arr[i];
+            switch (crit.operationValue) {
+                case "START":
+                    if (value.startsWith(val)) {
+                        return true;
+                    }
+                    break;
+                case "END":
+                    if (value.endsWith(val)) {
+                        return true;
+                    }
+                    break;
+                case "CONTAIN":
+                    if (value.indexOf(val) > -1) {
+                        return true;
+                    }
+                    break;
+                case "NOTCONTAIN":
+                    if (value.indexOf(val) == -1) {
+                        return value.indexOf(val) == -1;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+    return false;
+}
+
+function doesTcmDateCriteriaMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && crit.criteriaValue) {
+        for (let i = 0; i < arr.length; i++) {
+            let val = arr[i];
+            if (crit.operationValue == "DAYREMAIN") {
+                let updatedDate = moment(this.currentDate);
+                let shelfLifeExpirationDate = this.frmtDateToDate(value);
+                if (updatedDate.add(val, 'days').isSame(shelfLifeExpirationDate, 'day')) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+export function doesCriteriaMatch(crit, value, operationGroup) {
+    if (value && value instanceof Array) {
+        for (let val of value) {
+            if (doesCriteriaMatch(crit, val, operationGroup)) {
+                return true;
+            }
+        }
+        return false;
+    } else {
+        switch (operationGroup) {
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.text:
+                return doesTextCriteriaMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.tcmDate:
+                return doesTcmDateCriteriaMatch(crit, value);
+            default:
+                break;
+        }
+    }
+}
+
+export function processFormatCriteria(crit, data, getterMap, conditionalFormatMap) {
+    let getter = getterMap[crit.columnValue];
+    let criteriaDefinition = conditionalFormatMap[crit.columnValue];
+
+    return (getter && criteriaDefinition && criteriaDefinition.operation) ?
+        doesCriteriaMatch(crit, getter(data), criteriaDefinition.operation) :
+        false;
+}
+
+export function processFormatGroup(group, data, getterMap, conditionalFormatMap) {
+    let relation = group.relation;
+    let conditions = group.conditions;
+    for (let i = 0; i < conditions.length; i++) {
+        let obj = conditions[i];
+        let res;
+        if (obj.conditions) {
+            res = processFormatGroup(obj, data, getterMap, conditionalFormatMap);
+        } else {
+            res = processFormatCriteria(obj, data, getterMap, conditionalFormatMap);
+        }
+        if (!res && relation == 'AND') {
+            return false;
+        } else if (res && relation != 'AND') {
+            return true;
+        }
+    }
+    return relation == 'AND';
+}
+
+/**
+ * will paint the row (e) with background and forground color if the row match the conditions of conditional formatting
+ * @param {Object} e row details that passed in GridConfig.onRowPrepared, must contain rowType, data and rowElement attributes
+ * @param {Array} formattingConditions the conditional formats available, usually the conditional formattings directive will save the value in its parent scope with the same name. So in parent scope, this.formattingConditions will contains this list
+ * @param {Map<String, *>} getterMap a map that will contain the getter for each different type of condition/criteria available for that condition format setup
+ * @param {Map<String, {operation: String}>} conditionalFormatMap a map that will contain the information, specially the operation for each different type of condition/criteria available for that condition format setup. General value can be {operation: 'type'}
+ */
+export function formatGridRows(e, formattingConditions, getterMap, conditionalFormatMap) {
+    if ( e && e.rowType == 'data' && getterMap && conditionalFormatMap && formattingConditions) {
+        formattingConditions
+            .filter(cf => cf.enabled == 'T' && (cf.fillColor || cf.textColor) && processFormatGroup(cf.details, e.data, getterMap, conditionalFormatMap))
+            .forEach( cf => {
+                //If condition conflicts with each other than later condition will override previous condition
+                if (cf.fillColor) {
+                    e.rowElement.css('background', cf.fillColor);
+                    e.rowElement.removeClass("dx-row-alt");
+                }
+                if (cf.textColor) {
+                    e.rowElement.css('color', cf.textColor);
+                }
+            });
+    }
 }
 
 export default ConditionFormatController;

@@ -1,4 +1,4 @@
-// LINT_TAG 6E76DE7C96F680D05A51AFB920634C34CCF7D237C74AB8CE19C4D9902A46F038
+// LINT_TAG F65D5C8BE59DE144AD2B80D2D022F29F77322CD230297E635766AC90BFEA7A56
 'use strict';
 
 class Enums {
@@ -1803,6 +1803,26 @@ class Enums {
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
             "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
+        };
+
+        this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
+            "text":    'text',
+            "tcmDate": 'tcmDate'
+        };
+
+        this.CONDITIONAL_FORMAT_MODULE_NAMES = {
+            "TCM_INVENTORY_MASTER": "TCM_INVENTORY_MASTER"
+        };
+
+        this.CONDITIONAL_FORMAT = {
+            "TCM_INVENTORY_MASTER": {
+                "partNumber": {
+                    "operation": 'text'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation": 'tcmDate'
+                }
+            }
         };
     }
 }
