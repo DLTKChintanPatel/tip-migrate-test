@@ -7,7 +7,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.allowUpdatingRoute() || !vm.domain.routingData || vm.opRecordedEdited == true  || vm.domain.routeScreenReadOnly)" ng-click="vm.addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.allowUpdatingRoute() || !vm.selectedStep || (!vm.domain.routingData) || vm.opRecordedEdited == true  || vm.domain.routeScreenReadOnly) || vm.canDeleteOpStep(vm)" ng-click="vm.deleteStepRelation()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.allowUpdatingRoute() || !vm.selectedStep || (!vm.domain.routingData) || vm.opRecordedEdited == true  || vm.domain.routeScreenReadOnly) || !vm.canEditOpStep(vm, vm.domain.currentSelectedRoutingOperationStep)" ng-click="vm.deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.allowUpdatingRoute() || !vm.selectedStep || vm.opRecordedEdited == false  || vm.domain.routeScreenReadOnly" ng-click="vm.saveStepRelation()">

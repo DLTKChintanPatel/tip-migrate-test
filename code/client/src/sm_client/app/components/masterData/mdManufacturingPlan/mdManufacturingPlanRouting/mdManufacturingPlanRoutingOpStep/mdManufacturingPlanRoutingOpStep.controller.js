@@ -1,4 +1,4 @@
-// LINT_TAG CEEF808FF01B1CFD7EDC72A5BD21187780430B7A69AF9FAE4A72CEA867512283
+// LINT_TAG 828E6D206689B7B5989AC5DF6740E13B1536E3EBD94BE00E6D9120BE8C52CA7A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -98,7 +98,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             "stepOrderSub":           1,
             "routeNumber":            self.domain.routingData.gRouteCode.routeNumber,
             "altOperation":           "N",
-            "launchExternalType":     "N",
+            "launchExternalType":     !self.domain.alwEditRouteInspStepOnly ? "N" : "I",
             "operationCode":          '',
             "routingSequenceId":      self.domain.routingData.gRouteCode.routingSequenceId,
             "opControlInspection":    'F',
@@ -450,7 +450,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             e.data.stepOrderSub = 1;
             e.data.routingNumber = this.domain.routingData.gRouteCode.routingNumber;
             e.data.altOperation = "N";
-            e.data.launchExternalType = "N";
+            e.data.launchExternalType = !this.domain.alwEditRouteInspStepOnly ? "N" : "I";
             e.data.routingSequenceId = this.domain.routingData.gRouteCode.routingSequenceId;
             e.data.opControlInspection = 'F';
             e.data.opControlManufacturing = 'F';
@@ -527,7 +527,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         "displayExpr": 'value'
                     };
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'launchExternalType', false);
+                        container.append(options.data.launchExternalType);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if ( col.dataField === 'altOperation' ) {
@@ -540,8 +541,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         "displayExpr": 'value'
                     };
                     col.cellTemplate = (container, options) => {
+                        container.append(options.data.altOperation);
                         let additionalCondition = options.data.alternateGrp && !self.alternateGrpPopulating;
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'altOperation', additionalCondition);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if ( col.dataField === 'operationCode' ) {
@@ -559,7 +561,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 }
                 if ( col.dataField === 'deptCode' ) {
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'deptCode', false);
+                        container.append(options.data.deptCode);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.rowIndex})"></i>`)(self.Scope));
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -590,7 +593,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 }
                 if ( col.dataField === 'workCenter' ) {
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'workCenter', false);
+                        container.append(options.data.workCenter);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform"  ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.Scope));
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -621,49 +625,52 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 }
                 if (col.dataField === 'stepOrder') {
                     col.cellTemplate = (container, options) => {
+                        container.append(options.data.stepOrder);
                         let additionalCondition = options.data.alternateGrp && !self.alternateGrpPopulating;
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'stepOrder', additionalCondition);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if (col.dataField === 'stepOrderSub') {
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'stepOrderSub', false);
+                        container.append(options.data.stepOrderSub);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'alternateGrp') {
                     col.cellTemplate = (container, options) => {
+                        container.append(options.data.alternateGrp);
                         let additionalCondition = options.data.altOperation !== 'Y';
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'alternateGrp', additionalCondition);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if (col.dataField === 'stepOrderDesc') {
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'stepOrderDesc', false);
+                        container.append(options.data.stepOrderDesc);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'reworkType') {
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'reworkType', false);
+                        container.append(options.data.reworkType);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'operationHours') {
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'operationHours', false);
-                    };
-                }
-                if (col.dataField === 'altOperation') {
-                    col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'altOperation', false);
+                        container.append(options.data.operationHours);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'priorityOverrideType') {
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'priorityOverrideType', false);
+                        container.append(options.data.priorityOverrideType);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'routingSequenceId') {
                     col.cellTemplate = (container, options) => {
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, 'routingSequenceId', false);
+                        container.append(options.data.routingSequenceId);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
             });
@@ -734,7 +741,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         self.opRecordedEdited = true;
                     };
                 } else if ( e.dataField == 'altOperation' ) {
-                    e.editorOptions.readOnly = !canOpEditSpecInst || e.row.data.alternateGrp && !self.alternateGrpPopulating;
+                    e.editorOptions.readOnly = !canOpEditSpecInst || (e.row.data.alternateGrp && !self.alternateGrpPopulating);
                     e.editorElement.addClass( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false)  {
@@ -786,9 +793,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         }
                     };
                 } else if (e.dataField == 'stepOrder') {
-                    e.editorOptions.readOnly = (e.row.data.alternateGrp && !self.alternateGrpPopulating)
-                        || !canOpEditSpecInst;
-
+                    e.editorOptions.readOnly = !canOpEditSpecInst || (e.row.data.alternateGrp && !self.alternateGrpPopulating);
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -806,8 +811,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         self.opRecordedEdited = true;
                     };
                 } else if (e.dataField == 'stepOrderSub') {
-                    e.editorOptions.readOnly = (e.row.data.alternateGrp && !self.alternateGrpPopulating)
-                        || !canOpEditSpecInst;
+                    e.editorOptions.readOnly = !canOpEditSpecInst || (e.row.data.alternateGrp && !self.alternateGrpPopulating);
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false) {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -851,8 +855,6 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         self.opRecordedEdited = true;
                     };
                     e.editorOptions.readOnly = e.row.data.altOperation !== 'Y' || !canOpEditSpecInst;
-                } else if (e.dataField == 'altOperation') {
-                    e.editorOptions.readOnly = !canOpEditSpecInst;
                 }
             }
             self.domain.recordEdited = self.opRecordedEdited;
@@ -926,8 +928,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         return gridConfig;
     }
 
-    checkAndAddReadOnlyToCellTemplate(self, container, options, dataField, additionalCondition) {
-        container.append(options.data[dataField]);
+    checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition) {
         if (!self.canEditOpStep(self, options.data) || additionalCondition) {
             container.addClass('readonly');
         } else {
@@ -955,10 +956,6 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.opRecordedEdited = true;
     }
 
-    canDeleteOpStep(self) {
-        return !self.domain.alwEditRouteInspStepOnly || (self.domain.alwEditRouteInspStepOnly && !self.domain.allowedOpMethods.includes(self.domain.currentSelectedRoutingOperationStep.launchExternalType));
-    }
-
     openOperationFindForm(index) {
         if (this.allowUpdatingRoute()) {
             let datagrid = getGridInstance(this.gridListContainer);
@@ -968,14 +965,13 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     return;
                 }
             }
+            if (!this.canEditOpStep(this, this.gridKey)) {
+                return;
+            }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
             this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             datagrid.selectRows(this.selectedStep, false);
-            if (this.domain.alwEditRouteInspStepOnly
-                && !this.domain.allowedOpMethods.includes(this.selectedStep.launchExternalType)) {
-                return;
-            }
             this.findFormLoaded.operationFindForm = true;
             let params = {
                 "appliesTo": [
@@ -1033,14 +1029,13 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     return;
                 }
             }
+            if (!this.canEditOpStep(this, this.gridKey)) {
+                return;
+            }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
             this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             datagrid.selectRows(this.selectedStep, false);
-            if (this.domain.alwEditRouteInspStepOnly
-                && !this.domain.allowedOpMethods.includes(this.selectedStep.launchExternalType)) {
-                return;
-            }
             this.findFormLoaded.workCenterFindForm = true;
             this.$timeout(() => {
                 openWorkCenterFindForm(this);
@@ -1068,14 +1063,13 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     return;
                 }
             }
+            if (!this.canEditOpStep(this, this.gridKey)) {
+                return;
+            }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
             this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             datagrid.selectRows(this.selectedStep, false);
-            if (this.domain.alwEditRouteInspStepOnly
-                && !this.domain.allowedOpMethods.includes(this.selectedStep.launchExternalType)) {
-                return;
-            }
             this.findFormLoaded.departmentFindForm = true;
             this.$timeout(() => {
                 openDepartmentFindForm(this);

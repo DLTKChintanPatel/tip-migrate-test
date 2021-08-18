@@ -1,4 +1,4 @@
-// LINT_TAG 96605BBF9A02FCE61834B8C8E7BD3DFE58CDC5F9FEF35E38FCF82F4B6D5A6BB1
+// LINT_TAG 31281B9526E20F862322CB5DAF24188F61E750C203B94DB4699AFDAF9AF99F3E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -20,9 +20,8 @@ class RoutingApprovalsController extends RoutingController {
             this.domain.routeScreenReadOnly = true;
         }
         this.isScreenReadOnly = this.domain.routeScreenReadOnly
-            || !this.domain.alwEditRouteInspStepOnly
-            || (lodash.get(this, "domain.currentSelectedRoutingOperationStep", false)
-            && !this.domain.allowedOpMethods.includes(this.domain.currentSelectedRoutingOperationStep.launchExternalType));
+            || (this.domain.alwEditRouteInspStepOnly
+                && !this.domain.allowedOpMethods.includes(lodash.get(this.domain, "currentSelectedRoutingOperationStep.launchExternalType", "")));
 
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
             if (!toState.name.includes("routing") && this.canAddToPlan() && !this.continueWithoutSaving) {

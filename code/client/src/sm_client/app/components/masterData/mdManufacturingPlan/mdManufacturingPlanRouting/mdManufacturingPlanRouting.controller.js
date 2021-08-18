@@ -1,4 +1,4 @@
-// LINT_TAG 114840B35BFA546A4213AD769029CFF845CDDF6B10D22FD92F793BCE3E0F7582
+// LINT_TAG 700C4A0D7DC697B0E08C5F02A9AB3EB5AFDEA490202811D7CE07914BE87B965
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -139,8 +139,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.sfePwAdmin = data.sfePwAdmin;
-                    let sfePwAdmin = this.domain.sfePwAdmin;
-                    if (sfePwAdmin && sfePwAdmin.alwEditRouteInspStepOnly == "T") {
+                    if (lodash.get(this.domain, "sfePwAdmin.alwEditRouteInspStepOnly", "F") == "T") {
                         this.domain.alwEditRouteInspStepOnly = true;
                     }
                 }
