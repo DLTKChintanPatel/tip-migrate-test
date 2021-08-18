@@ -10894,3 +10894,5 @@ F_VALUE = FValue
 CRIT_IS_100_PCT_REQUIRED = Is 100% Inspection Required
 WORK_ORDER_INSPECTIONS=Work Order Inspections
 SPC_RULE_VIOLATION_WITH_USER_AND_NAME=One or more SPC Rules (%1%) have been violated, notifying %2% (%3%) of the issue.
+MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER_NEEDS_TO_BE_GREATER_THAN_ZERO=The "Maximum number allowed per Serial Number" value needs to be greater than 0
+INCLUDE_RELATED_ATTACHMENTS = Include related attachments
