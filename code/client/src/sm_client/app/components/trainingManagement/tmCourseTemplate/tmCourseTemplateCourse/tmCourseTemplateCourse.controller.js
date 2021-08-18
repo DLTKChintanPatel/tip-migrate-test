@@ -1,4 +1,4 @@
-// LINT_TAG BA3B20FEB42261B1D7D57D5BDBB42C2042CC78742980FA72706CB1ACC95FDB2F
+// LINT_TAG E4037B84411F63C58DB8F5FCACE5B96D9BB06229F364F19A7A1E1E80010B427E
 
 'use strict';
 import $log from 'hlog';
@@ -208,6 +208,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
 
     coursePurposeAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
+        this.dataChanged();
     }
 
     getEditorConfig() {
