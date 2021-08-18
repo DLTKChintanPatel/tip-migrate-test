@@ -1,4 +1,4 @@
-// LINT_TAG DD59D739F71960CB9A9ACCC6DD07D2A4821CD18331C23E772480CC613C87D80B
+// LINT_TAG 4744834CCE9B0355BF844CF7150DEE88D12E22FBCE625DF2C244A86546C1BA1
 
 import $log from 'hlog';
 
@@ -28,14 +28,16 @@ class OperationCodeDomain {
         this.currentRecordIndex = 0;
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true;
-        this.deleteDisable = !this.checkRecordIsEditable();
+        this.deleteDisable = !this.isRecordEditableBasedOnOpMethod();
         this.saveDataDisable = true;
         this.isNewOperationCodeMode = false;
         this.showCurrentOperationSelected = true;
     }
 
-    checkRecordIsEditable() {
-        return !this.alwEditRouteInspStepOnly || (this.allowedOperationMethods.includes(this.currentSelectedOperationRecord.launchExternalType));
+    isRecordEditableBasedOnOpMethod() {
+        return !this.alwEditRouteInspStepOnly
+            || (this.currentSelectedOperationRecord
+                && this.allowedOperationMethods.includes(this.currentSelectedOperationRecord.launchExternalType));
     }
 
     dumpToLog() {

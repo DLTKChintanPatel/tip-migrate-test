@@ -1,4 +1,4 @@
-// LINT_TAG BABEB32854FA9C25BA06721F861D85AC4646E8939707A6333F521DA9EAE6FD85
+// LINT_TAG A1EF743DD628FF448303C5B2F45DD7EE20B7DCBB963BDEB445850717D443938C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -188,7 +188,7 @@ class OperationCodeListController extends OperationCodeController {
             if (e.selectedRowsData.length > 0) {
                 self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
                 self.domain.currentSelectedOperationRecord = angular.copy(e.selectedRowsData[0]);
-                self.domain.deleteDisable = !self.domain.checkRecordIsEditable();
+                self.domain.deleteDisable = !self.domain.isRecordEditableBasedOnOpMethod();
                 self.domain.currentRecordIndex = self.domain.currentOperationCodeGridResults.findIndex(row =>
                     self.domain.currentSelectedOperationRecord
                         && row.operationCode == self.domain.currentSelectedOperationRecord.operationCode

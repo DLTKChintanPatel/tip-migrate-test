@@ -1,4 +1,4 @@
-// LINT_TAG C88AEDE50BA274B2057AB00A8A0075B2F60A741EB1569143AC0F3C11197523C3
+// LINT_TAG 450991FA119A3A4FB97F518F2003B9CEDBD45F668FAA96F58F818E6B8BC81839
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -111,7 +111,7 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = angular.copy( this.operationRecord );
-        this.screenIsViewOnly = !this.domain.checkRecordIsEditable();
+        this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
 
         this.updateIsApprovalStatus();
 
@@ -137,12 +137,12 @@ class OperationCodeDetailsController extends OperationCodeController {
                         }
                     }
                     this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E';
-                    this.screenIsViewOnly = this.screenIsViewOnly || !this.mdManufacturingPlanDomain.ifMfgPlanLatest() || this.viewOnlyCheckForMfgPlan() || !this.domain.checkRecordIsEditable();
+                    this.screenIsViewOnly = this.screenIsViewOnly || !this.mdManufacturingPlanDomain.ifMfgPlanLatest() || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod();
                 }
             } else if (this.domain.currentSelectedOperationRecord.planNumber) {
                 this.screenIsViewOnly = true;
             }
-            this.domain.deleteDisable = !this.domain.checkRecordIsEditable();
+            this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
         }
         this.dmTemplateAttachmentSettings = {
             "isViewOnly":          false,
@@ -572,7 +572,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex] = this.operationRecord;
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
-        this.domain.deleteDisable = !this.domain.checkRecordIsEditable();
+        this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
         this.domain.createNewDisable = false;
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.isNew = false;
@@ -633,7 +633,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.originalOperationRecord = angular.copy( this.operationRecord );
                             this.isDataModified = false;
                             this.domain.saveDataDisable = true;
-                            this.domain.deleteDisable = !this.domain.checkRecordIsEditable();
+                            this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
                             this.domain.createNewDisable = false;
                             this.isNew = false;
                             this.updateIsApprovalStatus();
