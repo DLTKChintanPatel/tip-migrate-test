@@ -1,4 +1,4 @@
-// LINT_TAG 855932DDEF420B4E086D36D091738B45900EA9B325511A2934288302D9A7E71B
+// LINT_TAG CD9F9158021F51F59ACDEC794A0FA4360F07C2B57228752A22A866F88055A4F8
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -198,6 +198,12 @@ class CharManagementFormViewController extends CharManagementController {
                 self.panRectangleCommand.y = (-transform.y) * self.cornerScale;
                 self.panStage.update();
             }
+        });
+        this.panZoomInstance.on('panstart', function() {
+            $("#myLoadPanel").dxLoadPanel("instance").show();
+        });
+        this.panZoomInstance.on('panend', function() {
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
         });
     }
 
@@ -466,9 +472,10 @@ class CharManagementFormViewController extends CharManagementController {
             height = 0;
         });
         self.stage.update();
-        $("#myLoadPanel").dxLoadPanel("instance").hide();
         if (self.charManagementRecord.gCharManagementPk && !self.toggledOverlay) {
             self.loadBubbles();
+        } else {
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
         }
     }
 
@@ -653,6 +660,7 @@ class CharManagementFormViewController extends CharManagementController {
                             self.showCharDimensionPanel();
                         } else {
                             self.updateCharDimProperties(self);
+                            self.scope.$apply();
                         }
                     } else {
                         self.updateCharDimProperties(self);
@@ -1387,6 +1395,7 @@ class CharManagementFormViewController extends CharManagementController {
                             self.domain.bubbleList = data.bubblesList;
                             self.drawBubbles(self);
                         }
+                        $("#myLoadPanel").dxLoadPanel("instance").hide();
                     }
                 });
         } else if (this.pageChanging) {
@@ -1667,6 +1676,7 @@ class CharManagementFormViewController extends CharManagementController {
         if (this.toggledOverlay) {
             this.toggledOverlay = false;
             if (this.charManagementRecord.gCharManagementPk) {
+                $("#myLoadPanel").dxLoadPanel("instance").show();
                 this.loadBubbles();
             }
         } else {
