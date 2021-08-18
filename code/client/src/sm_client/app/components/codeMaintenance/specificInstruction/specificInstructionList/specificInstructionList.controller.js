@@ -1,4 +1,4 @@
-// LINT_TAG 79E9AF7C0ED5F01EB67306B162FEF052C7D1B8521DE34B5DCCCD64DF202D47EB
+// LINT_TAG 3E623D9B16F4093EFFE6A2292AE9F2577590E1697849916C67265AFC034C1FA0
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -239,15 +239,10 @@ class SpecificInstructionListController extends SpecificInstructionController {
             this.isAllInstructionMismatchedWithOperationStep = false;
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            // if (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null) {
-            //     this.domain.createNewDisable = true;
-            //     this.domain.deleteDisable = true;
-            //     this.domain.isCopyHeaderDisable = true;
-            //     this.domain.auditTrailDisable = true;
-            //     this.specificInstructionListGridCanEdit = false;
-            // } else {
+            superOnRowScroll(e);
             const data = e.selectedRowsData[0];
             this.domain.currentSelectedSpecificInstructionRecord = data;
             this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
@@ -260,10 +255,8 @@ class SpecificInstructionListController extends SpecificInstructionController {
             // }
         };
 
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            superOnRowScroll(e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if (!this.isInMfgPlanSpecificInstruction()) {

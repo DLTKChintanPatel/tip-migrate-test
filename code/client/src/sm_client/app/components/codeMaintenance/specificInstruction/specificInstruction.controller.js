@@ -1,4 +1,4 @@
-// LINT_TAG C5A246F148CA480D0095D23E24FAB515D8C175F07C671EBCE86C7C1FE8FFDFDD
+// LINT_TAG EAFB6207E7D44DF3E12C50CC34D790BE9CEA5EB33A42AC923FA3A91D81039794
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -147,12 +147,12 @@ class SpecificInstructionController extends ComponentController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.sfePwAdmin = data.sfePwAdmin;
-                    let sfePwAdmin = this.domain.sfePwAdmin;
-                    if (sfePwAdmin && sfePwAdmin.alwEditRouteInspStepOnly == "T") {
+                    if (lodash.get(this.domain, "sfePwAdmin.alwEditRouteInspStepOnly", "F") == "T") {
                         this.domain.alwEditRouteInspStepOnly = true;
                     }
                 }
                 this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+                this.domain.deleteDisable = !this.canEditSpecInst();
             });
     }
 
@@ -413,6 +413,7 @@ class SpecificInstructionController extends ComponentController {
                             if (this.domain.operationStepsGridData.length > 0) {
                                 this.domain.selectedStep = this.domain.operationStepsGridData[0];
                                 this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+                                this.domain.deleteDisable = !this.canEditSpecInst();
                                 this.domain.operationStepsLoaded = true;
                                 let dataGrid = getGridInstance(this.operationStepsGridContainer);
                                 if (dataGrid) {
@@ -504,6 +505,7 @@ class SpecificInstructionController extends ComponentController {
                 && !self.domain.showCurrentOperationSelected
                 && !self.domain.syncOperationStepSelection);
             self.domain.createNewDisable = !self.canCreateSpecificInstruction();
+            self.domain.deleteDisable = !self.canEditSpecInst();
             self.specificInstructionScope.$broadcast('OPERATION_STEP_SELECTION_CHANGED');
             self.domain.syncOperationStepSelection = false;
         };
