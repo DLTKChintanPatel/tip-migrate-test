@@ -1,4 +1,4 @@
-// LINT_TAG 391AE216BB6D12CCF3CB367E28A89C9C37C6580130881BA3FD3BFA4941787317
+// LINT_TAG E1D4568509488574C8B6B6264A946BF72E17FB3940D6D2FEC5A95AA33134AE7E
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -399,7 +399,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
             this.domain.taskCodeDataEdited = false;
             this.templateNameNewRecord = false;
-            this.Scope.$apply();
         });
     }
 

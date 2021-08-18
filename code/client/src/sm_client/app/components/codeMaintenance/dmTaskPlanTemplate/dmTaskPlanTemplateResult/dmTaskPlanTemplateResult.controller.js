@@ -1,4 +1,4 @@
-// LINT_TAG E6E747C894BB585582F8C9D27CD7CF41666124B721334F38622321F25FA1FFD8
+// LINT_TAG F37BE57E669C4B1A5CE35B598FA83E8C71937700F3F3A8FEE75E5432F8A0EE3F
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -334,7 +334,10 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             }
         };
         gridConfig.onCellClick = (row) => {
-            if (row.data.taskCode != this.domain.currentSelectedRelation.taskCode && this.domain.relationRecordEdited || this.screenIsReadOnlyforBU) {
+            if (row.data != this.domain.currentSelectedRelation && this.domain.relationRecordEdited) {
+                row.component.selectRows(this.domain.currentSelectedRelation, false);
+                row.cancel = true;
+            } else if (this.screenIsReadOnlyforBU) {
                 row.cancel = true;
             } else if (row.data.businessUnit != this.userData.businessUnit) {
                 row.cancel = true;
@@ -463,16 +466,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             });
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            //On grid data update this event is getting fired with null selected data
-            getGridInstance(this.gridContainer).saveEditData().then( () => {
-                if (e.currentDeselectedRowKeys[0]) {
-                    this.targetRow = e.currentDeselectedRowKeys[0];
-                    if (this.targetRow) {
-                        saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
-                            this.targetRow = null;
-                        });
-                    }
+            e.component.saveEditData().then(() => {
+                if (self.domain.relationRecordEdited) {
+                    e.component.selectRows(self.domain.currentSelectedRelation, false);
                 }
             });
         };
