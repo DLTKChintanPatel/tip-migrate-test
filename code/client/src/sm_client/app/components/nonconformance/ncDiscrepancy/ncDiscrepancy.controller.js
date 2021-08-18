@@ -1,4 +1,4 @@
-// LINT_TAG D19F30E00EC8284AAC205CF11F483CC62E39780F907DDF7188FDD25DF370F81
+// LINT_TAG 20AC1A27CD9BC93B233B37284B953690A2306C9E726D4F9091373949C50BE53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3336,7 +3336,9 @@ class ncDiscrepancyController extends NonconformanceController {
 
             quantity = this.roundDecimal(quantity);
             this.ncLineItem.lineQty = quantity;
-            this.ncLineItem.defectQty = quantity;
+            if (!this.ncLineItem.defectQty) {    //If defect quantity is populated, then don't update programetically. Let user update it.
+                this.ncLineItem.defectQty = quantity;
+            }
             // this.updateViews();
         }
     }
