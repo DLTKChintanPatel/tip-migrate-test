@@ -1,4 +1,4 @@
-// LINT_TAG 3152B873B690D5141D556A3800D8AE62DB3F43F4719B697949659FCE80B9FE7B
+// LINT_TAG 217494F7A8678422225CEDBB2C34EB899CDE73F119A531266A2CDBD81A37725E
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -400,7 +400,6 @@ class TmSchedulingController extends TmClassSchedulingController {
                     this.selectedRelationKey.dateAdded = new Date();
                 }
                 this.domain.currentSelectedRecord.tmSchedulingDTO = this.newlyCreatedTmClassSchedulingListData;
-                this.newlyCreatedTmClassSchedulingListData = [];
                 this.domain.currentSelectedRecord.numRegistered = this.tmClassSchedulingListData.length;
                 this.domain.currentSelectedRecord.newRelationInserted = this.newRelation;
                 let params = {
@@ -432,11 +431,13 @@ class TmSchedulingController extends TmClassSchedulingController {
                                 this.tmClassSchedulingListData = angular.copy(this.originalClassSchedulingData);
                                 this.domain.recordEdited = false;
                                 this.domain.saveDataDisable = true;
+                                this.newlyCreatedTmClassSchedulingListData = [];
                             } else if (data.message == 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST') {
                                 this.tmClassSchedulingListData = angular.copy(data.tmClassScheduleDTO[0].tmSchedulingDTO);
                                 this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                                 this.domain.recordEdited = false;
                                 this.domain.saveDataDisable = true;
+                                this.newlyCreatedTmClassSchedulingListData = [];
                                 this.selectedRelationKey = null;
                                 this.newRelation = false;
                                 this.updateHeaderData();
@@ -447,6 +448,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                             this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
+                            this.newlyCreatedTmClassSchedulingListData = [];
                             this.selectedRelationKey = null;
                             this.newRelation = false;
                             this.updateHeaderData();
@@ -519,6 +521,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.tmClassSchedulingListData = angular.copy(this.originalClassSchedulingData);
         this.domain.recordEdited = false;
         this.domain.saveDataDisable = true;
+        this.newlyCreatedTmClassSchedulingListData = [];
         this.selectedRelationKey = null;
         this.newRelation = false;
         let dataGrid = getGridInstance( this.tmClassSchedulingListGridContainer );
@@ -706,6 +709,7 @@ class TmSchedulingController extends TmClassSchedulingController {
     }
 
     expiredSkillSearchFormGridClickOK(selectedListRow) {
+        this.newlyCreatedTmClassSchedulingListData = [];
         if (selectedListRow) {
             for (var i = 0; i < selectedListRow.length; i++) {
                 this.createNewRelation(selectedListRow[i]);
