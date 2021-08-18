@@ -1,4 +1,4 @@
-// LINT_TAG CE9BC6C8D34D67BF9DF96330194EAACCBE22B00DBEDD435399E4A5924594FC6B
+// LINT_TAG B00F532F4E73072E995E3B0EA16FCFE91E955717BD81B8298281B0E72747AF35
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -251,7 +251,7 @@ class WOOpStepRelController extends WorkInstructionController {
             {
                 "alignment":    'center',
                 "dataField":    'fromHost',
-                "caption":      lang.FROM_HOS,
+                "caption":      lang.FROM_HOST,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -395,7 +395,6 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     addStepRelation() {
-        var self = this;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
@@ -706,7 +705,7 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     woGetListGridConfigs() {
-        var self = this;
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(self, this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -787,7 +786,7 @@ class WOOpStepRelController extends WorkInstructionController {
             e.data.stepOrderSub = 1;
             //e.data.routingNumber = this.domain.routingData.routeCode.routingNumber;
             e.data.altOperation = "N";
-            e.data.launchExternalType = "N";
+            e.data.launchExternalType = !self.domain.alwEditRouteInspStepOnly ? "N" : "I";
             //e.data.routingSequenceId = this.domain.routingData.routeCode.routingSequenceId;
             e.data.opControlInspection = 'F';
             e.data.opControlManufacturing = 'F';
@@ -988,7 +987,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 }
                 if (col.dataField === 'priorityOverrideType') {
                     col.cellTemplate = (container, options) => {
-                        container.append(options.data.operationHours);
+                        container.append(options.data.priorityOverrideType);
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
@@ -1061,8 +1060,7 @@ class WOOpStepRelController extends WorkInstructionController {
                         e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
                         || !self.canEditOpStep(self, e.row.data);
                     } else if (e.dataField == 'alternateGrp') {
-                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
-                        || !self.canEditOpStep(self, e.row.data)
+                        e.editorOptions.readOnly = !self.canEditOpStep(self, e.row.data)
                         || self.domain.workInstructions.selectedWo.planNumber === 0
                         || (self.domain.workInstructions.selectedWo.planNumber !== 0 && !!e.row.data.alternateGrp);
                     }
@@ -1378,13 +1376,6 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let woOpStepList = data.data.woOpStepList;
-
-                if (this.domain.alwEditRouteInspStepOnly) {
-                    woOpStepList = woOpStepList.filter(item => {
-                        return this.domain.allowedOpMethods.includes(item.launchExternalType);
-                    });
-                }
-
                 let woOpStepData = {
                     "operationSteps": woOpStepList
                 };
@@ -1445,6 +1436,11 @@ class WOOpStepRelController extends WorkInstructionController {
 
     initSelectStepModalForCopySteps(selectedData) {
         this.selectCopyStepsGridData = selectedData.operationSteps ? selectedData.operationSteps : [];
+        if (this.domain.alwEditRouteInspStepOnly) {
+            this.selectCopyStepsGridData = this.selectCopyStepsGridData.filter(item => {
+                return this.domain.allowedOpMethods.includes(item.launchExternalType);
+            });
+        }
         this.originalSelectCopySteps = angular.copy(this.selectCopyStepsGridData);
         this.saveCopyStepsGridData = angular.copy(this.selectCopyStepsGridData);
         this.clearSelectedStep();
