@@ -1,4 +1,4 @@
-// LINT_TAG E8919D377E64063CD0269A89D867B2D08ED7916072320FDFDC2315AE797C5F21
+// LINT_TAG E49541F3B1D246BDD102D02D2D76C54FF0D6A44409153952DD91C05A02EAA185
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.OperationStepForFilter;
@@ -20,6 +20,8 @@ public class GetManufacturingPlanReportRequestDTO extends BaseRequestDTO{
     private boolean printPlanHeader;
     private boolean printSumPlanApprovals;
     private List<OperationStepForFilter> selectedRouteOpSteps;
+    private boolean includeAttachments;
+    private boolean includeGraphicImage;
 
     public void setPlanNumber(long planNumber) {
         this.planNumber = planNumber;
@@ -107,6 +109,22 @@ public class GetManufacturingPlanReportRequestDTO extends BaseRequestDTO{
 
     public void setPrintSumPlanApprovals(boolean printSumPlanApprovals) {
         this.printSumPlanApprovals = printSumPlanApprovals;
+    }
+
+    public boolean isIncludeAttachments() {
+        return includeAttachments;
+    }
+
+    public void setIncludeAttachments(boolean includeAttachments) {
+        this.includeAttachments = includeAttachments;
+    }
+
+    public boolean isIncludeGraphicImage() {
+        return includeGraphicImage;
+    }
+
+    public void setIncludeGraphicImage(boolean includeGraphicImage) {
+        this.includeGraphicImage = includeGraphicImage;
     }
 }
 

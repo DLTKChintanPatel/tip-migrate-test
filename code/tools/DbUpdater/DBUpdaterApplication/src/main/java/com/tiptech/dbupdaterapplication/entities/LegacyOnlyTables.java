@@ -261,7 +261,6 @@ public class LegacyOnlyTables {
             "SPR_TEST_STATUS",
             "SPR_TYPE_HIST",
             "SR_ATTACH_HIST",
-            "SR_COMMODITY_STATUS_AUDIT",
             "SR_MEMO_HIST",
             "SR_PART_NUMBER_STATUS_AUDIT",
             "TM_PERSONNEL_SIGNATURES",

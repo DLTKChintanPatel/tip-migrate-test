@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/02/2021
+       date: 08/11/2021
    versions: 10.0.0.16
       issue: TWJ-2370
        desc: Add Middle Initial in Query Builder for TM > Personnel Master 
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm210802a'
+select @filename = 'm210811a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1

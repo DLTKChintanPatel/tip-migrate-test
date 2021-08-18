@@ -199,6 +199,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.NcActionHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
@@ -8449,5 +8450,19 @@ public class NonconformanceService {
             filteredSerialList.add(serial);
         }
         return filteredSerialList;
-            }
-        }
+    }
+
+    public NcActionHistoryResponseDTO updateActionHistory(NcActionHistoryRequestDTO request) {
+        NcActionHistoryResponseDTO response = new NcActionHistoryResponseDTO();
+        NcAging ncAging = request.getNcAging();
+        ncAging.setAgingMtsn(memosDAO.updateMemo(
+                "NC",
+                request.getActionHistoryComments(),
+                request.getBusinessUnit(),
+                ncAging.getAgingMtsn()));
+
+        nonconformanceDAO.saveOrUpdate(ncAging);
+        response.setNcAging(ncAging);
+        return response;
+    }
+}

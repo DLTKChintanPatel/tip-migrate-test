@@ -590,7 +590,10 @@ public class MainMenuActionListeners implements ActionListener {
                     }
                 }
             }
-            Log.appendLog("Tables Found Only In Database, but not in the hibernate \n\t"+ mismatch.toString());
+
+            if (mismatch.length() > 0) {
+                Log.appendLog("Tables Found Only In Database, but not in the hibernate" + mismatch.toString());
+            }
         }
         
         Log.appendLog("\nComparing database table has been completed.\n");

@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.SrCustomData;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections4.ListUtils;
 import org.hibernate.Criteria;
@@ -1464,7 +1465,11 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT A.OPERATION_TIME_LAPSE_DATA_PK,");
+        sb.append(" SELECT ");
+        if (!ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append(" TOP 2 ");
+        }
+        sb.append(" A.OPERATION_TIME_LAPSE_DATA_PK,");
         sb.append(" A.G_OPERATION_PK,");
         sb.append(" A.G_UI_ELEMENT_PK,");
         sb.append(" A.DATA_SEGMENT_PK,");
@@ -1493,6 +1498,11 @@ public class CustomElementDAO extends BaseDAO {
         sb.append(" WHERE A.G_OPERATION_PK = :gOperationPk AND A.G_UI_ELEMENT_PK = :gUiElementPk");
         if(modulePk != null) {
             sb.append(" AND A.MODULE_PK = :modulePk \n");
+        }
+        sb.append(" ORDER BY A.OPERATION_TIME_LAPSE_DATA_PK DESC\n");
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append(" FETCH FIRST 2 ROWS ONLY ");
         }
 
         NativeQuery query = session.createNativeQuery(sb.toString());

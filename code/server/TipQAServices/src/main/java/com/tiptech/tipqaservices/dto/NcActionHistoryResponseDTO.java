@@ -1,4 +1,4 @@
-// LINT_TAG D119AFCCDB8AB336061BFF063E3A0028FAF93C1178E1759F13C920F9A1802C4B
+// LINT_TAG D36219D75945AC78DE53995FFD48D873C1E7832BECCFEB17B0911D4A90C1A5D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,8 +14,9 @@ import java.util.List;
  *
  * @author aef
  */
-public class NcActionHistoryResponseDTO extends BaseDTO{
+public class NcActionHistoryResponseDTO extends BaseDTO {
     List<NcAging> ncActionHistoryList;
+    private NcAging ncAging;
 
     public List<NcAging> getNcActionHistoryList() {
         return ncActionHistoryList;
@@ -29,6 +30,12 @@ public class NcActionHistoryResponseDTO extends BaseDTO{
     public String toString() {
         return "NcActionHistoryResponseDTO{" + "ncActionHistoryList=" + ncActionHistoryList + '}';
     }
-    
 
+    public NcAging getNcAging() {
+        return ncAging;
+    }
+
+    public void setNcAging(NcAging ncAging) {
+        this.ncAging = ncAging;
+    }
 }

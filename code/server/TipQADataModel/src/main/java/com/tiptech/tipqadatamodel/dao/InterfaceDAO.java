@@ -1070,7 +1070,7 @@ public class InterfaceDAO {
                 tableName = "WORK_ORDER";
                 break;
             case "POLine":
-                tableName = "POLINE";
+                tableName = "PURCHASE_ORDER";
                 break;
             case "Receiver":
                 tableName = "RECEIVER";

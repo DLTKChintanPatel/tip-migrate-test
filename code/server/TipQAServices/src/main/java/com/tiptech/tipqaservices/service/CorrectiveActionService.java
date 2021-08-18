@@ -1,4 +1,4 @@
-// LINT_TAG 5E76C4587411EE81E4865928BE8D331EF0520E27CBC274D4585FA8862FCE2772
+// LINT_TAG B67B0170E057A743643C4EFF00F13A40E413FF1DB17638BA9587121D8970BB01
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1093,11 +1093,13 @@ public class CorrectiveActionService extends BaseDAO {
                 caTaskPlan.setRevision(canSave ? caTaskPlanOrig.getRevision() + 1 : caTaskPlanOrig.getRevision());
             }
             taskComplete = caTaskPlanDTO.isIsTaskCompleting();
+            CaTaskPlan caTaskPlanCpy = new CaTaskPlan();
+            copyProperties(caTaskPlanDTO,caTaskPlanCpy);
             //Send email when previous task is completed
             if(priorTaskCompleted && "T".equals(caTypeHistObj.getSendTaskEmailPrior()) && "W".equals(caTypeHistObj.getStatusForTaskEmail())
                     && "WFL".equals(caRecord.getCaStatus()) && !isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
                 notificationTemplateService.writeEmailRecordForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), null, false, caTaskPlanDTO.getAssignTo(), "", true, caTaskPlanDTO.getAssignTo(),
-                        false, caTaskPlanDTO.getCorrectCode(), caTaskPlanDTO.getCorrectLongDesc(), false, false);
+                        false, caTaskPlanCpy, false, false);
             }
             if (canSave) {
                 caTaskPlan.setWhoModified(request.getLoginId());
@@ -1132,8 +1134,10 @@ public class CorrectiveActionService extends BaseDAO {
                 && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()))
                 || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo())))
                 && "T".equals(caTypeHistObj.getSendTaskEmailAssigned())){
+            CaTaskPlan caTaskPlanCpy = new CaTaskPlan();
+            copyProperties(caTaskPlanDTO,caTaskPlanCpy);
             notificationTemplateService.writeEmailRecordForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), "", false, caTaskPlanDTO.getAssignTo(), "", true,
-                    caTaskPlanDTO.getAssignTo(), false, caTaskPlanDTO.getCorrectCode(), caTaskPlanDTO.getCorrectLongDesc(), false, false);
+                    caTaskPlanDTO.getAssignTo(), false, caTaskPlanCpy, false, false);
         }
         //Clear escalation fields on clear of assigned to field
         if (isNullorEmpty(caTaskPlanDTO.getAssignTo()) && !isNullorEmpty(caTaskPlanOrig.getAssignTo())) {
@@ -2353,7 +2357,7 @@ public class CorrectiveActionService extends BaseDAO {
                 for(CaTaskPlan caTaskPlan : caTaskPlansFromDb) {
                     if(!isNullorEmpty(caTaskPlan.getAssignTo())) {
                         notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltAssigned(), null, false, caTaskPlan.getAssignTo(), "", true, caTaskPlan.getAssignTo(),
-                                false, caTaskPlan.getCorrectCode(), caTaskPlan.getCorrectLongDesc(), false, false);
+                                false, caTaskPlan, false, false);
                     }
                 }
             }
@@ -2706,7 +2710,7 @@ public class CorrectiveActionService extends BaseDAO {
             if (!isNullorEmpty(caTaskPlan.getAssignTo())) {
                 notificationTemplateService.writeEmailRecordForCa(carecord, caTypeHistObj.getNotiTempltAssigned(), "",
                         false, caTaskPlan.getAssignTo(), "", true, caTaskPlan.getAssignTo(), false,
-                        caTaskPlan.getCorrectCode(), caTaskPlan.getCorrectLongDesc(), false, false);
+                        caTaskPlan, false, false);
             }
         }
     }
