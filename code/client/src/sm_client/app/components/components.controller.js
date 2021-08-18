@@ -1,4 +1,4 @@
-// LINT_TAG 22638DA9A81DEBA215B049E6384AAB76F866D4C588A8F5109F0F89B92DCBC711
+// LINT_TAG 9FD4D27E7A7EB5EB3A93EAE09FC8F85C2F8CA5FC25261E69F4B6DC6E4AE85809
 /**
  * Base controller class
  */
@@ -138,6 +138,10 @@ class ComponentController {
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
+        };
+
+        this.moduleAuditTablesMapper = {
+            "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
         };
 
         this.initModal();
@@ -1698,6 +1702,11 @@ class ComponentController {
 
     loadAuditDataSegments(e) {
         let table = e.model.vm.gridcontainer.slice(14);
+
+        if (this.isNullOrUndefined(this.moduleAuditTablesMapper[this.auditTrailModule]) || !this.moduleAuditTablesMapper[this.auditTrailModule].includes(table)) {
+            return;
+        }
+
         let selectedAuditRecord = e.selectedRowsData[0];
 
         for (let i = 0; i < this.allAuditTrails.length; i++) {
