@@ -1,4 +1,4 @@
-// LINT_TAG FA38F99F9864DA3C2F288A3D8BB5FE9C22304ACE68834BFCBFB475D00B53502D
+// LINT_TAG 977DF0FF020A04C5C1DB0B054501F4218A56D6DA7272A397CE73FCFFF824FA45
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -53,6 +53,7 @@ public class StgReceiver extends StgMasterBase {
     private String custom2;
     private String custom3;
     private String inspectionStatusCode;
+    private String partGroup;
 
     public String getWorkOrder() {
         return workOrder;
@@ -428,6 +429,14 @@ public class StgReceiver extends StgMasterBase {
 
     public void setInspectionStatusCode(String inspectionStatusCode) {
         this.inspectionStatusCode = inspectionStatusCode;
+    }
+
+    public String getPartGroup() {
+        return partGroup;
+    }
+
+    public void setPartGroup(String partGroup) {
+        this.partGroup = partGroup;
     }
 
     @Override
