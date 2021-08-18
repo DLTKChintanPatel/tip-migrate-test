@@ -1,4 +1,4 @@
-// LINT_TAG 217494F7A8678422225CEDBB2C34EB899CDE73F119A531266A2CDBD81A37725E
+// LINT_TAG 476B51B84DB50A82BAF621B0A6B82DBB5CE7A58366D406722D4CEBB024C3FA8B
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -711,7 +711,7 @@ class TmSchedulingController extends TmClassSchedulingController {
     expiredSkillSearchFormGridClickOK(selectedListRow) {
         this.newlyCreatedTmClassSchedulingListData = [];
         if (selectedListRow) {
-            for (var i = 0; i < selectedListRow.length; i++) {
+            for (let i = 0; i < selectedListRow.length; i++) {
                 this.createNewRelation(selectedListRow[i]);
             }
         }
