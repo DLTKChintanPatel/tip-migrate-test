@@ -1,4 +1,4 @@
-// LINT_TAG C8D938F08E0DC8FEE19DB7D585AC241C43F19C1AA548D0F1C38BC613C32D2B7D
+// LINT_TAG E21A5156BE12E2D6328FC351AEE59C09DD1C4F4BABBE50761CEB13AABC72E956
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1382,7 +1382,7 @@ class SerialAssignController extends ComponentController {
 
     checkIfSerialListDirty(callBackIfNotDirty) {
         if (this.workOrderData && !this.isNullOrEmpty(this.workOrderData.workOrder)) {
-            var self = this;
+            let self = this;
             let params = {
                 "workOrder":    self.workOrderData.workOrder,
                 "businessUnit": self.userData.businessUnit
@@ -1391,30 +1391,25 @@ class SerialAssignController extends ComponentController {
                 if (data.message) {
                     self.warningMessage = self.getVariMessage(data.message);
                     angular.element('#snAssignWarnModel').modal('show');
-                } else {
-                    if (data.assignedSerialNumberList) {
-                        let isSerialListDirty = false;
-                        if (!isSerialListDirty) {
-                            data.assignedSerialNumberList.forEach(nItem => {
-                                let found = self.assignGridData.find(oItem => {
-                                    return oItem.serialNum == nItem.serialNum;
-                                });
-                                if (!found) {
-                                    isSerialListDirty = true;
-                                }
-                            });
+                } else if (data.assignedSerialNumberList) {
+                    let isSerialListDirty = false;
+                    data.assignedSerialNumberList.forEach(nItem => {
+                        let found = self.assignGridData.find(oItem => {
+                            return oItem.serialNum == nItem.serialNum;
+                        });
+                        if (!found) {
+                            isSerialListDirty = true;
                         }
-
-                        if (isSerialListDirty) {
-                            self.messageDialogBoxService.show("SERIAL_NUMBERS_ALREADY_EXIST_FOR_THIS_WORK_ORDER_THAT_ARE_NOT_LISTED", self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                self.assignGridData = data.assignedSerialNumberList;
-                                self.updateHeaderQtys();
-                                angular.element('#snAssign').trigger('click');
-                                self.enableDisableFields();
-                            });
-                        } else {
-                            callBackIfNotDirty();
-                        }
+                    });
+                    if (isSerialListDirty) {
+                        self.messageDialogBoxService.show("SERIAL_NUMBERS_ALREADY_EXIST_FOR_THIS_WORK_ORDER_THAT_ARE_NOT_LISTED", self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            self.assignGridData = data.assignedSerialNumberList;
+                            self.updateHeaderQtys();
+                            angular.element('#snAssign').trigger('click');
+                            self.enableDisableFields();
+                        });
+                    } else {
+                        callBackIfNotDirty();
                     }
                 }
             });
@@ -1513,12 +1508,15 @@ class SerialAssignController extends ComponentController {
 
     manualAssignOkClick () {
         angular.element( '#sfeSnAssignRangeModal' ).modal( 'hide' );
+        this.checkIfSerialListDirty(() => this.manualAssignOkClickInit());
+    }
+
+    manualAssignOkClickInit () {
         if ( this.itemMaster.promptCustSnInfo == 'T' && ( this.workOrderData.orderQty == 1 || this.itemMaster.allowQtyGreaterThanOne == 'T' ) ) {
             angular.element( '#sfeIternalCustomerModal' ).modal( 'show' );
         } else {
             this.processAssign();
         }
-        this.loadSerialAssign();
     }
 
     manualAssignCancelClick() {
