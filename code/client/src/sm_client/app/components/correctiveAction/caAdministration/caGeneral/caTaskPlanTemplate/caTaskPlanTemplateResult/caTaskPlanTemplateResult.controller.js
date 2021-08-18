@@ -1,5 +1,5 @@
 
-// LINT_TAG 12DD5F543C1538869D5EB939DD3C4A83017356185B8828A784C00F2B0749B78B
+// LINT_TAG 3DFD34B91E69780347B3DD3F381782B3FECA0D4991963265A6B361D002C48848
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -165,6 +165,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.dateModified = new Date();
         this.dataObject.dateModified = this.dateToFrmtDate(this.dateModified);
         this.domain.taskPlanTemplateNameData = [];
+        this.screenIsReadOnlyforBU = false;
     }
 
     updateTemplateDesc() {
@@ -595,7 +596,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && self.screenIsReadOnlyforBU) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };

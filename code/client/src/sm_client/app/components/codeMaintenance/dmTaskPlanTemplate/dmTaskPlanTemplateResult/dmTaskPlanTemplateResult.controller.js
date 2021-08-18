@@ -1,4 +1,4 @@
-// LINT_TAG AF32032BAF9DDB4D34998D3AB5BA1F845EBB6737AA7217BD4F4AC7336B86CB2D
+// LINT_TAG E6E747C894BB585582F8C9D27CD7CF41666124B721334F38622321F25FA1FFD8
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -62,6 +62,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         $scope.$on('CREATE_DM_TASK_TEMPLATE_UPPER_RECORD', function (event, arg) {
             self.domain.recordEdited = true;
             self.domain.saveDataDisable = false;
+            self.screenIsReadOnlyforBU = false;
             self.changeRecordTo(newDmTemplateUpper);
         });
 
@@ -875,7 +876,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     allowPrev() {
         let index = this.domain.currentRelationGridResults.indexOf(this.domain.currentSelectedRelation);
-        return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index;
+        return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index > 0;
     }
 
     getEditorConfig() {

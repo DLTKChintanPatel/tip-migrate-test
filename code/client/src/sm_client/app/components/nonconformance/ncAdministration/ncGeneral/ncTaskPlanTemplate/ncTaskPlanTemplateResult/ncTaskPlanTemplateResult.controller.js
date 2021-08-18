@@ -1,4 +1,4 @@
-// LINT_TAG 4B30F70544674159E80BFCA594132C3BBFE528E9E058A2D5BE5FC4C84CFD3512
+// LINT_TAG 391AE216BB6D12CCF3CB367E28A89C9C37C6580130881BA3FD3BFA4941787317
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -90,6 +90,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
             self.screenIsReadOnlyforBU = self.domain.screenIsViewOnly || !self.domain.selectedTemplateName || self.domain.selectedTemplateName.businessUnit != self.userData.businessUnit;
+            let isAttachmentViewOnly = self.disabledLowerDataField || self.screenIsReadOnlyforBU;
+            self.taskCodeAttachSettings.isViewOnly = isAttachmentViewOnly;
             self.templateTaskCodeGridData = self.domain.taskPlanTemplateNameData;
             self.taskCodeAttachSettings.attachmentGrp = 0;
             self.taskCodeNotes = "";
@@ -161,6 +163,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         this.dataObject.whoModified = this.userData.loginId;
         this.dateModified = new Date();
         this.dataObject.dateModified = this.dateToFrmtDate(this.dateModified);
+        this.screenIsReadOnlyforBU = false;
     }
 
     updateTemplateDesc() {
