@@ -3341,7 +3341,9 @@ class ncDiscrepancyController extends NonconformanceController {
 
             quantity = this.roundDecimal(quantity);
             this.ncLineItem.lineQty = quantity;
-            this.ncLineItem.defectQty = quantity;
+            if (!this.ncLineItem.defectQty) {    //If defect quantity is populated, then don't update programetically. Let user update it.
+                this.ncLineItem.defectQty = quantity;
+            }
             // this.updateViews();
         }
     }

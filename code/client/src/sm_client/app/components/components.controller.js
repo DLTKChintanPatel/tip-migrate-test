@@ -2815,6 +2815,35 @@ class ComponentController {
             this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
         }
     }
+
+    commonLogoutEventListener() {
+        $log.info("tip:logout");
+        this.removeOrAddListeners(false);
+        let doLogout = this.cleanup("tip:logout");
+        if (angular.isUndefined(doLogout)) {
+            doLogout = true;
+        }
+        if (doLogout) {
+            this.logout(true);
+        } else {
+            this.springlogout();
+        }
+    }
+
+    /**
+     *
+     * @param {EventListener | Function} listener the callback that will be called on logout, if null/undefined then this.commonLogoutEventListener will be called
+     *
+     */
+    addLogoutEventListener(listener) {
+        MYSCOPE.get(this).$on('tip:logout', () => {
+            if (listener) {
+                listener();
+            } else {
+                this.commonLogoutEventListener();
+            }
+        });
+    }
 }
 
 export function getDefaultHtmlEditorConfig() {

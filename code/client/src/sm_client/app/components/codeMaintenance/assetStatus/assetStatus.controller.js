@@ -1,4 +1,4 @@
-// LINT_TAG 79F7251065101191FBB22A19AFFCD7C4819356CEA50EA22F53684A3EFB42094D
+// LINT_TAG DD1AD56F2C9B8FEB3B0F89E93B8728596CA0C8017CBC4B646A7FA7C41D453A4F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -118,8 +118,11 @@ class AssetStatusController extends CodeMaintenanceController {
 
     createNewSegment() {
         this.domain.createRecord();
-        this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        if (this.$state.current.name.includes('assetstatusformview')) {
+            this.segmentScope.$broadcast('CREATE_DATA');
+        } else {
+            this.navToFormViewTab();
+        }
     }
 
     triggerDelete() {

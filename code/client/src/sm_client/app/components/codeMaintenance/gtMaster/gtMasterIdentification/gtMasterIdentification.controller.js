@@ -1,4 +1,4 @@
-// LINT_TAG 91B3BB82071268C152C1FFCE0360DF6C1F217397A043D3FE09EBD9112D161FB2
+// LINT_TAG 6EE4501FEB6AAF4F73A0119D6B087B1453CCE3F8E5E75E0A514312E73261EB36
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -576,13 +576,14 @@ class GTMasterIdentificationController extends GTMasterController {
         self.defaultUiFields();
         let loadCustomElementPromise = self.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
+            let gtType = self.$state.current.name.includes('gttypeuiconfig') ? self.gttypedomain.gtType : self.gtType;
             let params = {
                 "loginId":      self.userData.loginId,
                 "screenName":   this.currentScreenName,
                 //"typeCode": self.gtType.gtType,
-                "typeCode":     self.$state.current.name.includes('gttypeuiconfig') ? self.gttypedomain.gtType.gtype : self.gtType.gtype,
+                "typeCode":     gtType.gtype,
                 "typeRev":      1,    //GT Master record is not tied to GT type hence use static value for saving UI layout
-                "businessUnit": self.userData.businessUnit
+                "businessUnit": gtType.businessUnit
             };
             super.loadUILayout(params, true).then(result => {
                 if (result && angular.isString(result.layoutObject)) {

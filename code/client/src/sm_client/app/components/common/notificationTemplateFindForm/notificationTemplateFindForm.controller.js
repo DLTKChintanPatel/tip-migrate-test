@@ -1,4 +1,4 @@
-// LINT_TAG A115A0767EFB555B2BCE749F2EE56D11906FAC4B9D51F00631A859D504681C1B
+// LINT_TAG 2440D13046BE32FA3F3FE7AD148658D174792F7B6A9C448A872105B19DE7BFA3
 'use strict';
 import {
     cloneDeep,
@@ -184,7 +184,7 @@ class NotificationTemplateFindFormController {
         } else {
             let instance = $('#templateEditorContainerFindForm').dxHtmlEditor("instance");
             let selectionObj = instance.getSelection();
-            if (selectionObj && selectionObj.index != null) {
+            if (selectionObj && selectionObj.index != null && this.selectedField != 'CA/PA Description') {
                 instance.delete(selectionObj.index, selectionObj.length);
                 instance.insertText(selectionObj.index, `<${this.selectedField}>`);
             } else {
@@ -349,8 +349,8 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
                 { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
                 { 'displayKey': 'CORRECT.DATE_RESPONSE_DUE', 'displayValue': 'Date Response Due' },
-                { 'displayKey': 'CORRECT.DATE_EXTENDED', 'displayValue': 'Date Extended' },
-                { 'displayKey': 'CORRECT.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
+                { 'displayKey': 'CA_TASK_PLAN.DATE_EXTENDED', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'CA_TASK_PLAN.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
                 { 'displayKey': 'CORRECT.CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
                 { 'displayKey': 'CORRECT.CUSTOMER_CANUMBER', 'displayValue': 'Customer CA Number' },
                 { 'displayKey': 'CORRECT.CA_CONTRACT', 'displayValue': 'Contract' },
@@ -359,7 +359,9 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'CORRECT.CA_DRAW_NUM', 'displayValue': 'Drawing Number' },
                 { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' },
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
-                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' }
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'CA/PA Description', 'displayValue': 'Corrective Action / Preventive Action Description' },
+                { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' }
 
             ];
         }
@@ -421,6 +423,7 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'DM_DOCUMENT.PROJECT', 'displayValue': 'Project' },
                 { 'displayKey': 'DM_DOCUMENT.DM_CATEGORY', 'displayValue': 'DM Category' },
                 { 'displayKey': 'DM_DOCUMENT.DEPT_NUMBER', 'displayValue': 'Dept Number' },
+                { 'displayKey': 'DM_DOCUMENT.DOCUMENT_IDENTIFIER', 'displayValue': 'Identifier' },
             ];
         }
         if (moduleType == 'CH') {

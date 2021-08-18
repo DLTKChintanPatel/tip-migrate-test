@@ -192,7 +192,8 @@
                 <div class="col-md-5 col-sm-5">
                     <label>{{vm.vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER }} 
                         <span>
-                            <input type="text" validate-number class="form-control" min="-9999999999" max="9999999999"
+                            <input id="maxAllowedSn" type="text" validate-number class="form-control"
+                            oninput="makeValidFloatingPointData(this, '10', '0')"
                             ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.allowDupLlForAQty == 'F'" ng-change="vm.dataChanged()"
                             ng-model="vm.itemMasterRecord.allowDupLlForQty" class="form-control margin-btn-rows"
                             ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER, 'Max_Num_Allowed_Per_SN', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:17')">

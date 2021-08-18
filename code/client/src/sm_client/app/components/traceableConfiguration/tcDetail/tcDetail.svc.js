@@ -1,4 +1,4 @@
-// LINT_TAG 9E63E6595529EEBEC4BE52BA2663F83989F060778AC3596BF6D7287647542A76
+// LINT_TAG B24CE6D7F399C4DFBFE0F6A29A44DCEB88ECED5EB284F5972898A15F4102AF5A
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2647,7 +2647,7 @@ class tcDetailService {
         if ( dupCheckCount.allowDupLlForAQty == 'T' ) {
             maxDups = dupCheckCount.allowDupLlForQty;
         }
-        if ( ( thisScope.snSetupObj.allowDupLl == "F" && dups > 1 ) || dups.length + dupCheckCount.duplicateCount > maxDups ) {
+        if ( ( thisScope.snSetupObj.allowDupLl == "F" && dups.length > 1 ) || dups.length + dupCheckCount.duplicateCount > maxDups ) {
             thisScope.warningMessage = '';
             if ( dupCheckCount.ulSerialNumber || dupCheckCount.ulPartNumber ) {
                 thisScope.warningMessage = "This serial number / part number already exists in the configuration identified by: Serial number: ".concat( dupCheckCount.ulSerialNumber ).concat( " Part number: " ).concat( dupCheckCount.ulPartNumber ).concat( " Revision: " ).concat( dupCheckCount.ulRev )
