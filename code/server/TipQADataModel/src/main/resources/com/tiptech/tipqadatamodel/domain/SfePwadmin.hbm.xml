@@ -92,7 +92,7 @@
     </property>
     <property name="alwEditRouteInspStepOnly" type="string">
       <column name="ALW_EDIT_ROUTE_INSP_STEP_ONLY" length="1" default="'F'">
-        <comment>Allow an user to clock off other user</comment>
+        <comment>Limit user to add, edit and delete Operation and Route Operation Step of Operation Method = I/S and associated Specific Instructions only</comment>
       </column>
     </property>
   </class>
