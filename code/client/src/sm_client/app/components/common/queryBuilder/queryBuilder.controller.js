@@ -1,4 +1,4 @@
-// LINT_TAG 8B198BC25DDDA8E15D845071536547957FB32D1257840A1D8914DCF8F1BC4447
+// LINT_TAG A69E8F70B773DB77C6490EE0654BD5F22B17C8725CC7AADBFF130E94B1A4F5B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -449,7 +449,7 @@ class QueryBuilderController extends ComponentController {
                 }
 
                 this.setup.quickFields = this.setup.quickFields.filter(item => {
-                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.display != 'NC_MEMO');
+                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.displayKey != 'NC_MEMO');
                 });
 
                 this.firstQuick = null;

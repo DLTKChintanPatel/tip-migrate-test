@@ -1,4 +1,4 @@
-// LINT_TAG B29999F137403E9C60095B0CE247B02E634FC955F40711609C82055AA68F7A77
+// LINT_TAG 2440D13046BE32FA3F3FE7AD148658D174792F7B6A9C448A872105B19DE7BFA3
 'use strict';
 import {
     cloneDeep,
@@ -423,6 +423,7 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'DM_DOCUMENT.PROJECT', 'displayValue': 'Project' },
                 { 'displayKey': 'DM_DOCUMENT.DM_CATEGORY', 'displayValue': 'DM Category' },
                 { 'displayKey': 'DM_DOCUMENT.DEPT_NUMBER', 'displayValue': 'Dept Number' },
+                { 'displayKey': 'DM_DOCUMENT.DOCUMENT_IDENTIFIER', 'displayValue': 'Identifier' },
             ];
         }
         if (moduleType == 'CH') {

@@ -22,7 +22,7 @@
                 if (indexOfPoint != -1 && (indexOfPoint + 1) != originalData.length) {
                     partialVal = list[1].substr(0, Math.min(right, list[1].length));
                 }
-                let finalData = indexOfPoint != -1 ? integerVal + "." + partialVal : integerVal;
+                let finalData = (indexOfPoint != -1 && right > 0) ? integerVal + "." + partialVal : integerVal;
                 if (negative){
                     finalData = "-" + finalData;
                 }
