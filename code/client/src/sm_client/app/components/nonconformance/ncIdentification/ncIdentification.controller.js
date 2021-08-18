@@ -5236,6 +5236,9 @@ class NcIdentificationController extends NonconformanceController {
         if (flowableCustomElements && flowableCustomElements.length > 0) {
             this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
         }
+        if (this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
+            this.ncRecord.ncFactoryCode = rec.factoryCode;
+        }
     }
 
     flowItemMasterCustomDataToNcRec(flowableCustomElementsData) {
