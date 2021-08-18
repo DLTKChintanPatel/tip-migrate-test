@@ -1,4 +1,4 @@
-// LINT_TAG E0E426FFCC19844A2A04E6E007432BB1756398B17C53D7B34FAB52AEC62E5FFF
+// LINT_TAG BD59A3F1349F3D22096FD1685F6A615566F6D7B0078191FA50C5C778A702D202
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
@@ -924,10 +925,13 @@ public class ValidationService {
         UlLlDupCheckResponseDTO ulLlDupCheckResponseDTO = new UlLlDupCheckResponseDTO();
         BeanUtils.copyProperties(ulLlDupCheckResponseDTO, requestDTO);
         BigDecimal duplicateCount = BigDecimal.ZERO;
-        ulLlDupCheckResponseDTO.setAllowDupLlForAQty("F");
-        ulLlDupCheckResponseDTO.setAllowDupLlForQty(0L);
         ulLlDupCheckResponseDTO.setDuplicateCount(duplicateCount.longValue());
 
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+        GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
+        ulLlDupCheckResponseDTO.setAllowDupLlForAQty(isNull(gItemMaster) ? "F" : gItemMaster.getAllowDupLlForAQty());
+        ulLlDupCheckResponseDTO.setAllowDupLlForQty(isNull(gItemMaster) ? 0L : gItemMaster.getAllowDupLlForQty());
+        
         List<SnUpperLevel> snUpperLevelList = itemDAO.getLevels(requestDTO.getBusinessUnit(), requestDTO.getSerialNumber(), requestDTO.getUlsn(), requestDTO.getPartNumber());
         if(snUpperLevelList.isEmpty()) {
             ulLlDupCheckResponseDTO.setResult(false);
@@ -940,13 +944,9 @@ public class ValidationService {
             ulLlDupCheckResponseDTO.setUlRev(snUpperLevel.getUlRev());
             ulLlDupCheckResponseDTO.setDuplicateCount(1L);  //At least one at this point. If the Item Master duplicate parameter is not enabled then a count of one to indicate a duplicate is all we need.
 
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
-            GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
 
             //mob 7/15/16 #32909: I believe we should check AllowDupLlForAQty flag first
             if(gItemMaster != null && ("T".equals(gItemMaster.getAllowDupLlForAQty())) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
-                ulLlDupCheckResponseDTO.setAllowDupLlForAQty(gItemMaster.getAllowDupLlForAQty());  //mob 7/15/16 #32909: Not sure why it was hardcoded earlier //setAllowDupLlForAQty("T")
-                ulLlDupCheckResponseDTO.setAllowDupLlForQty(gItemMaster.getAllowDupLlForQty());
 
                 duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getUlsn());
                 if(duplicateCount != null) {
@@ -3594,7 +3594,8 @@ public class ValidationService {
             resultPair.isSuccessful = true;
         } else {
             CaCategory caCategory = correctiveActionDAO.getCaCategoryCode(value, businessUnitList);
-            resultPair.isSuccessful = (!isNull(caCategory) && value.equals(caCategory.getCaCategory()));
+            GCategory gCategoryforCa = correctiveActionDAO.getGCategoryCodeForCA(value, businessUnitList);
+            resultPair.isSuccessful = (!isNull(caCategory) && value.equals(caCategory.getCaCategory())) || (!isNull(gCategoryforCa) && value.equals(gCategoryforCa.getCategory()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Category Code", value);
             }
