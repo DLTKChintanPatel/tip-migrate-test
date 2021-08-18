@@ -10897,3 +10897,4 @@ SPC_RULE_VIOLATION_WITH_USER_AND_NAME=One or more SPC Rules (%1%) have been viol
 MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER_NEEDS_TO_BE_GREATER_THAN_ZERO=The "Maximum number allowed per Serial Number" value needs to be greater than 0
 INCLUDE_RELATED_ATTACHMENTS = Include related attachments
 SERIAL_NUMBERS_ALREADY_EXIST_FOR_THIS_WORK_ORDER_THAT_ARE_NOT_LISTED = Serial Numbers already exist for this Work Order that are not listed. List will refresh before continuing
+ACTIVE_RELATION_CRITERIA_DELETE_WARNING = This criteria is active in or or more Common Criteria relations and it cannot be deleted. Please remove the Common Criteria from any and all Common Criteria relations prior to deleting.
