@@ -1,4 +1,4 @@
-// LINT_TAG 56F6F392020B9823BCA4201AEEF55DD2E0777AA56D66F31DA545E1D3B92EE33B
+// LINT_TAG BC0F9BAF712BE11222C3BB57C8677C57CE29DC29B01A3DAF338B732F63E0E503
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -207,7 +207,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             } else {
                 e.component.selectRows(this.domain.currentSelectedLowerRecord, false);
             }
-            e.component.repaint();
+            // e.component.repaint();
             // });
         };
         gridConfig.onCellClick = (e) => {
