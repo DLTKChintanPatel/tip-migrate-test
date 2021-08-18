@@ -1,4 +1,4 @@
-// LINT_TAG 2E3B5D064030DED47AA1D8B859754FF61EEF2545361024E99AD5BB023E6C54FD
+// LINT_TAG 3F40D0E7EC67638ADF908F9A6FD78D179D259F87D709F1A8FAA273CD1CEE6AED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,9 +35,10 @@ class NcTaskPlanTemplateController extends ComponentController {
                     angular.element('#generalTaskPlanWarningModal').modal('show');
                 } else {
                     this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
-                    this.Scope.$broadcast('TEMPLATE_NAME_CHANGED');
                     if (onClick) {
                         this.navigateToResultTab();
+                    } else {
+                        this.Scope.$broadcast('TEMPLATE_NAME_CHANGED');
                     }
                 }
             });

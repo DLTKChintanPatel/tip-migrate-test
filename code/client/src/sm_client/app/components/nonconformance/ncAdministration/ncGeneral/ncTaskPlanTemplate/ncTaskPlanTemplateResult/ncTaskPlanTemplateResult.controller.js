@@ -1,4 +1,4 @@
-// LINT_TAG 4C2FFDBDC4BD3FB49517968D9E1154ECA2909A3832EA5ECDF2DE6506DE0673AC
+// LINT_TAG 4B30F70544674159E80BFCA594132C3BBFE528E9E058A2D5BE5FC4C84CFD3512
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -57,13 +57,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         }
 
         var self = this;
-        if (!self.domain.screenIsViewOnly) {
-            if (self.domain.selectedTemplateName && self.domain.selectedTemplateName.businessUnit != self.userData.businessUnit) {
-                self.screenIsReadOnlyforBU = true;
-            } else {
-                self.screenIsReadOnlyforBU = false;
-            }
-        }
+        self.screenIsReadOnlyforBU = self.domain.screenIsViewOnly || !self.domain.selectedTemplateName || self.domain.selectedTemplateName.businessUnit != self.userData.businessUnit;
+
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.taskPlanTypeList = self.ncTaskPlanTemplateResultService.getTaskPlanTypeList(this.vari[0]);
@@ -94,15 +89,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         });
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
-            if (!self.domain.screenIsViewOnly) {
-                if (self.domain.selectedTemplateName && self.domain.selectedTemplateName.businessUnit != self.userData.businessUnit) {
-                    self.screenIsReadOnlyforBU = true;
-                } else {
-                    self.screenIsReadOnlyforBU = false;
-                }
-                let isAttachmentViewOnly = self.domain.screenIsViewOnly || self.disabledLowerDataField || self.screenIsReadOnlyforBU;
-                self.taskCodeAttachSettings.isViewOnly = isAttachmentViewOnly;
-            }
+            self.screenIsReadOnlyforBU = self.domain.screenIsViewOnly || !self.domain.selectedTemplateName || self.domain.selectedTemplateName.businessUnit != self.userData.businessUnit;
             self.templateTaskCodeGridData = self.domain.taskPlanTemplateNameData;
             self.taskCodeAttachSettings.attachmentGrp = 0;
             self.taskCodeNotes = "";
@@ -124,7 +111,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 angular.element('#taskCodeDataWarningModal').modal('show');
             }
         });
-        let isAttachmentViewOnly = self.domain.screenIsViewOnly || self.disabledLowerDataField || self.screenIsReadOnlyforBU;
+        let isAttachmentViewOnly = self.disabledLowerDataField || self.screenIsReadOnlyforBU;
         self.taskCodeAttachSettings = {
             "isViewOnly":          isAttachmentViewOnly,
             "moduleType":          "NC",
@@ -421,7 +408,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": 'vm.gridcanedit',
+            "allowUpdating": '!vm.domain.screenIsViewOnly',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -458,7 +445,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.screenIsViewOnly || self.screenIsReadOnlyforBU) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.screenIsReadOnlyforBU) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("taskCode", "allowEditing", false);
                 e.component.columnOption("taskSequence", "allowEditing", false);
@@ -507,7 +494,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU  && !self.domain.screenIsViewOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -523,7 +510,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                                 }
                             })
                             .appendTo(cellElement);
-                        if (cellInfo.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU  && !self.domain.screenIsViewOnly) {
+                        if (cellInfo.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU) {
                             cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openGridTaskCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -541,7 +528,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU && !self.domain.screenIsViewOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -556,7 +543,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                                     self.refreshDataGrid();
                                 }
                             }).appendTo(cellElement);
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU  && !self.domain.screenIsViewOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsReadOnlyforBU ) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right cell-findform-edit" 
                             style="pointer-events: auto;cursor: pointer;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
@@ -840,10 +827,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField || vm.screenIsReadOnlyforBU';
+        editorConfig.readOnly = 'vm.disabledLowerDataField || vm.screenIsReadOnlyforBU';
         editorConfig.bindingOptions = {
             "value":    'vm.taskCodeNotes',
-            "readOnly": 'vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField || vm.screenIsReadOnlyforBU',
+            "readOnly": 'vm.disabledLowerDataField || vm.screenIsReadOnlyforBU',
             "disabled": 'false'
         };
         return editorConfig;
