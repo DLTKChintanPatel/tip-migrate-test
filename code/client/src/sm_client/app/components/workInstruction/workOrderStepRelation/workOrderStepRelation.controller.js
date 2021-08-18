@@ -1,4 +1,4 @@
-// LINT_TAG ECE37D943640B57F1D93A4E8C73A6E7F338315953052BB6FD56528D5189B04ED
+// LINT_TAG CE9BC6C8D34D67BF9DF96330194EAACCBE22B00DBEDD435399E4A5924594FC6B
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -718,8 +718,10 @@ class WOOpStepRelController extends WorkInstructionController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
