@@ -1,4 +1,4 @@
-// LINT_TAG 8D5BB059BD2E61050023F2ACE978DCE4E16F3F68D64B3688E0909E757CD5CC68
+// LINT_TAG A0231B786C30D288A01E87A6B830001C181D40E8FE053A3F248FB7BC5AF928EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -262,7 +262,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     setEditingStatus() {
         this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
         this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
-        this.fieldReadOnly = this.fieldReadOnly || lodash.get(this, "domain.riPwAdmin.insertCriteria", "F") == 'F' || this.getInspStatus() == 'W';
+        this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
     }
 
     loadCriteriaFromDomain() {
