@@ -120,6 +120,12 @@
                                 {{vm.vari[0].ALLOW_PROCESS_FROM_WP}}
                             </label>
                         </div>
+                        <div class="col-sm-6">
+                            <label>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.alwOverrideCaReq"></div>
+                                {{vm.vari[0].ALLOW_USER_TO_OVERRIDE_FME_TYPE_CA_REQUIRED_SETTING_FOR_ASSOCIATED_RPN_VALUE}}
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
 
@@ -141,7 +147,7 @@
                     </div>
                 </fieldset>
 
-                <fieldset>
+                <!-- <fieldset>
                     <legend>{{vm.vari[0].TASK_PLANS}}</legend>
                     <div class="row">
                         <div class="col-sm-6">
@@ -151,7 +157,7 @@
                             </label>
                         </div>
                     </div>
-                </fieldset>
+                </fieldset> -->
 
                 <div class="row">
                     <div class="col-sm-6 text-right">
