@@ -1,4 +1,4 @@
-// LINT_TAG 308C97FF3153B761E74B6E65405A60A498E054CC09B1048ED1AE50FB5F163B3
+// LINT_TAG 5A6A0D46B8FCD7EC91FDBAC065D6E67D8E0BCBE9F0C13DF1996CFCF7AF1060D8
 package com.tiptech.tipqadatamodel.domain.facade;
 
 import java.math.BigDecimal;
@@ -90,7 +90,7 @@ public interface CommCritIntfc {
     public void setInstMtsn(Long instMtsn);
     
     public BigDecimal getAql();
-    
+
     public void setAql(BigDecimal aql);
     
     public long getAttachmentGrpTemplate();
@@ -110,7 +110,31 @@ public interface CommCritIntfc {
     public void setClassification(String classification);
     
     public void setInspectionLevel(String inspectionLevel);
+
+    public void setGdtPrimary(String gdtPrimary);
+
+    public String getGdtPrimary();
     
     public String getInspectionLevel();
+
+    public String getGdtDescription();
+
+    public void setGdtDescription(String gdtDescription);
+
+    public BigDecimal getNegativeTolerance();
+
+    public void setNegativeTolerance(BigDecimal negativeTolerance);
+
+    public BigDecimal getBilateralTolerance();
+
+    public void setBilateralTolerance(BigDecimal bilateralTolerance);
+
+    public BigDecimal getPositiveTolerance();
+
+    public void setPositiveTolerance(BigDecimal positiveTolerance);
+
+    public String getUnits2();
+
+    public void setUnits2(String units2);
     
 }
