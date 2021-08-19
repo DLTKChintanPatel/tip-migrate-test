@@ -1,4 +1,4 @@
-// LINT_TAG 8630305F97EAAD8108D0DF5A4E27F2AF06F2DDC895D02171D185E620C01BA20C
+// LINT_TAG CE288B8550EEB2FADDE36A12E2E01E5E14E528F2321AA58405B1104B1D59FC51
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2527,7 +2527,22 @@ public class TraceableConfigurationListService {
     public TcBOMUpperResponseDTO getTraceableBOMUpperList(TcBOMUpperQueryRequestDTO req) {
         TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setSnBOMUpperList(itemDAO.getBOMUpperLevelQueryList(req, businessUnits));
+        int max = 0;
+        int maxplus = 0;
+        if (req.isAllowMaxRecordsLimit()) {
+            GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            max = (int) setup.getMaxRecordCount();
+            if (max > 0) {
+                maxplus = max + 1;
+            }
+        }
+        List<SnBomUpper> snBomUpperList = itemDAO.getBOMUpperLevelQueryList(req, businessUnits, maxplus);
+        if (req.isAllowMaxRecordsLimit() && snBomUpperList != null && max > 0 && snBomUpperList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            snBomUpperList.subList(max, snBomUpperList.size()).clear();
+        }
+        response.setSnBOMUpperList(snBomUpperList);
         return response;
     }
 
