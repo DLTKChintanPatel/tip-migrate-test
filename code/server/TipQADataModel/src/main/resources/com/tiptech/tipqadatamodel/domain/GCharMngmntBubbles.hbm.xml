@@ -74,7 +74,7 @@
     </property>
     <property name="pageNo" type="long">
       <column name="PAGE_NO" not-null="true" precision="4" scale="0" default="1">
-        <comment>Revision: Numerical revision of the document.</comment>
+        <comment>Page No: The page number of the pdf where the bubble is located.</comment>
       </column>
     </property>
   </class>
