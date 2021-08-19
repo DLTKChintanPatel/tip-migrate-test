@@ -1,4 +1,4 @@
-// LINT_TAG 3898F5582AA075B74602AFA10C1DADF4CAE4BB2D84D5470DF8420C1C810F6FB8
+// LINT_TAG F57F8B253F82F7E8872FE578984971ED69762DE52265EFF3F578441D4A7402AE
 package com.tiptech.tipqadatamodel.domain.facade;
 
 import java.math.BigDecimal;
@@ -161,4 +161,24 @@ public interface CriteriaIntfc {
     public void setGdtPrimary(String gdtPrimary);
 
     public String getGdtPrimary();
+
+    public String getGdtDescription();
+
+    public void setGdtDescription(String gdtDescription);
+
+    public BigDecimal getNegativeTolerance();
+
+    public void setNegativeTolerance(BigDecimal negativeTolerance);
+
+    public BigDecimal getBilateralTolerance();
+
+    public void setBilateralTolerance(BigDecimal bilateralTolerance);
+
+    public BigDecimal getPositiveTolerance();
+
+    public void setPositiveTolerance(BigDecimal positiveTolerance);
+
+    public String getUnits2();
+
+    public void setUnits2(String units2);
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C1ADFBCBBE8EC700DC98DB121D2BDCA50DA121562187A9277F0085F4A5ADB3AD
+// LINT_TAG 9F9F28642B456DB861B80B561BDF42AABE6D0715E68CF1B17E0B86703E06CFDA
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -27,6 +27,7 @@ public class GCharMngmntBubbles extends DomainBase {
     private String whoModified;
     private String rStatus;
     private long revision;
+    private long pageNo;
 
     public long getgCharMngmntBubblesPk() {
         return gCharMngmntBubblesPk;
@@ -138,5 +139,13 @@ public class GCharMngmntBubbles extends DomainBase {
 
     public void setCharDimProperties(Clob charDimProperties) {
         this.charDimProperties = charDimProperties;
+    }
+
+    public long getPageNo() {
+        return pageNo;
+    }
+
+    public void setPageNo(long pageNo) {
+        this.pageNo = pageNo;
     }
 }
