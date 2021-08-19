@@ -1,4 +1,4 @@
-// LINT_TAG 2406C76EBF942FF1AEEE5CB5909513F11BFB0F087446D6976F16084061CFE932
+// LINT_TAG 566D942B1B21E4ECB83201EB1768888B46E28113EB7A99032C2F8C6AEA661277
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,7 @@ import viewDpmResultsQuery from './viewDpmResultsQuery/viewDpmResultsQuery.js';
 import viewDpmResultsList from './viewDpmResultsList/viewDpmResultsList.js';
 import viewDpmResultsFormView from './viewDpmResultsFormView/viewDpmResultsFormView.js';
 import viewDpmResultsIpRecord from './viewDpmResultsIpRecord/viewDpmResultsIpRecord.js';
+import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 let viewDpmResults = angular.module( 'app.viewdpmresults', [
     'ui.router',
@@ -19,8 +20,9 @@ let viewDpmResults = angular.module( 'app.viewdpmresults', [
     viewDpmResultsList.name,
     viewDpmResultsQuery.name,
     viewDpmResultsFormView.name,
-    viewDpmResultsIpRecord.name
-    
+    viewDpmResultsIpRecord.name,
+    messageDialogBox.name
+
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

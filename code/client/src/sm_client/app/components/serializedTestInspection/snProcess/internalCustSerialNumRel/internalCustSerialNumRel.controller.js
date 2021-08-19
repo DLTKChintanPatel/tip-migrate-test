@@ -1,4 +1,4 @@
-// LINT_TAG 10C30B4CE8F22C7545B217FE7F63C16304765D411367EA036780B2796215AB9D
+// LINT_TAG 4440DFBCEBC5326885F3CAECAC4407BF8C4546D50A0D94AD9313CC99EA7616F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class InternalCustSerialNumRelController extends ComponentController {
-    constructor ( name, dataService, internalcustserialnumreldomain, internalcustserialnumrelservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, internalcustserialnumreldomain, internalcustserialnumrelservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = internalcustserialnumreldomain;
         this.Scope = $scope.vm;
@@ -15,6 +15,7 @@ class InternalCustSerialNumRelController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.internalcustserialnumrelservice = internalcustserialnumrelservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
         this.validateUnAuthorizedAccess('SNfrmSNInternal5');

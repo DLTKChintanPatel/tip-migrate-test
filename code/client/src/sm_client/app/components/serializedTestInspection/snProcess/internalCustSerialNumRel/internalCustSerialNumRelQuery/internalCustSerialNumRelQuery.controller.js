@@ -1,4 +1,4 @@
-// LINT_TAG 22E28BAA3B4D97AFB7FBD311CF87BAEC81D164CC731A71294100A841D32CB455
+// LINT_TAG C85BCA14B2192AAC4A08517C5104E8BF7B473B7902CE0A1D282D65BF975A613B
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -13,8 +13,8 @@ import { openContractFindForm } from '../../../../common/contractFindForm/contra
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 
 class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelController {
-    constructor(internalCustSerialNumRelQueryService, dataService, $state, internalcustserialnumreldomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('internalCustSerialNumRelQuery', dataService, internalcustserialnumreldomain, internalCustSerialNumRelQueryService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(internalCustSerialNumRelQueryService, dataService, $state, internalcustserialnumreldomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('internalCustSerialNumRelQuery', dataService, internalcustserialnumreldomain, internalCustSerialNumRelQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -100,7 +100,7 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
             "dateOfOperationTo":     this.domain.queryObject.dateOfOperationTo ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
         };
         this.internalCustSerialNumRelQueryService.getInternalCustSerialNumRelQueryResultList(params).then(data =>{
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = data.message;
                 angular.element("#warningMessInternalCustSerialNumRelQueryModal").modal("show");
             } else {

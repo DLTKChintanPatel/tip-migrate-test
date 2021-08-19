@@ -1,4 +1,4 @@
-// LINT_TAG FBA4267C3AD57DB2A3CEADED6C40BE35C8CD816B026B7D202B76B2937F314498
+// LINT_TAG DB52220706E18B7BA0C27A87D90C6BD6CAE3FCD62398C2CFAE2AAAC7154623AB
 'use strict';
 import $log from 'hlog';
 import ViewDpmResultsController from '../viewDpmResults.controller';
@@ -7,8 +7,8 @@ import { openPartGroupFindForm } from '../../../../common/partGroupFindForm/part
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
 
 class ViewDpmResultsQueryController extends ViewDpmResultsController {
-    constructor(viewDpmResultsQueryService, dataService, $state, viewdpmresultsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('viewDpmResultsQuery', dataService, viewdpmresultsdomain, viewDpmResultsQueryService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(viewDpmResultsQueryService, dataService, $state, viewdpmresultsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('viewDpmResultsQuery', dataService, viewdpmresultsdomain, viewDpmResultsQueryService, $state, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -79,7 +79,7 @@ class ViewDpmResultsQueryController extends ViewDpmResultsController {
             "dateCalculatedTo":   this.domain.queryObject.dateCalculatedTo ? this.dateToFrmtDate(this.domain.queryObject.dateCalculatedTo) : this.domain.queryObject.dateCalculatedTo,
         };
         this.viewDpmResultsQueryService.getViewDpmResultsQueryResult(params).then(data =>{
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = data.message;
                 angular.element("#warningMessViewDpmResultsQueryModal").modal("show");
             } else {
