@@ -1,4 +1,4 @@
-// LINT_TAG 79324D41783432F404566BDBBC8F9C8AD4E633BCB258B3B8603F7A171DC15C0F
+// LINT_TAG 87B56BC9212435802FC4568A381306871B5DFA5EC7C2A7AEC4BC3D7BA4FC7036
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1068,7 +1068,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED, \n"); //91
         sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n");
         sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2, \n");
-        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY \n");
+        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY, \n");
         sql.append("  " + riCommCritTable + ".GDT_PRIMARY AS GDT_PRIMARY_2, \n"); // 95
         sql.append("  RI_CRITERIA.GDT_DESCRIPTION AS GDT_DESCRIPTION, \n");
         sql.append("  " + riCommCritTable + ".GDT_DESCRIPTION AS GDT_DESCRIPTION_2, \n"); // 97
@@ -1076,7 +1076,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  " + riCommCritTable + ".NEGATIVE_TOLERANCE AS NEGATIVE_TOLERANCE_2, \n"); // 99
         sql.append("  RI_CRITERIA.BILATERAL_TOLERANCE AS BILATERAL_TOLERANCE, \n");
         sql.append("  " + riCommCritTable + ".BILATERAL_TOLERANCE AS BILATERAL_TOLERANCE_2, \n"); // 101
-        sql.append("  RI_CRITERIA.POSITIVE_TOLERANCE AS POSITIVE_TOLERANCE \n");
+        sql.append("  RI_CRITERIA.POSITIVE_TOLERANCE AS POSITIVE_TOLERANCE, \n");
         sql.append("  " + riCommCritTable + ".POSITIVE_TOLERANCE AS POSITIVE_TOLERANCE_2 \n"); // 103
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
