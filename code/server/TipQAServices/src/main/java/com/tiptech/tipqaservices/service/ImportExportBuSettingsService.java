@@ -1,4 +1,4 @@
-// LINT_TAG D44811E21BC7024BE8254CBEB66EE20F493F14C671E6ED34A5FBA19104F5F5E5
+// LINT_TAG 73CA8B6B0A1CF623CC364CE5A32A900E702D48ADB72AE4446C31C437FF651F8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,10 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
+import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
+import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
@@ -494,6 +498,10 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getTmTrainingTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.TmTrainingType.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getSkillClassList(), MigrationEnums.BU_MIGRATION_OBJECTS.GInspSkillClass.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getSkillLevelList(), MigrationEnums.BU_MIGRATION_OBJECTS.SkillLevelMigrationDTO.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getTmTrainingMethodList(), MigrationEnums.BU_MIGRATION_OBJECTS.TmTrainingMethod.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getTmRoomSetupList(), MigrationEnums.BU_MIGRATION_OBJECTS.TmRoomSetup.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getTmCourseTemplatesList(), MigrationEnums.BU_MIGRATION_OBJECTS.TmCourseTemplates.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getTmSurveyFreqList(), MigrationEnums.BU_MIGRATION_OBJECTS.TmSurveyFreq.getFileName());
     }
 
     private <T> void setMigrationObjectListForImport(ResultantMigrationDTO migrationDTO,
@@ -568,6 +576,10 @@ public class ImportExportBuSettingsService {
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.TmTrainingType, TmTrainingType.class, ResultantMigrationDTO::setTmTrainingTypeList, RecordMapForImport::setTrainingTypeMap, TmTrainingType::getTrainingType);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GInspSkillClass, GInspSkillClass.class, ResultantMigrationDTO::setSkillClassList, RecordMapForImport::setSkillClassMap, GInspSkillClass::getSkillClass);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.SkillLevelMigrationDTO, SkillLevelMigrationDTO.class, ResultantMigrationDTO::setSkillLevelList, RecordMapForImport::setSkillLevelMap, GInspSkillLevelMigrationService::getKey);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.TmTrainingMethod, TmTrainingMethod.class, ResultantMigrationDTO::setTmTrainingMethodList, RecordMapForImport::setTrainingMethodMap, TmTrainingMethod::getTrainingMethod);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.TmRoomSetup, TmRoomSetup.class, ResultantMigrationDTO::setTmRoomSetupList, RecordMapForImport::setRoomSetupMap, TmRoomSetup::getRoomSetup);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.TmCourseTemplates, TmCourseTemplates.class, ResultantMigrationDTO::setTmCourseTemplatesList, RecordMapForImport::setCourseTemplatesMap, TmCourseTemplates::getCourseId);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.TmSurveyFreq, TmSurveyFreq.class, ResultantMigrationDTO::setTmSurveyFreqList, RecordMapForImport::setSurveyFreqMap, TmSurveyFreq::getSurveyFreq);
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C365BDCF2B6227C86586A10215DC82F4153B5EAD1E5845841FDA4C9636DA5286
+// LINT_TAG 149A5037B262A2569B935917BB688941CFF3CA86364AEE1AB955C2ACEDA9A946
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -42,6 +42,10 @@ import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
+import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
+import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
@@ -103,6 +107,10 @@ public class ResultantMigrationDTO {
     private List<GInspSkillClass> skillClassList = new ArrayList<>();
     private List<SkillLevelMigrationDTO> skillLevelList = new ArrayList<>();
     private List<TmTrainingType> tmTrainingTypeList = new ArrayList<>();
+    private List<TmTrainingMethod> tmTrainingMethodList = new ArrayList<>();
+    private List<TmRoomSetup> tmRoomSetupList = new ArrayList<>();
+    private List<TmCourseTemplates> tmCourseTemplatesList = new ArrayList<>();
+    private List<TmSurveyFreq> tmSurveyFreqList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -534,5 +542,37 @@ public class ResultantMigrationDTO {
 
     public void setTmTrainingTypeList(List<TmTrainingType> tmTrainingTypeList) {
         this.tmTrainingTypeList = tmTrainingTypeList;
+    }
+
+    public List<TmTrainingMethod> getTmTrainingMethodList() {
+        return tmTrainingMethodList;
+    }
+
+    public void setTmTrainingMethodList(List<TmTrainingMethod> tmTrainingMethodList) {
+        this.tmTrainingMethodList = tmTrainingMethodList;
+    }
+
+    public List<TmRoomSetup> getTmRoomSetupList() {
+        return tmRoomSetupList;
+    }
+
+    public void setTmRoomSetupList(List<TmRoomSetup> tmRoomSetupList) {
+        this.tmRoomSetupList = tmRoomSetupList;
+    }
+
+    public List<TmCourseTemplates> getTmCourseTemplatesList() {
+        return tmCourseTemplatesList;
+    }
+
+    public void setTmCourseTemplatesList(List<TmCourseTemplates> tmCourseTemplatesList) {
+        this.tmCourseTemplatesList = tmCourseTemplatesList;
+    }
+
+    public List<TmSurveyFreq> getTmSurveyFreqList() {
+        return tmSurveyFreqList;
+    }
+
+    public void setTmSurveyFreqList(List<TmSurveyFreq> tmSurveyFreqList) {
+        this.tmSurveyFreqList = tmSurveyFreqList;
     }
 }

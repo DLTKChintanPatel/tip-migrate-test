@@ -1,4 +1,4 @@
-// LINT_TAG 66F7F214F621133B83E3A62088E5F8F39C7E7E12BC4A7F4EAAB7B177969C39A9
+// LINT_TAG B9BA3B9CACF221943FEBA7224F21F01652DE82ACB08DD01371D0F5978C07AA09
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -65,6 +65,10 @@ public class ExportTracker {
     private Set<String> skillClassSet = new HashSet<>();
     private Set<String> skillLevelSet = new HashSet<>();
     private Set<String> trainingTypeSet = new HashSet<>();
+    private Set<String> trainingMethodSet = new HashSet<>();
+    private Set<String> roomSetupSet = new HashSet<>();
+    private Set<String> courseTemplateSet = new HashSet<>();
+    private Set<String> surveyFreqSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -534,5 +538,37 @@ public class ExportTracker {
 
     public void setTrainingTypeSet(Set<String> trainingTypeSet) {
         this.trainingTypeSet = trainingTypeSet;
+    }
+
+    public Set<String> getTrainingMethodSet() {
+        return trainingMethodSet;
+    }
+
+    public void setTrainingMethodSet(Set<String> trainingMethodSet) {
+        this.trainingMethodSet = trainingMethodSet;
+    }
+
+    public Set<String> getRoomSetupSet() {
+        return roomSetupSet;
+    }
+
+    public void setRoomSetupSet(Set<String> roomSetupSet) {
+        this.roomSetupSet = roomSetupSet;
+    }
+
+    public Set<String> getCourseTemplateSet() {
+        return courseTemplateSet;
+    }
+
+    public void setCourseTemplateSet(Set<String> courseTemplateSet) {
+        this.courseTemplateSet = courseTemplateSet;
+    }
+
+    public Set<String> getSurveyFreqSet() {
+        return surveyFreqSet;
+    }
+
+    public void setSurveyFreqSet(Set<String> surveyFreqSet) {
+        this.surveyFreqSet = surveyFreqSet;
     }
 }

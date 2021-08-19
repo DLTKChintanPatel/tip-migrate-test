@@ -1,4 +1,4 @@
-// LINT_TAG EA7695ADB8B36706C1DF464B01E24DE6B18C83BDBC54A1B5CCA22B74C2862DDC
+// LINT_TAG 5196A261F8E93B434749A40D206B810FB94528FABC93E05C4A26EBD92B79536E
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -40,6 +40,10 @@ import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
+import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
+import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 
@@ -98,6 +102,11 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<GInspSkillClass>> skillClassMap = new HashMap<>();
     private Map<String, RecordAndStatus<SkillLevelMigrationDTO>> skillLevelMap = new HashMap<>();
     private Map<String, RecordAndStatus<TmTrainingType>> trainingTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<TmTrainingMethod>> trainingMethodMap = new HashMap<>();
+    private Map<String, RecordAndStatus<TmRoomSetup>> roomSetupMap = new HashMap<>();
+    private Map<String, RecordAndStatus<TmCourseTemplates>> courseTemplatesMap = new HashMap<>();
+    private Map<String, RecordAndStatus<TmSurveyFreq>> surveyFreqMap = new HashMap<>();
+
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -504,5 +513,37 @@ public class RecordMapForImport {
 
     public void setTrainingTypeMap(Map<String, RecordAndStatus<TmTrainingType>> trainingTypeMap) {
         this.trainingTypeMap = trainingTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<TmTrainingMethod>> getTrainingMethodMap() {
+        return trainingMethodMap;
+    }
+
+    public void setTrainingMethodMap(Map<String, RecordAndStatus<TmTrainingMethod>> trainingMethodMap) {
+        this.trainingMethodMap = trainingMethodMap;
+    }
+
+    public Map<String, RecordAndStatus<TmRoomSetup>> getRoomSetupMap() {
+        return roomSetupMap;
+    }
+
+    public void setRoomSetupMap(Map<String, RecordAndStatus<TmRoomSetup>> roomSetupMap) {
+        this.roomSetupMap = roomSetupMap;
+    }
+
+    public Map<String, RecordAndStatus<TmCourseTemplates>> getCourseTemplatesMap() {
+        return courseTemplatesMap;
+    }
+
+    public void setCourseTemplatesMap(Map<String, RecordAndStatus<TmCourseTemplates>> courseTemplatesMap) {
+        this.courseTemplatesMap = courseTemplatesMap;
+    }
+
+    public Map<String, RecordAndStatus<TmSurveyFreq>> getSurveyFreqMap() {
+        return surveyFreqMap;
+    }
+
+    public void setSurveyFreqMap(Map<String, RecordAndStatus<TmSurveyFreq>> surveyFreqMap) {
+        this.surveyFreqMap = surveyFreqMap;
     }
 }

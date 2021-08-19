@@ -1,12 +1,15 @@
+// LINT_TAG D8D2F9E2B3BE41ECFFCDDFE89A478C03648EB59AFB6AFB8C7947CD581EDDEDDA
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
 import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -57,6 +60,9 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
     @Autowired
     GInspSkillClassMigrationService gInspSkillClassMigrationService;
 
+    @Autowired
+    TmCourseTemplatesMigrationService tmCourseTemplatesMigrationService;
+
     public static String getKey(SkillLevelMigrationDTO dto) {
         return dto.getgInspSkillLevel().getSkillLevel();
     }
@@ -75,7 +81,7 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
 
                 for (GInspSkillLevel skillLevel : skillLevelList) {
                     trainingTypes.add(skillLevel.getTrainingType());
-                    trainingTypes.add(skillLevel.getSkillClass());
+                    skillClasses.add(skillLevel.getSkillClass());
                     skillLevel.setCommentText(memoService.getMemoTextHtml(skillLevel.getSkillLevelMtsn(), "G", "A", skillLevel.getBusinessUnit()));
                     skillLevel.setTrainingText(memoService.getMemoTextHtml(skillLevel.getSkillTrainMtsn(), "G", "A", skillLevel.getBusinessUnit()));
                     attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, skillLevel.getAttachmentGrp(), "G", skillLevel.getBusinessUnit());
@@ -105,7 +111,7 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<TmSkillToCourseTemplate>> getCourseTempMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                        List<String> skillLevels, List<String> businessUnitList) {
+                                                                        List<String> skillLevels, List<String> businessUnitList) throws SQLException {
 
         List<TmSkillToCourseTemplate> preReqList = gInspSkillLevelDAO.getSkillLevelRelData(
                 new ArrayList<>(skillLevels),
@@ -113,7 +119,12 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
                 "skillLevel",
                 TmSkillToCourseTemplate.class
         );
-        // TODO: Export Course Ids
+        tmCourseTemplatesMigrationService.exportBatch(
+                resultantMigrationDTO,
+                exportTracker,
+                preReqList.stream().map(TmSkillToCourseTemplate::getCourseId).collect(Collectors.toSet()),
+                businessUnitList
+        );
         return ListUtils.groupList(preReqList, TmSkillToCourseTemplate::getSkillLevel);
     }
 
@@ -168,7 +179,7 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
             }
             // Insert Relation data
             for (SkillLevelMigrationDTO skillLevel : resultantMigrationDTO.getSkillLevelList()) {
-                importCourseTemplateRel(skillLevel, importTracker);
+                importCourseTemplateRel(skillLevel, importTracker, resultantMigrationDTO);
                 importPreReqSkillRel(skillLevel, importTracker);
                 importSkillToProcRel(skillLevel, importTracker);
             }
@@ -218,11 +229,22 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
         skillLevel.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, skillLevel.getAttachmentGrp(), "G", srcBusinessUnit, skillLevel.getBusinessUnit()));
         skillLevel.setAttachmentGrp2(attachmentMigrationService.importAttachmentGrp(importTracker, skillLevel.getAttachmentGrp2(), "G", srcBusinessUnit, skillLevel.getBusinessUnit()));
         gInspSkillLevelDAO.saveOrUpdate(skillLevel);
+        GInspSkillLevelAudit hist = new GInspSkillLevelAudit();
+        PropertyHelper.copyProperties(skillLevel, hist);
+        gInspSkillLevelDAO.saveOrUpdate(hist);
     }
 
-    private void importCourseTemplateRel(SkillLevelMigrationDTO dto, ImportTracker importTracker) {
-        // TODO: Import Course ids
-        
+    private void importCourseTemplateRel(SkillLevelMigrationDTO dto, ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
+        tmCourseTemplatesMigrationService.importBatch(importTracker, resultantMigrationDTO);
+        for (TmSkillToCourseTemplate rel : dto.getTmSkillToCourseTemplateList()) {
+           if (importedRecordPassed(importTracker.getRecordMapForImport().getSkillLevelMap(), rel.getSkillLevel())
+                    && importedRecordPassed(importTracker.getRecordMapForImport().getCourseTemplatesMap(), rel.getCourseId())) {
+
+               rel.setTmSkillToCourseTemplPk(0);
+               rel.setBusinessUnit(dto.getgInspSkillLevel().getBusinessUnit());
+               gInspSkillLevelDAO.saveOrUpdate(rel);
+           }
+       }
     }
 
     private void importPreReqSkillRel(SkillLevelMigrationDTO dto, ImportTracker importTracker) {
