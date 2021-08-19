@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/13/2021
+       date: 08/19/2021
    versions: 10.0.0.16
       issue: TWJ-4613
        desc: Added column DOC_REVISION in table NC_CUSTOM_DATA
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210813a';
+  filename := 'o210819a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
