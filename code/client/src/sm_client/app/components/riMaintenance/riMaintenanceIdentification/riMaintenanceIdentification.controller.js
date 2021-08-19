@@ -2011,7 +2011,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "uicheckbox",
                 "displayLabelID":          "INSPECTION_REQUIRED",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              this.domain.isFieldsReadOnly,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
