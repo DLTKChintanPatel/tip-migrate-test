@@ -1,4 +1,4 @@
-// LINT_TAG 43D79DC8A8C8776F12423EC9FF120B528C22489197408F20992217BB7E0437D2
+// LINT_TAG F84A478F0D8E763EBA55DD6971D41D6844F1C8870EBEB0BEBF461DB1597B2CA9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -184,7 +184,7 @@ class RiMaintenanceController extends ComponentController {
 
     doCreateRecord() {
         if (this.createInspOrigin != 'S') {
-            this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin });
+            this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin }, { "reload": true });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             this.timeout(() => {
