@@ -1,4 +1,4 @@
-// LINT_TAG 8155E4BCB8F7DCC5613A63BBB9E86CE47091068E44F02103603B00E36CB3FF07
+// LINT_TAG F8094A0485563860C8684425250B775DFD42D4B386FC9D0F57AEB87F4DB9C084
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5117,6 +5117,12 @@ public class CommonCodeMaintService {
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnit);
         if(gtCommCrit == null) {
             response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+        }
+        //Check Relations Not allowed to delete if active relation exists.
+        List<GtCommToCrit> commToCritList = gtCommToCritDAO.getCommonRelation(businessUnit, new GtCommToCritRequestDTO(req.getCritCode()));
+        if(commToCritList != null && commToCritList.size() > 0) {
+            response.setMessage("ACTIVE_RELATION_CRITERIA_DELETE_WARNING");
+            return response;
         }
         gtCommCritDAO.deleteCommonCalibration(gtCommCrit);
         PropertyHelper.copyProperties(req, response);

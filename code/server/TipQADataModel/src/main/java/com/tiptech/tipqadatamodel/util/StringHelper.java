@@ -1,4 +1,4 @@
-// LINT_TAG 67A6A327466BAD85EC88399AD4F4BAE3F573D4A349F3155D6EC0E15AA085F909
+// LINT_TAG 592D17C003CD6DB4D639364301DF2C5067E364BACEFA12B86B867719D99CFE7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -501,7 +501,7 @@ public final class StringHelper {
 
     public static String clobToString(Clob clobObject) throws Exception {
         String str = "";
-        if (clobObject != null) {
+        if (clobObject != null  && clobObject.length() > 0) {
             str = clobObject.getSubString(1, (int) clobObject.length());
         }
         return str;

@@ -1,4 +1,4 @@
-// LINT_TAG B6D4009492C8FBDDCFEABC605C4333351D6065D3C73966D923879B85655448C2
+// LINT_TAG 8A2DB1B514BC3DCC7C3489CB4DBC90335CBEF66AAA31D616B3B986C6C8D69DB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,7 +67,6 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.StringJoiner;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -99,7 +98,7 @@ public class SpcService {
     private MemoService memoService;
 
     @Autowired
-    private EmailService emailService;
+    private NotificationTemplateService notificationTemplateService;
 
     @Autowired
     private UtilDAO utilDAO;
@@ -309,7 +308,7 @@ public class SpcService {
         SpcSetupDTO setup = setups.get(0);
         for(int i = 0; i < request.getMeasures().size(); i++) {
             BigDecimal measure = request.getMeasures().get(i);
-            boolean endSubgroup = i < request.getMeasures().size() - 1;
+            boolean endSubgroup = i == request.getMeasures().size() - 1;
             if (!isNull(criterion) && (criterion.getSpecMax() != null && criterion.getSpecMin() != null && criterion.getSpecMin().compareTo(criterion.getSpecMax()) <= 0)) {
                 long critSn = criterion.getCritSn();
                 spcDAO.registerNumResult(businessUnit, sessionSn, critSn, measure);
@@ -452,6 +451,9 @@ public class SpcService {
                     executeWecoTests(subgroupsXbar, xbarBar, xbarSigma, setup, wecoResults, false);
                     executeWecoTests(subgroupsRange, Rbar, rangeSigma, setup, wecoResults, true);
                     sendWecoEmails(session, criterion, setup, wecoResults);
+                    for (SpcWecoResult wecoResult1 : wecoResults) {
+                        spcDAO.updateSaveWecoResult(wecoResult1);
+                    }
                 }
                 SpcNumResultRegisterResponseDTO measureResponse = new SpcNumResultRegisterResponseDTO();
                 results = spcDAO.listResults(businessUnit, sessionSn, critSn, 1);
@@ -711,9 +713,6 @@ public class SpcService {
         if ("T".equals(lastWecoResult.getXbar8ConsNotInZoneC())) {
             events.add("XBAR_WECO_8_CONS_NOT_IN_ZONE_C");
         }
-        if ("T".equals(lastWecoResult.getXbar8ConsNotInZoneC())) {
-            events.add("XBAR_WECO_8_CONS_NOT_IN_ZONE_C");
-        }
         if ("T".equals(lastWecoResult.getXbar15ConsInZoneC())) {
             events.add("XBAR_WECO_15_CONS_IN_ZONE_C");
         }
@@ -737,9 +736,6 @@ public class SpcService {
         }
         if ("T".equals(lastWecoResult.getRange14ConsAlt())) {
             events.add("RANGE_WECO_14_CONS_ALT");
-        }
-        if ("T".equals(lastWecoResult.getRange8ConsNotInZoneC())) {
-            events.add("RANGE_WECO_8_CONS_NOT_IN_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getRange8ConsNotInZoneC())) {
             events.add("RANGE_WECO_8_CONS_NOT_IN_ZONE_C");
@@ -1055,15 +1051,10 @@ public class SpcService {
     }
 
     private void sendEmail(String recipient, List<String> events, SpcSession session, SpcCriteria criterion) {
-        StringJoiner eventJoiner = new StringJoiner(" ");
-        for (String event : events) {
-            eventJoiner.add(event);
-        }
         String criterionInfo = !isNull(criterion.getCritCode()) ? criterion.getCritCode() : ((Long) criterion.getCritSn()).toString();
         try {
-            emailService.createEmailRecord(null, criterionInfo + " " + session.getSessionSn(), "SPC", recipient, eventJoiner.toString(),
-                    userInfo.getLoginId(), criterion.getBusinessUnit(), "", new ArrayList<>(),
-                    "", 0, 0, null, null, null, null, false, false, "", "", "", null, null, null);
+            notificationTemplateService.writeEmailRecordForSpc(recipient, criterionInfo, session.getSessionSn(),
+                    userInfo.getLoginId(), events, criterion.getBusinessUnit());
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
