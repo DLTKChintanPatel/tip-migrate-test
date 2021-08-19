@@ -1,4 +1,4 @@
-// LINT_TAG 6FD4EA1A0B7098E2DF4EF69F96F7E13F3960DEC6DDD76F549BDA30616E205CFF
+// LINT_TAG 6D4BF7979BC9BA70D7D9C586A22957C3424B84156C0BA07264664ABD63ECF253
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1118,6 +1118,16 @@ public class CustomDataCaptureService {
         }
         return response;
     }
+
+    public NcCustomDataGetResponseDTO getNcCustomElementsAuditData(NcCustomDataGetRequestDTO request) throws SQLException{
+        NcCustomDataGetResponseDTO response = new NcCustomDataGetResponseDTO();
+        if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
+            List<Long> elementIdList = request.getElementId();
+            List<NcCustomData> savedData = customElementDao.getNcCustomElementDataListForAudit(request.getNcsn(), request.getNcLetter(), request.getNcLine(), request.getScreenName(), elementIdList, request.getBusinessUnit());
+            response.setCustomElementsData(savedData);
+        }
+        return response;
+    }
     
     public ChCustomDataGetResponseDTO getChCustomElementsData(ChCustomDataGetRequestDTO request) throws SQLException{
         ChCustomDataGetResponseDTO response = new ChCustomDataGetResponseDTO();
@@ -2012,6 +2022,7 @@ public class CustomDataCaptureService {
             ncCustomData.setStartTime(elementData.getStartTime());
             ncCustomData.setEndTime(elementData.getEndTime());
             ncCustomData.setElapsedTime(elementData.getElapsedTime());
+            ncCustomData.setDocRevision(elementData.getDocRevision());
             //End-----------actual data attributes
             
             ncCustomData.setWhoModified(whoModified);
