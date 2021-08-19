@@ -1,4 +1,4 @@
-// LINT_TAG 4447A8DCEFDEEE4EAE29D6FBDE5E28519C57B1E9B5F8B0CA09A83A2C51B7617C
+// LINT_TAG 6DA876A7DEB0645789B5181D70CE192CCFABAE004D0180F95D93C784F4F4DD92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToApqTypeRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SecGrpToApqTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelResponseDTO;
@@ -21,6 +20,8 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToFmeTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToFmeTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelResponseDTO;
@@ -55,7 +56,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class SecurityGroupController {
 
     final static Logger logger = LogManager.getLogger( SecurityGroupController.class );
-    
+
     @Autowired
     private SecurityGroupService securityGroupService;
 
@@ -103,7 +104,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/saveOrUpdate", method = RequestMethod.PUT )
     public @ResponseBody SecurityGroupSaveResponseDTO saveOrUpdateSecurityGroup(@RequestBody SecurityGroupSaveRequestDTO req){
         SecurityGroupSaveResponseDTO response = new SecurityGroupSaveResponseDTO();
@@ -118,7 +119,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/getAllActiveType", method = RequestMethod.PUT )
     public @ResponseBody ObjectListResponseDTO getAllActiveType(@RequestBody GetActiveTypeListRequestDTO req){
         ObjectListResponseDTO response = new ObjectListResponseDTO();
@@ -131,7 +132,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/apprGrpRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
@@ -146,7 +147,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/apprGrpRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelUpdate(@RequestBody SecGrpToApprRelSaveRequestDTO req){
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
@@ -161,7 +162,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/loginId/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToLoginIdListResponseDTO getSecGrpToLoginIdList(@RequestBody SecGrpToLoginIdListRequestDTO req){
         SecGrpToLoginIdListResponseDTO response = new SecGrpToLoginIdListResponseDTO();
@@ -176,7 +177,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/ncTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToNcTypeRelResponseDTO getSecToNcTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
@@ -191,7 +192,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/ncTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToNcTypeRelResponseDTO saveUpdateSecToNcTypeRel(@RequestBody SecGrpToNcTypeRelSaveRequestDTO req){
         SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
@@ -206,7 +207,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/gtTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToGtTypeRelResponseDTO getSecToGtTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
@@ -221,7 +222,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/gtTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToGtTypeRelResponseDTO saveUpdateSecToGtTypeRel(@RequestBody SecGrpToGtTypeRelSaveRequestDTO req){
         SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
@@ -236,7 +237,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/amTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToAmTypeRelResponseDTO getSecToAmTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToAmTypeRelResponseDTO response = new SecGrpToAmTypeRelResponseDTO();
@@ -251,7 +252,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/amTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToAmTypeRelResponseDTO saveUpdateSecToAmTypeRel(@RequestBody SecGrpToAmTypeRelSaveRequestDTO req){
         SecGrpToAmTypeRelResponseDTO response = new SecGrpToAmTypeRelResponseDTO();
@@ -266,7 +267,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/caTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToCaTypeRelResponseDTO getSecToCaTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToCaTypeRelResponseDTO response = new SecGrpToCaTypeRelResponseDTO();
@@ -281,7 +282,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/caTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToCaTypeRelResponseDTO saveUpdateSecToCaTypeRel(@RequestBody SecGrpToCaTypeRelSaveRequestDTO req){
         SecGrpToCaTypeRelResponseDTO response = new SecGrpToCaTypeRelResponseDTO();
@@ -296,7 +297,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/chTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToChTypeRelResponseDTO getSecToChTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToChTypeRelResponseDTO response = new SecGrpToChTypeRelResponseDTO();
@@ -311,7 +312,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/chTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToChTypeRelResponseDTO saveUpdateSecToChTypeRel(@RequestBody SecGrpToChTypeRelSaveRequestDTO req){
         SecGrpToChTypeRelResponseDTO response = new SecGrpToChTypeRelResponseDTO();
@@ -326,7 +327,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/dmTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToDmTypeRelResponseDTO getSecToDmTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToDmTypeRelResponseDTO response = new SecGrpToDmTypeRelResponseDTO();
@@ -341,7 +342,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/dmTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToDmTypeRelResponseDTO saveUpdateSecToDmTypeRel(@RequestBody SecGrpToDmTypeRelSaveRequestDTO req){
         SecGrpToDmTypeRelResponseDTO response = new SecGrpToDmTypeRelResponseDTO();
@@ -356,7 +357,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/sprTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToSprTypeRelResponseDTO getSecToSprTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToSprTypeRelResponseDTO response = new SecGrpToSprTypeRelResponseDTO();
@@ -371,7 +372,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/sprTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToSprTypeRelResponseDTO saveUpdateSecToSprTypeRel(@RequestBody SecGrpToSprTypeRelSaveRequestDTO req){
         SecGrpToSprTypeRelResponseDTO response = new SecGrpToSprTypeRelResponseDTO();
@@ -386,7 +387,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/dispCdRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToDispCdRelResponseDTO getSecToDispCdRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
@@ -401,7 +402,7 @@ public class SecurityGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "securityGroup/dispCdRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToDispCdRelResponseDTO saveUpdateSecToDispCdRel(@RequestBody SecGrpToDispCdRelSaveRequestDTO req){
         SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
@@ -463,5 +464,34 @@ public class SecurityGroupController {
         return response;
     }
 
+    @RequestMapping( value = "securityGroup/fmeTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody
+    SecGrpToFmeTypeRelResponseDTO getSecToFmeTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToFmeTypeRelResponseDTO response = new SecGrpToFmeTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToFmeTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToFmeTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
 
+    @RequestMapping( value = "securityGroup/fmeTypeRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToFmeTypeRelResponseDTO saveUpdateSecToFmeTypeRel(@RequestBody SecGrpToFmeTypeRelSaveRequestDTO req){
+        SecGrpToFmeTypeRelResponseDTO response = new SecGrpToFmeTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToFmeTypeRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToFmeTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
 }
