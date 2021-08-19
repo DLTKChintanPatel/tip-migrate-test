@@ -1,4 +1,4 @@
-// LINT_TAG C9FF195B0E54379B4FD8E1218AFECFACA4B45EBDCA4C57812073A80787F9EDEC
+// LINT_TAG 51F5F415D780603E426753CCE64B883BA2CB3F1945A620E07548CB91FDD93D3C
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -519,7 +519,9 @@ class RiSpecificCriteriaController extends ComponentController {
 
     saveDataToDb() {
         saveAttachmentBars(this.attachmentBarsToSave).then(() => {
-            this.pepareCharDimPropertiesForDB();
+            if (this.domain.charDimPropertiesChanged) {
+                this.prepareCharDimPropertiesForDB();
+            }
             this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
             let params = {
                 "critRecord":           this.domain.modifiedCritRecord,
@@ -1534,7 +1536,8 @@ class RiSpecificCriteriaController extends ComponentController {
         return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1);
     }
 
-    pepareCharDimPropertiesForDB() {
+    prepareCharDimPropertiesForDB() {
+        this.domain.charDimPropertiesChanged = false;
         let charDimProperties;
         if (this.isNullOrEmptyString(this.domain.modifiedCritRecord.charDimensionProperties)) {
             charDimProperties = {};

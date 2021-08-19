@@ -1,4 +1,4 @@
-// LINT_TAG 86E8952ECBCA961535046542FC785817407F1A578F54028157B19FE1182C5088
+// LINT_TAG ED3821074E3230C98C6D4EB0D46AE02792EA561C45E6098D40557EDC84F74D3A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -54,6 +54,7 @@ class ReceivingInspectionController extends ComponentController {
         if (!this.$state.previousState.name.includes('receivinginspection')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
+            this.clearSourceInspQueryCheckBox();
         }
 
         this.loading = false;
@@ -1383,6 +1384,12 @@ class ReceivingInspectionController extends ComponentController {
                 this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
+    }
+
+    clearSourceInspQueryCheckBox() {
+        this.domain.queryCheckBoxData.waitingSourceInspection = false;
+        this.domain.queryCheckBoxData.startedSourceInspection = false;
+        this.domain.queryCheckBoxData.completedSourceInspection = false;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CAC9096865A2ECF093BD543A79339535C37DDD33C37E7652D27FC5C96F2378E1
+// LINT_TAG BC0F9BAF712BE11222C3BB57C8677C57CE29DC29B01A3DAF338B732F63E0E503
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -194,20 +194,29 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            saveAttachmentBars(this.lowerAttachmentBarSettings).then(() => {
-                if (this.domain.lowerRelSaveDeleteEnabled) {
-                    this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
-                    this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.indexOf(this.domain.currentSelectedLowerRecord);
-                    this.orgSelectRowStatus = angular.copy(e.selectedRowsData[0]);
-                    if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
-                        this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
-                    } else if (this.commentsAttachSettings) {
-                        this.commentsAttachSettings.attachmentGrp = 0;
-                    }
-                } else {
-                    // this.changeSelectedRow();
+            // saveAttachmentBars(this.domain.lowerAttachmentBarSettings).then(() => {
+            if (this.domain.lowerRelSaveDeleteEnabled) {
+                this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
+                this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.indexOf(this.domain.currentSelectedLowerRecord);
+                this.orgSelectRowStatus = angular.copy(e.selectedRowsData[0]);
+                if (this.commentsAttachSettings && this.domain.currentSelectedLowerRecord) {
+                    this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedLowerRecord.attachmentGrp;
+                } else if (this.commentsAttachSettings) {
+                    this.commentsAttachSettings.attachmentGrp = 0;
                 }
-            });
+            } else {
+                e.component.selectRows(this.domain.currentSelectedLowerRecord, false);
+            }
+            // e.component.repaint();
+            // });
+        };
+        gridConfig.onCellClick = (e) => {
+            if (self.domain.lowerRelSaveDeleteEnabled) {
+                e.component.selectRows(e.data, false);
+            } else {
+                e.component.selectRows(self.domain.currentSelectedLowerRecord, false);
+                e.cancel = true;
+            }
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;

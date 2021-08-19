@@ -1,4 +1,4 @@
-// LINT_TAG 20A74BC5228999C1A5C0EE941C1F434FFE90F75F31DE1A2BB18BA7595CE777E0
+// LINT_TAG 951031106FA66DF2C6F2C6F66B4FD88EA4BAE2EF60EC27237DE2E2052E97E2E5
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -99,10 +99,14 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         this.riMaintenanceListService.queryRIList(params).then( data => {
             $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
-            if ( data.message ) {
+            if ( data.message && data.messageType != "INFO") {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if (data.message) {
+                    let warningMessage = self.getVariMessage(data.message);
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
                 self.domain.clear();
                 self.domain.riMaintenanceListData = data.riRecords;
                 self.createMapSource();
@@ -287,6 +291,10 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         }
         super.initializeRiRecord();
         this.changeSelectedRow();
+    }
+
+    isSourceInspActive() {
+        return this.domain.riSetup && this.domain.riSetup.activateSrcInsp == 'T';
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8722DAC5141FB0745B6A2BA3A242F1BA8108DF2CA173A71004FD3AC2B1838F65
+// LINT_TAG 6F51311EA626F185D50E49521EF887845BE1DB2D688CF37E415D2602225982DA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -32,6 +32,7 @@ class ImportExportBuSettingsController extends ComponentController {
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         });
+        this.addLogoutEventListener();
     }
 
     loadData() {
@@ -44,7 +45,10 @@ class ImportExportBuSettingsController extends ComponentController {
                 this.tipQaVersion = lodash.get(data, "data.buildNumber", null);
             }
         });
+        this.loadAllTypes();
+    }
 
+    loadAllTypes() {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
@@ -455,13 +459,12 @@ class ImportExportBuSettingsController extends ComponentController {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES || res == this.enums.MESSAGE_DIALOG_BOX.NO) {
                     this.dataService.importBuSettings(this.attachedDocuments[0].file,
                         res == this.enums.MESSAGE_DIALOG_BOX.YES,
-                        this.userData.businessUnit);
+                        this.userData.businessUnit)
+                        .then(() => {
+                            this.loadAllTypes();
+                        });
                 }
             });
-    }
-
-    promptOverrideModal() {
-
     }
 }
 

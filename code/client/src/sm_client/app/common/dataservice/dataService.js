@@ -1,4 +1,4 @@
-// LINT_TAG 1586E67B4AA7760023402C32885F789E4FE8208940C64A7ABE2887385A456C4C
+// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3948,8 +3948,8 @@ class DataService {
     getLetterSetupList(params) {
         return this.doPut('supplierCommunication/getLetterSetupList', params);
     }
-    getLetterSetupDetails(params) {
-        return this.doPut('supplierCommunication/getLetterSetupDetails', params);
+    getLetterSetupDetails(params, hideLoadPanel = false) {
+        return this.doPut('supplierCommunication/getLetterSetupDetails', params, hideLoadPanel);
     }
     deleteLetterSetup(params) {
         return this.doPut('supplierCommunication/deleteLetterSetup', params);
@@ -10397,7 +10397,7 @@ class DataService {
     }
 
     getCharManagementBubbles(params) {
-        return this.doPut('getCharManagementBubbles', params);
+        return this.doPut('getCharManagementBubbles', params, true);
     }
 
     completeCharManagement(params) {
@@ -10437,6 +10437,18 @@ class DataService {
 
     importBuSettings(file, overwriteSettings, businessUnit) {
         return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
+    }
+
+    getUpperLevelListForUpdateFromNc(params) {
+        return this.doPut("tc/getUpperLevelListForUpdateFromNc", params);
+    }
+
+    updateTraceableConfigurationFromNc(params) {
+        return this.doPut("tc/updateConfigurationFromNc", params);
+    }
+
+    updateActionHistory(params) {
+        return this.doPut('nc/updateActionHistory', params);
     }
 
     static factory($q, $http, restService) {

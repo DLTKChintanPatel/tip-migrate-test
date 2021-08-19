@@ -1,4 +1,4 @@
-// LINT_TAG CA76140EA1BAD21D1108E275C7A14AB1939687EFF1F9C3A19C07A9CFF432C10C
+// LINT_TAG F974C7DAAA8071DEFAEE65A43A8ABCF4D2E13E70F1BB228EBA93CE15AC88DB56
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2666,7 +2666,7 @@ class CaIdentificationController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if ((!this.isFromCaUIConfig && ((this.caRecord && !this.caRecord.casn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
+                    if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
@@ -4512,7 +4512,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord && this.caType && this.caPwadmin) {
             let flag = this.caType[field] ? this.caType[field] : (this.caType.caTypeExt[field] ? this.caType.caTypeExt[field] : 'F');
             let pwadminFlag = this.caRecord.caStatus == 'CLS' ? this.caPwadmin.alwEditWoRevCls : this.caPwadmin.alwEditWoRev;
-            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit;
+            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit || this.caRecord.caStatus == 'VD';
         } else {
             return true;
         }

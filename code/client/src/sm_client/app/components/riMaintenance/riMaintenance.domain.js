@@ -53,7 +53,8 @@ class RiMaintenanceDomain {
             "poNumber":     'PO_NUMBER',
             "partFamily":   'PART_FAMILY',
             "partRevision": 'PART_REVISION',
-            "lotResult":    'INSPECTORS_REMARKS'
+            "lotResult":    'INSPECTORS_REMARKS',
+            "warehouse":    'WAREHOUSE',
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';

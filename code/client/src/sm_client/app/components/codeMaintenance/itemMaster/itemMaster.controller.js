@@ -1,4 +1,4 @@
-// LINT_TAG D3CB790DEED3BC77028F55A409B80A4D133838FB135D2B049CED14A7EAE51CBB
+// LINT_TAG 251E2B2598F3A19BA0945FFE22A31A0878AF188B1B1B4F4F272CC4F89944980F
 
 'use strict';
 import $log from 'hlog';
@@ -241,7 +241,7 @@ class ItemMasterController extends ComponentController {
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
-        if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
+        if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord) && !this.validateSnScreenFields(this.domain.modifiedItemMasterRecord)) {
             saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
                 this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
@@ -1395,6 +1395,20 @@ class ItemMasterController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    validateSnScreenFields(record) {
+        let error = false;
+        if (record.allowDupLlForAQty == "T" && (this.isNullOrEmpty(record.allowDupLlForQty) || record.allowDupLlForQty < 1)) {
+            error = true;
+            let message = this.getVariMessage("MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER_NEEDS_TO_BE_GREATER_THAN_ZERO");
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                setTimeout( function () {
+                    angular.element("#maxAllowedSn").trigger('focus');
+                }, 0);
+            });
+        }
+        return error;
     }
 }
 

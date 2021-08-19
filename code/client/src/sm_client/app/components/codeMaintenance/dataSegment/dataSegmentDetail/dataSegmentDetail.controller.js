@@ -1,4 +1,4 @@
-// LINT_TAG 53D1819736227FC6A1C2242FC3B2BB682CACFBE43790C98D951966082FE11AFB
+// LINT_TAG 917329ED40DB559CB4D50F552F85EE78EEDB1CCFBE26069579D4810B22F3A752
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -42,6 +42,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.initializedAppliesTo = false;
         this.findFormLoaded = {};
         super.activate();
+        this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.redirectToState = $stateParams.redirectToState;
         let self = this;
@@ -182,20 +183,24 @@ class DataSegmentDetailController extends DataSegmentController {
         if (this.segmentRecord) {
             let sortedSegmentTypeList = [];
             if ((this.segmentRecord.appliesToOperation == 'T' || this.segmentRecord.appliesToOperation == true) &&
-                (this.segmentRecord.appliesToAM != 'T' || this.segmentRecord.appliesToAM == false) &&
-                (this.segmentRecord.appliesToDM != 'T' || this.segmentRecord.appliesToDM == false) &&
-                (this.segmentRecord.appliesToGT != 'T' || this.segmentRecord.appliesToGT == false) &&
-                (this.segmentRecord.appliesToSN != 'T' || this.segmentRecord.appliesToSN == false) &&
-                (this.segmentRecord.appliesToCA != 'T' || this.segmentRecord.appliesToCA == false) &&
-                (this.segmentRecord.appliesToNC != 'T' || this.segmentRecord.appliesToNC == false) &&
-                (this.segmentRecord.appliesToRI != 'T' || this.segmentRecord.appliesToRI == false) &&
-                (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
-                (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false) &&
-                (this.segmentRecord.appliesToSR != 'T' || this.segmentRecord.appliesToSR == false) &&
-                (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false) &&
-                (this.segmentRecord.appliesToRSK != 'T' || this.segmentRecord.appliesToRSK == false) &&
-                (this.segmentRecord.appliesToFME != 'T' || this.segmentRecord.appliesToFME == false)) {
-                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
+                    (this.segmentRecord.appliesToAM != 'T' || this.segmentRecord.appliesToAM == false) &&
+                    (this.segmentRecord.appliesToDM != 'T' || this.segmentRecord.appliesToDM == false) &&
+                    (this.segmentRecord.appliesToGT != 'T' || this.segmentRecord.appliesToGT == false) &&
+                    (this.segmentRecord.appliesToSN != 'T' || this.segmentRecord.appliesToSN == false) &&
+                    (this.segmentRecord.appliesToCA != 'T' || this.segmentRecord.appliesToCA == false) &&
+                    (this.segmentRecord.appliesToNC != 'T' || this.segmentRecord.appliesToNC == false) &&
+                    (this.segmentRecord.appliesToRI != 'T' || this.segmentRecord.appliesToRI == false) &&
+                    (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
+                    (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false) &&
+                    (this.segmentRecord.appliesToSR != 'T' || this.segmentRecord.appliesToSR == false) &&
+                    (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false) &&
+                    (this.segmentRecord.appliesToRSK != 'T' || this.segmentRecord.appliesToRSK == false) &&
+                    (this.segmentRecord.appliesToFME != 'T' || this.segmentRecord.appliesToFME == false)) {
+                if (this.segmentRecord.dataCaptureLevel == 'P') {
+                    sortedSegmentTypeList = this.pieceSegmentTypeList.slice();
+                } else {
+                    sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
+                }
             } else {
                 sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation'
                     && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled' && segmentType.id != "recordAsset");

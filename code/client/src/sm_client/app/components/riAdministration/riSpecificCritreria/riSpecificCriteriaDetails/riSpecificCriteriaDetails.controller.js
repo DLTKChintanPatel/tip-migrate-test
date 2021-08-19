@@ -1,4 +1,4 @@
-// LINT_TAG 29CD54DAD938AD070AD644C4072E8C75A889FA95BA9ED09FE9502E826E789083
+// LINT_TAG E6DE1D1517AB9C15550DAC834310AD796AFFCBC62D6A48E703DF138D48EC61E3
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1932,6 +1932,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.dimYMax = charDimProperties.dimYMax;
             this.critRecord.dimYMin = charDimProperties.dimYMin;
         }
+    }
+
+    charDimPropertiesChanged() {
+        this.domain.charDimPropertiesChanged = true;
+        this.dataChanged();
     }
 }
 

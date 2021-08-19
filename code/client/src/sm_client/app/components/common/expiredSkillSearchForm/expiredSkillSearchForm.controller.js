@@ -1,4 +1,4 @@
-// LINT_TAG 28D36F47520634606ADB2934317F356C036DF27FDC163E7501C9C5BB14383E0B
+// LINT_TAG 56B5B91079B3281430523B6FE2B06331DE04C4EF4A0B415F376A638969101DC7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -56,6 +56,16 @@ class ExpiredSkillSearchFormController {
                 angular.element('#expiredSkillSearchWarningModal').modal('show');
             } else {
                 this.expiredSkillSearchListGridData = data.data.expiredPersonnelIdList;
+                if (this.expiredSkillSearchListGridData) {
+                    this.expiredSkillSearchListGridData.forEach(item => {
+                        item.dateSkillObtained = item.dateSkillObtained ? new Date(item.dateSkillObtained) : null;
+                        item.dateSkillExpires = item.dateSkillExpires ? new Date(item.dateSkillExpires) : null;
+                        item.dateExtended = item.dateExtended ? new Date(item.dateExtended) : null;
+                    });
+                    var dataGrid = getGridInstance(this.expiredSkillSearchListGridContainer);
+                    dataGrid.deselectAll();
+                    dataGrid.selectRowsByIndexes(0);
+                }
                 if (!this.expiredSkillSearchListGridData || !(this.expiredSkillSearchListGridData.length > 0) ) {
                     this.isOKDisabled = true;
                 }
@@ -138,16 +148,19 @@ class ExpiredSkillSearchFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillObtained',
+                "dataType":  'date',
                 "caption":   lang.DATE_SKILL_OBTAINED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillExpires',
+                "dataType":  'date',
                 "caption":   lang.DATE_SKILL_EXPIRES
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
+                "dataType":  'date',
                 "caption":   lang.DATE_SKILL_EXTENDED
 
             },

@@ -1,4 +1,4 @@
-// LINT_TAG 8881289A18178B525B8D52828A12AC6F304EB3070A2FE8FDB320010927D81663
+// LINT_TAG B9AB05CEF17011D6221DF97F7239A1D13DA8B03378916F7466DF9AF6AA4E18B2
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -18,6 +18,8 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { openSerialAssignFindForm } from '../common/serialAssignFindForm/serialAssignFindForm.controller';
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -66,6 +68,7 @@ class NonconformanceController extends ComponentController {
         this.keyDataModifiedRow = null;
         this.keyDataSavedRow = null;
         this.letterDataGridConfig = null;
+        this.domain.updateTcModalRecord = {};
         this.yesAction = () => {
             angular.element('#warnignMessYesNoNc').modal('hide');
         };
@@ -806,6 +809,7 @@ class NonconformanceController extends ComponentController {
                 this.navigateToPage('nclist');
             }
         });
+        this.ncscope.$broadcast('CANCEL_DATA_ACTION_HISTORY');
     }
 
     prevRecord() {
@@ -2156,7 +2160,12 @@ class NonconformanceController extends ComponentController {
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     //let stateToGo = 'app.nonconformance.ncidentification';
-                    let stateToGo = 'app.nonconformance.ncdisposition';
+                    let stateToGo = null;
+                    if (!this.domain.isShopFloorNc) {
+                        stateToGo = 'app.nonconformance.ncdisposition';
+                    } else {
+                        stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
+                    }
                     this.$state.go(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
@@ -4807,6 +4816,243 @@ class NonconformanceController extends ComponentController {
             deferred.resolve(newNcQty);
         }
         return deferred.promise;
+    }
+
+    checkCommonEligibilityToUpdateConfig() {
+        return lodash.get(this, 'domain.ncTypeObject.allowConfigUpdateRr', null) == 'T'
+        && lodash.get(this, 'userData.businessUnitObj.materialTransaction') != 'T'
+        && lodash.get(this, 'domain.ncData.seralized', null) == true
+        && lodash.get(this, 'userData.menuAccessMap.SNfrmSnConfiguration5.accessType', null) == 'E';
+    }
+
+    isDispositionPromptForConfigUpdate(ncLineItem, dispCodeList) {
+        let dispositionCode = lodash.get(ncLineItem, 'disposition');
+        let dispCodeObj = dispCodeList.find(item => item.disCode == dispositionCode);
+        return dispCodeObj && dispCodeObj.promptForConfigUpdate == 'T';
+    }
+
+    isEligibleToInitUpdateTC(ncLineItem, dispCodeList) {
+        return this.checkCommonEligibilityToUpdateConfig()
+        && ncLineItem && ncLineItem.dispPn && ncLineItem.dispPnSn
+        && this.isDispositionPromptForConfigUpdate(ncLineItem, dispCodeList);
+    }
+
+    async initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNumber, subAssySerialNumber) {
+        let response = await this.getUpperLevelsForUpdate(serialList, ncPartNumber, subAssyPartNumber, subAssySerialNumber);
+        let upperLevels = response.upperLevels;
+        let isSuccess = response.isSuccess;
+        if (isSuccess) {
+            if (upperLevels && upperLevels.length > 0) {
+                this.setFieldsForPopulatingUpdateTcModal(upperLevels, serialList, subAssyPartNumber, subAssySerialNumber);
+            } else {
+                this.domain.updateConfigFromModalPromise.resolve([]);
+            }
+        }
+    }
+
+    async setFieldsForPopulatingUpdateTcModal(upperLevels, serialList, subAssyPartNumber, subAssySerialNumber) {
+        let isSuccess = await this.getSnPwAdmin();
+        if (isSuccess) {
+            this.domain.upperLevelsForTcUpdate = upperLevels;
+            this.domain.assignedSerialListForTcUpdate = serialList;
+            this.domain.subAssyPartNumberForTcUpdate = subAssyPartNumber;
+            this.domain.subAssySerialNumberForTcUpdate = subAssySerialNumber;
+            this.domain.currentIndexOfSerialForTcUpdate = 0;
+            this.domain.updateTcModalOpened = false;
+            this.setSubAssyPartAndSerialInMessage();
+            this.populateUpdateTcModal();
+        }
+    }
+
+    populateUpdateTcModal() {
+        if (this.domain.currentIndexOfSerialForTcUpdate == this.domain.assignedSerialListForTcUpdate.length) {
+            angular.element('#updateTraceableConfigModal').modal('hide');
+            this.domain.updateConfigFromModalPromise.resolve([]);
+        } else {
+            let assignSerialNumber = this.domain.assignedSerialListForTcUpdate[this.domain.currentIndexOfSerialForTcUpdate];
+            this.domain.currentUpperLevelForTcUpdate = this.domain.upperLevelsForTcUpdate.find(item => item.ulSerialNumber == assignSerialNumber);
+            if (this.domain.currentUpperLevelForTcUpdate) {
+                this.refreshUpdateTraceableConfigurationModal();
+                if (!this.domain.updateTcModalOpened) {
+                    this.openUpdateTcModal();
+                    this.domain.updateTcModalOpened = true;
+                }
+            } else {
+                this.domain.currentIndexOfSerialForTcUpdate++;
+                this.populateUpdateTcModal();
+            }
+        }
+    }
+
+    async okClickedOnUpdateTcModal() {
+        if (this.isFieldsArePopulatedForAssociatedUpdateOptions()) {
+            let isSuccess = true;
+            if (this.domain.updateTcModalRecord.updateOption != "doNotUpdate") {
+                isSuccess = await this.updateTraceableConfiguration(this.domain.currentUpperLevelForTcUpdate);
+            }
+            if (isSuccess) {
+                this.domain.currentIndexOfSerialForTcUpdate++;
+                this.populateUpdateTcModal();
+            }
+        }
+    }
+
+    getUpperLevelsForUpdate(serialList, ncPartNumber, subAssyPartNumber, subAssySerialNumber) {
+        let upperLevels = [];
+        let isSuccess = false;
+        let params = {
+            "serialNumberList":    serialList,
+            "partNumber":          ncPartNumber,
+            "subAssyPartNumber":   subAssyPartNumber,
+            "subAssySerialNumber": subAssySerialNumber,
+            "businessUnit":        this.userData.businessUnit
+        };
+        return this.dataService.getUpperLevelListForUpdateFromNc(params).then(res => res.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                isSuccess = false;
+            } else {
+                upperLevels = data.snUpperLevelList;
+                isSuccess = true;
+            }
+            return {
+                "upperLevels": upperLevels,
+                "isSuccess":   isSuccess
+            };
+        });
+    }
+
+    async updateTraceableConfiguration(upperLevel) {
+        let isSuccess = true;
+        let params = {
+            "ulsn":                upperLevel.ulsn,
+            "ulRev":               upperLevel.ulRev,
+            "subAssyPartNumber":   this.domain.subAssyPartNumberForTcUpdate,
+            "subAssySerialNumber": this.domain.subAssySerialNumberForTcUpdate,
+            "replacePartNumber":   lodash.get(this, 'domain.updateTcModalRecord.replacePartNumber'),
+            "replaceSerialNumber": lodash.get(this, 'domain.updateTcModalRecord.replaceSerialNumber'),
+            "ncsn":                lodash.get(this, 'domain.ncData.ncsn'),
+            "ncType":              lodash.get(this, 'domain.ncData.ncType'),
+            "ncTypeRev":           lodash.get(this, 'domain.ncData.ncTypeRev'),
+            "ncBusinessUnit":      lodash.get(this, 'domain.ncData.businessUnit'),
+            "updateOption":        lodash.get(this, 'domain.updateTcModalRecord.updateOption'),
+            "businessUnit":        this.userData.businessUnit
+        };
+        let data = await this.dataService.updateTraceableConfigurationFromNc(params).then(res => res.data);
+        if (data.message) {
+            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (data.message == "ASSOCIATED_UPPER_LEVEL_TRACEABLE_CONFIGURATION_IS_LOCKED_AND_CANNOT_BE_UPDATED") {
+                isSuccess = true;
+            } else {
+                isSuccess = false;
+            }
+        }
+        return isSuccess;
+    }
+
+    refreshUpdateTraceableConfigurationModal() {
+        this.domain.updateTcModalRecord = {};
+        this.domain.updateTcModalRecord.updateOption = "removeLlSerialNumber";
+    }
+
+    setSubAssyPartAndSerialInMessage() {
+        this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL = this.vari[0].TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION;
+        this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL = this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL.replace('%1%', this.domain.subAssyPartNumberForTcUpdate).replace('%2%', this.domain.subAssySerialNumberForTcUpdate);
+        this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssySerialNumberForTcUpdate);
+        this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssySerialNumberForTcUpdate);
+        this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssyPartNumberForTcUpdate).replace('%2%', this.domain.subAssySerialNumberForTcUpdate);
+    }
+
+    isFieldsArePopulatedForAssociatedUpdateOptions() {
+        let isPopulated = true;
+        if (this.isNullOrEmptyString(this.domain.updateTcModalRecord.replaceSerialNumber) && this.isReplaceSerialNumEnabled()) {
+            isPopulated = false;
+            this.messageDialogBoxService
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_SERIAL_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => $('#replaceSerialId').trigger('focus'));
+        } else if (this.isNullOrEmptyString(this.domain.updateTcModalRecord.replacePartNumber) && this.isReplacePartNumEnabled()) {
+            isPopulated = false;
+            this.messageDialogBoxService
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_PART_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => $('#replacePartId').trigger('focus'));
+        }
+        return isPopulated;
+    }
+
+    isReplaceSerialNumEnabled() {
+        return this.domain.updateTcModalRecord.updateOption == "removeAndReplaceLlSerialNumber" || this.domain.updateTcModalRecord.updateOption == "removeAndReplaceLlPartAndSerialNumber";
+    }
+
+    isReplacePartNumEnabled() {
+        return this.domain.updateTcModalRecord.updateOption == "removeAndReplaceLlPartAndSerialNumber" && this.domain.snPwadmin && this.domain.snPwadmin.allowChangeNontraceFields == 'T';
+    }
+
+    updateConfigOptionChanged() {
+        this.domain.updateTcModalRecord.replaceSerialNumber = null;
+        if (this.isReplacePartNumEnabled()) {
+            this.domain.updateTcModalRecord.replacePartNumber = this.domain.subAssyPartNumberForTcUpdate;
+        } else {
+            this.domain.updateTcModalRecord.replacePartNumber = null;
+        }
+    }
+
+    openUpdateTcModal() {
+        angular.element('#updateTraceableConfigModal').modal('show');
+        this.timeout(() => {}, 10);
+    }
+
+    //get SN PwAdmin Data
+    getSnPwAdmin() {
+        let isSuccess = false;
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getSnPwAdmin(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.snPwadmin = data.data.snPwadmin;
+                isSuccess = true;
+            }
+            return isSuccess;
+        });
+    }
+
+    cancelClickedOnUpdateTcModal() {
+        this.domain.currentIndexOfSerialForTcUpdate++;
+        this.populateUpdateTcModal();
+    }
+
+    openPartNumberFindFromUpdateTC() {
+        this.domain.findFormLoaded.partNumber = true;
+        this.domain.updateTcModalRecord.isFromUpdateTcModal = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPartNumberFindForm( this, true );
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK (selectedRow) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (this.domain.updateTcModalRecord.isFromUpdateTcModal) {
+            this.domain.updateTcModalRecord.replacePartNumber = selectedRow[0].partNumber;
+            this.domain.updateTcModalRecord.isFromUpdateTcModal = false;
+        }
+    }
+
+    openSerialAssignFindForm() {
+        this.domain.findFormLoaded.serialAssign = true;
+        angular.element("#serialAssignQuery").modal("show");
+        openSerialAssignFindForm(this);
+    }
+
+    serialAssignFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.serialnum) {
+            this.domain.updateTcModalRecord.replaceSerialNumber = selectedRow.serialnum;
+        }
     }
 }
 

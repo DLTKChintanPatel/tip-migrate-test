@@ -250,6 +250,21 @@
                                 </div>
                             </fieldset>
                             </div>
+                        </div> </br> </br>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPTIONS}}">{{vm.vari[0].OPTIONS}}</legend>
+                                <div class="equal-margin has-feedback">
+                                    <input type="checkbox" ng-model="vm.domain.includeAttachments" ng-change="vm.attachmentValueChanged()"/>
+                                    <label>{{vm.vari[0].INCLUDE_RELATED_ATTACHMENTS}}</label>
+                                </div>
+                                <div class="equal-margin has-feedback">
+                                    <input type="checkbox" ng-model="vm.domain.includeGraphicImage" ng-change="vm.graphicImageValueChanged()"/>
+                                    <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                </div>
+                            </fieldset>
+                            </div>
                         </div>
                     </div>
                     <div class="col-sm-8">

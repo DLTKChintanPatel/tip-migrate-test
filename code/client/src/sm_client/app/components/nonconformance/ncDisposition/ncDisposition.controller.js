@@ -1,6 +1,7 @@
-// LINT_TAG 8E16A1A366CD7C7B4B32A641677D6AA8ACF2973D1D5DA9AB692C5FD5C313E646
+// LINT_TAG 756F220379C22087EC6134E6717D58BE3CD0F122F66BCDA6164C3102EB14D757
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
 import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
@@ -1764,7 +1765,8 @@ class ncDispositionController extends NonconformanceController {
                         resolve();
                     }
                 });
-                Promise.all( [ promise, promise1 ] ).then(() => {
+                let promise2 = (!cleanup) ? this.saveConfigFromNcDisposition() : this.$q.resolve([]);
+                Promise.all( [ promise, promise1, promise2 ] ).then(() => {
                     let ncLineList = angular.copy(this.ncData.nclinesD);
                     for (var i = 0; i < ncLineList.length; i++) {
                         ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -2929,8 +2931,10 @@ class ncDispositionController extends NonconformanceController {
     }
 
     navigateToChildNc() {
-        if (this.ncLineItem.childDocNcsn) {
+        if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
             this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
+        } else if (this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
         }
     }
 
@@ -5003,8 +5007,8 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         // this.saveData(false, false);
                         let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
-                        if ((!super.getGoingToState().includes("app.nonconformance")
-                                || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        if (((!super.getGoingToState().includes("app.nonconformance") && !super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance"))
+                                || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenclist"))
                             && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;
@@ -6172,6 +6176,27 @@ class ncDispositionController extends NonconformanceController {
         } else {
             this.getCollapsiblePanelState(this.messageDialogBoxService, '#subAssayCollapse', this.enums.NC_DISPOSITION_SUBASSY_PANEL);
         }
+    }
+
+    isEligibleToInitUpdateConfigFromDisposition(ncType, ncLineItem) {
+        let dispCodeList = lodash.get(ncLineItem, 'dispositions', []);
+        return this.isEligibleToInitUpdateTC(ncLineItem, dispCodeList) && lodash.get(ncType, 'allowConfigUpdateWd', null) == 'T';
+    }
+
+    saveConfigFromNcDisposition() {
+        this.domain.updateConfigFromModalPromise = this.$q.defer();
+        let ncType = this.ncType;
+        let ncLineItem = this.ncLineItem;
+        if (this.isEligibleToInitUpdateConfigFromDisposition(ncType, ncLineItem)) {
+            let serialList = this.ncSerialMasterListBasedOnLetterForAssign.map(item => item.sn);
+            let ncPartNumber = lodash.get(this, 'domain.ncData.ncPn');
+            let subAssyPartNum = lodash.get(ncLineItem, 'dispPn');
+            let subAssySerialNum = lodash.get(ncLineItem, 'dispPnSn');
+            this.initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNum, subAssySerialNum);
+        } else {
+            this.domain.updateConfigFromModalPromise.resolve([]);
+        }
+        return this.domain.updateConfigFromModalPromise.promise;
     }
 }
 

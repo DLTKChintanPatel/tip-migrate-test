@@ -1,4 +1,4 @@
-// LINT_TAG 78D236337505113055AA799DB0CD315A20FF3635A6E78358E61DF20E6D107FFA
+// LINT_TAG 13665DC28D120E5381DF589FB202DDDEE84F13043C3369AB8D1DC7AF8C897076
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -556,6 +556,51 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'findingCode',
             "caption":      lang.FINDING,
             "allowEditing": allowEdit
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'kCriterion',
+            "caption":      lang.K_CRITERION,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'fCriterion',
+            "caption":      lang.F_CRITERION,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'kQualityIndex',
+            "caption":      lang.K_QUALITY_INDEX,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'fValue',
+            "caption":      lang.F_VALUE,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":          'center',
+            "minWidth":           '100',
+            "dataField":          'critIs100PctRequired',
+            "dataType":           'boolean',
+            "caption":            lang.CRIT_IS_100_PCT_REQUIRED,
+            "cssClass":           'readonly',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
+                return cellvalue;
+            }
         },
         {
             "alignment":    'center',

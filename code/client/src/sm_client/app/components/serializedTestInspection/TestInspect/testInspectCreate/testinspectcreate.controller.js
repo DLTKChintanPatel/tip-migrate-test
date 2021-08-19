@@ -1,4 +1,4 @@
-// LINT_TAG A3AF02DAE971D1E6F2E8EC7D6C6852B2C6E05BB86C1A90CCBAF14F21A17E8032
+// LINT_TAG 6CB3137E80C1B6947080D1D7E6DE71DD3A5C2601CFF6ED1C9F4C6C53B8FCBCB4
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -529,8 +529,8 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataService.saveTestInspect(params).then(response => {
             response = response.data;
             let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
-            if (response && response.data && !this.isNullOrEmpty(response.data.woCloseVerificationMsg)) {
-                woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (response && response && !this.isNullOrEmpty(response.woCloseVerificationMsg)) {
+                woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             woCloseVerificationMsgPromise.then(modalEndAction => {
                 this.dataObject.ncsn = null; //Clear out any saved nonconformance.
@@ -538,7 +538,7 @@ class TetsInspectionCreateController extends TestInspectController {
                     if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
                         this.dataObject.isMultipleDefectFC = true;
                         this.dataObject.multipleDefectFCList = angular.copy(this.dataObject.component.filter(item => item.failChainRequired));
-                        this.dataObject.multipleDefectFailureParentSN = response.data.failureSn;
+                        this.dataObject.multipleDefectFailureParentSN = response.failureSn;
                         this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
                         this.dataObject.multipleDefectFailureParentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
                         this.dataObject.multipleDefectFailureParentPartNumber = this.dataObject.partNumber;
@@ -554,10 +554,12 @@ class TetsInspectionCreateController extends TestInspectController {
                         this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
                         this.dataObject.selectedSerials.length = 0;
                         this.dataObject.selectedSerials.push(this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "");
-                        this.dataObject.failureParent = response.data.failureSn;
+                        this.dataObject.startingSerial = this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "";
+                        this.dataObject.endingSerial = this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "";
+                        this.dataObject.failureParent = response.failureSn;
                     }
-                    this.dataObject.failureSn = response.data.failureSn;
-                    this.dataObject.failureGrouping = response.data.failureGrouping;
+                    this.dataObject.failureSn = response.failureSn;
+                    this.dataObject.failureGrouping = response.failureGrouping;
 
                     this.dataObject.isFailChain = true;
                     this.dataObject.resultAttachmentGrp = 0;
@@ -569,11 +571,13 @@ class TetsInspectionCreateController extends TestInspectController {
                     this.dataObject.isSingleOrMultipleDefect = "single";
                     //this.showSingleMultiple = false;
                     this.resultToggle("Pass");
-                    if (this.domain.snSetup.clearAllTiFields == 'T') {
-                        this.clearPartial();
-                    } else {
-                        this.clearComponents();
-                    }
+                    // Only clear bottom components on failure chain
+                    this.clearComponents();
+                    // if (this.domain.snSetup.clearAllTiFields == 'T') {
+                    //     this.clearPartial();
+                    // } else {
+                    //     this.clearComponents();
+                    // }
                     this.clearPopups();
                     this.setRetestReinspect(this.dataObject.selectedSerials);
                     this.dataObject.toolUsageData = [];
@@ -588,8 +592,8 @@ class TetsInspectionCreateController extends TestInspectController {
                         this.dataObject.selectedSerials.length = 0;
                         this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
                         this.dataObject.defectFCChildNum++;
-                        this.dataObject.failureSn = response.data.failureSn;
-                        this.dataObject.failureGrouping = response.data.failureGrouping;
+                        this.dataObject.failureSn = response.failureSn;
+                        this.dataObject.failureGrouping = response.failureGrouping;
                         this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
 
                         this.dataObject.isFailChain = true;
@@ -825,6 +829,11 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.operationCode = null;
         this.dataObject.stepOrderSub = null;
         this.dataObject.stepOrder = null;
+        this.dataObject.failureSn = null;
+        this.dataObject.failureGrouping = null;
+        this.dataObject.isFailChain = false;
+        this.dataObject.parentSerialNumber = null;
+        this.dataObject.parentPartNumber = null;
         this.clearComponents();
     }
 
