@@ -1,4 +1,4 @@
-// LINT_TAG 4D0FFB275E8FD4C535FBDEF7E65B863B5E3F66F3F9B481E884C8552CA633280
+// LINT_TAG 72E96AA3D305A5F8BB9AD5EEA35D4BDE9745454125FA0A2C06F8E5E90E6F4EEF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1227,46 +1227,22 @@ public class NonconformanceService {
         boolean isStatusFound = false;
 
         while (!isStatusFound) {
-            result.getNext();
-            if("T".equals(ncTypeHistObj.getMoveCcaToCls())){
-
-                if(currentStatus == result.NEW){
+            if("T".equals(ncTypeHistObj.getMoveCcaToCls()) && currentStatus != NonconformanceStatus.WCL) {
+                if (result == NonconformanceStatus.WCA) {
+                    result = NonconformanceStatus.WCL;
+                } else if (result ==  NonconformanceStatus.WA) {
+                    result = NonconformanceStatus.WCA;
+                } else {
                     result = result.getNext();
-                    if(result == result.WCA){
+                    if (result == NonconformanceStatus.WCA) {
                         result = result.getNext();
                     }
-                } else if(currentStatus == result.SPR) {
-                    result = result.getNext();
-                    if(result == result.WCA){
-                        result = result.getNext();
-                    }
-                }else if(currentStatus == result.WCA){
-                       result = result.getNext();
-                    if(result == result.WPD) {
-                        result = result.getNext();
-                    }
-                    if(result == result.WD) {
-                        result = result.getNext();
-                    }
-                    if(result == result.WA) {
-                        result = result.getNext();
-                    }
-                }else if(currentStatus == result.WA){
-                    result = currentStatus.SPR;
-                    result = result.getNext();
-                      if(result.WCA != result){
-                        result = currentStatus.WA;
-                        result = result.getNext();
-                      }
-                }else{
-                    result = result.getNext();
                 }
-            }else{
+            } else {
                 result = result.getNext();
             }
             isStatusFound = statusIsConfigured(anNcType, ncTypeHistObj, result, ncPwadmin);
         }
-
         return result;
     }
 
