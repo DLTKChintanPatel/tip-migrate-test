@@ -63,6 +63,9 @@
         <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true"/>
         </property>
+        <property name="docRevision" type="java.lang.Long">
+            <column name="DOC_REVISION" precision="10" scale="0"/>
+        </property>
     </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG 5EA182C201CA277EACD0318346BAD667EB0CAF62F0998E3A1C7006C4CB959174
+// LINT_TAG FCE9CEFDC395FE22D2FBC1CF6AEE12AA1F4CD5315197D71098663AC8FE59A36C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -42,6 +42,7 @@ public class NclineC  extends DomainBase {
      // These are not db fields
      private String causeDescription;
      private String correctiveActionDescription;
+     private String isLetterUpdating;
 
     public NclineC() {
     }
@@ -259,6 +260,11 @@ public class NclineC  extends DomainBase {
         this.subtierSupplier = subtierSupplier;
     }
 
-    
+    public String getIsLetterUpdating() {
+        return isLetterUpdating;
+    }
 
+    public void setIsLetterUpdating(String isLetterUpdating) {
+        this.isLetterUpdating = isLetterUpdating;
+    }
 }
