@@ -1,4 +1,4 @@
-// LINT_TAG EE989E7843E2F09DD2434D567E05249A5709B4A64C17BB9A0F0DD729079E87FD
+// LINT_TAG 8CCD7D02BF27085D108F168A9E9D068706A1A3CD32F074A4E6FDC1B759963ADE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -513,7 +513,7 @@ public class ReportService {
         return generateZipReport(reportToWriteList, reportName, businessUnit, true);
     }
     public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit, boolean createSubFolder) throws  Throwable  {
-        if (reportToWriteList.size() == 1 && isNull(reportToWriteList.get(0).getAttachmentList())) {
+        if (reportToWriteList.size() == 1 && isNull(reportToWriteList.get(0).getAttachmentList()) && isNull(reportToWriteList.get(0).getAttachmentResponseList())) {
             return reportToWriteList.get(0).getReportResponse();
         }
         else {
@@ -559,7 +559,18 @@ public class ReportService {
                                 }
                             }
                         }
-
+                        if (report.isAttachResponseListAvailable()) {
+                            List <AttachmentResponseDTO> attachmentResponseList = report.getAttachmentResponseList();
+                            for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                                if("T".equals(attachmentResponse.getStoreFile())) {
+                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath + (createSubFolder ? (File.separator + insideFolderName) : "") + File.separator + attachmentResponse.getFilename());
+                                    if(attachmentResponse.getAttachment() != null) {
+                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    }
+                                    attachmentOutputStream.close();
+                                }
+                            }
+                        }
                     } else {
                         throw new IOException("No write permission");
                     }

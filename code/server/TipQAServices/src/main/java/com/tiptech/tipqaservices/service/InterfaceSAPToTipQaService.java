@@ -254,6 +254,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         itemMaster.setFactoryCode(itemMasterObject.get("Werks").asText());
         itemMaster.setPartRevision(itemMasterObject.get("Revlv").asText());
         itemMaster.setTraceBySerialNumber("X".equalsIgnoreCase(itemMasterObject.get("Sernp").asText()) ? "T" : "F");
+        itemMaster.setHazmatControlled("X".equalsIgnoreCase(itemMasterObject.get("Stoff").asText()) ? "T" : "F");
         itemMaster.setTraceByLotCode("X".equalsIgnoreCase(itemMasterObject.get("Xchpf").asText()) ? "T" : "F");
         String itemMakeBuyValue = itemMasterObject.get("Bsekz").asText();
         itemMaster.setItemMake("E".equals(itemMakeBuyValue) || "X".equals(itemMakeBuyValue) ? "T" : "F");
@@ -942,6 +943,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPoLineItem.setPartNumber(poLineObject.get("Ematn").asText());
         stgPoLineItem.setPartRevision(poLineObject.get("Revlv").asText());
         stgPoLineItem.setSupplier(poLineObject.get("Emlif").asText());
+        stgPoLineItem.setSiteCode(poLineObject.get("City").asText());
         stgPoLineItem.setContractHeader(poLineObject.get("Konnr").asText());
         stgPoLineItem.setContractLineItem(poLineObject.get("Ktpnr").asLong());
         stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
@@ -2111,7 +2113,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
                         StgBomUpper previouslyProcessedBomUpper = null;
                         for(JsonNode hostWoBOM : hostWorkOrderBOMList) {
-                            StgBomUpper stgBomUpper = populateWOBomUpperFromJSON(hostWoBOM, logDTO.getAgentInfo());
+                            StgBomUpper stgBomUpper = populateWOBomUpperFromJSON(workOrderObject, logDTO.getAgentInfo());
                             stgBomUpper.setHostOrganization(plantCode);
                             stgBomUpper.setHostLastImportDate(hostLastImportDate);
                             stgBomUpper.setHostLastModifiedDate(hostRecordDate);
