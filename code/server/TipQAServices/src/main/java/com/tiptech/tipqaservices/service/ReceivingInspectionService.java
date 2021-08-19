@@ -1,4 +1,4 @@
-// LINT_TAG B4E440F4813500EE0FAD9923A995151CA615CC21EAEBDE851889C2DBB03B3229
+// LINT_TAG AD3E34879C73F0E5E00335B3B9E5B8B605673753FB2D8C1BB91FB0671F978523
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6416,7 +6416,12 @@ public class ReceivingInspectionService {
                 riRecord.setIsSerialized("F");
                 riRecord.setIsLotSerial("F");
             }
-
+            riRecord.setQtyAccepted(BigDecimal.ZERO);
+            riRecord.setQtyDestroyed(BigDecimal.ZERO);
+            riRecord.setQtyMrb(BigDecimal.ZERO);
+            riRecord.setQtyRejected(BigDecimal.ZERO);
+            riRecord.setQtyScrap(BigDecimal.ZERO);
+            riRecord.setQtyStocked(BigDecimal.ZERO);
             receivingDAO.saveRiRecord(session, riRecord);
 
         } else {
