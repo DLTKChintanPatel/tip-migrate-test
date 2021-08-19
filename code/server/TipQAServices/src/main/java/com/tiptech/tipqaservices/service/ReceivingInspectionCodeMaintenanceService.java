@@ -1,4 +1,4 @@
-// LINT_TAG 52355408C1E909CEC021BAF89FC253FE1A95D7E60F9D52966F9C599340CBFF74
+// LINT_TAG 24367D00007C52D09BDE8FAC783BE3AC61D16075E2AAD01CB489F4026E87ACEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1100,6 +1100,11 @@ public class ReceivingInspectionCodeMaintenanceService {
                 && req.getDateCompleted() == null) {
             req.setDateCompleted(utilDAO.getDBCurrentDate());
             req.setCompletedBy(userInfo.getLoginId());
+        }
+
+        if(!isNullorEmpty(req.getFaiComplete()) && "F".equals(req.getFaiComplete())) {
+            req.setDateCompleted(null);
+            req.setCompletedBy(null);
         }
 
         copyProperties( req, rec );
