@@ -1,4 +1,4 @@
-// LINT_TAG 68F14D307EBAFFD8042F9174DC19388830742D7B2474461A2A96D98CC2575029
+// LINT_TAG F7A77FAD48760A6D187F2016324F55C30207DE7C36D6FFE5BB721317E2D78C0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,7 +101,8 @@ public class TrainingManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new InspectionSkillLevelResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

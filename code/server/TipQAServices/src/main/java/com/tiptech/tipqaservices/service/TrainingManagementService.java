@@ -1,4 +1,4 @@
-// LINT_TAG BC8B06C1A1429B53243780184C258F3780059E1D295B794B006DF1C340E28ED7
+// LINT_TAG AFA5EA460FDFB8258267033319F4A5BB35C5FFED3D07D96E2A477E6C1CA43162
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -195,7 +195,19 @@ public class TrainingManagementService {
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GInspSkillLevel> skillLevelList =  inspSkillLevelDAO.getSkillLevelQueryResult(buList, req.getPreSkillLevel(), req.getSkillLevel(), req.getSkillDesc(), req.getAppliesToAm(), req.getAppliesToCa(), req.getAppliesToGt(), req.getAppliesToIp(), req.getAppliesToRi(), req.getAppliesToSn(), req.getAppliesToTm(), req.getAppliesToNc(), req.getrStatus());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        List<GInspSkillLevel> skillLevelList =  inspSkillLevelDAO.getSkillLevelQueryResult(buList, req.getPreSkillLevel(), req.getSkillLevel(), req.getSkillDesc(), req.getAppliesToAm(), req.getAppliesToCa(), req.getAppliesToGt(), req.getAppliesToIp(), req.getAppliesToRi(), req.getAppliesToSn(), req.getAppliesToTm(), req.getAppliesToNc(), req.getrStatus(), maxplus);
+        if (skillLevelList != null && max > 0 && skillLevelList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            skillLevelList.subList(max, skillLevelList.size()).clear();
+        }
         response.setgInspSkillLevel(skillLevelList);
         return response;
     }
