@@ -1,4 +1,4 @@
-// LINT_TAG 79E2F7734A3AFA2293CB9C435AEA9DAF1C7F7A15D13AA478F722E53EDAFDE24F
+// LINT_TAG 8C8362B62B4ACA6EFA4885821DFC861145C6D05F052072468004C6123BDC5F5F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4702,7 +4702,6 @@ public class NotificationTemplateService {
 
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(fmeRecord.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "FME Summary"), sanitizeString(fmeRecord.getFmeSummary()));
-        text = text.replace(generateKeyForFields(forSubject, "DATE_MODIFIED"), getDateString(fmeRecord.getDateModified()));
 
 
         if (!forSubject) {
