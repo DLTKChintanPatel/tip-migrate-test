@@ -1,4 +1,4 @@
-// LINT_TAG E41214DC91641EC0CB33C9EC274C47E46D749C2F6EB342511386C1916AD4778
+// LINT_TAG F307F0B3D1E931CA1887692DCAF1B97336EF2AD17C70C1C6CDE4D2C4EC0D8C86
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -45,6 +45,8 @@ class PlanningApprovalTypeController extends ComponentController {
         this.validateUnAuthorizedAccess("MDfrmPlanningApprovalType953", "NOT_AUTHORIZED");
         if ( this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType == "V" ) {
             this.domain.screenIsViewOnly = true;
+        } else {
+            this.domain.screenIsViewOnly = false;
         }
     }
 
