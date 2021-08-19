@@ -1,4 +1,4 @@
-// LINT_TAG F6609FB743E2BE1689D79B369F93915855665368D35EE02B19E32B461903BE4E
+// LINT_TAG 10DB3ECB768FE3497DFC72FF438AA1B9A61D8354766643EB5B6257BEC9B69F6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -775,7 +775,17 @@ public class CorrectiveActionDAO extends BaseDAO {
             
             for ( String crit : qOptions.getCriteria() ) {
                 if (crit.contains("CORRECT.CA_PN")) {
-                    crit = crit + "OR" + crit.replace("CORRECT.CA_PN","CA_ASSOCIATED_PARTS.PART_NUMBER");
+                    if(crit.contains(" AND ")) {
+                        String temp = "AND" + " ";
+                        crit = crit.replaceAll(temp, "");
+                        crit ="AND (" + crit + "OR" + crit.replace("CORRECT.CA_PN","CA_ASSOCIATED_PARTS.PART_NUMBER") + ")";
+                    } else if (crit.contains(" OR ")) {
+                        String temp1 = "OR" + " ";
+                        crit = crit.replaceAll(temp1, "");
+                        crit ="OR " + crit + "OR" + crit.replace("CORRECT.CA_PN","CA_ASSOCIATED_PARTS.PART_NUMBER") ;
+                    } else {
+                        crit = "(" + crit + "OR" + crit.replace("CORRECT.CA_PN","CA_ASSOCIATED_PARTS.PART_NUMBER") + ")";
+                    }
                 }
                 sql.append(crit);
                 if (!crit.isEmpty()) {
