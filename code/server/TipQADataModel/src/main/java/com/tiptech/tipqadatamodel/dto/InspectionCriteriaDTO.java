@@ -1,4 +1,4 @@
-// LINT_TAG 56B45F60F2A8925ABD95C1E3691A3D07E1FCDD1C394AA2828861DC97151B650
+// LINT_TAG 74B9B567003D86E2AE9B44D5252760C1C24777C04F3B80E683540D408740EBA2
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -97,6 +97,11 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String faiResultTrace;
     private String charDimProperties;
     private String gdtPrimary;
+    private String gdtDescription;
+    private BigDecimal negativeTolerance;
+    private BigDecimal bilateralTolerance;
+    private BigDecimal positiveTolerance;
+    private String units2;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -739,6 +744,46 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setGdtPrimary(String gdtPrimary) {
         this.gdtPrimary = gdtPrimary;
+    }
+
+    public String getGdtDescription() {
+        return gdtDescription;
+    }
+
+    public void setGdtDescription(String gdtDescription) {
+        this.gdtDescription = gdtDescription;
+    }
+
+    public BigDecimal getNegativeTolerance() {
+        return negativeTolerance;
+    }
+
+    public void setNegativeTolerance(BigDecimal negativeTolerance) {
+        this.negativeTolerance = negativeTolerance;
+    }
+
+    public BigDecimal getBilateralTolerance() {
+        return bilateralTolerance;
+    }
+
+    public void setBilateralTolerance(BigDecimal bilateralTolerance) {
+        this.bilateralTolerance = bilateralTolerance;
+    }
+
+    public BigDecimal getPositiveTolerance() {
+        return positiveTolerance;
+    }
+
+    public void setPositiveTolerance(BigDecimal positiveTolerance) {
+        this.positiveTolerance = positiveTolerance;
+    }
+
+    public String getUnits2() {
+        return units2;
+    }
+
+    public void setUnits2(String units2) {
+        this.units2 = units2;
     }
 
     @Override
