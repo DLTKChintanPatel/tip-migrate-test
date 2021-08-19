@@ -1,4 +1,4 @@
-// LINT_TAG 1615244C1075A75834165EAAB39A496F6C9A52767EAF669A5088C2624DB59A49
+// LINT_TAG D5726F73D13F9CDC256C2F48CD509242C76BFD64D224782F7C97556C9260ADC4
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -98,7 +98,7 @@ class fmeEscalationListController extends fmeEscalationController {
                     }
                     self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
                     if (self.domain.currentRecordIndex != oldCurrentRecordIndex) {
-                        self.changeSelectedRecord();
+                        self.changeSelectedRow();
                     }
                 });
             }
