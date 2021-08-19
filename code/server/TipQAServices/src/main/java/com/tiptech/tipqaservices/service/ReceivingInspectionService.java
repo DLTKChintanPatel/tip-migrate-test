@@ -1,4 +1,4 @@
-// LINT_TAG B4E440F4813500EE0FAD9923A995151CA615CC21EAEBDE851889C2DBB03B3229
+// LINT_TAG 7E961531AB6862FDA997AF1D7C8D5A6EC3193E1A7718DEC5EE4FE3FB6682C433
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -290,6 +290,7 @@ import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -574,6 +575,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -9986,7 +9990,7 @@ public class ReceivingInspectionService {
             fillAssociatedNcSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord);
             fillRiTransactionSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord);
         }
-
+        timeZoneConvertService.convertTimeZoneForRiLotCertification(riLotCertificationLetter, request.getBusinessUnit());
         List<RiLotCertificationLetterReportResponseDTO> riLotCertificationLetterList = new ArrayList<>();
         riLotCertificationLetterList.add(riLotCertificationLetter);
 

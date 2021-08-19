@@ -1,4 +1,4 @@
-// LINT_TAG 2800EED976614E0E9C1B903A6F600D9F1B273043B57D113B9393306574C2B101
+// LINT_TAG 896EF2D1724B9100BA924C2B38451802AB4C2CC866085D776AD72F8711E95045
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,6 +138,7 @@ import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.UploadRiCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -311,6 +312,9 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     @Autowired
     private AttachmentsService attachmentsService;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -1807,6 +1811,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(request.getBusinessUnit());
         //ReceivingInspectionRecordReportDTO scheduleData = new ReceivingInspectionRecordReportDTO();
         scheduleData = fillRi(request);
         BigDecimal risn=null;
@@ -1829,8 +1834,8 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("additionalChanges", scheduleData.get(0).getAdditionalChanges());
         parameters.put("countryOfMelt", scheduleData.get(0).getCountryOfMelt());
         parameters.put("country", scheduleData.get(0).getCountry());
-        parameters.put("dateCompleted", scheduleData.get(0).getDateCompleted());
-        parameters.put("dateInsp", scheduleData.get(0).getDateInsp());
+        parameters.put("dateCompleted", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateCompleted(), buTimeZoneId));
+        parameters.put("dateInsp", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateInsp(), buTimeZoneId));
         parameters.put("received", scheduleData.get(0).getLotQty());
         parameters.put("ardNumber", scheduleData.get(0).getArdNumber());
         parameters.put("finalQry", scheduleData.get(0).getFinalQry());
@@ -1918,6 +1923,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             continue;
                         }
                     }
+                    measure.setRevisionDate(dateUtils.convertToBuTimeZone(measure.getRevisionDate(), buTimeZoneId));
                     
                     Long riResultPk = (Long) measure.getRiResultPk();
                     if(riResultPkMap.containsKey(riResultPk)) {
@@ -2364,6 +2370,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         /* Fetching All Ri Records */
         List<RiRecord> riRecords = getRiRecords(request.getRisnList(), businessUnitList);
+        timeZoneConvertService.convertTimeZoneForRiRecords(riRecords, request.getBusinessUnit());
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riRecords);

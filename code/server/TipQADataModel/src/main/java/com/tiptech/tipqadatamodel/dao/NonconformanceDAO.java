@@ -1,4 +1,4 @@
-// LINT_TAG CE98CDFFDB0CE16DA7996491941BA72B01EA2AD1F86723D982FB3880E6565883
+// LINT_TAG EB0B7C933EBC2F2123C36564AB1186F1661B557C82ED1193A3E680F64D2933A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3973,6 +3973,7 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
         List<NcParetoListDTO> response = new ArrayList<>();
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(businessUnitList.get(0)).getgBusinessUnitExt().getTimeZoneId();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
@@ -4020,7 +4021,7 @@ public class NonconformanceDAO extends BaseDAO {
             NcParetoListDTO dto = new NcParetoListDTO();
             dto.setNcnumber((String) item[0] );
             dto.setNcStatus((String) item[1] );
-            dto.setNcDateCreat((Date) item[2] );
+            dto.setNcDateCreat(dateUtils.convertToBuTimeZone((Date) item[2], buTimeZoneId));
             dto.setNcSummary((String) item[3] );
             dto.setNcsn(((Number) item[4]).longValue());
             response.add( dto );
@@ -4092,6 +4093,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public List<NcToChRelationDTO> ncToChRelationList(NCToCHRelationRequestDTO req){
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         List<NcToChRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         
@@ -4119,7 +4121,7 @@ public class NonconformanceDAO extends BaseDAO {
             dto.setChStatus((String) item[4]);
             dto.setBusinessUnit((String) item[5]);
             dto.setChWhoResp((String) item[6]);
-            dto.setChDateCreat((Date) item[7]);
+            dto.setChDateCreat(dateUtils.convertToBuTimeZone((Date) item[7], buTimeZoneId));
             dto.setNcQtyNc((BigDecimal) item[8]);
             dto.setChsn(((Number) item[9]).longValue());
             response.add(dto);
@@ -5192,6 +5194,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public void fillNcToCaRelationDataSource(List<NcToCaRelDataSourceDTO> dataSource, NcToCaReportRequestDTO request){
+        String buTimeZoneID = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         StringBuilder sb = new StringBuilder(1024);
         
         sb.append("Select DISTINCT ncn.NCSN, ncn.NCNUMBER, ncn.NC_TYPE, cor.CANUMBER, cor.CA_STATUS,");
@@ -5276,7 +5279,7 @@ public class NonconformanceDAO extends BaseDAO {
                     newCaDataForNc.setCaAssignedTo((String) result[6]);
                     newCaDataForNc.setCaSummary((String) result[7]);
                     newCaDataForNc.setQualityNC((BigDecimal) result[8]);
-                    newCaDataForNc.setCaDateCreate((Date) result[9]);
+                    newCaDataForNc.setCaDateCreate(dateUtils.convertToBuTimeZone((Date) result[9], buTimeZoneID));
                     newCaDataListForNc.add(newCaDataForNc);
                 }
             }
@@ -5679,6 +5682,8 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcHistoryReportPrintDTO> ncHistoryListForReport(NcHistoryReportRequestDTO req, String loginId, String businessUnit, List<String> businessUnits) {
         
         String sql = getNcHistoryReportSql(req, loginId, businessUnit);
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(businessUnit).getgBusinessUnitExt().getTimeZoneId();
+
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql );
@@ -5758,7 +5763,7 @@ public class NonconformanceDAO extends BaseDAO {
             dto.setNcStatus((String)item[index++]);
             dto.setNcSummary((String)item[index++]);
             dto.setNcQtyNc((BigDecimal)item[index++]);
-            dto.setDateCreated((Date)item[index++]);
+            dto.setDateCreated(dateUtils.convertToBuTimeZone((Date)item[index++], buTimeZoneId));
             dto.setDueDate((Date)item[index++]);
             dto.setNcPn((String)item[index++]);
             dto.setNcSupplier((String)item[index++]);

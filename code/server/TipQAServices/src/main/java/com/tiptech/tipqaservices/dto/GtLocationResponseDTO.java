@@ -1,4 +1,4 @@
-// LINT_TAG A0437B51BA64F61B6CE2529ADB81EBFDC6A9FD08D028D130571F3F49E09C890D
+// LINT_TAG 28AFD7DCFE4D368CA2DDED0901B9358E347B5BC2593D1187389360AABC9C0D38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 /**
  *
@@ -30,8 +30,8 @@ public class GtLocationResponseDTO extends BaseDTO {
     private String secondaryGtLocationContact;
     private String alternateGtLocationContact;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public String getRevisedBy() {

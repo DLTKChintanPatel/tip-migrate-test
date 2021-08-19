@@ -1,4 +1,4 @@
-// LINT_TAG D10AEF519CD09F9DA0C17B4A539020D111612D524449B7B4697E0453FABE8030
+// LINT_TAG 4BE8F0A585CF848CCF421B00C1EF58B62CAEF10A0541B787907600F51DFCAA8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,7 @@ import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
 import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.CSVField;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -259,6 +260,9 @@ public class NonconformanceReportService {
 
     @Autowired
     UtilService utilService;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
     
     private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session, List<Triple<Long, ReportResponseDTO, T>> reports, String busUnit, String reportType) {
         List<Triple<Long, ReportResponseDTO, T>> unsent = new ArrayList<>();
@@ -457,6 +461,7 @@ public class NonconformanceReportService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, businessUnit);
         /* Fetching All NC Records */
         List<Nonconform> ncRecords = nonconformanceDAO.getNonconformance(session, ncsnList, businessUnitList);
+        timeZoneConvertService.convertTimeZoneForNonConforms(ncRecords, businessUnit);
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(ncRecords);
@@ -574,6 +579,7 @@ public class NonconformanceReportService {
 
         ncIdentificationData.add(ncRecord);
 
+        timeZoneConvertService.convertTimeZoneForNonConforms(ncIdentificationData, request.getBusinessUnit());
         JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationData);
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
                 new CustomElementGetRequestDTO(ncType.getNcTypePk(), ncType.getTypeRev(), "NC",
@@ -592,6 +598,7 @@ public class NonconformanceReportService {
 
         ArrayList<Nonconform> ncProcessingDatesData = new ArrayList<>();
         ncProcessingDatesData.add(ncRecord);
+        timeZoneConvertService.convertTimeZoneForNonConforms(ncProcessingDatesData, request.getBusinessUnit());
         JRBeanCollectionDataSource ncProcessingDatesDataSource = new JRBeanCollectionDataSource(ncProcessingDatesData);
 
         //NC Create/Predisp data
@@ -1142,7 +1149,7 @@ public class NonconformanceReportService {
                 new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
                         "ncDiscrepancy", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
         List <DataSegmentForReportDTO> dataSegmentList = null;
-
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(ncRecord.getBusinessUnit());
         for(Ncline ncLine : nclines){
             if(selectedLetters != null && !selectedLetters.contains(ncLine.getNcLetter())) {
                 continue;
@@ -1158,7 +1165,7 @@ public class NonconformanceReportService {
             letter.setQuantity(formatObjectToString(ncLine.getLineQty()));
             letter.setLoginid(formatObjectToString(ncLine.getLoginid()));
             letter.setFullName(getLoginIdFullName(ncLine.getLoginid()));
-            letter.setRevisedDate(formatDateToString(ncLine.getNdate()));
+            letter.setRevisedDate(formatDateToString(dateUtils.convertToBuTimeZone(ncLine.getNdate(), buTimeZoneId)));
             letter.setDefectCode(formatObjectToString(ncLine.getDefectCode()));
             letter.setDefectCodeDesc(getDefectCodeDesc(ncLine.getDefectCode(), buList));
             letter.setDefectQty(formatObjectToString(ncLine.getDefectQty()));
@@ -1285,7 +1292,7 @@ public class NonconformanceReportService {
                  new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
                          "ncCauseCorrectiveAction", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
          List <DataSegmentForReportDTO> dataSegmentList = null;
-
+         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(ncRecord.getBusinessUnit());
          for (NclineC ncLineC : nclinesCaCo) {
             if(selectedLetters != null && !selectedLetters.contains(ncLineC.getNcLetter())) {
                 continue;
@@ -1300,7 +1307,7 @@ public class NonconformanceReportService {
              letter.setLetter(ncLineC.getNcLetter());
              letter.setLoginid(formatObjectToString(ncLineC.getLoginid()));
              letter.setFullName(getLoginIdFullName(ncLineC.getLoginid()));
-             letter.setRevisedDate(formatDateToString(ncLineC.getNdate()));
+             letter.setRevisedDate(formatDateToString(dateUtils.convertToBuTimeZone(ncLineC.getNdate(), buTimeZoneId)));
              letter.setCauseCode(formatObjectToString(ncLineC.getCaCode()));
              letter.setCauseCodeDesc(getCauseCodeDesc(ncLineC.getCaCode(), buList));
              letter.setCaCode(formatObjectToString(ncLineC.getCorrCode()));
@@ -1352,7 +1359,7 @@ public class NonconformanceReportService {
                  new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
                          "ncDisposition", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
          List <DataSegmentForReportDTO> dataSegmentList = null;
-
+         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(ncRecord.getBusinessUnit());
          for(NclineD ncLineD : nclinesD){
             if((selectedLetters != null && !selectedLetters.contains(ncLineD.getNcLetter())) || (customerReportable && !"T".equals(ncLineD.getCustomerReportable()))) {
                 continue;
@@ -1361,7 +1368,7 @@ public class NonconformanceReportService {
             String dispLetter = ncLineD.getNcLetter() + Long.toString(ncLineD.getLineNumber());
             letter.setLetter(dispLetter);
             letter.setQuantity(ncLineD.getLineQty());
-            letter.setDateRev(ncLineD.getNdate()); //Not sure
+            letter.setDateRev(dateUtils.convertToBuTimeZone(ncLineD.getNdate(), buTimeZoneId)); //Not sure
             letter.setDispositionCode(ncLineD.getDisposition());
             letter.setCauseCode(ncLineD.getCauseCode());
             letter.setDispositionDesc(getDispositionCodeDesc(ncLineD.getDisposition(), buList));
@@ -1523,6 +1530,7 @@ public class NonconformanceReportService {
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
                 new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
                         "ncClosure", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(ncRecord.getBusinessUnit());
         List <DataSegmentForReportDTO> dataSegmentList = null;
          for(NclineCls nclineCls : nclinesCls){
             if(selectedLetters != null && !selectedLetters.contains(nclineCls.getNcLetter())) {
@@ -1544,7 +1552,7 @@ public class NonconformanceReportService {
                  }
              }
              letter.setQuantity(nclineCls.getLineQty());
-            letter.setDateRev(nclineCls.getNdate());
+            letter.setDateRev(dateUtils.convertToBuTimeZone(nclineCls.getNdate(), buTimeZoneId));
             letter.setRevision(nclineCls.getRevision());
             letter.setRevisedBy(nclineCls.getLoginid() + "  "+getLoginIdFullName(nclineCls.getLoginid()));
             letter.setClosCom(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(nclineCls.getCloseMtsn())? 0 : nclineCls.getCloseMtsn()), nclineCls.getBusinessUnit()).getText().equals("") ? null
@@ -1631,6 +1639,7 @@ public class NonconformanceReportService {
     
     private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord) throws SQLException {  //NOPMD
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), null, null);
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(ncRecord.getBusinessUnit());
         Collections.sort(ncTaskPlansFromDb, new Comparator() {
             @Override
             public int compare(Object arg0, Object arg1) {
@@ -1663,6 +1672,8 @@ public class NonconformanceReportService {
                     memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncTaskPlan.getResultMtsn())? 0 : ncTaskPlan.getResultMtsn()), ncRecord.getBusinessUnit()).getText());
             row.setTaskPlanText(utilService.removeImageTagFromHtml(taskPlanText));
             row.setResultsText(utilService.removeImageTagFromHtml(resultText));
+            row.setDateCompleted(dateUtils.convertToBuTimeZone(row.getDateCompleted(), buTimeZoneId));
+            row.setDateInspected(dateUtils.convertToBuTimeZone(row.getDateInspected(), buTimeZoneId));
             // attachments1
             if(!isNull(ncTaskPlan.getAttachGrpResult()) && (ncTaskPlan.getAttachGrpResult() > 0)){
                 row.setResultsAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpResult(), ncTaskPlan.getBusinessUnit(), "A","NC"));

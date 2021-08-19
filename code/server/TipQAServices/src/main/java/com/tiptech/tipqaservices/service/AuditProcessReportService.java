@@ -1,4 +1,4 @@
-// LINT_TAG 469097086CF5E67DA75D919373C04B16AB2BC4C0701EFB5CA851AF15CD827D88
+// LINT_TAG 153747421D90C6831A76BA949A05D58B9ECB75400D369A079F06CAFAAA2A285B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
-import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
@@ -283,9 +282,7 @@ public class AuditProcessReportService {
         responseForCriteria = auditService.getCriteria(requestForCriteria);
         timeZoneConvertService.convertTimeZoneForAmRecordAndDescriptionDTO(responseForCriteria.getAuditRecord(), amRecord.getBusinessUnit());
         timeZoneConvertService.convertTimeZoneForAmType(responseForCriteria.getAmType(), amRecord.getBusinessUnit());
-        for (Correct item : responseForCriteria.getCaRecordsList()) {
-            timeZoneConvertService.convertTimeZoneForCorrect(item, amRecord.getBusinessUnit());
-        }
+        timeZoneConvertService.convertTimeZoneForCorrect(responseForCriteria.getCaRecordsList(), amRecord.getBusinessUnit());
 
         for( CriteriaDetailsResponseDTO criteria: responseForCriteria.getCriteriaDetailsResponseListDTO()){
             timeZoneConvertService.convertTimeZoneForAmResult(criteria.getAmResult(), amRecord.getBusinessUnit());

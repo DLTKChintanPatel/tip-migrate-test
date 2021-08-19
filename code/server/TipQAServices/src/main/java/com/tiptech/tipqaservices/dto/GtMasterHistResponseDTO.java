@@ -1,4 +1,4 @@
-// LINT_TAG 39B1773F02A25EF9CC57C8452C280C1551976F6D9DBBEB051B0FD2BFC145BE40
+// LINT_TAG 71F2F9C0FD1A22F5A53CDD4DA1FA8D860E1ACCC59B8FE9D28CF4BAD1CF57E9E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,8 +27,8 @@ public class GtMasterHistResponseDTO extends BaseDTO{
      private String gtype;
      private String category;
      private String certificateNum;
-     @JsonSerialize(using = UTCDateSerializer.class)
-     @JsonDeserialize(using = UTCDateDeserializer.class)
+     @JsonSerialize(using = JsonDateSerializer.class)
+     @JsonDeserialize(using = JsonDateDeserializer.class)
      private Date lastActivityDate;
      private String gaugeIdentity;
      private String location;
@@ -170,8 +170,8 @@ public class GtMasterHistResponseDTO extends BaseDTO{
      private String rawUid;
      private String concatenatedUid;
      private String uidConfirmed;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateConfirmed;
      private String whoConfirmed;
      private String toolCriticalityCode;

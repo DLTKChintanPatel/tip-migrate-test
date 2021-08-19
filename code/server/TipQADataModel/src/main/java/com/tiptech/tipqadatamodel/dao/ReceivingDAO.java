@@ -1,4 +1,4 @@
-// LINT_TAG 8A3B49A3F22A9C6FB101BA43A3884884476099C7126FFF4377DF6105D707F461
+// LINT_TAG 146B3C562C42A93A31F0CE5E970DA5968E2CC8C598DE3619BC5EB1BEE2DBCE8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,9 @@ public class ReceivingDAO extends BaseDAO {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     @Transactional
     public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
@@ -3834,6 +3837,7 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public List<as9102DTO> getAs9102InitialData(RiFaiReportRequestDTO req, List<String> buList) {
+        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
@@ -4002,7 +4006,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setCompletedByName(name);
                 }
                 if (item[18] != null) {
-                    dto.setCompletedByDate(sdf.format((Date) item[18]));
+                    dto.setCompletedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[18], buTimeZoneInfo)));
                 }
                 dto.setReviewedBy((String) item[19]);
                 name = StringHelper.getConcatenatedString((String) item[20], (String) item[21]);
@@ -4010,7 +4014,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setReviewedByName(name);
                 }
                 if (item[22] != null) {
-                    dto.setReviewedByDate(sdf.format((Date) item[22]));
+                    dto.setReviewedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[22], buTimeZoneInfo)));
                 }
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setWorkOrder((String) item[26]);

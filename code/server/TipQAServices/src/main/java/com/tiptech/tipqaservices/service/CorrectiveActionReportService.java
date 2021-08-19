@@ -1,4 +1,4 @@
-// LINT_TAG 4743D1826686659C6F057FA2A10E8BA863ABFF2AA073E9A0C0E717A2340507DB
+// LINT_TAG F874015DB9710EAFD282630A37C59825D63799D2A28BCB04F73F6F70A3975ED0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -206,6 +207,9 @@ public class CorrectiveActionReportService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session,
                                                                      List<Triple<Long, ReportResponseDTO, T>> reports,
@@ -571,6 +575,7 @@ public class CorrectiveActionReportService {
 
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getCaBusinessUnit());
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
+        timeZoneConvertService.convertTimeZoneForCorrect(caRecord, request.getCaBusinessUnit(), null);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
@@ -1910,6 +1915,7 @@ public class CorrectiveActionReportService {
 //        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForCorrect(correctData, request.getBusinessUnit());
         List<Correct> correctFilteredList = filterCaRecordsListByReportType(
                 request.isActionLetter() ? "LTACTION" : "LTRESPONSE", correctData);
         JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctFilteredList);

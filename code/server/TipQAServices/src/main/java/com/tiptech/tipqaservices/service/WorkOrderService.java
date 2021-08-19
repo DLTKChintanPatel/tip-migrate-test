@@ -1,4 +1,4 @@
-// LINT_TAG 429FC021BFDE2F713E3F204EC9C1B7687AAF5BD7E130C71008F2C59A545CF50D
+// LINT_TAG 1BB900D7AA43390BF0B3385D7C3889F850BE66BF8C1E7A14EBEA69B8FD8BD912
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -819,7 +819,9 @@ public class WorkOrderService {
 
     private void saveUpdateData(GWorkOrders workOrderNew, SaveWorkOrderResponseDTO response, SaveWorkOrderDataRequestDTO request, List<String> businessUnits) throws Exception, Throwable {
 
-        Date now = dateUtils.getCurrentDBDate();
+        String buTimeZoneId = userInfo.getTimeZoneInfo().getTimeZone();
+        Date now = dateUtils.convertToBuTimeZone(dateUtils.getCurrentDBDate(), buTimeZoneId);
+        now = DateUtils.truncate(now);
         workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
         workOrderNew.setDateModifiedRouting(now);
         workOrderNew.setWorkOrderRevision(workOrderNew.getWorkOrderRevision()+1L);

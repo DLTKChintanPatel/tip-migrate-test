@@ -1,4 +1,4 @@
-// LINT_TAG 5267E45C44DC189FAB74A7DEAAA00E222F2E6F531C9060CD2FE2A6955748035E
+// LINT_TAG 1ABC7E4AE76270285C051FE4B7E734C975A305C674EDBBBB66845D2DA5AA9E01
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -683,6 +683,14 @@ public class DateUtils {
         ZonedDateTime sourceZonedDateTime = ZonedDateTime.of(localDateTime, fromTimeZone);
         ZonedDateTime targetZonedDateTime = sourceZonedDateTime.withZoneSameInstant(toTimeZone);
         return Timestamp.valueOf(targetZonedDateTime.toLocalDateTime());
+    }
+
+    public Date convertToUTCTimezone(Date date, String sourceTimeZone) {
+        return convertTimeZone(date, sourceTimeZone, "UTC");
+    }
+
+    public Date convertToBuTimeZone(Date date, String targetTimeZone) {
+        return convertTimeZone(date, "UTC", targetTimeZone);
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG B3472B2E674077E311BF52E821109A69416E234F2CD6FE47A34DB810B740C42A
+// LINT_TAG F2C9CBCA750E35329AE2341ECDD5243394498FA00C6E0383F7940A31A9C2AAE1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -69,6 +69,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -96,6 +97,9 @@ import static java.util.Objects.isNull;
 public class InspectionDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger( InspectionDAO.class );
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public void resaveIpRecord ( IpRecord ipRecord ) throws Exception {
         Transaction tx = null;
@@ -3689,6 +3693,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList) {
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
@@ -3838,7 +3843,7 @@ public class InspectionDAO extends BaseDAO {
                     dto.setCompletedByName(name);
                 }
                 if (item[18] != null) {
-                    dto.setCompletedByDate(sdf.format((Date) item[18]));
+                    dto.setCompletedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[18], buTimeZoneId)));
                 }
                 dto.setReviewedBy((String) item[19]);
                 name = StringHelper.getConcatenatedString((String) item[20], (String) item[21]);
@@ -3846,7 +3851,7 @@ public class InspectionDAO extends BaseDAO {
                     dto.setReviewedByName(name);
                 }
                 if (item[22] != null) {
-                    dto.setReviewedByDate(sdf.format((Date) item[22]));
+                    dto.setReviewedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[22], buTimeZoneId)));
                 }
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setWorkOrder((String) item[26]);

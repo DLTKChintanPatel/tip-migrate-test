@@ -1,4 +1,4 @@
-// LINT_TAG 3472A0A102DA9CC264ADD77F5D5BE902A61126880FA20AF6552C9FFF46CD4339
+// LINT_TAG 29D7041B517187CAAC38194105A5B31CC475B16638C1E4D49CCB72C25CB491F0
 package com.tiptech.tipqaservices.service;
 
 
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessRepSectDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -62,6 +63,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -141,6 +143,12 @@ public class ComplaintHandlingReportService {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     public ReportResponseDTO getLetterReport(ChLetterReportRequestDTO req) throws Exception {
         String webAppContextPath = context.getRealPath("");
@@ -632,8 +640,9 @@ public class ComplaintHandlingReportService {
     private ReportResponseDTO fillChToNcRelationReport(String compiledReportFilePath, ChToRelationReportRequestDTO req) throws Exception {
         SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
         Map params = new HashMap();
+        String buTimeZone = timeZoneConvertService.getBusinessUnitTomeZoneID(req.getBusinessUnit());
 
-        params.put("reportTime", sdfLong.format(new Date()));
+        params.put("reportTime", sdfLong.format(dateUtils.convertToBuTimeZone(dateUtils.getCurrentDBDate(), buTimeZone)));
 
         StringBuilder sb = null;
         if (req.isShowSql()) {
@@ -649,7 +658,7 @@ public class ComplaintHandlingReportService {
                     Collectors.toList());
         }
 
-        List<ChToNcResultDTO> chList = complaintHandlingDAO.getChToNcListingResults(req.getBusinessUnit(), req.getChnumber(), req.getLocation(), chTypeList, sb);
+        List<ChToNcResultDTO> chList = complaintHandlingDAO.getChToNcListingResults(req.getBusinessUnit(), req.getChnumber(), req.getLocation(), chTypeList, sb, buTimeZone);
         if (chList.isEmpty() && StringUtils.isNotEmpty(req.getChnumber())) {
             ChToNcResultDTO dto = new ChToNcResultDTO();
             dto.setChnumber(req.getChnumber());

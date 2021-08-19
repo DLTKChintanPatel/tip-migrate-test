@@ -1,4 +1,4 @@
-// LINT_TAG FBA1B1EAC3748895EC33DEC237D4662A8B2CED41D7CD1BC7F6B592F5DE00EE82
+// LINT_TAG B1C3F8473E98573708CA0EB9D3C61F4987D16A65697CA92E5B2D5A2A81D76AAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,6 +119,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public ChIdentification getChRecord(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -2740,6 +2743,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChToCAResultDTO> getChToCaListingResults(String busUnit, String chnumber, String location, List<String> chTypeList, StringBuilder sb) {
         StringBuilder sql = sb;
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(busUnit).getgBusinessUnitExt().getTimeZoneId();
         if (sb == null) {
             sql = new StringBuilder(512);
         }
@@ -2790,7 +2794,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             dto.setCanumber((String) item[1]);
             dto.setCaStatus((String) item[2]);
             dto.setCaSummary((String) item[3]);
-            dto.setDateCreate((Date) item[4]);
+            dto.setDateCreate(dateUtils.convertToBuTimeZone((Date) item[4], buTimeZoneId));
             dto.setWhoResp((String) item[5]);
 
             response.add(dto);
@@ -2799,7 +2803,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public List<ChToNcResultDTO> getChToNcListingResults(String busUnit, String chnumber, String location, List<String> chTypeList, StringBuilder sb) {
+    public List<ChToNcResultDTO> getChToNcListingResults(String busUnit, String chnumber, String location, List<String> chTypeList, StringBuilder sb, String buTimeZone) {
         StringBuilder sql = sb;
         if (sb == null) {
             sql = new StringBuilder(512);
@@ -2863,7 +2867,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             dto.setNcStatus((String) item[4]);
             dto.setWhoResp((String) item[5]);
             dto.setNcSummary((String) item[6]);
-            dto.setDateCreate((Date) item[7]);
+            dto.setDateCreate(dateUtils.convertToBuTimeZone((Date) item[7], buTimeZone));
 
             response.add(dto);
         }

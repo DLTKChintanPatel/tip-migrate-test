@@ -1,11 +1,11 @@
-// LINT_TAG 32781E498198C3ABB5E3D006A5603A6CEFD0C036D0CF71B79D27A5D427BAAB53
+// LINT_TAG 8C607026EC6F6E4232BC74286B2A56E3A41A85AC0F485AE02D04EB84013383CC
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -57,11 +57,11 @@ public class ApqRecord extends DomainBase {
     private String customerNumber;
     private String salesOrderNumber;
     private String salesOrderLineNumber;
-  @JsonSerialize(using= UTCDateSerializer.class)
-  @JsonDeserialize(using= UTCDateDeserializer.class)
+  @JsonSerialize(using= JsonDateSerializer.class)
+  @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dueDate;
-  @JsonSerialize(using= UTCDateSerializer.class)
-  @JsonDeserialize(using= UTCDateDeserializer.class)
+  @JsonSerialize(using= JsonDateSerializer.class)
+  @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date apqExtension;
     private String scheduleStatus;
     private String category;
@@ -102,8 +102,8 @@ public class ApqRecord extends DomainBase {
   @JsonSerialize(using= UTCDateSerializer.class)
   @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date processDateCls;
-  @JsonSerialize(using= JsonDateDetailedSerializer.class)
-  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private String businessUnit;

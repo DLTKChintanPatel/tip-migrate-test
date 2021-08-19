@@ -1,4 +1,4 @@
-// LINT_TAG 64C5C699CBC7AF9E9B115CDF4555C68749AA07C7022945977837870331007A96
+// LINT_TAG 61FDB350B0C27337EE260F6EDC3ED469E0B796058E7DCB07FC6FEB0444C2DB33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,8 +30,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     private String gtype;
     private String category;
     private String certificateNum;
-    @JsonSerialize(using = UTCDateSerializer.class)
-    @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date lastActivityDate;
     private String gaugeIdentity;
     private String location;

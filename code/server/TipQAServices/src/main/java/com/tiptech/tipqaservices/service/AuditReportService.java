@@ -1,4 +1,4 @@
-// LINT_TAG 3CC4EF755C749DE63C83CF417B03E34C92ED60B682380C8F7E497E88E7D2C7CA
+// LINT_TAG FC305176AFD08945EED7B77175F48B74FBA4373E666F7BE710E00EA289E91A90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,16 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import javax.servlet.ServletContext;
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -36,15 +46,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import javax.servlet.ServletContext;
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
 
 /**
  *
@@ -123,9 +124,7 @@ public class AuditReportService {
         relationData = auditDAO.AmTypesForCaRelation(request, businessUnits);
         for(AmToCaRelationDTO temp : relationData){
             List<Correct> caList = auditDAO.getCaForAmRelation(temp.getAmsn(), request.getPartNumber(), businessUnits);
-            for (Correct item : caList) {
-                timeZoneConvertService.convertTimeZoneForCorrect(item, request.getBusinessUnit());
-            }
+            timeZoneConvertService.convertTimeZoneForCorrect(caList, request.getBusinessUnit());
             temp.setCaList(caList);
         }
         return relationData;
