@@ -1,4 +1,4 @@
-// LINT_TAG 35363A1C49D23879BAF303B553D280E3CC65C30EEB22BE985436E2018AC0D87C
+// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3948,8 +3948,8 @@ class DataService {
     getLetterSetupList(params) {
         return this.doPut('supplierCommunication/getLetterSetupList', params);
     }
-    getLetterSetupDetails(params) {
-        return this.doPut('supplierCommunication/getLetterSetupDetails', params);
+    getLetterSetupDetails(params, hideLoadPanel = false) {
+        return this.doPut('supplierCommunication/getLetterSetupDetails', params, hideLoadPanel);
     }
     deleteLetterSetup(params) {
         return this.doPut('supplierCommunication/deleteLetterSetup', params);
@@ -5958,6 +5958,10 @@ class DataService {
         return this.doPut('nc/getNcTypeCaRelation', params);
     }
 
+    getFmeTypeCaRelation(params) {
+        return this.doPut('fme/getFmeTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
@@ -6157,8 +6161,8 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
-    deleteRiRecord(params) {
-        return this.doPut("ri/deleteRiRecord", params);
+    deleteOrReactivateRiRecord(params) {
+        return this.doPut("ri/deleteOrReactivateRiRecord", params);
     }
 
     saveRITransactList(params) {
@@ -9876,6 +9880,10 @@ class DataService {
         return this.doPut('fme/saveFmeEscalationData', params);
     }
 
+    fmeSaveMemo(params) {
+        return this.doPut('fme/saveMemo', params);
+    }
+
     getGCategoryList(params) {
         return this.doPut("cm/getGCategoryList", params);
     }
@@ -10389,7 +10397,15 @@ class DataService {
     }
 
     getCharManagementBubbles(params) {
-        return this.doPut('getCharManagementBubbles', params);
+        return this.doPut('getCharManagementBubbles', params, true);
+    }
+
+    completeCharManagement(params) {
+        return this.doPut('completeCharManagement', params);
+    }
+
+    updateCriteriaListAttachments(params) {
+        return this.doPut('updateCriteriaListAttachments', params);
     }
 
     getCollapsiblePanelStateSettings(loginId, genericName) {
@@ -10413,6 +10429,26 @@ class DataService {
         };
 
         return this.doPut('setCollapsiblePanelStateSettings', params, true).then(res => res.data);
+    }
+
+    getExportTypeLists(params) {
+        return this.doPut("importexportbusettings/typelists", params);
+    }
+
+    importBuSettings(file, overwriteSettings, businessUnit) {
+        return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
+    }
+
+    getUpperLevelListForUpdateFromNc(params) {
+        return this.doPut("tc/getUpperLevelListForUpdateFromNc", params);
+    }
+
+    updateTraceableConfigurationFromNc(params) {
+        return this.doPut("tc/updateConfigurationFromNc", params);
+    }
+
+    updateActionHistory(params) {
+        return this.doPut('nc/updateActionHistory', params);
     }
 
     static factory($q, $http, restService) {

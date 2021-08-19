@@ -1,18 +1,16 @@
-// LINT_TAG 2566CA2CBD5D60B936B2F3CAA61302380524FE76404E162A9FE65FF0FAC7C849
+// LINT_TAG 68AF878105F2FB1057FE083EE54ACA25B939C5D7808D039138589F51CF56833B
 'use strict';
 import $log from 'hlog';
 import PreventionControlController from '../preventionControl.controller';
 
 class PreventionControlFormViewController extends PreventionControlController {
-    constructor(preventionControlFormViewService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $location, $timeout, preventioncontrolservice, messageDialogBoxService) {
-        super(preventionControlFormViewService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(preventionControlFormViewService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(preventionControlFormViewService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.preventionControlFormViewService = preventionControlFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.preventionControlService = preventioncontrolservice;
         this.domain = preventioncontroldomain;
 
         this.record = {};
@@ -33,8 +31,8 @@ class PreventionControlFormViewController extends PreventionControlController {
             if (self.record.preventionControl && self.record.preventionControl != "") {
                 self.saveData(self.record);
             } else {
-                self.messageDialogBoxService.show(self.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.timeout(() => {
+                self.messageDialogBoxService.show(self.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    self.timeout(() => {
                         $('#preventionControl').focus();
                     }, 100);
                 });
@@ -44,7 +42,6 @@ class PreventionControlFormViewController extends PreventionControlController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-            self.record = [];
             self.record = {
                 "businessUnit": self.userData.businessUnit,
             };
@@ -56,7 +53,7 @@ class PreventionControlFormViewController extends PreventionControlController {
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.messageDialogBoxService.show(self.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(self.getVariMessage('SAVE_DATA_WARNING'), self.enums.MESSAGE_DIALOG_BOX.OK);
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

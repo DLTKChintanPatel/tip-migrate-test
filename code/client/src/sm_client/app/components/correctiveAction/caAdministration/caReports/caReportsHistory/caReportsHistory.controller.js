@@ -1,4 +1,4 @@
-// LINT_TAG DA38EBD403A870BAA2C909D95108641707C72A8BCFB8DCE568686B3D4D0B667B
+// LINT_TAG 536D4EDB184FDFFE4E62F7D5A1ED16AF0F31577A5548388298AD24F0889945DC
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -140,8 +140,6 @@ class caReportsHistoryController extends caReportsController {
         }
         let params = {
             "caTypes":              this.record.caType,
-            "dateCreatedFrom":      this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
-            "dateCreatedTo":        this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
             "caNumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
             "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
@@ -168,6 +166,12 @@ class caReportsHistoryController extends caReportsController {
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
             params.caLn = this.record.caLn;
+        }
+        if (this.record.dateCreatedFrom != undefined && this.record.dateCreatedFrom != null) {
+            params.dateCreatedFrom = this.dateToFrmtDate(this.record.dateCreatedFrom);
+        }
+        if (this.record.dateCreatedTo != undefined && this.record.dateCreatedTo != null) {
+            params.dateCreatedTo = this.dateToFrmtDate(this.record.dateCreatedTo);
         }
 
         return params;

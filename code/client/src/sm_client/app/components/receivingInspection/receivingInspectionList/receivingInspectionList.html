@@ -13,13 +13,13 @@
                     <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedInspection" class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingSourceInspection" class="dx-check-box-font-fix"></div>
+                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingSourceInspection" ng-hide="!vm.isSourceInspActive()" class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedSourceInspection" class="dx-check-box-font-fix"></div>
+                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedSourceInspection" ng-hide="!vm.isSourceInspActive()" class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedSourceInspection" class="dx-check-box-font-fix"></div>
+                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedSourceInspection" ng-hide="!vm.isSourceInspActive()" class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
                     <div id="riListQuerySkippable" dx-check-box='{value: null, text: vm.vari[0].SKIPPABLE, onValueChanged: checkBoxToggled }' ng-model="vm.domain.queryCheckBoxData.skippable" class="dx-check-box-font-fix"></div>

@@ -1,4 +1,4 @@
-// LINT_TAG D4A9888513007512CBD5E17E61BFEFCB9D1FBF3EDF833C7761062CB4116E7A96
+// LINT_TAG 13665DC28D120E5381DF589FB202DDDEE84F13043C3369AB8D1DC7AF8C897076
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -199,15 +199,19 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'measure',
             "dataType":     'string',
             "caption":      lang.VARIABLE_ACTUAL,
-            "cellTemplate": function ( container, options ) {
-                if (options.data.measure != null && options.data.minDecimalPrecision != null) {
-                    container[0].innerText = Number(options.data.measure).toFixed(options.data.minDecimalPrecision);
+            "allowEditing": allowEdit,
+            "cellTemplate": function (container, options) {
+                if (options.data.measure) {
+                    container.append(`${Number(options.data.measure).toFixed(options.data.minDecimalPrecision)} `);
                 } else {
-                    container[0].innerText = options.data.measure;
+                    container.append(`${""} `);
                 }
-                if ( options.data.measurementType == 'A' ) {
+                if (options.data.measurementType == 'A') {
                     container.addClass('readonly');
                 } else if (options.data.measurementType == 'V') {
+                    if (options.data.gdtPrimary == '#' && !thisScope.isNullOrEmptyString(options.data.charDimensionProperties)) {
+                        container.append(thisScope.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp(${options.rowIndex})"></i>`)(thisScope.scope));
+                    }
                     if (options.data.measure !== null && options.data.measure !== undefined) {
                         if (!options.data.isMeasurementFailed) {
                             container.addClass('tip-green-background');
@@ -216,8 +220,7 @@ class ReceivingInspectionCriteriaService {
                         }
                     }
                 }
-            },
-            "allowEditing": allowEdit
+            }
         },
         {
             "alignment":    'center',
@@ -554,6 +557,97 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.FINDING,
             "allowEditing": allowEdit
         },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'kCriterion',
+            "caption":      lang.K_CRITERION,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'fCriterion',
+            "caption":      lang.F_CRITERION,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'kQualityIndex',
+            "caption":      lang.K_QUALITY_INDEX,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'fValue',
+            "caption":      lang.F_VALUE,
+            "cssClass":     'readonly',
+            "allowEditing": false
+        },
+        {
+            "alignment":          'center',
+            "minWidth":           '100',
+            "dataField":          'critIs100PctRequired',
+            "dataType":           'boolean',
+            "caption":            lang.CRIT_IS_100_PCT_REQUIRED,
+            "cssClass":           'readonly',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
+                return cellvalue;
+            }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'gdtPrimary',
+            "caption":      lang.GDT,
+            "cellTemplate": function (cellElement, cellInfo) {
+                cellElement.append("<div>" + cellInfo.text + "</div>")
+                    .css("font-family", "verisurfgdt");
+            },
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'gdtDescription',
+            "caption":      lang.GDT_DESC,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'negativeTolerance',
+            "caption":      lang.NEGATIVE_TOLERANCE,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'bilateralTolerance',
+            "caption":      lang.BILETERAL_TOLERANCE,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'positiveTolerance',
+            "caption":      lang.POSITIVE_TOLERANCE,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'toleranceType',
+            "caption":      lang.TOLERANCE_CONTROL,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        }
         ];
         return columns;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 39A1FE03C7FA4CCC331D40F96ECBAAF45DC8C6C11CDF5C46051CC91E4D097487
+// LINT_TAG 1F5E6AC7A3E360726113A930185591D9A0D5819F10400339168CD41C35976F1B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -731,7 +731,7 @@ class GTMasterGridViewController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'category',
+                "dataField": 'useAsTstStation',
                 "caption":   lang.USE_AS_TEST_STATION
             },
             {
@@ -789,32 +789,33 @@ class GTMasterGridViewController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'category',
+                "dataField": 'primaryLocationContact',
                 "caption":   lang.PRIMARY_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
-                "dataField": 'category',
+                "dataField": 'secondaryLocationContact',
                 "caption":   lang.SECONDARY_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
-                "dataField": 'category',
+                "dataField": 'alternateLocationContact',
                 "caption":   lang.ALTERNATE_LOCATION_CONTACT
             },
+            // Duplicate Field Name
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'toolNum',
+            //     "caption":   lang.ASSET_NUMBER
+            // },
             {
                 "alignment": 'center',
-                "dataField": 'toolNum',
-                "caption":   lang.ASSET_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'category',
+                "dataField": 'gtPrimaryLocationContact',
                 "caption":   lang.PRIMARY_STOCKROOM_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
-                "dataField": 'category',
+                "dataField": 'gtSecondaryLocationContact',
                 "caption":   lang.SECONDARY_STOCKROOM_LOCATION_CONTACT
             },
             {
@@ -1008,6 +1009,7 @@ class GTMasterGridViewController extends GTMasterController {
         let columns = this.getListGridColumns(this.vari[0]);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.originalGridData, columns, []);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 }

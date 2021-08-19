@@ -1,4 +1,4 @@
-// LINT_TAG 420608794D6B1101E32A81C181FD071953E1CE945B656AD018384830BC0EBF82
+// LINT_TAG F2943748F08B9E3AAEE8C4EC576F999FC5EDD4CA296462CEF2DB65DE488EFDDF
 'use strict';
 import $log from 'hlog';
 
@@ -10,6 +10,7 @@ class ComplaintHandlingDomain {
         this.chData = {};
         this.siState = null;
         this.chType = {};
+        this.chTypeObject = {};
         this.chSerialMasterList = {};
         this.isChNonTraceble = false;
         this.isChLotControlled = false;
@@ -40,6 +41,7 @@ class ComplaintHandlingDomain {
         // this.setChList({});
         // this.setChData({});
         this.chType = {};
+        this.chTypeObject = {};
         this.chData = {};
         this.siState = null;
         this.chRecord = {};
@@ -109,6 +111,14 @@ class ComplaintHandlingDomain {
 
     getChType () {
         return this.chType;
+    }
+
+    setChTypeObject ( typeObject ) {
+        this.chTypeObject = typeObject;
+    }
+
+    getChTypeObject () {
+        return this.chTypeObject;
     }
 
     setIsStateFromChUIConfig ( value ) {
@@ -206,6 +216,24 @@ class ComplaintHandlingDomain {
 
     setReassignEnabled ( reassignEnabled ) {
         this.reassignEnabled = reassignEnabled;
+    }
+
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
+    }
+
+    isTabDisabled (tabName) {
+        let flg = false;
+        if ("chEvaluation" == tabName) {
+            flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWe == "F";
+        } else if ("chCauseCorrectiveAction" == tabName) {
+            flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWca == "F";
+        } else if ("chApprovals" == tabName) {
+            flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWa == "F";
+        } else if ("chClosure" == tabName) {
+            flg = !this.objectIsEmpty(this.chTypeObject) && this.chTypeObject.activateWcl == "F";
+        }
+        return flg;
     }
 
     static factory () {

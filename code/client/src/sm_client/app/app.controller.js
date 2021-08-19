@@ -1,5 +1,5 @@
+// LINT_TAG DE843D03996D748D43678D54A7D41606AEE51702AC91F34F0D3692645263AD65
 'use strict';
-// LINT_TAG B7DEEEEB54122FD6A3DA2FDE931E389712EDDBD7D408660182012743954D217B
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
@@ -1815,15 +1815,17 @@ class AppController extends ComponentController {
 
     isAccessForMenuItem(clickedItem) {
         if (clickedItem.moduleName == "GT" && (!this.selectedStockRoom || !this.selectedStockRoom.gtype || !this.selectedStockRoom.stockRoom || !this.userData.gtData || !this.userData.gtData.gtAccessMap)) {
-            console.log("Please GT Tool Type and Stock Room from GT Mega Menu before continuing");
-            this.warningMessage = "Please GT Tool Type and Stock Room from GT Mega Menu before continuing";
+            console.log("Please Select GT Tool Type and Stock Room from GT Mega Menu before continuing");
+            this.warningMessage = this.vari[0].SELECT_GT_TOOL_TYPE_AND_STOCK_ROOM_FROM_GT_MEGA_MENU;
             angular.element('#warningMessageAMIAccess').modal('show');
             return false;
         } else if (clickedItem.moduleName == "GT") {
-            // GT Needs to be handled on its own due to favorites not knowing what gt type is selected on page load.
-            if (this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType != "N") {
+            // GT Needs to be handled on its own due to favorites not knowing what gt type is selected on page load. Checkin and out needs to check all page parameters.
+            if ((this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType != "N") ||
+                (clickedItem.moduleAccess && clickedItem.moduleAccess == "GTfrmCheckIn" && (this.userData.gtData.gtAccessMap['GTfrmCheckInCustomer233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckInEmp233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckInSupplier233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmTransferInEmp233'] != 'N' )) ||
+                (clickedItem.moduleAccess && clickedItem.moduleAccess == "GTfrmCheckOut" && (this.userData.gtData.gtAccessMap['GTfrmCheckOutCustomer233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutEmp233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutSupplier233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmTransferOutEmp233'] != 'N' ))) {
                 console.log("You have permission to launch the selected link!");
-                let accessType = this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType;
+                let accessType = this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] ? this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType : "";
                 this.updateOpenItems(clickedItem, accessType);
                 this.updateDocumentTitle(clickedItem);
                 this.navigateTo(clickedItem.url, accessType);
@@ -2140,7 +2142,7 @@ class AppController extends ComponentController {
                 break;
             }
             case 'FME': {
-                $("#dmMenuLink").addClass("bold-main-menu");
+                $("#fmeMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getFailureModeEffects(this.vari[0]);
                 break;
             }
@@ -2634,11 +2636,11 @@ class AppController extends ComponentController {
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRIInspect2 ? this.userData.menuAccessMap.RIfrmRIInspect2.accessType : "N"
                             },
                             {
-                                "isVisible":  true,
+                                "isVisible":  this.userCanViewPage('RIfrmRiCharacteristicManagement2'),
                                 "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                 "url":        "app.charmanagement.charmanagementquery",
                                 "parentName": "app.charmanagement",
-                                "accessType": "E"
+                                "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2 ? this.userData.menuAccessMap.RIfrmRiCharacteristicManagement2.accessType : "N"
                             }
                         ]
                     },
@@ -2950,11 +2952,11 @@ class AppController extends ComponentController {
                                     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpInspect4 ? this.userData.menuAccessMap.IPfrmIpInspect4.accessType : "N"
                                 },
                                 {
-                                    "isVisible":  true,
+                                    "isVisible":  this.userCanViewPage('IPfrmIpCharacteristicManagement4'),
                                     "name":       lang.CHARACTERISTIC_MANAGEMENT,
                                     "url":        "app.charmanagement.charmanagementquery",
                                     "parentName": "app.charmanagement",
-                                    "accessType": "E"
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4 ? this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType : "N"
                                 }
                             ]
                         } ]
@@ -4059,28 +4061,28 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmGCategoryCode'),
                                         "name":       lang.CATEGORY_CODE,
-                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodelist",
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
                                         "accessType": this.getMenuAccessMatch('FMEfrmGCategoryCode')
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('FMEfrmFmeDetectionControl'),
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeDetectionControl'),
                                         "name":       lang.DETECTION_CONTROL,
-                                        "url":        "app.codemaintenance.detectioncontrol.detectioncontrollist",
+                                        "url":        "app.codemaintenance.detectioncontrol.detectioncontrolquery",
                                         "parentName": "app.codemaintenance.detectioncontrol",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeDetectionControl')
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('FMEfrmFmeFailureMode'),
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeFailureMode'),
                                         "name":       lang.FAILURE_MODE,
-                                        "url":        "app.codemaintenance.failuremode.failuremodelist",
+                                        "url":        "app.codemaintenance.failuremode.failuremodequery",
                                         "parentName": "app.codemaintenance.failuremode",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeFailureMode')
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('FMEfrmFmePreventionControl'),
+                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmePreventionControl'),
                                         "name":       lang.PREVENTION_CONTROL,
-                                        "url":        "app.codemaintenance.preventioncontrol.preventioncontrollist",
+                                        "url":        "app.codemaintenance.preventioncontrol.preventioncontrolquery",
                                         "parentName": "app.codemaintenance.preventioncontrol",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmePreventionControl')
                                     }
@@ -4316,23 +4318,32 @@ class AppController extends ComponentController {
                                     || this.userCanEditPageForGt('GTfrmCheckOutEmp233')
                                     || this.userCanEditPageForGt('GTfrmCheckOutSupplier233')
                                     || this.userCanEditPageForGt('GTfrmTransferOutEmp233'), //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
-                                "name":         lang.TRANSACTION_OUT,
-                                "url":          "app.gtcheckouttransaction.outbyemployee", // app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                "parentName":   "app.gtcheckouttransaction",
-                                // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
+                                "name":       lang.TRANSACTION_OUT,
+                                "url":        "app.gtcheckouttransaction.outbyemployee", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                "parentName": "app.gtcheckouttransaction",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" :
+                                    (this.userCanEditPageForGt('GTfrmCheckOutCustomer233') ||
+                                     this.userCanEditPageForGt('GTfrmCheckOutEmp233') ||
+                                     this.userCanEditPageForGt('GTfrmCheckOutSupplier233') ||
+                                     this.userCanEditPageForGt('GTfrmTransferOutEmp233')) ? "E" : "N",
                                 "moduleName":   "GT",
-                                "moduleAccess": 'GTfrmCheckOutCustomer233'
+                                "moduleAccess": 'GTfrmCheckOut'
                             },
                             {
                                 "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
                                     || this.userCanEditPageForGt('GTfrmCheckInEmp233')
                                     || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
                                     || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
-                                "name":         lang.TRANSACTION_IN,
-                                "url":          "app.gtcheckintransaction.transferinbyemployee",
-                                "parentName":   "app.gtcheckintransaction",
+                                "name":       lang.TRANSACTION_IN,
+                                "url":        "app.gtcheckintransaction.transferinbyemployee",
+                                "parentName": "app.gtcheckintransaction",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" :
+                                    (this.userCanEditPageForGt('GTfrmCheckInCustomer233') ||
+                                 this.userCanEditPageForGt('GTfrmCheckInEmp233') ||
+                                 this.userCanEditPageForGt('GTfrmCheckInSupplier233') ||
+                                 this.userCanEditPageForGt('GTfrmTransferInEmp233')) ? "E" : "N",
                                 "moduleName":   "GT",
-                                "moduleAccess": 'GTfrmCheckInCustomer233'
+                                "moduleAccess": 'GTfrmCheckIn'
                             }
                         ]
                     }
@@ -4912,6 +4923,14 @@ class AppController extends ComponentController {
                                     "isVisible":  this.userCanViewPage('ACfrmGWorkDays332'),
                                     "parentName": "app.accesscontrol.acworkday",
                                     "accessType": this.userData && this.userData.menuAccessMap.ACfrmGWorkDays332 ? this.userData.menuAccessMap.ACfrmGWorkDays332.accessType : "N"
+                                },
+                                {
+                                    "name":       lang.IMPORT_EXPORT_BU_SETTINGS,
+                                    "url":        "app.accesscontrol.importexportbusettings",
+                                    "isVisible":  this.userCanViewPage('ACfrmImportExportBuSettings332'),
+                                    "parentName": "app.accesscontrol.importexportbusettings",
+                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmImportExportBuSettings ?
+                                        this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType : "N"
                                 }
                                 ]
                             } ]
@@ -6122,6 +6141,15 @@ class AppController extends ComponentController {
         return moduleEnabled.length > 0;
     }
 
+    updateMotdStockRoomList(motdList) {
+        motdList.forEach(motd => {
+            if (motd.gMotdExt && motd.gMotdExt.appliesToGtStockRooms && motd.gMotdExt.appliesToGtStockRooms.length > 0) {
+                motd.gtStockRoomList = motd.gMotdExt.appliesToGtStockRooms.split(",");
+            }
+        });
+        return motdList;
+    }
+
     checkMotd(toState, fromState) {
         //get Message of the day total list
         let modList = [];
@@ -6137,6 +6165,8 @@ class AppController extends ComponentController {
         } else {
             modList = this.userData.motdList;
         }
+
+        modList = this.updateMotdStockRoomList(modList);
 
         // extract list of going to state
         if (toState.name == "app.dashboard" || fromState.name == "app.transfer") {
@@ -6188,17 +6218,13 @@ class AppController extends ComponentController {
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
-            if ((this.openedModules.filter(row => row === "FME")).length == 0) {
-                modList = modList.filter(row => row.appliesToFme === "T");
-                this.openedModules.push("FME");
-            } else {
-                modList = [];
-            }
         } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
-            if ((this.openedModules.filter(row => row === "GT")).length == 0) {
-                modList = modList.filter(row => row.appliesToGt === "T");
-                this.openedModules.push("GT");
+            let gtModuleKey = "GT#" + this.selectedStockRoom.acGtsn;
+            if ((this.openedModules.filter(row => row ===  gtModuleKey)).length == 0) {
+                modList = modList.filter(row => row.appliesToGt === "T"
+                    && (lodash.get(row, "gtStockRoomList", []).length == 0
+                        || row.gtStockRoomList.includes(this.selectedStockRoom.acGtsn.toString())));
+                this.openedModules.push(gtModuleKey);
             } else {
                 modList = [];
             }
@@ -6276,6 +6302,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
                 modList = modList.filter(row => row.gMotdExt.appliesToRsk === "T");
                 this.openedModules.push("RSK");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "FME")).length == 0) {
+                modList = modList.filter(row => row.gMotdExt.appliesToFme === "T");
+                this.openedModules.push("FME");
             } else {
                 modList = [];
             }

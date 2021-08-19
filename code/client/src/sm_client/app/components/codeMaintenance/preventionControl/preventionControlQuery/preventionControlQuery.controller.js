@@ -1,24 +1,17 @@
-// LINT_TAG 5CFD2617639D151E7D40F109AABE7C90052E69A344289E76A05AAF1E3091940
+// LINT_TAG E306C8E89AE7A2F69B8983D1657EE73F7458D187A966F5EBE7BF93F16DA2AC34
 'use strict';
 import $log from 'hlog';
 import PreventionControlController from '../preventionControl.controller';
 
 class PreventionControlQueryController extends PreventionControlController {
-    constructor(preventionControlQueryService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $location, $timeout, preventioncontrolservice, messageDialogBoxService) {
-        super(preventionControlQueryService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(preventionControlQueryService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(preventionControlQueryService, dataService, $state, preventioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.preventionControlQueryService = preventionControlQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.preventionControlService = preventioncontrolservice;
         this.domain = preventioncontroldomain;
-
-        let self = this;
-
-        //        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-        //        } );
     }
 
     clearQuery() {
@@ -33,12 +26,11 @@ class PreventionControlQueryController extends PreventionControlController {
         };
         this.dataService.getPreventionControlList( params )
             .then( data => {
-                $log.info( 'preventionControlList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.data.binRecordList;
+                    this.domain.activeQuery = this.domain.active;
+                    this.domain.originalGridData = data.data.preventionControlList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

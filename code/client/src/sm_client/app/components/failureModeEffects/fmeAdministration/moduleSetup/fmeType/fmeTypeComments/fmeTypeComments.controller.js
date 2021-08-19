@@ -1,7 +1,8 @@
-// LINT_TAG F4EDF033435D1A912FDDE719AA8740710553B3838C7BA494639E798849ED407D
+// LINT_TAG 6896567B5D8141C919F3F52AAA4EB5D23F2817A3F1B0B76D036BF91BB4587C6D
 'use strict';
 
 import FmeTypeController from '../fmeType.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachmentBar/attachmentBar';
 
 class FmeTypeCommentsController extends FmeTypeController {
     constructor(fmeTypeCommentsService, dataService, $state, fmeTypeDomain, $q, $scope, $timeout, fmeTypeService, messageDialogBoxService) {
@@ -34,6 +35,7 @@ class FmeTypeCommentsController extends FmeTypeController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.fmeTypeAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.fmeTypeAttachmentSettings ];
     }
 
     saveFmeTypeAttachment(attachmentGrp) {

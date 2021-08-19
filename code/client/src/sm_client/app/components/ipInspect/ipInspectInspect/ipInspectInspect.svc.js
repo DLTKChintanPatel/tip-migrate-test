@@ -1,4 +1,4 @@
-// LINT_TAG 6E5DA5688505CAB7A70222D4055271CE3A6B703A6F0DD040FABFB3EB17ADD8BC
+// LINT_TAG 80A51B52EBC84C44C36F3FFCD4CBD02C084C51DC404FD42C73EEA5870A64056A
 'use strict';
 import $log from 'hlog';
 
@@ -385,11 +385,17 @@ class ipInspectInspectService {
                 "dataType":     'string',
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function (container, options) {
-                    // container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision == null ? 2 : options.data.minimumDecimalPrecision);
-                    container[0].innerText = options.data.measure;
+                    if (options.data.measure) {
+                        container.append(`${options.data.measure} `);
+                    } else {
+                        container.append(`${""} `);
+                    }
                     if (options.data.measurementType == 'A') {
                         container.addClass('readonly');
                     } else if (options.data.measurementType == 'V') {
+                        if (options.data.gdtPrimary == '#' && !thisScope.isNullOrEmptyString(options.data.charDimProperties)) {
+                            container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRecordMeasurementPopUp(${options.rowIndex})"></i>`)($scope));
+                        }
                         if (options.data.measure !== null && options.data.measure !== undefined) {
                             if (!options.data.isMeasurementFailed) {
                                 container.addClass('tip-green-background');
@@ -596,6 +602,121 @@ class ipInspectInspectService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'kCriterion',
+                "caption":      lang.K_CRITERION,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'fCriterion',
+                "caption":      lang.F_CRITERION,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'kQualityIndex',
+                "caption":      lang.K_QUALITY_INDEX,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'fValue',
+                "caption":      lang.F_VALUE,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":          'center',
+                "minWidth":           '100',
+                "dataField":          'critIs100PctRequired',
+                "dataType":           'boolean',
+                "caption":            lang.CRIT_IS_100_PCT_REQUIRED,
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'units2',
+                "caption":      lang.UOM,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'minimumDecimalPrecision',
+                "caption":      lang.MINIMUM_DECIMAL_PRECISION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'measurementType',
+                "caption":      lang.AV_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gdtDescription',
+                "caption":      lang.GDT_DESC,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'negativeTolerance',
+                "caption":      lang.NEGATIVE_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'bilateralTolerance',
+                "caption":      lang.BILETERAL_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'positiveTolerance',
+                "caption":      lang.POSITIVE_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceType',
+                "caption":      lang.TOLERANCE_CONTROL,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
         ];
     }
 

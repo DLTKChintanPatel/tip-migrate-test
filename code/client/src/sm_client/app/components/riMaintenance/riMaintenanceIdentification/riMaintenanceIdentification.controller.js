@@ -1,4 +1,4 @@
-// LINT_TAG 37C34B8B1F463EB25C26A8D94230797F1DDFCE14B0CE50BDDC5D56901074B780
+// LINT_TAG B1D3E494B1E64D267950AC9F78D7D43FCF71C58E47D343A6F1456A8196C06836
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -107,7 +107,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     initializeRiIdentificationFields() {
-        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI));
+        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.domain.isRecordInactive());
         this.initializeUILayout();
     }
 
@@ -1639,8 +1639,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "WAREHOUSE",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
-                "drawRedBorder":           false,
+                "isRequired":              false, // this.domain.riSetup.warehouseValidate == 'V',
+                "drawRedBorder":           this.domain.drawRedBorderRiIdent['warehouse'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               8,
                 "bindValue":               "warehouse",
@@ -2011,7 +2011,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "uicheckbox",
                 "displayLabelID":          "INSPECTION_REQUIRED",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              this.domain.isFieldsReadOnly,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",

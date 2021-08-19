@@ -22,7 +22,7 @@
                 if (indexOfPoint != -1 && (indexOfPoint + 1) != originalData.length) {
                     partialVal = list[1].substr(0, Math.min(right, list[1].length));
                 }
-                let finalData = indexOfPoint != -1 ? integerVal + "." + partialVal : integerVal;
+                let finalData = (indexOfPoint != -1 && right > 0) ? integerVal + "." + partialVal : integerVal;
                 if (negative){
                     finalData = "-" + finalData;
                 }
@@ -382,7 +382,7 @@
                             <span class="title">{{vm.vari[0].RECEIVING_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.RSK) && vm.hasModuleAccess('RSK') && vm.userData.licenseInfo.rsk &&  vm.isRSKEnabled">
+                    <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RSK') && vm.userData.licenseInfo.rsk &&  vm.isRSKEnabled">
                         <a ng-click="vm.megaMenu('RSK', 'images/icons/risk_management.png','rskMenuLink')" id="rskMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/risk_management.png" title="{{vm.vari[0].RISK_MANAGEMENT}}">

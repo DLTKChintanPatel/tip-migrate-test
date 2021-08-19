@@ -1,8 +1,9 @@
-// LINT_TAG 79AEBABF0D09FF506FC7F719E4A6B90DB32B53CF855F3348982B4A29366AEB03
+// LINT_TAG 415AAC64BFFEE0F2343B87EF108FDC840ACE7A16A2AE2994F83CF5225F9E54A0
 'use strict';
 
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 
 class ApqTypeController extends ComponentController {
     constructor(name, apqTypeService, dataService, $state, apqTypeDomain, $q, $scope, $timeout, messageDialogBoxService) {
@@ -15,6 +16,8 @@ class ApqTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.allAttachmentBarSettings = [];
+        this.hasSavedAttachmentBars = false;
         this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {
@@ -137,42 +140,44 @@ class ApqTypeController extends ComponentController {
     }
 
     saveChanges() {
-        this.convertDataForServer(this.domain.currentSelectedRecord);
-        this.domain.currentSelectedRecord.nextRunDate = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.nextRunDate);
-        let params = {
-            "apqType":           this.domain.currentSelectedRecord,
-            "isNew":             this.domain.newRecord,
-            "isCommentsUpdated": this.domain.isCommentsUpdated,
-            "comments":          this.domain.comments,
-            "useHistory":        this.useHistory
-        };
-        if (this.validateApqType(params)) {
-            this.apqTypeService.saveOrUpdateApqType(params).then(data => {
-                if (data.message == "DUPLICATE_APQ_TYPE_USE_HISTORY") {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.useHistory = true;
-                            } else {
-                                this.useHistory = false;
-                            }
-                            this.saveChanges();
-                        });
-                } else if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.useHistory = null;
-                    this.domain.currentSelectedRecordOriginalData = data.apqType;
-                    this.prepareDataForUi(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                    this.updateApqTypeGridData();
-                    this.domain.clearFlags();
-                    this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED", true);
-                }
-            });
-        }
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.convertDataForServer(this.domain.currentSelectedRecord);
+            this.domain.currentSelectedRecord.nextRunDate = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.nextRunDate);
+            let params = {
+                "apqType":           this.domain.currentSelectedRecord,
+                "isNew":             this.domain.newRecord,
+                "isCommentsUpdated": this.domain.isCommentsUpdated,
+                "comments":          this.domain.comments,
+                "useHistory":        this.useHistory
+            };
+            if (this.validateApqType(params)) {
+                this.apqTypeService.saveOrUpdateApqType(params).then(data => {
+                    if (data.message == "DUPLICATE_APQ_TYPE_USE_HISTORY") {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.useHistory = true;
+                                } else {
+                                    this.useHistory = false;
+                                }
+                                this.saveChanges();
+                            });
+                    } else if (data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.useHistory = null;
+                        this.domain.currentSelectedRecordOriginalData = data.apqType;
+                        this.prepareDataForUi(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                        this.updateApqTypeGridData();
+                        this.domain.clearFlags();
+                        this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED", true);
+                    }
+                });
+            }
+        });
     }
 
     updateApqTypeGridData() {
@@ -213,9 +218,11 @@ class ApqTypeController extends ComponentController {
     }
 
     cancelChanges() {
-        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-        this.domain.clearFlags();
-        this.scope.$broadcast("CANCEL_APQ_TYPE_CHANGES");
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+            this.domain.clearFlags();
+            this.scope.$broadcast("CANCEL_APQ_TYPE_CHANGES");
+        });
     }
 
     toggleHistory() {
@@ -399,6 +406,16 @@ class ApqTypeController extends ComponentController {
                 if (shouldPreventStateChange) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.$state.current.name.includes('apqtypecomments')) {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(goingToState, goingToStateParams);
+                        });
+                    }
                 }
                 if (!super.getGoingToState().includes("app.apqtype")) {
                     this.domain.apqTypeGridData = [];

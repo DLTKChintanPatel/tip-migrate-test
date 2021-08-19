@@ -1,4 +1,4 @@
-// LINT_TAG 1D7B24F57818B6598F845E91D1EF701A5806909A06C8299C663528D43FA1635B
+// LINT_TAG 71090D594D2F7552925502588A2C8259DAE4E59E2419A291B3BBC7CB3B00E523
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -455,8 +455,8 @@ class SupplierCategoryController extends ComponentController {
                 this.domain.currentSelectedCategoryRecord = null;
                 this.domain.gridSettings = {};
                 $log.info('RESULTS: ', this.categoryListGridData);
-                if (this.categoryListGridData) {
-                    this.getSrCategoryData(this.categoryListGridData[0]);
+                if (this.domain.originalCategoryListGridData) {
+                    this.getSrCategoryData(this.domain.originalCategoryListGridData[0]);
                 }
                 this.activateListTab();
             });
@@ -1317,6 +1317,7 @@ class SupplierCategoryController extends ComponentController {
                                 if (dataGrid) {
                                     dataGrid.selectRows(this.domain.currentSelectedCategoryRecord, false);
                                 }
+                                this.getSrCategoryData(this.domain.currentSelectedCategoryRecord);
                             }
                         });
                 }

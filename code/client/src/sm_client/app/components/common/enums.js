@@ -1,4 +1,4 @@
-// LINT_TAG A68397E82B308A6E779A45DA528D299E5F2683C67E47966EFDD3C585EF2FF9D7
+// LINT_TAG 6E76DE7C96F680D05A51AFB920634C34CCF7D237C74AB8CE19C4D9902A46F038
 'use strict';
 
 class Enums {
@@ -12,6 +12,7 @@ class Enums {
         this.MODULE_NAME.DM = 'DM';
         this.MODULE_NAME.SFE = 'SFE';
         this.MODULE_NAME.APQ = 'APQ';
+        this.MODULE_NAME.FME = 'FME';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
@@ -1565,9 +1566,9 @@ class Enums {
         this.FME_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "fmeTypeRelProcessReportGridContainer";
         this.FME_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "fmeTypeRelProcessReportGridGenericName";
 
-        // FME Type Task Plan Template Relation
-        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "fmeTypeRelTaskPlanTemplateGridContainer";
-        this.FME_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "fmeTypeRelTaskPlanTemplateGridGenericName";
+        // FME Type Process Report Relation
+        this.FME_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER = "fmeTypeRelCaTypeGridContainer";
+        this.FME_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "fmeTypeRelCaTypeGridGenericName";
 
         //FME Process List
         this.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER = "failureModeEffectsGridContainer";
@@ -1614,10 +1615,13 @@ class Enums {
         this.FAILURE_MODE_LIST_GENERIC_NAME = 'failureModeListGenericName';
 
         // FME Task Plan Grids
-        // this.enums.FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer';
-        // this.enums.FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName';
-        // this.enums.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer';
-        // this.enums.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer';
+        this.FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer';
+        this.FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName';
+        this.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = 'fmeTaskPlanRecordsForCaGridContainer';
+        this.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName';
+
+        // this.FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer';
+        // this.FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer';
 
         //Standard Closure
         this.STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer";
@@ -1784,6 +1788,22 @@ class Enums {
         };
         this.NC_DISCREPANCY_SUBASSY_PANEL = 'ncDiscrepancySubAssyPanel';
         this.NC_DISPOSITION_SUBASSY_PANEL = 'ncDispositionSubAssyPanel';
+
+        //IP/RI Charecteristic Management Criteria List
+        this.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer";
+        this.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME = "charManagementCritListGenericName";
+
+        //SM Qualitative Analysis audit grid
+        this.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME = 'smQualitativeAnalysisAuditGenericName';
+
+        //FME Subscription grid
+        this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
+        this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
+
+        this.LOCAL_STORAGE_KEYS = {
+            "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
+            "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
+        };
     }
 }
 

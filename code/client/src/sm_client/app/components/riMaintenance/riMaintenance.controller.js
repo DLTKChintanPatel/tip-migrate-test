@@ -1,8 +1,9 @@
-// LINT_TAG 33A19941604C085DC4F01D18B9A8ADD9290EE728DF6827FAA35059E03AD091E4
+// LINT_TAG 3DA2D8E9B1481E9D3D8D7DA21700A25C6B49975C3E65B716B795A77978B7A6F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
+import lodash from 'lodash';
 
 class RiMaintenanceController extends ComponentController {
     constructor(name, riMaintenanceService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -47,6 +48,9 @@ class RiMaintenanceController extends ComponentController {
             this.domain.isScreenReadOnly = false;
         }
 
+        if (!this.$state.previousState.name.includes('rimaintenance')) {
+            this.clearSourceInspQueryCheckBox();
+        }
         if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
             this.riSetupData();
         }
@@ -149,8 +153,10 @@ class RiMaintenanceController extends ComponentController {
 
     doFocus() {
         if (this.domain.focusId) { //set focus for validation.
-            $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
-            this.domain.focusId = "";
+            this.timeout(() => {
+                $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
+                this.domain.focusId = "";
+            }, 300);
         }
     }
 
@@ -353,6 +359,13 @@ class RiMaintenanceController extends ComponentController {
     }
 
     initializeRiRecordWithData(data) {
+        if (this.domain.riMaintenanceListData) {
+            let index = this.domain.riMaintenanceListData.findIndex(element => element.risn === data.riRecord.risn);
+            if (index >= 0) {
+                lodash.merge(this.domain.riMaintenanceListData[index], data.riRecord);
+                this.domain.currentSelectedRI = this.domain.riMaintenanceListData[index];
+            }
+        }
         data.riRecord.dateRec = data.riRecord.dateRec ? new Date(data.riRecord.dateRec) : null;
         data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
         data.riRecord.dateCompleted = data.riRecord.dateCompleted ? new Date(data.riRecord.dateCompleted) : null;
@@ -414,6 +427,22 @@ class RiMaintenanceController extends ComponentController {
                         this.domain.riCommentOld = data.data.text;
                     }
                 });
+        }
+    }
+
+    clearSourceInspQueryCheckBox() {
+        this.domain.queryCheckBoxData.waitingSourceInspection = false;
+        this.domain.queryCheckBoxData.startedSourceInspection = false;
+        this.domain.queryCheckBoxData.completedSourceInspection = false;
+    }
+
+    getInspStatus() {
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+            return this.domain.modifiedRiIdentRec.riRecord.inspStatus;
+        } else if (this.domain.currentSelectedRI) {
+            return this.domain.currentSelectedRI.inspStatus;
+        } else {
+            return null;
         }
     }
 }

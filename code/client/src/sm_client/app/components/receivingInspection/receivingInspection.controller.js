@@ -1,4 +1,4 @@
-// LINT_TAG 2741F568800BF0EA229A43DC1B995A73D781D0F0D696DE2C609B580B6BEE64F
+// LINT_TAG ED3821074E3230C98C6D4EB0D46AE02792EA561C45E6098D40557EDC84F74D3A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -54,6 +54,7 @@ class ReceivingInspectionController extends ComponentController {
         if (!this.$state.previousState.name.includes('receivinginspection')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
+            this.clearSourceInspQueryCheckBox();
         }
 
         this.loading = false;
@@ -181,7 +182,7 @@ class ReceivingInspectionController extends ComponentController {
                 } else {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay(newElementToAdd);
+                    this.prepareElementToDisplay(newElementToAdd, true);
                     this.RIDrawerView.push(newElementToAdd);
                     this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -222,6 +223,7 @@ class ReceivingInspectionController extends ComponentController {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        isFieldReadOnly = isFieldReadOnly || this.isFromRiUIConfig || this.domain.isScreenReadOnly;
         elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
@@ -244,6 +246,9 @@ class ReceivingInspectionController extends ComponentController {
 
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
 
         if (this.name == "receivingInspectionIdentification") {
@@ -425,6 +430,7 @@ class ReceivingInspectionController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 this.domain.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
@@ -527,6 +533,7 @@ class ReceivingInspectionController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.domain.customElementData[key] ? this.frmtDateDetailedToDate( this.domain.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -1361,6 +1368,28 @@ class ReceivingInspectionController extends ComponentController {
     flowItemMasterCustomDataToRiRec(flowableCustomElementsData) {
         flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
         this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
+    }
+
+    clearSourceInspQueryCheckBox() {
+        this.domain.queryCheckBoxData.waitingSourceInspection = false;
+        this.domain.queryCheckBoxData.startedSourceInspection = false;
+        this.domain.queryCheckBoxData.completedSourceInspection = false;
     }
 }
 

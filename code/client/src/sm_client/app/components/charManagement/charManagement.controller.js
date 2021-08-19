@@ -1,10 +1,10 @@
-// LINT_TAG D925546A2B5FC51C9D69467BC07C7A38761D20543B9C7FB5009B001A444790F0
+// LINT_TAG 6A97DFF26FD27A267445AE3D1776667C698D17B9DF14981DC690296FFBE1B500
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
 
 class CharManagementController extends ComponentController {
-    constructor(name, charManagementService, dataService, $state, charManagementDomain, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.charManagementService = charManagementService;
         this.dataService = dataService;
@@ -20,6 +20,13 @@ class CharManagementController extends ComponentController {
 
         if (!this.vari) {
             this.initLanguage(this.timeout);
+        }
+
+        if ( $stateParams && $stateParams.accessType == 'E') {
+            this.domain.userHasEditAccess = $stateParams && $stateParams.accessType == 'E';
+        } else {
+            this.domain.userHasEditAccess = this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType == 'E';
+            this.validateUnAuthorizedAccess("IPfrmIpCharacteristicManagement4");
         }
 
         let self = this;
@@ -72,6 +79,7 @@ class CharManagementController extends ComponentController {
             this.inputElem.addEventListener('change', function (evt) {
                 self.domain.fileRef = evt.target.files[0];
                 self.initNewRecord(self, self.domain.fileRef.name);
+                self.inputElem.value = '';
             }, false);
         }
         this.inputElem.click();
@@ -237,6 +245,7 @@ class CharManagementController extends ComponentController {
     saveRecord(record) {
         let self = this;
         if (this.validateHeader(record)) {
+            record.dateExpires = this.dateToFrmtDate(record.dateExpires);
             let params = {
                 "charManagement": record,
                 "newRecord":      this.domain.newRecord,
@@ -247,7 +256,23 @@ class CharManagementController extends ComponentController {
             return this.charManagementService.saveOrUpdateCharManagement(params)
                 .then(data => {
                     if (data.message) {
-                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        if (data.message == "DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS" && self.domain.bubbleList
+                            && self.domain.bubbleList.length > 0) {
+                            let message = self.getVariMessage("EXISTING_PRIOR_REVISION_DRAWING_EXIST_VIEW_DIFFERENCES");
+                            self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
+                                .then(response => {
+                                    if (response == self.enums.MESSAGE_DIALOG_BOX.CANCEL) {
+                                        self.cancelChanges();
+                                    } else if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        self.compareDrawings(data.bubbles);
+                                    } else {
+                                        let messageUpdate = self.getVariMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");
+                                        self.messageDialogBoxService.show(messageUpdate, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                    }
+                                });
+                        } else {
+                            self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                     } else {
                         if (data.charManagement) {
                             if (self.domain.newRecord) {
@@ -281,13 +306,15 @@ class CharManagementController extends ComponentController {
 
     cancelChanges() {
         if (this.domain.newRecord) {
+            this.resetEditFlags();
+            this.domain.fileRef = null;
             this.domain.currentSelectedRecord = null;
             this.navigateToQuery();
         } else {
+            this.resetEditFlags();
             this.domain.currentSelectedRecord =  angular.copy(this.domain.originalSelectedRecord);
             this.scope.$broadcast('RECORD_CHANGED');
         }
-        this.resetEditFlags();
     }
 
     deleteOrRectivateRecord(deleting) {

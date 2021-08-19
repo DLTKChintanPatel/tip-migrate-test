@@ -1,4 +1,4 @@
-// LINT_TAG 9942F38E22EF992A5BD8AEC72E630B39F76D5CCC7F9C6992261501F8C0B32D0E
+// LINT_TAG A551879CD83DC47CDB5C53ECEA5EE5A38748795913EFC4FB638E5D54B76A24A9
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -871,21 +871,25 @@ class CorrectiveActionController extends ComponentController {
 
     cancelChanges () {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
-                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
-                    this.unlockCa(this.domain.getCaRecord().casn);
-                }
-                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
-                this.domain.setIsCaCreating( false );
-                this.domain.setIsCaUpdating( false );
+            if (this.domain.getIsCaCreating()) {
+                this.messageDialogBoxService.show(this.getVariMessage('WARN_ON_NAVIGATION'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.domain.clear();
+                        this.domain.setCaData({});
+                        this.domain.setIsCaCreating(false);
+                        this.domain.setIsCaUpdating(false);
+                        this.$state.go('app.correctiveaction.calist');
+                    }
+                });
             } else {
-                this.domain.clear();
-                // this.domain.setCAList( {} );
-                this.domain.setCaData( {} );
-                this.domain.setIsCaCreating( false );
-                this.domain.setIsCaUpdating( false );
-
-                this.$state.go( 'app.correctiveaction.calist' );
+                if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
+                    if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                        this.unlockCa(this.domain.getCaRecord().casn);
+                    }
+                    this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+                    this.domain.setIsCaCreating( false );
+                    this.domain.setIsCaUpdating( false );
+                }
             }
         });
     }
@@ -1283,7 +1287,7 @@ class CorrectiveActionController extends ComponentController {
                 } else {
                     let newElementToAdd = angular.copy( selectedElements[i] );
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay( newElementToAdd );
+                    this.prepareElementToDisplay( newElementToAdd, true );
                     this.adminDrawerView.push( newElementToAdd );
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -1317,7 +1321,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay( elementToView ) {
+    prepareElementToDisplay( elementToView, isFieldReadOnly = false ) {
         elementToView.id = elementToView.elementId;
         elementToView.carryForwardData = elementToView.carryForwardData == "T" ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -1342,13 +1346,16 @@ class CorrectiveActionController extends ComponentController {
             elementToView.isLockIconVisible = true;
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        let isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.caRecord);
+        let isReadOnly = this.isFromCaUIConfig || this.isStatusViewOnly || super.objectIsEmpty(this.caRecord) || isFieldReadOnly;
         elementToView.isReadOnly = isReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
         //Convert String to JSON object
         if (elementToView.attributes) {
@@ -2093,6 +2100,12 @@ class CorrectiveActionController extends ComponentController {
                     }
                 }
             } );
+        } else {
+            //if we have an CA record and an elementIdList without an casn, we are creating a record
+            //Call clearCustomDataElementValues to populate the custom data elements with their default values.
+            if ( this.domain.getCaRecord() && elementIdList.length > 0) {
+                this.clearCustomDataElementValues(elementIdList);
+            }
         }
     }
 
@@ -2192,6 +2205,7 @@ class CorrectiveActionController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
@@ -2424,6 +2438,7 @@ class CorrectiveActionController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -2730,6 +2745,22 @@ class CorrectiveActionController extends ComponentController {
         let setup = this.domain.getCaType();
         let currentLoginId = this.userData.loginId;
         return !(record && setup && currentLoginId && record.caStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.caWhoResp);
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.cascope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.cascope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
     }
 }
 

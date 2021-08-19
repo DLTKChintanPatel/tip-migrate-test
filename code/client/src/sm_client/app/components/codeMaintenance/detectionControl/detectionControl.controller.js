@@ -1,10 +1,10 @@
-// LINT_TAG E66AC095675BFC47EA31A0671EDD7E78DB3210140A356D4DF9D1B2F70F478F96
+// LINT_TAG 85D4D8986EFA87A95BCBEF7478366EA4C731017D83CE5CBAD105B41B97D7CE92
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
 
 class DetectionControlController extends MaintenanceController {
-    constructor(detectioncontrolservice, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, messageDialogBoxService) {
+    constructor(detectioncontrolservice, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('detectionControl', dataService, detectioncontroldomain, $state, $stateParams, $q, $scope);
         this.domain = detectioncontroldomain;
         this.Scope = $scope.vm;
@@ -14,12 +14,13 @@ class DetectionControlController extends MaintenanceController {
         this.detectionControlService = detectioncontrolservice;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.timeout = $timeout;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        let menuAccess = this.getMenuAccess('FMEfrmDetectionControl');
+        let menuAccess = this.getMenuAccess('FMEfrmFmeDetectionControl');
         if (menuAccess.accessType != 'N') {
             this.domain.viewOnly = menuAccess.accessType != 'E';
         } else {
@@ -56,9 +57,9 @@ class DetectionControlController extends MaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "binRecord":    record,
-            "businessUnit": this.userData.businessUnit
+            "isNew":            this.domain.newRecord,
+            "detectionControl": record,
+            "businessUnit":     this.userData.businessUnit
         };
 
         this.dataService.saveUpdateDetectionControl( params )
@@ -66,11 +67,13 @@ class DetectionControlController extends MaintenanceController {
                 $log.info( 'detectionControl: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE);
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                $('#detectionControl').focus();
+                            }, 100);
+                        });
                     } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     if (this.domain.newRecord) {
@@ -170,30 +173,30 @@ class DetectionControlController extends MaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1 && this.domain.currentRecordIndex < this.domain.currentSelectedRecord.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.length > 1) {
-            this.domain.currentRecordIndex = this.domain.currentSelectedRecord.length - 1;
-            this.setRecord(this.domain.currentSelectedRecord[this.domain.currentRecordIndex]);
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -203,11 +206,11 @@ class DetectionControlController extends MaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.currentSelectedRecord && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.currentSelectedRecord && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentSelectedRecord.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

@@ -16,15 +16,15 @@
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingSourceInspection" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_SOURCE_INSPECTION, 'Waiting_Source_Inspection')"
+                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingSourceInspection" ng-hide="!vm.isSourceInspActive()" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_SOURCE_INSPECTION, 'Waiting_Source_Inspection')"
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedSourceInspection" ng-focus="vm.helpModalListener(vm.vari[0].STARTED_SOURCE_INSPECTION, 'Started_Source_Inspection')"
+                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedSourceInspection" ng-hide="!vm.isSourceInspActive()" ng-focus="vm.helpModalListener(vm.vari[0].STARTED_SOURCE_INSPECTION, 'Started_Source_Inspection')"
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedSourceInspection" ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_SOURCE_INSPECTION, 'Completed_Source_Inspection')"
+                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedSourceInspection" ng-hide="!vm.isSourceInspActive()" ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_SOURCE_INSPECTION, 'Completed_Source_Inspection')"
                         class="dx-check-box-font-fix"></div>
                 </div>
                 <div class="col-md-4">

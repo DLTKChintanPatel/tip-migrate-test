@@ -4,23 +4,21 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FME_NUMBER}}">{{vm.vari[0].FME_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.fmenumber" ng-disabled="vm.disableInput()"
+                    <input type="text" class="form-control" ng-model="vm.resultObject.fmenumber"
                         readonly name="none" autocomplete="off">
-                    <!-- <input type="text" class="form-control" ng-model="vm.resultObject.fmenumber" ng-disabled="vm.disableInput()"
-                        readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FME_NUMBER, 'FME_Number', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:0')" > -->
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-6 col-sm-6 col-lg-2 col-md-2">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</label>
-                    <input type="text" class="form-control" ng-model="vm.resultObject.fmeStatus" ng-disabled="vm.disableInput()"
+                    <input type="text" class="form-control" ng-model="vm.resultObject.fmeStatus"
                         readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STATUS, 'Status_Code')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input id="nextEscDate" type="date" class="form-control" ng-model="vm.nextEscDate" ng-change="vm.escalationUpdated()"
+                    <input id="nextEscDate" type="date" class="form-control" ng-model="vm.nextEscDate" ng-change="vm.escalationUpdated()" max="9999-01-01"
                         ng-disabled="!vm.allowUpdate()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation')" >
                 </div>
             </div>
@@ -39,10 +37,11 @@
                 </div>
             </div>
             <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                        <input type="text" class="form-control" ng-model="vm.resultObject.businessUnit" ng-disabled="vm.disableInput()" readonly name="none" autocomplete="off"
+                <div class="col-xs-6 col-sm-6 col-lg-2 col-md-2">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.resultObject.businessUnit" readonly name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit')" >
-                    </div>
+                </div>
             </div>
         </div>
     </div>

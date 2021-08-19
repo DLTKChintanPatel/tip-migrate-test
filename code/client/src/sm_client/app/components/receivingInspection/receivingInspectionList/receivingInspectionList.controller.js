@@ -1,4 +1,4 @@
-// LINT_TAG 9BCEFA732F6F5833119F25EBFF90328BE93B3208C38DE0B58FAE5F68BD4BDFFF
+// LINT_TAG F191D41ADA624E8162FD3631E45FA7480551D017E5E01F6C4D216BE11DD8D5BC
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -764,7 +764,12 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         let columns = this.receivingInspectionListService.getListGridColumns(this.vari[0]);
 
         let additionalColumns = this.getAdditionalGridColumns(dataGrid, this.domain.receivingInspectionListData, columns, [ 'RI_TRANSACT_SN' ]);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
+    }
+
+    isSourceInspActive() {
+        return this.domain.riSetup && this.domain.riSetup.activateSrcInsp == 'T';
     }
 }
 

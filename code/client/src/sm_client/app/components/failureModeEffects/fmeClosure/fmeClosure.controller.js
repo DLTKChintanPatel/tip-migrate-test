@@ -1,4 +1,4 @@
-// LINT_TAG 3CAAACDDCA2F1F2A07AFDD7A3A45036E2006BBE0CDC4400443D8DF2A03DC1BEE
+// LINT_TAG 376846CE1F24A4A732459C1B26CBE1BED9858A7C3BE299ECBACA37EC4E3B4CE5
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -83,7 +83,14 @@ class FmeClosureController extends FailureModeEffectsController {
             if (this.isClosureViewOnly()) {
                 this.setScreenViewOnly();
             }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isClosureViewOnly() {
@@ -405,7 +412,7 @@ class FmeClosureController extends FailureModeEffectsController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "FMEP_DOCUMENT_COMPLETE"
+                "helpdoc_key":             "FMEA_DOCUMENT_COMPLETE"
             },
             {
                 "id":                      "closureComment",

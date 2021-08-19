@@ -33,24 +33,23 @@
     <div id="modifyKeyData">
         <button class="btn btn-primary" type="button" ng-click="vm.showModifyKeyData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordIsEdited || !vm.domain.currentSelectedRI.risn || vm.domain.riPwAdmin.allowEditKeyData != 'T'" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}" style="width: 140px;">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
     </div> -->
-    <!-- <div id="reverseButton">
-        <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canReverse()" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
-    </div> -->
     <!-- <div id="previewCriteriaButtton">
         <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordIsEdited || vm.domain.currentSelectedRI.inspStatus != 'W'" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
     </div> -->
 
     <div class="pull-right">
+        <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canReverse()" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
         <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly || vm.canSave()" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.canSave() || !vm.domain.currentSelectedRI.risn" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-        <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-click="vm.saveChanges()"><i
+        <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly || vm.canSave()" ng-hide="vm.domain.currentSelectedRI && vm.domain.currentSelectedRI.rStatus == 'I'" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.canSave() || !vm.domain.currentSelectedRI.risn" ng-hide="vm.domain.currentSelectedRI && vm.domain.currentSelectedRI.rStatus == 'I'" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-hide="vm.domain.currentSelectedRI && vm.domain.currentSelectedRI.rStatus == 'I'" ng-click="vm.saveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-mousedown="vm.cancelChanges()"><i
+        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-hide="vm.domain.currentSelectedRI && vm.domain.currentSelectedRI.rStatus == 'I'" ng-mousedown="vm.cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button class="btn btn-primary" title="Reactivate" ng-hide="!vm.domain.currentSelectedRI.rStatus || vm.domain.currentSelectedRI.rStatus != 'I' || vm.domain.isScreenReadOnly" ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>
     </div>
 </h4>
 <!-- <div style="clear:both;">

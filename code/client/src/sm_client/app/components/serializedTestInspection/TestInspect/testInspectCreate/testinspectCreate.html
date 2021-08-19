@@ -19,13 +19,13 @@
                 </div>
             </div>
             <div class="col-sm-4">
-                <label class="radio-inline">
+                <label class="radio-inline" ng-show="vm.showSingleMultiple">
                     <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass || vm.inspectionViewOnly" id="single" ng-value="false" ng-model="vm.isMultiple"
-                           ng-click="vm.defectToggle('single')" ng-focus="vm.helpModalListener(vm.vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Single_Defect')"> {{vm.vari[0].SINGLE_DEFECT}}
+                        ng-click="vm.defectToggle('single')" ng-focus="vm.helpModalListener(vm.vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Single_Defect')"> {{vm.vari[0].SINGLE_DEFECT}}
                 </label>
-                <label class="radio-inline">
-                    <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass || vm.inspectionViewOnly || !vm.showSingleMultiple" id="multiple" ng-value="true" ng-model="vm.isMultiple"
-                           ng-click="vm.defectToggle('multiple')" ng-focus="vm.helpModalListener(vm.vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Multiple_Defects')"> {{vm.vari[0].MULTIPLE_DEFECTS}}
+                <label class="radio-inline" ng-show="vm.showSingleMultiple">
+                    <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass || vm.inspectionViewOnly" id="multiple" ng-value="true" ng-model="vm.isMultiple"
+                        ng-click="vm.defectToggle('multiple')" ng-focus="vm.helpModalListener(vm.vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Multiple_Defects')"> {{vm.vari[0].MULTIPLE_DEFECTS}}
                 </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
@@ -319,7 +319,7 @@
                                 <label>&nbsp;</label>
                             </div>
                             <div class="col-sm-9">
-                                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.disabledNCCreate || vm.inspectionViewOnly" ng-click="vm.createNCButtonClick()">{{vm.vari[0].CREATE_NC}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.disabledNCCreate || vm.inspectionViewOnly || vm.okButtonDisable()" ng-click="vm.createNCButtonClick()">{{vm.vari[0].CREATE_NC}}</button>
                             </div>
                         </div>
                     </div>

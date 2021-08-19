@@ -1,4 +1,4 @@
-// LINT_TAG 4B208CE21E2FF30D6D33F4AE59AF943DF3D7A4104822ECCA9F934B07C709AF8A
+// LINT_TAG 8AE3AED8F1D21B9B082FC2ED66461596896E8D0AE38C23015A0819EC1A7D6EDF
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -241,6 +241,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 document.getElementById('opInstDiv').appendChild(div);
             }
             this.customDataCaptureInstView = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData : [];
+            this.populateInstPkToCustomElement(this.customDataCaptureInstView, this.instructionData.instructionData[this.currentIndex]);
             let timeLapseElement = this.customDataCaptureInstView.find(element => element.elementType === 'timeLapseEvent');
             this.setTimeLapseRowsInfo(timeLapseElement, "specificInstructions", this.customDataCaptureInstView.indexOf(timeLapseElement), this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk);
             this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
@@ -269,6 +270,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.allAttachmentBarSettings = [];
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps
             || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly;
+        this.initializeCustomInstDataMeasurementVariables();
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
                 element.drawRedBackGround = false;
@@ -372,7 +374,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             "workOrder":      this.domain.selectedWorkOrderData.workOrder,
                             "snsn":           minStepSn,
                             "screenName":     "specificInstructions",
-                            "modulePk":       this.instructionData.instructionData[this.currentIndex].snSpecInstructionsPk
+                            "modulePk":       element.snSpecInstructionsPk
                         };
                         this.instructionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
                             // if (data.message) {
@@ -1114,11 +1116,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         // this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
                         //this.setSpecificInstructions();
                         //this.getSavedElementsInstData();
+                        if (this.domain.isNewBatch) {
+                            this.domain.currentSelectedBatchIndex = this.newBatchIndex;
+                        }
                         this.isCustomElementEdited = false;
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited = false;
                         this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
                         this.domain.customElementsUpdated = false;
+                        this.getBatchInfo();
                         //this.domain.externalDomain.refreshData = true;
                         this.$scope.$emit('UPDATE_OP_STATUS');
                         // this.materialExpirSupOverrides = [];
@@ -2389,6 +2395,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
                 this.customDataCalcIndex += 1;
                 this.customDataCalc();
+                this.evaluateFormula(customCalcElement.id);
             }
         });
     }

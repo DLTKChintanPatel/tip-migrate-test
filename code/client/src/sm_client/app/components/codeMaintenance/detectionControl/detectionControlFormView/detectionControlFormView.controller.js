@@ -1,18 +1,16 @@
-// LINT_TAG 650EE9097C7C13A41C67B366DB111D72EFD1482B0C84A228C3A69CA590624E0C
+// LINT_TAG 483515A49F6A1D183AEA375EEB18793028B7C7E14DA22B9B284BEB0E2BC169F7
 'use strict';
 import $log from 'hlog';
 import DetectionControlController from '../detectionControl.controller';
 
 class DetectionControlFormViewController extends DetectionControlController {
-    constructor(detectionControlFormViewService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $location, $timeout, detectioncontrolservice, messageDialogBoxService) {
-        super(detectionControlFormViewService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(detectionControlFormViewService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(detectionControlFormViewService, dataService, $state, detectioncontroldomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.detectionControlFormViewService = detectionControlFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.detectionControlService = detectioncontrolservice;
         this.domain = detectioncontroldomain;
 
         this.record = {};
@@ -33,8 +31,8 @@ class DetectionControlFormViewController extends DetectionControlController {
             if (self.record.detectionControl && self.record.detectionControl != "") {
                 self.saveData(self.record);
             } else {
-                self.messageDialogBoxService.show(self.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.timeout(() => {
+                self.messageDialogBoxService.show(self.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    self.timeout(() => {
                         $('#detectionControl').focus();
                     }, 100);
                 });
@@ -44,7 +42,6 @@ class DetectionControlFormViewController extends DetectionControlController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-            self.record = [];
             self.record = {
                 "businessUnit": self.userData.businessUnit,
             };
@@ -56,7 +53,7 @@ class DetectionControlFormViewController extends DetectionControlController {
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.messageDialogBoxService.show(self.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(self.getVariMessage('SAVE_DATA_WARNING'), self.enums.MESSAGE_DIALOG_BOX.OK);
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

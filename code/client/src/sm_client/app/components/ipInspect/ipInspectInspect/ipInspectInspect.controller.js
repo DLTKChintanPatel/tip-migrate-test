@@ -1,4 +1,4 @@
-// LINT_TAG A5F159615001025F62D96B51FE111D94DE49F4C822C39D7C0BEFC71319ACDB3C
+// LINT_TAG 3F3AEAB36597F448D89DFE8FB094CA19BDD42184DDED70EFCD6CD6E1C9FC5C63
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -10,8 +10,8 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
-import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
 
 var inputElem = null;
 
@@ -402,12 +402,10 @@ class IpInspectInspectController extends IpInspectController {
                 } else {
                     this.selectedCriteria = null;
                 }
-                e.component.selectRowsByIndexes(this.selectedRowIndex);
             } else if (self.isReload) {
                 this.selectedCriteria = this.ipInspectInspectionGridData[this.selectedRowIndex];
-
-                e.component.selectRowsByIndexes(this.selectedRowIndex);
             }
+            e.component.selectRowsByIndexes(this.selectedRowIndex);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -3400,6 +3398,28 @@ class IpInspectInspectController extends IpInspectController {
         if (!this.isNullOrUndefined(this.inspectionData.defectCodeList)) {
             let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
             return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+        }
+    }
+
+    openRecordMeasurementPopUp(rowIndex) {
+        let dataGrid = getGridInstance(this.ipInspectInspectionGridContainer);
+        let row = dataGrid.getVisibleRows()[rowIndex];
+        this.findFormLoaded.critRecordMeasurement = true;
+        this.timeout(() => {
+            openCritRecMeasurementPopUp(this, "IP", row.data.attachment, JSON.parse(row.data.charDimProperties));
+        }, 0);
+    }
+
+    recordMeasurementPopUpOkClicked(value, charDimProperties) {
+        if (value != this.selectedCriteria.measure) {
+            this.selectedCriteria.measure = value != null ? value : null;
+            this.setHasChanged();
+            this.dataModified();
+            this.calculatePassFailQty(this.selectedCriteria);
+        }
+        if (this.selectedCriteria.charDimProperties != charDimProperties) {
+            this.selectedCriteria.charDimProperties = charDimProperties;
+            this.dataModified();
         }
     }
 }

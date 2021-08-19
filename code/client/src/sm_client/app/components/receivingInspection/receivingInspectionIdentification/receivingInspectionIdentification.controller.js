@@ -1,4 +1,4 @@
-// LINT_TAG B66E297F5BCB9BE5A6EB461DE4EE236B8B2F3A6CAFEC2B5689439C763E391475
+// LINT_TAG 7DE83F5B332F806B1DEFDED7702383B6A8F0B3FB911F61E593E1DD2608131204
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -108,6 +108,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
             });
         });
+
+        $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
+            self.valueChanged();
+        });
+
         this.initializeUILayout();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
@@ -1470,8 +1475,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "displayLabelID":          "WAREHOUSE",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
-                "drawRedBorder":           false,
+                "isRequired":              this.domain.riSetup.warehouseValidate == 'V',
+                "drawRedBorder":           this.domain.drawRedBorderRiIdent['warehouse'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               255,
                 "bindValue":               "warehouse",

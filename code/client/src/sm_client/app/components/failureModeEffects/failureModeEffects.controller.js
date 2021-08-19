@@ -1,4 +1,4 @@
-// LINT_TAG DC54E593C2E281BEC60F3FE908F44EA3C35DFEA4713FA51D80F10E8E5FCDD513
+// LINT_TAG 85F7283779F22A6A00CE4370D4C94365E012B6BCE8F7065FA5966DC52FCBEE3D
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -11,6 +11,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { openFmeSubscriptionPrompt } from './fmeSubscription/fmeSubscription.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class FailureModeEffectsController extends ComponentController {
     constructor ( name, dataService, failureModeEffectsDomain, failureModeEffectsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -23,6 +24,10 @@ class FailureModeEffectsController extends ComponentController {
         this.failureModeEffectsService = failureModeEffectsService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
+        this.fmeTypeListGridContainer = this.enums.SELECT_FME_TYPE_LIST_GRID_CONTAINER;
+        this.fmeTypeListConfigGenericName = this.enums.SELECT_FME_TYPE_LIST_GRID_GENERIC_NAME;
+        this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
+        this.domain.allAttachmentBarSettings = [];
         this.BROADCAST_MESSAGES = {
             "CREATE_FME":            'FME_RECORD_CREATE',
             "SAVE_FME":              'FME_RECORD_SAVE',
@@ -66,24 +71,28 @@ class FailureModeEffectsController extends ComponentController {
         return (this.domain.isFmeCreating || this.domain.isFmeUpdating);
     }
 
+    isInFmeTaskPlan () {
+        return this.$state.current.name == 'app.failuremodeeffects.fmetaskplan';
+    }
+
     allowPrev() {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentFmeRecordIndex > 0 );
+        return ( !this.isInFmeTaskPlan() && this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentFmeRecordIndex > 0 );
     }
 
     allowNext() {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentFmeRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
+        return ( !this.isInFmeTaskPlan() && this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentFmeRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
     }
 
     canCreateFmeRecord() {
-        return !this.isEditingRecord() && this.domain.userHasEditAccess && lodash.get(this, "domain.fmePwadmin.allowDocumentCreation", "F") == "T";
+        return !this.isInFmeTaskPlan() && !this.isEditingRecord() && this.domain.userHasEditAccess && lodash.get(this, "domain.fmePwadmin.allowDocumentCreation", "F") == "T";
     }
 
     canDeleteFmeRecord() {
-        return !this.isEditingRecord() && !this.isScreenReadOnly();
+        return !this.isInFmeTaskPlan() && !this.isEditingRecord() && !this.isScreenReadOnly();
     }
 
     canProcessFmeRecord() {
-        return !this.isEditingRecord() &&
+        return !this.isInFmeTaskPlan() && !this.isEditingRecord() &&
             !this.isScreenReadOnly() &&
             (
                 (this.domain.currentTab == "fmeProcessing" && this.canProcessFmeRecordOnProcessingTab()) ||
@@ -122,9 +131,6 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     createFmeRecord() {
-        this.fmeTypeListGridContainer = this.enums.SELECT_FME_TYPE_LIST_GRID_CONTAINER;
-        this.fmeTypeListConfigGenericName = this.enums.SELECT_FME_TYPE_LIST_GRID_GENERIC_NAME;
-        this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
         this.failureModeEffectsService.getFmeTypesToCreate().then( data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -136,8 +142,9 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     getFmeTypeListGrid () {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.failureModeEffectsService.getFmeTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = self.failureModeEffectsService.getFmeTypeListGridColumns( self.vari[0] );
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -145,10 +152,9 @@ class FailureModeEffectsController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.fmeTypeListGridContainer );
-            var keys = dataGrid.getSelectedRowKeys();
+            let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
-                if (this.fmeTypeListGridData && this.fmeTypeListGridData.length > 0) {
+                if (self.fmeTypeListGridData && self.fmeTypeListGridData.length > 0) {
                     e.component.selectRowsByIndexes( 0 );
                 }
             }
@@ -156,13 +162,13 @@ class FailureModeEffectsController extends ComponentController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.currentSelectedRowKeys.length > 0) {
-                this.fmeTypeSelect = e.currentSelectedRowKeys[0];
+                self.fmeTypeSelect = e.currentSelectedRowKeys[0];
             }
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if ( gridDoubleClick( e ) ) {
-                    this.fmeTypeSelectOKClick();
+                    self.fmeTypeSelectOKClick();
                 }
             }
         };
@@ -170,11 +176,11 @@ class FailureModeEffectsController extends ComponentController {
             $log.info( 'onKeyDown', e.jQueryEvent.key );
             if (e.jQueryEvent.key == 'Enter') {
                 e.handled = true;
-                this.fmeTypeSelectOKClick();
+                self.fmeTypeSelectOKClick();
             }
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.fmeTypeListGridContainer, this.fmeTypeListConfigGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.fmeTypeListGridContainer, this.fmeTypeListConfigGenericName, this.gridConfigList, this.vari[0] );
+        gridConfig.stateStoring = initGridStateStoring( self, self.fmeTypeListGridContainer, self.fmeTypeListConfigGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, self, self.fmeTypeListGridContainer, self.fmeTypeListConfigGenericName, self.gridConfigList, self.vari[0] );
 
         return gridConfig;
     }
@@ -302,18 +308,22 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     saveChanges() {
-        this.scope.$broadcast( this.BROADCAST_MESSAGES.SAVE_FME );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( this.BROADCAST_MESSAGES.SAVE_FME );
+        });
     }
 
     cancelChanges() {
-        this.domain.setIsFmeCreating(false);
-        this.domain.setIsFmeUpdating(false);
-        if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
-            this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
-        } else {
-            this.setFmeDataInScreen(this.getEmptyFmeData());
-            this.$state.go('app.failuremodeeffects.fmelist');
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.setIsFmeCreating(false);
+            this.domain.setIsFmeUpdating(false);
+            if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
+                this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
+            } else {
+                this.setFmeDataInScreen(this.getEmptyFmeData());
+                this.$state.go('app.failuremodeeffects.fmelist');
+            }
+        });
     }
 
     allowPrintReport() {
@@ -510,31 +520,23 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     getFmeAuxiliaryData () {
-        if (this.objectIsEmpty(this.domain.fmePwadmin)) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.failureModeEffectsService.getFmeAuxiliaryData(params)
-                .then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.categoryList = data.categoryList ? data.categoryList : [];
-                        if (data.riskAssessmentLevelList) {
-                            this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
-                                .map(item => item.riskAssessmentLevel)
-                                .sort();
-                        }
-                        if (data.fmePwadmin) {
-                            this.domain.fmePwadmin = data.fmePwadmin;
-                        }
-                    }
-                });
-        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.failureModeEffectsService.getFmeAuxiliaryData(params).then(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.categoryList = data.categoryList ? data.categoryList : [];
+                if (data.fmePwadmin) {
+                    this.domain.fmePwadmin = data.fmePwadmin;
+                }
+            }
+        });
     }
 
     subscriptionEnabled () {
-        return this.domain.getFmeRecord() && this.domain.getFmeRecord().fmesn && this.domain.fmePwadmin && (this.domain.fmePwadmin.allowSubscribeOwnLogin === 'T' || this.domain.fmePwadmin.allowSubscribeAllLogin === 'T');
+        return !this.isInFmeTaskPlan() && this.domain.getFmeRecord() && this.domain.getFmeRecord().fmesn && this.domain.fmePwadmin && (this.domain.fmePwadmin.allowSubscribeOwnLogin === 'T' || this.domain.fmePwadmin.allowSubscribeAllLogin === 'T');
     }
 
     openSubscriptionPromp() {
@@ -544,7 +546,7 @@ class FailureModeEffectsController extends ComponentController {
             "allowSubscribeOwnLogin": this.domain.fmePwadmin.allowSubscribeOwnLogin,
             "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin
         };
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openFmeSubscriptionPrompt(params);
         }, 0);
     }
@@ -678,6 +680,8 @@ class FailureModeEffectsController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -1312,29 +1316,31 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     processToNextStatus(approvalOrLoginId) {
-        this.requireGroupForProcess = false;
-        let fmesn = this.domain.getFmeRecord().fmesn;
-        this.lockFme(fmesn);
-        let params = {
-            "fmesn":             fmesn,
-            "businessUnit":      this.userData.businessUnit,
-            "conditions":        this.getListQueryConditions(),
-            "approvalOrLoginId": approvalOrLoginId
-        };
-        this.failureModeEffectsService.processToNextStatus(params).then(data => {
-            if (data.validationFailed) {
-                this.handleProcessValidationErrors(data.message);
-            } else if (data.approvalOrLoginIdRequired) {
-                this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
-            } else if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
-                this.scope.$broadcast( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
-                this.navigateToTabBasedOnStatus();
-            }
-            this.unlockFme(fmesn);
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.requireGroupForProcess = false;
+            let fmesn = this.domain.getFmeRecord().fmesn;
+            this.lockFme(fmesn);
+            let params = {
+                "fmesn":             fmesn,
+                "businessUnit":      this.userData.businessUnit,
+                "conditions":        this.getListQueryConditions(),
+                "approvalOrLoginId": approvalOrLoginId
+            };
+            this.failureModeEffectsService.processToNextStatus(params).then(data => {
+                if (data.validationFailed) {
+                    this.handleProcessValidationErrors(data.message);
+                } else if (data.approvalOrLoginIdRequired) {
+                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                    openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                } else if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
+                    this.scope.$broadcast( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
+                    this.navigateToTabBasedOnStatus();
+                }
+                this.unlockFme(fmesn);
+            });
         });
     }
 
@@ -1362,10 +1368,10 @@ class FailureModeEffectsController extends ComponentController {
 
     isViewOnlyUIConfig() {
         let menuAccess = this.getMenuAccess('FMEfrmFmeType');
-        if (menuAccess != 'N') {
-            return menuAccess.accessType == 'E';
+        if (menuAccess && menuAccess != 'N') {
+            return menuAccess.accessType != 'E';
         } else {
-            return false;
+            return true;
         }
     }
 
@@ -1506,14 +1512,16 @@ class FailureModeEffectsController extends ComponentController {
             'owner':                'OWNER',
             'dueDate':              'DATE_DUE',
             'category':             'CATEGORY_CODE',
-            'riskAssessmentLevel':  'RISK_ASSESSMENT_LEVEL',
-            'fmeDocumentCompleted': 'FMEP_DOCUMENT_COMPLETE'
+            'fmeDocumentCompleted': 'FMEA_DOCUMENT_COMPLETE'
         };
     }
 
     allowReverse() {
         let row = this.domain.getFmeRecord();
         if (!row) {
+            return false;
+        }
+        if (this.isInFmeTaskPlan()) {
             return false;
         }
         if (this.domain.currentRecordLockedByOther) {
@@ -1634,7 +1642,7 @@ class FailureModeEffectsController extends ComponentController {
 
     canReassign() {
         return (
-            this.domain.fmePwadmin && this.domain.fmePwadmin.alwReassign == 'T' &&
+            !this.isInFmeTaskPlan() && this.domain.fmePwadmin && this.domain.fmePwadmin.alwReassign == 'T' &&
             this.domain.selectedFmeListRow && this.domain.selectedFmeListRow.fmesn > 0
         );
     }
@@ -1669,7 +1677,7 @@ class FailureModeEffectsController extends ComponentController {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.fmeData) {
-                    let message = this.vari[0].FME_REASSIGNED_TO + " " + data.fmeData.fmeRecord.fmeWhoResp;
+                    let message = this.getVariMessage('FME_REASSIGNED_TO').replace('%1%', data.fmeData.fmeRecord.fmeWhoResp);
                     this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.setFmeData(data.fmeData);
                     this.domain.setSelectedListRow(data.fmeData.fmeRecord);

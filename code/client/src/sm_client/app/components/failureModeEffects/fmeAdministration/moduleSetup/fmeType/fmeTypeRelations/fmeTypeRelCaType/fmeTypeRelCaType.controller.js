@@ -1,4 +1,4 @@
-// LINT_TAG 21CFB84D6C3DF841E9BA7CE1D98EF88475A376DBD71245799A51BB746ECFD82C
+// LINT_TAG 3106D88EBD9D323000578F5B5AC3711599EB6B73DFDA0D8790240C1E17D84674
 'use strict';
 
 import $log from 'hlog';
@@ -27,8 +27,8 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
         this.isFilteredOrSorted = false;
         this.findFormLoaded = {};
         this.isAddingCaTypeRelation = true;
-        this.gridContainer = this.enums.FME_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER;
-        this.fmeTypeRelCaTypeListGenericName = this.enums.FME_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME;
+        this.gridContainer = this.enums.FME_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER;
+        this.fmeTypeRelCaTypeListGenericName = this.enums.FME_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
         this.createMapSource();
         this.loadCaTypeList();
         this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
@@ -48,7 +48,7 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.fmeCaTypeList != null) {
+                    if (data.caTypeList != null) {
                         this.caTypeList = data.caTypeList;
                     } else {
                         this.caTypeList = [];
@@ -66,7 +66,7 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
         this.gridConfig = this.getGridConfig();
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                "fmeRptType":   this.domain.currentSelectedRecord.type,
+                "fmeType":      this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.fmeTypeRelCaTypeService.getFmeTypeCaTypeRelList(params).then(data => {
@@ -81,9 +81,9 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
                     for (let data of this.gridData) {
                         let caType = this.caTypeList.find(item => item.type == data.caType);
                         if (caType) {
-                            e.row.data.description = caType.typeDesc;
+                            data.description = caType.typeDesc;
                         } else {
-                            e.row.data.description = null;
+                            data.description = null;
                         }
                     }
                     this.createMapSource();
@@ -120,16 +120,13 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
             superOnContentReady(e);
             if (self.gridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
-                let sortOptions = e.component.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 let keys = e.component.getSelectedRowKeys();
-                let lastSelectedRow = self.domain.selectedRelation;
+                let lastSelectedRow = self.selectedRelation;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.selectedRelationIndex = 0;
-                    let rowData = e.component.getSelectedRowsData()[0];
-                    if (rowData) {
-                        self.setRecord(rowData);
-                    }
+                    self.selectedRelation = e.component.getSelectedRowsData()[0];
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow();
                 }
@@ -138,10 +135,9 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
                 self.currentRelationGridResults = self.mapSource.store()._array.slice();
                 if (filter || sortOptions || self.isFilteredOrSorted) {
                     self.isFilteredOrSorted = filter || sortOptions;
-                    self.domain.mapSource.load().done(function(items) {
-                        self.domain.currentRelationGridResults = items;
+                    self.currentRelationGridResults.load().done(function(items) {
+                        self.currentRelationGridResults = items;
                         if (!self.firstLoad) {
-                            self.domain.currentGridResults = items;
                             let oldSelectedRelationIndex = self.selectedRelationIndex;
                             let oldSelectedRelation = self.selectedRelation;
                             self.selectedRelationIndex = self.currentRelationGridResults.indexOf(self.domain.currentSelectedRecord);
@@ -179,10 +175,10 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
         gridConfig.onCellClick = (e) => {
             if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("fmeRptType", "allowEditing", false);
+                e.component.columnOption("caType", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("fmeRptType", "allowEditing", true);
+                e.component.columnOption("caType", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
@@ -225,7 +221,7 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
                     $log.info('onValueChanged', args);
                     e.row.data.caType = args.value;
                     self.domain.relationDataEdited = true;
-                    let caType = this.caTypeList.find(item => item.type == args.value);
+                    let caType = self.caTypeList.find(item => item.type == args.value);
                     if (caType) {
                         e.row.data.description = caType.typeDesc;
                     } else {
@@ -302,7 +298,7 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
             "fmeTypeCaTypeRelRecord": this.selectedRelation,
             "businessUnit":           this.selectedRelation.businessUnit
         };
-        if (params.fmeTypeCaTypeRelRecord.fmeRptType) {
+        if (params.fmeTypeCaTypeRelRecord.caType) {
             this.fmeTypeRelCaTypeService.updateSaveFmeCaTypeRelRecord(params).then(data => {
                 if (data.message) {
                     if (data.message != 'DUPLICATE') {
@@ -311,7 +307,7 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.timeout(() => {
                                 let dataGrid = getGridInstance(this.gridContainer);
-                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "fmeRptType"));
+                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "caType"));
                             }, 100);
                         });
                     }
@@ -331,10 +327,9 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(this.gridContainer);
-                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "fmeRptType"));
+                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "caType"));
                 }, 0);
             });
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

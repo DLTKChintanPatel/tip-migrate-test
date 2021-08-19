@@ -1,9 +1,9 @@
-// LINT_TAG 779F0B1BF3B61539CEBA4804B155FCA1F0124A0089BB1BEF30C550FEAC62670F
+// LINT_TAG 9E65691823855F01D213BC042A830BF8A15A16205247458A30D40AE9A32038EE
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class LetterListController extends SupplierCommAdminController {
     constructor(letterListService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, supplierCommAdminService) {
@@ -67,14 +67,15 @@ class LetterListController extends SupplierCommAdminController {
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                var dataGrid = getGridInstance(this.gridContainer);
+                let dataGrid = getGridInstance(this.gridContainer);
                 this.supplierCommAdminService.commAdminData = e.data;
                 this.getLetterSetupDetails(this.supplierCommAdminService.commAdminData);
                 this.supplierCommAdminService.isLetterReadOnly = !(this.supplierCommAdminService.commAdminData.businessUnit == this.userData.businessUnit);
                 this.supplierCommAdminService.origIsLetterReadOnly = this.supplierCommAdminService.isLetterReadOnly;
-                this.navigateToHeader();
+                if (gridDoubleClick(e)) {
+                    this.navigateToHeader();
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.smLetterTypeGenericName );
@@ -112,7 +113,7 @@ class LetterListController extends SupplierCommAdminController {
                 "goalsMtsn":        rowData.goalsMtsn,
                 "closeMtsn":        rowData.closeMtsn
             };
-            this.supplierCommAdminService.getLetterSetupDetails(params)
+            this.supplierCommAdminService.getLetterSetupDetails(params, true)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {

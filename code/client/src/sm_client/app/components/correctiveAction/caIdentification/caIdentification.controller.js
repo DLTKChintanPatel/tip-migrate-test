@@ -1,4 +1,4 @@
-// LINT_TAG E285D7A994B45391880708BC6CEB85C5E3042A14A20F2F9073495188D943F542
+// LINT_TAG F974C7DAAA8071DEFAEE65A43A8ABCF4D2E13E70F1BB228EBA93CE15AC88DB56
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -157,6 +157,10 @@ class CaIdentificationController extends CorrectiveActionController {
             self.loadCAIdentificationData();
             self.showCaLinkedDocuments();
             //self.$state.go( 'app.correctiveaction.caidentification', {}, { "reload": true } );
+        });
+
+        $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
+            self.dataModified();
         });
 
         setTimeout(() => {
@@ -1955,6 +1959,7 @@ class CaIdentificationController extends CorrectiveActionController {
         $log.info("isElementValid");
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+                (element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') ||
                 (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.caRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
@@ -2661,7 +2666,7 @@ class CaIdentificationController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if ((!this.isFromCaUIConfig && ((this.caRecord && !this.caRecord.casn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
+                    if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
@@ -3168,11 +3173,23 @@ class CaIdentificationController extends CorrectiveActionController {
         return (this.stateParams && this.stateParams.isCreateFromOtherMod && this.stateParams.fromModule === 'NC');
     }
 
+    isCaCreatingFromFme() {
+        return (this.stateParams && this.stateParams.isCreateFromOtherMod && this.stateParams.fromModule === 'FME');
+    }
+
     initializeCaLinkedDocModFromNC() {
         let modLinkSn = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.modLinkSn');
         let modLinkNum = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.modLinkNum');
         let businessUnit = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.businessUnit');
         this.insertAssociateDocRec("NC", modLinkSn, modLinkNum, businessUnit);
+        this.caLinkedDocumentGridDataOrig = angular.copy(this.caLinkedDocumentGridData);
+    }
+
+    initializeCaLinkedDocModFromFME() {
+        let modLinkSn = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.modLinkSn');
+        let modLinkNum = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.modLinkNum');
+        let businessUnit = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.businessUnit');
+        this.insertAssociateDocRec("FME", modLinkSn, modLinkNum, businessUnit);
         this.caLinkedDocumentGridDataOrig = angular.copy(this.caLinkedDocumentGridData);
     }
 
@@ -3199,6 +3216,8 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.caLinkedDocumentGridDataOrig = angular.copy(data.linkedDocumentList);
                         if (this.isCaCreatingFromNc()) {
                             this.initializeCaLinkedDocModFromNC();
+                        } else if (this.isCaCreatingFromFme()) {
+                            this.initializeCaLinkedDocModFromFME();
                         }
                     }
                     getGridInstance(this.caLinkedDocumentGridContainer).refresh();
@@ -3208,6 +3227,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caLinkedDocumentGridDataOrig = [];
                 if (this.isCaCreatingFromNc()) {
                     this.initializeCaLinkedDocModFromNC();
+                } else if (this.isCaCreatingFromFme()) {
+                    this.initializeCaLinkedDocModFromFME();
                 }
                 let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
                 if (dataGrid) {
@@ -4241,6 +4262,9 @@ class CaIdentificationController extends CorrectiveActionController {
             case "CH":
                 this.createLinkedCaFromCHCallback(caRecord, selectedLetters);
                 break;
+            case "FME":
+                this.createLinkedCaFromFMECallback(caRecord, selectedLetters);
+                break;
             default:
                 break;
         }
@@ -4314,6 +4338,33 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 });
         }
+    }
+
+    createLinkedCaFromFMECallback(caRecord, selectedLetters) {
+        this.stateParams.caDataInfo.parentRecord.fmeTaskPlanRecordsForCaList.forEach(item => {
+            let foundItem = this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData.find(item1 => item1.fmeTaskPlanPk == item.fmeTaskPlanPk);
+            if (foundItem) {
+                foundItem.canumber = caRecord.canumber;
+            }
+        });
+        let request = {
+            "fmesn":              this.stateParams.caDataInfo.parentRecord.fmesn,
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "recordBusinessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit,
+            "fmeTaskPlans":       this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData,
+        };
+        return this.dataService.saveFmeTaskPlans(request).then(response => response.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                    if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                        this.$state.go('app.correctiveaction.cadiscrepancy');
+                    }
+                });
+            }
+        });
     }
 
     getCaRecordInfoAfterDescrpCreation() {
@@ -4461,7 +4512,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord && this.caType && this.caPwadmin) {
             let flag = this.caType[field] ? this.caType[field] : (this.caType.caTypeExt[field] ? this.caType.caTypeExt[field] : 'F');
             let pwadminFlag = this.caRecord.caStatus == 'CLS' ? this.caPwadmin.alwEditWoRevCls : this.caPwadmin.alwEditWoRev;
-            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit;
+            return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit || this.caRecord.caStatus == 'VD';
         } else {
             return true;
         }

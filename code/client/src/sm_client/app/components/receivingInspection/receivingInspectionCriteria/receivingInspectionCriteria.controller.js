@@ -1,4 +1,4 @@
-// LINT_TAG 5D134A1D7D56894DF4522C6087BBD0C1B993AD8B99B8C4F21829B11360A48C43
+// LINT_TAG A0231B786C30D288A01E87A6B830001C181D40E8FE053A3F248FB7BC5AF928EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,6 +11,7 @@ import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLev
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, initGridStateStoring } from '../../grid/grid.controller';
 import ReceivingInspectionController from '../receivingInspection.controller';
+import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
 
 var inputElem = null;
 
@@ -263,7 +264,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     setEditingStatus() {
         this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord;
         this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
-        this.fieldReadOnly = this.fieldReadOnly || lodash.get(this, "domain.riPwAdmin.insertCriteria", "F") == 'F' || this.getInspStatus() == 'W';
+        this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
     }
 
     loadCriteriaFromDomain() {
@@ -3624,6 +3625,24 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (!this.isNullOrUndefined(this.inspectionData.defectCodes)) {
             let defectCodeData = this.inspectionData.defectCodes.filter(item => item.defectCode == defectCode && item.businessUnit == businessUnit);
             return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+        }
+    }
+
+    openRecordMeasurementPopUp(rowIndex) {
+        let dataGrid = getGridInstance(this.RICriteriaGridContainer);
+        let row = dataGrid.getVisibleRows()[rowIndex];
+        openCritRecMeasurementPopUp(this, "RI", row.data.inspectionImage, JSON.parse(row.data.charDimensionProperties));
+    }
+
+    recordMeasurementPopUpOkClicked(value, charDimensionProperties) {
+        if (value != this.domain.currentSelectedRICriteria.measure) {
+            this.domain.currentSelectedRICriteria.measure = value != null ? value : null;
+            this.dataModified();
+            this.calculatePassFailQty(this.domain.currentSelectedRICriteria);
+        }
+        if (this.domain.currentSelectedRICriteria.charDimensionProperties != charDimensionProperties) {
+            this.domain.currentSelectedRICriteria.charDimensionProperties = charDimensionProperties;
+            this.dataModified();
         }
     }
 }

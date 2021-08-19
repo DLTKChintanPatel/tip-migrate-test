@@ -1,4 +1,4 @@
-// LINT_TAG 63CA0B2D2BBDC72B5326B5C58A48DEEB203C9FC7DF8761D73995DE501171C579
+// LINT_TAG CF3C645D88E639A95FE841505E882D5F1E68241694DD6A774003399D677E55FF
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -111,7 +111,16 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 this.setScreenViewOnly();
             }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.fmeSupplier.isReadOnly", false));
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isIdentificationViewOnly() {

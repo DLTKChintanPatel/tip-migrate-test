@@ -1,4 +1,4 @@
-// LINT_TAG 4FAFCFE89BF590D0D6FAD741DF0E0E1CBDE5FD565D9F171113246A36398CEF41
+// LINT_TAG 4D0AA9E16325FFB45952C9063C117951D9F34586435F064F5C699449D13AB810
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -97,8 +97,16 @@ class ApqProcessingController extends AdvProductQualityController {
                 if (this.isProcessingViewOnly()) {
                     this.setScreenViewOnly();
                 }
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.riskAssessmentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isProcessingViewOnly() {

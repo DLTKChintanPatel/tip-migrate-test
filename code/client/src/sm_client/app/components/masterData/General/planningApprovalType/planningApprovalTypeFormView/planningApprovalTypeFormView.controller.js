@@ -1,4 +1,4 @@
-// LINT_TAG 2A5637F1CD0C7007D02CBCA913890C59875759821A32F5FB53D2B9281353B08
+// LINT_TAG E320B072D8E858E3DDB88CF0729A5A49B249A5308D4923B8DD874E862FAAA025
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -269,14 +269,16 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             //TODO change datafields accordingly
             $.each(columns, (index, col) => {
                 if (col.dataField === 'approvalGroup') {
-                    // col.cellTemplate = (container, options) => {
-                    //     if (options.data.approvalGroup) {
-                    //         container.append(`${options.data.approvalGroup} `);
-                    //     } else {
-                    //         container.append(`${""} `);
-                    //     }
-                    //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
-                    // };
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.approvalGroup) {
+                            container.append(`${options.data.approvalGroup} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (!self.readOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }                        
+                    };
                     col.editCellTemplate = (container, options) => {
                         $('<div>')
                             .appendTo(container)
@@ -291,11 +293,13 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                                     self.gridValueChanged('approvalGroup', self.customEditField.approvalGroup);
                                 }
                             });
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                       style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click = "vm.openFindForm(${options.rowIndex})">`;
-                        template += `</i>`;
-                        container.append(self.$compile(template)(self.scope));
+                        if (!self.readOnly && (!options.data.businessUnit || options.data.businessUnit == self.userData.businessUnit)) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click = "vm.openFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            container.append(self.$compile(template)(self.scope));
+                        }
                     };
                     // col.editCellTemplate = (container, options) => {
                     //     let templtet = `<div class="row"><div class="col-sm-10"><input type="text" id="approvalGroup" class="form-control"`;
@@ -553,7 +557,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => {
                     this.focusGridApprovalGroupField();
-                    this.formMode = this.enums.FROM_MODE_BROWSE;
+                    d.reject(warningMessage);
                 });
             return d.promise();
         }
@@ -589,7 +593,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
                             this.focusGridApprovalGroupField();
-                            d.reject(warningMessage);
+                            d.reject(this.getVariMessage(warningMessage));
                         });
                 } else {
                     //this.curr.0

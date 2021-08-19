@@ -1,4 +1,4 @@
-// LINT_TAG 6940A928853317F4E8E39DA96EADA9752936543193C36DE033BBBCEFFA57E4B6
+// LINT_TAG FB8A707A9E726AB574A39F165F0EBA3FA6EA894523E065E0A19EADDC17BAFB56
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,6 +8,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import failureModeService from './failureMode.svc';
 import failureModeQuery from './failureModeQuery/failureModeQuery';
 import failureModeList from './failureModeList/failureModeList';
@@ -19,6 +20,7 @@ import 'angular-ui-sortable';
 let failureMode = angular.module('failuremode', [
     'ui.router',
     'ui.bootstrap',
+    messageDialogBox.name,
     failureModeQuery.name,
     failureModeList.name,
     failureModeFormView.name

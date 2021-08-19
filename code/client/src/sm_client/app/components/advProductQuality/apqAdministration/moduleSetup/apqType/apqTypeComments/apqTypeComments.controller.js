@@ -1,7 +1,8 @@
-// LINT_TAG 461B79A04D8FF4CE8C586556B952BD32B0B1A124B8673AC7FF52660BC05486CE
+// LINT_TAG 66A19315C33B7DCCFC5DF0CE6C684E21F7A7B02F5A2DD82D6355F8BBE97866C9
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../../../attachmentBar/attachmentBar';
 
 class ApqTypeCommentsController extends ApqTypeController {
     constructor(apqTypeCommentsService, dataService, $state, apqTypeDomain, $q, $scope, $timeout, apqTypeService, messageDialogBoxService) {
@@ -34,6 +35,7 @@ class ApqTypeCommentsController extends ApqTypeController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.apqTypeAttachmentSettings);
+        this.domain.allAttachmentBarSettings = [ this.apqTypeAttachmentSettings ];
     }
 
     saveApqTypeAttachment(attachmentGrp) {

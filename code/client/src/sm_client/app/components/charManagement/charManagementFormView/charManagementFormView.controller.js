@@ -1,4 +1,4 @@
-// LINT_TAG 93FC48F01950772D5486CEE08C72823FF5D3E23AAE11C771A5D0FEA38F8DC410
+// LINT_TAG CD9F9158021F51F59ACDEC794A0FA4360F07C2B57228752A22A866F88055A4F8
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -12,11 +12,13 @@ import { openProcessCodeFindForm } from '../../common/processCodeFindForm/proces
 import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import lodash, { find } from 'lodash';
+import GridController from './../../grid/grid.controller';
+import { initGridStateStoring, getToolBarConfig } from './../../grid/grid.controller';
+import lodash from 'lodash';
 
 class CharManagementFormViewController extends CharManagementController {
-    constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
-        super("charManagementFormView", charManagementService, dataService, $state, charManagementDomain, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
+        super("charManagementFormView", charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         $log.info("CharManagementFormViewController");
         this.scope = $scope;
         this.charManagementFormViewService = charManagementFormViewService;
@@ -24,9 +26,13 @@ class CharManagementFormViewController extends CharManagementController {
         this.dataService = dataService;
         this.timeout = $timeout;
         this.toggledOverlay = false;
-        this.loadData();
+        this.pageChanging = false;
         this.initUi();
+        this.loadDrawingFile();
         this.currentBubbleRecord = {};
+        this.charMangementCritListContainer = this.enums.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER;
+        this.charMangementCritListGenericName = this.enums.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME;
+        this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs(self);
 
         let self = this;
 
@@ -48,32 +54,40 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         self.scope.$on('CREATE_NEW', () => {
-            self.charManagementRecord = self.domain.currentSelectedRecord;
             self.initUi();
             self.loadFile(self);
         });
 
         self.scope.$on('SAVE_RECORD', () => {
+            if (self.charDimensionPaneVisible) {
+                self.updateCharDimProperties(self);
+                self.hideCharDimensionPanel();
+            }
             self.saveRecord(self.charManagementRecord);
         });
 
         self.scope.$on('RECORD_CHANGED', () => {
-            self.charManagementRecord = null;
-            self.timeout(() => {
-                self.initUi();
-                self.loadData();
-            }, 10);
+            self.initUi();
+            self.loadDrawingFile();
         });
     }
 
     initUi() {
-        this.timeout(() => {
-            this.initDropDownLists();
-            this.initEventListeners();
-            this.initBubbleCanvas();
-            this.initHeaderDrawer();
-            this.getAdditionalDropdownValues();
-        }, 10);
+        this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
+        this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
+        this.charManagementRecord.dateExpires = this.frmtDateToDateWithoutTime(this.charManagementRecord.dateExpires);
+        if (this.stage) {
+            this.stage.enableDOMEvents(false);
+        }
+        if (this.panZoomInstance) {
+            this.panZoomInstance.dispose();
+        }
+        this.initDropDownLists();
+        this.initEventListeners();
+        this.initBubbleCanvas();
+        this.initHeaderDrawer();
+        this.getAdditionalDropdownValues();
+        this.setViewOnly();
     }
 
     initEventListeners() {
@@ -99,7 +113,7 @@ class CharManagementFormViewController extends CharManagementController {
         let self = this;
         this.fileLoaded = false;
         this.zoomElement = document.querySelector(".pan");
-        this.instance = panzoom(this.zoomElement, {
+        this.panZoomInstance = panzoom(this.zoomElement, {
             "bounds":               true,
             "boundsPadding":        0.1,
             "maxZoom":              1,
@@ -110,8 +124,18 @@ class CharManagementFormViewController extends CharManagementController {
             "zoomDoubleClickSpeed": 1,
             "zoomSpeed":            0.050,
             "beforeMouseDown":      function(e) {
-                if (self.bubbleRightClicked) {
-                    self.bubbleRightClicked = false;
+                if (!self.bubbleClicked && e.layerX < 820 && self.charDimensionPaneVisible) {
+                    self.updateCharDimProperties(self);
+                    self.hideCharDimensionPanel();
+                }
+                if (e.button == 2 && (e.layerX < 820 || !self.charDimensionPaneVisible)) {
+                    if (self.bubbleRightClicked) {
+                        self.bubbleRightClicked = false;
+                        self.showAllListItem = true;
+                    } else {
+                        self.showAllListItem = false;
+                    }
+                    self.scope.$apply();
                     self.listElement.style.display = "block";
                     self.listElement.style.top = (e.layerY - 10) + "px";
                     self.listElement.style.left = (e.layerX) + "px";
@@ -122,30 +146,23 @@ class CharManagementFormViewController extends CharManagementController {
             }
         });
         this.scale = 2.5;
-        this.savedBlob = {};
-        this.bubbleElements = [];
-        this.newBubbleNo = 0;
+        this.attachmentSize = 300;
         this.fileName = "";
         this.currentBubbleId = -1;
         this.detectionParams = {};
         this.originalParams = {};
-        this.autoScans = [];
         this.combineMode = false;
         this.mergeLabel = this.vari[0].MERGE;
         this.bubblesToCombine = [];
+        this.autoScans = [];
         this.greyScaleParam = 100;
         this.whiteSpaceParam = 20;
-        this.manualMode = false;
-        this.autoScanOngoing = false;
         this.bubbleRightClicked = false;
+        this.showAllListItem = false;
         this.bubbleClicked = false;
         this.transform = {};
         this.cornerScale = .08;
         this.panRectangleCommand = null;
-        this.manualScanLabel = this.getVariMessage("MANUAL_MODE");
-        this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
-        this.domain.bubbleList = [];
-        this.domain.updatedBubbleList = [];
         this.charDimensionsList = [];
         this.currentBubbleRecord = null;
         this.currentBubbleRow = null;
@@ -154,6 +171,17 @@ class CharManagementFormViewController extends CharManagementController {
         this.charDimStage = new createjs.Stage("charDim");
         this.originalCanvas = document.getElementById("original");
 
+        if (!this.pageChanging) {
+            this.bubbleElements = [];
+            this.newBubbleNo = 0;
+            this.domain.bubbleList = [];
+            this.domain.updatedBubbleList = [];
+            this.manualMode = false;
+            this.autoScanOngoing = false;
+            this.manualScanLabel = this.getVariMessage("MANUAL_MODE");
+            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+        }
+
         this.critInstructionElement = {
             "id":         "critInstruction",
             "isReadOnly": false,
@@ -161,7 +189,7 @@ class CharManagementFormViewController extends CharManagementController {
             "bindValue":  "critInstruction"
         };
 
-        this.instance.on('transform', function(e) {
+        this.panZoomInstance.on('transform', function(e) {
             if (self.panRectangleCommand) {
                 let transform = e.getTransform();
                 self.panRectangleCommand.h = (screen.availHeight - 240) * self.cornerScale / transform.scale;
@@ -170,6 +198,12 @@ class CharManagementFormViewController extends CharManagementController {
                 self.panRectangleCommand.y = (-transform.y) * self.cornerScale;
                 self.panStage.update();
             }
+        });
+        this.panZoomInstance.on('panstart', function() {
+            $("#myLoadPanel").dxLoadPanel("instance").show();
+        });
+        this.panZoomInstance.on('panend', function() {
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
         });
     }
 
@@ -216,39 +250,39 @@ class CharManagementFormViewController extends CharManagementController {
         this.qtyTypeList = [ "", "P", "L" ];
         this.toleranceTypeList = [
             {
-                "id":   "ATT",
+                "id":   "A",
                 "name": this.getVariMessage("ATTRIBUTE")
             },
             {
-                "id":   "BIL",
+                "id":   "B",
                 "name": this.getVariMessage("BI_LATETERAL")
             },
             {
-                "id":   "UNI",
+                "id":   "U",
                 "name": this.getVariMessage("UNILATERAL")
             },
             {
-                "id":   "UMN",
+                "id":   "N",
                 "name": this.getVariMessage("UNILATERAL_MIN_ONLY")
             },
             {
-                "id":   "UMX",
+                "id":   "X",
                 "name": this.getVariMessage("UNILATERAL_MAX_ONLY")
             },
             {
-                "id":   "UMM",
+                "id":   "M",
                 "name": this.getVariMessage("UNILATERAL_MIN_MAX")
             },
             {
-                "id":   "TO",
+                "id":   "T",
                 "name": this.getVariMessage("TARGET_ONLY")
             },
             {
-                "id":   "DC",
+                "id":   "D",
                 "name": this.getVariMessage("DATA_COLLECTION")
             },
             {
-                "id":   "POS",
+                "id":   "P",
                 "name": this.getVariMessage("POSITION")
             }
         ];
@@ -275,12 +309,12 @@ class CharManagementFormViewController extends CharManagementController {
                 "fontSymbol": "}",
             },
             {
-                "name":       "Profile of a Surface",
+                "name":       "Profile: Surface",
                 "symbol":     "Æ",
                 "fontSymbol": "~",
             },
             {
-                "name":       "Profile of a Line",
+                "name":       "Profile: Line",
                 "symbol":     "Ç",
                 "fontSymbol": "!",
             },
@@ -315,14 +349,29 @@ class CharManagementFormViewController extends CharManagementController {
                 "fontSymbol": "%",
             },
             {
-                "name":       "Circular runout",
+                "name":       "Runout: Circle",
                 "symbol":     "Ý",
                 "fontSymbol": ";",
             },
             {
-                "name":       "Total runout",
+                "name":       "Runout: Total",
                 "symbol":     "Þ",
                 "fontSymbol": "\\",
+            },
+            {
+                "name":       "Diameter",
+                "symbol":     "À",
+                "fontSymbol": ":",
+            },
+            {
+                "name":       "Radius",
+                "symbol":     "R",
+                "fontSymbol": "R",
+            },
+            {
+                "name":       "Other",
+                "symbol":     "",
+                "fontSymbol": "",
             }
         ];
 
@@ -374,6 +423,7 @@ class CharManagementFormViewController extends CharManagementController {
         stageCanvas.width = self.originalCanvas.width;
         self.fileLoaded = true;
         self.stage = new createjs.Stage("demoCanvas");
+        self.stage.enableDOMEvents(true);
         let bitmap = new createjs.Bitmap(self.originalCanvas);
         self.stage.addChild(bitmap);
         let x, y, width, height, selectCommand;
@@ -422,9 +472,10 @@ class CharManagementFormViewController extends CharManagementController {
             height = 0;
         });
         self.stage.update();
-        $("#myLoadPanel").dxLoadPanel("instance").hide();
         if (self.charManagementRecord.gCharManagementPk && !self.toggledOverlay) {
             self.loadBubbles();
+        } else {
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
         }
     }
 
@@ -436,9 +487,7 @@ class CharManagementFormViewController extends CharManagementController {
             height = scan.height;
             width = scan.width;
         } else if (!x) {
-            this.autoScanOngoing = false;
-            $("#autoScanCircle").css("color", "red");
-            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+            this.stopAutoScan(false);
             this.scope.$apply();
             return;
         }
@@ -525,7 +574,7 @@ class CharManagementFormViewController extends CharManagementController {
         by = Math.max(by, 15);
         let self = this;
         let circle = new createjs.Shape();
-        if (this.detectionParams.bubbleState == "A") {
+        if (this.detectionParams.bubbleState != "N") {
             this.colorCircle(circle, "#5B9618");
         } else {
             this.colorCircle(circle, "#E50000");
@@ -540,17 +589,27 @@ class CharManagementFormViewController extends CharManagementController {
         container.addChild(circle);
         let text = this.prepareText(this.newBubbleNo, bx, by, '#ffffff', "20px Arial");
         container.addChild(text);
-        let newElement = {
-            'id':        this.newBubbleNo,
-            'value':     textVal,
-            'container': container,
-            'circle':    circle,
-            'text':      text,
-            'rectangle': rectangle,
-            'location':  this.detectionParams,
-            'rStatus':   'A'
-        };
-        this.bubbleElements.push(newElement);
+
+        let bubbleElement = this.getBubbleElement(this.newBubbleNo);
+        if (!bubbleElement) {
+            bubbleElement = {
+                'id':        this.newBubbleNo,
+                'value':     textVal,
+                'container': container,
+                'circle':    circle,
+                'text':      text,
+                'rectangle': rectangle,
+                'location':  this.detectionParams,
+                'rStatus':   'A',
+                'pageNo':    this.currentPage
+            };
+            this.bubbleElements.push(bubbleElement);
+        } else {
+            bubbleElement.container = container;
+            bubbleElement.rectangle = rectangle;
+            bubbleElement.text = text;
+        }
+
         let bubble = this.getBubble(this.newBubbleNo, this.domain.bubbleList);
         if (bubble && bubble.bubbleType == "H") {
             self.drawLinkedIcon(newElement, this.detectionParams.x + this.detectionParams.width - 10, this.detectionParams.y - 30);
@@ -558,7 +617,6 @@ class CharManagementFormViewController extends CharManagementController {
         this.stage.addChild(container);
         this.stage.update();
         this.detectionParams = {};
-        let bubbleElement = this.bubbleElements[this.bubbleElements.length - 1];
         container.on("mousedown", function (evt) {
             self.bubbleClicked = true;
             if (evt.nativeEvent.button == 0) {
@@ -574,33 +632,45 @@ class CharManagementFormViewController extends CharManagementController {
                     self.stage.update();
                 } else {
                     if (self.currentBubbleId != bubbleElement.id) {
-                        if (!self.charDimensionPaneVisible) {
-                            self.showCharDimensionPanel();
-                        } else {
-                            self.updateCharDimProperties(self);
-                        }
                         self.currentBubbleId = bubbleElement.id;
                         self.currentBubbleRecord = self.getBubble(bubbleElement.id, self.domain.bubbleList);
                         if (self.currentBubbleRecord) {
                             self.charDimensionsList = JSON.parse(self.currentBubbleRecord.charDimPropertiesString);
+                            if (self.charDimensionsList && self.isNullOrEmptyString(self.charDimensionsList[0].critCode)) {
+                                if (self.charDimensionsList.length > 1) {
+                                    let i = 1;
+                                    self.charDimensionsList.forEach(row => {
+                                        row.critCode += bubbleElement.id + "." + i;
+                                        i++;
+                                    });
+                                } else {
+                                    self.charDimensionsList[0].critCode = bubbleElement.id + "";
+                                }
+                                self.charDimEdited = true;
+                            }
                             self.currentBubbleRow = (self.charDimensionsList && self.charDimensionsList.length > 0) ?
                                 self.charDimensionsList[0] : {};
                             self.currentBubbleRowIndex = 0;
                         }
-                        self.charDimEnabled = self.currentBubbleRecord.bubbleState != "A";
+                        self.charDimEnabled = self.currentBubbleRecord.bubbleState == "N";
                         self.acceptEditLabel = self.charDimEnabled ? self.getVariMessage("ACCEPT") : self.getVariMessage("EDIT");
                         self.updateCharDim(self, self.currentBubbleRecord.bubbleTextString);
                         self.prepareHint(self, 1, self.charDimensionsList.length);
+                        if (!self.charDimensionPaneVisible) {
+                            self.showCharDimensionPanel();
+                        } else {
+                            self.updateCharDimProperties(self);
+                            self.scope.$apply();
+                        }
                     } else {
                         self.updateCharDimProperties(self);
                         self.hideCharDimensionPanel();
                     }
-
-                    self.scope.$apply();
                 }
             } else {
                 self.currentBubbleId = bubbleElement.id;
-                self.bubbleRightClicked = true;
+                let bubble = self.getBubble(bubbleElement.id, self.domain.bubbleList);
+                self.bubbleRightClicked = !self.isScreenReadOnly && bubble.bubbleState == 'N';
             }
         });
         if (self.autoScans.length > 0)  {
@@ -610,9 +680,7 @@ class CharManagementFormViewController extends CharManagementController {
                 self.cropAndDetect();
             }
         } else if (self.autoScanOngoing) {
-            self.autoScanOngoing = false;
-            $("#autoScanCircle").css("color", "red");
-            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+            self.stopAutoScan(false);
             this.scope.$apply();
         }
     }
@@ -654,41 +722,9 @@ class CharManagementFormViewController extends CharManagementController {
         let loadingTask = pdfjsLib.getDocument(typedarray);
         loadingTask.promise.then(function(pdf) {
             console.log('PDF loaded');
-
-            // Fetch the first page
-            let pageNumber = 1;
-            pdf.getPage(pageNumber).then(function(page) {
-                console.log('Page loaded');
-                self.scale = 3000 / page.getViewport().viewBox[3];
-
-                if (self.scale < 2) {
-                    self.greyScaleParam = 200;
-                    self.whiteSpaceParam = 35;
-                } else {
-                    self.scale = 2.5;
-                }
-
-                let viewport = page.getViewport({ "scale": self.scale });
-
-                // Prepare canvas using PDF page dimensions
-                let context = self.originalCanvas.getContext('2d');
-                self.originalCanvas.height = viewport.height;
-                self.originalCanvas.width = viewport.width;
-
-                // Render PDF page into canvas context
-                let renderContext = {
-                    "canvasContext": context,
-                    "viewport":      viewport
-                };
-                let renderTask = page.render(renderContext);
-
-                renderTask.promise.then(function () {
-                    console.log('Page rendered');
-                    //preparing easel canvus when pdf render complete
-                    self.initPanCanvas();
-                    self.prepareEaselCanvas();
-                });
-            });
+            self.totalPage = pdf.numPages;
+            self.pdf = pdf;
+            self.loadPage(1);
         }, function (reason) {
             console.error(reason);
         });
@@ -732,24 +768,28 @@ class CharManagementFormViewController extends CharManagementController {
         return text;
     }
 
-    autoScan() {
+    autoScan(pageChanged) {
         let self = this;
-        if (this.autoScanOngoing) {
-            this.autoScanOngoing = false;
-            $("#autoScanCircle").css("color", "red");
-            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
-            this.scope.$apply();
-        } else {
+        if (this.autoScanOngoing && !pageChanged) {
+            this.stopAutoScan(true);
+            return;
+        }
+        if (!pageChanged) {
             if (this.bubbleElements && this.bubbleElements.length > 0) {
-                this.removeBubbles(this.bubbleElements);
+                this.removeAllBubbles();
             }
             this.autoScanOngoing = true;
             this.autoScanLabel = this.getVariMessage("STOP_SCAN");
             $("#autoScanCircle").css("color", "green");
-            this.imageToAutoScan.load(self.originalCanvas.toDataURL('image/png'), function() {
-                self.imageToAutoScanLoaded(self);
-            });
+            if (this.currentPage != 1) {
+                this.currentPage = 2;
+                this.prevPage();
+                return;
+            }
         }
+        this.imageToAutoScan.load(self.originalCanvas.toDataURL('image/png'), function() {
+            self.imageToAutoScanLoaded(self);
+        });
     }
 
     imageToAutoScanLoaded() {
@@ -764,6 +804,9 @@ class CharManagementFormViewController extends CharManagementController {
         for (let i in segments) {
             let seg = segments[i];
             // Skip segments that are too small
+            if (seg.x1 > 2900) {
+                continue;
+            }
             if (seg.height >= 12) {
                 let newSeg = {
                     "x":             seg.x1 - 3,
@@ -915,7 +958,7 @@ class CharManagementFormViewController extends CharManagementController {
         rectangle.graphics.drawRect(0, 0, panCanvas.width, panCanvas.height);
         this.panStage.addChild(rectangle);
 
-        let transform = this.instance.getTransform();
+        let transform = this.panZoomInstance.getTransform();
         let panRectangle = new createjs.Shape();
         panRectangle.graphics.beginStroke("#FF7E82").setStrokeStyle(2);
         let rectHeight = (screen.availHeight - 240) * this.cornerScale / transform.scale;
@@ -940,8 +983,8 @@ class CharManagementFormViewController extends CharManagementController {
         const pressMoveFunc = function (event) {
             let width = (event.stageX - x) / self.cornerScale;
             let height = (event.stageY - y) / self.cornerScale;
-            transform = self.instance.getTransform();
-            self.instance.smoothMoveTo(transform.x - width, transform.y - height);
+            transform = self.panZoomInstance.getTransform();
+            self.panZoomInstance.smoothMoveTo(transform.x - width, transform.y - height);
         };
 
         panRectangle.addEventListener('pressmove', pressMoveFunc);
@@ -956,30 +999,33 @@ class CharManagementFormViewController extends CharManagementController {
                 "id":                "drawingNo",
                 "elementType":       "input",
                 "displayLabelID":    "DRAWING_NO",
+                "drawRedBorder":     true,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "drawingNo",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
-                "maxlength":         10,
+                "maxlength":         30,
             },
             {
                 "id":                "drawingRev",
                 "elementType":       "input",
                 "displayLabelID":    "DRAWING_REV",
+                "drawRedBorder":     true,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "drawingRev",
                 "width":             "col-md-12",
                 "ngChangeEventName": "dataModified",
-                "maxlength":         30,
+                "maxlength":         10,
             },
             {
                 "id":                "partNumber",
                 "elementType":       "searchableinput",
                 "displayLabelID":    "PART_NUMBER",
+                "drawRedBorder":     true,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
@@ -993,6 +1039,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "id":                "partRevision",
                 "elementType":       "input",
                 "displayLabelID":    "PART_REVISION",
+                "drawRedBorder":     true,
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
@@ -1305,10 +1352,8 @@ class CharManagementFormViewController extends CharManagementController {
         }
     }
 
-    loadData() {
+    loadDrawingFile() {
         let self = this;
-        this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
-        this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
         if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
             let params = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
@@ -1335,7 +1380,8 @@ class CharManagementFormViewController extends CharManagementController {
 
     loadBubbles() {
         let self = this;
-        if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
+        if (!this.objectIsEmpty(this.charManagementRecord)
+            && this.charManagementRecord.gCharManagementPk && !this.pageChanging) {
             let params = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit
@@ -1349,8 +1395,15 @@ class CharManagementFormViewController extends CharManagementController {
                             self.domain.bubbleList = data.bubblesList;
                             self.drawBubbles(self);
                         }
+                        $("#myLoadPanel").dxLoadPanel("instance").hide();
                     }
                 });
+        } else if (this.pageChanging) {
+            this.drawBubbles(this);
+            if (this.autoScanOngoing) {
+                this.autoScan(this.pageChanging);
+            }
+            this.pageChanging = false;
         }
     }
 
@@ -1475,14 +1528,14 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         for (let i = this.bubbleElements.length - 1; i >= 0; i--) {
-            if (this.bubbleElements[i].location.y > this.detectionParams.y
-                || (this.bubbleElements[i].location.y == this.detectionParams.y && this.bubbleElements[i].location.x > this.detectionParams.x)) {
-                let id = this.bubbleElements[i].id;
-                this.bubbleElements[i].id = id + 1;
-                this.bubbleElements[i].text.text = id + 1;
+            let bubbleElement = this.bubbleElements[i];
+            if (this.checkBubbleNoGreater(bubbleElement)) {
+                let id = bubbleElement.id;
+                bubbleElement.id = id + 1;
+                bubbleElement.text.text = id + 1;
                 this.bubbleUpdated(id, 1, false);
             } else {
-                this.newBubbleNo = this.bubbleElements[i].id + 1;
+                this.newBubbleNo = bubbleElement.id + 1;
                 break;
             }
         }
@@ -1500,7 +1553,8 @@ class CharManagementFormViewController extends CharManagementController {
             "bubbleState":          "N",
             "bubbleTextString":     text,
             "businessUnit":         this.userData.businessUnit,
-            "rStatus":              "A"
+            "rStatus":              "A",
+            "pageNo":               this.currentPage
         };
         bubble.charDimPropertiesString = this.initCharDimProperties(text);
         this.domain.bubbleList.push(bubble);
@@ -1511,19 +1565,18 @@ class CharManagementFormViewController extends CharManagementController {
 
     drawBubbles(self) {
         self.domain.bubbleList.forEach(bubble => {
-            self.timeout(() => {
-                this.newBubbleNo = bubble.bubbleNo;
+            if (bubble.pageNo == self.currentPage && bubble.rStatus == "A") {
+                self.newBubbleNo = bubble.bubbleNo;
                 let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
                 self.detectionParams = bubbleLocation;
                 self.detectionParams.bubbleState = bubble.bubbleState;
                 self.postDetection(bubble.bubbleTextString, true);
-            }, 10);
+            }
         });
     }
 
     removeBubbles(removeList) {
         this.listElement.style.display = "none";
-
         this.bubbleElements.sort(function(a, b) {
             return a.id - b.id;
         });
@@ -1547,7 +1600,12 @@ class CharManagementFormViewController extends CharManagementController {
             if (findIndex > -1) {
                 this.stage.removeChild(bubble.rectangle);
                 this.stage.removeChild(bubble.container);
-                bubble.rStatus = 'I';
+                removeIndexList.push(i);
+                this.bubbleUpdated(bubble.id, 0, true);
+                decr++;
+            } else if (bubble.rStatus == 'I') {
+                this.stage.removeChild(bubble.rectangle);
+                this.stage.removeChild(bubble.container);
                 removeIndexList.push(i);
                 this.bubbleUpdated(bubble.id, 0, true);
                 decr++;
@@ -1557,6 +1615,9 @@ class CharManagementFormViewController extends CharManagementController {
                 bubble.text.text = bubble.id;
             }
         }
+        removeIndexList.sort(function(a, b) {
+            return b - a;
+        });
         removeIndexList.forEach(b => {
             this.bubbleElements.splice(b, 1);
         });
@@ -1606,6 +1667,8 @@ class CharManagementFormViewController extends CharManagementController {
             } else {
                 this.domain.updatedBubbleList.push(lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]));
             }
+            let index = this.bubbleElements.findIndex(b => b.id == id && b.rStatus == 'I');
+            this.bubbleElements.splice(index, 1);
         }
     }
 
@@ -1613,12 +1676,13 @@ class CharManagementFormViewController extends CharManagementController {
         if (this.toggledOverlay) {
             this.toggledOverlay = false;
             if (this.charManagementRecord.gCharManagementPk) {
+                $("#myLoadPanel").dxLoadPanel("instance").show();
                 this.loadBubbles();
             }
         } else {
             this.toggledOverlay = true;
             this.reset();
-            this.loadData();
+            this.loadDrawingFile();
             this.initHeaderDrawer();
         }
     }
@@ -1646,7 +1710,7 @@ class CharManagementFormViewController extends CharManagementController {
                     "rowText":            row,
                     "critCode":           "",
                     "characteristic":     this.parseCharecteristics(row),
-                    "toleranceType":      "",
+                    "toleranceType":      "T",
                     "multi":              this.parseMulti(row),
                     "valueType":          "V",
                     "UoM":                "",
@@ -1657,6 +1721,9 @@ class CharManagementFormViewController extends CharManagementController {
                     "target":             this.parseTarget(row),
                     "bilateralTolerance": this.parseTolerance(row)
                 };
+                if (propertyRow.characteristic == '#') {
+                    propertyRow.toleranceType = 'P';
+                }
                 charDimList.push(propertyRow);
             }
         });
@@ -1665,6 +1732,7 @@ class CharManagementFormViewController extends CharManagementController {
 
     updateCharDimProperties(self) {
         if (self.charDimEdited) {
+            self.charDimEdited = false;
             self.charDimensionsList[self.currentBubbleRowIndex] = self.currentBubbleRow;
             self.currentBubbleRecord.charDimPropertiesString = JSON.stringify(self.charDimensionsList);
             if (self.charDimTextEdited) {
@@ -1681,7 +1749,6 @@ class CharManagementFormViewController extends CharManagementController {
             } else {
                 self.domain.updatedBubbleList.push(lodash.cloneDeep(self.currentBubbleRecord));
             }
-            self.charDimEdited = false;
         }
     }
 
@@ -1695,10 +1762,14 @@ class CharManagementFormViewController extends CharManagementController {
         let textList = text.split('\n');
         textList.pop();
         let index = 1;
+
+        self.charDimHeight = 25;
         textList.forEach(t => {
             self.currentBubbleRow.rowText = text;
             self.addTextToCharDim(self, t, index++);
         });
+        let charDimCanvas = document.getElementById("charDim");
+        charDimCanvas.style.height = Math.max(200, self.charDimHeight + 50) + "px";
         self.charDimStage.update();
     }
 
@@ -1707,8 +1778,7 @@ class CharManagementFormViewController extends CharManagementController {
         html.id = 'charDimText';
         html.innerHTML = self.prepareGdtSymbol(text);
         html.contentEditable = true;
-        html.style.height = '25px';
-        html.style.width =  text.length * 12 + "px";
+        html.style.width =  "330px";
         html.style.position = "absolute";
         html.style.top = '20px';
         html.style.left = '20px';
@@ -1719,7 +1789,6 @@ class CharManagementFormViewController extends CharManagementController {
             if (self.charDimEnabled) {
                 let updatedText = self.replaceSpanTags(html.innerHTML);
                 self.dataModified();
-                html.style.width = updatedText.length * 12 + "px";
                 self.charDimTextEdited = true;
                 self.parseFromUpdatedText(self, updatedText);
                 self.scope.$apply();
@@ -1742,7 +1811,8 @@ class CharManagementFormViewController extends CharManagementController {
 
         let gg = new createjs.DOMElement(html);
         gg.x = 20;
-        gg.y = 25 * index;
+        gg.y = self.charDimHeight;
+        self.charDimHeight += Math.ceil(text.length / 35) * 25;
         self.charDimStage.addChild(gg);
     }
 
@@ -1784,7 +1854,9 @@ class CharManagementFormViewController extends CharManagementController {
         for (let i = 0; i < text.length; i++) {
             let findIndex = this.charDropDownList.findIndex(c => c.symbol == text[i]);
             if (findIndex > -1) {
-                return this.charDropDownList[findIndex].fontSymbol;
+                if (this.charDropDownList[findIndex].fontSymbol != "R") {
+                    return this.charDropDownList[findIndex].fontSymbol;
+                }
             }
         }
         return "";
@@ -1859,7 +1931,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.charDimStage.removeChild(self.hintContainer);
             self.charDimStage.update();
         }
-        let text = self.prepareText("Dimension " + index + " of " + length, 250, 140, '#808080', 'middle', "10 px Arial");
+        let text = self.prepareText("Dimension " + index + " of " + length, 250, Math.max(self.charDimHeight, 140), '#808080', 'middle', "10 px Arial");
         self.hintContainer = new createjs.Container();
         self.hintContainer.x = 0;
         self.hintContainer.y = 0;
@@ -1868,11 +1940,22 @@ class CharManagementFormViewController extends CharManagementController {
         self.charDimStage.update();
     }
 
+    deleteBubble() {
+        this.removeBubbles();
+        this.hideCharDimensionPanel();
+    }
+
     bubbleAcceptEdit() {
         let self = this;
         let bubble = self.getBubbleElement(self.currentBubbleId);
 
         if (self.charDimEnabled) {
+            if (self.isNullOrEmptyString(self.currentBubbleRow.critCode)) {
+                let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
+                message = message.replace("%1%", this.getVariMessage("CRITERIA_CODE"));
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             self.charDimEdited = true;
             self.currentBubbleRecord.bubbleState = "A";
             if (bubble) {
@@ -1884,12 +1967,13 @@ class CharManagementFormViewController extends CharManagementController {
             self.hideCharDimensionPanel();
         } else {
             self.charDimEnabled = true;
+            self.charDimEdited = true;
+            self.currentBubbleRecord.bubbleState = "N";
             self.acceptEditLabel = this.getVariMessage("ACCEPT");
             if (bubble) {
                 self.colorCircle(bubble.circle, '#E50000');
                 self.stage.update();
             }
-            self.scope.$apply();
         }
     }
 
@@ -1904,6 +1988,7 @@ class CharManagementFormViewController extends CharManagementController {
         $('#tab_identification').addClass("col-md-8");
         $('#charDimensionPane').addClass("col-md-4");
         $('#charDimensionPane').addClass("char-dimension-pane-active");
+        this.scope.$apply();
     }
 
     hideCharDimensionPanel() {
@@ -1917,9 +2002,11 @@ class CharManagementFormViewController extends CharManagementController {
         $('#charDimensionPane').removeClass("char-dimension-pane-active");
         $('#tab_identification').addClass("col-md-12");
         $('#charDimensionPane').addClass("char-dimension-pane");
+        this.scope.$apply();
     }
 
     resetBubbles() {
+        let deferred = this.$q.defer();
         let self = this;
         this.domain.updatedBubbleList = [];
         this.domain.bubbleList.forEach(b => {
@@ -1927,9 +2014,11 @@ class CharManagementFormViewController extends CharManagementController {
             self.domain.updatedBubbleList.push(b);
         });
         this.saveRecord(this.charManagementRecord).then(() => {
-            self.initUi();
-            self.loadData();
+            self.clearBubbles();
+            self.stage.update();
+            deferred.resolve();
         });
+        return deferred.promise;
     }
 
     mapToHeaderField() {
@@ -2001,19 +2090,357 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     complete() {
-        angular.element("#completeModal").modal("show");
+        let message = this.preCompleteValidations();
+        if (this.isNullOrEmptyString(message)) {
+            angular.element("#completeModal").modal("show");
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    angular.element("#defaultPopUpModal").modal("show");
+                });
+        }
     }
 
     completeOk(moduleType) {
+        let self = this;
         let params = {
-            "charManagementPk": this.charManagementRecord.gCharManagementPk,
-            "businessUnit":     this.charManagementRecord.businessUnit,
-            "moduleType":       moduleType
+            "charManagement": this.charManagementRecord,
+            "newRecord":      false,
+            "businessUnit":   this.userData.businessUnit,
+            "bubbles":        this.domain.bubbleList,
+            "moduleType":     moduleType
         };
         this.charManagementFormViewService.completeCharManagement(params)
             .then(data => {
-
+                if (data.message) {
+                    let message = self.getVariMessage(data.message);
+                    if (data.failedBubbleNo) {
+                        message = message.replace("%1%", data.failedBubbleNo);
+                    }
+                    self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.criteriaList = data.riCriteriaList ? data.riCriteriaList : [];
+                    self.criteriaList = data.ipCriteriaList ? data.ipCriteriaList : self.criteriaList;
+                    self.saveDataCompleted(data.charManagement, false);
+                    angular.element("#criteriaListModal").modal("show");
+                    self.setViewOnly();
+                    if (self.criteriaList.length > 0 && data.criteriaToBubbleMap) {
+                        self.addCriteriaVisibleAttachments(self.criteriaList, data.criteriaToBubbleMap, moduleType);
+                    }
+                }
+                if (data.bubbles && data.bubbles.length > 0) {
+                    self.clearBubbles();
+                    self.domain.bubbleList = data.bubbles;
+                    self.drawBubbles(self);
+                }
             });
+    }
+
+    getCharManagementCritListGridConfigs() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.charManagementFormViewService.getCritListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.charMangementCritListContainer, self.charMangementCritListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.charMangementCritListContainer, self.charMangementCritListGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    setViewOnly() {
+        this.isScreenReadOnly = false;
+        if (this.charManagementRecord.isComplete == "T" || !this.domain.userHasEditAccess) {
+            this.setScreenViewOnly([ this.charManageDrawerView ]);
+            this.isScreenReadOnly = true;
+        }
+    }
+
+    clearBubbles() {
+        this.bubbleElements.forEach(element => {
+            this.stage.removeChild(element.rectangle);
+            this.stage.removeChild(element.container);
+        });
+        this.domain.bubbleList = [];
+        this.bubbleElements = [];
+        this.domain.updatedBubbleList = [];
+    }
+
+    preCompleteValidations() {
+        if (this.checkIfInspectionTypesEmpty()) {
+            return "NONE_OF_INSPECTION_TYPES_SELECTED";
+        }
+        if (this.checkIfNoMethodSpecified()) {
+            return "PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING";
+        }
+        if (this.checkIfNoQuantityOrPercentageSpecified()) {
+            if (this.charManagementRecord.planCode == 'F') {
+                return "SPECIFY_A_VALID_SAMPLING_QUANTITY";
+            } else {
+                return "SPECIFY_A_VALID_SAMPLING_PERCENTAGE";
+            }
+        }
+    }
+
+    resetCanvasSize() {
+        this.listElement.style.display = "none";
+        let transform  = this.panZoomInstance.getTransform();
+        this.panZoomInstance.smoothZoom(transform.x, transform.y, .5 / transform.scale);
+        this.panZoomInstance.smoothMoveTo(0, 0);
+    }
+
+    compareDrawings(existingBubbles) {
+        let self = this;
+        if (existingBubbles && existingBubbles.length > 0) {
+            existingBubbles.forEach(b => {
+                let element = self.bubbleElements.find(elem => elem.value == b.bubbleTextString);
+                if (element) {
+                    let location = JSON.parse(b.bubbleLocationString);
+                    if (self.checkIfOverlap(element.location, location)) {
+                        self.colorCircle(element.circle, '#5B9618');
+                    }
+                }
+            });
+            self.stage.update();
+        }
+    }
+
+    addCriteriaVisibleAttachments(criteriaList, criteriaToBubbleMap, moduleType) {
+        let self = this;
+        let promiseList = [];
+        criteriaList.forEach(criteria => {
+            let bubbleNo = criteriaToBubbleMap[criteria.critCode];
+            if (bubbleNo) {
+                let bubble = self.getBubble(bubbleNo, self.domain.bubbleList);
+                let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
+                let bufferCanvas = document.getElementById('cropped');
+                let bufferContext = bufferCanvas.getContext('2d');
+                bufferCanvas.width = self.attachmentSize * self.scale;
+                bufferCanvas.height = self.attachmentSize * self.scale;
+                bufferContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
+                let x = Math.max((bubbleLocation.x + bubbleLocation.width / 2) - 0.5 * self.attachmentSize * self.scale, 0);
+                let y = Math.max((bubbleLocation.y + bubbleLocation.height / 2) - 0.5 * self.attachmentSize * self.scale, 0);
+                bufferContext.drawImage(self.originalCanvas, x - 1, y - 1,
+                    bufferCanvas.width, bufferCanvas.height, 0, 0, bufferCanvas.width, bufferCanvas.height);
+                promiseList.push(self.saveAttachment(self, bufferCanvas, moduleType, criteria));
+            }
+        });
+        Promise.all(promiseList)
+            .then(()=>{
+                let params = {
+                    "ipCriteriaList": moduleType == "IP" ? criteriaList : null,
+                    "riCriteriaList": moduleType == "RI" ? criteriaList : null,
+                    "businessUnit":   this.userData.businessUnit
+                };
+                this.charManagementFormViewService.updateCriteriaListAttachments(params).then(data =>{
+                    if (data.message) {
+                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            });
+    }
+
+    saveAttachment(self, bufferCanvas, moduleType, criteria) {
+        let deferred = this.$q.defer();
+        bufferCanvas.toBlob((blob) => {
+            let file = new File([ blob ], criteria.critCode + ".jpg", { "type": "image/jpeg" });
+            let attachParams = {
+                "attachmentFile": file,
+                "moduleType":     moduleType,
+                "updateKind":     "Insert",
+                "filename":       criteria.critCode + ".jpg",
+                "storeFile":      "T",
+                "businessUnit":   criteria.businessUnit,
+                "storeDoc":       "F",
+                "proprietary":    "T",
+                "docViewed":      "F",
+                "reuseAttachGrp": false,
+                "isDmTemplate":   false
+            };
+            return self.dataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams) // using dataService to enable the loading screen
+                .then(response => {
+                    if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
+                        criteria.attachmentGrpViewable = response.data.attachmentGrp;
+                    } else if (response.data.message) {
+                        let message = this.getVariMessage(response.data.message);
+                        self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    deferred.resolve();
+                });
+        });
+        return deferred.promise;
+    }
+
+    checkIfInspectionTypesEmpty() {
+        let result = false;
+        if ("F" == this.charManagementRecord.firstarticle && "F" == this.charManagementRecord.lotByLot &&
+            "F" == this.charManagementRecord.periodicInsp && "F" == this.charManagementRecord.engineering &&
+            "F" == this.charManagementRecord.sourceInsp) {
+            result = true;
+        }
+        return result;
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.charManagementRecord.planCode ? true : false;
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.charManagementRecord.planCode == 'F' || this.charManagementRecord.planCode == '%') && (!this.charManagementRecord.percentQty || this.charManagementRecord.percentQty < 1 || Math.ceil(this.charManagementRecord.percentQty) != this.charManagementRecord.percentQty);
+    }
+
+    completeDisabled() {
+        return this.domain.recordEdited || this.isScreenReadOnly || !this.domain.bubbleList
+            || this.domain.bubbleList.length == 0 || !this.checkAllBubbleAccepted();
+    }
+
+    checkAllBubbleAccepted() {
+        let index = this.domain.bubbleList.findIndex(b => b.bubbleState == "N" && b.bubbleType != "H");
+        return index == -1;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
+
+    loadPage(pageNumber) {
+        let self = this;
+        this.pdf.getPage(pageNumber).then(function(page) {
+            let testViewport = page.getViewport({ "scale": 1 });
+
+            if (testViewport.height < 750 && testViewport.width < 1150) {
+                self.messageDialogBoxService.show(self.getVariMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.cancelChanges();
+                $("#myLoadPanel").dxLoadPanel("instance").hide();
+                return;
+            }
+
+            console.log('Page loaded');
+            self.scale = 3000 / page.getViewport().viewBox[3];
+
+            if (self.scale < 2) {
+                self.greyScaleParam = 200;
+                self.whiteSpaceParam = 35;
+            } else {
+                self.scale = 2.5;
+            }
+
+            let viewport = page.getViewport({ "scale": self.scale });
+
+            // Prepare canvas using PDF page dimensions
+            let context = self.originalCanvas.getContext('2d');
+            self.originalCanvas.height = viewport.height;
+            self.originalCanvas.width = viewport.width;
+
+            // Render PDF page into canvas context
+            let renderContext = {
+                "canvasContext": context,
+                "viewport":      viewport
+            };
+            let renderTask = page.render(renderContext);
+
+            renderTask.promise.then(function () {
+                console.log('Page rendered');
+                self.currentPage = pageNumber;
+                self.pageLabel = "Page " + self.currentPage + " of " + self.totalPage;
+                //preparing easel canvus when pdf render complete
+                self.initPanCanvas();
+                self.prepareEaselCanvas();
+                self.scope.$apply();
+            });
+        });
+    }
+
+    allowPrevPage() {
+        return this.currentPage > 1;
+    }
+
+    allowNextPage() {
+        return this.currentPage < this.totalPage;
+    }
+
+    prevPage() {
+        this.pageChanging = true;
+        this.initUi();
+        this.loadPage(this.currentPage - 1);
+    }
+
+    nextPage() {
+        this.pageChanging = true;
+        this.initUi();
+        this.loadPage(this.currentPage + 1);
+    }
+
+    checkBubbleNoGreater(bubbleElement) {
+        if (bubbleElement.pageNo != this.currentPage) {
+            return bubbleElement.pageNo > this.currentPage;
+        }
+        if (bubbleElement.location.y > this.detectionParams.y) {
+            return true;
+        }
+        return (bubbleElement.location.y == this.detectionParams.y
+            && bubbleElement.location.x > this.detectionParams.x);
+    }
+
+    stopAutoScan(forced) {
+        if (forced || this.currentPage == this.totalPage) {
+            this.autoScanOngoing = false;
+            $("#autoScanCircle").css("color", "red");
+            this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+        } else {
+            this.nextPage();
+        }
+    }
+
+    removeAllBubbles() {
+        let self = this;
+        this.bubbleElements.forEach(bubble => {
+            self.stage.removeChild(bubble.rectangle);
+            self.stage.removeChild(bubble.container);
+        });
+        this.domain.bubbleList.forEach(bubble => {
+            self.bubbleUpdated(bubble.bubbleNo, 0, true);
+        });
+        this.bubbleElements = [];
+        this.stage.update();
     }
 }
 
