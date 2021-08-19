@@ -1,4 +1,4 @@
-// LINT_TAG 90A421D147C1AA10A4705B616FD23D8FD204100F8CA2E08932BF7D3ABDC51ACF
+// LINT_TAG A6146E4A8CF1E0B3EA49A34E05122CA126285113151D3331D02AA884060F584B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -23,8 +25,8 @@ public class FaiDTO extends BaseDTO {
     private String partNumber;
     private String partRevision;
     private String operationCode;
-    @JsonSerialize(using= UTCDateSerializer.class)
-    @JsonDeserialize(using= UTCDateDeserializer.class)
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date firstDate;
     private String forceFiOnNextR;
     private Long ipFirstRecptId;
@@ -59,8 +61,8 @@ public class FaiDTO extends BaseDTO {
     private Long faiScopeAttachGrp;
     private String isFaiScopeTextRevised;
     private String isFaiAttachmentRevised;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date configEffectiveDate;
     private String designChange;
     private String mfgSources;

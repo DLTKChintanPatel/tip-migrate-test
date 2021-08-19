@@ -1,4 +1,4 @@
-// LINT_TAG 29D7041B517187CAAC38194105A5B31CC475B16638C1E4D49CCB72C25CB491F0
+// LINT_TAG 581026BFB265181E655FD78143ADF29C9091F03788C12B44B7E398A36D3F9E1D
 package com.tiptech.tipqaservices.service;
 
 
@@ -897,6 +897,7 @@ public class ComplaintHandlingReportService {
         ComplaintHandlingDTO chData = complaintHandlingService.getChRecord(aRequest);
 
         ChIdentification chRecord = chData.getChRecord();
+        timeZoneConvertService.convertTimeZoneForChIdentification(chRecord,  req.getBusinessUnit());
 
         String webAppContextPath = context.getRealPath("");
         String fileForLabels =
@@ -1452,6 +1453,10 @@ public class ComplaintHandlingReportService {
         StringBuilder sb = null;
 
         List<ChProcessListResultDTO> chList = complaintHandlingDAO.getChProcessListResults(req.getBusinessUnit(), req.getChList(), sb);
+        String buTimeZoneInfo = userInfo.getTimeZoneInfo().getTimeZone();
+        for(ChProcessListResultDTO chRecord : chList) {
+            chRecord.setDateCreate(dateUtils.convertToBuTimeZone(chRecord.getDateCreate(), buTimeZoneInfo));
+        }
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
 
         if (sb != null) {

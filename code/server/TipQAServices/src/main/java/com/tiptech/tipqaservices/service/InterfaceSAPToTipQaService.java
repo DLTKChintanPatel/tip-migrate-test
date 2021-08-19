@@ -1,4 +1,4 @@
-// LINT_TAG 76D4A23C09E508AD55EA4547EEFF2EB9EA300F54879F575B41430ABA95CC1AA2
+// LINT_TAG FF8277FA8A3CF360FEE15AF7DEE47A3564A4C747F2CC44270BA823977D481384
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -926,7 +926,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private Date parseDateFromJSON(String dateString, String interfaceTimeZoneId) {
+    private Date parseDateFromJSON(String dateString) {
         if(isNullorEmpty(dateString)) {
             return null;
         }
@@ -935,8 +935,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Matcher matcher = pattern.matcher(dateString);
         if(matcher.find()) {
             date = new Date(Long.valueOf(matcher.group()));
-            date = dateUtils.convertTimeZone(date, interfaceTimeZoneId, EnumTypes.TIMEZONE_ID.UTC.getValue());
         }
+        return date;
+    }
+
+    private Date parseDateFromJSON(String dateString, String interfaceTimeZoneId) {
+        Date date = parseDateFromJSON(dateString);
+        date = dateUtils.convertToUTCTimezone(date, interfaceTimeZoneId);
         return date;
     }
 
@@ -950,13 +955,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPoLineItem.setSupplier(poLineObject.get("Emlif").asText());
         stgPoLineItem.setContractHeader(poLineObject.get("Konnr").asText());
         stgPoLineItem.setContractLineItem(poLineObject.get("Ktpnr").asLong());
-        stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText(), interfaceTimeZoneId));
+        stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
         stgPoLineItem.setInspRequired("X".equalsIgnoreCase(poLineObject.get("Insmk").asText()) ? "T" : "F");
         stgPoLineItem.setHostOrganization(poLineObject.get("Werks").asText());
         stgPoLineItem.setShipmentQty(poLineObject.get("Menge").asLong());
-        stgPoLineItem.setDateMrpNeeded(parseDateFromJSON(poLineObject.get("Slfdt").asText(), interfaceTimeZoneId));
-        stgPoLineItem.setDateOrgPromised(parseDateFromJSON(poLineObject.get("Eindt").asText(), interfaceTimeZoneId));
-        stgPoLineItem.setProcessDate(parseDateFromJSON(poLineObject.get("Bedat").asText(), interfaceTimeZoneId));
+        stgPoLineItem.setDateMrpNeeded(parseDateFromJSON(poLineObject.get("Slfdt").asText()));
+        stgPoLineItem.setDateOrgPromised(parseDateFromJSON(poLineObject.get("Eindt").asText()));
+        stgPoLineItem.setProcessDate(parseDateFromJSON(poLineObject.get("Bedat").asText()));
         stgPoLineItem.setTransType(getTransType(poLineObject.get("Loekz").asText()));
         stgPoLineItem.setPurchaseType(poLineObject.get("Bsart").asText());
         stgPoLineItem.setPurchaseHeaderText(poLineObject.get("Hdrtxt").asText());
@@ -1045,7 +1050,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private StgReceiver populateReceiverFromJSON(JsonNode receiverObject, AgentInfoDTO agentInfo, String interfaceTimeZoneId) { //NOPMD
+    private StgReceiver populateReceiverFromJSON(JsonNode receiverObject, AgentInfoDTO agentInfo) {
         StgReceiver stgReceiver = new StgReceiver();
         stgReceiver.generateDefaultValues(agentInfo);
         stgReceiver.setReceiverNum(receiverObject.get("Mblnr").asText());
@@ -1057,7 +1062,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgReceiver.setCommRefNum(receiverObject.get("CommRefNum").asText());
         stgReceiver.setInspRequired(receiverObject.get("Qmatv").asText());
         stgReceiver.setLotQty(getJsonNodeAsBigDecimal(receiverObject.get("Menge")));
-        stgReceiver.setDateRec(parseDateFromJSON(receiverObject.get("Bldat").asText(), interfaceTimeZoneId));
+        stgReceiver.setDateRec(parseDateFromJSON(receiverObject.get("Bldat").asText()));
         stgReceiver.setPurchPrice(getJsonNodeAsBigDecimal(receiverObject.get("Netpr")));
         stgReceiver.setLocation(receiverObject.get("Lgort").asText());
         stgReceiver.setUnitOfMeasure(receiverObject.get("Meins").asText());
@@ -1105,7 +1110,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                     ArrayNode hostReceivers = getHostRecords(restService, url, logDTO);
                     List<JsonNode> hostReceiverList = sortJSONByDate(hostReceivers, "Bldat", null, interfaceTimeZoneId);
                     for(JsonNode hostReceiver : hostReceiverList) {
-                        StgReceiver stgReceiver = populateReceiverFromJSON(hostReceiver, agentInfo, interfaceTimeZoneId);
+                        StgReceiver stgReceiver = populateReceiverFromJSON(hostReceiver, agentInfo);
                         stgReceiver.setHostOrganization(plantCode);
                         stgReceiver.setHostLastImportDate(hostLastImportDate);
 
@@ -1203,12 +1208,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private StgReceiverDates populateReceiverDatesFromJSON(JsonNode receiverDateObject, StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
-        String interfaceTimezoneInfo = getInterfaceTimeZoneId(agentInfo);
         StgReceiverDates stgReceiverDates = new StgReceiverDates();
         stgReceiverDates.generateDefaultValues(agentInfo);
         stgReceiverDates.setReceiverNum(stgReceiver.getReceiverNum());
-        stgReceiverDates.setDateOrgPromised(parseDateFromJSON(receiverDateObject.get("Slfdt").asText(), interfaceTimezoneInfo));
-        stgReceiverDates.setScheduleDate(parseDateFromJSON(receiverDateObject.get("Eindt").asText(), interfaceTimezoneInfo));
+        stgReceiverDates.setDateOrgPromised(parseDateFromJSON(receiverDateObject.get("Slfdt").asText()));
+        stgReceiverDates.setScheduleDate(parseDateFromJSON(receiverDateObject.get("Eindt").asText()));
         stgReceiverDates.setLotQty(getJsonNodeAsBigDecimal(receiverDateObject.get("Menge")));
         stgReceiverDates.setShipmentNum(1L);
         stgReceiverDates.setHostLastImportDate(stgReceiver.getHostLastImportDate());

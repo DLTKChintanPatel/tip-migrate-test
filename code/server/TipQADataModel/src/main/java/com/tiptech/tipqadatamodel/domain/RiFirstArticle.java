@@ -1,4 +1,4 @@
-// LINT_TAG 5212D379FBA88F8F258BD5AA98659B7A2CA2B71E736B20B204513896F4C86325
+// LINT_TAG 32EDB80CF11EDECA605879661E8FFF1DCD868A117DEE7E06EA9150C9B13C2FDA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -47,8 +47,8 @@ public class RiFirstArticle  extends DomainBase {
      private String poNumber;
      private String faiComplete;
      private String completedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateCompleted;
      private String hardCopy;
      private String reasonForReactivation;

@@ -1,13 +1,11 @@
-// LINT_TAG BC4AD538C8DC9E5468DE64A83D72FB31DA0E77F4B77CE2FDC7625B4C9D650EFA
+// LINT_TAG E7E963D2A10E1F9336F72E9501F724072D315016F9DDB104DA3F0B0278B3DDB0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
@@ -46,8 +44,8 @@ public class RiRecord  extends DomainBase implements Cloneable {
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateInsp;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateCompleted;
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -130,8 +128,8 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private Long hostInspId;
      private String whoResp;
      private String countryOfMelt;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateCreated;
      private String supplierPartNumber;
      private String partFamily;

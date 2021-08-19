@@ -1,4 +1,4 @@
-// LINT_TAG A06987F6AF5F63CA7727BD0BD11377EA859ECC4619D593346DCF9AFF3A6BBFDD
+// LINT_TAG A1DFF14F802A57F767EA21BCF7523745615543DF4F043223A5F0908A8EED1D5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3146,7 +3146,7 @@ public class DMDocumentService {
         DmProcessReport dmProcessReport = dmProcessReportDAO.getDmProcessReport(request.getBusinessUnit(),
                 request.getPageHeader());
         
-        
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         Map parameters = new HashMap();
         ArrayList<DmPageHeaderDTO> dmPageHeaderDataList = new ArrayList<>();
         ArrayList<DmApprovalForReportHeaderDTO> approvalListForReportHeader = new ArrayList<>();
@@ -3174,7 +3174,7 @@ public class DMDocumentService {
                         }
                         approvalForReportHeader.setApprovalStatus(approval.getApprovalStatus());
                         approvalForReportHeader.setRevision(approval.getDocRev());
-                        approvalForReportHeader.setTransactionCompleted(approval.getDatetimeAppr());
+                        approvalForReportHeader.setTransactionCompleted(dateUtils.convertToBuTimeZone(approval.getDatetimeAppr(), buTimeZoneId));
                         approvalForReportHeader.setWhoResp(approval.getPresp());
                         approvalListForReportHeader.add(approvalForReportHeader);
                     }
@@ -3236,7 +3236,7 @@ public class DMDocumentService {
                 dmPageHeaderData.setDocumentRevision(null);
             }
             if ("T".equals(dmProcessReport.getShowDateReleased())) {
-                dmPageHeaderData.setDateLastReleased(dmDocument.getDateReleased());
+                dmPageHeaderData.setDateLastReleased(dateUtils.convertToBuTimeZone(dmDocument.getDateReleased(), buTimeZoneId));
             } else {
                 dmPageHeaderData.setDateLastReleased(null);
             }
@@ -3251,8 +3251,8 @@ public class DMDocumentService {
                 dmPageHeaderData.setDmRevision(null);
             }
             if ("T".equals(dmProcessReport.getShowChkoutinDetails())) {
-                dmPageHeaderData.setDateCheckedIn(dmDocument.getDateCheckedin());
-                dmPageHeaderData.setDateCheckedOut(dmDocument.getDateCheckedout());
+                dmPageHeaderData.setDateCheckedIn(dateUtils.convertToBuTimeZone(dmDocument.getDateCheckedin(), buTimeZoneId));
+                dmPageHeaderData.setDateCheckedOut(dateUtils.convertToBuTimeZone(dmDocument.getDateCheckedout(), buTimeZoneId));
                 dmPageHeaderData.setCheckedInBy(dmDocument.getCheckedinBy());
                 dmPageHeaderData.setCheckedOutBy(dmDocument.getCheckedoutBy());
             } else {

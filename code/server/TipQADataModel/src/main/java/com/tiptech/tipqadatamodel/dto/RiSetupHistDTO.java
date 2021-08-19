@@ -1,4 +1,4 @@
-// LINT_TAG 5EC897597B36E46C0367ED0DBB2EAEB248B4068EE5B60A9DB3DA5E62C0813C87
+// LINT_TAG 39CB62075BD052E37D5EF037F68621AE0F28D3C7998208A9092A322066D09C18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,9 +20,9 @@ import java.util.Date;
 public class RiSetupHistDTO {
 
     private long risetupSn;
-    private Date revisionDate;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date revisionDate;
     private String revisedBy;
 
     public RiSetupHistDTO() {

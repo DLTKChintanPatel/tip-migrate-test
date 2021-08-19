@@ -1,4 +1,4 @@
-// LINT_TAG 42B8D5CA5CFC9A1CD6A8A4923327D0D80A8A3A4A172CBEEDC403C321EA331D62
+// LINT_TAG 6708FED8C260DD416A97BA5BDE50E54235C11553C40F5A31F12899BD2F9D0110
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.domain.ApqAppr;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
+import com.tiptech.tipqadatamodel.domain.CalineD;
+import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
@@ -29,6 +31,7 @@ import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
 import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -44,8 +47,11 @@ public class TimeZoneConvertService {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private UserInfo userInfo;
+
     public String getBusinessUnitTomeZoneID (String businessUnit) {
-        return businessUnitDao.getGBusinessUnit(businessUnit).getgBusinessUnitExt().getTimeZoneId();
+        return userInfo.getTimeZoneInfo().getTimeZone();
     }
 
     public void convertTimeZoneForApqListResultDTO(ApqListResultDTO record, String businessUnit) throws Exception {
@@ -249,5 +255,22 @@ public class TimeZoneConvertService {
         gtMaster.setInvDate(dateUtils.convertToBuTimeZone(gtMaster.getInvDate(), timeZoneId));
         gtMaster.setDateModified(dateUtils.convertToBuTimeZone(gtMaster.getDateModified(), timeZoneId));
         gtMaster.setInvPostDate(dateUtils.convertToBuTimeZone(gtMaster.getInvPostDate(), timeZoneId));
+    }
+
+    public void convertTimeZoneForChIdentification(ChIdentification chIdentification, String businessUnit) {
+        String timeZoneId = getBusinessUnitTomeZoneID(businessUnit);
+        chIdentification.setDateModified(dateUtils.convertToBuTimeZone(chIdentification.getDateModified(), timeZoneId));
+        chIdentification.setChDateAware(dateUtils.convertToBuTimeZone(chIdentification.getChDateAware(), timeZoneId));
+        chIdentification.setChDateCreat(dateUtils.convertToBuTimeZone(chIdentification.getChDateCreat(), timeZoneId));
+    }
+
+    public void convertTimeZoneForCaLine(List<CalineD> calineDList, String businessUnit) {
+        String timeZoneId = getBusinessUnitTomeZoneID(businessUnit);
+        for(CalineD calineD : calineDList) {
+            calineD.setRevisedDate(dateUtils.convertToBuTimeZone(calineD.getRevisedDate(), timeZoneId));
+            calineD.setDateEraComplete(dateUtils.convertToBuTimeZone(calineD.getDateEraComplete(), timeZoneId));
+            calineD.setDateContainComplete(dateUtils.convertToBuTimeZone(calineD.getDateContainComplete(), timeZoneId));
+            calineD.setDateContainmentDue(dateUtils.convertToBuTimeZone(calineD.getDateContainmentDue(), timeZoneId));
+        }
     }
 }

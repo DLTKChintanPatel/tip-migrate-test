@@ -1,12 +1,13 @@
-// LINT_TAG 21EB314421E242F6791527759D14F094B8C08C95A6632BE3A484E2CD3D3BA9D9
+// LINT_TAG 25E463EEF001CD11ED79EB9F5126AEBAA08B69696E8BE11E5B9C613BC97DA430
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class TCMAllocationStatusDTO {
@@ -23,8 +24,8 @@ public class TCMAllocationStatusDTO {
     @JsonProperty(value = "revisedBy")
     private String author;
     @JsonProperty(value = "revisedAt")
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date authoredAt;
     @JsonProperty(value = "active")
     private String active;

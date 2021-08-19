@@ -1,4 +1,4 @@
-// LINT_TAG BAEC42039C98CCE6D8E5FCD1C9C53D87ABB423CBF36C1754B64590DA04B6E1C5
+// LINT_TAG AC5B5A12505913856E33F8FCC4E80797C9FB702F56C86BF3C852DC03C95DE85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,8 +66,8 @@ public class TcmInventory extends DomainBase {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateContainerOpened;    
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String partNumber;
     private String partBuyer;

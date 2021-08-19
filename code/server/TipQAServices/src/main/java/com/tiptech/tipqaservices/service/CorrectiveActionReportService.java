@@ -1,4 +1,4 @@
-// LINT_TAG F874015DB9710EAFD282630A37C59825D63799D2A28BCB04F73F6F70A3975ED0
+// LINT_TAG 194BDEE0572AC870865622CAE49106469B40AD3074A98BA5FA17960332EEE390
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -922,6 +922,7 @@ public class CorrectiveActionReportService {
          */
 
         List<CalineD> calineList = calineDDAO.getCalineDForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
+        timeZoneConvertService.convertTimeZoneForCaLine(calineList, caRecord.getBusinessUnit());
         for (CalineD caLetter : calineList) {
             ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());

@@ -1,12 +1,12 @@
-// LINT_TAG F8B54FEE0D91F0929E91D2365076ACADC775BDEAE40EB9D15969A3B6A10D1C64
+// LINT_TAG 784B89567471B03E53854F60A60FFFAC985292BD442386A0F6A86514C1AFCB9D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -44,8 +44,8 @@ public class SnTransHistAudit  extends DomainBase {
      private Long essSetPosition;
      private Long essOccuranceNum;
      private Long essSessionSn;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date essTestdate;
      private String dpmCounted;
      private long attachmentGrp;
@@ -94,8 +94,8 @@ public class SnTransHistAudit  extends DomainBase {
      private Long nextOperationStepOrderSub;
      private String reworkStep;
      private String uidConfirmed;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= JsonDateSerializer.class)
+     @JsonDeserialize(using= JsonDateDeserializer.class)
      private Date dateUidConfirmed;
      private String whoUidConfirmed;
      private String opControlInspection;

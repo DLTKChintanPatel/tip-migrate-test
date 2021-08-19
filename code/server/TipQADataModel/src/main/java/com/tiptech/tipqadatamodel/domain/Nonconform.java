@@ -1,10 +1,11 @@
-// LINT_TAG 239E63131CE465306E4D9EE3A6FB464A8CFF80263EF2E5679B2B53ADE7888683
+// LINT_TAG 1E37B213A41A4F97687849A69F7B6412108E80E395C690516144A4C308CFE606
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.deser.std.JsonNodeDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -38,8 +39,8 @@ public class Nonconform  extends DomainBase {
      private BigDecimal ncQtyNc;
      private BigDecimal ncLotQty;
      private BigDecimal ncQtyInsp;
-    @JsonSerialize(using= UTCDateSerializer.class)
-    @JsonDeserialize(using= UTCDateDeserializer.class)
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonNodeDeserializer.class)
      private Date ncDateCreat;
      private String ncPo;
      private Long ncLn;
@@ -51,8 +52,8 @@ public class Nonconform  extends DomainBase {
      @JsonSerialize(using=UTCDateSerializer.class)
      @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date ncDatePre;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)     
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date ncDateCls;
      private String ncSerials;
      private String ncBuyer;

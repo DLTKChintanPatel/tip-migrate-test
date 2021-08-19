@@ -1,15 +1,15 @@
-// LINT_TAG A8A971656F7A38BF64328916FFB08625B3324CC05977A145C7D71A178C34E8EB
+// LINT_TAG CA314534E6B3E007B0ED609AFEDC5C5488C5C269DF2B83E972A2529B4DDD8758
 package com.tiptech.tipqadatamodel.dto;
-
-import java.math.BigDecimal;
-import java.util.Date;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.util.Date;
 
 
 @Getter
@@ -32,8 +32,8 @@ public class ViewAllocationDTO {
     private long poLine;
     private Date dateOfInventory;
     private String receivedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date shelfLifeExpirationDate;
     private long requalificationPerformed;
     private Long remainingRoomMinutes;
@@ -43,8 +43,8 @@ public class ViewAllocationDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     
     //RI_PO_LINE_ITEM

@@ -1,4 +1,4 @@
-// LINT_TAG A41DAD421D02145BFC0A2CCBF40775AAC5FD974D30A4F7F70D06FBBECD1AC06C
+// LINT_TAG 8DC03AAC9D0FF61E1146B211AC6BB38F0587268DA195513056FA68DEC0401A2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -22,8 +23,8 @@ public class PartGroupToCommonCriteriaResponseDTO extends BaseDTO{
     private Long critCodeOrder;
     private String operationCode;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String originatingBusinessUnit;
     private String businessUnit;
