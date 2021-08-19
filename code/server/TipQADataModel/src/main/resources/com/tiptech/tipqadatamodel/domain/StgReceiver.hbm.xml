@@ -182,7 +182,9 @@
             <column name="INSPECTION_STATUS_CODE" length="25"  default="'NOT INSPECTED'" />
         </property>
         <property name="partGroup" type="string">
-            <column length="20" name="PART_GROUP"/>
+            <column length="20" name="PART_GROUP">
+                <comment>Part Group: A user-defined grouping for multiple part numbers to facilitate inspection planning and/or reporting.</comment>
+            </column>
         </property>
     </class>
 

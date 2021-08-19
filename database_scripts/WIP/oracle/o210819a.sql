@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/18/2021
+       date: 08/19/2021
    versions: 10.0.0.16
       issue: TWJ-2299
        desc: New database field PART_GROUP in STG_RECEIVER
@@ -16,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210818a';
+  filename := 'o210819a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

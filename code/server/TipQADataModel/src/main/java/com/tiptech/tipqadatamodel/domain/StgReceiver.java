@@ -1,4 +1,4 @@
-// LINT_TAG 977DF0FF020A04C5C1DB0B054501F4218A56D6DA7272A397CE73FCFFF824FA45
+// LINT_TAG 25BE43A72190E3879B45508642EC31FB8D9A6A3CD65C1FE81981C447B6BA22FC
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -489,6 +489,7 @@ public class StgReceiver extends StgMasterBase {
                 ", custom2='" + custom2 + '\'' +
                 ", custom3='" + custom3 + '\'' +
                 ", inspectionStatusCode='" + inspectionStatusCode + '\'' +
+                ", partGroup='" + partGroup + '\'' +
                 '}';
     }
 
