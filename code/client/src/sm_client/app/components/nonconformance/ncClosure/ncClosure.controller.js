@@ -1,4 +1,4 @@
-// LINT_TAG 24F1E3E7EA1934ED1D964B12FC84DCB05BE8AFF4C7067E467531CF7107836B3B
+// LINT_TAG 18BB30E2B9B269B8CC4C11C09BD01433DFD6161F5BEF441684BABEED880DCD95
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -589,6 +589,10 @@ class ncClosureController extends NonconformanceController {
             let ncLineList = angular.copy( this.ncData.nclinesCls );
             for ( var i = 0; i < ncLineList.length; i++ ) {
                 ncLineList[i].ndate = this.dateToFrmtDate( ncLineList[i].ndate );
+
+                if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
+                    ncLineList[i].isLetterUpdating = "T";
+                }
             }
             let params = {
                 "ncLineClsList": ncLineList,
@@ -618,7 +622,9 @@ class ncClosureController extends NonconformanceController {
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                         deferred.resolve([]);
                     } else {
-                        self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber).then(() => {
+                        let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineClsList);
+
+                        self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber, null, docRevision).then(() => {
                             self.ncData.nclinesCls = data.ncLineClsList;
                             self.sortLines();
                             super.ncDataWasSaved();

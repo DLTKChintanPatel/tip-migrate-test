@@ -1,4 +1,4 @@
-// LINT_TAG 563BA9E7A61FA098554B21B202EEC4CE1DFD86205A67E7F674D83AEBE48F63EE
+// LINT_TAG 9C745C89182AF2494DE03517DCB342CC5D94A02CE20CBA8CDD86539D2AEA35F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -544,17 +544,6 @@ class RiDefaultCriteriaController extends ComponentController {
     }
 
     enableDisableMeasurmentReq() {
-        if (this.critRecord.measurementType == "A") {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.critRecord.measurementReq = "F";
-            this.emptyCharecteristicFields();
-        } else {
-            this.measurementReqDisable = false;
-            if (!this.dataLoading) {
-                this.critRecord.measurementReq == "F";
-            }
-        }
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }

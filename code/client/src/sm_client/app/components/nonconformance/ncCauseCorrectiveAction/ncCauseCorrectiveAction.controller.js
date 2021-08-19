@@ -1,4 +1,4 @@
-// LINT_TAG AB78071D07AB0DBB678ADE0237F7BA77A33EBA07B92EB5FE4D1C977F6809908B
+// LINT_TAG F0C6F3BED51BCE684DAA0F5141C13E46DA8F84E4755FAEC9A82D611016287146
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -427,6 +427,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     saveData ( cleanup ) {
         return this.$q((resolve, reject) => {
             let ncLineList = angular.copy(this.ncDomainData.nclinesCaCo);
+            for (let i = 0; i < ncLineList.length; i++) {
+                if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
+                    ncLineList[i].isLetterUpdating = "T";
+                }
+            }
             let self = this;
             let params = {
                 "ncLineCList":  ncLineList,
@@ -454,7 +459,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             angular.element('#warningMessNcCause').modal('show');
                             resolve([]);
                         } else {
-                            self.saveCustomElementsData(self.ncLineItem.ncLetter).then(() => {
+                            let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineCList);
+
+                            self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
                                 self.ncDomainData.nclinesCaCo = data.ncLineCList;
                                 self.domain.lineItemUpdated = true;
                                 super.ncDataWasSaved();
