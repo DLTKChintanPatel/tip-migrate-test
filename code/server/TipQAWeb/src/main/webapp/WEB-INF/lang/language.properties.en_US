@@ -10902,3 +10902,4 @@ GENERAL_SETUP=General Setup
 ACTIVE_RELATION_CRITERIA_DELETE_WARNING = This criteria is active in or or more Common Criteria relations and it cannot be deleted. Please remove the Common Criteria from any and all Common Criteria relations prior to deleting.
 SETTING_INSPECTION_REQUIRED_PREVENT_WARNING=Setting inspection required to false is only allowed if the inspection status is waiting.
 FAILURE_MODE_EFFECTS_ANALYSIS_TRACKING = Failure Mode & Effects Analysis Tracking
+FAILURE_MODE_EFFECTS_ANALYSIS_REPORT = Failure Mode & Effects Analysis Report
