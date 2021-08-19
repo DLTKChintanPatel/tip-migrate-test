@@ -1,4 +1,4 @@
-// LINT_TAG CC0BEE40B5C6E0EE66E173B2A628E790A91439A4ACC306FA6A476EB8F87D5D5E
+// LINT_TAG 9222374EBA9DD0C13E1007F4F1698413D0DC3BAF11B364003BAEECE0983FB499
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -9,7 +9,7 @@ class fmeEscalationQueryController extends fmeEscalationController {
         this.fmeEscalationQueryService = fmeEscalationQueryService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.queryData = [];
-        this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+        this.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;

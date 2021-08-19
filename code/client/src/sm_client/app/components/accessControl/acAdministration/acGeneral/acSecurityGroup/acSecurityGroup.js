@@ -1,4 +1,4 @@
-// LINT_TAG 992AAF149B8B2FF0F8FCA1B45B4B8A975BAD13BBA81A753F258B90D47FFF1E34
+// LINT_TAG 67FC2653334084D32447371F71AF90A16F3CEC7B1D2732FC0309C49A8768773C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,7 +24,8 @@ import acSecurityGroupGtTypeRel from './acSecurityGroupGtTypeRel/acSecurityGroup
 import itemMasterUiConfig from './itemMasterUiConfig/itemMasterUiConfig';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 import acSecurityGroupApqTypeRel from './acSecurityGroupApqTypeRel/acSecurityGroupApqTypeRel';
-import acSecurityGroupRskTypeRel from './acSecurityGroupRskTypeRel/acSecurityGroupRskTypeRel'
+import acSecurityGroupRskTypeRel from './acSecurityGroupRskTypeRel/acSecurityGroupRskTypeRel';
+import acSecurityGroupFmeTypeRel from './acSecurityGroupFmeTypeRel/acSecurityGroupFmeTypeRel';
 
 let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     'ui.router',
@@ -45,7 +46,8 @@ let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     itemMasterUiConfig.name,
     messageDialogBox.name,
     acSecurityGroupApqTypeRel.name,
-    acSecurityGroupRskTypeRel.name
+    acSecurityGroupRskTypeRel.name,
+    acSecurityGroupFmeTypeRel.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
