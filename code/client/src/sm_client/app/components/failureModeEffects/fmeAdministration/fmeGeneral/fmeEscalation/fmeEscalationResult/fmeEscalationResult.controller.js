@@ -1,4 +1,4 @@
-// LINT_TAG BDD390B0D7B3BCF8CD61AB744E363BA8B6F09FE07F152D94386EFB951D662440
+// LINT_TAG 51302FFBD5D2EC608E1F92D8EE62BB09E56D0A91F2C299F5957E43214E702281
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -104,6 +104,10 @@ class fmeEscalationResultController extends fmeEscalationController {
                                 let warningMessage = data.message;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
+                                let newRecord = data.fmeList ? data.fmeList.find(item => item.fmenumber == this.domain.currentSelectedRecord.fmenumber) : null;
+                                if (newRecord) {
+                                    angular.merge(this.domain.currentSelectedRecord, newRecord);
+                                }
                                 // this.domain.currentGridResults = data.fmeList;
                                 // this.domain.originalGridData = angular.copy(data.fmeList);
                                 this.fmeChanged(this);
@@ -168,7 +172,7 @@ class fmeEscalationResultController extends fmeEscalationController {
             if (this.nextEscDate) {
                 resolve(true);
             } else {
-                this.messageDialogBoxService.show(this.getVariMessage('INVALID_DATE_TIME_ENTERED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_DATE_ENTERED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.timeout(() => {
                         $('#nextEscDate').focus();
                         resolve(false);

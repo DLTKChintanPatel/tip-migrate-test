@@ -5061,6 +5061,10 @@ class DataService {
         return this.doPut('nc/dataCapture/getSavedData', params);
     }
 
+    getSavedCustomElementAuditDataForNc(params) {
+        return this.doPut('nc/dataCapture/getSavedAuditData', params);
+    }
+
     saveCustomElementDataForNc(params) {
         return this.doPut('nc/dataCapture/saveData', params);
     }

@@ -953,7 +953,7 @@ class NcIdentificationController extends NonconformanceController {
                 } else {
                     this.getNcRecordInfo(data).then(() => {
                         //Can not save cutom element data without NCSN
-                        this.saveCustomElementsData().then(() => {
+                        this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
                             this.dataService.childNcCreating = false;
                             this.saveCustomDataFromOtherModule = false;
 

@@ -1,4 +1,4 @@
-// LINT_TAG F37D93C4D564A6FDE4A6237F3B6B8CD323E96F8F0E287447F7DF1F29CCE5D2A9
+// LINT_TAG 6838DB3AE97EADBEBA7C60D25E912D6906DA93C84E7FB94DA09AA5924931DC47
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -634,7 +634,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                         });
                     }
                 } else if (fmeType.failureModeVal == 'N') {
-                    if (taskPlan && taskPlan != '') {
+                    if (taskPlan.failureMode && taskPlan.failureMode != '') {
                         let failureMode = this.findFailureMode(taskPlan.failureMode);
                         if (failureMode && failureMode.RStatus == 'A') {
                             resolve(true);
@@ -689,7 +689,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                         });
                     }
                 } else if (fmeType.detectionControlVal == 'N') {
-                    if (taskPlan && taskPlan != '') {
+                    if (taskPlan.detectionControl && taskPlan.detectionControl != '') {
                         let detectionControl = this.findDetectionControl(taskPlan.detectionControl);
                         if (detectionControl && detectionControl.RStatus == 'A') {
                             resolve(true);
@@ -744,7 +744,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                         });
                     }
                 } else if (fmeType.preventionControlVal == 'N') {
-                    if (taskPlan && taskPlan != '') {
+                    if (taskPlan.preventionControl && taskPlan.preventionControl != '') {
                         let preventionControl = this.findPreventionControl(taskPlan.preventionControl);
                         if (preventionControl && preventionControl.RStatus == 'A') {
                             resolve(true);
@@ -1211,7 +1211,8 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     }
 
     validateAssignTo(value, data, rowIndex, cellElement, self) {
-        if (self.isNullOrEmpty(data.dateActionDue) && !self.isNullOrEmpty(value)) {
+        let fmeType = self.domain.getFmeType();
+        if (fmeType && fmeType.reqTaskActionDueDate == 'T' && self.isNullOrEmpty(data.dateActionDue) && !self.isNullOrEmpty(value)) {
             self.showMessageBox('INVALID_DATE_ACTION_DUE', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(self.fmeTaskPlanGridContainer);

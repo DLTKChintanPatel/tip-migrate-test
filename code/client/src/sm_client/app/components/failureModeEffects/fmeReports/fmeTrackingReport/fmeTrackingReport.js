@@ -1,4 +1,4 @@
-// LINT_TAG F79CE48D0AAB6D26A381E0F2337D23A5F40563556A3C38001DC6D56D97407E4B
+// LINT_TAG 2A089C2FF74B328B6EA8585B75927091965B956AABC7223E6EB58896293C58D3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,6 +19,7 @@ import LoginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm.js'
 import ModelNumberFindForm from '../../../common/modelNumberFindForm/modelNumberFindForm.js';
 import PartCriticalityFindForm from '../../../common/partCriticalityFindForm/partCriticalityFindForm.js';
 import ProductGroupFindForm from '../../../common/productGroupFindForm/productGroupFindForm.js';
+import ReassigneeFindForm from  '../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let fmeTrackingReport = angular.module('fmeTrackingReport', [
     'ui.router',
@@ -34,7 +35,8 @@ let fmeTrackingReport = angular.module('fmeTrackingReport', [
     LoginIdFindForm.name,
     ModelNumberFindForm.name,
     PartCriticalityFindForm.name,
-    ProductGroupFindForm.name
+    ProductGroupFindForm.name,
+    ReassigneeFindForm.name
 ]).config(($stateProvider, $urlRouterProvider) => {
     $urlRouterProvider.otherwise('/');
     $stateProvider.state('app.fmereports.fmetrackingreport', {
