@@ -4,14 +4,14 @@
     mods by: Enosis
        date: 08/19/2021
    versions: 10.0.0.16
-      issue: TWJ-841
+      issue: TWJ-2322
        desc: Add new column PAGE_NO in G_CHAR_MNGMNT_BUBBLES and G_CHAR_MNGMNT_BUBBLES_HIST
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210819a'
+select @filename = 'm210819b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1

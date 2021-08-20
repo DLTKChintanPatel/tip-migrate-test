@@ -4,7 +4,7 @@
     mods by: Enosis
        date: 08/19/2021
    versions: 10.0.0.16
-      issue: TWJ-841
+      issue: TWJ-2322
        desc: Add new column PAGE_NO in G_CHAR_MNGMNT_BUBBLES and G_CHAR_MNGMNT_BUBBLES_HIST
 */
 
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210819a';
+  filename := 'o210819b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

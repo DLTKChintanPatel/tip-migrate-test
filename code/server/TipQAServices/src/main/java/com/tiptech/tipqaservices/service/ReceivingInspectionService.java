@@ -1,4 +1,4 @@
-// LINT_TAG A90CE9396439E2C8EDB28041D2DBE4C8922FC88724EF5290650F07415657C97
+// LINT_TAG 65564A10355DE2E1447302A8EA1E1AFDECC6F0F3367BCED28A398A191241413D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3903,6 +3903,22 @@ public class ReceivingInspectionService {
             if("T".equals(riRecord.getFromHost())) {
                 riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
             }
+            //TWJ-5875 auto complete on save if no inspection is required.
+            if ("F".equals(riRecord.getInspRequired()) && "W".equals(riRecord.getInspStatus())) {
+                BigDecimal qtyAccepted = isNull(riRecord.getLotQty()) ? null : riRecord.getLotQty().subtract(
+                        isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
+                        isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed()).subtract(
+                        isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
+                        isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap());
+                riRecord.setQtyAccepted(qtyAccepted);
+                riRecord.setQtyOpen(BigDecimal.ZERO);
+                riRecord.setInspStatus("C");
+                riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                riRecord.setDateInsp(dateUtils.getDateTime());
+                if (isNull(riRecord.getDateCompleted())) {
+                    riRecord.setDateCompleted(dateUtils.getDateTime());
+                }
+            }
             receivingDAO.saveRiRecord(session, riRecord);
             if(isNew){
                 SrReceiver newSrRecRecord = new SrReceiver();
@@ -5370,6 +5386,11 @@ public class ReceivingInspectionService {
             critRec.setMachineCapable(dto.getMachineCapable());
             critRec.setMachineDataDeviceId(dto.getMachineDataDeviceId());
             critRec.setMachineDataRetrievalMethod(dto.getMachineDataRetrievalMethod());
+            critRec.setGdtPrimary(dto.getGdtPrimary());
+            critRec.setGdtDescription(dto.getGdtDescription());
+            critRec.setPositiveTolerance(dto.getPositiveTolerance());
+            critRec.setNegativeTolerance(dto.getNegativeTolerance());
+            critRec.setBilateralTolerance(dto.getBilateralTolerance());
             recList.add(critRec);
         }
 

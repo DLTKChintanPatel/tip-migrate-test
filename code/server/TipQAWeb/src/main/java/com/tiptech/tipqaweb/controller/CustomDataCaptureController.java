@@ -1,4 +1,4 @@
-// LINT_TAG BE5218622DFA839EB9DAFB8A6A9DD17057E17CB59D27185B3E890C10F92F1025
+// LINT_TAG A71316245AC1BF4797C45256531A307B4328C10AD6CFAFA8D0573413F3BFFA42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -236,6 +236,21 @@ public class CustomDataCaptureController {
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "nc/dataCapture/getSavedAuditData", method = RequestMethod.PUT)
+    public @ResponseBody NcCustomDataGetResponseDTO getSavedCustomElementAuditDataForNc(@RequestBody NcCustomDataGetRequestDTO request) {
+        NcCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getNcCustomElementsAuditData(request);
+            }
+        } catch (Exception e) {
+            response = new NcCustomDataGetResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
