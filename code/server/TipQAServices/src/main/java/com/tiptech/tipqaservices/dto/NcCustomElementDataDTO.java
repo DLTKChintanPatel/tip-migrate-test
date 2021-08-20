@@ -1,4 +1,4 @@
-// LINT_TAG 2BA4C1A005A9B2F4B86BCFB996F149474D51C37DF2894982E4B113E649FDA492
+// LINT_TAG F53BCD0EF6ADAF2A9EE063D595D2A83DE62364D95F9C45A5BD76B8AC58FEC116
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ public class NcCustomElementDataDTO {
     private long elementId;
     private boolean carryForwardData;
     private long GUiElementsFk;
+    private long docRevision;
 
     public String getTextValue() {
         return textValue;
@@ -141,4 +142,11 @@ public class NcCustomElementDataDTO {
         this.carryForwardData = carryForwardData;
     }
 
+    public long getDocRevision() {
+        return docRevision;
+    }
+
+    public void setDocRevision(long docRevision) {
+        this.docRevision = docRevision;
+    }
 }

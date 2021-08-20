@@ -1,4 +1,4 @@
-// LINT_TAG 8A3B49A3F22A9C6FB101BA43A3884884476099C7126FFF4377DF6105D707F461
+// LINT_TAG 87B56BC9212435802FC4568A381306871B5DFA5EC7C2A7AEC4BC3D7BA4FC7036
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1068,14 +1068,24 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED, \n"); //91
         sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n");
         sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2, \n");
-        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY \n");
+        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY, \n");
+        sql.append("  " + riCommCritTable + ".GDT_PRIMARY AS GDT_PRIMARY_2, \n"); // 95
+        sql.append("  RI_CRITERIA.GDT_DESCRIPTION AS GDT_DESCRIPTION, \n");
+        sql.append("  " + riCommCritTable + ".GDT_DESCRIPTION AS GDT_DESCRIPTION_2, \n"); // 97
+        sql.append("  RI_CRITERIA.NEGATIVE_TOLERANCE AS NEGATIVE_TOLERANCE, \n");
+        sql.append("  " + riCommCritTable + ".NEGATIVE_TOLERANCE AS NEGATIVE_TOLERANCE_2, \n"); // 99
+        sql.append("  RI_CRITERIA.BILATERAL_TOLERANCE AS BILATERAL_TOLERANCE, \n");
+        sql.append("  " + riCommCritTable + ".BILATERAL_TOLERANCE AS BILATERAL_TOLERANCE_2, \n"); // 101
+        sql.append("  RI_CRITERIA.POSITIVE_TOLERANCE AS POSITIVE_TOLERANCE, \n");
+        sql.append("  " + riCommCritTable + ".POSITIVE_TOLERANCE AS POSITIVE_TOLERANCE_2 \n"); // 103
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); //95
+                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 104
             } else {
-                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); //95
+                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 104
             }
         }
+
         sql.append(String.format("FROM %s RES \n", resultTable));
         sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
         sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RES.CRIT_SN AND RI_CRITERIA.CRIT_REV = RES.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
@@ -1223,6 +1233,20 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineDataTestName((String) item[88]);
                 dto.setToolNumbersRequired((String) item[90]);
                 dto.setMinimumNumberToolsRequired(!isNull(item[91]) ? Long.valueOf(((Number)item[91]).toString()) : null);
+                dto.setGdtPrimary((String) item[94]);
+                dto.setGdtDescription((String) item[96]);
+                if(item[98] != null) {
+                    dto.setNegativeTolerance((BigDecimal)item[98]);
+                }
+                if(item[100] != null) {
+                    dto.setBilateralTolerance((BigDecimal)item[100]);
+                }
+                if(item[102] != null) {
+                    dto.setPositiveTolerance((BigDecimal)item[102]);
+                }
+                if (!"S".equals(inspOrigin) && !isNull(item[104])) {
+                    dto.setCharDimensionProperties((String) item[96]);
+                }
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1260,10 +1284,17 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineDataTestName((String) item[89]);
                 dto.setToolNumbersRequired((String) item[92]);
                 dto.setMinimumNumberToolsRequired(!isNull(item[93]) ? Long.valueOf(((Number)item[93]).toString()) : null);
-            }
-            dto.setGdtPrimary((String) item[94]);
-            if ((!"S".equals(inspOrigin)) && (!isNull(item[95]))) {
-                dto.setCharDimensionProperties((String) item[95]);
+                dto.setGdtPrimary((String) item[95]);
+                dto.setGdtDescription((String) item[97]);
+                if(item[99] != null) {
+                    dto.setNegativeTolerance((BigDecimal)item[99]);
+                }
+                if(item[101] != null) {
+                    dto.setBilateralTolerance((BigDecimal)item[101]);
+                }
+                if(item[103] != null) {
+                    dto.setPositiveTolerance((BigDecimal)item[103]);
+                }
             }
 
             response.add(dto);
