@@ -1,4 +1,4 @@
-// LINT_TAG CB2D74CED3357637C5347698A4E0A5250BFF367A08706E09EF5A3F46F4AEA8D9
+// LINT_TAG 7BD9839B62981655C9030F51989055FAEBCCA61E1B01AF4FA9E3BEAD3AA6C266
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -474,7 +474,17 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private boolean shouldUpdateEscalationFields(FmeRecord previousFmeRecord, FmeRecord updatedFmeRecord) {
-        return previousFmeRecord == null || dateEqual(previousFmeRecord.getDueDate(), updatedFmeRecord.getDueDate());
+        boolean shouldUpdateEscalation = false;
+        if (!isNull(previousFmeRecord)) {
+            if (!isNull(updatedFmeRecord)) {
+                shouldUpdateEscalation |= !isNull(previousFmeRecord.getDueDate())
+                        || !dateEqual(previousFmeRecord.getDueDate(), updatedFmeRecord.getDueDate());
+            }
+            shouldUpdateEscalation = shouldUpdateEscalation || !isNull(updatedFmeRecord.getNextEscDate());
+        } else {
+            shouldUpdateEscalation = !isNull(updatedFmeRecord.getDueDate()) && !isNullorEmpty(updatedFmeRecord.getFmeWhoResp());
+        }
+        return shouldUpdateEscalation;
     }
 
     private void updateActionHistory(Session session,FmeRecord fmeRecord, String businessUnit, String loginId,

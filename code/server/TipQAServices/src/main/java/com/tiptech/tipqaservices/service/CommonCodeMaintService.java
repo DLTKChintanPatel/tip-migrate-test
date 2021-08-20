@@ -3967,6 +3967,11 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
+                crit.setBilateralTolerance(calHist.getBilateralTolerance());
+                crit.setPositiveTolerance(calHist.getPositiveTolerance());
+                crit.setNegativeTolerance(calHist.getNegativeTolerance());
+                crit.setGdtPrimary(calHist.getGdtPrimary());
+                crit.setGdtDescription(calHist.getGdtDescription());
             } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                 //If history doesn't have criteria then return the latest crit record from regular table
@@ -3996,6 +4001,11 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
+                crit.setBilateralTolerance(calHist.getBilateralTolerance());
+                crit.setPositiveTolerance(calHist.getPositiveTolerance());
+                crit.setNegativeTolerance(calHist.getNegativeTolerance());
+                crit.setGdtPrimary(calHist.getGdtPrimary());
+                crit.setGdtDescription(calHist.getGdtDescription());
             } else {
                 //blank criteria
                 //crit.setCritDesc("INFO");

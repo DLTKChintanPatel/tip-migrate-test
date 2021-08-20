@@ -1,4 +1,4 @@
-// LINT_TAG BEB4A4A1ACE62F46DBC4E6E33050AA9AF9C9EF86C6FC95F095A9248CDA34942F
+// LINT_TAG BA14E4C04079FA63502B0827A385D07CBABC7BFEA32F0041C5ED46C6A2EDC888
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -77,7 +77,11 @@ public class RICriteriaRecordDTO {
     private Long spcCritSn;
     private String firstarticle;
     private String gdtPrimary;
-    
+    private String gdtDescription;
+    private BigDecimal negativeTolerance;
+    private BigDecimal bilateralTolerance;
+    private BigDecimal positiveTolerance;
+
     //fields for validation 
     private boolean hasBeenOverridden;
     private String overrideComments;
@@ -674,5 +678,37 @@ public class RICriteriaRecordDTO {
 
     public void setGdtPrimary(String gdtPrimary) {
         this.gdtPrimary = gdtPrimary;
+    }
+
+    public String getGdtDescription() {
+        return gdtDescription;
+    }
+
+    public void setGdtDescription(String gdtDescription) {
+        this.gdtDescription = gdtDescription;
+    }
+
+    public BigDecimal getNegativeTolerance() {
+        return negativeTolerance;
+    }
+
+    public void setNegativeTolerance(BigDecimal negativeTolerance) {
+        this.negativeTolerance = negativeTolerance;
+    }
+
+    public BigDecimal getBilateralTolerance() {
+        return bilateralTolerance;
+    }
+
+    public void setBilateralTolerance(BigDecimal bilateralTolerance) {
+        this.bilateralTolerance = bilateralTolerance;
+    }
+
+    public BigDecimal getPositiveTolerance() {
+        return positiveTolerance;
+    }
+
+    public void setPositiveTolerance(BigDecimal positiveTolerance) {
+        this.positiveTolerance = positiveTolerance;
     }
 }
