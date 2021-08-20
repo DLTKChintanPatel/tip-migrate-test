@@ -1,4 +1,4 @@
-// LINT_TAG 6838DB3AE97EADBEBA7C60D25E912D6906DA93C84E7FB94DA09AA5924931DC47
+// LINT_TAG 3324CE383DDB7FC16192E6178B4C31B05C6340B39C88C6C2DBBB77091F86373C
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -458,15 +458,15 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     convertRowIntoLetter(row) {
         let lines = [
             `<b>${this.getVariMessage('ITEM')}</b>`,
-            row.item,
+            row.item && row.item.trim() ? row.item : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('FUNCTIONS')}</b>`,
-            row.functions,
+            row.functions && row.functions.trim() ? row.functions : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('REQUIREMENTS')}</b>`,
-            row.requirements,
+            row.requirements && row.requirements.trim() ? row.requirements : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('FAILURE_MODE')}</b>`,
-            row.failureMode,
+            row.failureMode && row.failureMode.trim() ? row.failureMode : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('EFFECTS')}</b>`,
-            row.effects,
+            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA'),
         ];
         let text = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params = {
@@ -485,10 +485,10 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     }
 
     canCreateCa () {
-        this.isScreenViewOnly ||
+        return !(this.isScreenViewOnly ||
                 (this.domain.getFmeType() && this.domain.getFmeType().usingCaTrace != 'T') ||
                 (this.domain.fmePwadmin && this.domain.fmePwadmin.allowCaDocumentCreation != 'T') ||
-                (this.fmeRecord.fmeStatus != 'WP');
+                (this.fmeRecord.fmeStatus != 'WP'));
     }
 
     // FME Task Plan Grid Section

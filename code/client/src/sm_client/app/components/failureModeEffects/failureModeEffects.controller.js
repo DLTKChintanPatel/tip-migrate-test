@@ -1,4 +1,4 @@
-// LINT_TAG C65F4DB6267648CE4B243CFA1E3138F40BD19B569CD9FB9F07344812301E8A5C
+// LINT_TAG 5AD89B73BDC1F18C04525675B50E9E9B7C90667B2E27CEE0F800610843E6D97F
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -398,8 +398,8 @@ class FailureModeEffectsController extends ComponentController {
 
     filterReportSetup() {
         let selectedFmeType = [];
-        if (this.processReport.reportOption == "selectedCurFme") {
-            selectedFmeType.push(this.domain.fmeData.fmeType);
+        if (this.processReport.reportOption == "selectedCurFme" && this.domain.fmeData && this.domain.fmeData.fmeType) {
+            selectedFmeType.push(this.domain.fmeData.fmeType.type);
         } else if (this.processReport.reportOption == "selectedFme") {
             selectedFmeType = this.domain.allSelectedFmeListRows.map(item => item.fmeType);
         } else {
