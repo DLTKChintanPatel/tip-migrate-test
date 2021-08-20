@@ -1,4 +1,4 @@
-// LINT_TAG F25251E5A703D15780FF65D0E098525DBCBA03B4D43F12A32B2F84C2A8A9A1E1
+// LINT_TAG 32682C2999DF0167B0B3C698B2163154ABA736686957F5C1F68D6D844E679180
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1476,6 +1476,8 @@ public class DashboardService {
                 return "IP";
             case "RI_RECORD":
                 return "RI";
+            case "FME_RECORD":
+                return "FME";
             default:
                 return "";
         }
