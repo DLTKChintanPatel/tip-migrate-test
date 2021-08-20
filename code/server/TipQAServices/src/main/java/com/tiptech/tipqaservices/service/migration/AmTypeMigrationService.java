@@ -1,4 +1,4 @@
-// LINT_TAG BD941BD1EF2ECE5949EEA49B06FA7B1681BA706775C44F433760EF73E9C8C74F
+// LINT_TAG F453143B8B8A8B7C32FEA41E4A0EF673C4DF98FED9BBE641100B5C3B54566C33
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
@@ -151,7 +151,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
     }
 
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
-        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getCaTypeList().isEmpty()) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getAmTypeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Date currentDate = dateUtils.getCurrentDBDate();
@@ -211,6 +211,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
                         amTypeMigrationDTO.getgUiLayoutList(),
                         importTracker);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                importTracker.logSaveSuccessful(recordType, getKey(amTypeMigrationDTO), operationType);
             } catch (Exception ex) {
                 importTracker.logException(recordType, amTypeMigrationDTO.getAmType().getAuditTypeCode(), ex);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
@@ -234,16 +235,17 @@ public class AmTypeMigrationService extends BaseMigrationService {
                 existingAmType.setWhoModified(userInfo.getLoginId());
                 auditDAO.saveOrUpdate(existingAmType);
             }
+            amType.setAmTypeKey(histInfo.getTypeKey());
             amType.setTypeRev(histInfo.getRevision() + 1);
             amType.setBusinessUnit(histInfo.getBusinessUnit());
         } else {
             amType.setTypeRev(1);
+            amType.setAmTypeKey(zGlobalIdDAO.getNextId("AM_TYPE_KEY"));
             amType.setBusinessUnit(userInfo.getBusinessUnit());
         }
         amType.setAmTypePk(0);
         amType.setRevDate(currentDate);
         amType.setWhoModified(userInfo.getLoginId());
-        amType.setAmTypeKey(zGlobalIdDAO.getNextId("AM_TYPE_KEY"));
         amType.setVHiRating(validateImportedRecord(importTracker.getRecordMapForImport().getSupplierStatusMap(), amType.getVHiRating(), amType.getVHiRating()));
         amType.setVLowRating(validateImportedRecord(importTracker.getRecordMapForImport().getSupplierStatusMap(), amType.getVLowRating(), amType.getVLowRating()));
         amType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, amType.getAttachmentGrp(), "AM", srcBusinessUnit, amType.getBusinessUnit()));

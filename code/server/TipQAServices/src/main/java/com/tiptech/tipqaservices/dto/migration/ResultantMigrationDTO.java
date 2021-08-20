@@ -1,4 +1,4 @@
-// LINT_TAG 149A5037B262A2569B935917BB688941CFF3CA86364AEE1AB955C2ACEDA9A946
+// LINT_TAG A284A1DDF6B933D76319B06C8843732698FECFF8AB3262022D48E3EC28AAE22E
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
@@ -111,6 +112,9 @@ public class ResultantMigrationDTO {
     private List<TmRoomSetup> tmRoomSetupList = new ArrayList<>();
     private List<TmCourseTemplates> tmCourseTemplatesList = new ArrayList<>();
     private List<TmSurveyFreq> tmSurveyFreqList = new ArrayList<>();
+    private List<ChTypeMigrationDTO> chTypeList = new ArrayList<>();
+    private List<GCountryCode> countryCodeList = new ArrayList<>();
+    private List<GManufacturerMigrationDTO> gManufacturerList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -574,5 +578,29 @@ public class ResultantMigrationDTO {
 
     public void setTmSurveyFreqList(List<TmSurveyFreq> tmSurveyFreqList) {
         this.tmSurveyFreqList = tmSurveyFreqList;
+    }
+
+    public List<ChTypeMigrationDTO> getChTypeList() {
+        return chTypeList;
+    }
+
+    public void setChTypeList(List<ChTypeMigrationDTO> chTypeList) {
+        this.chTypeList = chTypeList;
+    }
+
+    public List<GCountryCode> getCountryCodeList() {
+        return countryCodeList;
+    }
+
+    public void setCountryCodeList(List<GCountryCode> countryCodeList) {
+        this.countryCodeList = countryCodeList;
+    }
+
+    public List<GManufacturerMigrationDTO> getgManufacturerList() {
+        return gManufacturerList;
+    }
+
+    public void setgManufacturerList(List<GManufacturerMigrationDTO> gManufacturerList) {
+        this.gManufacturerList = gManufacturerList;
     }
 }

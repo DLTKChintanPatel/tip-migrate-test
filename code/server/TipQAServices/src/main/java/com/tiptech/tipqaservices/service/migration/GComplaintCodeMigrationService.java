@@ -1,4 +1,4 @@
-// LINT_TAG E23FF7B87F3ADB5674AF8B47D7BA6DA66A98A73EE9F5E6F406226CFB2C6A5D3F
+// LINT_TAG D252380BFB8A3AC04BD416680904B585F14B6BCAA9F36CEFC4CF0169D45EA616
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
@@ -27,7 +27,7 @@ import static java.util.Objects.isNull;
 @Service(value = "GComplaintCodeMigrationService")
 public class GComplaintCodeMigrationService extends BaseMigrationService {
     final String recordType = "Complaint Code";
-    final String ImportExportKeyForList = "gComplainCodeList";
+    final String ImportExportKeyForList = "gComplaintCodeList";
 
     @Autowired
     GComplaintCodeDAO gComplaintCodeDAO;

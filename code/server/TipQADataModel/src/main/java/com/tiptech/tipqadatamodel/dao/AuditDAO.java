@@ -1,4 +1,4 @@
-// LINT_TAG F9BC0877F14270DAED6D70CF372F808591A69776E68CFD476C0C480A7A76657F
+// LINT_TAG 63B2C3F902E17BA423C53BAEB6E0F82FF06342288B374F314A27DD881AA1408F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4131,12 +4131,13 @@ public class AuditDAO extends BaseDAO{
 
     public Map<String, RecordIdentityInfo> getAmTypeHistIdentityInfo(List<String> amTypes, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT MAX(TYPE_REV) AS MAXREV, AUDIT_TYPE_CODE, BUSINESS_UNIT FROM AM_TYPE WHERE AUDIT_TYPE_CODE IN :amTypes AND BUSINESS_UNIT IN :businessUnitList GROUP BY AUDIT_TYPE_CODE, BUSINESS_UNIT");
+        sql.append(" SELECT MAX(TYPE_REV) AS MAXREV, AUDIT_TYPE_CODE, BUSINESS_UNIT, MAX(AM_TYPE_KEY) AS TYPEKEY FROM AM_TYPE WHERE AUDIT_TYPE_CODE IN :amTypes AND BUSINESS_UNIT IN :businessUnitList GROUP BY AUDIT_TYPE_CODE, BUSINESS_UNIT");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.addScalar("AUDIT_TYPE_CODE", StandardBasicTypes.STRING);
         query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.addScalar("TYPEKEY", StandardBasicTypes.LONG);
         query.setParameterList("amTypes", amTypes);
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> list = query.list();
@@ -4146,6 +4147,7 @@ public class AuditDAO extends BaseDAO{
             identityInfo.setRevision(element[0] == null ? 0L: (Long)element[0]);
             identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
             identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            identityInfo.setTypeKey(element[3] == null ? 0L : (Long)element[3]);
             recordMap.put(identityInfo.getCode(), identityInfo);
         }
         return recordMap;

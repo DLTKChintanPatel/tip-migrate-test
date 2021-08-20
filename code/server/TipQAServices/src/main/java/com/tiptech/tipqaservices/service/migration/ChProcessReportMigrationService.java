@@ -1,4 +1,4 @@
-// LINT_TAG FFDE80818E8387A94D1317824B43AA7A737B5E75072922CAFEC438C5A678417D
+// LINT_TAG BE54233E294660AE3A1AF7680F390AF838E1E6CB4CD2382B9A45C6FF1522411A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -71,9 +71,10 @@ public class ChProcessReportMigrationService extends BaseMigrationService {
         chRpt.setPageFooterMtsnText(memoService.getMemoTextHtml(chRpt.getPageFooterMtsn(), "CH", "A", chRpt.getBusinessUnit()));
     }
 
-    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
+    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChProcessReportList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, ChProcessReport> existingReportMap = getExistingChProcessReportMap(resultantMigrationDTO.getChProcessReportList(), businessUnitList);
             for (ChProcessReport chProcessReport : resultantMigrationDTO.getChProcessReportList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(chProcessReport.getChRptType()) != null, importTracker);

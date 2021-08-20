@@ -1,4 +1,4 @@
-// LINT_TAG B9BA3B9CACF221943FEBA7224F21F01652DE82ACB08DD01371D0F5978C07AA09
+// LINT_TAG 643752F6163F1027562AA0593F8C2936D8A2BDC2339B0BF61A6FDC4C26ACF45
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -69,6 +69,9 @@ public class ExportTracker {
     private Set<String> roomSetupSet = new HashSet<>();
     private Set<String> courseTemplateSet = new HashSet<>();
     private Set<String> surveyFreqSet = new HashSet<>();
+    private Set<String> chTypeSet = new HashSet<>();
+    private Set<String> manufacturerSet = new HashSet<>();
+    private Set<String> countryCodeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -570,5 +573,29 @@ public class ExportTracker {
 
     public void setSurveyFreqSet(Set<String> surveyFreqSet) {
         this.surveyFreqSet = surveyFreqSet;
+    }
+
+    public Set<String> getChTypeSet() {
+        return chTypeSet;
+    }
+
+    public void setChTypeSet(Set<String> chTypeSet) {
+        this.chTypeSet = chTypeSet;
+    }
+
+    public Set<String> getManufacturerSet() {
+        return manufacturerSet;
+    }
+
+    public void setManufacturerSet(Set<String> manufacturerSet) {
+        this.manufacturerSet = manufacturerSet;
+    }
+
+    public Set<String> getCountryCodeSet() {
+        return countryCodeSet;
+    }
+
+    public void setCountryCodeSet(Set<String> countryCodeSet) {
+        this.countryCodeSet = countryCodeSet;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5196A261F8E93B434749A40D206B810FB94528FABC93E05C4A26EBD92B79536E
+// LINT_TAG 648614C7E04D5AA4C6303BF7B032CE80B54504E21FB5BACD5A3C0BC9E85BC431
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
@@ -106,7 +107,9 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<TmRoomSetup>> roomSetupMap = new HashMap<>();
     private Map<String, RecordAndStatus<TmCourseTemplates>> courseTemplatesMap = new HashMap<>();
     private Map<String, RecordAndStatus<TmSurveyFreq>> surveyFreqMap = new HashMap<>();
-
+    private Map<String, RecordAndStatus<ChTypeMigrationDTO>> chTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GCountryCode>> countryCodeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GManufacturerMigrationDTO>> manufacturerMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -545,5 +548,29 @@ public class RecordMapForImport {
 
     public void setSurveyFreqMap(Map<String, RecordAndStatus<TmSurveyFreq>> surveyFreqMap) {
         this.surveyFreqMap = surveyFreqMap;
+    }
+
+    public Map<String, RecordAndStatus<ChTypeMigrationDTO>> getChTypeMap() {
+        return chTypeMap;
+    }
+
+    public void setChTypeMap(Map<String, RecordAndStatus<ChTypeMigrationDTO>> chTypeMap) {
+        this.chTypeMap = chTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<GCountryCode>> getCountryCodeMap() {
+        return countryCodeMap;
+    }
+
+    public void setCountryCodeMap(Map<String, RecordAndStatus<GCountryCode>> countryCodeMap) {
+        this.countryCodeMap = countryCodeMap;
+    }
+
+    public Map<String, RecordAndStatus<GManufacturerMigrationDTO>> getManufacturerMap() {
+        return manufacturerMap;
+    }
+
+    public void setManufacturerMap(Map<String, RecordAndStatus<GManufacturerMigrationDTO>> manufacturerMap) {
+        this.manufacturerMap = manufacturerMap;
     }
 }

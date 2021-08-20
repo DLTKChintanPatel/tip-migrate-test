@@ -1,4 +1,4 @@
-// LINT_TAG B9C45BD842EAC357DDDFB279B4215B7AD8A94B5E11B1EB3C9E33C0832719189A
+// LINT_TAG D6BAAE362AA94153AA4380A938AE109114DC25C2B9732752E5A9EB60561A5C55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
+import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
@@ -29,7 +30,7 @@ import java.util.List;
  * @author Anand
  */
 @Repository(value = "GManufacturerDAO")
-
+@Transactional
 public class GManufacturerDAO extends BaseDAO{
     
     @Autowired
@@ -267,5 +268,18 @@ public class GManufacturerDAO extends BaseDAO{
        
        return gManufacturer;
     }
-    
+
+    public List<GManufacturer> getGManufacturerList(List<String> manufacturerList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "manufacturer", manufacturerList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GManufacturer.class, conditions);
+    }
+
+    public List<GManufacturerExt> getGManufacturerExtList(List<Long> pkList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GManufacturerExt.class);
+        ca.add(Restrictions.in("GManufacturerPk", pkList));
+        return ca.list();
+    }
 }
