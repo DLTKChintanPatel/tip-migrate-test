@@ -1,4 +1,4 @@
-// LINT_TAG 5A8BE179ACBF09398F467EFF67E95C90A21A4B33D064DAFAF050E119850E8CBD
+// LINT_TAG 81BE18979759BB502F4068025AC11CA00AA4D407158B850982D8076BC325332
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -977,7 +977,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 "planNumber": null
             };
             if (this.domain.alwEditRouteInspStepOnly) {
-                params.filterByOpMethod = this.domain.allowedOpMethods;
+                params.launchExternalTypeList = this.domain.allowedOpMethods;
             }
             this.$timeout(() => {
                 openOperationFindForm(this, params, false);

@@ -1,4 +1,4 @@
-// LINT_TAG FBF98D6458F79800DCF18B83C17AEEE737C4824F4F4D8ABC0580D6B260A7BFC4
+// LINT_TAG 485348D0993FF94EF9A0D27D901C18FFB48C2465A5721F54B4B05A991ADFC9ED
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -491,7 +491,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         findFormParams.appliesTo.push("APPLIES_TO_ROUTING");
         angular.element("#OperationFind").modal("show");
         if (this.domain.alwEditRouteInspStepOnly) {
-            findFormParams.filterByOpMethod = this.domain.allowedOpMethods;
+            findFormParams.launchExternalTypeList = this.domain.allowedOpMethods;
         }
         openOperationFindForm(this, findFormParams);
     }

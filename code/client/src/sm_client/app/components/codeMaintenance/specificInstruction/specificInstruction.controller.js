@@ -1,4 +1,4 @@
-// LINT_TAG 61272CFC0658B04F76F2ECFDFBD4FB37F8344B8AA9924F7652C6DA174366A04C
+// LINT_TAG E22C748C8FE5468580429D7CEA137AA89812D360E39AC9A9BFA2BA189FE927A4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -262,7 +262,7 @@ class SpecificInstructionController extends ComponentController {
         findFormParams.appliesTo = [];
         findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
         if (this.domain.alwEditRouteInspStepOnly) {
-            findFormParams.filterByOpMethod = this.domain.allowedOpMethods;
+            findFormParams.launchExternalTypeList = this.domain.allowedOpMethods;
         }
         angular.element("#OperationFind").modal("show");
         openOperationFindForm( this, findFormParams );

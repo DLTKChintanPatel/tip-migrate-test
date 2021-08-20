@@ -1,4 +1,4 @@
-// LINT_TAG 75A5462ABC78D38EDDFF2B783D56CD249EB7CE5EACDE516B67419F12DA01676B
+// LINT_TAG 1A307A519457695C4050DD9548FDD9FB035FD3023D9E6F53E72D6E1CD5575A6D
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1091,7 +1091,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "planNumber":      0
             };
             if (this.domain.alwEditRouteInspStepOnly) {
-                params.filterByOpMethod = this.domain.allowedOpMethods;
+                params.launchExternalTypeList = this.domain.allowedOpMethods;
             }
             let self = this;
             this.$timeout(() => {

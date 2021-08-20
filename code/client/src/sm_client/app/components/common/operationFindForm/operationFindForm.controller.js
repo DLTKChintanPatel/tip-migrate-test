@@ -1,4 +1,4 @@
-// LINT_TAG E4F6C5EAA627F7A4D4CD8AF98D5D4FAA54B9DB52F2D715376E3F82E501A7AB55
+// LINT_TAG C773B93C7D1672E23452AAC88FB487ABA0097316FC1177ED501F4D9F2C337782
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -64,7 +64,7 @@ class OperationFindFormController extends ComponentController {
                 "name": this.vari[0].SIMPLE_PF_INSPECT
             };
             this.methodTypes.push( item );
-            if (!(lookupParams.filterByOpMethod && lookupParams.filterByOpMethod.length > 0)) {
+            if (!(lookupParams.launchExternalTypeList && lookupParams.launchExternalTypeList.length > 0)) {
                 item = {
                     "id":   "N",
                     "name": this.vari[0].NORMAL_MANUFACTURING
@@ -153,16 +153,14 @@ class OperationFindFormController extends ComponentController {
                 "appliesToNc":            this.findForm.appliesToNc == true ? 'T' : (this.findForm.appliesToNc == false ? 'F' : this.findForm.appliesToNc),
                 "appliesToTc":            this.findForm.appliesToTc == true ? 'T' : (this.findForm.appliesToTc == false ? 'F' : this.findForm.appliesToTc),
                 "appliesToMfg":           this.findForm.appliesToMfg == true ? 'T' : (this.findForm.appliesToMfg == false ? 'F' : this.findForm.appliesToMfg),
-                // "appliesTo":              lookupParams.appliesTo,
                 "useFactoryToOperation":  (lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T") ? "T" : "F",
                 "factory":                (lookupParams.factory) ? lookupParams.factory : "",
                 "filterOpcodeFindForm":   (lookupParams.filterOpcodeFindForm && lookupParams.filterOpcodeFindForm == "T") ? "T" : "F",
                 "workOrder":              (lookupParams.workOrder) ? lookupParams.workOrder : "",
                 "onlyLBURecord":          lookupParams.onlyLBURecord,
                 "nonUniqueOpcode":        lookupParams.nonUniqueOpcode,
-                "allowGrpOpCompletion":   this.findForm.allowGrpOpCompletion
-                // "nullPlanNumber":         lookupParams.nullPlanNumber
-                // "rStatus":                "A"
+                "allowGrpOpCompletion":   this.findForm.allowGrpOpCompletion,
+                "launchExternalTypeList": lookupParams.launchExternalTypeList
             };
 
             this.dataService.findOperationList(params).then(data => {
@@ -172,11 +170,6 @@ class OperationFindFormController extends ComponentController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.operationListGridData = data.data.operationList;
-                    if (lookupParams.filterByOpMethod && lookupParams.filterByOpMethod.length > 0) {
-                        this.operationListGridData = this.operationListGridData.filter(item => {
-                            return lookupParams.filterByOpMethod.includes(item.launchExternalType);
-                        });
-                    }
                     if (!this.operationListGridData || !(this.operationListGridData.length > 0)) {
                         this.isOKDisabled = true;
                     }

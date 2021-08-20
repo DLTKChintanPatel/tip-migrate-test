@@ -1,4 +1,4 @@
-// LINT_TAG 72D257A68155322C5475BCB200689EE7F94D0006372E40A1BF011978B2CD5AC2
+// LINT_TAG 43E144307B8271E376400CF0F872BB7DC427DA5BE2E2FA1F21891EEE4C1B2E9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -287,6 +287,7 @@ class RouteCodeFindFormController {
                 "planRevision":           this.routeCodeRowData.planRevision,
                 "businessUnit":           this.userData.businessUnit,
                 "mrpRouteRev":            this.routeCodeRowData.mrpRouteRev,
+                "launchExternalTypeList": parentScope.launchExternalTypeList
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
@@ -295,11 +296,6 @@ class RouteCodeFindFormController {
                         angular.element('#warningMess').modal('show');
                     } else if (data.routeOperationStepList) {
                         this.routeCodeStepListGridData = data.routeOperationStepList || [];
-                        if (parentScope.filterByOpMethod) {
-                            this.routeCodeStepListGridData = this.routeCodeStepListGridData.filter(item => {
-                                return parentScope.filterByOpMethod.includes(item.launchExternalType);
-                            });
-                        }
                     }
                 });
         }

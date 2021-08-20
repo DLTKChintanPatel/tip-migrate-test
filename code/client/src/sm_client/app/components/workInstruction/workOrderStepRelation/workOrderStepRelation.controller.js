@@ -1,4 +1,4 @@
-// LINT_TAG 561DD3CD311BDD60382BF886B4752BFC941F0D77CAF11A5D73347635E3EF6E8F
+// LINT_TAG 951DB70007938BC39A0B0AC51ED52D3027FDB6964369A54867B9D94D15FA97EF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1102,7 +1102,7 @@ class WOOpStepRelController extends WorkInstructionController {
         };
         params.appliesTo = [ 'APPLIES_TO_MFG' ];
         if (this.domain.alwEditRouteInspStepOnly) {
-            params.filterByOpMethod = this.domain.allowedOpMethods;
+            params.launchExternalTypeList = this.domain.allowedOpMethods;
         }
         openOperationFindForm(this, params, false);
     }
@@ -1360,6 +1360,10 @@ class WOOpStepRelController extends WorkInstructionController {
             "mrpRouteRev":       routeData.mrpRouteRev,
             "rStatus":           "A"
         };
+
+        if (this.domain.alwEditRouteInspStepOnly) {
+            params.launchExternalTypeList = this.domain.allowedOpMethods;
+        }
         return this.dataService.getRoutingData(params)
             .then(data => {
                 $log.info('routingList: ', data);
@@ -1377,6 +1381,10 @@ class WOOpStepRelController extends WorkInstructionController {
             "workOrder":    workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit
         };
+
+        if (this.domain.alwEditRouteInspStepOnly) {
+            params.launchExternalTypeList = this.domain.allowedOpMethods;
+        }
 
         return this.dataService.getGWorkOrderOperationStepList(params).then(data => {
             if (data.data.message) {
@@ -1403,11 +1411,7 @@ class WOOpStepRelController extends WorkInstructionController {
 
         this.messageDialogBoxService.show("SELECT_COPY_OP_STEP_REL_TO_WO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                if (this.domain.alwEditRouteInspStepOnly) {
-                    this.filterByOpMethod = this.domain.allowedOpMethods;
-                } else {
-                    this.filterByOpMethod = null;
-                }
+                this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
                 if (this.copyStepsOption === 'routing') {
                     angular.element("#routeCodeQuery").modal('show');
                     openRouteCodeFindForm(this, false, false);
@@ -1444,11 +1448,6 @@ class WOOpStepRelController extends WorkInstructionController {
 
     initSelectStepModalForCopySteps(selectedData) {
         this.selectCopyStepsGridData = selectedData.operationSteps ? selectedData.operationSteps : [];
-        if (this.domain.alwEditRouteInspStepOnly) {
-            this.selectCopyStepsGridData = this.selectCopyStepsGridData.filter(item => {
-                return this.domain.allowedOpMethods.includes(item.launchExternalType);
-            });
-        }
         this.originalSelectCopySteps = angular.copy(this.selectCopyStepsGridData);
         this.saveCopyStepsGridData = angular.copy(this.selectCopyStepsGridData);
         this.clearSelectedStep();

@@ -1,4 +1,4 @@
-// LINT_TAG 244741297DF421333BBB54E67FE0DD93D7C0E555073101BB9E5A5B534B4A4469
+// LINT_TAG 2D0944CC5711CFF8E52453A5953C69A618D5E009EECDCBFD3E6F68D99A26876C
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -596,11 +596,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.fromCopyPlan = true;
                 this.currentSelectedIndex = null;
                 this.defaultSelectAll = true;
-                if (this.domain.alwEditRouteInspStepOnly) {
-                    this.filterByOpMethod = this.domain.allowedOpMethods;
-                } else {
-                    this.filterByOpMethod = null;
-                }
+                this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
                 openRouteCodeFindForm(this, false, false);
             }
         });
