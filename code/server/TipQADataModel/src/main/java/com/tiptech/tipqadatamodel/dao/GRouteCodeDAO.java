@@ -1,4 +1,4 @@
-// LINT_TAG 18CD893258734270286953038D0538DA2E5B40DA1E0DFE9D380E629D7336C912
+// LINT_TAG 6C0A9ABC0F326BC4158DA9DD2CF9BA17D7AF3601229A75B70A5516DD3F368C25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -378,10 +378,13 @@ public class GRouteCodeDAO extends BaseDAO{
         return sql.toString();
     }
     
-    public List<RoutingListDTO> getRouteCodeQuery (RoutingListRequestDTO req, List<String> businessUnitList){
+    public List<RoutingListDTO> getRouteCodeQuery (RoutingListRequestDTO req, List<String> businessUnitList, int limit){
 
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT ");
+        if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("TOP(:maxRecordCount) ");
+        }
         sql.append(" '' EMPTY1, '' EMPTY2, ");
         sql.append("rc.ROUTE_CODE, ");
         sql.append("rc.ROUTE_DESC, ");
@@ -591,6 +594,10 @@ public class GRouteCodeDAO extends BaseDAO{
                 sql.append(" AND G_WORK_CENTER.WC_DESC = :workCenterDesc "); 
             }
         }
+
+        if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("AND ROWNUM <= :maxRecordCount \n ");
+        }
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -691,6 +698,9 @@ public class GRouteCodeDAO extends BaseDAO{
                 
         if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc())){
             query.setParameter("workCenterDesc", req.getWorkCenterDesc()); 
+        }
+        if (limit > 0) {
+            query.setParameter("maxRecordCount", limit);
         }
                 
         List<Object[]> queryResult = query.list();

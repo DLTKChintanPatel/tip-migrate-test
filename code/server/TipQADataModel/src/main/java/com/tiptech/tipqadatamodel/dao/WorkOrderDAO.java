@@ -1,4 +1,4 @@
-// LINT_TAG 26CD9E35670C4D18AC3C3EB360EB6F2442EAE9758FCAD0CAB1BA73D314971540
+// LINT_TAG 6193CB653388FECF2122DFBFDD191FD50ABE1029C5E9F4F3426A78FB9C4EAB8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1659,12 +1659,11 @@ public class WorkOrderDAO extends BaseDAO {
         return list;
     }
 
-    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard) {
+    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit) {
         StringBuilder sb = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
         sb.append("SELECT DISTINCT  ");
-        GSetup gSetup = gSetupDao.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+        if(limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             sb.append("TOP(:maxRecordCount) ");
         }
         sb.append("G_WORK_ORDERS.WORK_ORDER, \n ");
@@ -2000,7 +1999,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" AND G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY = :hostWorkOrderPriority ");
         }
 
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+        if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= :maxRecordCount \n ");
         }
 
@@ -2027,9 +2026,6 @@ public class WorkOrderDAO extends BaseDAO {
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
         //query.setParameter("businessUnit", req.getBusinessUnit());
-        if(gSetup.getMaxRecordCount() > 0 ) {
-            query.setParameter("maxRecordCount", gSetup.getMaxRecordCount());
-        }
         if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0){
             query.setParameterList("workOrderStatus", req.getWorkOrderStatus());
         }
@@ -2192,6 +2188,10 @@ public class WorkOrderDAO extends BaseDAO {
 
         if(!isNullorEmpty(req.getGroupNumber())) {
             query.setParameter("groupNumber", req.getGroupNumber());
+        }
+
+        if (limit > 0) {
+            query.setParameter("maxRecordCount", limit);
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
