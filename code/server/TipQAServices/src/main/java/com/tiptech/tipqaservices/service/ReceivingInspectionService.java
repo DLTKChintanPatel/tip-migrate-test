@@ -1,4 +1,4 @@
-// LINT_TAG AD3E34879C73F0E5E00335B3B9E5B8B605673753FB2D8C1BB91FB0671F978523
+// LINT_TAG A90CE9396439E2C8EDB28041D2DBE4C8922FC88724EF5290650F07415657C97
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6328,23 +6328,11 @@ public class ReceivingInspectionService {
             // delete non-W audit records
             List<RiRecordAudit> auditList = receivingDAO.getRiRecordAuditList(session, riRecord.getBusinessUnit(), riRecord.getRisn());
 
-            long revision = 0;
             long lastResultMtsn = 0;
             long lastAttachGrp = 0;
             for(RiRecordAudit audit : auditList) {
                 Long curResultMtsn = audit.getLotResultMtsn();
                 long curAttachGrp = audit.getAttachmentGrp();
-
-                if("W".equals(audit.getInspStatus())) {
-                    revision = audit.getRevision();
-                    if(curResultMtsn != null && curResultMtsn == lastResultMtsn) {
-                        lastResultMtsn = 0;
-                    }
-                    if(curAttachGrp == lastAttachGrp) {
-                        lastAttachGrp = 0;
-                    }
-                    break;
-                }
 
                 if(curResultMtsn != null && curResultMtsn != 0) {
                     // current record has a lotResultMtsn
@@ -6388,7 +6376,7 @@ public class ReceivingInspectionService {
             /* reset if needed: LOT_RESULT_MTSN PURCH_DETAIL_VIEWED
              * ATTACHMENT_GRP HAS_INSPECTOR_ATTACH
              */
-            riRecord.setRevision(revision);
+            riRecord.setRevision(0L);
             riRecord.setInspStatus("W");
             riRecord.setLotResultMtsn(0L);
             riRecord.setAttachmentGrp(0L);
