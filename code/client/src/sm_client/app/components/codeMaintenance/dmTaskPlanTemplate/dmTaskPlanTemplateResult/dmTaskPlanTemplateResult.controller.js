@@ -1,4 +1,4 @@
-// LINT_TAG FE8612CFAC5E2D75EAEBFC02E245EDBEE45AE7F264317E117EBCF6583694FE9B
+// LINT_TAG C89BB81C24BCFC6EE9B19E084812C17B274C54ECFEF273378910D69848220BA2
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -44,9 +44,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
         let self = this;
-        self.screenIsReadOnlyforBU = self.domain.screenReadOnly || !self.domain.currentSelectedRecord || self.domain.currentSelectedRecord.businessUnit != self.userData.businessUnit;
         $scope.$on('DM_TASK_TEMPLATE_UPPER_RECORD_CHANGED', function (event, arg) {
-            self.screenIsReadOnlyforBU = self.domain.screenReadOnly || !self.domain.currentSelectedRecord || self.domain.currentSelectedRecord.businessUnit != self.userData.businessUnit;
             self.changeRecordTo(self.domain.currentSelectedRecord);
             if (!self.objectIsEmpty(self.domain.currentSelectedRecord) && self.objectIsEmpty(self.domain.originalRelationData[self.domain.currentSelectedRecord.templateName])) {
                 self.loadData();
