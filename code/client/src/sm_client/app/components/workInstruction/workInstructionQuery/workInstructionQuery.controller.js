@@ -1,4 +1,4 @@
-// LINT_TAG 85920637751FFC144444CA8F7BFA4E2A3F19125FEE2197CCEBDAB34DD1B2D59
+// LINT_TAG E97070BC03118CF291E6548FD007646B5590239555928DB2EE5AC255AFE89A63
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -89,28 +89,28 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
         this.domain.selectedRouting = null;
         let params = {
-            "businessUnit":     this.userData.businessUnit,
-            "routeCode":        this.domain.queryData.routeCode ? this.domain.queryData.routeCode.toUpperCase() : "",
-            "description":      this.domain.queryData.description,
-            "routingNumber":    this.domain.queryData.routingNumber,
-            "routingReleased":  this.domain.queryData.routingReleased,
-            "routeRev":         this.domain.queryData.routeRev,
-            "mrpRevision":      this.domain.queryData.mrpRevision,
-            "alternate":        this.domain.queryData.alternate,
-            "hostOrganization": this.domain.queryData.hostOrganization,
-            "orgRouteCode":     this.domain.queryData.orgRouteCode,
-            "ncNumber":         this.domain.queryData.ncNumber,
-            "dateRevisedFrom":  this.domain.queryData.dateRevisedFrom ? this.dateToFrmtDate(this.domain.queryData.dateRevisedFrom) : null,
-            "dateRevisedTo":    this.domain.queryData.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryData.dateRevisedTo) : null,
-            "whoModified":      this.domain.queryData.whoModifiedwhoModified,
-            "routingType":      this.domain.queryData.routingType, //routeType
-            "operationCode":    this.domain.queryData.operationCode,
-            "workCenter":       this.domain.queryData.workCenter,
-            "departmentCode":   this.domain.queryData.departmentCode,
-            "processCode":      this.domain.queryData.processCode,
-            "toolNumber":       this.domain.queryData.toolNumber,
-            "skillLevel":       this.domain.queryData.skillLevel,
-            "rStatus":          "A",
+            "businessUnit":         this.userData.businessUnit,
+            "routeCode":            this.domain.queryData.routeCode ? this.domain.queryData.routeCode.toUpperCase() : "",
+            "description":          this.domain.queryData.description,
+            "routingNumber":        this.domain.queryData.routingNumber,
+            "routingReleased":      this.domain.queryData.routingReleased,
+            "routeRev":             this.domain.queryData.routeRev,
+            "mrpRevision":          this.domain.queryData.mrpRevision,
+            "alternate":            this.domain.queryData.alternate,
+            "hostOrganization":     this.domain.queryData.hostOrganization,
+            "orgRouteCode":         this.domain.queryData.orgRouteCode,
+            "ncNumber":             this.domain.queryData.ncNumber,
+            "dateRevisedFrom":      this.domain.queryData.dateRevisedFrom ? this.dateToFrmtDate(this.domain.queryData.dateRevisedFrom) : null,
+            "dateRevisedTo":        this.domain.queryData.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryData.dateRevisedTo) : null,
+            "whoModified":          this.domain.queryData.whoModifiedwhoModified,
+            "routingType":          this.domain.queryData.routingType, //routeType
+            "operationCode":        this.domain.queryData.operationCode,
+            "workCenter":           this.domain.queryData.workCenter,
+            "departmentCode":       this.domain.queryData.departmentCode,
+            "processCode":          this.domain.queryData.processCode,
+            "toolNumber":           this.domain.queryData.toolNumber,
+            "skillLevel":           this.domain.queryData.skillLevel,
+            "rStatus":              "A",
             "allowMaxRecordsLimit": true
         };
         this.dataService.getRoutingList(params)
