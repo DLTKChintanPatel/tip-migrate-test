@@ -1,4 +1,4 @@
-// LINT_TAG 450991FA119A3A4FB97F518F2003B9CEDBD45F668FAA96F58F818E6B8BC81839
+// LINT_TAG A1738D96FF6390C5490CC9D4799002DA8BA69882CF5EE7D6729D72D0D04782E4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -73,6 +73,28 @@ class OperationCodeDetailsController extends OperationCodeController {
         }
     }
 
+    getCommonOperationMethods() {
+        return {
+            "":  this.vari[0].BLANK,
+            "I": this.vari[0].IN_PROCESS_INSPECTION,
+            "S": this.vari[0].SIMPLE_TEST_INSPECTION
+        };
+    }
+
+    getAllOperationMethods() {
+        return  {
+            ...this.getCommonOperationMethods(),
+            "N": this.vari[0].NORMAL_MANUFACTURING,
+            "P": this.vari[0].PARENT_OPERATION
+        };
+    }
+
+    getOperationMethodForCurrentRecord() {
+        return this.domain.alwEditRouteInspStepOnly && this.domain.isRecordEditableBasedOnOpMethod()
+            ? this.getCommonOperationMethods()
+            : this.getAllOperationMethods();
+    }
+
     initializeVariables () {
         this.domain.createNewDisable = false;
         this.routeCodeOrOpenWOUpdated = false;
@@ -80,18 +102,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
         this.warningMessage = "";
-        this.operationMethodList = {
-            "":  this.vari[0].BLANK,
-            "I": this.vari[0].IN_PROCESS_INSPECTION,
-            "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-        };
-        if (!this.domain.alwEditRouteInspStepOnly) {
-            this.operationMethodList = {
-                ...this.operationMethodList,
-                "N": this.vari[0].NORMAL_MANUFACTURING,
-                "P": this.vari[0].PARENT_OPERATION
-            };
-        }
+        this.operationMethodList = this.getOperationMethodForCurrentRecord();
         this.reqSfeWitnessList = [ 'N', 'M', 'P' ];
         this.requiredToolsList = [];
         this.clonedRequiredToolList = [];
@@ -285,18 +296,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.saveDataDisable = false;
         this.isDataModified = true;
         this.warningMessage = "";
-        this.operationMethodList = {
-            "":  this.vari[0].BLANK,
-            "I": this.vari[0].IN_PROCESS_INSPECTION,
-            "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-        };
-        if (!this.domain.alwEditRouteInspStepOnly) {
-            this.operationMethodList = {
-                ...this.operationMethodList,
-                "N": this.vari[0].NORMAL_MANUFACTURING,
-                "P": this.vari[0].PARENT_OPERATION
-            };
-        }
+        this.operationMethodList = this.domain.alwEditRouteInspStepOnly ? this.getCommonOperationMethods() : this.getAllOperationMethods();
         this.screenIsViewOnly = false;
         this.isNew = true;
         this.updateIsApprovalStatus();
@@ -579,9 +579,11 @@ class OperationCodeDetailsController extends OperationCodeController {
         if ( angular.equals( this.operationRecord, {} ) ) {
             this.screenIsViewOnly = true;
         }
+        this.screenIsViewOnly = this.screenIsViewOnly || !this.domain.isRecordEditableBasedOnOpMethod();
         if (this.clonedRequiredToolList) {
             this.requiredToolsList = angular.copy(this.clonedRequiredToolList);
         }
+        this.operationMethodList = this.getOperationMethodForCurrentRecord();
         this.initializeDmTemplate();
         this.updateIsApprovalStatus();
         this.requiredToolChanged(false);
@@ -638,6 +640,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.isNew = false;
                             this.updateIsApprovalStatus();
                             this.updateOperationRevisionForTemplates(this.operationRecord);
+                            this.operationMethodList = this.getOperationMethodForCurrentRecord();
                         }
                     } );
                 }
