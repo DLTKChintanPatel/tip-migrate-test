@@ -1,4 +1,4 @@
-// LINT_TAG 53467F1D90798702D484F8D7DC52BC57C74DBE176CDF1A48AD8D4D6087A19913
+// LINT_TAG 28CB401C5AF8A77C02B0EAD606F4875BE54676FEC82385155D27C4E608340D89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1022,9 +1022,19 @@ public class SupplierMasterService {
     public SupplierRecoveryList getSupplierRecoveryList ( SupplierRecoveryRequestDTO req ) {
         SupplierRecoveryList response = new SupplierRecoveryList();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
         List<SupplierRecoveryDetails> supRecovery = supplierRecoveryDAO.getSupplierRecoveryList( req.getSupplierList(), req.getCaNumberList(),
-                req.getReferenceDocumentList(), req.getDocTypeList(), businessUnitList );
+                req.getReferenceDocumentList(), req.getDocTypeList(), businessUnitList, maxplus );
+        if (supRecovery != null && max > 0 && supRecovery.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            supRecovery.subList(max, supRecovery.size()).clear();
+        }
         response.setSupplierRecovery( supRecovery );
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG E174578938E74368B712FA693FE74904A1088BF7C51F7264B285E5C510A6FD03
+// LINT_TAG 625E8E9558E4F9B2570794BF99C89E63010BF3738DFB55F041523E3C51BDE655
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,7 @@ public class SupplierRecoveryDAO {
     private SessionFactory sessionFactory;
 
     public List<SupplierRecoveryDetails> getSupplierRecoveryList(List<String> supplierNumberList, List<String> caNumberList, List<String> refDocList, 
-            List<String> docTypeList, List<String> businessUnits){
+            List<String> docTypeList, List<String> businessUnits, int limit) {
         
         List<SupplierRecoveryDetails> response = new ArrayList<>();
         
@@ -157,6 +157,9 @@ public class SupplierRecoveryDAO {
             } else {
                 query.setParameter("documentType", docTypeList.get(0));
             }
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         List<Object[]> queryResponse = query.list();

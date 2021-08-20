@@ -1,4 +1,4 @@
-// LINT_TAG 94C36EE74B44BE316125A5FB4705016272EDDD938EE7EE8AD9C8646807F3263C
+// LINT_TAG 2A3FEC4C7425481511F5FC2CA950DA7009114A36BF6A3F39AD361FEC1F507B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -321,7 +321,9 @@ public class SupplierMasterController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SupplierRecoveryList();
-            response.setMessage( e.getMessage() );
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
