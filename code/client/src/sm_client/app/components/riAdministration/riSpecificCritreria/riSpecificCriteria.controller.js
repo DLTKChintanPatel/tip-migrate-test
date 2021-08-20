@@ -1,4 +1,4 @@
-// LINT_TAG 51F5F415D780603E426753CCE64B883BA2CB3F1945A620E07548CB91FDD93D3C
+// LINT_TAG 2BCB4CC7EAED843BD9194CA3C8BD20AA9F1A6A11E89C4604009987F38D81A3B2
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -892,7 +892,7 @@ class RiSpecificCriteriaController extends ComponentController {
             "mode":               'multiple',
             "showCheckBoxesMode": 'none'
         };
-        gridConfig.height = 350;
+        gridConfig.height = window.innerHeight - 205;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -917,7 +917,7 @@ class RiSpecificCriteriaController extends ComponentController {
     getNewSpecCritWizListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0], this.showError);
-        gridConfig.height = 350;
+        gridConfig.height = 400;
         gridConfig.stateStoring = initGridStateStoring(this, this.newSpecCritGridContainer, this.newSpecCritGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false);
@@ -929,7 +929,7 @@ class RiSpecificCriteriaController extends ComponentController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.stateStoring = initGridStateStoring(this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName);
-        gridConfig.height = 350;
+        gridConfig.height = 400;
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false);
         };
