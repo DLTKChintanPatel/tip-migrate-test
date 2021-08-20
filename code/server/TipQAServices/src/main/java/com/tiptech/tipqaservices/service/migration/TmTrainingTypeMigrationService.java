@@ -1,4 +1,4 @@
-// LINT_TAG 8A4BFBAEB9AA64FECFE76F6085CCDDA1B35A5722F26165337FD7789AB5F885F8
+// LINT_TAG D0EB192346B22833C08B1A60558B66FB1B797B79DE59228A2ED916BD9B882599
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -64,16 +64,16 @@ public class TmTrainingTypeMigrationService extends BaseMigrationService {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Date currentDate = dateUtils.getCurrentDBDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, TmTrainingType> existingChTrainingType = getExistingTrainingTypeMap(resultantMigrationDTO.getTmTrainingTypeList(), businessUnitList);
+            Map<String, TmTrainingType> existingTrainingType = getExistingTrainingTypeMap(resultantMigrationDTO.getTmTrainingTypeList(), businessUnitList);
             for (TmTrainingType tmTrainingType : resultantMigrationDTO.getTmTrainingTypeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChTrainingType.get(tmTrainingType.getTrainingType()) != null, importTracker);
+                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTrainingType.get(tmTrainingType.getTrainingType()) != null, importTracker);
                 RecordAndStatus<TmTrainingType> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getTrainingTypeMap(), tmTrainingType.getTrainingType(), tmTrainingType);
                 if (!isNull(operationType)) {
                     try {
                         tmTrainingType.setDateRevised(currentDate);
                         tmTrainingType.setRevisedBy(userInfo.getLoginId());
                         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            TmTrainingType previousRecord = existingChTrainingType.get(tmTrainingType.getTrainingType());
+                            TmTrainingType previousRecord = existingTrainingType.get(tmTrainingType.getTrainingType());
                             tmTrainingType.setTmTrainingTypePk(previousRecord.getTmTrainingTypePk());
                             tmTrainingType.setBusinessUnit(previousRecord.getBusinessUnit());
                         } else {

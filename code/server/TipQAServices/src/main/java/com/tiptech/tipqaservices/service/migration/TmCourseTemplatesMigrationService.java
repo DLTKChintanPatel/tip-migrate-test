@@ -1,8 +1,9 @@
-// LINT_TAG D13FFA60001C918C723D4BB0AB2BCF121D3B6FB5784D8E665C10F0B3AB002DFB
+// LINT_TAG 6F18A5E188AEB91F2BF72534F73141C0B3F8004634F7B6C3841EEC491E74EC08
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
@@ -115,6 +116,7 @@ public class TmCourseTemplatesMigrationService extends BaseMigrationService {
             Date currentDate = dateUtils.getCurrentDBDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, TmCourseTemplates> existingCourseTemplate = getExistingCourseTemplateMap(resultantMigrationDTO.getTmCourseTemplatesList(), businessUnitList);
+            Map<String, TmPersonnel> personnelMap = getPersonnelMap(resultantMigrationDTO.getTmCourseTemplatesList(), businessUnitList);
             importChildEntityRecords(importTracker, resultantMigrationDTO);
 
             for (TmCourseTemplates courseTemplate : resultantMigrationDTO.getTmCourseTemplatesList()) {
@@ -122,7 +124,7 @@ public class TmCourseTemplatesMigrationService extends BaseMigrationService {
                 RecordAndStatus<TmCourseTemplates> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCourseTemplatesMap(), courseTemplate.getCourseId(), courseTemplate);
                 if (!isNull(operationType)) {
                     try {
-                        importTmCourseTemplate(courseTemplate, currentDate, operationType, importTracker, existingCourseTemplate);
+                        importTmCourseTemplate(courseTemplate, currentDate, operationType, importTracker, existingCourseTemplate, personnelMap);
                         importTracker.logSaveSuccessful(recordType, courseTemplate.getCourseId(), operationType);
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
@@ -159,8 +161,14 @@ public class TmCourseTemplatesMigrationService extends BaseMigrationService {
         return existingMap;
     }
 
-    private void importTmCourseTemplate(TmCourseTemplates courseTemplate, Date currentDate, ImportTracker.OPERATION_TYPE operationType,
-                                        ImportTracker importTracker, Map<String, TmCourseTemplates> existingCourseTemplate) throws IOException {
+    private Map<String, TmPersonnel> getPersonnelMap(List<TmCourseTemplates> templatesList, List<String> businessUnitList) {
+        Set<String> personnelIds = templatesList.stream().map(TmCourseTemplates::getInstructorId).collect(Collectors.toSet());
+        List<TmPersonnel> tmPersonnelList = tmCodeMaintDAO.getTmPersonnelList(new ArrayList<>(personnelIds), businessUnitList);
+        return ListUtils.listToMap(tmPersonnelList, TmPersonnel::getPersonnelId);
+    }
+
+    private void importTmCourseTemplate(TmCourseTemplates courseTemplate, Date currentDate, ImportTracker.OPERATION_TYPE operationType, ImportTracker importTracker,
+                                        Map<String, TmCourseTemplates> existingCourseTemplate, Map<String, TmPersonnel> personnelMap) throws IOException {
 
         String srcBusinessUnit = courseTemplate.getBusinessUnit();
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
@@ -171,7 +179,9 @@ public class TmCourseTemplatesMigrationService extends BaseMigrationService {
             courseTemplate.setTmCourseTemplatesPk(0);
             courseTemplate.setBusinessUnit(userInfo.getBusinessUnit());
         }
-        courseTemplate.setInstructorId(null);
+        if (isNull(personnelMap.get(courseTemplate.getInstructorId()))) {
+            courseTemplate.setInstructorId(null);
+        }
         courseTemplate.setDateModified(currentDate);
         courseTemplate.setWhoModified(userInfo.getLoginId());
         courseTemplate.setCtMtsn(memoService.saveMemoHtml("TM", courseTemplate.getBusinessUnit(), courseTemplate.getCtMtsnText(), courseTemplate.getCtMtsn()));

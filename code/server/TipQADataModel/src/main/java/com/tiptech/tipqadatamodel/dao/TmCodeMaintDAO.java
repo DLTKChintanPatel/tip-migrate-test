@@ -1,4 +1,4 @@
-// LINT_TAG A10BCB324B81E4C9E04F47C04BFF14A568417899C6920DA4C0F750180CB64807
+// LINT_TAG 28CC53A53A7EF81AC3202351264121C4610D19A1DA88A442EC61A343CB17D7D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
@@ -531,5 +532,12 @@ public class TmCodeMaintDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "surveyFreq", surveyFreqList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(TmSurveyFreq.class, conditions);
+    }
+
+    public List<TmPersonnel> getTmPersonnelList(List<String> personnelIds, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "personnelId", personnelIds));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmPersonnel.class, conditions);
     }
 }
