@@ -1,4 +1,4 @@
-// LINT_TAG 474CC5C82E72A43A9D3B443CD391B7B3A9C7844FF335B67B5FFD05E02F258773
+// LINT_TAG 61CF03C05BE83A926864D3077A091C3B800BEB099B42F68C3A62F8296AFF4E67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2839,7 +2839,8 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtAssetinventoryResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 3DDECEF352FAAE37E352CE12040CF759E80B4951A45AD4171E6ACF12BA3970D3
+// LINT_TAG 3BFE452305523250F13F3F102C8B8BBA68EA355550D067DDDEF0B91694605AE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,7 +98,7 @@ public class GtInventoryDAO extends BaseDAO {
         }
     }
 
-    public List<assetInventoryDTO> getAssetInventoryList(List<String> businessUnit, GtInventoryRequestDTO req){
+    public List<assetInventoryDTO> getAssetInventoryList(List<String> businessUnit, GtInventoryRequestDTO req, int limit){
         StringBuilder sql = new StringBuilder(4096);
         List<assetInventoryDTO> response = new ArrayList<>();
         sql.append("SELECT 'T' UPDATE_RECORD, \n"
@@ -221,6 +221,9 @@ public class GtInventoryDAO extends BaseDAO {
 
         if(!isNullorEmpty(req.getStockRoomLocation())){
             query.setParameter("stockRoomLocation", req.getStockRoomLocation());
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
 
         List<Object[]> queryResponse = query.list();

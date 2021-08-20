@@ -1,4 +1,4 @@
-// LINT_TAG 71513D7A24C0774780558790DF82269F93FE2AB977C19CBE8FB5FEC34DBF0615
+// LINT_TAG 31FFCB6CF5EF00086A821457B2C491B36BD0B3C58F8DDB304DA87A610E59E16D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4654,7 +4654,19 @@ public class CommonCodeMaintService {
     public GtAssetinventoryResponseDTO getInventory(GtInventoryRequestDTO req) {
         GtAssetinventoryResponseDTO response = new GtAssetinventoryResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<assetInventoryDTO> inventory = gtInventoryDAO.getAssetInventoryList(businessUnit, req);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        List<assetInventoryDTO> inventory = gtInventoryDAO.getAssetInventoryList(businessUnit, req, maxplus);
+
+        if (inventory != null && max > 0 && inventory.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            inventory.subList(max, inventory.size()).clear();
+        }
         response.setInventoryList(inventory);
         return response;
     }

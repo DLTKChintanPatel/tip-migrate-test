@@ -1,4 +1,4 @@
-// LINT_TAG 7AA44D408EB45420020D8517C40128D75B2CE94CE32A40CB19D1E5CF84A7AC1E
+// LINT_TAG 828B4033DA5C929AE9989FEA72CF42C2E8F2F51695EF4D5128651EF8E0F8B48B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,13 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SpcMachineDAO;
 import com.tiptech.tipqadatamodel.dao.SpcSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SpcMachines;
@@ -31,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateRequestDTO;
@@ -107,6 +110,9 @@ public class SpcService {
 
     @Autowired
     private SecurityDAO securityDAO;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     private static final MathContext mathContext = new MathContext(13);
 
@@ -200,7 +206,19 @@ public class SpcService {
         businessUnits.add(request.getBusinessUnit());
         SpcSubgroupListResponseDTO response = new SpcSubgroupListResponseDTO();
         List<SpcSubgroupDTO> subgroupList;
-        subgroupList = spcDAO.listSubgroups(businessUnits, request);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        subgroupList = spcDAO.listSubgroups(businessUnits, request, maxplus);
+        if (subgroupList != null && max > 0 && subgroupList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            subgroupList.subList(max, subgroupList.size()).clear();
+        }
         response.setSpcSubgroupList(subgroupList);
         return response;
     }
