@@ -1,4 +1,4 @@
-// LINT_TAG EAFB6207E7D44DF3E12C50CC34D790BE9CEA5EB33A42AC923FA3A91D81039794
+// LINT_TAG AE2A4E5B7720969DDC0B2141C526D1ED10D526EABA7AA9C5CCA2307F2DD8FCF4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -64,8 +64,9 @@ class SpecificInstructionController extends ComponentController {
         }
 
         this.initStateForManufacturingPlan();
-        if (this.specificInstructionService.getSfePwadmin) {
-            this.getSfePwadmin();
+        if (!(this.$state.previousState == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions'
+            || this.$state.previousState == 'app.codemaintenance.specificinstruction')) {
+            this.getSfeSetup();
         }
 
         let self = this;
@@ -133,26 +134,13 @@ class SpecificInstructionController extends ComponentController {
                 && this.domain.allowedOpMethods.includes(lodash.get(this.domain, "selectedStep.launchExternalType", "")));
     }
 
-    //get SFE PwAdmin Data
-    getSfePwadmin() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.specificInstructionService.getSfePwadmin(params)
+    getSfeSetup() {
+        return this.getSfePwadmin(this.messageDialogBoxService)
             .then(data => {
-                $log.info('get sfepwadmin: ', data);
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.sfePwAdmin = data.sfePwAdmin;
-                    if (lodash.get(this.domain, "sfePwAdmin.alwEditRouteInspStepOnly", "F") == "T") {
-                        this.domain.alwEditRouteInspStepOnly = true;
-                    }
-                }
-                this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-                this.domain.deleteDisable = !this.canEditSpecInst();
+                if (this.isNullOrEmptyString(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                } 
             });
     }
 

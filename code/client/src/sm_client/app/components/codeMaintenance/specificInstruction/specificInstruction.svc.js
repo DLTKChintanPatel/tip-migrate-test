@@ -1,4 +1,4 @@
-// LINT_TAG 9C50A9275C8378AECF59ABEAD109EBD538DB316288873EFCE6C837E18CC5657A
+// LINT_TAG 26FAE91E371D81D766A5ABB17D63AB21FBB27002BEF27E1F6CC2225A99DF23DB
 'use strict';
 
 class SpecificInstructionService {
@@ -8,10 +8,6 @@ class SpecificInstructionService {
 
     saveOrUpdateSpecificInstructionData(params) {
         return this.dataService.saveOrUpdateSpecificInstructionData(params).then(result => result.data);
-    }
-
-    getSfePwadmin(params) {
-        return this.dataService.getSFEPwAdmin(params).then(result => result.data);
     }
 
     static factory(dataService) {

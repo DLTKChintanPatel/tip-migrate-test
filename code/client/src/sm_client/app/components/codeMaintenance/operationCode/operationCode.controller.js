@@ -1,4 +1,4 @@
-// LINT_TAG 4A86358612C9813B67D194076D563D9933EF2A49D38A502DF64C67AB4EE79584
+// LINT_TAG F818E5D94D88892CBD45D0DCDF1AAAAEAC7B855D54059687B82EC82C535AC6D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -86,32 +86,19 @@ class OperationCodeController extends ComponentController {
         this.operationCodeAuditTrailListGridContainer = this.enums.OPERATION_CODE_AUDIT_TRAIL_CONTAINER;
         this.operationCodeAuditTrailListGenericName = this.enums.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME;
 
-        if (this.operationCodeService.getSfePwadmin) {
-            this.getSfePwadmin();
+        if (!(this.$state.previousState == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode'
+            || this.$state.previousState == 'app.operationcode')) {
+            this.getSfeSetup();
         }
     }
 
-    //get SFE PwAdmin Data
-    getSfePwadmin() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.operationCodeService.getSfePwadmin(params)
+    getSfeSetup() {
+        return this.getSfePwadmin(this.messageDialogBoxService)
             .then(data => {
-                $log.info('get sfepwadmin: ', data);
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.sfePwAdmin = data.sfePwAdmin;
-                    let sfePwAdmin = this.domain.sfePwAdmin;
-                    if (sfePwAdmin && sfePwAdmin.alwEditRouteInspStepOnly == "T") {
-                        this.domain.alwEditRouteInspStepOnly = true;
-                    } else {
-                        this.domain.alwEditRouteInspStepOnly = false;
-                    }
-                }
+                if (this.isNullOrEmptyString(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                } 
             });
     }
 

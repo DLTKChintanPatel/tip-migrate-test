@@ -1,4 +1,4 @@
-// LINT_TAG 700C4A0D7DC697B0E08C5F02A9AB3EB5AFDEA490202811D7CE07914BE87B965
+// LINT_TAG 18F3794D7E25F1A72A3A88F975DBDF0E2D6F36527A8BBE8C53425EB05729383A
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -44,7 +44,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         if ($state.previousState.name != "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting") {
-            this.getSfePwadmin();
+            this.getSfeSetup();
         }
 
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', ( event, arg ) => {
@@ -125,24 +125,13 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
     }
 
-    //get SFE PwAdmin Data
-    getSfePwadmin() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.mdManufacturingPlanRoutingService.getSfePwadmin(params)
+    getSfeSetup() {
+        return this.getSfePwadmin(this.messageDialogBoxService)
             .then(data => {
-                $log.info('get sfepwadmin: ', data);
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.sfePwAdmin = data.sfePwAdmin;
-                    if (lodash.get(this.domain, "sfePwAdmin.alwEditRouteInspStepOnly", "F") == "T") {
-                        this.domain.alwEditRouteInspStepOnly = true;
-                    }
-                }
+                if (this.isNullOrEmptyString(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                } 
             });
     }
 

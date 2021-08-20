@@ -1,4 +1,4 @@
-// LINT_TAG 66014B6A3E430F0A8666132350828EC8581DD88C55A4F1806698EC0B853FA5E9
+// LINT_TAG 5F5ED68E93036CC58B43AEFBC4F1305AACE401B13AECF0817EBE83646EDAA38C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -256,10 +256,6 @@ class OperationCodeService {
             }
         ];
         return columns;
-    }
-
-    getSfePwadmin(params) {
-        return this.dataService.getSFEPwAdmin(params).then(result => result.data);
     }
 
     static factory(dataService) {

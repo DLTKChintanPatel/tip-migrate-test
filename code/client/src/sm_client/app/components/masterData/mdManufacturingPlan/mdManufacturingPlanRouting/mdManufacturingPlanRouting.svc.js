@@ -1,15 +1,10 @@
-// LINT_TAG EB0E77616475FE2C58F00342C733E9EA250FD9BBE70F38B69A941828188B245D
+// LINT_TAG BB729FDA76E4778CA49ADE0527808F141A7C3A146C0DC333D8E1E020F36CB03
 'use strict';
 
 class MdManufacturingPlanRoutingService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
-
-    getSfePwadmin(params) {
-        return this.dataService.getSFEPwAdmin(params).then(result => result.data);
-    }
-
     static factory ( dataService ) {
         return new MdManufacturingPlanRoutingService( dataService );
     }
