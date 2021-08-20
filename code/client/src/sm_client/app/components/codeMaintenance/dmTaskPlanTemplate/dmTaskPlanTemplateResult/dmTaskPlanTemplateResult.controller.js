@@ -1,4 +1,4 @@
-// LINT_TAG F37BE57E669C4B1A5CE35B598FA83E8C71937700F3F3A8FEE75E5432F8A0EE3F
+// LINT_TAG FE8612CFAC5E2D75EAEBFC02E245EDBEE45AE7F264317E117EBCF6583694FE9B
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -92,6 +92,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     changeRecordTo(record) {
         this.timeout(() => {
+            this.screenIsReadOnlyforBU = this.domain.screenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
             this.record = angular.copy(record);
             if (this.taskCodeAttachSettings) {
                 this.taskCodeAttachSettings.isViewOnly = this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.currentSelectedRecord.rstatus != 'A'  || this.domain.recordEdited  || this.screenIsReadOnlyforBU;
@@ -322,6 +323,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             } else if (row.data.taskCode != this.domain.currentSelectedRelation.taskCode && this.domain.relationRecordEdited) {
                 row.cancel = true;
             } else if (row.data.businessUnit != this.userData.businessUnit) {
+                row.cancel = true;
+            } else if (this.screenIsReadOnlyforBU) {
                 row.cancel = true;
             } else {
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
