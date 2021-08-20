@@ -1,4 +1,4 @@
-// LINT_TAG 12F72FAA17DF7FDB934BCC49ABD33F2B69190B31DF3C5E9F6AB22B5C0C9119F4
+// LINT_TAG 6A83657A444E03DD1BD23E2B849CC101E0C94D5932E996632F39CB6EEBCD41AB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -36,6 +36,10 @@ class DetectionControlFindFormController {
         this.detectionControlListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
+    }
+
+    ready () {
+        this.detectionControlMRUValues = this.dataService.getMRUList("detectionControlMRU");
     }
 
     isNullOrEmpty ( field ) {
@@ -135,6 +139,7 @@ class DetectionControlFindFormController {
     clickDetectionControlOkFunction () {
         let dataGrid = getGridInstance( this.detectionControlListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
+        selectedRows.forEach(row => this.dataService.addMRUEntry('detectionControlMRU', row.detectionControl));
         parentScope.detectionControlFindFormGridClickOK( selectedRows );
         angular.element('#detectionControlQuery').modal('hide');
     }
@@ -157,6 +162,7 @@ export function openDetectionControlFindForm ( pageScope, detectionControl, mult
     parentScope = pageScope;
     ffc.detectionControl = detectionControl;
     ffc.multi = multiSelect;
+    ffc.ready();
 }
 
 export default DetectionControlFindFormController;
