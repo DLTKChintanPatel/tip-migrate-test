@@ -1,5 +1,5 @@
 
-// LINT_TAG 3DFD34B91E69780347B3DD3F381782B3FECA0D4991963265A6B361D002C48848
+// LINT_TAG 601A630E5614A3E4E9A265D4DFCE02036A2D2E79F5094650550DA5B5776505DA
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -77,6 +77,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             self.disabledUpperDataField = true;
             self.domain.templateNameDataEdited = false;
             self.domain.disabledNavigationBar = false;
+            self.screenIsReadOnlyforBU = self.domain.screenIsViewOnly || !self.domain.selectedTemplateName || self.domain.selectedTemplateName.businessUnit != self.userData.businessUnit;
         });
 
         $scope.$on('DELETE_NEW_TEMPLATE', function (event, arg) {
