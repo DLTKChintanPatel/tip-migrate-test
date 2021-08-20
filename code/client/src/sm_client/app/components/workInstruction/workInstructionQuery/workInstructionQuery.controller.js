@@ -1,4 +1,4 @@
-// LINT_TAG 8403EEF13ECFC3A88299B58A18F48C3C1E4D5439F0A9471EFF1C0BF9607F3C5C
+// LINT_TAG 85920637751FFC144444CA8F7BFA4E2A3F19125FEE2197CCEBDAB34DD1B2D59
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -111,11 +111,12 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "toolNumber":       this.domain.queryData.toolNumber,
             "skillLevel":       this.domain.queryData.skillLevel,
             "rStatus":          "A",
+            "allowMaxRecordsLimit": true
         };
         this.dataService.getRoutingList(params)
             .then(data => {
                 $log.info('routingList: ', data);
-                if (data.data.message) {
+                if (data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
                     this.domain.workInstructions.disallowApprove = true;
                     this.warningMessage = data.data.message;
                     angular.element('#generalWorkInstructionQueryWarningModal').modal('show');
@@ -246,7 +247,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
         this.dataService.getWOQueryResult( params ).then( data => {
             $log.info( "getWOQueryResult: ", data );
-            if ( data.data.message ) {
+            if ( data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
                 this.domain.workInstructions.disallowApprove = true;
                 this.warningMessage = this.getVariMessage( data.data.message );
                 angular.element( '#generalWorkInstructionQueryWarningModal' ).modal( 'show' );
