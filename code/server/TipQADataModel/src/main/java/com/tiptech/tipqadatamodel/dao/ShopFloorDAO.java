@@ -1,4 +1,4 @@
-// LINT_TAG 8A6EA7BA7AFB050BF3D5C704C85881EA35B88E6039CF1DF166FD4319E74E98F9
+// LINT_TAG 75FE79573F9A02A1A5E2F437D2BE7C49ED3FDC4498DEDEBBEB6FB5A0A242B6EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -631,12 +631,16 @@ public class ShopFloorDAO extends BaseDAO {
         List<GOperation> operations = queryList(GOperation.class, conditions, session);
 
         Map<String, Long> operationPkMap = new HashedMap();
+        Map<String, String> opLaunchExternalTypeMap = new HashedMap();
         for(GOperation operation : operations) {
             String key = operation.getPlanNumber()
                     + "_" + operation.getPlanRevision()
                     + "_" + operation.getOperationCode()
                     + "_" + operation.getBusinessUnit();
+            String launchExternalTypeKey = operation.getOperationCode()
+                    + "_" + operation.getBusinessUnit();
             operationPkMap.put(key, Long.valueOf(operation.getGOperationPk()));
+            opLaunchExternalTypeMap.put(launchExternalTypeKey, operation.getLaunchExternalType());
         }
 
         List<GManufacturingPlan> manufacturingPlans = manufacturingPlanDAO.getManufacturingPlans(null, null, null, "A", businessUnits);
@@ -666,11 +670,16 @@ public class ShopFloorDAO extends BaseDAO {
             String key0 = "0_0"
                     + "_" + item.getOperationCode()
                     + "_" + item.getBusinessUnit();
+            String launchExternalTypeKey = item.getOperationCode()
+                    + "_" + item.getBusinessUnit();
 
             if(operationPkMap.containsKey(key)) {
                 item.setGoperationPk(operationPkMap.get(key).longValue());
             } else if(operationPkMap.containsKey(key0)) {
                 item.setGoperationPk(operationPkMap.get(key0).longValue());
+            }
+            if(opLaunchExternalTypeMap.containsKey(launchExternalTypeKey)) {
+                item.setLaunchExternalType(opLaunchExternalTypeMap.get(launchExternalTypeKey));
             }
         }
         

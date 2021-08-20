@@ -1,4 +1,4 @@
-// LINT_TAG EE83AA3A9B5E9FCEE841EF3B874D43822204BF0DB64D93E11714A930F603653A
+// LINT_TAG 4C1A8A95ADA974D8B7D4CF43AC9ABAADD3F1726ABFAC57C09784F10A506C1010
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1048,7 +1048,7 @@ public class LookupService {
 
         //opRequest.setOpCodeList(new ArrayList<>());
         if(req.getFilterOpcodeFindForm().equals("T") && StringUtils.isNotEmpty(req.getWorkOrder())){
-            List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
+            List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits, req.getLaunchExternalTypeList());
             if(woOpList != null && woOpList.size() > 0) {
                 opRequest.setPlanNumber(woOpList.get(0).getPlanNumber());
             }
