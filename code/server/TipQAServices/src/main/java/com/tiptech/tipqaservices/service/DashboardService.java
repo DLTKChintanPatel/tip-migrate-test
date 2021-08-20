@@ -1,4 +1,4 @@
-// LINT_TAG 7A59BB789603B1229F126F3EB28650EC4E64E922E4F513F54B86F7DF28EBA150
+// LINT_TAG F25251E5A703D15780FF65D0E098525DBCBA03B4D43F12A32B2F84C2A8A9A1E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -834,6 +834,7 @@ public class DashboardService {
         List<String> amTypesToView = allowDenyMap.get("AMTypesView");
         List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
         List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
+        List<String> fmeTypesToView = allowDenyMap.get("FMETypesView");
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -1069,6 +1070,28 @@ public class DashboardService {
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
                             dto.setApqTaskCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), fmeTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setFmeCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setFmeTaskCount(userMap.get(log));
                         }
                     }
                 }
