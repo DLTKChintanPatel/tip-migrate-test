@@ -1,4 +1,4 @@
-// LINT_TAG 3E623D9B16F4093EFFE6A2292AE9F2577590E1697849916C67265AFC034C1FA0
+// LINT_TAG AF0CCAAA7C47F07068458E3173D257D91896C0BE71A736C816BC83672C6237ED
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -106,7 +106,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             (!this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null) != null) ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null)
                 != lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.planNumber', null))
-        );
+        ) && this.canEditSpecInst();
     }
 
     loadData() {

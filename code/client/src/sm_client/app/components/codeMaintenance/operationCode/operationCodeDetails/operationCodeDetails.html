@@ -190,7 +190,7 @@
                             <label>{{vm.vari[0].COMMON_OPERATION}}</label>
                         </div>
                         <div class="col-md-12">
-                            <div dx-check-box="{bindingOptions: {disabled: '!vm.operationRecord.commonOperation'}, value: true}"
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.disableCommonOperation() || !vm.operationRecord.commonOperation'}, value: true}"
                                 ng-change="vm.dataModified()" ng-model="vm.operationRecord.cloneAssociatedSpecInst" ng-focus="vm.helpModalListener(vm.vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS, 'Instructions', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:25')">
                             </div>
                             <label>{{vm.vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}</label>

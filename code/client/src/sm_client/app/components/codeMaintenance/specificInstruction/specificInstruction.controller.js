@@ -1,4 +1,4 @@
-// LINT_TAG AE2A4E5B7720969DDC0B2141C526D1ED10D526EABA7AA9C5CCA2307F2DD8FCF4
+// LINT_TAG 6BEB92BF826A80D12B6733DF75DCD78143610A66E094FB1160FE91034FB0EE04
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -124,14 +124,17 @@ class SpecificInstructionController extends ComponentController {
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
             (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
             (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-        ) && (!this.isFromMfgPlan || this.canEditSpecInst());
+        ) && (!this.isFromMfgPlan || this.canEditSpecInstBasedOnSfeParam());
     }
 
     canEditSpecInst() {
+        return this.canEditSpecInstBasedOnSfeParam();
+    }
+
+    canEditSpecInstBasedOnSfeParam() {
+        let record = this.isFromMfgPlan ? this.domain.selectedStep : this.domain.currentSelectedSpecificInstructionRecord;
         return !this.domain.alwEditRouteInspStepOnly
-            || (!this.isFromMfgPlan && this.domain.allowedOpMethods.includes(lodash.get(this.domain, "currentSelectedSpecificInstructionRecord.launchExternalType", "")))
-            || (this.isFromMfgPlan
-                && this.domain.allowedOpMethods.includes(lodash.get(this.domain, "selectedStep.launchExternalType", "")));
+                || this.domain.allowedOpMethods.includes(lodash.get(record, "launchExternalType", ""));
     }
 
     getSfeSetup() {

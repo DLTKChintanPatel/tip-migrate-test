@@ -1,4 +1,4 @@
-// LINT_TAG B00F532F4E73072E995E3B0EA16FCFE91E955717BD81B8298281B0E72747AF35
+// LINT_TAG 561DD3CD311BDD60382BF886B4752BFC941F0D77CAF11A5D73347635E3EF6E8F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -73,7 +73,8 @@ class WOOpStepRelController extends WorkInstructionController {
         this.selectCopyStepsGridContainer = this.enums.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER;
     }
 
-    getListGridColumns(self, lang) {
+    getListGridColumns(lang) {
+        let self = this;
         let columns = [
             {
                 "alignment": 'center', //can edit
@@ -714,7 +715,7 @@ class WOOpStepRelController extends WorkInstructionController {
     woGetListGridConfigs() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(self, this.vari[0]);
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

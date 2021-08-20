@@ -1,4 +1,4 @@
-// LINT_TAG 828E6D206689B7B5989AC5DF6740E13B1536E3EBD94BE00E6D9120BE8C52CA7A
+// LINT_TAG 843D960484AE779192551A05CC8A72D7B72F044885946F84B4E22FFE55457971
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -822,25 +822,21 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 } else if (e.dataField == 'opControlInspection') {
                     if (!canOpEditSpecInst || e.row.data.launchExternalType == 'P') {
                         e.editorOptions.disabled = true;
-                        e.editorElement.addClass( "readonly" );
                     }
                     e.editorOptions.onValueChanged = (args) => this.onValueChangedForEditableCheckboxInStepGrid(e, args);
                 } else if (e.dataField == 'opControlManufacturing') {
                     if (!canOpEditSpecInst || e.row.data.launchExternalType == 'P') {
                         e.editorOptions.disabled = true;
-                        e.editorElement.addClass( "readonly" );
                     }
                     e.editorOptions.onValueChanged = (args) => this.onValueChangedForEditableCheckboxInStepGrid(e, args);
                 } else if (e.dataField == 'opControlOsp') {
                     if (!canOpEditSpecInst || e.row.data.launchExternalType == 'P') {
                         e.editorOptions.disabled = true;
-                        e.editorElement.addClass( "readonly" );
                     }
                     e.editorOptions.onValueChanged = (args) => this.onValueChangedForEditableCheckboxInStepGrid(e, args);
                 } else if (e.dataField == 'reworkStep') {
                     if (!canOpEditSpecInst || e.row.data.launchExternalType == 'P') {
                         e.editorOptions.disabled = true;
-                        e.editorElement.addClass( "readonly" );
                     }
                     e.editorOptions.onValueChanged = (args) => this.onValueChangedForEditableCheckboxInStepGrid(e, args);
                 } else if ( e.dataField == 'alternateGrp' ) {
