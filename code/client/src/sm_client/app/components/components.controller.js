@@ -1,4 +1,4 @@
-// LINT_TAG 9FD4D27E7A7EB5EB3A93EAE09FC8F85C2F8CA5FC25261E69F4B6DC6E4AE85809
+// LINT_TAG B07DBBAAEC1094A0E583C66DFAFFA2D1E6CD238A0FAD08426C5619FD6E6C6554
 /**
  * Base controller class
  */
@@ -2575,6 +2575,24 @@ class ComponentController {
                 }
             }
         });
+    }
+
+    // Get SFE PwAdmin Data
+    getSfePwadmin(messageDialogBoxService) {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+        };
+        return this.dataService.getSFEPwAdmin(params)
+            .then(result => result.data)
+            .then(data => {
+                $log.info('get sfepwadmin: ', data);
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                return data;
+            });
     }
 
     //Creates a general topic name for record lock subscription

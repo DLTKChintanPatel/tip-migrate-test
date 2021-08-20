@@ -1,5 +1,5 @@
 
-// LINT_TAG 68C494F193B3CF4D54AC666FE189810D346F95A50B8395EF938270FD1B8A97CE
+// LINT_TAG 33812376D1B61B8FECA45AC92C161B9A55238CB0D626A9235779EA7D41BAAB6D
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -36,6 +36,8 @@ class SpecificInstructionDomain {
         this.operationStepsLoaded = false;
         this.isListCreatedOutsideOfPlan = false;
         this.allAttachmentBarSettings = [];
+        this.alwEditRouteInspStepOnly = false;
+        this.allowedOpMethods = [ "I", "S" ];
     }
 
     clearDomain() {
@@ -57,10 +59,10 @@ class SpecificInstructionDomain {
         }
     }
 
-    cancelDataModified() {
+    cancelDataModified(self) {
         this.isDataModified = false;
-        this.createNewDisable = false;
-        this.deleteDisable = false;
+        this.createNewDisable = !self.canCreateSpecificInstruction();
+        this.deleteDisable = !self.canEditSpecInst();
         this.saveDataDisable = true;
     }
 

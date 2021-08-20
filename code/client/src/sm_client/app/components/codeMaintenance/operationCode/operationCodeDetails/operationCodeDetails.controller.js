@@ -1,4 +1,4 @@
-// LINT_TAG 135A96ECBBB60D3B9396BF2D81767EE950DB140A98FD6D266641D2EABB22C27C
+// LINT_TAG 450991FA119A3A4FB97F518F2003B9CEDBD45F668FAA96F58F818E6B8BC81839
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -84,9 +84,14 @@ class OperationCodeDetailsController extends OperationCodeController {
             "":  this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-            "N": this.vari[0].NORMAL_MANUFACTURING,
-            "P": this.vari[0].PARENT_OPERATION
         };
+        if (!this.domain.alwEditRouteInspStepOnly) {
+            this.operationMethodList = {
+                ...this.operationMethodList,
+                "N": this.vari[0].NORMAL_MANUFACTURING,
+                "P": this.vari[0].PARENT_OPERATION
+            };
+        }
         this.reqSfeWitnessList = [ 'N', 'M', 'P' ];
         this.requiredToolsList = [];
         this.clonedRequiredToolList = [];
@@ -106,7 +111,7 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = angular.copy( this.operationRecord );
-        this.screenIsViewOnly = false;
+        this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
 
         this.updateIsApprovalStatus();
 
@@ -132,11 +137,12 @@ class OperationCodeDetailsController extends OperationCodeController {
                         }
                     }
                     this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E';
-                    this.screenIsViewOnly = this.screenIsViewOnly || !this.mdManufacturingPlanDomain.ifMfgPlanLatest() || this.viewOnlyCheckForMfgPlan();
+                    this.screenIsViewOnly = this.screenIsViewOnly || !this.mdManufacturingPlanDomain.ifMfgPlanLatest() || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod();
                 }
             } else if (this.domain.currentSelectedOperationRecord.planNumber) {
                 this.screenIsViewOnly = true;
             }
+            this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
         }
         this.dmTemplateAttachmentSettings = {
             "isViewOnly":          false,
@@ -283,9 +289,14 @@ class OperationCodeDetailsController extends OperationCodeController {
             "":  this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-            "N": this.vari[0].NORMAL_MANUFACTURING,
-            "P": this.vari[0].PARENT_OPERATION
         };
+        if (!this.domain.alwEditRouteInspStepOnly) {
+            this.operationMethodList = {
+                ...this.operationMethodList,
+                "N": this.vari[0].NORMAL_MANUFACTURING,
+                "P": this.vari[0].PARENT_OPERATION
+            };
+        }
         this.screenIsViewOnly = false;
         this.isNew = true;
         this.updateIsApprovalStatus();
@@ -561,7 +572,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex] = this.operationRecord;
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
-        this.domain.deleteDisable = false;
+        this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
         this.domain.createNewDisable = false;
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.isNew = false;
@@ -622,7 +633,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.originalOperationRecord = angular.copy( this.operationRecord );
                             this.isDataModified = false;
                             this.domain.saveDataDisable = true;
-                            this.domain.deleteDisable = false;
+                            this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
                             this.domain.createNewDisable = false;
                             this.isNew = false;
                             this.updateIsApprovalStatus();

@@ -1,4 +1,4 @@
-// LINT_TAG FA8984D9AEF53622BB78B62FB65BFE503737328FA6A6314E1CE70F0C9BDC87C2
+// LINT_TAG B4641B6AD7853A230EC29BD954CADC8574A2EE189EDF19296264E4CF2183D59D
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -53,7 +53,7 @@ class WorkInstructionController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
-        if (this.objectIsEmpty(this.domain.sfeSetup)) {
+        if (!$state.previousState.name.includes("app.workinstruction")) {
             this.getSfeSetup();
         }
 
@@ -88,14 +88,12 @@ class WorkInstructionController extends ComponentController {
     }
 
     getSfeSetup() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-        };
-        return this.dataService.getSFEPwAdmin(params)
-            .then(result => result.data)
+        return this.getSfePwadmin(this.messageDialogBoxService)
             .then(data => {
-                this.domain.sfeSetup = data.sfePwAdmin;
+                if (this.isNullOrEmptyString(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                } 
             });
     }
 

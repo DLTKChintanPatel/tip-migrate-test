@@ -1,9 +1,10 @@
-// LINT_TAG 6EFA73E51420ABBC041B4534DC04D775508568BA536127F011EC4D0C63F297A1
+// LINT_TAG 3EB1AE2C393048C8438A564012128D7B3C433F0807C4B23B2D38C0B50F948892
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 class mdRoutingController extends masterDataController {
     constructor ( dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
@@ -21,6 +22,10 @@ class mdRoutingController extends masterDataController {
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
+        }
+
+        if (!$state.previousState.name.includes("app.masterdata.mdrouting")) {
+            this.getSfeSetup();
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
@@ -82,6 +87,16 @@ class mdRoutingController extends masterDataController {
                     }
                 });
         }
+    }
+
+    getSfeSetup() {
+        return this.getSfePwadmin(this.messageDialogBoxService)
+            .then(data => {
+                if (this.isNullOrEmptyString(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                } 
+            });
     }
 
     navigateToListTab() {
