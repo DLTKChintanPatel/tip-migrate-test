@@ -1,4 +1,4 @@
-// LINT_TAG 666D8E07BF54CBC7921757CC356CFCD118A882C7C5C823743A1D79947B1C802A
+// LINT_TAG F818E5D94D88892CBD45D0DCDF1AAAAEAC7B855D54059687B82EC82C535AC6D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -85,6 +85,21 @@ class OperationCodeController extends ComponentController {
         this.initializeStateVariables();
         this.operationCodeAuditTrailListGridContainer = this.enums.OPERATION_CODE_AUDIT_TRAIL_CONTAINER;
         this.operationCodeAuditTrailListGenericName = this.enums.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME;
+
+        if (!(this.$state.previousState == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode'
+            || this.$state.previousState == 'app.operationcode')) {
+            this.getSfeSetup();
+        }
+    }
+
+    getSfeSetup() {
+        return this.getSfePwadmin(this.messageDialogBoxService)
+            .then(data => {
+                if (this.isNullOrEmptyString(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                } 
+            });
     }
 
     hideManufactureElements() {
