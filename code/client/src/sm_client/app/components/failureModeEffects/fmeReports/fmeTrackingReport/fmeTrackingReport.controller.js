@@ -1,4 +1,4 @@
-// LINT_TAG D153B99CD42AE70A08072E418B0458004A22CC6BE6E1427231F3682D7F16FF42
+// LINT_TAG B8BC2E1A20FE85F176940F7A90CBE3FA2B5E61B692DE6FA1FABEE9432B3833A1
 'use strict';
 import $log from 'hlog';
 
@@ -11,11 +11,11 @@ import { openCommodityFindForm } from '../../../common/commodityFindForm/commodi
 import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
-import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openModelNumberFindForm } from '../../../common/modelNumberFindForm/modelNumberFindForm.controller';
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class FmeTrackingReportController extends FmeReportsController {
     constructor(dataService, $state, $q, $scope, fmeReportsDomain, fmeReportsService, fmeTrackingReportService, messageDialogBoxService, $timeout) {
@@ -145,7 +145,7 @@ class FmeTrackingReportController extends FmeReportsController {
         }
 
         let upperCaseFields = [
-            "partBuyer", "planner", "partNumber", "modelNumber", "customer", "supplierNumber", "siteCode", "poNumber", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "fmeDrawNum"
+            "partBuyer", "planner", "partNumber", "modelNumber", "customer", "supplierNumber", "siteCode", "poNumber", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "fmePriority", "fmeDrawNum"
         ];
 
         let dateFields = [
@@ -155,7 +155,7 @@ class FmeTrackingReportController extends FmeReportsController {
         let params = {
             "fmeStatusList": status,
             "fmeTypeList":   this.record.fmeType,
-            "whoModified":   this.record.whoModified ? this.record.whoModified : null,
+            "owner":         this.record.owner ? this.record.owner : null,
             "poLine":        this.record.poLine ? this.record.poLine : null,
             "groupBy":       this.record.groupBy,
             "businessUnit":  this.userData.businessUnit,
@@ -255,6 +255,7 @@ class FmeTrackingReportController extends FmeReportsController {
         angular.element('#projectQuery').modal('hide');
         if (selectedRow && selectedRow.length > 0) {
             this.record.project = selectedRow[0].project;
+            this.record.fmePriority = selectedRow[0].priorityRating;
             this.record.contract = selectedRow[0].contract;
         }
     }
@@ -267,6 +268,8 @@ class FmeTrackingReportController extends FmeReportsController {
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         if (selectedRow && selectedRow.length > 0) {
+            this.record.project = selectedRow[0].project;
+            this.record.fmePriority = selectedRow[0].priorityRating;
             this.record.contract = selectedRow[0].contract;
         }
     }
@@ -322,15 +325,19 @@ class FmeTrackingReportController extends FmeReportsController {
         }
     }
 
-    openLoginIdForm() {
-        angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this, false);
+    openPersonApprovalGroupModal() {
+        angular.element('#reassignModel').modal('show');
+        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP');
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData) {
-        angular.element("#loginIdQuery").modal("hide");
-        if (selectedRowsData && selectedRowsData.length > 0) {
-            this.record.whoModified = selectedRowsData[0].loginId;
+    approvalGroupFindFormGridClickOK(selectedRows) {
+        angular.element('#reassignModel').modal('hide');
+        if (selectedRows && selectedRows[0]) {
+            if (selectedRows[0].apprGrp) {
+                this.record.owner = selectedRows[0].apprGrp;
+            } else if (selectedRows[0].loginId) {
+                this.record.owner = selectedRows[0].loginId;
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F1C7D6636AE7B99790844BC040BB2A597F3CE3DFED17AD866E6DD75095F60812
+// LINT_TAG 591D0EE65DB5BD3F61C24CA9B9DF30432036E0ABF98BBE3F370DACD97DF0785E
 'use strict';
 
 class FmeTaskPlanService {
@@ -307,7 +307,7 @@ class FmeTaskPlanService {
                     }
                 },
                 "cellTemplate": (container, options) => {
-                    if (options.data.preventionControl) {
+                    if (options.data.detectionControl) {
                         container.append(`${options.data.detectionControl} `);
                     }
                     if (!self.isScreenReadOnly()) {
@@ -377,7 +377,7 @@ class FmeTaskPlanService {
                 "dataField":    'caStatus',
                 "caption":      lang.CA_STATUS,
                 "allowEditing": false,
-                "width":        50
+                "width":        100,
             },
             //     ]
             // },

@@ -256,9 +256,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
-            if (this.critRecord.toleranceType == "C" ) {
-                this.isToleranceControlCustom = true;
-            }
+            this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
             if (!this.rispecificcriteriadomain.recordCreationInProcess) {
                 if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
@@ -369,17 +367,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     enableDisableMeasurmentReq () {
-        if ( this.critRecord.measurementType == "A" ) {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.critRecord.measurementReq = "F";
-            this.emptyCharecteristicFields();
-        } else {
-            this.measurementReqDisable = false;
-            if ( !this.dataLoading ) {
-                this.critRecord.measurementReq == "F";
-            }
-        }
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }

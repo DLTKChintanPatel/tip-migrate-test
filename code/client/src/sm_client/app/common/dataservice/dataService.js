@@ -1,4 +1,4 @@
-// LINT_TAG F959AC3CF2706E8D1A73C48F604955EEC43FA8D91BC32676A7361BD25FC5B462
+// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5059,6 +5059,10 @@ class DataService {
 
     getSavedCustomElementDataForNc(params) {
         return this.doPut('nc/dataCapture/getSavedData', params);
+    }
+
+    getSavedCustomElementAuditDataForNc(params) {
+        return this.doPut('nc/dataCapture/getSavedAuditData', params);
     }
 
     saveCustomElementDataForNc(params) {
@@ -10397,7 +10401,7 @@ class DataService {
     }
 
     getCharManagementBubbles(params) {
-        return this.doPut('getCharManagementBubbles', params);
+        return this.doPut('getCharManagementBubbles', params, true);
     }
 
     completeCharManagement(params) {

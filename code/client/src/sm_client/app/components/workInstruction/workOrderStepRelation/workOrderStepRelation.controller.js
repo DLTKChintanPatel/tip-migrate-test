@@ -12,6 +12,7 @@ import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeF
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import lodash from 'lodash';
 import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class WOOpStepRelController extends WorkInstructionController {
     constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -26,6 +27,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.deletedStepRelationList = [];
         this.domain.workInstructions.specificInstructionList = [];
         this.findFormLoaded = {};
+        this.allAttachmentBarSettings = [];
         this.$compile = $compile;
 
         if (!this.vari) {
@@ -432,6 +434,7 @@ class WOOpStepRelController extends WorkInstructionController {
         dataGrid.selectRowsByIndexes(this.selectedStepIndex);
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+        this.stepOrderAttachSettings.attachmentGrp = 0;
         // this.domain.workInstructions.header.approvalStatus = 'NEW';
     }
 
@@ -493,12 +496,14 @@ class WOOpStepRelController extends WorkInstructionController {
         let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.saveEditData().then(() => {
             if (this.RowValidation(this.selectedStep, false)) {
-                this.newRec = this.selectedStepIndex;
+                saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+                    this.newRec = this.selectedStepIndex;
 
-                //needed for only sending over edited records moving record edited and new rec checks to this method
-                this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
-                this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
-                this.updateSaveStepsList(this.selectedStep);
+                    //needed for only sending over edited records moving record edited and new rec checks to this method
+                    this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
+                    this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
+                    this.updateSaveStepsList(this.selectedStep);
+                });
             }
         });
     }
@@ -525,33 +530,35 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     rowCancelChanges() {
-        if (this.opNewRecord == true) {
-            this.opStepListGridData.splice(this.selectedStepIndex, 1);
-            if (this.opStepListGridData.length > 0) {
-                if (this.selectedStepIndex == 0) {
-                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-                    this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
-                    this.domain.workInstructions.selectedOperationStep = this.selectedStep;
-                } else {
-                    this.selectedStepIndex--;
-                    this.newRec = this.selectedStepIndex;
-                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-                    this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
-                    this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+        cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            if (this.opNewRecord == true) {
+                this.opStepListGridData.splice(this.selectedStepIndex, 1);
+                if (this.opStepListGridData.length > 0) {
+                    if (this.selectedStepIndex == 0) {
+                        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                        this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+                    } else {
+                        this.selectedStepIndex--;
+                        this.newRec = this.selectedStepIndex;
+                        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                        this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+                    }
+                    let dataGrid = getGridInstance(this.workOrderStepGridContainer);
+                    dataGrid.selectRows(this.selectedStep, false);
                 }
-                let dataGrid = getGridInstance(this.workOrderStepGridContainer);
-                dataGrid.selectRows(this.selectedStep, false);
+            } else {
+                this.selectedStep = this.selectedStepCopy;
+                this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+                this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+                this.getOperationNotesData(this.selectedStep);
             }
-        } else {
-            this.selectedStep = this.selectedStepCopy;
-            this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
-            this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
-            this.domain.workInstructions.selectedOperationStep = this.selectedStep;
-            this.getOperationNotesData(this.selectedStep);
-        }
 
-        this.opRecordedEdited = false;
-        this.opNewRecord = false;
+            this.opRecordedEdited = false;
+            this.opNewRecord = false;
+        });
     }
 
     deleteStepRelation() {
@@ -1800,6 +1807,7 @@ class WOOpStepRelController extends WorkInstructionController {
             "viewingDoc":          false
         };
         this.setupAttachBars(this.stepOrderAttachSettings);
+        this.allAttachmentBarSettings = [ this.stepOrderAttachSettings ];
     }
 
     gapInAlternateGroupExists(currentPos, limit) {
