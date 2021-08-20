@@ -6349,23 +6349,11 @@ public class ReceivingInspectionService {
             // delete non-W audit records
             List<RiRecordAudit> auditList = receivingDAO.getRiRecordAuditList(session, riRecord.getBusinessUnit(), riRecord.getRisn());
 
-            long revision = 0;
             long lastResultMtsn = 0;
             long lastAttachGrp = 0;
             for(RiRecordAudit audit : auditList) {
                 Long curResultMtsn = audit.getLotResultMtsn();
                 long curAttachGrp = audit.getAttachmentGrp();
-
-                if("W".equals(audit.getInspStatus())) {
-                    revision = audit.getRevision();
-                    if(curResultMtsn != null && curResultMtsn == lastResultMtsn) {
-                        lastResultMtsn = 0;
-                    }
-                    if(curAttachGrp == lastAttachGrp) {
-                        lastAttachGrp = 0;
-                    }
-                    break;
-                }
 
                 if(curResultMtsn != null && curResultMtsn != 0) {
                     // current record has a lotResultMtsn
@@ -6409,7 +6397,7 @@ public class ReceivingInspectionService {
             /* reset if needed: LOT_RESULT_MTSN PURCH_DETAIL_VIEWED
              * ATTACHMENT_GRP HAS_INSPECTOR_ATTACH
              */
-            riRecord.setRevision(revision);
+            riRecord.setRevision(0L);
             riRecord.setInspStatus("W");
             riRecord.setLotResultMtsn(0L);
             riRecord.setAttachmentGrp(0L);
@@ -6437,7 +6425,12 @@ public class ReceivingInspectionService {
                 riRecord.setIsSerialized("F");
                 riRecord.setIsLotSerial("F");
             }
-
+            riRecord.setQtyAccepted(BigDecimal.ZERO);
+            riRecord.setQtyDestroyed(BigDecimal.ZERO);
+            riRecord.setQtyMrb(BigDecimal.ZERO);
+            riRecord.setQtyRejected(BigDecimal.ZERO);
+            riRecord.setQtyScrap(BigDecimal.ZERO);
+            riRecord.setQtyStocked(BigDecimal.ZERO);
             receivingDAO.saveRiRecord(session, riRecord);
 
         } else {
