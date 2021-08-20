@@ -1,4 +1,4 @@
-// LINT_TAG 9D018E80715EBA3A53E529933F8970C8401D9C095FCD9642846ABA5F2C8BB93F
+// LINT_TAG 72D257A68155322C5475BCB200689EE7F94D0006372E40A1BF011978B2CD5AC2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -279,14 +279,14 @@ class RouteCodeFindFormController {
     loadRouteCodeStepOperations() {
         if (this.routeCodeRowData && this.routeCodeRowData.routeCode) {
             let params = {
-                "routeCode":         this.routeCodeRowData.routeCode,
-                "routeRev":          this.routeCodeRowData.routeRev,
-                "routeNumber":       this.routeCodeRowData.routeNumber,
-                "routingSequenceId": this.routeCodeRowData.routingSequenceId,
-                "planNumber":        this.routeCodeRowData.planNumber,
-                "planRevision":      this.routeCodeRowData.planRevision,
-                "businessUnit":      this.userData.businessUnit,
-                "mrpRouteRev":       this.routeCodeRowData.mrpRouteRev
+                "routeCode":              this.routeCodeRowData.routeCode,
+                "routeRev":               this.routeCodeRowData.routeRev,
+                "routeNumber":            this.routeCodeRowData.routeNumber,
+                "routingSequenceId":      this.routeCodeRowData.routingSequenceId,
+                "planNumber":             this.routeCodeRowData.planNumber,
+                "planRevision":           this.routeCodeRowData.planRevision,
+                "businessUnit":           this.userData.businessUnit,
+                "mrpRouteRev":            this.routeCodeRowData.mrpRouteRev,
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
