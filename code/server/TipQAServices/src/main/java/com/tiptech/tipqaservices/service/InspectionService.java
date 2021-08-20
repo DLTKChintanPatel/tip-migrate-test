@@ -1,4 +1,4 @@
-// LINT_TAG 9E85CA32E55D9E9275C5D77AB0CF658870EA1077E9BF3F36647300998C3EE6BB
+// LINT_TAG EE97D657B8B9A4147AF5CFAAE069521FB4056BD42A3260B2A0EA790D8BE66B29
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2311,6 +2311,11 @@ public class InspectionService {
                     inspectionCriteriaDTO.setConfigurationReportable(ipCriteria.getConfigurationReportable());
                     inspectionCriteriaDTO.setMachineDataTestName(ipCriteria.getMachineDataTestName());
                     inspectionCriteriaDTO.setGdtPrimary(ipCriteria.getGdtPrimary());
+                    inspectionCriteriaDTO.setGdtDescription(ipCriteria.getGdtDescription());
+                    inspectionCriteriaDTO.setPositiveTolerance(ipCriteria.getPositiveTolerance());
+                    inspectionCriteriaDTO.setNegativeTolerance(ipCriteria.getNegativeTolerance());
+                    inspectionCriteriaDTO.setBilateralTolerance(ipCriteria.getBilateralTolerance());
+                    inspectionCriteriaDTO.setUnits2(ipCriteria.getUnits2());
                 }
                 
             } else {  //Common Criteria. 
@@ -2347,6 +2352,12 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCommCrit.getMachineDataRetrievalMethod());
                     inspectionCriteriaDTO.setReferenceLocation(ipCommCrit.getReferenceLocation());
                     inspectionCriteriaDTO.setMachineDataTestName(ipCommCrit.getMachineDataTestName());
+                    inspectionCriteriaDTO.setGdtPrimary(ipCommCrit.getGdtPrimary());
+                    inspectionCriteriaDTO.setGdtDescription(ipCommCrit.getGdtDescription());
+                    inspectionCriteriaDTO.setPositiveTolerance(ipCommCrit.getPositiveTolerance());
+                    inspectionCriteriaDTO.setNegativeTolerance(ipCommCrit.getNegativeTolerance());
+                    inspectionCriteriaDTO.setBilateralTolerance(ipCommCrit.getBilateralTolerance());
+                    inspectionCriteriaDTO.setUnits2(ipCommCrit.getUnits2());
                 }
             }
             

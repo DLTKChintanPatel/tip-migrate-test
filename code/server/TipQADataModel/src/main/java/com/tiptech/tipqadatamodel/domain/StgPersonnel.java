@@ -14,7 +14,7 @@ public class StgPersonnel extends StgMasterBase {
     private String middleInitial;
     private String lastname;
     private String phone;
-    private String phoneExtension;
+    private String phoneExtension; //Badri
     private String email;
     private String personnelType;
     private String personnelClass;
@@ -35,8 +35,8 @@ public class StgPersonnel extends StgMasterBase {
     private String receiveSprEmail;
     private String receiveRiEmail;
     private String receiveGtEmail;
-    private String partBuyer;
-    private String partPlanner;
+    private String partBuyer;       //Badri Not supported by SAP
+    private String partPlanner;     //Badri Not supported by SAP
     private Date dateAssessed;
     private Date nextAssessmentDate;
 

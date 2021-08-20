@@ -135,7 +135,7 @@ public class DispositionCodesDAO {
         }
 
         Criteria cr = session.createCriteria(GDispCodes.class);
-        if (useNcToDisRel.equalsIgnoreCase("T")){
+        if (useNcToDisRel != null && useNcToDisRel.equalsIgnoreCase("T")){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypDisCdRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnits));
             detachedCr.add(Restrictions.eq("ncType", ncType));
