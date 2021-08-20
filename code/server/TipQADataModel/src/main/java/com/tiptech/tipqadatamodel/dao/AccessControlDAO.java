@@ -1,4 +1,4 @@
-// LINT_TAG CD2BE347D28968A52B65983DF5345FDB490F8A3F76E9309C71E7C1CE7108D82D
+// LINT_TAG 5CF376AC2F807F912980A917B0F6FF536C17199B75B35246EA375615EBA10242
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -98,7 +98,7 @@ public class AccessControlDAO extends BaseDAO {
         public static final String MODIFIED = "MODIFIED";
     }
 
-    public List<LoginIdDTO> getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
+    public List<LoginIdDTO> getLoginIdQueryResult(LoginIdQueryRequestDTO request, int limit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
                 .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
@@ -303,6 +303,9 @@ public class AccessControlDAO extends BaseDAO {
 
         if (!isNullorEmpty(request.getPersonnelId())) {
             query.setParameter("personnelId", request.getPersonnelId());
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
 
         List<Object[]> queryResult = query.list();

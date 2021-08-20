@@ -1,4 +1,4 @@
-// LINT_TAG BCD84B631778F329FD6E492F79740CE8F385AD7639A8B989645B9B288C43FF47
+// LINT_TAG 4391A6BE61AD305A8913956644E8D0ED4525EBE3F97CF2FE1300D8F9C795EEEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2885,7 +2885,18 @@ public class GageAndToolService {
     
     public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(GageRRAnalysisQueryRequestDTO request){
         GageRRAnalysisQueryResonseDTO response = null;
-        response =  gtRrHeaderDAO.getGageRRAnalysisQueryResult(request.getBusinessUnit(), request.getSession(), request.getCustomer(), request.getPartNumber(), request.getNominal() , request.getTolerancePlus(), request.getToleranceMinus(), request.getGageNumber(), request.getDateStartedFrom(), request.getDateStartedTo(), request.getPerformedBy(), request.getToolFamily());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        response =  gtRrHeaderDAO.getGageRRAnalysisQueryResult(request.getBusinessUnit(), request.getSession(), request.getCustomer(), request.getPartNumber(), request.getNominal() , request.getTolerancePlus(), request.getToleranceMinus(), request.getGageNumber(), request.getDateStartedFrom(), request.getDateStartedTo(), request.getPerformedBy(), request.getToolFamily(), maxplus);
+        if (response != null && response.getGageRRAnalysisList() != null && max > 0 && response.getGageRRAnalysisList().size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            response.getGageRRAnalysisList().subList(max, response.getGageRRAnalysisList().size()).clear();
+        }
         return response;
     }
     

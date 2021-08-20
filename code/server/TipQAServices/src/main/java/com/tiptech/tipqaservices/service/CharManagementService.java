@@ -1,15 +1,17 @@
-// LINT_TAG 7EDE82A3E270E9668E7B0E90BFE873025BFF7AFF78D594581F68C0760FF08F4D
+// LINT_TAG 4436A83852893A5BED77EAF44D0704814DA6447EEB612D212D7F2BF8041B571C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CharManagementDrawingDAO;
 import com.tiptech.tipqadatamodel.dao.GCharMngmntBubbleDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
 import com.tiptech.tipqadatamodel.domain.GCharManagementDrawing;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -19,9 +21,11 @@ import com.tiptech.tipqadatamodel.dto.GCharMngmntBubbleResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CharManagementBubblesDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
@@ -84,6 +88,9 @@ public class CharManagementService {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
     public CharManagementSaveRequestDTO saveOrUpdateCharManagement (CharManagementSaveRequestDTO request) throws Exception {
         GCharManagement recordFromRequest = request.getCharManagement();
         GCharManagement existingRecord = charManagementDAO.getCharManagementRecord(recordFromRequest.getDrawingNo(),
@@ -134,8 +141,21 @@ public class CharManagementService {
 
     public CharManagementQueryResponseDTO getCharManagementList (CharManagementQueryRequestDTO request) {
         CharManagementQueryResponseDTO response = new CharManagementQueryResponseDTO();
-        response.setCharManagementList(charManagementDAO.getCharManagementList(request.getDrawingNo(), request.getDrawingRev(),
-                request.getPartNumber(), request.getrStatus(), request.getBusinessUnit()));
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        List<GCharManagement> charManagementList = charManagementDAO.getCharManagementList(request.getDrawingNo(), request.getDrawingRev(),
+                request.getPartNumber(), request.getrStatus(), request.getBusinessUnit(), maxplus);
+
+        if (charManagementList != null && max > 0 && charManagementList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            charManagementList.subList(max, charManagementList.size()).clear();
+        }
+        response.setCharManagementList(charManagementList);
         return response;
     }
 

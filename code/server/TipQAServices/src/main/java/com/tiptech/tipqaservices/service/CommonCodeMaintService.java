@@ -1,4 +1,4 @@
-// LINT_TAG 87370CF909F926B9B9D90EABD1726359C092934C387D6B7FEAA22B748393AB7D
+// LINT_TAG 71513D7A24C0774780558790DF82269F93FE2AB977C19CBE8FB5FEC34DBF0615
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4323,7 +4323,13 @@ public class CommonCodeMaintService {
     public GtRepairResponseDTO getToolRepair(GtRepairRequestDTO req) {
         GtRepairResponseDTO response = new GtRepairResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtRepair> repair = gtRepairDAO.getToolRepairList(businessUnits, req);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        List<GtRepair> repair = gtRepairDAO.getToolRepairList(businessUnits, req, maxplus);
         List<GtRepair> repairList = new ArrayList<GtRepair>();
         for(GtRepair cc : repair) {
             GtRepair gtRepair = new GtRepair();
@@ -4341,6 +4347,11 @@ public class CommonCodeMaintService {
             }
             cc.setIsCommentModified("F");
             repairList.add(gtRepair);
+        }
+        if (max > 0 && repairList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            repairList.subList(max, repairList.size()).clear();
         }
         response.setGtRepairList(repairList);
         return response;
