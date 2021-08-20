@@ -1,4 +1,4 @@
-// LINT_TAG 843D960484AE779192551A05CC8A72D7B72F044885946F84B4E22FFE55457971
+// LINT_TAG 5A8BE179ACBF09398F467EFF67E95C90A21A4B33D064DAFAF050E119850E8CBD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -633,7 +633,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 if (col.dataField === 'stepOrderSub') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.stepOrderSub);
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
+                        let additionalCondition = options.data.alternateGrp && !self.alternateGrpPopulating;
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if (col.dataField === 'alternateGrp') {
