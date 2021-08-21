@@ -1,4 +1,4 @@
-// LINT_TAG BA14E4C04079FA63502B0827A385D07CBABC7BFEA32F0041C5ED46C6A2EDC888
+// LINT_TAG 2A462F0E5CE8B2032FC203CA88DFF7275750BA723ABBF7CD4861B7C66E681AFD
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -92,6 +92,12 @@ public class RICriteriaRecordDTO {
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
     private String machineDataTestName;
+
+    private BigDecimal kCriterion;
+    private BigDecimal fCriterion;
+    private BigDecimal kQualityIndex;
+    private BigDecimal fValue;
+    private String critIs100PctRequired;
 
     public RICriteriaRecordDTO() {
     }
@@ -710,5 +716,45 @@ public class RICriteriaRecordDTO {
 
     public void setPositiveTolerance(BigDecimal positiveTolerance) {
         this.positiveTolerance = positiveTolerance;
+    }
+
+    public BigDecimal getkCriterion() {
+        return kCriterion;
+    }
+
+    public void setkCriterion(BigDecimal kCriterion) {
+        this.kCriterion = kCriterion;
+    }
+
+    public BigDecimal getfCriterion() {
+        return fCriterion;
+    }
+
+    public void setfCriterion(BigDecimal fCriterion) {
+        this.fCriterion = fCriterion;
+    }
+
+    public BigDecimal getkQualityIndex() {
+        return kQualityIndex;
+    }
+
+    public void setkQualityIndex(BigDecimal kQualityIndex) {
+        this.kQualityIndex = kQualityIndex;
+    }
+
+    public BigDecimal getfValue() {
+        return fValue;
+    }
+
+    public void setfValue(BigDecimal fValue) {
+        this.fValue = fValue;
+    }
+
+    public String getCritIs100PctRequired() {
+        return critIs100PctRequired;
+    }
+
+    public void setCritIs100PctRequired(String critIs100PctRequired) {
+        this.critIs100PctRequired = critIs100PctRequired;
     }
 }

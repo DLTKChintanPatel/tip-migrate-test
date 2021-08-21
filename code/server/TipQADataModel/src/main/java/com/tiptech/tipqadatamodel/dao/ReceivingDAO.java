@@ -1,4 +1,4 @@
-// LINT_TAG 87B56BC9212435802FC4568A381306871B5DFA5EC7C2A7AEC4BC3D7BA4FC7036
+// LINT_TAG 17112395AADB0E386E43948CB7D2B65DFBD2B6C793D7694CEDA6313257A352F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1066,23 +1066,28 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  " + riCommCritTable + ".MACHINE_DATA_TEST_NAME AS MACHINE_DATA_TEST_NAME_2, \n");
         sql.append("  RI_CRITERIA.TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED, \n"); //90
         sql.append("  RI_CRITERIA.MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED, \n"); //91
-        sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n");
-        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2, \n");
-        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY, \n");
+        sql.append("  " + riCommCritTable + ".TOOL_NUMBERS_REQUIRED AS TOOL_NUMBERS_REQUIRED2, \n"); //92
+        sql.append("  " + riCommCritTable + ".MINIMUM_NUMBER_TOOLS_REQUIRED AS MINIMUM_NUMBER_TOOLS_REQUIRED2, \n"); //93
+        sql.append("  RI_CRITERIA.GDT_PRIMARY AS GDT_PRIMARY, \n"); //94
         sql.append("  " + riCommCritTable + ".GDT_PRIMARY AS GDT_PRIMARY_2, \n"); // 95
-        sql.append("  RI_CRITERIA.GDT_DESCRIPTION AS GDT_DESCRIPTION, \n");
+        sql.append("  RI_CRITERIA.GDT_DESCRIPTION AS GDT_DESCRIPTION, \n"); //96
         sql.append("  " + riCommCritTable + ".GDT_DESCRIPTION AS GDT_DESCRIPTION_2, \n"); // 97
-        sql.append("  RI_CRITERIA.NEGATIVE_TOLERANCE AS NEGATIVE_TOLERANCE, \n");
+        sql.append("  RI_CRITERIA.NEGATIVE_TOLERANCE AS NEGATIVE_TOLERANCE, \n"); //98
         sql.append("  " + riCommCritTable + ".NEGATIVE_TOLERANCE AS NEGATIVE_TOLERANCE_2, \n"); // 99
-        sql.append("  RI_CRITERIA.BILATERAL_TOLERANCE AS BILATERAL_TOLERANCE, \n");
+        sql.append("  RI_CRITERIA.BILATERAL_TOLERANCE AS BILATERAL_TOLERANCE, \n"); //100
         sql.append("  " + riCommCritTable + ".BILATERAL_TOLERANCE AS BILATERAL_TOLERANCE_2, \n"); // 101
-        sql.append("  RI_CRITERIA.POSITIVE_TOLERANCE AS POSITIVE_TOLERANCE, \n");
-        sql.append("  " + riCommCritTable + ".POSITIVE_TOLERANCE AS POSITIVE_TOLERANCE_2 \n"); // 103
+        sql.append("  RI_CRITERIA.POSITIVE_TOLERANCE AS POSITIVE_TOLERANCE, \n"); //102
+        sql.append("  " + riCommCritTable + ".POSITIVE_TOLERANCE AS POSITIVE_TOLERANCE_2, \n"); // 103
+        sql.append("  RES.K_CRITERION,  \n"); //104
+        sql.append("  RES.F_CRITERION,  \n"); //105
+        sql.append("  RES.K_QUALITY_INDEX,  \n"); //106
+        sql.append("  RES.F_VALUE,  \n"); //107
+        sql.append("  RES.CRIT_IS_100_PCT_REQUIRED  \n"); //108
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 104
+                sql.append("  , TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 109
             } else {
-                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 104
+                sql.append("  , RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 109
             }
         }
 
@@ -1290,11 +1295,28 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setNegativeTolerance((BigDecimal)item[99]);
                 }
                 if(item[101] != null) {
-                    dto.setBilateralTolerance((BigDecimal)item[101]);
+                    dto.setBilateralTolerance((BigDecimal) item[101]);
                 }
+
                 if(item[103] != null) {
                     dto.setPositiveTolerance((BigDecimal)item[103]);
                 }
+            }
+            if(item[104] != null) {
+                dto.setkCriterion((BigDecimal)item[104]);
+            }
+            if(item[105] != null) {
+                dto.setfCriterion((BigDecimal)item[105]);
+            }
+            if(item[106] != null) {
+                dto.setkQualityIndex((BigDecimal)item[106]);
+            }
+            if(item[107] != null) {
+                dto.setfValue((BigDecimal)item[107]);
+            }
+            dto.setCritIs100PctRequired((String) item[108]);
+            if ((!"S".equals(inspOrigin)) && (!isNull(item[109]))) {
+                dto.setCharDimensionProperties((String) item[109]);
             }
 
             response.add(dto);
