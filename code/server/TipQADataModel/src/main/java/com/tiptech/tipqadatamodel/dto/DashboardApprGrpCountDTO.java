@@ -1,3 +1,4 @@
+// LINT_TAG 8865D9AD4A181BD8BE7F40AD51CCEFE3FA853FF362BD3F5842CAC6515762005
 package com.tiptech.tipqadatamodel.dto;
 
 public class DashboardApprGrpCountDTO {
@@ -13,6 +14,8 @@ public class DashboardApprGrpCountDTO {
     private int apqCount;
     private int rskCount;
     private int apqTaskCount;
+    private int fmeCount;
+    private int fmeTaskCount;
     private int ipCriteriaCount;
     private int ipCommCritCount;
     private int riCriteriaCount;
@@ -118,6 +121,22 @@ public class DashboardApprGrpCountDTO {
         this.apqTaskCount = apqTaskCount;
     }
 
+    public int getFmeCount() {
+        return fmeCount;
+    }
+
+    public void setFmeCount(int fmeCount) {
+        this.fmeCount = fmeCount;
+    }
+
+    public int getFmeTaskCount() {
+        return fmeTaskCount;
+    }
+
+    public void setFmeTaskCount(int fmeTaskCount) {
+        this.fmeTaskCount = fmeTaskCount;
+    }
+
     public int getIpCriteriaCount() {
         return ipCriteriaCount;
     }
@@ -200,6 +219,8 @@ public class DashboardApprGrpCountDTO {
                 ", dmTaskCount=" + dmTaskCount +
                 ", apqCount=" + apqCount +
                 ", apqTaskCount=" + apqTaskCount +
+                ", fmeCount=" + fmeCount +
+                ", fmeTaskCount=" + fmeTaskCount +
                 ", ipCriteriaCount=" + ipCriteriaCount +
                 ", ipCommCritCount=" + ipCommCritCount +
                 ", riCriteriaCount=" + riCriteriaCount +

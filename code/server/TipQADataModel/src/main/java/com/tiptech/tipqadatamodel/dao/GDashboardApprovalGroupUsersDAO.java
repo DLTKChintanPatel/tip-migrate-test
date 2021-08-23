@@ -1,3 +1,4 @@
+// LINT_TAG 408632E116226A56D5E3F208619C8DF9340A5A456A32927DEC0FE15957296403
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -470,4 +471,63 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
+    public Map<String, Map<String, Integer>> getApprovalGroupFmeCounts(Session session, List<String> whoResp, String businessUnit, List<String> fmeTypes) {
+
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (fmeTypes != null && !fmeTypes.isEmpty()) {
+            StringBuilder sql = new StringBuilder(1024);
+
+            sql.append(" SELECT BUSINESS_UNIT, FME_WHO_RESP, COUNT(1) AS TOTCNT \n");
+            sql.append(" FROM FME_RECORD \n");
+            sql.append(" WHERE FME_WHO_RESP IN ( :logs ) \n");
+
+            sql.append(" AND BUSINESS_UNIT = (:bu) \n");
+
+            sql.append(" AND FME_TYPE IN ( :typeList ) \n");
+            sql.append(" AND (FME_STATUS <> 'VD') \n");
+            sql.append(" AND (FME_STATUS <> 'CLS') \n");
+            sql.append(" GROUP BY BUSINESS_UNIT, FME_WHO_RESP ");
+
+            LOGGER.debug("getFmeCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("logs", whoResp);
+
+            query.setParameter("bu", businessUnit);
+
+            query.setParameterList("typeList", fmeTypes);
+            List<Object[]> queryResult = query.list();
+            result = objListToMap(queryResult);
+        }
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupFmeTaskCounts(Session session, List<String> assignTo, String businessUnit) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT FME_RECORD.BUSINESS_UNIT, FME_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM FME_RECORD \n");
+        sql.append("INNER JOIN (SELECT DISTINCT FMESN, BUSINESS_UNIT, ASSIGN_TO FROM FME_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) FME_TASK_PLAN " +
+                "ON FME_RECORD.FMESN = FME_TASK_PLAN.FMESN AND FME_RECORD.BUSINESS_UNIT = FME_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE FME_TASK_PLAN.ASSIGN_TO IN ( :logs ) \n");
+
+        sql.append("AND FME_RECORD.BUSINESS_UNIT = ( :bu ) \n");
+
+        sql.append("AND (FME_RECORD.FME_STATUS <> 'VD') \n");
+        sql.append("AND (FME_RECORD.FME_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY FME_RECORD.BUSINESS_UNIT, FME_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getFmeTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("logs", assignTo);
+
+        query.setParameter("bu", businessUnit);
+
+
+        List<Object[]> queryResult = query.list();
+        Map<String, Map<String, Integer>> result = objListToMap(queryResult);
+        return result;
+    }
 }
