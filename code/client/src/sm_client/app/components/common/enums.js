@@ -1,4 +1,4 @@
-// LINT_TAG 6E76DE7C96F680D05A51AFB920634C34CCF7D237C74AB8CE19C4D9902A46F038
+// LINT_TAG AD0652BA90F2890ECEB35BF0769B5DAE404CC7F735D29B13629356901A77B86B
 'use strict';
 
 class Enums {
@@ -1799,6 +1799,10 @@ class Enums {
         //FME Subscription grid
         this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
         this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
+
+        // CM Type
+        this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
+        this.CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName';
 
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',

@@ -1,0 +1,175 @@
+// LINT_TAG 2A264B81CBE2F44B0750BC1E04C1D953A2357FA89539FB0BB5FFD2CF51F2B7E2
+'use strict';
+
+import CmTypeController from '../cmType.controller';
+import GridController from './../../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from './../../../../../grid/grid.controller';
+
+class CmTypeListController extends CmTypeController {
+    constructor(cmTypeListService, dataService, cmTypeService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
+        super("cmTypeList", dataService, cmTypeService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService);
+
+        this.cmTypeListService = cmTypeListService;
+
+        this.cmTypeListGridContainer = this.enums.CM_TYPE_LIST_GRID_CONTAINER;
+        this.cmTypeListGenericName = this.enums.CM_TYPE_LIST_GRID_GENERIC_NAME;
+        this.cmTypeListCurrentGridConfig = this.getCmTypeListCurrentGridConfig(this);
+
+        let self = this;
+        this.firstLoad = true;
+
+        this.loadData();
+
+        this.scope.$on('CM_TYPE_RECORD_CHANGED', (event, arg) => {
+            self.changeSelectedRow();
+        });
+
+        this.scope.$on('CM_SHOW_HISTORY_CHANGED', (event, arg) => {
+            self.initGridResources();
+        });
+    }
+
+    initGridResources() {
+        this.firstLoad = true;
+        this.sortOptions = null;
+        this.filter = null;
+        this.domain.createMapSource();
+        getGridInstance(this.cmTypeListGridContainer).refresh();
+    }
+
+    loadData() {
+        if (this.domain.cmTypeGridData.length == 0 && !this.domain.showHistory) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.cmTypeListService.getCmTypeList(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.cmTypeList) {
+                        let dateModifiedData = data.cmTypeList.map(row => {
+                            this.prepareDataForUI(row);
+                            return row;
+                        });
+                        this.domain.cmTypeGridData = angular.copy(dateModifiedData);
+                    } else {
+                        this.domain.cmTypeGridData = [];
+                    }
+                    this.clearGridSelection();
+                    this.initGridResources();
+                }
+            });
+        } else {
+            this.initGridResources();
+        }
+    }
+
+    getCmTypeListCurrentGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.cmTypeListService.getCmTypeListCurrentGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 500;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            e.component.beginUpdate();
+            superOnContentReady(e);
+
+            if (self.domain.cmTypeGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
+                        self.domain.currentSelectedRecord = self.domain.cmTypeGridResults[0];
+                    }
+                    self.domain.currentRecordIndex = self.domain.cmTypeGridResults.indexOf(self.domain.currentSelectedRecord);
+                    if (self.domain.currentRecordIndex >= 0) {
+                        self.setRecord(self.domain.currentSelectedRecord);
+                    }
+                }
+
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.cmTypeGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                }
+            }
+
+            e.component.endUpdate();
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navigateToActivationTab();
+                } else {
+                    self.domain.currentRecordIndex = self.domain.cmTypeGridResults.indexOf(e.data);
+                    self.setRecord(e.data);
+                }
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.cmTypeListGridContainer, self.cmTypeListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.cmTypeListGridContainer, self.cmTypeListGenericName, self.cmTypeListCurrentGridConfig, self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.cmTypeListGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            this.timeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            }, 300);
+        });
+    }
+
+    clearGridSelection() {
+        this.domain.currentRecordIndex = -1;
+        this.domain.currentSelectedRecord = null;
+        let dataGrid = getGridInstance(this.cmTypeListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentRecordIndex = this.domain.cmTypeGridResults.indexOf(this.domain.currentSelectedRecord);
+        if (this.domain.currentRecordIndex == -1) {
+            if (this.domain.cmTypeGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.cmTypeGridResults[0];
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.setRecord(this.domain.currentSelectedRecord);
+    }
+}
+
+export default CmTypeListController;
